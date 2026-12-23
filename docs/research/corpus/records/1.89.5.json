@@ -1,0 +1,134 @@
+{
+  "tumbler": "1.89.5",
+  "title": "Neural Modeling of Episodic Memory: Encoding, Retrieval, and Forgetting",
+  "authors": ["Wang", "Subagdja", "Tan", "Starzyk"],
+  "year": 2012,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems, 23(10), 1574-1586",
+  "kind": "model",
+  "family": ["art-unsupervised", "sequence-working-memory"],
+  "tags": [
+    "em-art",
+    "fusion-art",
+    "episodic-memory",
+    "complement-coding",
+    "invariance-principle",
+    "decay-serial-order",
+    "memory-strength-forgetting",
+    "typoglycemia",
+    "ltm-comparison",
+    "hmm-comparison"
+  ],
+  "summary": "EM-ART is an episodic memory model built from two stacked fusion ART networks. The first clusters multi-channel events with complement coding and template learning. The second clusters episodes, where order is encoded by multiplicative decay of earlier F2 activations, so a partial or noisy cue can still match at a lowered vigilance. A readout suppresses events one at a time in order, and a memory strength with decay deletes weak event nodes. On a 73-word scrambled-letter benchmark EM-ART recovers all words, matching LTM and beating HMM and Levenshtein distance. On game episodes it recalls from partial and noisy cues, and forgetting cuts stored episodes by 56 to 60 percent on four noisy training sets while the authors report higher retrieval accuracy on noisy cues.",
+  "named_models": ["EM-ART", "fusion ART", "LTM", "HMM", "Levenshtein distance"],
+  "mechanisms": [
+    {"name": "Choice function", "what_it_does": "Scores each F2 node by a gamma-weighted fuzzy-AND overlap with the input, normalised by alpha plus the template size, per complement-coded channel.", "page": 4},
+    {"name": "Code competition", "what_it_does": "Winner-take-all selection of the F2 node with the largest choice value.", "page": 4},
+    {"name": "Match and resonance test", "what_it_does": "Compares the winner's match function with the channel vigilance rho^k; mismatch sets its choice value to 0 for the presentation.", "page": 5},
+    {"name": "Template learning", "what_it_does": "Moves the winner's weights toward the fuzzy AND of input and weights at rate beta^k.", "page": 5},
+    {"name": "F2 decay of earlier activations", "what_it_does": "Winner set to 1 and earlier F2 activations multiplied by (1 - tau) each step, so their ratios encode recency order.", "page": 6},
+    {"name": "Complement readout", "what_it_does": "Reads out F2 nodes in order from the complement of the activation vector, setting each read node to zero after output.", "page": 6},
+    {"name": "Memory strength", "what_it_does": "Event strength rises on reactivation, decays otherwise, and nodes below threshold are deleted with their connections.", "page": 7},
+    {"name": "Noise and forgetting procedures", "what_it_does": "Attribute flips, donor-episode splicing and noisy training-set generation used to test recall and forgetting.", "page": 11}
+  ],
+  "equations": {
+    "numbered_count": 4,
+    "state_variables": ["x^k input activations", "w_j^k template weights", "T_j choice value", "y_j F2 activation", "s_j memory strength"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["alpha", "beta", "gamma", "tau", "F2-to-F3 choice and learning parameters", "F3 vigilance symbol"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Word recognition on scrambled-letter passage", "figure": "Fig. 6", "shows": "Levenshtein 89.36, HMM 94.67, EM-ART 100, LTM 100 percent accuracy", "inputs_printed": true},
+    {"name": "Model size against vigilance", "figure": "Table II", "shows": "Episode and event counts and weight counts at (rho^e, rho^s) settings", "inputs_printed": true},
+    {"name": "Episode recall from partial cues", "figure": "Table III", "shows": "Accuracy for beginning, end and arbitrary cues at full length to 1/5", "inputs_printed": true},
+    {"name": "Episode recall from noisy event attributes", "figure": "Table IV(a)", "shows": "Accuracy at 5, 10, 20, 30 percent attribute error", "inputs_printed": true},
+    {"name": "Episode recall from noisy event order", "figure": "Table IV(b)", "shows": "Accuracy at 5, 10, 15, 20 percent order error", "inputs_printed": true},
+    {"name": "Noisy and partial cues together", "figure": "Table V", "shows": "Accuracy for 10 and 20 percent noise with three partial-cue types", "inputs_printed": true},
+    {"name": "Comparison with LTM under noise", "figure": "Figs. 7 and 8", "shows": "Episodes retrieved under event noise and ordering noise up to 50 percent", "inputs_printed": false},
+    {"name": "Clustering of synthetic sequence sets", "figure": "Table VI", "shows": "Cluster counts by rho^s for e10, e25, s20, s40", "inputs_printed": null},
+    {"name": "Forgetting on four noisy training sets", "figure": "Table VII, Figs. 9 and 10", "shows": "Stored events and episodes with and without forgetting, and retrieval with 1/3 and 1/5 noisy cues", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Recognition of scrambled-letter words (typoglycemia) in a passage", "source_cited": "Rawlinson (1976)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "alpha, beta, gamma and tau are not printed on any page",
+      "the F2-to-F3 learning rule for a non-novel episode is not printed (Algorithm 2 step 8 prints only the novel case)",
+      "F3 vigilance is ambiguous between rho^s and rho^e",
+      "Algorithm 3 has no step 6",
+      "the LTM and HMM baselines are cited, not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the Unreal Tournament game data (Wang, Subagdja, Tan and Ng 2009) for the game tables and figures",
+      "the LTM model settings used in Figs. 7 and 8 (Starzyk and He 2009)",
+      "the HMM baseline (Rabiner 1989)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Tan, Carpenter and Grossberg 2007", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Grossberg 1978", "relation": "uses"},
+    {"work": "Bradski, Carpenter and Grossberg 1994", "relation": "uses"},
+    {"work": "Subagdja and Tan 2009", "relation": "uses"},
+    {"work": "Tan 2007", "relation": "uses"},
+    {"work": "Wang, Subagdja, Tan and Ng 2009", "relation": "uses"},
+    {"work": "Wang, Subagdja and Tan 2010", "relation": "extends"},
+    {"work": "Starzyk and He 2009", "relation": "compares"},
+    {"work": "Starzyk and He 2009", "relation": "cites-for-parameters"},
+    {"work": "Rabiner 1989", "relation": "compares"},
+    {"work": "Rabiner 1989", "relation": "cites-for-parameters"},
+    {"work": "Mueller and Shiffrin 2006", "relation": "compares"},
+    {"work": "Nuxoll and Laird 2007", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "EM-ART matches LTM on the word benchmark with fewer resources", "page": 8},
+    {"claim": "Recall from partial and noisy cues is robust because matching is analog and vigilance can be lowered", "page": 9},
+    {"claim": "EM-ART retrieves more episodes than LTM under noisy event attributes and keeps full accuracy under up to 50 percent ordering noise", "page": 10},
+    {"claim": "Forgetting improves retrieval accuracy when training data is noisy", "page": 12},
+    {"claim": "Forgetting keeps memory consumption manageable over a possibly infinite time period", "page": null}
+  ],
+  "limits_stated": [
+    "EM-ART does not generalise as well to noise at the event level as it does to variations in order (Section X)",
+    "Learning is described as one-shot (Section VIII-E)",
+    "The complexity derivations are omitted for space (Section VII)",
+    "The memory-size claim rests on 100 battles and 1,000 synthetic episodes",
+    "Interaction with semantic memory is named as the immediate extension (Section X)"
+  ],
+  "open_points": [
+    "alpha, beta, gamma, tau and the F2-to-F3 parameters are not printed",
+    "the F3 learning rule for a non-novel episode is not printed",
+    "F3 vigilance is rho^s or rho^e; the text uses both",
+    "Algorithm 3 step 6 is missing from the page",
+    "about 70 percent at 30 percent event noise in the text; Table IV reads 76",
+    "the text's 66.7 and 9.8 percent growth figures differ slightly from Table VII (67.2 and 9.9)",
+    "the 77,350 events per noisy set and the Table VII event counts are not related in the text",
+    "whether the LTM results in Figs. 7 and 8 were rerun or taken from Starzyk and He (2009) is not stated",
+    "the meaning of 'or maximum' in the activation step of Algorithms 2 and 3",
+    "whether decay applies to every F2 node or only to previously selected ones; the page prints both",
+    "no data availability statement"
+  ],
+  "lamina": [
+    "kernel: none; the paper uses no shunting rate or signal function",
+    "pathway: the F2 decay is a multiplicative rule on activations, not a pathway term; no habituative gates or learning laws beyond template learning",
+    "layer: none; the paper has no layers 6, 4 or 2/3",
+    "match: fusion ART choice, match test and reset with vigilance (eqs 1 to 3, mismatch reset on PDF p. 5)",
+    "learning: template learning eq 4 and recruitment of uncommitted nodes; no instar or outstar law",
+    "cartword, listparse, kg14, laminart, lightness, fillingin: the paper does not bear on these"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment (what is missing or must be guessed)"]
+  },
+  "verdict_note": "The equations for choice, competition, match, template learning, decay and memory strength are printed (pp. 4 to 7), but alpha, beta, gamma and tau have no value on any page (ranges on pp. 4 and 6), so every simulation needs constants chosen from outside the paper: partly."
+}

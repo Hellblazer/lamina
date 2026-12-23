@@ -1,0 +1,181 @@
+{
+  "tumbler": "1.12.498",
+  "title": "Short-Term Memory for Serial Order: The Start-End Model",
+  "authors": ["Henson, R. N. A."],
+  "year": 1998,
+  "venue": "Cognitive Psychology 36, 73-137",
+  "kind": "model",
+  "family": ["sequence-working-memory"],
+  "tags": [
+    "start-end-model",
+    "serial-order",
+    "positional-coding",
+    "start-end-markers",
+    "suppression",
+    "ranschburg-effect",
+    "phonological-competition",
+    "grouping-markers",
+    "modality-effect",
+    "suffix-effect",
+    "intertrial-protrusion",
+    "serial-position-curve"
+  ],
+  "summary": "Henson (1998) argues that serial recall error patterns give chaining no positive support and favour positional coding. He presents the Start-End Model (SEM), in which each list position is coded by a start marker that decays with position and an end marker that grows with it. Each presentation or rehearsal creates an episodic token holding the item and its positional code. Recall cues each output position with its code, and the tokens compete through an overlap measure, with suppression of recalled items, an output threshold and Gaussian noise. Six simulations, run against published data, reproduce serial position curves, list-length effects, grouping, modality and suffix effects, intertrial protrusions and intrusions, retention-interval forgetting and phonological confusions, with RMSE from 1.65% to 14.06%. The paper claims SEM alone reproduces the full pattern of transpositions, repetitions and omissions.",
+  "named_models": [
+    "Start-End Model (SEM)",
+    "Primacy Model",
+    "Perturbation Model",
+    "Articulatory Loop Model",
+    "TODAM",
+    "Feature Model",
+    "Attribute Model"
+  ],
+  "mechanisms": [
+    {"name": "start and end positional markers", "what_it_does": "Codes position i of N by s(i) = S0 S^(i-1) and e(i) = E0 E^(N-i); the pair (s(i), e(i)) is the positional code.", "page": 10},
+    {"name": "position-sensitive episodic tokens", "what_it_does": "Each presentation or rehearsal creates a token with an item component and a positional component; the multiple-trial version adds a general-context component.", "page": "9-10"},
+    {"name": "overlap-based cueing", "what_it_does": "Overlap of two positional codes, the square root of their product times an exponential of the negative root of the summed squared differences (Eq 2).", "page": 12},
+    {"name": "competition with suppression and noise", "what_it_does": "Item competition strength equals token overlap times (1 minus suppression), plus Gaussian noise (Eq 3).", "page": 14},
+    {"name": "categorical selection (Stage 2)", "what_it_does": "Each item competes with its best-cued token, reduced by suppression, plus noise with SD G_C (B4).", "page": 54},
+    {"name": "phonological competition (Stage 3)", "what_it_does": "Second competition weighting each item by phonological similarity to the Stage 2 winner, its phonological activation and suppression, plus noise with SD G_P (B5).", "page": 55},
+    {"name": "output threshold", "what_it_does": "An omission occurs when the strongest competitor falls below T_O; a procedural rule in Stage 4, not an equation.", "page": "19, 55"},
+    {"name": "suppression and recovery", "what_it_does": "Suppression is set to 1 when an item is recalled and recovers at rate R_S per response (B6).", "page": 55},
+    {"name": "grouping markers", "what_it_does": "A second pair of start and end markers codes position within the group and the group's position in the list (B1, B2).", "page": 53},
+    {"name": "general-context drift", "what_it_does": "General context of all tokens is multiplied by E_C per episode (B7).", "page": 56},
+    {"name": "phonological activation decay", "what_it_does": "Phonological activation of items decays exponentially at rate R_P per episode (B8).", "page": 56},
+    {"name": "multiple-trial cue strength", "what_it_does": "Cue strength is the product of positional, grouping and context overlaps (B9); recalled items are re-tokened with the cue's codes.", "page": 56},
+    {"name": "bounded token store", "what_it_does": "The store keeps the last N_T tokens and overwrites the oldest.", "page": 57}
+  ],
+  "equations": {
+    "numbered_count": 12,
+    "state_variables": ["s(i)", "e(i)", "S0", "E0", "S", "E", "N", "overlap o", "suppression r(i)", "competition strength c(i,j)", "G_C", "G_P", "R_S", "R_P", "T_O", "E_C", "A_P", "P_s", "P_D", "N_T"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 25,
+    "not_printed": ["E_I", "E_G", "E0,I", "E0,G"],
+    "table_page": 57
+  },
+  "integration": {
+    "method": "Monte Carlo simulation of recall; discrete over responses and episodes, no integrator",
+    "step": null,
+    "stated_on_page": 14
+  },
+  "simulations": [
+    {"name": "Demonstration 1, repetitions and omissions", "figure": "Figs 4, 5", "shows": "Serial position errors, repetitions and omissions by position, and transposition gradients against Henson et al. (1996); RMSE 4.02% over 36 points; 57% of six-item lists correct at the initial configuration.", "inputs_printed": true},
+    {"name": "Demonstration 2, list length", "figure": "Figs 6, 7", "shows": "Proportion correct for lists of 2 to 10 items against Crannell and Parrish (1957), RMSE 3.25% over seven points; error-type shares for lengths 7 to 9, RMSE 1.65%.", "inputs_printed": true},
+    {"name": "Demonstration 3, grouping", "figure": "Fig 8", "shows": "Scalloped serial position curve for nine-item lists grouped in threes, RMSE 13.30% over 18 points; transposition distance gradients, RMSE 3.62% over 16 points.", "inputs_printed": true},
+    {"name": "Demonstration 4, modality and suffix", "figure": "Fig 9", "shows": "Visual, auditory and suffix serial position curves, grouped and ungrouped; RMSE 14.06% over 45 points. The paper calls it only illustrative.", "inputs_printed": true},
+    {"name": "Demonstration 5, intertrial effects", "figure": "Figs 10, 11", "shows": "Intrusion gradients and output protrusions in a multiple-trial version; RMSE 9.02% over 36 points; sweep of C_I from 0 to 36.", "inputs_printed": true},
+    {"name": "Demonstration 6, retention interval and phonological similarity", "figure": "Figs 12, 13", "shows": "Proportion correct against retention distractors C_D, RMSE 6.95% over six points; alternating confusable and nonconfusable lists, RMSE 4.77% over 24 points.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Serial position curve and transposition gradients for six-item lists with phonologically dissimilar letters", "source_cited": "Henson, Norris, Page and Baddeley (1996), Experiment 1"},
+    {"finding": "List-length function for lists of 2 to 10 items", "source_cited": "Crannell and Parrish (1957)"},
+    {"finding": "Error-type shares for list lengths 7 to 9", "source_cited": "Henson (1996), Experiment 2"},
+    {"finding": "Scalloped serial position curves for nine-item lists grouped in threes", "source_cited": "Hitch, Burgess, Towse and Culpin (1996), Experiment 1"},
+    {"finding": "Transposition distances with interpositions at three- and six-apart", "source_cited": "Henson (1996), Experiment 2"},
+    {"finding": "Modality effect and auditory suffix effect in serial position curves", "source_cited": "Frankish (1985), Experiments 1 and 3; Neath, Surprenant and Crowder (1993), Experiment 1"},
+    {"finding": "Intertrial protrusions and intrusion gradients, and the effect of intertrial interval", "source_cited": "Henson (1996), Experiments 3 and 5; Conrad (1960)"},
+    {"finding": "Forgetting over a filled retention interval for seven-digit lists", "source_cited": "Baddeley and Scott (1971)"},
+    {"finding": "Similarity effect for alternating confusable and nonconfusable lists", "source_cited": "Baddeley (1968); Henson, Norris, Page and Baddeley (1996)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The item-identity component of each token is shown in Fig 3 as [X] and defined only verbally; no equation gives its form (p. 13, 54).",
+      "Appendix B refers to Stages 1 to 5, but only four recall stages are described (p. 55).",
+      "B3 is printed with a comma, while the text says the two grouping overlaps are multiplied (p. 23, 30, 54); the page keeps the comma.",
+      "E_I, E_G, E0,I and E0,G are not printed; the demonstration end-marker strengths must be derived from F and S, and E0 and E have values only in the Fig 2 illustration (p. 11, 57).",
+      "The random seed and generator are not printed (p. 14, 52).",
+      "The paper does not say whether an earlier token of the same item is removed when a recalled item is re-tokened (p. 57)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice of random seed and pseudo-random generator.",
+      "The author's resolution of the open points above, which the paper leaves to Henson.",
+      "The Table B1 values, which are complete only with the body text settings for starred cells and the values printed outside the table (p. 55, 57, 58)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Houghton (1990)", "relation": "uses"},
+    {"work": "Hintzman (1986)", "relation": "uses"},
+    {"work": "Page and Norris (in press)", "relation": "uses"},
+    {"work": "Lee and Estes (1981)", "relation": "uses"},
+    {"work": "Baddeley (1986)", "relation": "uses"},
+    {"work": "Hintzman, Block and Summers (1973)", "relation": "compares"},
+    {"work": "Henson (1996)", "relation": "extends"},
+    {"work": "Henson (1997)", "relation": "uses"},
+    {"work": "Henson, Norris, Page and Baddeley (1996)", "relation": "compares"},
+    {"work": "Baddeley (1968)", "relation": "compares"},
+    {"work": "Wickelgren (1965-1969)", "relation": "compares"},
+    {"work": "Lewandowsky and Murdock (1989)", "relation": "compares"},
+    {"work": "Estes (1972)", "relation": "compares"},
+    {"work": "Lee and Estes (1977)", "relation": "compares"},
+    {"work": "Burgess and Hitch (1992)", "relation": "compares"},
+    {"work": "Murdock (1983, 1993, 1995)", "relation": "compares"},
+    {"work": "Nairne (1990)", "relation": "compares"},
+    {"work": "Drewnowski (1980)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "SEM reproduces the complete pattern of transpositions, repetitions and omissions, which other models do not reproduce.", "page": "39, 46-49"},
+    {"claim": "Grouped lists give unequivocal support to positional coding, through interpositions between groups and protrusions between trials.", "page": 9},
+    {"claim": "Within-group and across-boundary transposition effects follow automatically from the positional code.", "page": 25},
+    {"claim": "SEM is the first model to simulate fully the effects of multiple recall trials and the proactive interference they entail.", "page": 39},
+    {"claim": "Primacy exceeds recency because the start marker is stronger than the end marker, with F0 less than 1.", "page": 18}
+  ],
+  "limits_stated": [
+    "The psychological correlates of the start and end markers are not specified, so the marker values are not yet constrained (p. 50).",
+    "The expectancy interpretation of the end marker is harder to uphold when list length is unpredictable (p. 50).",
+    "Marker strength may vary with time rather than position; the temporal dimension is untested (p. 50).",
+    "Long-term learning is left to a second process and is not modelled (p. 43).",
+    "Lexicality, predictability and word-likeness effects are not modelled (p. 42-43).",
+    "The phonological stage is a simplification; syllable structure and onset-only swaps are left out (p. 42).",
+    "The stronger auditory end marker is described as somewhat ad hoc, and the suffix effect depends on the values chosen (p. 29).",
+    "A reasonable fit to serial position curves does not show that a model reproduces the underlying error pattern (p. 19).",
+    "The extensions to irrelevant sound, suppression, spatial, free, probed and backward recall have no simulations (p. 40-49)."
+  ],
+  "open_points": [
+    "Whether B3 is a product or a comma; the page keeps the comma while the text says the overlaps are multiplied (p. 23, 30, 54).",
+    "Whether a fifth recall stage exists, since Appendix B says Stages 1 to 5 (p. 55).",
+    "Threshold equality: 'does not exceed' T_O (p. 19) against c_P less than T_O (p. 55).",
+    "E_I is not printed; derived as F_I times S_I = 0.48, which reproduces the printed suffix value 0.43 (p. 28, 58). Whether that derivation is intended is not stated.",
+    "Whether the (i) in S_{O,I}(i) on p. 53 is intended.",
+    "The phonological noise value is 0.14 in the retention text (p. 35) and 0.10 in the alternating-list text (p. 37); the paper says the changes fitted different data sets (p. 58).",
+    "The source of E_C and C_A is not stated; the text says they were set (p. 30).",
+    "The Demonstration 5 comparison points at C_I = 15 and 25 come from 8-digit lists that the paper says are not directly comparable (p. 33-34).",
+    "The item-identity component [X] has only a verbal definition (p. 13).",
+    "Citation years are printed inconsistently: Henson 1977 in the abstract, 1997 in the body; Lee and Estes 1977, 1978 and 1981 (p. 1, 47-48). Recorded as printed, not resolved.",
+    "The note records that the C_R cell of Table B1 is blank in extracted text and was read as 1 from the page image (p. 57)."
+  ],
+  "lamina": [
+    "kernel: none; the overlap is an exponential of a distance with a square root, and no shunting form appears.",
+    "pathway: the competition terms with Gaussian noise (Eq 3, B4, B5) and the suppression and activation decay terms (B6, B8) are pathway-like terms in form, not shunting pathways.",
+    "layer: none; the paper has no laminar or layer structure.",
+    "cartword: none.",
+    "listparse: serial recall of list items with grouping markers and a list-length function; bears on how a parsed list is held and read out in order.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: the output threshold, suppression after recall and the competition step play a reset-like role in choosing output; the paper has no template match or ART search.",
+    "learning: none; long-term learning is not modelled."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain: B3 comma or product",
+      "Uncertain: threshold equality",
+      "Uncertain: fifth recall stage",
+      "Uncertain: E_I not printed",
+      "Uncertain: B1 (i) in S_{O,I}",
+      "Uncertain: Demonstration 6 noise 0.14 and 0.10",
+      "Uncertain: C_R cell of Table B1 (settled on page)",
+      "Uncertain: figure values read by eye",
+      "Uncertain: 1977 Henson citation",
+      "Uncertain: source of E_C and C_A",
+      "Uncertain: Demonstration 5 comparison points at C_I = 15 and 25",
+      "Uncertain: item-identity component [X]"
+    ]
+  },
+  "verdict_note": "Equations 1 to 3 and B1 to B9 are printed (pp. 10 to 14, 53 to 56), but the random seed and generator are not printed on any page (p. 14, 52) and the item-identity component [X] has only a verbal definition (p. 13, 54), so every Monte Carlo demonstration needs choices from outside the paper."
+}

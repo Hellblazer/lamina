@@ -1,0 +1,102 @@
+{
+  "tumbler": "1.12.491",
+  "title": "Cortical dynamics of three-dimensional figure-ground perception of two-dimensional pictures",
+  "authors": ["Grossberg, S."],
+  "year": 1997,
+  "venue": "Psychological Review, 104(3), 618-658",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": ["facade", "bcs-fcs", "figure-ground", "t-junction", "boundary-ownership", "filling-in", "bipole-cooperation", "boundary-pruning", "stratification", "brighter-square", "amodal-completion", "ors-recognition"],
+  "summary": "Grossberg's 1997 theory paper extends FACADE theory to explain how a flat picture yields a three-dimensional figure-ground percept. It gives verbal, stage-by-stage explanations, with no new equations, of published pictorial percepts: Petter and Kanizsa stratification, the Bregman-Kanizsa figure, White's effect, Egusa's brightness-depth effects, and Kanizsa checkerboard amodal crosses. The central mechanisms are bipole cooperation, end-cuts and boundary ownership at T junctions, filling-in gated by boundaries, and boundary and surface pruning through feedback. The paper argues that a single boundary-completion account cannot explain the Figure 8 cross percepts.",
+  "named_models": ["FACADE theory", "BCS (boundary contour system)", "FCS (feature contour system)", "ORS (object recognition system)", "SOC filter", "SOS model"],
+  "mechanisms": [
+    {"name": "shunting on-center off-surround (ON and OFF LGN cells)", "what_it_does": "Discounts the illuminant in monocular preprocessing; cited to Grossberg (1983) with shunting membrane equations.", "page": null},
+    {"name": "SOC filter (simple, complex, hypercomplex stages)", "what_it_does": "Oriented contrast detection; simple cells of opposite polarity compete, complex cells pool polarity, hypercomplex cells are end-stopped with spatial and orientational competition.", "page": 15},
+    {"name": "end-cuts", "what_it_does": "Boundary segments perpendicular or oblique to line ends, emerging from the hypercomplex stage.", "page": "15-16"},
+    {"name": "bipole cooperation (statistical AND gate) and spatial impenetrability", "what_it_does": "Horizontal bipole cells are excited by horizontal hypercomplex input and inhibited by vertical input; the firing rule is stated in words as two alternative sets of conditions.", "page": 30},
+    {"name": "SOCC loop", "what_it_does": "Bottom-up and top-down loop between bipole and hypercomplex cells; feedback gains from bipoles are stated as larger than feedforward gains, without values.", "page": "15, 19"},
+    {"name": "T-junction end-gap formation and boundary ownership", "what_it_does": "End-gaps form at a T junction when occluder bipole geometry through SOCC feedback outweighs occluded-fragment contrast through feedforward SOC.", "page": 30},
+    {"name": "habituative transmitter gates", "what_it_does": "Multiply complex-to-hypercomplex and bipole-to-hypercomplex signals; predicted to give rapid reset of boundary segmentation when input shuts off or moves.", "page": 15},
+    {"name": "filling-in and double-opponent capture (FCS)", "what_it_does": "Diffuses activity through gap-junction-like coupling, compartmented by BCS boundaries; surface output is ON minus OFF double-opponent activity.", "page": 14},
+    {"name": "binocular matching and size-disparity correlation (Pathways 3)", "what_it_does": "Combines simple-cell outputs binocularly with a size-disparity correlation; larger scales fuse wider disparity ranges.", "page": 13},
+    {"name": "boundary pruning, surface pruning, boundary enrichment", "what_it_does": "Near-to-far inhibition of boundaries (Pathways 7), of surfaces (Pathways 9), and near boundary addition to farther binocular surfaces (Pathways 10).", "page": null},
+    {"name": "FCS-to-BCS and surface-to-boundary feedback", "what_it_does": "Filled-in surfaces return signals to boundaries and FCS, with excitation at the same depth and inhibition at larger depths; strengthens the brighter Kanizsa square boundary and prunes its boundaries at larger depths.", "page": 37},
+    {"name": "ART-style resonance between boundaries or surfaces and ORS categories", "what_it_does": "ORS takes unsummed BCS and monocular FIDO outputs and sends top-down expectations back to BCS and FCS.", "page": null},
+    {"name": "spatial attention interpolation", "what_it_does": "Attention runs through a multiplexed spatial map tied to parietal cortex.", "page": 38}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {"printed_count": 0, "not_printed": ["receptive field sizes", "number of orientations, scales and depth copies", "spatial and orientational competition widths", "feedback gains from bipole to hypercomplex cells", "size-disparity mapping", "habituative transmitter dynamics", "numerical integration method and step size"], "table_page": null},
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Ehrenstein disk brightness", "figure": "Figure 16 (p. 18)", "shows": "LGN response, equilibrium BCS boundaries forming a circle at the disk, and filled-in disk surface. Reprinted from Gove, Grossberg and Mingolla (1995); not run in this paper.", "inputs_printed": false},
+    {"name": "Bregman-Kanizsa figure and line-drawing pop-out walkthroughs", "figure": "Figures 26, 27, 30, 31, 32 (pp. 25 to 37)", "shows": "Schematic processing-stage walkthroughs; the brightness-effect simulation is cited to Gove et al. (1995).", "inputs_printed": false},
+    {"name": "SOCC exchange, end-cut creation, neon spreading, T-junction end-gap formation", "figure": "Figures 17, 22, 23, 24, 25 (pp. 19 to 24)", "shows": "Schematic walkthroughs of the SOC and SOCC stages.", "inputs_printed": false},
+    {"name": "SOS attentive search", "figure": "Figure 33 (p. 38)", "shows": "A schematic block diagram, not a simulation output; the SOS model is cited to Grossberg, Mingolla and Ross (1994).", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Thin structure usually perceived behind thick structure in stratification", "source_cited": "Petter 1956"},
+    {"finding": "Petter stratification bistability and Kanizsa stratification variants", "source_cited": null},
+    {"finding": "Brightness-depth covariation for hemifields", "source_cited": "Egusa 1983"},
+    {"finding": "Brighter Kanizsa squares look nearer", "source_cited": null},
+    {"finding": "Amodal cross percepts behind checkerboard disks, with color differing between occluded regions", "source_cited": "Kanizsa 1979"},
+    {"finding": "White's 1979 assimilation effect and its opaque and transparent percepts; luminance relations", "source_cited": "White 1979; Spehar, Gilchrist and Arend 1995"},
+    {"finding": "Spatial attention search data", "source_cited": "Egeth et al. 1984; Wolfe and Friedman-Hill 1992; Nakayama and Silverman 1986"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["Every model equation is missing: simple, complex and hypercomplex responses, bipole dynamics, feedback gains, filling-in diffusion, double-opponent output, capture, pruning strengths, depth-copy structure, habituative transmitter dynamics and the size-disparity mapping.", "Receptive field sizes, numbers of orientations, scales and depth copies, and competition widths are not given.", "The numerical integration method is not given.", "The bipole firing rule is stated only in words."],
+    "what_a_port_needs_from_elsewhere": ["The mathematical form in Grossberg and McLoughlin (in press), not in this batch.", "Receptive-field structure and V1-to-LGN feedback from Gove, Grossberg and Mingolla (1995) and Grossberg, Mingolla and Williamson (1995).", "Numerical values and line-end firing conditions from Gove et al. (1995) and Grossberg et al. (1995)."]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1993)", "relation": "uses"},
+    {"work": "Grossberg (1994)", "relation": "uses"},
+    {"work": "Grossberg and McLoughlin (in press)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (1983)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985b)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a)", "relation": "uses"},
+    {"work": "Grossberg (1987a)", "relation": "uses"},
+    {"work": "Grossberg (1987b)", "relation": "extends"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross (1994)", "relation": "uses"},
+    {"work": "Francis and Grossberg (1996a, 1996b)", "relation": "uses"},
+    {"work": "Francis, Grossberg and Mingolla (1994)", "relation": "uses"},
+    {"work": "Gove, Grossberg and Mingolla (1995)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg, Mingolla and Williamson (1995)", "relation": "cites-for-equations"},
+    {"work": "Helmholtz (1873)", "relation": "compares"},
+    {"work": "Rock (1993)", "relation": "compares"},
+    {"work": "Wilson, Blake and Halpern (1991)", "relation": "compares"},
+    {"work": "Moulden and Kingdom (1989)", "relation": "compares"},
+    {"work": "White (1981)", "relation": "compares"},
+    {"work": "Zaidi (1990)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and McLoughlin (in press)", "Francis and Grossberg (1996a, 1996b)", "Francis, Grossberg and Mingolla (1994)", "Gove, Grossberg and Mingolla (1995)", "Grossberg, Mingolla and Williamson (1995)"],
+  "key_claims": [
+    {"claim": "One set of mechanisms explains the percepts of Figures 1 to 8, including stratification, the Bregman-Kanizsa figure and White's effect.", "page": 618},
+    {"claim": "Pop-out of an occluder follows from whether geometry or contrast wins the competition at T junctions.", "page": 30},
+    {"claim": "Brighter Kanizsa squares look nearer because surface-to-boundary feedback strengthens the square boundary and prunes its boundaries at larger depths.", "page": 37},
+    {"claim": "Amodal surface awareness is carried by monocular FIDOs feeding the ORS, while only binocular FIDOs, in V4 in the proposed mapping, carry visible surfaces.", "page": null},
+    {"claim": "A single boundary-completion account cannot explain the Figure 8 cross percepts.", "page": null}
+  ],
+  "limits_stated": ["The summaries are heuristic and the mathematics is in other papers (Section 8).", "The cortical mappings are interpretations.", "A full analysis of how V2 and V4 interact with temporal and parietal cortex is beyond scope (Section 23).", "The explanation of why only binocular FIDOs are visible is a working hypothesis without a biochemical basis (Section 23)."],
+  "open_points": ["Whether the monocular FIDOs lie in V2 thin stripes or in V1 blobs; the text gives both.", "Whether the SOCC gains and bipole firing rule match those in Gove et al. (1995) and Grossberg et al. (1995); the text gives no values from them.", "The sign and strength of the habituative transmitter gates, described only qualitatively.", "No figure in the paper reports a run made here."],
+  "lamina": [
+    {"area": "kernel", "how": "The paper names shunting ON and OFF cells and membrane equations for monocular preprocessing, but prints none."},
+    {"area": "pathway", "how": "Habituative transmitter gates and the bipole AND-gate firing rule are qualitative pathway terms; no gains or dynamics are printed."},
+    {"area": "layer", "how": "Stages are named as V1 interblob and blob cells, V2 thin stripes and V4 populations, not as layers 6, 4 or 2/3."},
+    {"area": "fillingin", "how": "Filling-in gated by BCS boundaries with double-opponent capture and monocular and binocular FIDOs; the closest match in the set."},
+    {"area": "match", "how": "ART-style resonance between boundaries or surfaces and ORS categories is named, without equations."},
+    {"area": "laminart", "how": "The BCS and FCS stages are a related laminar cortical circuit, but not the LAMINART model."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "lightness", "how": "Surface brightness as ON minus OFF double-opponent output bears on the brightness account only qualitatively."},
+    {"area": "learning", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit A (Section 9 heading unverified)", "Audit B (points not checked in that pass)", "Codex reconciliation (not checked in this pass: batch membership, Figure 26 arrow typography, SOS outcomes, page-1 and page-43 metadata)"]
+  },
+  "verdict_note": "The paper states no numbered or displayed equations (Equations section; every page pdf 1 to 43 viewed in Audit A, no equation printed), so under the rubric it is a theory paper without model equations and the verdict is not-a-model; kind stays theory-no-equations."
+}

@@ -1,0 +1,257 @@
+{
+ "tumbler": "1.12.259",
+ "title": "ART Neural Networks for Medical Data Analysis and Fast Distributed Learning",
+ "authors": [
+  "Gail A. Carpenter",
+  "Boriana L. Milenova"
+ ],
+ "year": 2000,
+ "venue": "Technical Report CAS/CNS TR-2000-002, Boston University (talk at ANNIMAB-1, Gothenburg, May 2000)",
+ "kind": "theory-no-equations",
+ "verdict_note": "Prints no model equations: dART's rectified-difference weight and atrophy threshold are given only in prose (p. 3), and the NEMC case study prints no variant equations or result values (p. 6), so not-a-model is the iff case.",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "machine-learning-application",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "art",
+  "artmap",
+  "dart",
+  "fuzzy-artmap",
+  "artmap-ic",
+  "nemc-cardiac",
+  "markram-tsodyks",
+  "atrophy-due-to-disuse",
+  "distributed-coding",
+  "match-reset-search",
+  "winner-take-all",
+  "instance-counting"
+ ],
+ "summary": "Carpenter and Milenova (2000) is a technical-report overview of the ART and ARTMAP family and its learning principles. It describes distributed ART (dART), where path weights are rectified differences from adaptive thresholds, and claims that dART's local synaptic computations quantitatively match Markram and Tsodyks's redistribution of synaptic efficacy; the body does not show that match. It then reports ARTMAP applied to a 3,068-patient emergency-department cardiac database, where the authors say ARTMAP generalizes favorably to logistic regression and decision trees, with no numbers printed. The paper prints no equations, figures, tables or model constants.",
+ "named_models": [
+  "ART 1",
+  "ART 2",
+  "fuzzy ART",
+  "ARTMAP",
+  "fuzzy ARTMAP",
+  "ARTMAP-IC",
+  "ART-EMAP",
+  "dART",
+  "dARTMAP"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART matching and resonance",
+   "what_it_does": "An input is compared with a learned expectation from an active code; a match leads to a resonant state that focuses attention and drives learning.",
+   "page": 2
+  },
+  {
+   "name": "Match-reset-search",
+   "what_it_does": "A mismatch starts a parallel memory search; a new code learns the input itself if no code matches.",
+   "page": 2
+  },
+  {
+   "name": "dART dynamic weight",
+   "what_it_does": "Each path weight is replaced by the rectified difference between a coding node's activation and an adaptive threshold. Described in prose only.",
+   "page": 3
+  },
+  {
+   "name": "Adaptive threshold with atrophy due to disuse",
+   "what_it_does": "Thresholds rise monotonically with learning.",
+   "page": 3
+  },
+  {
+   "name": "Tonic and phasic coding components",
+   "what_it_does": "Tonic component rises for all inputs; phasic component grows more selective for the current input. The sign of the apparent change depends on test frequency.",
+   "page": 3
+  },
+  {
+   "name": "Winner-take-all coding",
+   "what_it_does": "Under it, dART reduces to fuzzy ART and dARTMAP to fuzzy ARTMAP.",
+   "page": null
+  },
+  {
+   "name": "Instance counting (ARTMAP-IC)",
+   "what_it_does": "Extension of fuzzy ARTMAP and ART-EMAP for inconsistent cases and instance counting; counterproductive on the NEMC database at a 15.7 percent positive rate.",
+   "page": 6
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 2,
+  "not_printed": [
+   "numerical learning rate",
+   "vigilance",
+   "choice parameter",
+   "threshold schedule",
+   "time constant"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ARTMAP on the NEMC cardiac database compared with logistic regression and decision trees",
+   "figure": null,
+   "shows": "Generalization 'compares favorably' with the two comparison methods; no accuracy, calibration or error values printed.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTMAP-IC on the Cleveland heart disease database",
+   "figure": null,
+   "shows": "Called 'initial simulation results' that 'demonstrated ARTMAP-IC's potential value'; no numbers printed.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Redistribution of synaptic efficacy: adaptation resembles LTP for single-pulse or low-frequency test inputs and can resemble LTD at higher frequencies. The paper claims dART's local synaptic computations quantitatively match this, but the body does not show the match and no data are reproduced.",
+   "source_cited": "Markram and Tsodyks (1996)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equations, activation function or signal function printed for dART or any ART model",
+   "No vigilance, learning-rate, choice or threshold-schedule values",
+   "No match-reset equations",
+   "No layer, cell population, sign or kernel specified for any connection",
+   "No simulation protocol or result values printed"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "dART equations and parameters from Carpenter (1997)",
+   "ARTMAP-IC detail from Carpenter and Markuzon (1998)",
+   "NEMC method from Carpenter, Kopco, Milenova et al. (Statistics in Medicine, cited as 'to appear'; publication status not stated)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1976 and 1980",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987a (ART 1)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987b (ART 2)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter, Grossberg and Rosen 1991 (fuzzy ART)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter, Grossberg, Markuzon et al. 1992 (fuzzy ARTMAP)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Ross 1995 (ART-EMAP)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Markuzon 1998 (ARTMAP-IC)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter 1997 (dART)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter, Kopco, Milenova et al. (Statistics in Medicine, to appear)",
+   "relation": "uses"
+  },
+  {
+   "work": "Markram and Tsodyks 1996",
+   "relation": "compares"
+  },
+  {
+   "work": "Werbos 1974 (back propagation)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter (1997), reference [11] of the paper, for dART"
+ ],
+ "key_claims": [
+  {
+   "claim": "dART's local synaptic computations quantitatively match the Markram and Tsodyks redistribution of synaptic efficacy (stated in the abstract; the body gives only the qualitative LTP/LTD-like behaviour)",
+   "page": 1
+  },
+  {
+   "claim": "ARTMAP methods are useful for medical database analysis",
+   "page": null
+  },
+  {
+   "claim": "ARTMAP's generalization on the NEMC cardiac database compares favorably with logistic regression and decision trees, with no numbers printed",
+   "page": 6
+  },
+  {
+   "claim": "ARTMAP's stable, rule-like prototypes are transparent under winner-take-all coding",
+   "page": 6
+  },
+  {
+   "claim": "Fast learning destabilizes error-based models such as back propagation, restricting most MLPs to off-line use with a slow learning rate; dART permits fast and slow adaptation without catastrophic forgetting",
+   "page": 3
+  }
+ ],
+ "limits_stated": [
+  "Structure visualization and rule extraction are difficult with high input dimensionality and many category nodes",
+  "Low positive prevalence (15.7 percent) made ARTMAP-IC's instance counting counterproductive on the NEMC database",
+  "A crucial test for broad acceptance of data-driven models such as ARTMAP in the medical community would be unraveling the information encoded in their complex structure"
+ ],
+ "open_points": [
+  "Whether the NEMC variant used the probability-estimation extension and the input-impact method in final form; named but not described",
+  "Which variants of the basic network were used for NEMC ('variations ... developed for other applications')",
+  "Size of ARTMAP's favorable comparison with logistic regression and decision trees; given without numbers",
+  "Whether the abstract's quantitative-match claim for dART is backed by a figure or derivation in the cited sources; the body does not show one",
+  "Whether the Statistics in Medicine paper (cited as 'to appear') was published; the text does not say"
+ ],
+ "lamina": [
+  {
+   "area": "pathway",
+   "line": "dART's rectified-difference weight with an adaptive threshold is the closest term to a lamina pathway; given in prose only, so no kernel or sign is available."
+  },
+  {
+   "area": "match",
+   "line": "ART match, resonance and match-reset-search are described in words only; no match or reset equations."
+  },
+  {
+   "area": "learning",
+   "line": "dART threshold atrophy and fast versus slow adaptation are described qualitatively; no learning-law equations or rates."
+  },
+  {
+   "area": "kernel",
+   "line": "none: no shunting rate or signal function is printed."
+  },
+  {
+   "area": "layer",
+   "line": "none: no layer or cell population is specified."
+  },
+  {
+   "area": "laminart",
+   "line": "none: the laminar sentence in section 4 cites no reference and the paper does not model laminar circuits."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict. Audit A and Audit B corrected wording and confirmed the absences (no equations, figures, tables, constants or simulation values); the Codex reconciliation made 3 material corrections and left 1 external reference as cannot-tell.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Claims, predictions, limits"
+  ]
+ }
+}

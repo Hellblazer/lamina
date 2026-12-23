@@ -1,0 +1,388 @@
+{
+  "tumbler": "1.12.356",
+  "title": "Resonant neural dynamics of speech perception",
+  "authors": [
+    "Grossberg, S."
+  ],
+  "year": 2003,
+  "venue": "Technical Report CAS/CNS-TR-02-008, Boston University (report dated September 2002, revised to June 2003)",
+  "kind": "theory-no-equations",
+  "family": [
+    "speech-and-language",
+    "sequence-working-memory",
+    "list-chunking-masking-field",
+    "art-unsupervised"
+  ],
+  "tags": [
+    "art-matching",
+    "resonance",
+    "phonemic-restoration",
+    "silent-interval",
+    "rate-invariance",
+    "masking-field",
+    "list-chunks",
+    "spinet",
+    "folded-feedback",
+    "habituative-gates",
+    "auditory-streaming",
+    "word-superiority"
+  ],
+  "summary": "A review of Grossberg's ART-based account of speech and word recognition. The paper argues that conscious speech and word percepts are resonant states across working memory items and list chunk categories, that perceived silence is a discontinuity in the rate at which a resonance evolves, and that variable speech rate is handled by transient-to-sustained and rate-dependent gain control. It summarizes ARTPHONE, ARTWORD, PHONET, SPINET and ARTSTREAM and the data they address, including phonemic restoration, silent-interval category boundaries, context effects and auditory streaming. It prints no equations, no parameter values and no new simulations. Its figures are schematics, earlier data and model-structure diagrams.",
+  "named_models": [
+    "ARTPHONE",
+    "ARTWORD",
+    "PHONET",
+    "SPINET",
+    "ARTSTREAM"
+  ],
+  "mechanisms": [
+    {
+      "name": "ART matching rule",
+      "what_it_does": "Bottom-up adaptive filters from item cells to list chunks and top-down expectation filters back to item cells form a matching loop.",
+      "page": 4
+    },
+    {
+      "name": "modulatory top-down on-center off-surround",
+      "what_it_does": "Top-down pathway that suppresses unmatched cues.",
+      "page": 6
+    },
+    {
+      "name": "folded feedback",
+      "what_it_does": "Layer 6 of a higher area, through layer 5 apical dendrites and layer 6 of a lower area, feeds a modulatory on-center off-surround on layer 4 (layer 6 to 6 to 4).",
+      "page": 6
+    },
+    {
+      "name": "resonant reset",
+      "what_it_does": "A resonance ends when a later mismatching event resets it.",
+      "page": null
+    },
+    {
+      "name": "habituative collapse",
+      "what_it_does": "A resonance ends when habituative transmitter gates collapse.",
+      "page": null
+    },
+    {
+      "name": "habituative transmitter gates",
+      "what_it_does": "Gates in the bottom-up and top-down pathways.",
+      "page": 13
+    },
+    {
+      "name": "rate-dependent gain control",
+      "what_it_does": "An input-rate average sets a working memory gain that tracks speech rate.",
+      "page": 13
+    },
+    {
+      "name": "transient and sustained channels with asymmetric gain control",
+      "what_it_does": "Parallel transient and sustained auditory channels, with gain control running from transient to sustained working memory (PHONET).",
+      "page": null
+    },
+    {
+      "name": "STORE working memory",
+      "what_it_does": "Items are stored as an evolving spatial pattern in a recurrent on-center off-surround network; total activity is finite and independent of the number of chunks, so some chunks must be eliminated to store new ones.",
+      "page": null
+    },
+    {
+      "name": "LTM Invariance Principle",
+      "what_it_does": "Learning a new chunk does not erase earlier ones.",
+      "page": null
+    },
+    {
+      "name": "masking field",
+      "what_it_does": "Multiple-scale list chunks of variable length, where longer chunks mask shorter ones; a chunk fires only with enough bottom-up evidence.",
+      "page": 19
+    },
+    {
+      "name": "list chunks",
+      "what_it_does": "Chunk categories that code lists up to a finite maximal length; longer lists are coded by more than one chunk.",
+      "page": null
+    },
+    {
+      "name": "multiple-scale self-similar chunks",
+      "what_it_does": "Named in the note's mechanism list; no further description on the pages the note records.",
+      "page": null
+    },
+    {
+      "name": "spectral-pitch resonance",
+      "what_it_does": "Named in the note's mechanism list; the SPINET stages it belongs to are numbered in Figure 8a.",
+      "page": 24
+    },
+    {
+      "name": "harmonic filter",
+      "what_it_does": "Harmonically related spectral components feed a pitch category through an adaptive filter.",
+      "page": null
+    },
+    {
+      "name": "exclusive allocation",
+      "what_it_does": "Named in the note's mechanism list; no further description on the pages the note records.",
+      "page": null
+    },
+    {
+      "name": "Factorization of Order and Rhythm",
+      "what_it_does": "Named in the note's mechanism list; no further description on the pages the note records.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "w",
+      "u",
+      "I",
+      "r",
+      "g"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "all model parameters of ARTPHONE, ARTWORD, PHONET, SPINET and ARTSTREAM (no table and no values printed)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "ARTPHONE on Repp 1980 silent-interval data",
+      "figure": "5 (model structure)",
+      "shows": "Category boundary shift with variable rate. The text says ARTPHONE simulated the Repp 1980 data; the figure is a structure diagram, not output.",
+      "inputs_printed": true
+    },
+    {
+      "name": "ARTWORD on Repp et al. 1978 context effects",
+      "figure": "7(a)",
+      "shows": "Four perceptual regions for silence and fricative context. The text says ARTWORD simulated these data; the simulation output is not printed.",
+      "inputs_printed": true
+    },
+    {
+      "name": "ARTWORD structure (masking field)",
+      "figure": "6",
+      "shows": "Masking field and ARTWORD model structure. No output shown.",
+      "inputs_printed": null
+    },
+    {
+      "name": "PHONET /w/ to /b/ switch and frequency extent",
+      "figure": null,
+      "shows": "Total frequency change influences the /b/-/w/ distinction and rate does not. Named earlier simulations; no figure shows output.",
+      "inputs_printed": null
+    },
+    {
+      "name": "SPINET pitch psychophysics",
+      "figure": "8a (stages)",
+      "shows": "Pitch psychophysics, cited as validation (Cohen, Grossberg and Wyse 1995). No output shown.",
+      "inputs_printed": null
+    },
+    {
+      "name": "ARTSTREAM auditory continuity and gliding frequencies",
+      "figure": "8b (stages)",
+      "shows": "Continuity cases: a tone continues through noise when the noise lies between a tone offset and a returning tone; the tone ends before the noise when the tone does not return; two tones separated by physical silence are heard as two. No output shown.",
+      "inputs_printed": true
+    },
+    {
+      "name": "early-vision and visual-object-recognition simulations",
+      "figure": null,
+      "shows": "Cited without individual results.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Phonemic restoration: a noise followed by 'eel is on the ...' is heard as peel, wheel or heel depending on the final word",
+      "source_cited": "Warren and Sherman 1974; Samuel 1981; Warren 1984"
+    },
+    {
+      "finding": "Silent-interval category boundaries for consonant clusters versus geminates, with anchor-condition skew",
+      "source_cited": "Repp 1980"
+    },
+    {
+      "finding": "Variable-rate category boundary shifts",
+      "source_cited": "Repp 1980 (as simulated by ARTPHONE)"
+    },
+    {
+      "finding": "Context effects of silence and fricative noise ('gray chip' to 'great chip' or 'great ship')",
+      "source_cited": "Repp, Liberman, Eccardt and Pesetsky 1978"
+    },
+    {
+      "finding": "Word length effect, word superiority and length data",
+      "source_cited": "Wheeler 1970; Samuel, van Santen and Johnston 1982, 1983; Miller 1956"
+    },
+    {
+      "finding": "Vowel duration switching /w/ to /b/",
+      "source_cited": "Miller and Liberman 1979"
+    },
+    {
+      "finding": "Frequency-extent effects on the /b/-/w/ distinction",
+      "source_cited": "Schwab, Sawusch and Nusbaum 1981"
+    },
+    {
+      "finding": "Asymmetric vocalic context effects",
+      "source_cited": "Kunisaki and Fujisaki 1977; Mann and Repp 1980"
+    },
+    {
+      "finding": "Auditory continuity illusion and exclusive allocation of harmonics; pitch-based streaming",
+      "source_cited": "Miller and Licklider 1950"
+    },
+    {
+      "finding": "Attentional facilitation (reviewed as support)",
+      "source_cited": "Luck et al. 1997; Roelfsema et al. 1998"
+    },
+    {
+      "finding": "On-center off-surround feedback between cortical and subcortical areas; bat collicular plasticity (reviewed as support)",
+      "source_cited": "Zhang, Suga and Yan 1997; Gao and Suga 1998"
+    },
+    {
+      "finding": "Long-domain context-sensitive percepts (cited as further examples)",
+      "source_cited": "Coleman 2003; Hawkins 2003; Local 2003"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No numbered or displayed equations are printed on any page.",
+      "No parameter table or numeric model values are printed.",
+      "No integration method or step size is printed.",
+      "Figures are schematics, earlier data and model-structure diagrams; none shows simulation output.",
+      "No simulation protocols are printed for the earlier models."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "ARTPHONE equations and parameters: Grossberg, Boardman and Cohen 1997",
+      "ARTWORD equations and parameters: Grossberg and Myers 2000",
+      "PHONET equations and parameters: Boardman et al. 1999",
+      "SPINET equations and parameters: Cohen, Grossberg and Wyse 1995",
+      "Masking field equations: Cohen and Grossberg 1986, 1987"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg and Myers 2000 (ARTWORD)",
+      "relation": "extends"
+    },
+    {
+      "work": "Cohen, Grossberg and Wyse 1995 (SPINET)",
+      "relation": "extends"
+    },
+    {
+      "work": "Boardman et al. 1999 (PHONET)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1978a, 1978b; Bradski, Carpenter and Grossberg 1992, 1994 (working memory designs)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1978a, 1986; Cohen and Grossberg 1986, 1987 (masking fields)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1999a; Raizada and Grossberg 2001 (laminar circuit work)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1999b, 1999c (ARTSTREAM streaming work)",
+      "relation": "uses"
+    },
+    {
+      "work": "McClelland and Rumelhart 1981; Rumelhart and McClelland 1982 (Interactive Activation Model)",
+      "relation": "compares"
+    },
+    {
+      "work": "Fiala et al. 1996; Contreras-Vidal et al. 1997; Grossberg, Roberts, Aguilar and Bullock 1997; Bullock et al. 1998; Cisek et al. 1998 (procedural memory models)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+    "Grossberg and Myers 2000 (ARTWORD)",
+    "Boardman et al. 1999 (PHONET)",
+    "Cohen, Grossberg and Wyse 1995 (SPINET)",
+    "Cohen and Grossberg 1986, 1987 (masking fields)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Conscious speech and word percepts are resonant states across a network of working memory items and list chunk categories.",
+      "page": null
+    },
+    {
+      "claim": "Apparent silence is a discontinuity in the rate at which a resonance evolves.",
+      "page": null
+    },
+    {
+      "claim": "Future sounds can change the percept of past sounds through resonance transfer within the masking field and habituation (Section 8).",
+      "page": null
+    },
+    {
+      "claim": "Rate-invariant representations come from transient-to-sustained gain control and a rate-dependent gain (Section 9).",
+      "page": null
+    },
+    {
+      "claim": "Auditory streaming and phonetic processing are distinct but use the same resonant dynamics (Section 11).",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "Integrating the several auditory levels into one architecture 'remains an open problem' (Section 11).",
+    "Coordinating What and Where processing in auditory perception is 'another open problem' (Section 12).",
+    "ART mechanisms are not claimed to occur in all brain processes (Section 12).",
+    "A full discussion of the prosodic difference between 'my' as a word and 'my' as a syllable is beyond the scope of the review (Section 7)."
+  ],
+  "open_points": [
+    "Figure 6 prints one diagram without (a) or (b) labels, though the caption names two panels (page 19).",
+    "Figure 7 prints only panel (a); the caption refers to panel (a) only (page 21).",
+    "The simulation outputs behind the claim that ARTWORD quantitatively simulates the Repp et al. (1978) data are not printed on any page.",
+    "The 'Top-Down' label on page 4 was not viewed; the note leaves its wording as written.",
+    "The catalog year is 2003; the text gives a September 2002 report date with revisions to June 2003.",
+    "Page-view record conflict: the note's 28 page_view lines conflict with verify2's record of 2 pages viewed and 8 listed. Unresolved.",
+    "The Parameters paragraph says the only numbers are data values; the note records that 'only' is a scope word the paper does not use, and left it unchanged."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "On-center off-surround and resonance are described in words only; no kernel equation is printed."
+    },
+    {
+      "area": "pathway",
+      "how": "Habituative transmitter gates in bottom-up and top-down pathways and a rate-dependent gain from an input-rate average (Figure 5, page 13); no equations or values."
+    },
+    {
+      "area": "layer",
+      "how": "Folded feedback from layer 6 through layer 5 apical dendrites to a modulatory on-center off-surround on layer 4 (Figure 2b, page 6). Layer 2/3 is not discussed."
+    },
+    {
+      "area": "cartword",
+      "how": "The masking field and ARTWORD structure of Figure 6 are related to the cartword masking field, but the note gives no equations to compare."
+    },
+    {
+      "area": "listparse",
+      "how": "Multiple-scale list chunks, masking of shorter chunks by longer ones, and the STORE working memory postulates (Sections 6 and 7)."
+    },
+    {
+      "area": "laminart",
+      "how": "Figure 2b folded feedback is drawn from the laminar work of Grossberg 1999a and Raizada and Grossberg 2001; no equations printed."
+    },
+    {
+      "area": "match",
+      "how": "ART matching loop of bottom-up LTM filters and top-down expectation filters (Figure 1, page 4), with resonant reset and habituative collapse as the ways a resonance ends."
+    },
+    {
+      "area": "learning",
+      "how": "The LTM Invariance Principle (Section 6), and the statement that What and Where learning laws are often complementary (Section 12). No learning law equations printed."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Audit B (equation or value doubts)",
+      "Page views (conflict between page_view and verify2 records)"
+    ]
+  },
+  "verdict_note": "The paper proposes resonant mechanisms (ART matching, folded feedback, resonant reset, habituative collapse) and prints no numbered or displayed equations on any page (note Equations section, pages 1 to 28), so the kind is theory-no-equations and the port verdict is not-a-model."
+}

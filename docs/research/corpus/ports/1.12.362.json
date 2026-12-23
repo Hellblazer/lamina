@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.362",
+  "headline": "ART-EMAP with multiple views at decision criterion DC = 2.0 on the circle-in-the-square benchmark, 100% noise-free accuracy against 93.1% for fuzzy ARTMAP (Fig. 6c, Stage 2)",
+  "headline_page": "20",
+  "one_line": "ART-EMAP is fuzzy ARTMAP with a decision criterion that asks for more views; with multiple views the circle benchmark reaches 100% noise-free, against 93.1%.",
+  "equations_complete": false,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 10,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 7,
+  "items": [
+    {
+      "item": "choice parameter alpha (eqs 2 and 18); the page prints only alpha > 0",
+      "class": "constant",
+      "page": "10",
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed on any page; the paper names no source for its value."
+    },
+    {
+      "item": "ART_a baseline vigilance rho_a for the circle simulations (eqs 14 and 15)",
+      "class": "constant",
+      "page": "13",
+      "status": "no_source",
+      "source": "",
+      "where": "0.9 is printed for the 3-D runs only (p. 34); no circle value on any page."
+    },
+    {
+      "item": "ART_b vigilance rho_b (vigilance in eqs 7 to 10)",
+      "class": "constant",
+      "page": "11",
+      "status": "no_source",
+      "source": "",
+      "where": "Page 10 gives only rho in [0, 1]; no value on any page."
+    },
+    {
+      "item": "map field vigilance rho_ab (eqs 13 and 16)",
+      "class": "constant",
+      "page": "13",
+      "status": "no_source",
+      "source": "",
+      "where": "Range 0 <= rho_ab <= 1 (p. 13); no value on any page."
+    },
+    {
+      "item": "match-tracking increment above the current match (ART_a vigilance raised past the match ratio)",
+      "class": "constant",
+      "page": "12",
+      "status": "named_source_not_held",
+      "source": "Carpenter, Grossberg and Reynolds (1991), ARTMAP; held as 1.12.315",
+      "where": "Note 1.12.315 says the increment is not given numerically (pp. 13, 18, 23); the paper says only 'slightly larger than' the current match."
+    },
+    {
+      "item": "class-side field sizes M_b and N_b (category capacity on ART_b)",
+      "class": "constant",
+      "page": "13",
+      "status": "no_source",
+      "source": "",
+      "where": "Field sizes are not printed in the note's record of the paper; no source named."
+    },
+    {
+      "item": "supervised learning law for the map field and EMAP weights w_jk^ab (only the initial value 1 is printed, eq 17)",
+      "class": "function-or-kernel",
+      "page": "13",
+      "status": "named_source_not_held",
+      "source": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992), fuzzy ARTMAP, base system; held as 1.12.254",
+      "where": "Note 1.12.254 says the map field learning law is not printed on any page (all seven pages viewed)."
+    },
+    {
+      "item": "sampling distribution of the circle-in-the-square points (100 training, 11,000 test)",
+      "class": "input",
+      "page": "5",
+      "status": "named_source_not_held",
+      "source": "Wilensky (1990), benchmark ref. 4; not in the collection (no entry in titles.tsv or aliases.tsv)",
+      "where": "Paper cites the benchmark to Wilensky (ref. 4) and prints no sampling rule; the note records none."
+    },
+    {
+      "item": "rule that turns one circle point into several views or samples for Stage 2 (multiple views)",
+      "class": "input",
+      "page": "23",
+      "status": "no_source",
+      "source": "",
+      "where": "Fig. 9 is a schematic of multiple views and samples (p. 23); the note records no generation rule for the circle."
+    },
+    {
+      "item": "maximum number of views per decision if the DC is never met (stopping rule of the view loop)",
+      "class": "numerical-procedure",
+      "page": "19",
+      "status": "no_source",
+      "source": "",
+      "where": "Eq. 24 (p. 19) gives the DC test only; the note records that no numerical procedure is printed on any page (all 40 viewed)."
+    }
+  ]
+}

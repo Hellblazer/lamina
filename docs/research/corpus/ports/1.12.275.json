@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.275",
+  "headline": "Figure 8 (p. 9): the complement-coded Fuzzy ART run on random two-dimensional inputs settles into eight stable rectangles covering the unit square.",
+  "headline_page": "p. 9",
+  "equations_complete": true,
+  "state_variables": 3,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "quantitative_target": true,
+  "one_line": "Fuzzy ART categorizes analog inputs; its headline run on random 2-D inputs with complement coding settles into eight stable rectangles.",
+  "items": [
+    {
+      "item": "Choice parameter alpha for the Figure 8 run (printed only as approximately 0 in the caption; the value used is not printed)",
+      "class": "constant",
+      "page": "p. 9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of category nodes N (the paper says N is arbitrary and prints no value)",
+      "class": "constant",
+      "page": "p. 5",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Random seed for the input sequence a(t) of Figure 8",
+      "class": "input",
+      "page": "p. 9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Sampling law of the random inputs (the text says only drawn at random from the unit square)",
+      "class": "input",
+      "page": "p. 9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of presentations (run length) of the Figure 8 run; no total is printed",
+      "class": "numerical-procedure",
+      "page": "p. 9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stopping rule for the Figure 8 run",
+      "class": "numerical-procedure",
+      "page": "p. 9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Rule for when every committed category resets and no uncommitted node is left (the introduction states a rule for ART generally; the Fuzzy ART algorithm gives none)",
+      "class": "numerical-procedure",
+      "page": "p. 3",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

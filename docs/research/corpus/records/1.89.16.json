@@ -1,0 +1,342 @@
+{
+ "tumbler": "1.89.16",
+ "title": "Learning from noisy information in FasArt and FasBack neuro-fuzzy systems",
+ "authors": [
+  "Cano Izquierdo, J. M.",
+  "Dimitriadis, Y. A.",
+  "Gómez Sánchez, E.",
+  "López Coronado, J."
+ ],
+ "year": 2001,
+ "venue": "Neural Networks 14 (2001) 407–425",
+ "kind": "model",
+ "family": [
+  "artmap-supervised",
+  "learning-laws"
+ ],
+ "tags": [
+  "fasart",
+  "fasback",
+  "fuzzy-artmap",
+  "probart",
+  "fuzzy-art",
+  "triangular-membership",
+  "prediction-error-gradient",
+  "category-proliferation",
+  "noisy-learning",
+  "function-approximation",
+  "inter-art-map",
+  "complement-coding"
+ ],
+ "summary": "The paper proposes FasArt and FasBack, two neuro-fuzzy function identifiers built on the Fuzzy ARTMAP layout. FasArt makes each unit's activation a product of triangular membership functions, so the authors read it as a fuzzy logic system with product inference and centre-average defuzzification. FasBack adds a gradient cycle on the prediction error that tunes the output centres, the inter-ART weights and the input centres. On a noisy sinusoid and on the Marriott and Harrison benchmark, with and without output noise, the authors report lower error than Fuzzy ARTMAP and PROBART and fewer categories than Fuzzy ARTMAP. They use more categories than PROBART with noisy patterns. They argue that both models learn from noisy data without loss of precision, and that Fuzzy ARTMAP overlearns noise.",
+ "named_models": [
+  "FasArt",
+  "FasBack",
+  "Fuzzy ART",
+  "Fuzzy ARTMAP",
+  "PROBART"
+ ],
+ "mechanisms": [
+  {
+   "name": "complement coding",
+   "what_it_does": "Forms the input I = (a, a^c) with a^c_i = 1 - a_i.",
+   "page": 4
+  },
+  {
+   "name": "Fuzzy ART choice and vigilance reset",
+   "what_it_does": "Scores units by the choice activation and resets a winner whose match is below vigilance rho.",
+   "page": 4
+  },
+  {
+   "name": "inter-ART reset",
+   "what_it_does": "Resets a category whose inter-ART activation falls below rho_ab times the output-side activity (eq. 7, kept from Fuzzy ARTMAP).",
+   "page": 4
+  },
+  {
+   "name": "match tracking",
+   "what_it_does": "Raises the ART a vigilance after an inter-ART mismatch (eq. 8, kept from Fuzzy ARTMAP).",
+   "page": 5
+  },
+  {
+   "name": "triangular membership as unit activation",
+   "what_it_does": "Each unit's activation is the product over features of a triangular membership function with apex c_ji and shape parameters w_ji, w^c_ji and gamma (eqs. 9 and 10).",
+   "page": 5
+  },
+  {
+   "name": "product t-norm inference",
+   "what_it_does": "Uses the algebraic product as the t-norm so the activation is differentiable.",
+   "page": 5
+  },
+  {
+   "name": "winner-take-all category choice",
+   "what_it_does": "Selects the unit of maximal activation as winner (training step 3a).",
+   "page": 7
+  },
+  {
+   "name": "fast learning for new units",
+   "what_it_does": "Sets beta = 1 for a newly committed unit; the inter-ART map is set to w^ab_JK = 1 and zero elsewhere.",
+   "page": 7
+  },
+  {
+   "name": "centre-average defuzzification",
+   "what_it_does": "Output is the ratio of sums of F2b centres weighted by inter-ART weights and unit activations (eq. 12).",
+   "page": 6
+  },
+  {
+   "name": "prediction-error gradient learning",
+   "what_it_does": "Gradient steps on the squared output error in the output centres, inter-ART weights and input centres (eqs. 13 to 22).",
+   "page": 8
+  },
+  {
+   "name": "PROBART frequency-counting inter-ART map",
+   "what_it_does": "Compared model: the inter-ART activation sums instead of intersecting, the map is a frequency count, and there is no inter-ART reset (eqs. 23 to 25).",
+   "page": 11
+  }
+ ],
+ "equations": {
+  "numbered_count": 30,
+  "state_variables": [
+   "W_j (Fuzzy ART prototype)",
+   "C_j (centre vector, components c_ji)",
+   "w_ji and w^c_ji (triangular shape parameters)",
+   "w^ab_jk (inter-ART weights)",
+   "c^b_km (output centres)",
+   "c^a_in (input centres)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 21,
+  "not_printed": [
+   "alpha for FasArt (not used in FasArt)",
+   "rho_ab for FasArt",
+   "beta^c for the experiments",
+   "initial values of w_ji, w^c_ji and c_ji for a newly committed unit",
+   "stopping rule",
+   "number of training passes",
+   "presentation order",
+   "tie-breaking rule"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "Gradient descent on the squared prediction error (eq. 15), applied as a discrete update once per presented pattern. The paper names no integrator.",
+  "step": "Learning rate epsilon with 0 <= epsilon <= 1; epsilon = 0.4 for FasBack in both experiments.",
+  "stated_on_page": 8
+ },
+ "simulations": [
+  {
+   "name": "noisy sinusoid",
+   "figure": "Figs. 4 and 5; Table 2 (pp. 10 to 11)",
+   "shows": "FasArt and FasBack fit 0.45(1 + sin 2 pi x) with uniform noise in [-0.1, 0.1]; with noise FasArt has 11 rules and RMSE 0.0455, FasBack 11 rules and RMSE 0.0158.",
+   "inputs_printed": true
+  },
+  {
+   "name": "benchmark without noise",
+   "figure": "Figs. 6 and 7; Table 3 (pp. 12 to 14)",
+   "shows": "RMSE and MAXE of Fuzzy ARTMAP (312 nodes in F2a, RMSE 0.0074), PROBART (0.0169), FasArt (0.0066) and FasBack (0.0035).",
+   "inputs_printed": true
+  },
+  {
+   "name": "benchmark with noise",
+   "figure": "Figs. 8 and 9; Table 4 (p. 15)",
+   "shows": "Errors on the learning set, on noise-free targets at the learning inputs, and on the test set. Fuzzy ARTMAP test RMS rises to 0.0302 from 0.0074 without noise; FasBack 284 categories and test RMS 0.0078.",
+   "inputs_printed": true
+  },
+  {
+   "name": "larger run, 10,000 patterns",
+   "figure": "Table 5 (p. 16)",
+   "shows": "PROBART with 10,000 patterns and rho 0.998, quoted from Marriott and Harrison (1995); the text says FasBack reaches the same error indices with far fewer categories.",
+   "inputs_printed": true
+  },
+  {
+   "name": "FasBack at lower vigilance",
+   "figure": "Table 6 (p. 16)",
+   "shows": "FasBack on 1000 noisy patterns with 88 F2a and 15 F2b units and test RMS 0.0098; the paper gives no explanation for the lower counts.",
+   "inputs_printed": true
+  },
+  {
+   "name": "kernel regression baseline",
+   "figure": "text only (p. 15)",
+   "shows": "Quartic-kernel regression as a statistical reference; the paper says its noisy-data errors are comparable to FasArt and FasBack.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Fuzzy ARTMAP's test error rises under output noise (0.0074 to 0.0302), which the paper reads as overlearning from category proliferation.",
+   "source_cited": "Marriott and Harrison (1995) setting, Tables 3 and 4 (pp. 12 to 14); bound in eqs. 28 to 30 (pp. 13 to 14)"
+  },
+  {
+   "finding": "PROBART's error on the noisy benchmark is higher than FasArt's and FasBack's (Table 4).",
+   "source_cited": "Marriott and Harrison (1995) for the PROBART values (p. 15)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Initial values of w_ji, w^c_ji and c_ji for a new unit are not printed on any page.",
+   "beta^c for the experiments is not printed.",
+   "Stopping rule, number of passes, presentation order and tie-breaking are not printed.",
+   "Eq. (10) prints e_ji in its first branch (p. 6) and Table 7 prints c_ji (p. 17); the paper does not say which is meant.",
+   "The text (p. 6) says a larger gamma widens the support, but eq. (10) as printed narrows it.",
+   "Eq. (22) second-branch baseline 2 is read as a square by analogy; the paper does not print it as an exponent."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The initial values of a new unit, the beta^c value and the stopping rule, which the note says are on no page; the note names no source that supplies them."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter, Grossberg and Rosen (1991c, d)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds (1991e)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Tan (1993, 1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wang (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Jang (1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Castro (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cano, Dimitriadis, Arauzo and Coronado (1996a)",
+   "relation": "extends"
+  },
+  {
+   "work": "Sainz, Dimitriadis, Cano, Gómez and Parrado (2000)",
+   "relation": "extends"
+  },
+  {
+   "work": "Cano, Dimitriadis and Coronado (1997)",
+   "relation": "extends"
+  },
+  {
+   "work": "Marriott and Harrison (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Marriott and Harrison (1995)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Srinivasa (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Williamson (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter, Milenova and Noeske (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter and Ross (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rubin (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Bickel and Rosenblatt (1973)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter et al. (1991, Fuzzy ART; 1992, Fuzzy ARTMAP): the paper keeps the ART choice, reset and match rules and inter-ART reset from these (eqs. 2 to 8, pp. 4 to 5).",
+  "Marriott and Harrison (1995): source of the Fuzzy ARTMAP and PROBART parameters and results (p. 12; Tables 3 to 5)."
+ ],
+ "key_claims": [
+  {
+   "claim": "FasArt is equivalent to a fuzzy logic system with single-point fuzzification, product inference and centre-average defuzzification, so Castro's approximation theorem applies and FasArt can approximate any continuous function on a compact set.",
+   "page": 6
+  },
+  {
+   "claim": "FasBack keeps FasArt's performance with lower network complexity.",
+   "page": 8
+  },
+  {
+   "claim": "FasArt and FasBack have lower error than PROBART with equivalent network complexity on the noise-free benchmark.",
+   "page": "12 to 13"
+  },
+  {
+   "claim": "Both models learn from noisy data without meaningful loss of precision or increase of network complexity, compared with clean data.",
+   "page": 18
+  },
+  {
+   "claim": "Fuzzy ARTMAP's error rises under noise because of overlearning and category proliferation.",
+   "page": "13 to 14"
+  }
+ ],
+ "limits_stated": [
+  "Noise was not explicitly taken into account in the design of either model, so the noise robustness is an observation (p. 11).",
+  "FasArt's parameters were tuned by experience to give a result similar to the other models on one index, so the comparison is fair on the other index (section 3). The paper does not say whether any data were used in that tuning.",
+  "FasBack's error formulas are undefined when every unit has zero activation (remark 2, p. 9).",
+  "The extra parameters in the FasBack vector add degrees of freedom and computational cost (p. 9).",
+  "The paper says the models 'have not been specifically designed to cope with this particular problem' (p. 18)."
+ ],
+ "open_points": [
+  "Eq. (10): the first-branch denominator prints e_ji (p. 6) and Table 7 prints c_ji (p. 17). The paper does not say which is intended.",
+  "Eq. (10) against the text on p. 6: with gamma as printed, the support narrows as gamma grows, while the text says an increase widens it. Fig. 3 labels the right dashed point 1 - w^c - 1/gamma where eqs. (10) and (22) give + 1/gamma.",
+  "Eq. (12): c_km is defined only as 'the point where eta^b_R1 is maximum in dimension m' (p. 6).",
+  "Eq. (19): the lower limit of the l sum is not printed (p. 8). The sign of eq. (21) is + against - in eq. (19); the derivation was not checked.",
+  "Eq. (22): the second-branch baseline 2 is printed on the baseline (p. 9) and read as squared by analogy.",
+  "Theorem 1: the role of the I(a, 0) = 0 condition in the proof is not shown on the pages.",
+  "Table 6: the 88 and 15 category counts have no printed explanation beyond the standard FasBack settings.",
+  "FasArt rho_ab is not printed on any page; the rho_ab = 1 remark on p. 18 concerns Fuzzy ARTMAP.",
+  "Bickel and Rosenblatt are dated 1973 in the body on p. 10 and 1995 on p. 15; the reference list gives 1973."
+ ],
+ "lamina": [
+  {
+   "area": "match",
+   "how": "Eqs. 2 to 8 are the Fuzzy ART choice, vigilance reset, match tracking and inter-ART reset, carried over from Fuzzy ARTMAP (pp. 4 to 5). This is the ART search and reset, so the paper bears on it directly."
+  },
+  {
+   "area": "learning",
+   "how": "The fast-learning rule for new units (beta = 1, p. 7) and the inter-ART map set by W^ab = X^ab (p. 5) are ART-style instar-type learning laws; the paper names no outstar."
+  },
+  {
+   "area": "pathway",
+   "how": "The centre learning rule (eq. 11) and the gradient laws for centres and inter-ART weights (eqs. 13 to 22) are term-level learning laws, but of an engineering gradient kind."
+  },
+  {
+   "area": "kernel",
+   "how": "The triangular membership (eqs. 9 and 10) is a unit activation, not a shunting rate or a signal function from the Grossberg kit; the paper has no shunting term."
+  },
+  {
+   "area": "none",
+   "how": "The paper has no laminar layers, no cartword, listparse, kg14, laminart, lightness or filling-in content, and no shunting on-centre off-surround, habituative gate, masking field or STORE; the note lists none of these."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single overall verdict. It records Audit A (text layer plus all 19 page images, with change counts), Audit B (prose pass over 135 sentences, 21 corrected) and two Codex reconciliation passes. The second pass corrected an eq. (10) reading that the first pass had marked as matching.",
+  "sections_flagged_uncertain": [
+   "Equations: eq. (10) e_ji vs c_ji, eq. (12) c_km definition, eq. (19) sum limit, eq. (22) baseline 2",
+   "Architecture: gamma direction (p. 6 text vs eq. 10) and the Fig. 3 label",
+   "Parameters: beta^c, initial values of new units, stopping rule",
+   "Uncertain section",
+   "Port assessment",
+   "Index quality: text-layer damage and the 1973/1995 date conflict",
+   "Relations: the school assignment as carpenter-art is a judgment"
+  ]
+ },
+ "verdict_note": "FasArt and FasBack are printed in full (eqs. 1 to 22), but beta^c for the experiments, the initial values of a new unit, and the stopping rule, pass count, presentation order and tie-break are on no page (p. 7 and the Parameters section, all pages viewed), so every reported run needs a choice from outside the paper."
+}

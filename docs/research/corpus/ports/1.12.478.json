@@ -1,0 +1,55 @@
+{
+ "tumbler": "1.12.478",
+ "headline": "Optimal model X_H with fixed parameters sigma_alpha = 0.25, sigma_beta = 0.57, mu = -1, v = 0.5, fitted by grid search and scored by excess correlation R_XH = 0.719 against human 2-AFC decisions for 42 ensembles (PDF p. 9).",
+ "headline_page": "9",
+ "equations_complete": true,
+ "missing_total": 4,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 3,
+ "state_variables": 3,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 0,
+ "missing_initial_conditions": 0,
+ "missing_inputs": 3,
+ "missing_numerical_procedure": 0,
+ "quantitative_target": true,
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 22,
+ "one_line": "The headline is the optimal-model grid search scored by excess correlation (R = 0.719, p. 9), not the Fig. 4B scatter the old result cited. Its build needs the human per-stimulus decisions and the background-placement procedure, neither printed; the sigma units are not printed either.",
+ "items": [
+  {
+   "item": "Units of the fitted alignment and curvature scales sigma_alpha = 0.25 and sigma_beta = 0.57 (degrees, radians or unitless)",
+   "class": "constant",
+   "page": "9 (fitted values); 14 (eq. 10-12)",
+   "status": "no_source",
+   "source": "",
+   "where": "Geisler et al. (2001), held as 1.12.569, is cited on p. 9 only for a rescaling by 2 to 2.5; it does not state the units. The axes of Figs 6 and 7 run to about 45 while the fitted value is 0.25, so the page does not fix the unit."
+  },
+  {
+   "item": "Procedure that places background edges by Brownian-motion relaxation: step rule, tolerance and stopping rule",
+   "class": "input",
+   "page": "14",
+   "status": "named_source_not_held",
+   "source": "Braun (1999)",
+   "where": "Not in titles.tsv or aliases.tsv"
+  },
+  {
+   "item": "Edge sampling that places contour and background edge elements for a generated stimulus, including the eccentricity assigned to each edge",
+   "class": "input",
+   "page": "14",
+   "status": "no_source",
+   "source": "",
+   "where": "Printed in words only (p. 14); the sampling rule for placing contour positions is not given as a procedure"
+  },
+  {
+   "item": "Human per-stimulus decisions (s_il for each observer, stimulus and ensemble) that R_X is computed against",
+   "class": "input",
+   "page": "15 (eq. 19 to 23)",
+   "status": "no_source",
+   "source": "",
+   "where": "Only pairwise R_H (Table 1) and aggregate values are printed; raw decisions are not in the paper or the held collection"
+  }
+ ]
+}

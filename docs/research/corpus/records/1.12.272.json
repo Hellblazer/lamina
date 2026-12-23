@@ -1,0 +1,135 @@
+{
+  "tumbler": "1.12.272",
+  "title": "Absolute stability of global pattern formation and parallel memory storage by competitive neural networks",
+  "authors": ["Michael A. Cohen", "Stephen Grossberg"],
+  "year": 1983,
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics, vol. SMC-13, no. 5, pp. 815-826",
+  "kind": "model",
+  "family": ["shunting-network-theory"],
+  "tags": [
+    "competitive-system",
+    "liapunov-function",
+    "absolute-stability",
+    "global-pattern-formation",
+    "shunting-network",
+    "lasalle-invariance",
+    "voting-paradox",
+    "sigmoid-signal",
+    "transmitter-gate",
+    "interneuron-feedback",
+    "sard-theorem"
+  ],
+  "summary": "Cohen and Grossberg prove a global limit theorem for n-dimensional competitive systems dx_i/dt = a_i(x_i)[b_i(x_i) - sum_k c_ik d_k(x_k)] with a symmetric coupling matrix. They build an integral-form Liapunov function V and use the LaSalle principle to show that trajectories approach the largest invariant set. With signal thresholds, Sard's theorem and finiteness results give convergence of every admissible trajectory to an equilibrium under extra conditions. The class covers shunting networks, their interneuron and transmitter-gated forms, and polynomial and sigmoid signals. For sigmoid signals the results are sufficient conditions only, not absolute stability. The paper has no simulations or data and gives no numerical values for its constants.",
+  "named_models": [
+    "competitive system (1)",
+    "shunting neural network (3)",
+    "interneuron and transmitter-gated network (12) to (17)",
+    "generalized network (84)",
+    "May and Leonard three-species voting system (10)",
+    "Volterra-Lotka, Gilpin-Ayala, Hartline-Ratliff and Eigen-Schuster special cases (6) to (9)"
+  ],
+  "mechanisms": [
+    {"name": "shunting feedback", "what_it_does": "Excitatory and inhibitory input and feedback gated by the shunts (B_i - C_i x_i) and (D_i x_i + E_i), equation (3)", "page": 2},
+    {"name": "interneuron feedback", "what_it_does": "Excitatory and inhibitory interneurons w_i and y_i with fast or slow equilibration, equations (12) to (14)", "page": 3},
+    {"name": "transmitter gate", "what_it_does": "Gate z_ik on the excitatory feedback f_ik(w_k), with transmitter law (16), rewriting (17) and steady level (18)", "page": 3},
+    {"name": "Liapunov function", "what_it_does": "Integral-form global Liapunov function V(x) whose derivative is nonpositive on admissible trajectories, equations (21) and (22)", "page": 4},
+    {"name": "LaSalle invariance", "what_it_does": "Places every trajectory in the largest invariant set of E, equation (47)", "page": 6},
+    {"name": "signal threshold decomposition", "what_it_does": "Splits variables into suprathreshold and subthreshold parts at the inhibitory threshold Gamma_i^-, equations (48) to (52)", "page": 7},
+    {"name": "Sard countability", "what_it_does": "Gives countable suprathreshold equilibria for almost all coupling matrices (Corollary 2)", "page": 7},
+    {"name": "sigmoid signal functions", "what_it_does": "Excitatory and inhibitory sigmoid signals with thresholds and integer exponents, equations (66) and (67)", "page": 9},
+    {"name": "finiteness in several complex variables", "what_it_does": "Removes the almost-all qualifier for polynomial and sigmoid signals (Theorems 5 to 8)", "page": 9}
+  ],
+  "equations": {
+    "numbered_count": 81,
+    "state_variables": ["x_i", "y_i", "w_i", "z_ik"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "A_i", "B_i", "C_i", "D_i", "E_i", "F_ik", "I_i", "J_i", "c_ik",
+      "p_i", "q_i", "r_i", "N_i", "M_i", "Gamma_i^-", "delta", "epsilon", "lambda_i"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No numerical value is given for any free constant, so no instance can be run",
+      "No integration scheme or step size is stated",
+      "The paper reports no simulation or figure to check a port against"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the free constants chosen so that inequalities (68) to (71) or (79) to (82) hold for the sigmoid case",
+      "A numerical integration scheme and step size",
+      "A reference figure or result to check the port against"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1978", "relation": "extends"},
+    {"work": "Grossberg 1980", "relation": "extends"},
+    {"work": "Grossberg 1981", "relation": "extends"},
+    {"work": "Grossberg 1968", "relation": "uses"},
+    {"work": "Grossberg 1969", "relation": "uses"},
+    {"work": "Grossberg 1970", "relation": "uses"},
+    {"work": "Grossberg 1972", "relation": "uses"},
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Ellias and Grossberg 1975", "relation": "cites-for-equations"},
+    {"work": "Carpenter 1979", "relation": "cites-for-equations"},
+    {"work": "Carpenter 1981", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1978 (ref. [17])", "relation": "compares"},
+    {"work": "May and Leonard 1975", "relation": "compares"},
+    {"work": "Schuster, Sigmund and Wolff 1979", "relation": "compares"},
+    {"work": "Kilmer 1972", "relation": "compares"},
+    {"work": "Takeuchi, Adachi and Tokumaru 1978", "relation": "compares"},
+    {"work": "Goh and Agnew 1977", "relation": "compares"},
+    {"work": "MacArthur 1970", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1978 (refs. [14], [18]): adaptation-level competitive systems, equation (2)",
+    "Ellias and Grossberg 1975: continuum waves of equations (12) to (14)"
+  ],
+  "key_claims": [
+    {"claim": "Every symmetric competitive system (1) under the stated hypotheses has a global Liapunov function (21), and its trajectories approach the largest invariant set in E (Theorem 1)", "page": 4},
+    {"claim": "Under the conditions of Theorem 3, with no level set of b_i containing an open interval and countably many suprathreshold equilibria, every admissible trajectory converges to an equilibrium point", "page": 8},
+    {"claim": "For almost all coupling matrices C, global pattern formation holds, by Sard's theorem (Corollary 3)", "page": 7},
+    {"claim": "Polynomial and sigmoid signal functions give global pattern formation under the stated constraints (Theorems 6 to 8, Corollaries 4 and 5); the sigmoid results are not absolute stability results", "page": 10},
+    {"claim": "Symmetry of C is important: systems with C arbitrarily close to a symmetric matrix can have almost all trajectories persistently oscillate, as in the voting paradox", "page": null}
+  ],
+  "limits_stated": [
+    "The decision scheme of (1) has not been shown globally consistent by the earlier Liapunov functional method (Section III)",
+    "The approach does not yet handle the cooperative-competitive networks (84); no analyzable global Liapunov function is known for them",
+    "Whether a Liapunov or Liapunov-functional argument covers all physically important cases is left open",
+    "The sigmoid results are sufficient conditions only",
+    "The decomposition argument needs the suprathreshold equilibria to be countable (Theorem 3); Corollary 2 gives this for almost all c_ik, and Section VIII for polynomial and sigmoid signals"
+  ],
+  "open_points": [
+    "lambda_i is a positive constant chosen in the proof of Proposition 2 and is given no value; its appearance in (15) was read from the page image, not the text layer",
+    "Equation (74) has no legible printed label at 200 dpi",
+    "Labels (38), (80) and (81) are not printed; v_i and t_i are unnumbered definitions in their place",
+    "Theorem 8 is stated without proof",
+    "Section IX mentions extensive numerical analysis of the networks (84); the paper does not report those results",
+    "Whether the Gamma superscript in (78) is -1 in the last bracket is resolved at 400 dpi, as printed"
+  ],
+  "lamina": [
+    "kernel: the shunting form of (3), (26) and (27), with the shunts (B_i - C_i x_i) and (D_i x_i + E_i), bears on the shunting rate and signal functions",
+    "pathway: the transmitter gate (16) to (18), the sigmoid signal functions (66) and (67), and the gradient form (23) bear on terms and gated pathways",
+    "none for layer, cartword, listparse, kg14, laminart, lightness, fillingin, match and learning: the body text does not mention layers 6, 4 or 2/3, ART search or reset, instar or outstar learning, or filling-in"
+  ],
+  "note_quality": {
+    "verification_verdict": "No verdict line in the note. Audit A, Audit B, the equation reconciliation and the Codex reconciliation are recorded; the Codex reconciliation made 6 material corrections.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Equation or value doubts (row 15, lambda_i read from the page image only)"
+    ]
+  },
+  "verdict_note": "The paper prints the equations of its own network class (1), (3), (12) to (17) and (84), but no value for any free constant and no simulation, so every instance must have its constants chosen from outside the paper (p. 10, inequalities (68) to (71) and (79) to (82))."
+}

@@ -1,0 +1,28 @@
+{
+  "tumbler": "1.12.456",
+  "headline": "Figure 1 (PDF p. 5): the Kapadia et al. (1998) collinear flanker crossover, read as V1 layer 2/3 output, with net facilitation of a low-contrast target and net suppression of a high-contrast one.",
+  "headline_page": "5",
+  "equations_complete": true,
+  "state_variables": 11,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 5,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "one_line": "Laminar V1/V2 model of collinear binding and attention; its Figure 1 simulation shows collinear flankers facilitating low-contrast targets and suppressing high-contrast ones.",
+  "items": [
+    {"item": "W+ layer 4 inhibitory kernel values (scale and spread; linearly scaled from the self-organized kernel)", "class": "function-or-kernel", "page": "30", "status": "named_source_not_held", "source": "Grossberg and Williamson (2000), tumbler 1.12.458 (1998 report 1.12.459 has the same kernels)", "where": "1.12.458 note, PDF 43 (Figure 14): kernels shown as spatial panels with weight sizes only, no numeric values"},
+    {"item": "W- layer 4 inhibitory-to-inhibitory kernel values (scale and spread)", "class": "function-or-kernel", "page": "30", "status": "named_source_not_held", "source": "Grossberg and Williamson (2000), tumbler 1.12.458 (1998 report 1.12.459 has the same kernels)", "where": "1.12.458 note, PDF 43 (Figure 14): kernels shown as spatial panels only, no numeric values"},
+    {"item": "H V1 layer 2/3 bipole kernel values (scale and spread)", "class": "function-or-kernel", "page": "31", "status": "named_source_not_held", "source": "Grossberg and Williamson (2000), tumbler 1.12.458 (1998 report 1.12.459 has the same kernels)", "where": "1.12.458 note, PDF 43 (Figure 14): kernels shown as spatial panels only, no numeric values; H is learned there, not given as numbers"},
+    {"item": "V2 bipole kernel length (stated only as longer than V1)", "class": "constant", "page": "28", "status": "no_source", "source": "", "where": ""},
+    {"item": "Layer 4 time constant delta_C (eq. 17 uses delta_C; only the layer 6 value 0.25 is printed)", "class": "constant", "page": "27", "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration method and time step for the dynamic layers (LGN v+/v-, layer 2/3 z and s, layer 4 interneuron m)", "class": "numerical-procedure", "page": "23, 27", "status": "no_source", "source": "", "where": ""},
+    {"item": "Initial state of the dynamic layers (LGN, layer 2/3 pyramidal and interneuron, layer 4 interneuron)", "class": "initial-condition", "page": "24, 27, 28", "status": "no_source", "source": "", "where": ""},
+    {"item": "Run length and stopping rule for the dynamic layers", "class": "numerical-procedure", "page": "", "status": "no_source", "source": "", "where": "the note records no run length or stopping rule"}
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "tumbler": "1.89.17",
+  "title": "A neural model of attention",
+  "authors": ["Grossberg"],
+  "year": null,
+  "venue": "Chapter 6 of the book Attention, Reinforcement and Discrimination (book pp. 229-295, per running heads); publisher and date not recorded; the catalog year (2003) conflicts with the file-name year (1975) and the text settles neither",
+  "kind": "model",
+  "family": ["attention-and-search", "shunting-network-theory", "reinforcement-cogem"],
+  "tags": ["embedding-fields", "attentional-system", "arousal-system", "shunting-cell", "signal-threshold", "rebound", "fear-relief", "counterconditioning", "stm-quenching", "expectation-mechanism"],
+  "summary": "A theory chapter from Grossberg's book Attention, Reinforcement and Discrimination. It gives a network of shunting cells with a signal function, and a six-cell circuit with gated transmitter variables and delayed couplings. The appendix states conditions under which fear or relief is produced from that circuit. The paper argues that an attentional system settles on stable responses by focusing on important cues, and that an arousal system overrides that rigidity on unexpected events. It prints no parameter values and no integration method, and its result panels carry no values, so its predictions cannot be read from the note.",
+  "named_models": ["Embedding Fields (theory)", "attentional system", "arousal system"],
+  "mechanisms": [
+    {"name": "Shunting cell network", "what_it_does": "Each cell grows as (B - x_i) times its signal, minus x_i times the sum of the other cells' signals, plus input (eq. 1).", "page": 12},
+    {"name": "Signal threshold", "what_it_does": "Signal is zero at or below threshold Gamma and linear above it; on p. 33 the form is f(w) = max(0, w - Gamma), taken from Grossberg (1974).", "page": "11, 33"},
+    {"name": "Nonrecurrent rebound circuit (fear to relief)", "what_it_does": "Cells v_1 to v_6 with transmitter nodes and gates z_1, z_2 produce a fear-to-relief rebound (Fig. 2).", "page": 9},
+    {"name": "Transmitter gates and delayed coupling", "what_it_does": "z_j decays toward gamma and is depleted by delta f(x_j(t - tau)) z_j; x_3 and x_4 are driven by the gated signal; x_5 and x_6 are coupled with gain kappa and delay sigma. The note does not name these populations by function.", "page": 33},
+    {"name": "Fear and relief thresholds", "what_it_does": "Fear is produced if x_5 > 0 > x_6; relief if x_5 < 0 < x_6 (appendix).", "page": 33},
+    {"name": "Expectation mechanism", "what_it_does": "Pattern weights theta_i and theta~_i sum to 1; the printed condition theta~_i (1 - eta) I > theta_i K, with 0 < eta < 1, is stated for this mechanism.", "page": 28},
+    {"name": "Quenching threshold and arousal on STM", "what_it_does": "Arousal changes the final pattern stored in short-term memory under a quenching threshold (Fig. 7, schematic).", "page": 14},
+    {"name": "Arousal-driven adaptation to unexpected events", "what_it_does": "The arousal system overrides attentional rigidity when an unexpected event occurs, so the network can adapt to new reinforcement (abstract; no mechanism detail on the readable pages).", "page": null},
+    {"name": "Counterconditioning by irrelevant cues", "what_it_does": "Wiring diagram of counterconditioning by irrelevant cues (Fig. 22).", "page": 30}
+  ],
+  "equations": {
+    "numbered_count": 2,
+    "state_variables": ["x_i (i = 1 to n)", "x_1 to x_6", "z_1", "z_2", "theta_i", "theta~_i"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["A", "B", "I_i", "I", "J", "J_1", "J_2", "I_1", "I_2", "alpha", "beta", "gamma", "delta", "epsilon", "xi", "eta", "kappa", "sigma", "tau", "Gamma", "theta_i", "theta~_i", "K", "mu (defined as delta beta)", "upsilon (defined as alpha beta / delta)", "omega (defined as kappa xi gamma / (eta epsilon))"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Nonrecurrent rebound circuit", "figure": "Fig. 2 (p. 9)", "shows": "Wiring diagram of the fear-to-relief rebound circuit; no axes or values", "inputs_printed": false},
+    {"name": "Response against phasic input at three arousal levels", "figure": "Fig. 5 (p. 12)", "shows": "Sigmoid response curves at arousal levels I_1, I_2, I_3; text says response is larger at higher arousal and smaller when overaroused", "inputs_printed": false},
+    {"name": "Total activity limit points", "figure": "Fig. 6 (p. 14)", "shows": "A/(B-W) and g(W) against W with stable limit points marked; no values", "inputs_printed": false},
+    {"name": "Arousal influence on STM pattern", "figure": "Fig. 7 (p. 14)", "shows": "Schematic peaks before and after arousal under a quenching threshold; no values", "inputs_printed": false},
+    {"name": "Dipole organization and arousal sources", "figure": "Fig. 13 (p. 20)", "shows": "Caption only; figure not described beyond its caption", "inputs_printed": null},
+    {"name": "Orienting arousal and position codes", "figure": "Fig. 18 (p. 27)", "shows": "Cells U_i1, U_i2, a normalizer and fanned axons to muscle positions for motor control; no axes", "inputs_printed": false},
+    {"name": "Counterconditioning by irrelevant cues", "figure": "Fig. 22 (p. 30)", "shows": "Wiring diagram of counterconditioning", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Classical and instrumental learning, escape and avoidance, serial learning, and perceptual constancies (hue and brightness)", "source_cited": "earlier Grossberg papers and Grossberg and Pepe (1971), per the abstract; the note says these are covered by that earlier work"},
+    {"finding": "Fear-to-relief rebound (Fig. 2)", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The signal function f is not fixed for the general model; p. 13 gives growth conditions and examples only",
+      "No printed numeric value for any constant, including Gamma",
+      "The delays tau and sigma have no values",
+      "No integration method, step size or stability check is stated on any page"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice of signal function within the p. 13 growth constraints, or the p. 33 threshold form from Grossberg (1974)",
+      "Values for every constant and the delays, which the note does not locate in any cited work",
+      "A numerical method and step size"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1969a,b", "relation": "extends"},
+    {"work": "Grossberg 1970", "relation": "extends"},
+    {"work": "Grossberg 1971a,b", "relation": "extends"},
+    {"work": "Grossberg 1972a-d", "relation": "extends"},
+    {"work": "Grossberg 1973", "relation": "extends"},
+    {"work": "Grossberg 1974", "relation": "extends"},
+    {"work": "Grossberg and Pepe 1971", "relation": "extends"},
+    {"work": "Grossberg 1972c", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1974", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1973", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1970 and 1972a", "relation": "cites-for-equations"},
+    {"work": "Kernell 1965a,b and Rall 1955", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1972c (p. 33 says the system is given 'for definiteness' and refers to it for details; p. 11 cites it for the signal threshold and the addition of I and J at v_1)",
+    "Grossberg 1974 (signal function f(w) = max(0, w - Gamma), p. 33)",
+    "Grossberg 1973 (cited on p. 13 for applications and mathematical properties of the activity system)",
+    "Grossberg 1970 and 1972a (cited on p. 28 for the expectation mechanism)"
+  ],
+  "key_claims": [
+    {"claim": "An attentional system settles toward a stable response to fluctuating cues by focusing on important subclasses of cues, but cannot adapt to unexpected change; an arousal system overrides that rigidity when an unexpected event occurs", "page": null},
+    {"claim": "Animals attend to some cues and ignore others, using relevance criteria learned from experience or built in innately", "page": null},
+    {"claim": "The networks show behaviour more complex than their postulates and generate new predictions (the predictions are not recoverable from the readable text)", "page": null},
+    {"claim": "Fear is produced only when f((I_2 + J_2)/alpha)[1 + mu f(I_1/alpha)] > f(I_2/alpha)[1 + mu f((I_1 + J_1)/alpha)]; relief when the reverse holds", "page": 33},
+    {"claim": "Total activity never exceeds B, and for small initial activity x(t) tends to 0 (Fig. 6a)", "page": 13}
+  ],
+  "limits_stated": [
+    "The only printed restrictions on model constants are 0 < eta < 1 (p. 28) and J > 0 (p. 9)",
+    "The paper has no limitations or open-problems section (the note records this as an absence in the printed pages)"
+  ],
+  "open_points": [
+    "Authors' full names, year and venue are not settled by the text; catalog year and file-name year disagree",
+    "The signal function is not fixed by the pages viewed; only examples and the threshold form are given",
+    "The identity of the z_j and x_3 to x_6 populations as drawn in the figures, and which population each figure depicts",
+    "Every parameter value, the numerical method and step size, the delays, and the predictions named in the abstract",
+    "The printed mu = delta beta (p. 33) is inconsistent with the printed upsilon and the f(w) = w example, which imply mu = delta / beta; the note says to recheck the page at higher resolution before relying on the mu line",
+    "Extracted lines 252, 576 and 754 correspond to no printed equation"
+  ],
+  "verdict_note": "The equations are printed (eq. 1 on p. 12; the cell, network and x_1 to x_6 systems on pp. 13, 15 and 33), but the signal function is left open on p. 13, the p. 33 threshold form has Gamma with no value, no constant has a printed value, and no integration method is stated, so every simulation needs choices from outside the paper.",
+  "lamina": [
+    "kernel: eq. 1 is a shunting cell equation, (B - x_i) times the signal minus x_i times the other cells' signals; the signal function f is the same kind of signal the kernel's signal functions describe",
+    "pathway: the z_j gates are depleted by delta f(x_j(t - tau)) z_j, a gated term with delay; the threshold f(w) = max(0, w - Gamma) is a signal form",
+    "layer: none; the cell populations are not assigned to layers 6, 4 or 2/3",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: none; the arousal system's override of attentional rigidity on unexpected events is described, but no ART search or reset rule is printed",
+    "learning: a learning mechanism is named (Fig. 3) and the expectation condition (eq. 2) is printed on pattern weights; no learning law is written as an equation"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. The note records Audit A and Audit B corrections, an equation reconciliation (26 rows matched, 0 different), and two Codex cross-checks with 0 material corrections in the second pass.",
+    "sections_flagged_uncertain": ["Uncertain (authors, year, venue, signal function, z_j and x_3 to x_6 identity, parameter values, method, delays, predictions)", "Equation reconciliation and page 33 (mu = delta beta versus the printed upsilon and f(w) = w example)", "Index quality (catalog author field 'amyz [ CNS-PC50 ]' is not a name; catalog year 2003)"]
+  }
+}

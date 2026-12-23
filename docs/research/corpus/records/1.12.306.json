@@ -1,0 +1,353 @@
+{
+ "tumbler": "1.12.306",
+ "verdict_note": "Headline simulation is not fully specified on the page; one smaller worked example or closed-form curve is. Yes, on Fig. A1A (p. 16), the simulation that needs no integration and no outside choice: the steady state of A3 and the shift law A4 with A5 (p. 15), the constants B_z 500, C_I 200, C-bar_I 600, B_h 0.05, B_s = B_z/C_I, a_H 6 and b_H 0.1 (Table 1, p. 14), the mean luminance 10^2 and the h values 0 to 0.5 in steps of 0.1 (pp. 15-16) are all printed. Fig. 2B (p. 3) does not qualify because its caption intensities (10^-4, 10^-3, 10^-2, 10^7) disagree with the labels printed on the figure (1, 10^2, 10^4, 10^6).",
+ "title": "A neuromorphic model for achromatic and chromatic surface representation of natural images",
+ "authors": [
+  "Simon Hong",
+  "Stephen Grossberg"
+ ],
+ "year": 2004,
+ "venue": "Neural Networks 17 (2004) 787-808",
+ "kind": "model",
+ "family": [
+  "boundary-surface-vision",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "bhlaw",
+  "anchoring",
+  "lightness",
+  "gap-junction-diffusion",
+  "horizontal-cell-feedback",
+  "automatic-gain-control",
+  "multiscale-contrast",
+  "gray-to-colour",
+  "illuminant-discounting",
+  "ganzfeld-area-effect",
+  "articulation",
+  "insulation"
+ ],
+ "summary": "The paper models how a colour image is mapped to anchored lightness, which relative contrasts alone do not fix. Four stages do this: retinal gain control and horizontal-cell gap-junction adaptation, a three-scale centre-surround contrast stage, an anchoring stage using the Blurred-Highest-Luminance-As-White (BHLAW) rule, and a gray-to-colour step that preserves luminance. The simulations reproduce anchoring effects from Gilchrist et al. 1999 (articulation, configuration, insulation, area effect), illuminant discounting, simultaneous contrast and light adaptation, and compare natural-image output with Retinex. The paper does not model chromatic opponent processing.",
+ "named_models": [
+  "BHLAW anchoring rule"
+ ],
+ "mechanisms": [
+  {
+   "name": "Photoreceptor automatic gain control",
+   "what_it_does": "Sets the outer-segment gain z_ij toward B_z times the local and average input, so the output settles at B_z I_ij over (1 + C_I I_ij + C_I-bar I-bar).",
+   "page": 15
+  },
+  {
+   "name": "Horizontal-cell feedback on the sensitivity curve",
+   "what_it_does": "A sigmoid of the horizontal-cell potential scales the inner-segment sensitivity, giving spatial contrast adaptation.",
+   "page": 15
+  },
+  {
+   "name": "Horizontal-cell gap-junction network",
+   "what_it_does": "Horizontal-cell potentials diffuse to neighbours through gap junctions whose permeability falls as the input difference rises.",
+   "page": 16
+  },
+  {
+   "name": "Multiple-scale on-centre off-surround contrast with luminance channel",
+   "what_it_does": "Small and medium centre-surround networks plus a large-scale luminance signal are pooled with weights 0.2, 0.2, 0.6 and rectified.",
+   "page": 17
+  },
+  {
+   "name": "Anchoring membrane with gain control and white threshold",
+   "what_it_does": "Anchored activity A obeys a membrane equation whose gain psi is lowered by a suppressive signal H once any blurred value reaches the white threshold varpi, without shutting psi off.",
+   "page": 17
+  },
+  {
+   "name": "BHLAW white normalisation",
+   "what_it_does": "A blurred copy of the anchored activity sets the highest blurred luminance to white; a closed-form predicted gain psi' gives the steady state, normalised by varpi (A27 to A31).",
+   "page": 18
+  },
+  {
+   "name": "Luminance-preserving gray-to-colour conversion",
+   "what_it_does": "The colour output keeps the ratio of the retinal signal to luminance; a saturating sigmoid (A37) splits the ratio into colour and luminance parts, and the output luminance equals the normalised anchored lightness.",
+   "page": 19
+  }
+ ],
+ "equations": {
+  "numbered_count": 53,
+  "state_variables": [
+   "z_ij (photoreceptor gain)",
+   "s_ij (outer-segment output)",
+   "h_ij (horizontal-cell potential)",
+   "H_ij (horizontal-cell output)",
+   "X_ij (on-centre off-surround activity)",
+   "A_ij (anchored activity)",
+   "psi (anchoring gain)",
+   "H (suppressive signal)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 35,
+  "not_printed": [
+   "integration method",
+   "step size",
+   "iteration count for the 2D runs",
+   "stopping rule for the anchoring steady state"
+  ],
+  "table_page": 14
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Light adaptation shift",
+   "figure": "Fig. 2B",
+   "shows": "Photoreceptor output against log intensity shifts with ambient luminance, with Weber law over a wide range.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Spatial contrast adaptation",
+   "figure": "Fig. 2C to H",
+   "shows": "Horizontal-cell steady state and model output for a sky-over-dark-trees photograph.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Illuminant discounting",
+   "figure": "Fig. 7",
+   "shows": "Anchored lightness ratio of two equal patches under a gradient: 0.94 after anchoring against 0.67 in the input.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Simultaneous contrast",
+   "figure": "Fig. 8",
+   "shows": "The grey square on the dark background looks lighter, driven by local contrast.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Articulation",
+   "figure": "Fig. 9",
+   "shows": "Anchored lightness steepens as Mondrian patches are added, matching the steepening of Gilchrist et al. 1999 curves.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Configuration",
+   "figure": "Fig. 10",
+   "shows": "Mondrian arrangement gives a wider lightness range than a staircase.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Insulation",
+   "figure": "Fig. 11",
+   "shows": "A white surround widens the lightness range; a black surround may not change it.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Area effect in two-field and divided Ganzfeld",
+   "figure": "Fig. 4D to F; Fig. 12",
+   "shows": "As the non-highest area passes half the field its lightness approaches white and the highest-luminance area goes above white.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Natural colour images",
+   "figure": "Fig. 13",
+   "shows": "Dark regions are recovered while visible light parts are kept; no numerical score is given.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Retinex comparison",
+   "figure": "Fig. 14",
+   "shows": "BHLAW keeps absolute level and wavelength composition; Retinex gives better colour contrast across borders and removes the ambient yellow in row 3.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Diffusion speed of gap-junction filling-in",
+   "figure": "Fig. 15B; Appendix C",
+   "shows": "Iterations to 95 percent fill-in fall as neighbourhood size grows: about 10,000 with nearest-neighbour coupling, about 100 with the model's connectivity.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Whiteboard and light source under BHLAW",
+   "figure": "Fig. 5",
+   "shows": "Whiteboard is middle grey without anchoring and correct with BHLAW; the light source peaks above white.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Colour correction",
+   "figure": "Fig. A3",
+   "shows": "The saturating sigmoid of A37 corrects the red; without it the red is raised linearly.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Shift variants and sensitivity to B_s",
+   "figure": "Fig. A1 and A2",
+   "shows": "Shift curves under four variants of the sensitivity law, and a robust articulation effect when B_s changes by 20 percent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Multiple-scale responses",
+   "figure": "Fig. 3",
+   "shows": "A large bright region is suppressed more completely at medium and large scales; subdivision raises those responses.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Articulation effect: lightness range steepens as patches are added",
+   "source_cited": "Gilchrist et al. 1999"
+  },
+  {
+   "finding": "Configuration effect: Mondrian gives a wider lightness range than a staircase",
+   "source_cited": "Gilchrist et al. 1999"
+  },
+  {
+   "finding": "Insulation effect: white surround widens the lightness range",
+   "source_cited": "Gilchrist et al. 1999"
+  },
+  {
+   "finding": "Area effect in two-field and divided Ganzfeld fields",
+   "source_cited": "Gilchrist et al. 1999"
+  },
+  {
+   "finding": "Light adaptation shift of the sensitivity curve with Weber law over a wide range",
+   "source_cited": "Normann and Perlman 1979; Werblin 1971"
+  },
+  {
+   "finding": "Illuminant discounting of two equal patches under a gradient",
+   "source_cited": null
+  },
+  {
+   "finding": "Simultaneous contrast: grey square on a dark background looks lighter",
+   "source_cited": null
+  },
+  {
+   "finding": "Colour correction of the red in the stimulus of Fig. A3B",
+   "source_cited": "Kimmel et al. 2003"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Integration method, step size and stopping rule for the dynamic runs (A6, A9, A19, A20) are not printed on any page",
+   "Figure curves are images with no extracted values, apart from numbers given in the prose",
+   "The paper gives no fit statistic for the claimed quantitative match to Gilchrist et al. 1999 data"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "An integrator, step size and stopping rule for the dynamic runs, chosen by the port",
+   "Gilchrist et al. 1999 data to check the four anchoring effects against",
+   "Values read from the page images to check the simulated curves"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Hong and Grossberg 2003; Grossberg and Hong (submitted)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gilchrist et al. 1999",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973, 1980",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Todorovic 1988; Cohen and Grossberg 1984",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter and Grossberg 1981",
+   "relation": "uses"
+  },
+  {
+   "work": "Perona and Malik 1990",
+   "relation": "compares"
+  },
+  {
+   "work": "Kamermans et al. 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Mingolla, Ross and Grossberg 1999",
+   "relation": "compares"
+  },
+  {
+   "work": "Rahman, Jobson and Woodell 1996; Rahman, Woodell and Jobson 1997",
+   "relation": "compares"
+  },
+  {
+   "work": "Land and McCann 1971 (Retinex)",
+   "relation": "compares"
+  },
+  {
+   "work": "Koutalos and Yau 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Kimmel et al. 2003",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The four stages together produce anchored lightness from relative contrast, with the BHLAW rule as the new anchoring element; the model adjusts its sensitivity from dim moonlight to dazzling sunlight.",
+   "page": 1
+  },
+  {
+   "claim": "The model accounts for articulation, configuration, insulation and area effects and for illuminant discounting.",
+   "page": 8
+  },
+  {
+   "claim": "The gray-to-colour step preserves luminance: the colour output has the same luminance as the normalised anchored lightness, before output is clipped.",
+   "page": 20
+  },
+  {
+   "claim": "A bright light source of some size is predicted to look self-luminous, with anchored lightness above white.",
+   "page": 6
+  },
+  {
+   "claim": "The model recovers dark regions of natural colour images while keeping visible light parts.",
+   "page": 12
+  }
+ ],
+ "limits_stated": [
+  "The area effect tends to be limited to simple Ganzfeld configurations; Gilchrist et al. (1999) say the rule strictly applies to two-region fields (Section 4.3).",
+  "The model uses only an ON channel with negative values kept, a simplification the authors defend in Section 4.2.",
+  "The model does not process chromatic input through opponent or double-opponent stages (Section 4.4); the colour anchoring question is open.",
+  "The anchoring stage does not use multiple scales (Section 4.3).",
+  "The BHLAW rule is violated when a strong source exceeds white (Section 2.3).",
+  "The contrast calculation leaves shallow cusps at luminance edges (Section 3.3, Fig. 8B).",
+  "The paper calls the model a simplified version of a more biological model that is not part of this article."
+ ],
+ "open_points": [
+  "Integration method, step size and steady-state stopping rule are not printed on any page checked, pages 1 to 20.",
+  "Table 1 varpi (white) is printed as 0.5; the equations write the white symbol in a garbled form, so the link rests on the table image.",
+  "The table row for the hyperpolarization constant carries phi = 8, which A21 also uses for H; the text does not say whether they are one constant.",
+  "The text does not say which steady-state form (A28 to A31 or the dynamic A19) the figures use.",
+  "The text does not say which constants were fitted to the Gilchrist data; the parameter sets are presented as set, and no fit statistic is given.",
+  "Figure values (Figs 2 and 7 to 15) are not in the extracted text; only prose numbers are given, such as 0.94 and 0.67, and the Fig. 15B iteration counts are read from the plot as approximate.",
+  "The indices of the M_ij and A_pq terms in A22, A27, A29 and A31 are not resolved from the text.",
+  "Fig. 2B luminances are 10^-4, 10^-3, 10^-2 and 10^7 (page 3 image); the extraction had lost the exponents."
+ ],
+ "lamina": [
+  "kernel: the shunting on-centre off-surround membrane (A9, with the contrast stage A10 to A16) and the outer-segment gain product (A1 to A3) bear on the shunting rate and the signal functions.",
+  "pathway: the automatic gain control (A2), horizontal-cell gap-junction permeability (A6, A7), the multiple-scale pooling with rectification (A18), the anchoring gain psi (A19, A20) and the white normalisation (A27 to A31) are pathway terms.",
+  "layer: no layer 6, 4 or 2/3 role is used; the model is a retina-to-lightness front end.",
+  "cartword: none.",
+  "listparse: none.",
+  "kg14: none.",
+  "laminart: none; the paper does not use boundaries from LAMINART.",
+  "lightness: this paper is the lightness anchoring model the lightness front end implements in the anchoring and gray-to-colour stages (A19 to A47).",
+  "fillingin: the gap-junction diffusion of horizontal-cell potentials and its iteration counts (Section 4.1, Appendix C, Fig. 15B) bear on filling-in speed, though the paper has no boundary gating.",
+  "match: none; the paper does not use the ART matching rule.",
+  "learning: none; the paper uses no habituative gates or instar learning."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equations (A11, A21, A23, A27, A29 extraction damage)",
+   "Parameters (Table 1 extraction misaligned)"
+  ]
+ }
+}

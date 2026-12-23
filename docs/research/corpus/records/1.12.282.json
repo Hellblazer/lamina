@@ -1,0 +1,209 @@
+{
+ "tumbler": "1.12.282",
+ "title": "Preface (catalog title \"02_Preface\"; book title not printed in the extracted text)",
+ "authors": [
+  "Grossberg, S."
+ ],
+ "year": null,
+ "venue": "Oxford University Press (publisher named in the acknowledgements; no place, series or year printed)",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "deep-learning-or-transformer",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "speech-and-language"
+ ],
+ "tags": [
+  "adaptive-resonance",
+  "resonance",
+  "stability-plasticity",
+  "laminar-computing",
+  "complementary-computing",
+  "hierarchical-resolution-of-uncertainty",
+  "cartword",
+  "list-parse",
+  "3d-laminart",
+  "back-propagation",
+  "p300",
+  "mind-body"
+ ],
+ "summary": "Preface to a first-person book by Grossberg on a theory of mind and brain. It specifies no model, prints no equation and reports no data set. It maps the book's argument: conscious states are resonant states; memory laws, microcircuit modules and modal architectures are offered for perception, speech, cognition and action; laminar cortical designs are proposed for chips; complementary parallel streams resolve each other's weaknesses. It contrasts Adaptive Resonance Theory with back propagation, which needs large labeled data sets and does not solve the stability-plasticity dilemma. It names engineering applications of ART and a 1970s P300 study with Donchin's laboratory. Its only figure is a schematic block diagram of the visual system.",
+ "named_models": [
+  "ART (Adaptive Resonance Theory)",
+  "3D LAMINART",
+  "cARTWORD",
+  "LIST PARSE",
+  "Laminar Computing models",
+  "Complementary Computing",
+  "Deep Learning networks (discussed, not defined by the paper)",
+  "back propagation (discussed)"
+ ],
+ "mechanisms": [
+  {
+   "name": "adaptive resonance and resonant states",
+   "what_it_does": "Stated as the basis of conscious states: all conscious states are resonant states, though not all resonant states are conscious.",
+   "page": 4
+  },
+  {
+   "name": "ART learning without labeled data",
+   "what_it_does": "ART learns without labeled data, unlike back propagation (17 differences given in Grossberg 1988).",
+   "page": 6
+  },
+  {
+   "name": "stability-plasticity dilemma",
+   "what_it_does": "Named as the property back propagation does not solve and as a property the new paradigm must explain.",
+   "page": 5
+  },
+  {
+   "name": "laminar neocortical circuit design",
+   "what_it_does": "Neurons organized in characteristic layers, often six in the granular neocortex; proposed as the design basis for Laminar Computing chips and vision, speech and cognition models. No layer roles are given.",
+   "page": 7
+  },
+  {
+   "name": "complementary parallel processing streams and Hierarchical Resolution of Uncertainty",
+   "what_it_does": "Parallel streams of visual cortex are complementary, not independent; each stream's weaknesses are overcome by interaction through multiple processing stages.",
+   "page": 10
+  },
+  {
+   "name": "modal architectures and microcircuit modules",
+   "what_it_does": "Named building blocks: small microcircuits called modules, combined into larger modal architectures for vision, speech, cognition, emotion and action. No circuit is specified.",
+   "page": 3
+  },
+  {
+   "name": "short-term, medium-term and long-term memory laws",
+   "what_it_does": "Named as the laws from which the mechanistic theory is said to come. No law is printed.",
+   "page": null
+  },
+  {
+   "name": "thought-experiment method",
+   "what_it_does": "Circuit designs are said to be derivable from thought experiments whose hypotheses are common properties of environments; introspection is said not to reveal brain architecture.",
+   "page": 9
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "single-model simulation of identified nerve cells in identified circuits (general claim)",
+   "figure": null,
+   "shows": "Claims that in a rapidly growing number of examples one model can quantitatively simulate recorded dynamics of identified neurons and the behaviors those interactions control, with conscious visual perception as the example. No result is given in the preface.",
+   "inputs_printed": null
+  },
+  {
+   "name": "back-propagation application simulation (Werbos 1974)",
+   "figure": null,
+   "shows": "Cited as having been successfully simulated in applications. No application or result is given.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Topics the book says it will explain: conscious seeing, hearing, feeling and knowing; visual illusions; 3D perception of 2D pictures; speech imitation; object recognition from multiple views; attention; adaptive timing; spatial navigation; working memory for sequences and plans; irrational decisions and gambling; symptoms of Alzheimer's disease, autism, Fragile X syndrome, schizophrenia, amnesia, agnosia and neglect.",
+   "source_cited": null
+  },
+  {
+   "finding": "A role for the P300 in category learning, which ART predicted; the cited 1977 result concerned decision-related processes inferred from task-related P300 changes.",
+   "source_cited": "Squires et al. (1977)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No circuit is specified in the preface.",
+   "No equation is printed on any of the 15 pages.",
+   "No numeric parameter, constant or integration method is given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The chapters where the book develops its models: 3D LAMINART (Chapter 11), cARTWORD and LIST PARSE (Chapter 12), and the laminar chapter (Chapter 10)."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1988",
+   "relation": "compares"
+  },
+  {
+   "work": "Werbos 1974",
+   "relation": "compares"
+  },
+  {
+   "work": "Rumelhart, Hinton and Williams 1986",
+   "relation": "compares"
+  },
+  {
+   "work": "Hinton et al. 2012; LeCun, Bengio and Hinton 2015",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "All conscious states are resonant states.",
+   "page": 4
+  },
+  {
+   "claim": "ART is now the leading cognitive and neural theory of how brains learn to attend, recognize and predict, and has explained and predicted more data than other theories.",
+   "page": null
+  },
+  {
+   "claim": "Laminar cortical designs can be built into chips, because Moore's law is nearing its limit and neocortical six-layer organization packs processing units densely.",
+   "page": 7
+  },
+  {
+   "claim": "Mental disorders are imbalances of normal neural mechanisms.",
+   "page": 4
+  },
+  {
+   "claim": "Back propagation needs large data sets, learns slowly, does not solve the stability-plasticity dilemma, and uses nonlocal operations not found in the brain.",
+   "page": 5
+  }
+ ],
+ "limits_stated": [
+  "Some resonant states are not conscious.",
+  "Not all brain dynamics are resonant.",
+  "The adaptive processes that ensure survival most of the time fail in some situations, such as uncertain or risky environments.",
+  "Its advice on living makes an interpretive leap beyond the science."
+ ],
+ "open_points": [
+  "The book title is not printed in the extracted text. The assertion that all conscious states are resonant states is said to have motivated the title (line 61); the page 1 heading is a separate candidate.",
+  "The publication year is not printed. The latest dated events are 2019 (the author's 80th birthday and an arXiv link).",
+  "The venue is the publisher named in the acknowledgements, not a stated place or series.",
+  "The author is identified by inference from the first-person voice, the self-citation, a Wikipedia link and the acknowledgement of Gail Carpenter; the catalog author field is empty.",
+  "Whether the preface's chapter topics match the printed book's chapters cannot be checked from this file.",
+  "The content of Figure 0.1 is an image; the note lists its labels from the page view. The page does not say what the line colors or connection signs mean.",
+  "The extracted text repeats and splices paragraphs and headings; these are extraction artifacts, not claims of the paper."
+ ],
+ "lamina": [
+  "kernel: none; the preface states no shunting rate or signal function.",
+  "pathway: none; no term, gate or learning law is printed.",
+  "layer: names a laminar neocortical design, often six layers (PDF pp. 7, 10); no layer roles are given.",
+  "cartword: names cARTWORD (Chapter 12) as a speech model; not specified here.",
+  "listparse: names LIST PARSE (Chapter 12) as a cognitive model; not specified here.",
+  "laminart: names 3D LAMINART (Chapter 11) as a vision model; not specified here.",
+  "match: names ART resonance and the stability-plasticity dilemma; no match or reset rule is given.",
+  "learning: names ART learning without labeled data; no law is printed.",
+  "kg14, lightness, fillingin: none."
+ ],
+ "verdict_note": "The preface prints no model equation on any of its 15 pages (PDF pp. 1-15, all viewed), so the port verdict stays not-a-model; the kind changes to theory-no-equations because it proposes mechanisms (resonance, memory laws, laminar design, complementary streams) without equations.",
+ "note_quality": {
+  "verification_verdict": "No single verdict word is recorded. Audit A viewed all 15 pages and made wording corrections; Audit B checked 79 sentences (14 corrected, 1 cut, 5 added); the equation reconciliation found no rows; the Codex reconciliation corrected 5 of 6 unsupported items and left 1 (catalog provenance, not a paper claim).",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

@@ -1,0 +1,293 @@
+{
+  "tumbler": "1.12.478",
+  "verdict_note": "Fig. 8B plots b(E,-1,0.5) from eq. 5 with mu, nu and E_max all printed (p. 8, p. 9, p. 8), but eq. 5 is defined for E as a Euclidean distance (p. 8) while the printed axis runs from -15 to 15 degrees, and the scaling to unit maximum at E = 0 is not stated, so the figure cannot be rebuilt from the paper alone.",
+  "title": "Optimality of Human Contour Integration",
+  "authors": [
+    "Ernst",
+    "Mandon",
+    "Schinkel-Bielefeld",
+    "Neitzel",
+    "Kreiter",
+    "Pawelzik"
+  ],
+  "year": 2012,
+  "venue": "PLoS Computational Biology 8(5): e1002520",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "neuroscience-data"
+  ],
+  "tags": [
+    "association-field",
+    "contour-integration",
+    "ideal-observer",
+    "excess-correlation",
+    "eccentricity-salience",
+    "von-mises",
+    "iterated-inference",
+    "soa-dependence",
+    "multiplicative-combination",
+    "unidirectional-coupling",
+    "generative-markov-contour",
+    "two-afc"
+  ],
+  "summary": "The paper asks whether human contour integration is optimal inference under a generative Markov model with an association field. An ideal observer does far better than five human observers in two-alternative detection of contours at SOAs of 20 to 200 ms. A single association field with an eccentricity salience factor, four fitted parameters (sigma alpha 0.25, sigma beta 0.57, mu -1, v 0.5), reproduces the human excess correlation (R = 0.719) and the SOA dependence. The fitted field's cross-section and the eccentricity factor are compared in shape with V1 flanking data and with Foley et al. sensitivity data. The paper predicts multiplicative combination of evidence and recurrent input, and unidirectional spread along a contour with activity highest at contour ends.",
+  "named_models": [
+    "association field (AF) generative Markov contour model",
+    "ideal observer",
+    "optimal model with eccentricity salience"
+  ],
+  "mechanisms": [
+    {
+      "name": "association field link matrix",
+      "what_it_does": "Link probability between edge pairs: radial factor exp(-r/r0) times an angular factor built from a product of von Mises terms (closed form as c0 cosh of a sum of cosines).",
+      "page": "8, 13 to 14"
+    },
+    {
+      "name": "eccentricity salience b(E, mu, v)",
+      "what_it_does": "Scales each edge's visibility by eccentricity: b = 1 + 2 mu ((E/Emax)^v - 1/2). The best fit uses mu = -1, v = 0.5.",
+      "page": "8, 9"
+    },
+    {
+      "name": "iterated link-matrix inference",
+      "what_it_does": "Applies the link matrix N-1 times to obtain the posterior likelihood of each starting edge for contours of length N; described in the text as related to iterative Bayesian estimation.",
+      "page": "2, 4, 9"
+    },
+    {
+      "name": "two-hemifield read-out",
+      "what_it_does": "Sums starting-edge likelihoods over each hemifield; the larger sum determines the response.",
+      "page": "14"
+    },
+    {
+      "name": "multiplicative combination of evidence and recurrent input",
+      "what_it_does": "Stimulus evidence and recurrent feedback combine multiplicatively. Presented as a prediction; the paper says unshown simulations suggest a nonlinearity is required.",
+      "page": "10, 13"
+    },
+    {
+      "name": "directional detectors",
+      "what_it_does": "Each edge drives two same-orientation detectors, one spreading left and one right, with no crosstalk; the link weights are non-negative.",
+      "page": "12"
+    },
+    {
+      "name": "unidirectional coupling (prediction)",
+      "what_it_does": "Interactions run along the contour only, so activity peaks at contour end elements; bidirectional coupling gives peaks at central elements. Shown in simulation only.",
+      "page": "11 to 12"
+    },
+    {
+      "name": "time mapping of iterations",
+      "what_it_does": "Maps iteration n to time by t = t0 n / N with t0 = 200 ms, so the largest SOA corresponds to N-1 iterations.",
+      "page": "9"
+    }
+  ],
+  "equations": {
+    "numbered_count": 25,
+    "state_variables": [
+      "p_hat_i (starting-edge likelihood)",
+      "b_i (edge visibility)",
+      "A_ji (link matrix)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": [
+      "units of the fitted sigma alpha and sigma beta",
+      "edge sampling procedure for generated stimuli",
+      "tolerance of the background Brownian relaxation",
+      "read-out time for each SOA other than the largest",
+      "integration step size"
+    ],
+    "table_page": "8"
+  },
+  "integration": {
+    "method": "discrete matrix iteration of the link matrix, N-1 steps",
+    "step": null,
+    "stated_on_page": "2, 9"
+  },
+  "simulations": [
+    {
+      "name": "ideal observer",
+      "figure": "Fig. 4B",
+      "shows": "Ideal observer (b = 1, generating AF) performs much better than human observers on the same stimuli.",
+      "inputs_printed": true
+    },
+    {
+      "name": "grid search over AF and eccentricity parameters",
+      "figure": "Fig. 6, Fig. 7",
+      "shows": "Two-dimensional map over sigma alpha and sigma beta (mu = 0, v = 1), and a four-dimensional scan; best combination gives R_X near 0.72. Restricted searches give no R above 0.63.",
+      "inputs_printed": true
+    },
+    {
+      "name": "temporal model of SOA dependence",
+      "figure": "Fig. 5C, Fig. 5D",
+      "shows": "Optimal model performance against SOA under the t = t0 n / N mapping, with 5000 samples per ensemble.",
+      "inputs_printed": true
+    },
+    {
+      "name": "unidirectional and bidirectional activity profiles",
+      "figure": "Fig. 9A, Fig. 9B",
+      "shows": "Predicted activity across iterations for a 10-element contour; peaks at contour ends under unidirectional coupling and at centre under bidirectional coupling.",
+      "inputs_printed": true
+    },
+    {
+      "name": "comparison with V1 flanking data and eccentricity sensitivity",
+      "figure": "Fig. 8A, Fig. 8B",
+      "shows": "AF cross-section against Kapadia et al. (2000) flanking modulation, and eccentricity salience b(E, -1, 0.5) against Foley et al. (2007) sensitivity. No new simulation.",
+      "inputs_printed": true
+    },
+    {
+      "name": "multiplicative and bidirectional variants",
+      "figure": null,
+      "shows": "Text says further simulations are not shown; no figure or published form is given.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Human contour detection under alignment jitter and curvature, at 200 ms SOA",
+      "source_cited": "Fig. 4A; this paper's psychophysics, 5 observers"
+    },
+    {
+      "finding": "Human contour detection as a function of element spacing and contour length",
+      "source_cited": "Fig. 4A, Fig. 5B, Fig. 5D; this paper's psychophysics"
+    },
+    {
+      "finding": "SOA dependence of detection at 20, 30, 60, 100 and 200 ms",
+      "source_cited": "Fig. 5A, Fig. 5B (human); Fig. 5C, Fig. 5D (model); this paper"
+    },
+    {
+      "finding": "Human excess correlation between observer decisions, R_H = 0.666 (pairwise values 0.616 to 0.723)",
+      "source_cited": "Table 1, p. 8; this paper"
+    },
+    {
+      "finding": "Above-chance detection at 20 ms SOA, read as a fast process",
+      "source_cited": "Fig. 5A, Fig. 5B (p. 5); text p. 12"
+    },
+    {
+      "finding": "Error rate rising with mean eccentricity, about 27 to 44 percent over 2 to 11 degrees at 200 ms",
+      "source_cited": "text only, p. 8; Nugent et al. (2003) and Lovell (2002) cited for eccentricity effects"
+    },
+    {
+      "finding": "Shape of V1 flanking modulation at about 0.5 degrees from the receptive-field centre",
+      "source_cited": "Kapadia et al. (2000), Fig. 8A"
+    },
+    {
+      "finding": "Eccentricity dependence of edge sensitivity",
+      "source_cited": "Foley et al. (2007), Fig. 8B"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "units of the fitted sigma alpha and sigma beta are not printed, which fixes the geometry of the angular AF in eq. 11",
+      "read-out time for SOAs other than the largest is not printed; the printed t = t0 n / N gives 180 ms at N = 10, not 200 ms",
+      "edge sampling procedure for generated stimuli is not printed",
+      "background relaxation is given in words with no tolerance",
+      "Fig. 7 circled combination (sigma alpha near 15, sigma beta near 30, read from unlabelled axes) is not on the scale of the fitted values"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "stimulus background procedure of Braun (1999), for the tolerance of the Brownian relaxation",
+      "Williams and Thornber (2001) generative framework, for the Markov contour process the AF inverts",
+      "a choice of units or a fitting rule for sigma, which the paper does not supply"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Williams and Thornber (2001)",
+      "relation": "extends"
+    },
+    {
+      "work": "Field, Hayes and Hess (1993)",
+      "relation": "uses"
+    },
+    {
+      "work": "Parent and Zucker (1989)",
+      "relation": "uses"
+    },
+    {
+      "work": "Braun (1999)",
+      "relation": "uses"
+    },
+    {
+      "work": "Geisler et al. (2001)",
+      "relation": "compares"
+    },
+    {
+      "work": "Geisler and Perry (2009)",
+      "relation": "compares"
+    },
+    {
+      "work": "Schinkel, Pawelzik and Ernst (2006)",
+      "relation": "compares"
+    },
+    {
+      "work": "Schinkel-Bielefeld (2007)",
+      "relation": "compares"
+    },
+    {
+      "work": "Foley et al. (2007)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kapadia et al. (2000)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Braun (1999), for the background edge procedure (no tolerance printed)",
+    "Foley et al. (2007), for s(E) = 0.947^(E/0.36), cited and not used in the model"
+  ],
+  "key_claims": [
+    {
+      "claim": "Human contour detection is explained as optimal inference using one fixed association field plus eccentricity scaling.",
+      "page": "12"
+    },
+    {
+      "claim": "Four parameters reproduce the decisions for more than 2000 stimuli from 42 ensembles without overfitting.",
+      "page": "12"
+    },
+    {
+      "claim": "The optimal model matches the human excess correlation (R_X = R_P = 0.719) and the SOA dependence, and reaches the mean human performance.",
+      "page": "7 to 9"
+    },
+    {
+      "claim": "Stimulus evidence and recurrent feedback combine multiplicatively, not additively.",
+      "page": "10"
+    },
+    {
+      "claim": "Under unidirectional coupling, activity is highest at contour end elements; under bidirectional coupling, at central elements.",
+      "page": "11"
+    }
+  ],
+  "limits_stated": [
+    "Colour, contrast and spatial frequency are not modelled.",
+    "The fitted sigma values need rescaling by a factor of 2 to 2.5 to match Geisler et al. natural-image statistics.",
+    "Unidirectional coupling would need two populations with similar preferred orientations and asymmetric dendritic trees; the authors say this conflicts with cited experimental evidence, though its existence cannot be fully excluded.",
+    "Where observers look is not modelled.",
+    "The ideal observer is the worst fit to human data and reproduces the data only after the integrator is restricted to one association field."
+  ],
+  "open_points": [
+    "Units of the fitted sigma alpha and sigma beta, and whether the angular scale is in degrees; not printed on any page.",
+    "Whether the unshown simulations on multiplicative and bidirectional coupling exist in published form.",
+    "Stimulus edge sampling procedure; not printed on any page.",
+    "Read-out time for each SOA: the largest SOA maps to N-1 iterations (p. 9), but t = t0 n / N gives 180 ms at N = 10, so the two statements do not agree exactly.",
+    "Fig. 7 circled combination, read near sigma alpha 15 and sigma beta 30 from unlabelled axes, cannot be on the scale of the fitted values in the text; kept as printed and flagged.",
+    "Figure values read from the figures are approximate; only text values are exact.",
+    "Eq. 20 uses a connective that may be a typesetting error in the paper (as printed in both places); taken as printed."
+  ],
+  "lamina": [
+    "kernel: the paper's combination rule is multiplicative (p. 10, 13), which touches the form of the shunting rate, but the paper gives no shunting equation; the AF is von Mises products, not a shunting kernel",
+    "pathway: multiplicative combination of afferent evidence and recurrent input (p. 10, 13) and the directional, non-negative link terms (p. 12) bear on pathway terms; no learning law is given",
+    "layer: unidirectional coupling and two populations with asymmetric dendritic trees (p. 12) bear on how layers would be wired; the paper does not map to layers 6, 4 or 2/3",
+    "none: cartword, listparse, kg14, laminart, lightness, fillingin, match and learning are not touched"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. It records Audit A (all 17 PDF pages viewed; equation reconciliation with 0 differences in the 25 numbered rows; corrections to eqs. 5, 10, 12, 15, 16 and 20, and seven added inline equations), Audit B (11 corrections, 2 cuts, 6 additions; no change to values), and two Codex reconciliation passes (5 material corrections in the first, 0 in the second, where two disagreements were codex-wrong).",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Equation reconciliation (eq. 20 connective)",
+      "Equation or value doubts (Audit B)"
+    ]
+  }
+}

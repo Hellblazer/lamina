@@ -1,0 +1,263 @@
+{
+ "tumbler": "1.89.11",
+ "title": "Gaussian ARTMAP: A Neural Network for Fast Incremental Learning of Noisy Multidimensional Maps",
+ "authors": [
+  "Williamson, J. R."
+ ],
+ "year": 1995,
+ "venue": "Technical report CAS/CNS-95-003, Boston University Center for Adaptive Systems and Department of Cognitive and Neural Systems (volume and pages not stated)",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "gaussian-artmap",
+  "fuzzy-artmap",
+  "gaussian-art",
+  "separable-gaussian",
+  "match-tracking",
+  "voting",
+  "max-nodes-cap",
+  "slow-learning",
+  "noisy-classification",
+  "vowel-recognition",
+  "letter-recognition",
+  "nested-spirals"
+ ],
+ "summary": "Gaussian ARTMAP replaces the hyperrectangle categories of fuzzy ARTMAP with separable Gaussian categories, each holding a mean, a variance per dimension and a count, and learns them incrementally with ART-style choice, match and match-tracking rules. On five classification data sets it reaches low error with far fewer categories than fuzzy ARTMAP on the noisy two-dimensional tasks, and it is slightly better than fuzzy ARTMAP on letter recognition at 16 and 11 features. On the Deterding vowel set, GA with five voters reaches 62 to 65 percent correct, above the 56 percent nearest-neighbour rate and close to growing cell structures.",
+ "named_models": [
+  "Gaussian ARTMAP",
+  "Gaussian ART module",
+  "Fuzzy ARTMAP",
+  "growing cell structures",
+  "nearest-neighbour classifier"
+ ],
+ "mechanisms": [
+  {
+   "name": "Separable Gaussian category density",
+   "what_it_does": "Each category j holds a mean vector, a variance per dimension and a count; no covariance between dimensions. Density is the separable Gaussian of eq. 5.",
+   "page": "p. 10"
+  },
+  {
+   "name": "Category choice",
+   "what_it_does": "Winner is the non-reset category with the largest log discriminant g_j(I), which includes log P(j) (eqs 7, 8).",
+   "page": "p. 10"
+  },
+  {
+   "name": "Match function",
+   "what_it_does": "Same discriminant without the prior, g'_J(I) = g_J(I) - log P(J), tested against vigilance rho (eq. 9).",
+   "page": "p. 12"
+  },
+  {
+   "name": "Count, mean and variance update",
+   "what_it_does": "Winning category's count, mean and variance are updated (eqs 10 to 12). A new category starts with variance gamma squared in each dimension.",
+   "page": "p. 12"
+  },
+  {
+   "name": "Match tracking",
+   "what_it_does": "After an incorrect prediction, rho is raised to g'_J(I), and it is reset at the next sample (eq. 14).",
+   "page": "p. 14"
+  },
+  {
+   "name": "Reset order",
+   "what_it_does": "After a reset, the category with the next highest choice value is taken; stated by example.",
+   "page": "p. 13"
+  },
+  {
+   "name": "Category-to-class map",
+   "what_it_does": "Many-to-one map from categories to output classes; a newly chosen category takes the class of its training sample (eq. 13).",
+   "page": "p. 14"
+  },
+  {
+   "name": "Test-time prediction",
+   "what_it_does": "Predicted class is the argmax over classes of the summed exp(g_j) over the categories mapped to it (eq. 15).",
+   "page": "p. 14"
+  },
+  {
+   "name": "Voting",
+   "what_it_does": "Sums of exp(g) are added across V independently trained GA systems before the argmax (eq. 16).",
+   "page": "p. 14"
+  },
+  {
+   "name": "Max-nodes cap",
+   "what_it_does": "Category count capped at 500 in the noisy 2-D comparisons, used to test FA.",
+   "page": "p. 18"
+  },
+  {
+   "name": "Slow learning (FA noise variant)",
+   "what_it_does": "Comparison-side noise-resistance method for fuzzy ARTMAP; its parameter value is not in the extracted text.",
+   "page": "p. 18"
+  }
+ ],
+ "equations": {
+  "numbered_count": 18,
+  "state_variables": [
+   "mu_j (category mean vector)",
+   "sigma_j squared (variance per dimension)",
+   "n_j (category count)",
+   "Omega(j) (category-to-class map)",
+   "rho (vigilance)",
+   "g_j(I) (log discriminant)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 9,
+  "not_printed": [
+   "slow-learning parameter value (referred to Carpenter et al. 1993)",
+   "gamma selection rule (none given; gamma chosen per data set)"
+  ],
+  "table_page": "Table 1 p. 26; Table 2 p. 27; Table 4 p. 33"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Circle-in-square (clean)",
+   "figure": "Figures 5 and 6, pp. 16 to 17",
+   "shows": "FA with alpha 0.1 and 1.0 and GA with gamma 0.5 and 1.0 on 10^2 to 10^5 training samples; GA reaches the same low error with far fewer categories.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Noisy circle-in-square",
+   "figure": "Figures 7 to 10, pp. 18 to 21",
+   "shows": "Noise sd 0.05. GA (gamma 0.5) creates about four times as many categories as in the clean task, with somewhat higher error. FA with fast or slow learning creates far more categories without comparably low error; FA with a 500-category cap approaches GA's error.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Noisy nested spirals",
+   "figure": "Figures 11 to 14, pp. 22 to 25",
+   "shows": "97 Gaussians per spiral, sd 0.025, samples drawn from all 194 Gaussians. GA converges to near 21 percent error, the optimal rate given in the text, with fewer than 800 categories.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Letter image recognition (Frey and Slate)",
+   "figure": "Tables 1 and 2, Figures 15 to 20, pp. 26 to 30",
+   "shows": "16 features: nearest neighbour 95.80 percent; FA alpha 1.0 91.90 percent with 1,035 categories; GA gamma 2.0 93.97 percent with 1,044 categories; GA with 5 voters 95.95 percent. 11 features: FA 94.03 percent with 1,062 categories; GA 94.55 percent with 842 categories; GA with 5 voters 95.98 percent. On 11 features no system equilibrated within 20 epochs.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Speaker-independent vowel recognition (Deterding, Robinson split)",
+   "figure": "Tables 3 and 4, p. 33",
+   "shows": "528 training and 462 test samples, 10 log-area inputs. Without voting GA reaches 58 percent (gamma 4.0 or 16.0). With 5 voters GA reaches 62 percent (gamma 4.0) and 65 percent (gamma 16.0), above the 56 percent nearest-neighbour rate and close to growing cell structures at 63 and 66 percent.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Slow-learning parameter value is not in the extracted text, so the FA noise variants are not rebuildable from this paper alone",
+   "Max-nodes and slow-learning settings for the FA noise variants come from Carpenter et al. (1993)",
+   "Choice tie rule is not stated",
+   "gamma has no selection rule; the letter and vowel values are given per task without a fitting procedure",
+   "Eq. 10 gives only the count increment; exact placement is taken from the text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Carpenter et al. (1993) for the slow-learning and max-nodes settings of the FA noise variants",
+   "Carpenter et al. (1991, 1992) for a full ARTMAP and fuzzy ARTMAP network description",
+   "Carpenter et al. (1992) for the fuzzy ARTMAP letter-task alpha parameters"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Rosen (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter et al. (1993)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Robinson (1989)",
+   "relation": "compares"
+  },
+  {
+   "work": "Fritzke (1994)",
+   "relation": "compares"
+  },
+  {
+   "work": "Frey and Slate (1991)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter et al. (1993), for the slow-learning and max-nodes settings",
+  "Carpenter et al. (1992), for the fuzzy ARTMAP alpha values on the letter task",
+  "Carpenter et al. (1991) and Carpenter et al. (1992), for the full ARTMAP network description"
+ ],
+ "key_claims": [
+  {
+   "claim": "GA learns a more efficient representation than FA and is more resistant to noise on several benchmarks.",
+   "page": "p. 32"
+  },
+  {
+   "claim": "GA with fast learning limits category proliferation under noise without slow-learning or max-nodes restrictions.",
+   "page": "pp. 18 to 21"
+  },
+  {
+   "claim": "GA keeps the local, parallel update rules of ART, with each node taking a few sequentially dependent simple steps.",
+   "page": "p. 15"
+  },
+  {
+   "claim": "GA's vowel classification is comparable to the best published result.",
+   "page": "p. 33"
+  },
+  {
+   "claim": "Showing no category proliferation over a few epochs on one small data set is not sufficient; a real task such as a mobile robot's would supply a virtually infinite number of noisy samples.",
+   "page": "p. 32"
+  }
+ ],
+ "limits_stated": [
+  "gamma must be chosen per data set and the paper gives no rule for it",
+  "covariance between dimensions is not modelled, so GA suits data uncorrelated across dimensions",
+  "the category count still grows with noisy data",
+  "GA's benefit from voting is smaller than FA's; the paper presumes this is because GA is less sensitive to training order",
+  "without voting, GA's vowel result (58 percent) stays below growing cell structures (63 and 66 percent)",
+  "roughly equal variance per input dimension is advisable, since every new category starts with the same variance"
+ ],
+ "open_points": [
+  "Slow-learning parameter value is not in the extracted text; the year of the cited report conflicts (1993 in the text, 1994 in the reference list)",
+  "FA epochs to equilibrium: the prose (alpha 0.1 after 7, alpha 1.0 after 13) and the Table 1 caption (reverse association) conflict; not settled",
+  "Choice tie rule is not stated",
+  "Number of categories per run and the plotted point values in Figures 5 to 14 and 18 to 20 are not printed",
+  "Year discrepancies in the citations of Carpenter et al. (1993 or 1994), Carpenter and Ross (1993 or 1994) and Carpenter and Tan (1993 or 1994)",
+  "Catalog gives report number CAS/CNS-TR-95-003; printed number is CAS/CNS-95-003",
+  "Whether the prior and vigilance terms match the published fuzzy ARTMAP report is outside the text",
+  "Venue volume and pages are not stated"
+ ],
+ "lamina": [
+  "match: eq. 9 tests the discriminant without the prior against rho; match tracking raises rho after an incorrect prediction (eq. 14), and the reset takes the next highest choice",
+  "learning: the count, mean and variance updates of the winning category (eqs 10 to 12) are the Gaussian counterpart of the ART learning rule",
+  "kernel: none as a shunting kernel; choice and prediction use a log separable-Gaussian discriminant and exp (eqs 7, 15), with no lateral kernel described",
+  "pathway, layer, cartword, listparse, kg14, laminart, lightness, fillingin: none"
+ ],
+ "verdict_note": "The GA equations (1 to 16, pp. 5 to 14) and the clean circle-in-square constants are printed, but the choice rule (eq. 8, p. 10) states no tie rule and the letter and vowel runs stop only 'until equilibrated' (p. 25), so every simulation needs a procedure chosen from outside the paper: partly.",
+ "note_quality": {
+  "verification_verdict": "Index quality rating: extraction-damaged; the printed equations are clean (the note has no separate verdict field; equations were confirmed on page images)",
+  "sections_flagged_uncertain": [
+   "Equations (text layer garbled; rows 6 and 10 to 15 read from page images)",
+   "Parameters (FA epoch conflict, slow-learning value)",
+   "Port assessment (tie rule, uncommitted-category treatment)",
+   "Index quality (year discrepancies, catalog report number)",
+   "Uncertain (venue, slow-learning citation year)"
+  ]
+ }
+}

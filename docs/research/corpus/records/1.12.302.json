@@ -1,0 +1,341 @@
+{
+ "tumbler": "1.12.302",
+ "title": "Laminar cortical dynamics of conscious speech perception: Neural model of phonemic restoration using subsequent context in noise",
+ "authors": [
+  "Grossberg, S.",
+  "Kazerounian, S."
+ ],
+ "year": 2011,
+ "venue": "J. Acoust. Soc. Am. 130(1), 440-460 (July 2011); DOI 10.1121/1.3589258",
+ "kind": "model",
+ "family": [
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "cartword",
+  "artword",
+  "phonemic-restoration",
+  "resonance",
+  "masking-field",
+  "habituative-gate",
+  "item-and-order-wm",
+  "competitive-queuing",
+  "silence-as-temporal-break",
+  "basal-ganglia-gate",
+  "trace-critique",
+  "jtrace"
+ ],
+ "summary": "The paper presents cARTWORD, a two-area laminar circuit model of phonemic restoration. Top-down expectations from list chunks open a gate that the paper places in the basal ganglia, so a resonant wave runs across acoustic features, item chunks and an Item and Order working memory. A noise-replaced phoneme is restored in forward order when a later context disambiguates it. Simulations of normal, silence and noise inputs (Figs. 3, 5 to 7) show a continuous wave for noise and a break for silence. Reviewer's jTRACE runs (Figs. 8, 9) are used to argue against TRACE. The paper reports resonant traces, not a fit to measured data.",
+ "named_models": [
+  "cARTWORD",
+  "ARTWORD",
+  "TRACE",
+  "MERGE",
+  "SHORTLIST",
+  "jTRACE"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting on-center off-surround feature and item networks",
+   "what_it_does": "Layer 6 and layer 4 feature cells (F_i, E_i) and layer 2/3 item cells (C_i^(I)) interact through shunting on-center off-surround equations; list-chunk and working-memory feedback modulates the features.",
+   "page": 13
+  },
+  {
+   "name": "Habituative transmitter gates",
+   "what_it_does": "Gates Z^(Y,F), Z^(F,E), Z^(E,I), Z^(I,Y), Z^(I,X), Z^(X,L) and Z_j^(L) deplete with activity and recover slowly, limiting each resonance in time so that items unfold in sequence.",
+   "page": 14
+  },
+  {
+   "name": "List-chunk gate",
+   "what_it_does": "Heaviside gate G^(L) opens feedback from working memory to features when at least one list chunk exceeds the threshold 0.2.",
+   "page": 13
+  },
+  {
+   "name": "Item and Order working memory",
+   "what_it_does": "Stores the item sequence as a primacy gradient of activity in layer 4 (X_i) and layer 6 (Y_i); list-chunk feedback to Y_i is modulatory and gated by a Heaviside function.",
+   "page": 15
+  },
+  {
+   "name": "Competitive queuing read-out with inhibition of return",
+   "what_it_does": "A nonspecific rehearsal wave reads out the most active working-memory cell; each cell that fires inhibits itself so the next most active cell is selected.",
+   "page": 7
+  },
+  {
+   "name": "Masking field of list chunks",
+   "what_it_does": "Recurrent shunting on-center off-surround network of list chunks with self-excitation and asymmetric, divisive inhibition scaled by chunk sizes.",
+   "page": 15
+  },
+  {
+   "name": "Resonant wave across the hierarchy",
+   "what_it_does": "Three feedback loops between features, items, working memory and list chunks produce the resonance that restores the excised item.",
+   "page": 10
+  },
+  {
+   "name": "Basal ganglia gate on list-chunk feedback",
+   "what_it_does": "The paper places the gate on list-chunk feedback in the basal ganglia and predicts that the rehearsal wave is basal-ganglia controlled. No experiment tests either.",
+   "page": 3
+  }
+ ],
+ "equations": {
+  "numbered_count": 20,
+  "state_variables": [
+   "V (membrane voltage)",
+   "F_i",
+   "E_i",
+   "C_i^(I)",
+   "Y_i",
+   "X_i",
+   "C_J^(L)",
+   "Z (habituative transmitter gates, several)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 23,
+  "not_printed": [
+   "C_m, E_excit, E_inhib, E_leak, gamma_leak (Eqs. 1 to 3)",
+   "A, B, C of Eq. (3) (only B > 0 and -C <= 0 are stated)",
+   "integration method",
+   "integration step size",
+   "initial state",
+   "time unit mapping dimensionless rates to msec",
+   "input pulse height (about 0.1, read from the INPUT axes of Figs. 5 and 6; not printed in the text)",
+   "noise draw sequence, random seed and per-step probability model"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Normal input 1-2-3",
+   "figure": "Fig. 3",
+   "shows": "Continuous resonant wave of three humps for items 1, 2, 3 in order, with feature, item, working-memory and list-chunk traces; 50 msec input pulses.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Silence in place of item 2, input 1-3",
+   "figure": "Fig. 5",
+   "shows": "The resonant wave breaks between items 1 and 3 near 300 msec, matched to the perceived silence.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Noise in place of item 2, input 1-*-3",
+   "figure": "Fig. 6",
+   "shows": "The wave is continuous across items 1, 2, 3; item 2 is restored once the chunk for 1-2-3 wins at 100 msec, after item 3 arrives.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Noise in place of item 2, input 1-*-5",
+   "figure": "Fig. 7",
+   "shows": "The chunk 1-4-5 wins and item 4 is restored in place of item 2.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Reviewer's jTRACE simulation of luxury, normal, silence and noise",
+   "figure": "Fig. 8",
+   "shows": "Activation of /l/ at time slice 4 against frames: Complete peaks near 0.63 near frame 50; the noise curve stays below zero until about frame 210. Authors argue TRACE puts /l/ higher and earlier in silence than in noise.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Authors' silence-as-absence variant with /k/ and /S/ traces",
+   "figure": "Fig. 9",
+   "shows": "/k/ peaks near 0.67 and /S/ near 0.59 at frames 50 to 60; the /l/ trace stays negative until about frame 210 and rises after /k/ and /S/.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Phonemic restoration: a noise-replaced phoneme is heard as intact, using a later disambiguating context",
+   "source_cited": "Warren and Sherman, 1974; Warren, 1970"
+  },
+  {
+   "finding": "Silence in place of a phoneme is perceived as a gap and no restoration occurs",
+   "source_cited": null
+  },
+  {
+   "finding": "Ganong effect",
+   "source_cited": "Ganong, 1980"
+  },
+  {
+   "finding": "Miller and Liberman /b/-/w/ effect",
+   "source_cited": "Miller and Liberman, 1979"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Integration method, step size and initial state are not printed on any page viewed",
+   "Time unit that maps the dimensionless rates to msec is not stated",
+   "Input pulse height is not printed (about 0.1, read from figure)",
+   "Noise input realization is not specified: the rule is given (one random feature per step) but no draw sequence or seed",
+   "Eq. (14) prints Z^(I,X) on the right under a dZ^(I,Y)/dt left side; the intended symbol is not settled by the page",
+   "Eq. (17) self-excitation term is f2(C_J Z_j) on page 15 but |J| f2(C_J) Z_j on page 16; the simulated form is not settled",
+   "Membrane constants of Eqs. (1) to (3) are not printed; the note says the cell equations as printed do not need them"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "An integration method, step size and time unit chosen outside the paper, since none is given",
+   "A decision on the intended symbol in Eq. (14) and the intended form of the Eq. (17) self-excitation term",
+   "A choice of initial state, since the paper does not state one",
+   "A noise sequence or rule for the noise input, since the paper gives no draws"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg and Myers (2000)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg et al. (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Boardman et al. (1999)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg et al. (1999)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1978a, 1978b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter and Grossberg (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg (1986, 1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown et al. (1999, 2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pearson (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kazerounian and Grossberg (2009a, 2009b, 2009c)",
+   "relation": "extends"
+  },
+  {
+   "work": "McClelland and Elman (1986), TRACE",
+   "relation": "compares"
+  },
+  {
+   "work": "Norris et al. (2000), MERGE",
+   "relation": "compares"
+  },
+  {
+   "work": "Norris (1994), SHORTLIST",
+   "relation": "compares"
+  },
+  {
+   "work": "Masuda-Katsuse and Kawahara (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Srinivasan and Wang (2005)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1973), shunting equations",
+  "Cohen and Grossberg (1986, 1987), masking field",
+  "Grossberg (1978a, 1978b) and Bradski, Carpenter and Grossberg (1994), Item and Order working memory"
+ ],
+ "key_claims": [
+  {
+   "claim": "The model restores the excised item by the correct forward order, through a resonant wave.",
+   "page": 11
+  },
+  {
+   "claim": "Silence is a temporal break in the resonant wave, and noise with later context restores the phoneme; the two inputs give different percepts, as the data do.",
+   "page": 11
+  },
+  {
+   "claim": "The resonance time scale is emergent from the coupled layers: fast enough to follow the input, slow enough for later context to act on it.",
+   "page": 8
+  },
+  {
+   "claim": "TRACE is not real time, builds in a silence node, and has driving rather than modulatory top-down feedback that does not implement the ART Matching Rule.",
+   "page": 17
+  },
+  {
+   "claim": "The model gives a unified account of the Ganong effect, phonemic restoration and the Miller and Liberman effect.",
+   "page": 3
+  }
+ ],
+ "limits_stated": [
+  "Acoustic features and items are generic and not language-specific (Sec. IV A)",
+  "Feature preprocessing is simplified and the early auditory stages are not modelled in full (Sec. III B)",
+  "Learned weights are not simulated by learning (Sec. V C 2)",
+  "The masking field structure is the most conservative choice (Sec. IV A)"
+ ],
+ "open_points": [
+  "Integration method, step size, initial conditions and time unit are not printed",
+  "Membrane constants of Eqs. (1) to (3) and A, B, C of Eq. (3) are not printed",
+  "Eq. (14) index mismatch between dZ^(I,Y)/dt and Z^(I,X): the page does not say which is meant",
+  "Eq. (17) self-excitation term is displayed one way on page 15 and explained another way on page 16; the simulated form is not stated",
+  "No fitting procedure is reported and the paper does not say whether values were tuned",
+  "Noise realization (random seed and per-step draws) is not given",
+  "Eq. (15) text on page 15 calls X_i a layer 6 cell under a layer 4 heading (paper prose error)"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Shunting on-center off-surround equations (Eqs. 4, 8, 10, 13, 15, 17) and the sigmoid signal functions f1, f2 and g (Eqs. 5, 12, 20)."
+  },
+  {
+   "area": "pathway",
+   "how": "Habituative transmitter gates (Eqs. 7, 9, 11, 14, 16, 18, 19), the modulatory top-down terms and the list-chunk gate G^(L) (Eq. 6)."
+  },
+  {
+   "area": "layer",
+   "how": "Layers 6, 4 and 2/3 are used in both the lower and upper areas: feature cells F_i (6) and E_i (4), item cells C_i^(I) (2/3), working memory Y_i (6) and X_i (4), masking field (2/3)."
+  },
+  {
+   "area": "cartword",
+   "how": "The paper is the source of cARTWORD; the circuit is the published model that a cartword port would rebuild."
+  },
+  {
+   "area": "listparse",
+   "how": "The masking field of list chunks and the Item and Order working memory with competitive queuing (Sec. III C) are the list-chunk mechanisms."
+  },
+  {
+   "area": "match",
+   "how": "The ART Matching Rule governs top-down feedback as modulatory, which the paper contrasts with TRACE (Sec. VI A)."
+  },
+  {
+   "area": "learning",
+   "how": "Instar and outstar learning set the top-down weights M_ji = W_ij; learning is not simulated in the paper."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Port assessment",
+   "Equations (rows 14 and 17)",
+   "Parameters (numerical method, membrane constants, input pulse height)"
+  ]
+ },
+ "verdict_note": "Kind stays model and verdict stays partly: the equations (1) to (20) are printed on pages 12 to 16, but the integration method, step size, initial state and time unit are not printed on any page (page 10 gives only numerical integration and time step), and the input pulse height (about 0.1) is read from the figure, so every cARTWORD simulation (Figs. 3, 5, 6, 7) needs choices from outside the paper."
+}

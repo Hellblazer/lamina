@@ -1,0 +1,31 @@
+{
+  "tumbler": "1.12.574",
+  "headline": "Length tuning and endstopping of level-1 model neurons with and without level-2 feedback (Fig. 5a and b, PDF p. 6): disabling the feedback eliminates endstopping in 82 percent of the endstopped neurons.",
+  "headline_page": "6",
+  "one_line": "A hierarchical predictive-coding network of error units with feedback; its simulation shows removing level-2 feedback removes endstopping in 82 percent of endstopped model neurons.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 11,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 2,
+  "missing_numerical_procedure": 4,
+  "items": [
+    {"item": "Gaussian window width on the 16 by 16 level-1 input patches (form given, width not)", "class": "constant", "page": "3", "status": "no_source", "source": null, "where": null},
+    {"item": "Difference-of-Gaussians prefilter parameters for the training images", "class": "constant", "page": "2-3", "status": "no_source", "source": null, "where": null},
+    {"item": "Prewhitening procedure applied to the training images", "class": "function-or-kernel", "page": "2-3", "status": "no_source", "source": null, "where": null},
+    {"item": "Identity of the five natural training images", "class": "input", "page": "2-3", "status": "no_source", "source": null, "where": null},
+    {"item": "Number of training patches (given only as several thousand)", "class": "input", "page": "2", "status": "no_source", "source": null, "where": null},
+    {"item": "Distribution and scale of the random initial predictions", "class": "initial-condition", "page": "3", "status": "no_source", "source": null, "where": null},
+    {"item": "Initial values of the basis matrix U and of the responses r beyond the random-combination prescription", "class": "initial-condition", "page": "3", "status": "no_source", "source": null, "where": null},
+    {"item": "Numerical integration scheme for the continuous-time response dynamics (Eq. 7 and Eq. 8)", "class": "numerical-procedure", "page": "8", "status": "no_source", "source": null, "where": null},
+    {"item": "Integration step size", "class": "numerical-procedure", "page": "8", "status": "no_source", "source": null, "where": null},
+    {"item": "Run length: total number of training inputs and iterations per input", "class": "numerical-procedure", "page": "8", "status": "no_source", "source": null, "where": null},
+    {"item": "Stopping rule for response convergence before the basis update (tolerance or iteration count)", "class": "numerical-procedure", "page": "2", "status": "no_source", "source": null, "where": null}
+  ]
+}

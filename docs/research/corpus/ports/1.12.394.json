@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.394",
+  "headline": "Figure 12.37 (PDF p. 37): an Item-and-Order working memory stores a 6-item and a 20-item list under steady attention, giving a primacy gradient for six items and a bowed gradient for twenty.",
+  "headline_page": "37",
+  "one_line": "Item-and-Order working memory storing 6- and 20-item lists under steady attention: primacy for six items, a bow for twenty.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 5,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "w, the shunt factor applied to stored activities when each new item arrives (0 < w <= 1)",
+      "class": "constant",
+      "page": "37-39",
+      "status": "named_source_not_held",
+      "source": "Grossberg 1978a, 1978b (1978a not in the collection; 1.12.326 is 1978b and its note covers developmental networks, with no w value)",
+      "where": "Note Parameters: no value of w printed on any page; only the bow threshold w > 1/2 (PDF p. 39)"
+    },
+    {
+      "item": "Rehearsal-wave strength and timing",
+      "class": "constant",
+      "page": "36-37",
+      "status": "named_source_not_held",
+      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271), which the chapter cites for how parameters set the span",
+      "where": "1.12.271 note: rehearsal wave opens the readout gate; no rehearsal constant among its Table 1 or Table 2 values"
+    },
+    {
+      "item": "Self-inhibition strength (inhibition of return after each read-out item)",
+      "class": "constant",
+      "page": "36-37",
+      "status": "named_source_not_held",
+      "source": "Bradski, Carpenter and Grossberg 1994 (1.12.271)",
+      "where": "1.12.271 note: the most active node self-inhibits after read-out; no value printed"
+    },
+    {
+      "item": "Differential equations of the rehearsal-wave and self-inhibition terms in the Item-and-Order network",
+      "class": "equation",
+      "page": "36",
+      "status": "named_source_not_held",
+      "source": "Grossberg 1978a, 1978b (1978a not held); Bradski, Carpenter and Grossberg 1994 (1.12.271)",
+      "where": "Note Equations: the chapter prints no equation for these terms; 1.12.271 note prints STORE eqs 1 to 3 with gates, not this term"
+    },
+    {
+      "item": "Steady attention u_i paid to each item when presented, for the 6-item and 20-item lists",
+      "class": "input",
+      "page": "37",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Parameters: 'same steady attention' with no values on p. 37; u_i has no value on p. 39"
+    },
+    {
+      "item": "Item presentation schedule (duration of each item and gap between items)",
+      "class": "input",
+      "page": "37",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Simulations: Figure 12.37 entry gives list lengths 6 and 20 only; no timing printed"
+    },
+    {
+      "item": "Initial activity of item cells before the first item is stored",
+      "class": "initial-condition",
+      "page": "37",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Parameters: initial activity 1 is printed only for the algebraic example (p. 39), not for the Figure 12.37 network"
+    },
+    {
+      "item": "Numerical integration method and step size",
+      "class": "numerical-procedure",
+      "page": "all",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Parameters: no numerical method or step size stated for any simulation on any page (text-layer search)"
+    },
+    {
+      "item": "Run length and stopping rule for each stored list",
+      "class": "numerical-procedure",
+      "page": "37",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Simulations and Parameters: not stated for Figure 12.37"
+    }
+  ]
+}

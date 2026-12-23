@@ -1,0 +1,138 @@
+{
+  "tumbler": "1.89.3",
+  "title": "Neural representations and mechanisms for the performance of simple speech sequences",
+  "authors": ["Jason W. Bohland", "Daniel Bullock", "Frank H. Guenther"],
+  "year": 2010,
+  "venue": "J Cogn Neurosci 22(7): 1504-1529",
+  "kind": "model",
+  "family": ["speech-and-language", "sequence-working-memory", "motor-control"],
+  "tags": ["godiva", "competitive-queuing", "primacy-gradient", "speech-sound-map", "syllable-frame", "frame-content-split", "basal-ganglia-gating", "positional-zone-gate", "exchange-error", "repeated-elements", "diva", "serial-order"],
+  "summary": "The paper presents GODIVA, a neural network model of how a speaker plans and produces a sequence of learned syllables. Two parallel queues, a phonological content layer in left IFS and a frame layer in pre-SMA, are gated by a basal ganglia planning loop, and a Speech Sound Map turns the chosen syllable into a motor program. Three simulations show production of go.di.və from stored syllables, production when two syllables must be built from phoneme programs, and a noisy run giving the exchange error go.vi.də. The simulations demonstrate performance only. The paper reports no fit to data and no quantitative comparison with behavior, and it states that the parameter space was not fully explored.",
+  "named_models": ["GODIVA", "DIVA", "TELOS", "Competitive queuing model"],
+  "mechanisms": [
+    {"name": "Competitive queuing in IFS phonological content layer", "what_it_does": "Plan cells p_ij are loaded by u^p with recurrent self-excitation and compete across positions; choice cells q_ij compete within a positional zone and quench their plan cells.", "page": "10-12"},
+    {"name": "Position-specific phonological grid", "what_it_does": "53 phonemes by 7 abstract syllable positions, with the nucleus at position 4 and multiple copies of cells for repeated phonemes.", "page": "10, 24"},
+    {"name": "Frame-content factorization", "what_it_does": "Pre-SMA plan cells f code seven syllable frames, and choice cells g pick one frame when the IFS choice field is inactive.", "page": "13"},
+    {"name": "Serial positional chain", "what_it_does": "Each chosen frame starts a chain of position cells h_j, a timed indicator of position order, and the last cell signals an SMA-proper cell.", "page": "13-14"},
+    {"name": "Basal ganglia planning loop", "what_it_does": "Boolean AND of chain input and IFS plan activity drives striatal cells b_j; disinhibition of GPi cell c_j releases thalamic cell d_j, which gates IFS zone j.", "page": "14-15"},
+    {"name": "Quenching of IFS choice by SSM choice", "what_it_does": "Gamma_ij = 10 Z_k^ij s_k suppresses the IFS choice cells whose phonemes a chosen SSM program has produced.", "page": "12"},
+    {"name": "Speech Sound Map match and choice", "what_it_does": "SSM plan cells r_k take hand-wired weights Z from IFS choice cells, so their activity is an inner-product match with stored programs. Choice cells s_k are winner-take-all, with suppression by Omega.", "page": "15-16"},
+    {"name": "Repeated-element handling", "what_it_does": "Each occurrence of a phoneme gets its own cell copy, and an input activates a currently inactive copy. The choice among copies and the iteration for repeated whole syllables are not specified.", "page": "24"},
+    {"name": "Motor loop for release of programs", "what_it_does": "Putamen input and ventrolateral thalamic output control release of motor programs. The text gives no equations and leaves the loop for future DIVA integration.", "page": "17"}
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["p_ij (IFS plan)", "q_ij (IFS choice)", "f_i (pre-SMA frame plan)", "g_i (pre-SMA frame choice)", "h_j^k (positional chain)", "b_j (striatal projection)", "b-interneuron", "c_j (GPi)", "d_j (thalamic gate)", "r_k (SSM plan)", "s_k (SSM choice)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["A_p", "A_q", "B_p (value; printed as a symbol in eq. 2, possibly a typo)", "A_f", "B_f", "A_g", "B_g", "A_b", "B_b", "interneuron A and B constants", "A_c", "beta_c", "B_c", "A_d", "beta_d", "B_d", "A_r", "B_r", "A_s", "B_s", "theta_p", "theta_q", "theta_f", "theta_g", "theta_r", "theta_k", "theta_s", "alpha", "delta", "tau", "Omega (time course)", "u^p and u^f (time course)", "integration step size"],
+    "table_page": 44
+  },
+  "integration": {
+    "method": "MATLAB; Runge-Kutta for noise-free runs and Euler when noise is added",
+    "step": null,
+    "stated_on_page": "9"
+  },
+  "simulations": [
+    {"name": "Simulation 1, well-learned syllables", "figure": "Figure 9 (p. 41)", "shows": "Three syllables, go, di and və, chosen in order from the SSM of the 1000 most frequent CELEX syllables; the pre-SMA prepares the next frame during production.", "inputs_printed": false},
+    {"name": "Simulation 2, sub-syllabic production", "figure": "Figure 10 (p. 42)", "shows": "go and və are removed from the SSM, so their phoneme programs are chosen in sequence; di is still chosen as a whole syllable.", "inputs_printed": false},
+    {"name": "Simulation 3, phonological error", "figure": "Figure 11 (p. 43)", "shows": "One noisy run, chosen from several stochastic versions, in which the /v/ plan exceeds /d/ and the sequence is produced as go.vi.də, an exchange of onsets that respects syllable position.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Exchange errors in speech obey the syllable position constraint", "source_cited": "MacKay (1970); Shattuck-Hufnagel (1979); Vousden et al. (2000) in the Introduction (p. 4)"},
+    {"finding": "Syllable frequency effect, used to locate the SSM stage", "source_cited": "Laganaro and Alario (2006) (p. 7)"},
+    {"finding": "Developmental babbling is read as evidence that frames are learned before content (reduplicated babbling as pure frames; variegated babbling as earliest content development)", "source_cited": "MacNeilage and Davis (1990) (p. 21-22)"},
+    {"finding": "Locke's four stages of neurolinguistic development, the word acquisition rate near 18 months and phonetic discrimination near 19 months", "source_cited": "Locke (1997); Goldfield and Reznick (1990); Werker and Pegg (1992) (p. 21-22)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No decay, bound, threshold or timing constant has a stated value, and the paper states no fit to data.",
+      "The external inputs u^p and u^f, the gate alpha and the input Omega are described but not given as functions of time.",
+      "The motor loop has no equations.",
+      "The choice among copies of a repeated item and the iteration for repeated whole syllables are unspecified.",
+      "The contents of the 1000-syllable SSM beyond the three syllables of Simulation 1 are not given.",
+      "The time step and integration tolerance are not printed.",
+      "Equation (2) prints B_p as the q-layer upper bound, which may be a typo.",
+      "Equation (14) prints both theta_k and theta_s; a port can carry them as separate parameters, but the paper does not say they are meant to be equal."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for every unvalued decay, bound, threshold and timing constant, which the porter would have to choose",
+      "Time courses for u^p, u^f, alpha and Omega, including the articulatory-side input Omega",
+      "A motor-loop specification, to be taken from DIVA (Guenther and colleagues)",
+      "The SSM contents beyond the three syllables of Simulation 1",
+      "A learning rule for the hand-wired IFS-to-SSM weights Z, which the paper does not give",
+      "A rule for choosing among repeated-element copies and for iterating repeated whole syllables"
+    ]
+  },
+  "builds_on": [
+    {"work": "Lashley (1951)", "relation": "uses"},
+    {"work": "Grossberg (1978a, 1978b)", "relation": "uses"},
+    {"work": "Bullock and Rhodes (2003)", "relation": "uses"},
+    {"work": "Houghton (1990)", "relation": "uses"},
+    {"work": "Guenther (1994)", "relation": "uses"},
+    {"work": "Guenther (1995)", "relation": "uses"},
+    {"work": "Guenther et al. (1998)", "relation": "uses"},
+    {"work": "Guenther et al. (2006)", "relation": "uses"},
+    {"work": "Brown et al. (2004)", "relation": "uses"},
+    {"work": "Bradski, Carpenter and Grossberg (1994)", "relation": "uses"},
+    {"work": "MacNeilage (1998)", "relation": "uses"},
+    {"work": "Fudge (1969)", "relation": "uses"},
+    {"work": "Hartley and Houghton (1996)", "relation": "uses"},
+    {"work": "Bohland and Guenther (2006)", "relation": "uses"},
+    {"work": "Laganaro and Alario (2006)", "relation": "uses"},
+    {"work": "Levelt et al. (1999)", "relation": "compares"},
+    {"work": "Roelofs (1997)", "relation": "compares"},
+    {"work": "Dell (1986)", "relation": "compares"},
+    {"work": "Vousden et al. (2000)", "relation": "compares"},
+    {"work": "Brown, Preece and Hulme (2000)", "relation": "compares"},
+    {"work": "Beiser and Houk (1998)", "relation": "compares"},
+    {"work": "Elman (1990)", "relation": "compares"},
+    {"work": "Jordan (1986)", "relation": "compares"},
+    {"work": "Lewandowsky and Murdock (1989)", "relation": "compares"},
+    {"work": "Wickelgren (1969)", "relation": "compares"},
+    {"work": "Rogers and Spencer (2001)", "relation": "compares"},
+    {"work": "Abeles (1991)", "relation": "compares"},
+    {"work": "Pulvermuller (1999, 2002)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "GODIVA produces a three-syllable sequence from stored syllables, choosing one syllable at a time while the pre-SMA prepares the next frame.", "page": "17-18"},
+    {"claim": "The position-specific IFS representation was motivated by the syllable position constraint, and the simulated exchange error obeys that constraint.", "page": "19-21"},
+    {"claim": "The frame-content split solves a combinatorial problem that would arise if every frame-content combination needed its own representation.", "page": "13"},
+    {"claim": "GODIVA appears to be the first formal and neuroanatomically referenced account of planning and production.", "page": "20"},
+    {"claim": "SSM activation should be larger for planned syllables with many partial matches in the SSM, which fMRI or PET could test.", "page": "25"}
+  ],
+  "limits_stated": [
+    "The model is a starting point, and the available data are sparse (p. 8).",
+    "The parameter space was not fully explored, and the reported simulations share one parameter set apart from noise (p. 10).",
+    "Connection weights are hand-wired (p. 10).",
+    "The motor loop is not specified in the same detail as the planning circuitry (p. 17).",
+    "Repeated-element handling needs ad hoc machinery (p. 24).",
+    "Words and higher levels, the cerebellum, prosody and stress are not modeled (p. 25-26).",
+    "The syllable template and frame set may need revision for speech error data (p. 26)."
+  ],
+  "open_points": [
+    "Whether the Figure 11 run is in zone 3 or zone 4: the figure and caption say zone 3, and the text on p. 19 says zone 4.",
+    "Whether the Figure 11 noise is sigma_f = 1.0, as the text states it citing Equation (1), which uses sigma_p; Equation (4) has no noise term.",
+    "The factor 10 in Equations (1), (3), (4) and (14) is not explained, and B_p in Equation (2) may be a typo.",
+    "Whether theta_k or theta_s is meant in Equation (14).",
+    "The learning rule for the Z weights is not given, although the Discussion mentions possible methods.",
+    "The catalog year is 2009 and the text shows J Cogn Neurosci 2010 with a 2009 doi, so the record year is not settled by the text.",
+    "The integration step size is not printed anywhere in the paper."
+  ],
+  "lamina": [
+    {"item": "kernel", "how": "Shunting (multiplicative bounded) cell equations and a faster-than-linear signal function, y(x) = x squared, in Equations (1), (2), (4), (5), (13) and (14)."},
+    {"item": "pathway", "how": "Terms include the 10 y coefficient inhibition, the positional-zone gate, the Boolean AND in Equation (7), the binary gate omega, and the hand-wired SSM weights in Equations (11) and (12). The paper gives no learning law."},
+    {"item": "match", "how": "The SSM plan layer computes an inner-product match between the IFS choice pattern and stored programs, and a winner-take-all choice follows. This has no template learning, reset or vigilance, so it is not ART search."},
+    {"item": "layer", "how": "The model's layers are IFS, pre-SMA, basal ganglia and SSM populations, not laminar layers 6, 4 or 2/3."},
+    {"item": "learning", "how": "The paper gives no learning rule for the IFS-to-SSM weights Z, so the learning path is open."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters (Simulation 3 zone and sigma_f)", "Port assessment (Equation 14 thresholds, B_p)"]
+  },
+  "verdict_note": "The cell equations (1) to (14) are printed on pp. 11 to 16, but no decay, bound, threshold, timing or input-gate constant (A, B, beta, delta, theta, tau, alpha) has a value on any page, Table 1 on p. 44 prints none, and u^p, u^f and Omega are not given as functions of time, so every reported simulation needs values chosen from outside the paper."
+}

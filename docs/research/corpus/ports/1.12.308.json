@@ -1,0 +1,31 @@
+{
+  "tumbler": "1.12.308",
+  "headline": "Gierer-Meinhardt Hydra head-regeneration activator-inhibitor pair (eqs on PDF p. 12), compared term by term with shunting networks in Table 17.1 (p. 10); its headline figure, Figure 17.3 (PDF p. 12), shows a contrast-enhanced morphogen gradient, and the chapter reports no simulation output.",
+  "headline_page": "12",
+  "equations_complete": false,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 8,
+  "no_source": 3,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "state_variables": 2,
+  "quantitative_target": false,
+  "one_line": "Book chapter arguing shunting-network memory laws govern Hydra patterning; it prints no simulation, only a contrast-enhanced gradient figure.",
+  "items": [
+    {"item": "A_x, decay rate of activator x", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints the same decay symbol A with no value", "where": null},
+    {"item": "A_y, decay rate of inhibitor y", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints A-hat with no value", "where": null},
+    {"item": "B_x(w), activator source coefficient as a function of position", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints B(w) with no value or form", "where": null},
+    {"item": "B_y(w), inhibitor source coefficient as a function of position", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 prints B-hat(w) with no value or form", "where": null},
+    {"item": "D_x, diffusion constant of x", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 names D_x as a diffusion coefficient with no value", "where": null},
+    {"item": "D_y, diffusion constant of y (text says D_y > D_x, no value)", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 names D_y with no value", "where": null},
+    {"item": "f(x), positive-feedback signal of the activator (text: faster than linear, sigmoid if suitable; no printed form)", "class": "function-or-kernel", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); held 1.12.326 gives a hybrid signal shape with transition level D but not this f", "where": null},
+    {"item": "g(x), activator-driven input to the inhibitor (no printed form)", "class": "function-or-kernel", "page": 12, "status": "named_source_not_held", "source": "Gierer and Meinhardt 1972 (not in collection); no held note prints g", "where": null},
+    {"item": "I(w), morphogen input profile (text names it as the source, no profile given)", "class": "input", "page": 12, "status": "no_source", "source": null, "where": null},
+    {"item": "Initial conditions x(w,0) and y(w,0)", "class": "initial-condition", "page": null, "status": "no_source", "source": null, "where": null},
+    {"item": "Numerical procedure: integration method, step, spatial grid and discretization of the diffusion term, run length, stopping rule", "class": "numerical-procedure", "page": null, "status": "no_source", "source": null, "where": null}
+  ]
+}

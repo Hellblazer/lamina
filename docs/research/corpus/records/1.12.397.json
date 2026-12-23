@@ -1,0 +1,177 @@
+{
+  "tumbler": "1.12.397",
+  "title": "A laminar cortical model for 3D perception of slanted and curved surfaces and of 2D images: development, attention, and bistability",
+  "authors": ["Stephen Grossberg", "Gurumurthy Swaminathan"],
+  "year": 2003,
+  "venue": "Technical Report CAS/CNS TR-2003-002, Boston University (revised October 2003; catalog gives 2004)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": [
+    "3d-laminart",
+    "colinear-bipole",
+    "angle-cells",
+    "disparity-gradient",
+    "habituative-transmitter",
+    "necker-cube",
+    "bistability",
+    "filling-in",
+    "boundary-pruning",
+    "slant-aftereffect",
+    "instar-outstar",
+    "neon-color-spreading"
+  ],
+  "summary": "The paper extends the 2D LAMINART model of V1 and V2 laminar circuits to 3D. It adds colinear, angle and disparity-gradient cells to layer 2/3A, and filling-in is gated by boundaries at each depth. The developmental run shows V1 horizontal connections self-organising into colinear and angle cells over about 6000 presentations. Necker cube simulations give a stable 3D boundary, attention propagating along boundaries, and a reversal driven by habituation in V2. Slanted and neon-slanted surfaces give a depth estimate from filled-in activity. No fit to published data is shown.",
+  "named_models": ["3D LAMINART", "2D LAMINART", "FACADE"],
+  "mechanisms": [
+    {"name": "Shunting on-centre off-surround LGN stage", "what_it_does": "ON and OFF shunting channels with Weber-law contrast, giving X+ and X-", "page": 80},
+    {"name": "Colinear bipole grouping", "what_it_does": "Long-range horizontal excitation among colinear cells at the same disparity, balanced by disynaptic inhibition through interneuron pools; two-sided input reaches threshold", "page": 64},
+    {"name": "Angle (non-colinear bipole) cells", "what_it_does": "V1 and V2 cells tuned to corners of the cube, fired by excitation from two or three sides; only eight corner types simulated", "page": 68},
+    {"name": "Disparity-gradient grouping", "what_it_does": "V2 cells indexed by position, orientation, disparity and disparity gradient, in positive (near-to-far), zero and negative (far-to-near) populations", "page": 74},
+    {"name": "Habituative transmitter gate", "what_it_does": "Multiplicatively gates total input; used in the developmental run, on V2 angle and disparity-gradient inputs in the Necker runs, and to switch interpretations", "page": 60},
+    {"name": "Instar and outstar learning", "what_it_does": "Instar law for long-range excitatory weights W; outstar laws for short-range inhibitory weights B+ and B-; all weights start at zero", "page": 62},
+    {"name": "Spatial and orientational competition", "what_it_does": "Competition terms that give T-junction sensitivity without T-junction operators", "page": 67},
+    {"name": "Near-to-far boundary pruning", "what_it_does": "Boundaries at a nearer depth inhibit representations at farther depths", "page": 36},
+    {"name": "Boundary-gated filling-in across depths", "what_it_does": "Diffusion coefficient gated by the boundary at the same depth (strong barrier) and at the nearest and second-nearest depths (weaker barriers)", "page": 81},
+    {"name": "Attention spreading along boundaries", "what_it_does": "Attention to one vertex propagates along the square's boundary, breaks T-junctions and selects a percept", "page": 34}
+  ],
+  "equations": {
+    "numbered_count": 77,
+    "state_variables": ["v", "z", "h", "W", "B+", "B-", "s", "c", "n", "a", "g", "x+", "x-", "F+", "F-"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 118,
+    "not_printed": [
+      "g_leak (leakage conductance of Eq 1; Eq 2 uses a decay rate alpha with no value)",
+      "D1, D2, D3 depth values",
+      "absolute input magnitudes and numerical input arrays",
+      "adaptive integrator tolerances and initial step",
+      "grid size and number of simulated positions",
+      "N (number of cells in Eq 4)",
+      "fitted or data-derived source of the values"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Adaptive step-size Runge-Kutta 4,5 in Matlab for the dynamics; Euler for the adaptive-weight learning laws at a slower time scale",
+    "step": null,
+    "stated_on_page": 57
+  },
+  "simulations": [
+    {"name": "Developmental self-organisation of V1 layer 2/3A", "figure": "Figure 8", "shows": "Angle-tuned and colinear cells emerge from zero weights over about 6000 presentations of six hand-made inputs; habituative gates keep one cell from winning every time", "inputs_printed": false},
+    {"name": "Necker cube, one attentional focus", "figure": "Figures 9 to 18", "shows": "Colinear and angle cells along edges and corners, attention spreading along the first square, T-junction breaking, near-to-far pruning, disambiguation and a final boundary", "inputs_printed": false},
+    {"name": "Necker cube, different attentional vertex", "figure": "Figure 19", "shows": "Second square placed at D1; negative disparity-gradient cells dominate and give a different boundary", "inputs_printed": false},
+    {"name": "Necker cube of a different length", "figure": "Figure 20", "shows": "Grouping forced between D1 and D2, so the second square lies at D2", "inputs_printed": false},
+    {"name": "Necker cube reversals", "figure": "Figure 21", "shows": "Habituation in V2 switches the interpretation and cycles back; time steps 15, 49, 77 and 100", "inputs_printed": false},
+    {"name": "Slant without monocular cues", "figure": "Figure 22", "shows": "Flat surface gives zero cells at one depth; slanted surface gives zero and positive cells; neon slanted surface gives a positive boundary completed at D2", "inputs_printed": false},
+    {"name": "Filling-in of flat, slanted and neon surfaces", "figure": "Figure 23", "shows": "Lightness [ON - OFF]+ at D1 to D3; depth estimate constant for the flat surface and rising across the slanted surface", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Necker cube percept depends on which angle is attended (reproduced qualitatively, no fit)", "source_cited": "Kawabata (1986)"},
+    {"finding": "Attention spreads along object boundaries", "source_cited": "Roelfsema et al. (1998)"},
+    {"finding": "Slant aftereffects, with aftereffect slant opposite the adapting slant", "source_cited": "Ryan and Gillam (1993); Lee (1999)"},
+    {"finding": "Tse (1999) cube, where edges are colinear in 2D but not in 3D", "source_cited": "Tse (1999)"},
+    {"finding": "Bistable percepts in disparity-perspective cue-conflict displays", "source_cited": "van Ee et al. (2002)"},
+    {"finding": "Weighting of disparity and monocular cues in slant judgement", "source_cited": "Landy et al. (1995); Stevens et al. (1991)"},
+    {"finding": "3D neon colour spreading (the authors say the model explains it; no data cited in the note)", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Absolute input magnitudes and numerical input arrays are not printed; inputs are described as generated by hand",
+      "Depth values D1, D2 and D3 are not given numerically",
+      "Printed forms conflict or look garbled: sign(x) and the exponent of Eqs 18, 19 and 33; sigma_p in Eqs 27, 33 and 44; the (1 - n) term of Eq 25; the surround exponent of Eq 69; the OFF output sum in Eqs 72 and 73; the OFF equilibrium swaps C and S in Eqs 64 to 71",
+      "Leakage conductance g_leak (Eq 1) is not given, and Eq 2 has no value for the decay rate alpha",
+      "Integrator tolerances and initial step are not printed",
+      "Grid size and number of positions are not stated",
+      "Two values of epsilon and two of A_h for the V2 angle block are printed; gamma2 = 0.7 in that block does not occur in its equations"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Input magnitudes and numerical input arrays, which the paper does not print",
+      "A choice of the intended sign, exponent and sum forms for the printed equations, which the paper does not settle",
+      "The full Figure 3 model result, which the paper says should not change but does not test"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1999)", "relation": "extends"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "extends"},
+    {"work": "Grossberg and Howe (2003)", "relation": "extends"},
+    {"work": "Grossberg (1994)", "relation": "extends"},
+    {"work": "Grossberg and McLoughlin (1997)", "relation": "extends"},
+    {"work": "Grossberg and Mingolla (1985a, b)", "relation": "extends"},
+    {"work": "Grossberg and Williamson (2001)", "relation": "extends"},
+    {"work": "Gove, Grossberg and Mingolla (1995)", "relation": "extends"},
+    {"work": "Raizada and Grossberg (2001)", "relation": "extends"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Kellman and Shipley (1991)", "relation": "uses"},
+    {"work": "Landy et al. (1995)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "compares"},
+    {"work": "Grossberg (1997)", "relation": "compares"},
+    {"work": "Tse (1999)", "relation": "compares"},
+    {"work": "Kawabata (1986)", "relation": "compares"},
+    {"work": "Roelfsema et al. (1998)", "relation": "compares"},
+    {"work": "Hupe et al. (1998)", "relation": "compares"},
+    {"work": "Witkin and Tanenbaum (1983)", "relation": "compares"},
+    {"work": "Grossberg (1980)", "relation": "cites-for-equations"},
+    {"work": "Mingolla et al. (1999)", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg (1980)", "Mingolla et al. (1999)"],
+  "key_claims": [
+    {"claim": "3D boundary representations arise from non-classical V1 and V2 feedback interactions, and colinear, angle and disparity-gradient cells are variants of one grouping circuit", "page": 4},
+    {"claim": "Boundary grouping and surface filling-in are distinct and complementary, and filling-in must be controlled across depth planes", "page": 16},
+    {"claim": "Angle cells bias which disparity-gradient cells fire, and grouping among them selects a globally consistent interpretation that disambiguates 2D images in 3D", "page": 20},
+    {"claim": "Habituative transmitter gates make the developmental run diverse and drive the bistability", "page": 25},
+    {"claim": "The slant aftereffect follows from habituation of positive disparity-gradient cells, so a zero-slant test activates zero and negative cells more (explained qualitatively)", "page": 53},
+    {"claim": "The 3D grouping kernel is the first mathematical description of 3D grouping, including illusory contours across depth (the authors' own statement, not assessed)", "page": 52}
+  ],
+  "limits_stated": [
+    "The anatomical interpretation is not established; the authors say definitive experiments on 3D slanted and curved surfaces have not been done",
+    "Layers 1, 4 and 6 are omitted from the simulated circuit; the results should not change under the full model, which is not tested",
+    "Straight (slanted) groupings are treated in the text; curved surfaces are said to work in much the same way",
+    "The selectivity of V2 angle cells is assumed to be learned from image statistics; no learning mechanism is given and no simulation of that learning is reported",
+    "Only eight corner types of angle cell are simulated",
+    "Bottom-up inputs are hand-made",
+    "No quantitative comparison with data is reported",
+    "Direct evidence for depth-selective clustering of angle cells is lacking; the hypercolumn in Figure 6b is schematic",
+    "The curved-line cube of Figure 24a and the two-square percept of Figure 24b have no simulation"
+  ],
+  "open_points": [
+    "Eqs 18, 19 and 33: sign(x) for x < 0 and the exponent form are printed inconsistently; the intended form is not settled from the text",
+    "Eq 25 prints (1 - n) on the N^P term where the other cell equations print 1 plus the cell's own variable; the reason is not given",
+    "Eq 39 uses A_h, and the B.3.3 text prints A_h = 0.005 and A_h = 0.03; the note does not assign the 0.03 to B_h",
+    "Eq 56 prints a squared sum (i + j)^2 for the distance term; the text describes a Gaussian in distance",
+    "Eq 69 has no minus sign in the surround exponent, where Eq 68 has one",
+    "Eqs 72 and 73: OFF output printed as a sum; the ON output subtracts",
+    "Eqs 48 and 49 use theta_g and H^Ed where the rest of the block uses beta_g and H^Eg; read as notation slips, not resolved",
+    "Eq 44 has no sigma_p assigned in the B.4.1 text; Eq 13 has no superscript + on the presynaptic bracket in the display, though the prose writes it",
+    "Figure 2 caption places the feedback via layer 1; the text and Figure 3 caption give V2 layer 6, V1 layer 5 and V1 layers 6 to 4",
+    "Figure 17 text says zero cells at D3 suppress those at D1 and D2; Figure 18 shows the zero row with boundaries at D1 and D3 and D2 empty; both are recorded",
+    "Figure 23 caption gives D2 as greater in the middle of the slanted surface; the prose says equal",
+    "epsilon is printed with four values (0.1, 0.3697, 0.64, 1000) and A_h twice for V2 angle cells",
+    "The parameter count of 118 depends on an unsettled convention; the note's recount range is 117 to 124",
+    "PDF 93 and 94 have no page image; their page views come from the text layer",
+    "The Figure 21 and Figure 18 zero-row readings were checked on the page image in the merge check"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eqs 1, 2 and 64 to 73 give the membrane and shunting LGN dynamics and equilibria"},
+    {"area": "pathway", "how": "Habituative transmitter gate (Eqs 7, 38 to 40, 51) and the disynaptic inhibition balance of bipole cells"},
+    {"area": "layer", "how": "Cells sit in V1 and V2 layer 2/3A, with feedback through layers 6 and 5 and 6 to 4; the simulated circuit omits layers 1, 4 and 6"},
+    {"area": "laminart", "how": "3D LAMINART is a direct extension of the 2D LAMINART V1 and V2 circuit"},
+    {"area": "lightness", "how": "The ON and OFF LGN stage and the [ON - OFF]+ lightness read-out at each depth (Section 4.6.2)"},
+    {"area": "fillingin", "how": "Boundary-gated filling-in across depths, Eqs 74 to 77, with strong and weak depth barriers"},
+    {"area": "learning", "how": "Instar law for W (Eq 13) and outstar laws for B+ and B- (Eqs 14, 15), with zero initial weights"},
+    {"area": "none", "how": "No bearing on cartword, listparse, kg14 or match: the paper has no list chunking, no ART search and no reset"}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. It records Audit A and Audit B (corrections applied, about 150 sentences checked), an equation reconciliation (82 rows, 0 different, 117 constants checked, 0 different), a merge check (corrections applied; a sample of statements, not a full census), and two Codex reconciliation passes (material corrections applied). The doubts listed under Uncertain stand unchanged.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations: rows for Eqs 18, 19, 25, 33, 39, 44, 48, 49, 56, 64 to 73",
+      "Parameters: epsilon and A_h printed more than once; gamma2 in the V2 angle block; the 118 count",
+      "Simulations: Figures 17, 18, 21 and 23",
+      "Page views: PDF 93 and 94 (text layer only)",
+      "Merge check: sample, not census"
+    ]
+  },
+  "verdict_note": "Kind stays model: the paper prints its own 3D LAMINART equations (Eqs 1 to 77). Port stays partly: every simulation's bottom-up inputs are described as hand-generated with no absolute magnitudes or numerical arrays (PDF 28, 59, 66), and the depth values D1 to D3 are not printed (PDF 28, 50), so the Necker and slant runs cannot be rebuilt from the paper alone."
+}

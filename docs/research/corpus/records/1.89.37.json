@@ -1,0 +1,312 @@
+{
+ "tumbler": "1.89.37",
+ "title": "A neural theory of speech acquisition and production",
+ "authors": [
+  "Guenther, F. H.",
+  "Vladusich, T."
+ ],
+ "year": 2012,
+ "venue": "Journal of Neurolinguistics 25, 408-422",
+ "kind": "theory-no-equations",
+ "verdict_note": "No numbered or displayed equation is printed on any of pp. 1 to 14, and the DIVA equations are referred to Guenther, Ghosh and Tourville (2006), so the paper prints no model equations to build (pp. 1 to 14).",
+ "family": [
+  "motor-control",
+  "neuroscience-data",
+  "speech-and-language"
+ ],
+ "tags": [
+  "diva",
+  "speech-sound-map",
+  "mirror-neurons",
+  "feedback-control-map",
+  "go-signal",
+  "auditory-perturbation",
+  "somatosensory-perturbation",
+  "sensorimotor-adaptation",
+  "babbling",
+  "pseudoinverse-jacobian"
+ ],
+ "summary": "An overview of the DIVA model of speech acquisition and production. It argues that the model's speech sound map neurons are a speech analogue of monkey F5 mirror neurons, and it gives the architecture in words and a schematic, with the computational detail referred to Guenther, Ghosh and Tourville (2006). It reports three experiments: F1 auditory perturbation with compensation in 75-150 ms and planum temporale activity; a jaw block with supramarginal and right premotor activity; and a sustained F1 shift with an adaptation curve that the simulation reproduces. It predicts that mirror-like units arise from imitation learning rather than driving it.",
+ "named_models": [
+  "DIVA"
+ ],
+ "mechanisms": [
+  {
+   "name": "speech sound map",
+   "what_it_does": "Acquires discrete sound units from the auditory state map; its feedback projections define the expected sensory feedback for each target sound; its feedforward projections elicit motor programs. Its neurons are mirror-like.",
+   "page": 4
+  },
+  {
+   "name": "feedforward command",
+   "what_it_does": "Path from the speech sound map to articulator velocity and position maps in primary motor cortex, supplemented by the superior paravermal cerebellum.",
+   "page": 4
+  },
+  {
+   "name": "auditory target region and auditory error map",
+   "what_it_does": "Target projection from the speech sound map inhibits the auditory error map in posterior superior temporal gyrus and planum temporale; the paper calls this inhibitory projection unique to DIVA relative to mirror neurons.",
+   "page": null
+  },
+  {
+   "name": "somatosensory error map",
+   "what_it_does": "Compares the somatosensory target with the incoming somatosensory state in the supramarginal gyrus.",
+   "page": 4
+  },
+  {
+   "name": "feedback control map",
+   "what_it_does": "In right ventral premotor cortex; turns sensory errors into corrective motor commands.",
+   "page": 9
+  },
+  {
+   "name": "GO signal",
+   "what_it_does": "Computed by the supplementary motor area and basal ganglia; gates speech sound map output to motor cortex from zero to one and sets speaking rate in proportion to its magnitude. At zero, output is gated off.",
+   "page": null
+  },
+  {
+   "name": "pseudoinverse Jacobian sensory-to-motor mapping",
+   "what_it_does": "Maps sensory errors to motor commands; learned during babbling for the auditory mapping and for the somatosensory mapping.",
+   "page": 5
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "population firing rate of model neurons, rectified at zero (Section 5)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "gains",
+   "time constants",
+   "reversal potentials",
+   "learning rates",
+   "synaptic weight values",
+   "numerical model constants generally"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "syllable production fMRI simulation",
+   "figure": "Fig. 2",
+   "shows": "Simulated BOLD response for single-syllable production, convolving total synaptic input (not firing rate) with a hemodynamic response peaking 4-6 s after a neural burst, compared with measured activations.",
+   "inputs_printed": false
+  },
+  {
+   "name": "auditory F1 perturbation simulation",
+   "figure": "Fig. 5",
+   "shows": "Simulated F1 compensation to a 30% upward or downward shift with 18 ms delay on 1 in 4 trials, falling within the 95% interval of subjects.",
+   "inputs_printed": true
+  },
+  {
+   "name": "jaw-block simulation",
+   "figure": "Fig. 6",
+   "shows": "Simulated jaw-perturbed speech, made before the experiment, compared with the balloon perturbation activations.",
+   "inputs_printed": true
+  },
+  {
+   "name": "sustained F1 shift adaptation simulation",
+   "figure": "Fig. 7",
+   "shows": "Adaptation curve over 65 epochs (15 baseline, 16-20 ramp, 21-45 training, 46-65 post-test) that matches the data except at one ramp-phase epoch and reproduces the after-effect.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Compensation to an F1 perturbation within 75-150 ms, with activity in left planum temporale",
+   "source_cited": "Tourville, Reilly and Guenther (2008)"
+  },
+  {
+   "finding": "Activity in the supramarginal gyrus and right ventral premotor cortex under a jaw block (balloon) perturbation",
+   "source_cited": null
+  },
+  {
+   "finding": "Sensorimotor adaptation to a sustained F1 shift, with an after-effect",
+   "source_cited": "Villacorta, Perkell and Guenther (2007)"
+  },
+  {
+   "finding": "More distinct auditory representations associated with more distinct productions",
+   "source_cited": "Perkell et al. (2004); Villacorta et al. (2007)"
+  },
+  {
+   "finding": "Inhibition of auditory cortex during one's own speech",
+   "source_cited": "Creutzfeldt et al. (1989); Houde et al. (2002); Numminen and Curio (1999); Wise et al. (1999)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "no numbered or displayed equations printed",
+   "no numerical gains, time constants, learning rates or weight values printed",
+   "numerical method, step size and integrator not stated on any page",
+   "computational details referred to Guenther, Ghosh and Tourville (2006)"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Guenther, Ghosh and Tourville (2006) for the full model equations and parameters",
+   "Guenther et al. (1998) for the babbling-based sensory-to-motor mapping, cited as an earlier simulation",
+   "the experimental data and constraints this paper gives (75-150 ms latency, Fig. 5 compensation, Fig. 7 adaptation curve) as targets for a port"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Guenther (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther et al. (2006)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Guenther et al. (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther and Gjaja (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther et al. (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Callan et al. (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ghosh (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Houde and Jordan (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Tourville et al. (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Villacorta et al. (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Perkell, Guenther et al. (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Perkell, Matthies et al. (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wilson, Saygin, Sereno and Iacoboni (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Rizzolatti et al. (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rizzolatti and Arbib (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rizzolatti, Fogassi and Gallese (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gallese et al. (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Iacoboni et al. (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Iacoboni and Dapretto (2006)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lotto, Hickok and Holt (2009)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hickok (2009)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lingnau, Gesierich and Caramazza (2009)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mahon and Caramazza (2008)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Guenther, Ghosh and Tourville (2006)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The speech sound map explains mirror-like activity without mirror neurons needing to drive action understanding",
+   "page": null
+  },
+  {
+   "claim": "The model predicts that mirror neurons emerge from imitation learning rather than driving it",
+   "page": null
+  },
+  {
+   "claim": "The right-lateralised ventral premotor feedback control map is supported by the perturbation studies",
+   "page": 9
+  },
+  {
+   "claim": "The model qualitatively accounts for most of the activation in syllable production",
+   "page": 9
+  },
+  {
+   "claim": "The model reproduces the sustained-shift after-effect in the fourth phase, with productions not significantly different from the data except at one epoch",
+   "page": 12
+  }
+ ],
+ "limits_stated": [
+  "The mirror-neuron role in human speech is questioned by others (Section 3, citing Lingnau et al., 2009; Hickok, 2009; Lotto et al., 2009; Mahon and Caramazza, 2008)",
+  "The previous DIVA version predicted bilateral primary motor activity, which the experiments did not show",
+  "The speech sound map pathways from superior temporal cortex are generally omitted from current implementations (Section 4)",
+  "The speech sound map link to speech perception is described as a proposal (Section 6)",
+  "The fMRI separability prediction is described as currently untested (Section 7, p. 13); the inhibition-during-own-speech data are described as currently lacking"
+ ],
+ "open_points": [
+  "The journal name is on page 2 but not in the indexed text; the note takes it from the page layer",
+  "The year of record: 2012 from the running head, while the indexed text shows 2008 and 2009 dates",
+  "The numerical method, step size and parameters are not printed; no page says whether Figs. 2, 5 and 7 simulations were run for this paper",
+  "The pilot articulometry study (Section 5.2, p. 10) is described in one sentence with no figure or data",
+  "The 95% interval agreement is the authors' own; no test statistic is given",
+  "The status of the untested fMRI prediction is the authors' claim and was not checked against later data"
+ ],
+ "lamina": [
+  "kernel: the paper says model neurons are population firing rates rectified at zero, with output the net activity when above zero (p. 6); no shunting rate or signal function form is printed",
+  "pathway: the GO signal gates speech sound map output to motor cortex from zero to one (Section 7), a gate with no printed form",
+  "learning: sensory-to-motor mapping learned during babbling through a pseudoinverse Jacobian (pp. 5, 10); the paper predicts fast, stable auditory learning and slow somatosensory learning (Section 7)",
+  "none: layers 6, 4 and 2/3, cartword, listparse, kg14, laminart, lightness, fillingin and match are not bearing on this paper's content; its maps are cortical areas, not laminar layers"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters",
+   "Port assessment"
+  ]
+ }
+}

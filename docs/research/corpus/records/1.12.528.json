@@ -1,0 +1,339 @@
+{
+ "tumbler": "1.12.528",
+ "title": "Towards a theory of the laminar architecture of cerebral cortex: computational clues from the visual system",
+ "authors": [
+  "Rajeev D. S. Raizada",
+  "Stephen Grossberg"
+ ],
+ "year": 2001,
+ "venue": "Submitted to Cerebral Cortex (Technical Report CAS/CNS-01-12)",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision"
+ ],
+ "tags": [
+  "laminart",
+  "folded-feedback",
+  "on-center-off-surround",
+  "bipole-grouping",
+  "preattentive-attentive-interface",
+  "art-matching",
+  "curve-tracing",
+  "collinear-flankers",
+  "contrast-cross-over",
+  "layer-6-feedback",
+  "illusory-contours",
+  "laminar-projections"
+ ],
+ "summary": "A review and theory paper on the LAMINART model of V1 and V2. The authors argue that top-down attention, folded back from layer 6 into layer 4 through a modulatory on-center off-surround, can enhance and select active cells without creating suprathreshold activity by itself, and that layer 2/3 collinear grouping feeds back through the same path. Two simulations reproduce Roelfsema et al. (1998) attentional spread along a traced curve, with onset near 200 ms, and Polat et al. (1998) collinear-flanker contrast cross-over. The paper treats the folded path as an implementation of ART matching and offers a hypothesis that sensory cortices of all modalities share it. The model is stated in words only; no equations, parameters or integration method are printed.",
+ "named_models": [
+  "LAMINART",
+  "ART (matching rule)"
+ ],
+ "mechanisms": [
+  {
+   "name": "modulatory on-center off-surround from layer 6 to layer 4",
+   "what_it_does": "Layer 6 weakly excites layer 4 spiny stellates and drives layer 4 inhibitory interneurons that form a broader off-surround; the on-center is subthreshold and modulatory.",
+   "page": 9
+  },
+  {
+   "name": "folded feedback",
+   "what_it_does": "Attention entering layer 6 is fed back into the feedforward stream through the 6 to 4 path, enhancing and selecting active cells; groupings in layer 2/3 feed back the same way to select the strongest grouping.",
+   "page": null
+  },
+  {
+   "name": "bipole collinear grouping",
+   "what_it_does": "Long-range excitatory layer 2/3 pyramidal connections link cells with similar orientations along collinear axes; layer 2/3 inhibitory interneurons keep the outward grouping subthreshold.",
+   "page": null
+  },
+  {
+   "name": "ART matching rule",
+   "what_it_does": "Inputs with matching top-down excitation are enhanced, nonmatching inputs are suppressed, and top-down feedback alone is only modulatory and cannot produce above-threshold activity.",
+   "page": 20
+  },
+  {
+   "name": "interlaminar feedback 2/3 to 6 to 4 to 2/3",
+   "what_it_does": "Layer 2/3 groupings feed into layer 6 and then into the 6 to 4 on-center, closing the loop back to layer 2/3.",
+   "page": null
+  },
+  {
+   "name": "layer 1 to layer 2/3 attentional input",
+   "what_it_does": "Layer 1 dendrites of layer 2/3 cells may carry an attentional modulatory input; the paper says this pathway is explored in Raizada and Grossberg (2001).",
+   "page": 9
+  },
+  {
+   "name": "Gaussian attentional feedback into V1 layer 6",
+   "what_it_does": "In the Roelfsema simulation, a two-dimensional Gaussian feeds V1 layer 6 at the curve end nearest fixation from stimulus onset.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "layer 6 to 4 on-center strength",
+   "off-surround strength",
+   "horizontal connection range",
+   "attention Gaussian width",
+   "attention Gaussian amplitude",
+   "flanker spacing and size",
+   "simulation time step"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Roelfsema et al. (1998) curve tracing",
+   "figure": "Figure 2, panel c (PDF p. 11); text PDF pp. 11-12",
+   "shows": "Attentional enhancement spreads through layer 2/3 along a traced curve, with onset delayed to about 200 ms after stimulus onset, as in the data; a control with attention and no bottom-up stimulus gives only subthreshold layer 2/3 excitation.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Polat et al. (1998) collinear flankers",
+   "figure": "Figures 3 (PDF p. 12) and 4 (PDF p. 13)",
+   "shows": "Collinear flankers raise the response to a low-contrast target and reduce the slope of the contrast-response curve, giving a cross-over in V1 layers 4 and 2/3; the flanker-alone grouping in V2 layer 2/3 feeds back through V2 layer 6 and primes the target position.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Attentional enhancement spreads along a traced smooth curve in macaque V1, with onset delayed by about 200 ms",
+   "source_cited": "Roelfsema, Lamme and Spekreijse (1998)"
+  },
+  {
+   "finding": "Spread of attentional enhancement predicts monkeys' behavioural performance in the curve-tracing task",
+   "source_cited": "Roelfsema and Spekreijse (2001)"
+  },
+  {
+   "finding": "Contrast-dependent facilitation and suppression of a Gabor target by collinear flankers, giving a cross-over in cat V1",
+   "source_cited": "Polat, Mizobe, Pettet, Kasamatsu and Norcia (1998)"
+  },
+  {
+   "finding": "Attention modulates collinear facilitation (cited, not simulated)",
+   "source_cited": "Ito and Gilbert (1999)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "verdict_note": "The note finds no numbered or displayed model equations anywhere in the text, and every page from PDF 1 to 25 was viewed as an image with none on it (Equations section, PDF pp. 1 to 25), so the paper prints no equations to build from.",
+  "blockers": [
+   "no cell equations",
+   "no weights, kernel widths or ranges",
+   "no thresholds or time constants",
+   "attention Gaussian width and amplitude not given",
+   "flanker spacing and size not given",
+   "simulation time step and integration method not stated",
+   "connection signs and kernels given only as qualitative description"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "algorithmic details and cell equations in Grossberg and Raizada (2000)",
+   "algorithmic details in Grossberg and Williamson (2001)",
+   "algorithmic details in Raizada and Grossberg (2001)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1999a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Raizada (2000)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Raizada and Grossberg (2001)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Williamson (2001)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1980, 1995, 1999a, 1999b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Mingolla (1985)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Ross (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "uses"
+  },
+  {
+   "work": "Heeger (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Felleman and Van Essen (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Salin and Bullier (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (2000a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Stemmler, Usher and Niebur (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Li (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Somers et al. (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Yen and Finkel (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Williams and Jacobs (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Heitger et al. (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Neumann and Sepp (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Finkel and Edelman (1989)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mumford (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rao and Ballard (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Harth, Unnikrishnan and Pandya (1987)",
+   "relation": "compares"
+  },
+  {
+   "work": "Olshausen, Anderson and Van Essen (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ullman (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Tsotsos et al. (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Usher and Niebur (1996)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg and Raizada (2000)",
+  "Grossberg and Williamson (2001)",
+  "Raizada and Grossberg (2001)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The 6 to 4 folded feedback is shared by attention and grouping; attention modulates layer 2/3 but cannot on its own cause suprathreshold activity, and this resolves the preattentive-attentive interface problem.",
+   "page": 5
+  },
+  {
+   "claim": "The model reproduces attentional enhancement spreading along a traced curve in V1, with onset delayed to about 200 ms as in the data.",
+   "page": 12
+  },
+  {
+   "claim": "The model reproduces the contrast cross-over of collinear flankers in V1 layers 4 and 2/3.",
+   "page": 13
+  },
+  {
+   "claim": "The folded 6 to 4 path implements ART matching in laminar circuitry.",
+   "page": 20
+  },
+  {
+   "claim": "The same layer 6 to 4 selection circuit lets the developing brain keep the matching rule at every position along a grouping, so pre-attentive grouping is its own attentional prime.",
+   "page": 20
+  },
+  {
+   "claim": "Folded feedback may serve sensory cortices of all modalities beyond attention and grouping (a hypothesis in Section 5.2).",
+   "page": 18
+  }
+ ],
+ "limits_stated": [
+  "The model implements only the boundary side of boundary and surface processing; surface colour and lightness are left out, and fast lateral filling-in is noted but not modelled.",
+  "Magnocellular and parvocellular subdivisions, spatial frequency analysis and the role of layer 5 are not included.",
+  "Motion capture is cited to other work, and the model has no detailed laminar interpretation of it yet.",
+  "Extensions to stereopsis, 3-D surfaces and lightness illusions are cited to other work and are not part of this model.",
+  "The algorithmic details are in Grossberg and Raizada (2000), Grossberg and Williamson (2001) and Raizada and Grossberg (2001), not in this paper.",
+  "Non-visual laminar parallels (auditory, barrel, motor, prefrontal) are hypotheses; the mapping of laminar function in those areas remains to be worked out.",
+  "How the complementary What and Where processes appear in laminar circuitry remains to be worked out.",
+  "The layer 6 to 4 on-center off-surround is an untested prediction; the cited layer 4 length-tuning studies are consistent with it but did not test it directly.",
+  "Electrodes in the Schroeder group's studies did not penetrate deeper than layer 5, so those studies cannot test the layer 6 role."
+ ],
+ "open_points": [
+  "Publication status is not in the text: the title page says Submitted to Cerebral Cortex with report number CAS/CNS TR-2001-*** left blank, and the cover gives CAS/CNS-01-12.",
+  "Table 1 row for the LGN connection: the layer it acts on is not stated beyond the printed LGN to 6 arrow.",
+  "Simulation curve values are read from the figure axes and are approximate; the paper gives no fit statistic.",
+  "The statement that the same control held for all other simulations cannot be checked, since those simulations are not shown.",
+  "Relative strength of the three routes into V1 layer 6 is not stated; the paper presents one pathway (V2 layer 6 to V1 layer 1, then layer 5 apical dendrites, then layer 6).",
+  "Parameters section cites an Appendix (in the Figure 1 caption, PDF p. 8) that is not printed in the PDF; the note's Audit B could not resolve it.",
+  "The paper says top-down feedback controls plasticity and cites other work for it; no learning law is given here.",
+  "Bibliography (PDF pp. 26-35) was not viewed; the reference list shows extraction damage in the text layer.",
+  "The same extracted text is held under tumbler 1.12.461 under a file-name title; the catalog entry for 1.12.528 has no author or year."
+ ],
+ "lamina": [
+  "kernel: the paper states the shunting on-center off-surround and divisive, shunting off-surround effect on the contrast-response slope; it gives no kernel width or sign per connection.",
+  "pathway: the 6 to 4 modulatory on-center off-surround and the layer 2/3 horizontal bipole term with disynaptic inhibition are described in words.",
+  "layer: layers 6, 4 and 2/3 are the subject of the circuit, with the 6 to 4 path and the 2/3 to 6 to 4 to 2/3 loop.",
+  "cartword: none",
+  "listparse: none",
+  "kg14: none",
+  "laminart: this is the LAMINART review; V1 and V2 layers 6, 4 and 2/3 are described and two simulations are reported.",
+  "lightness: none; the paper leaves lightness out of its model.",
+  "fillingin: the paper says the model implements only the boundary side and that fast lateral filling-in is noted but not modelled.",
+  "match: the paper states the ART matching rule in three aspects and treats the folded 6 to 4 path as its laminar implementation.",
+  "learning: the paper says top-down feedback controls plasticity, citing other work; it gives no learning law."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Parameters (Appendix citation unresolved; Audit B, Equation or value doubts)",
+   "Audit B, Equation or value doubts"
+  ]
+ }
+}

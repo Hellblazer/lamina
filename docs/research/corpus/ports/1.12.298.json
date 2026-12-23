@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.298",
+  "headline": "Figure 3: a 40-cell ring of LAMINART layers 6 and 4 with interneurons and synaptic and axonal delays, no bipole cells; all cells funnel into one phase within a fraction of an oscillation, with phase jitter rising from about 1.5 to 3.3 ms.",
+  "headline_page": "PDF p. 10 (Figure 3)",
+  "one_line": "Delayed ring model of LAMINART layers 6, 4 and 2/3; without bipole cells, layers 4 and 6 resynchronize within a fraction of one oscillation.",
+  "equations_complete": true,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "Summation half-width M in the inhibitory sums of eqs 2 and 4 (the same index runs through eq 6, which Figure 3 does not use)",
+      "class": "constant",
+      "page": 15,
+      "status": "named_source_not_held",
+      "source": "1.12.354 and 1.12.456 (LAMINART, Raizada and Grossberg 2000/2001), both held",
+      "where": "p. 8 names LAMINART as the circuit. Neither held LAMINART note gives a summation half-width; 1.12.354 records that its W+ and W- kernel cell values are not printed in that paper. No page of 1.12.298 prints M."
+    },
+    {
+      "item": "Boundary rule for the 40-cell ring: how the sums in eqs 2 and 4 and the offsets i+j wrap at the ends of the ring",
+      "class": "numerical-procedure",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 15 says only 'ring of 40 cells per layer'; no wrap rule is printed."
+    },
+    {
+      "item": "Initial activity of the layer 4 inhibitory interneurons Y^(4)",
+      "class": "initial-condition",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": "The Figure 3 caption gives uniform 0.2 to 0.8 for 'all layer units' without naming populations; the appendix (p. 15) names layers 6 and 4 only."
+    },
+    {
+      "item": "Pre-start history of the delayed terms (X^(6), X^(4) at t - d_Sy and Y^(4) at t - |j| d_Ax - d_Sy) for times earlier than the largest delay, which depends on M",
+      "class": "initial-condition",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": "Eqs 1, 2 and 4 (p. 15 to 16) use delayed values; no page gives their values before t = 0."
+    },
+    {
+      "item": "Realization of the uniform random initial activity of layers 6 and 4 (no seed or draw is given)",
+      "class": "initial-condition",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 15 gives 'uniform random' for layers 6 and 4; the range is on p. 10. No seed or draw is printed."
+    }
+  ]
+}

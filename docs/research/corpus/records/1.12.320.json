@@ -1,0 +1,324 @@
+{
+ "tumbler": "1.12.320",
+ "title": "Consciousness CLEARS the Mind",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2007,
+ "venue": "Technical Report CAS/CNS-TR-07-013",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "sequence-working-memory",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "art",
+  "laminart",
+  "smart",
+  "vigilance",
+  "match-reset-search",
+  "resonance",
+  "consciousness",
+  "beta-oscillation",
+  "gamma-oscillation",
+  "stdp",
+  "attentional-shroud",
+  "vector-associative-map"
+ ],
+ "summary": "A long-form theoretical review by Grossberg of Adaptive Resonance Theory (ART) and its laminar extensions LAMINART and SMART. It argues that consciousness, learning, expectation, attention, resonance and synchrony are functionally linked, and that conscious states are a subset of resonant states. The paper gives no equations and reports no new simulations. It describes the ART match, reset and search cycle, the LAMINART 2/3-6-4-2/3 grouping loop and the SMART thalamocortical loop in prose and schematic figures. Its main predictions are that deeper cortical layers may express beta oscillations more often than superficial layers, and that mismatch-driven beta spikes fall outside the STDP window, which greatly lowers the chance that mismatched events are learned.",
+ "named_models": [
+  "ART",
+  "LAMINART",
+  "SMART",
+  "Vector Associative Map"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART match, reset and search cycle",
+   "what_it_does": "Mismatch between the top-down prototype V and input I lowers X to X*, releases an orienting arousal wave when inhibition falls far enough, resets Y, and the search continues until a match and resonance develop.",
+   "page": 11
+  },
+  {
+   "name": "Vigilance and match tracking",
+   "what_it_does": "Vigilance rho sets how large a mismatch the orienting system tolerates. Stated as a prose rule that raises vigilance until it is just above the match ratio, giving a minimax learning rule. No value is printed.",
+   "page": 15
+  },
+  {
+   "name": "LAMINART 2/3-6-4-2/3 feedback loop",
+   "what_it_does": "Layer 2/3 bipole grouping cells feed back through layer 5, layer 6 and the 6-to-4 path to layer 4, contrast-enhancing and amplifying the winning grouping. The 6-to-4 path is modulatory, an on-center for the winner and an off-surround for the rest.",
+   "page": 5
+  },
+  {
+   "name": "Direct layer 2/3-to-6 connection",
+   "what_it_does": "Direct connections from layer 2/3 to layer 6 in macaque V1, alongside the indirect route through layer 5.",
+   "page": 6
+  },
+  {
+   "name": "Shunting on-center off-surround competition with self-normalization",
+   "what_it_does": "Named as a shared mechanism; divisive normalization of layer 4 is attributed to Heeger (1992). No equation is given.",
+   "page": null
+  },
+  {
+   "name": "Habituative transmitter gates",
+   "what_it_does": "Signals from layer 6 to layer 4 are gated by habituative transmitters in the SMART account.",
+   "page": 14
+  },
+  {
+   "name": "SMART thalamocortical match and mismatch loop",
+   "what_it_does": "Layer 6 feedback matches bottom-up input in the specific thalamus, reaching it via the thalamic reticular nucleus. A nonspecific nucleus projects to layer 1, and its arousal burst triggers reset of the layer 5 to 6 to 4 pathway.",
+   "page": 14
+  },
+  {
+   "name": "Gamma and beta oscillation with STDP",
+   "what_it_does": "Match states produce gamma oscillations that facilitate STDP. Mismatch states produce slower beta oscillations whose spikes fall outside the STDP window.",
+   "page": 18
+  },
+  {
+   "name": "TRN gap-junction synchronization",
+   "what_it_does": "Sectors of the thalamic reticular nucleus are joined by gap junctions.",
+   "page": null
+  },
+  {
+   "name": "Vector Associative Map",
+   "what_it_does": "Spatial and motor learning in a mismatch state, with matching done by inhibition. The paper gives no further detail.",
+   "page": null
+  },
+  {
+   "name": "Boundary, surface and prototype attention",
+   "what_it_does": "Attention spreads along object boundaries, across surfaces within an attentional shroud, and to prototypes. The text gives no more detail.",
+   "page": null
+  },
+  {
+   "name": "Prefrontal working-memory extension",
+   "what_it_does": "A variation of the laminar circuits stores event sequences, learns categories that respond to stored sequences, and performs the sequences at variable speed under volitional control. No equations are given.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "I",
+   "X",
+   "X*",
+   "S",
+   "T",
+   "Y",
+   "V",
+   "U",
+   "F1",
+   "F2"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "vigilance rho",
+   "gain of the orienting system"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "SMART quantitative simulations",
+   "figure": null,
+   "shows": "Referred to on p. 19 as support for the SMART model, with no output shown and no source cited at that sentence. The text also says model simulations show that mismatches lead to slower beta oscillations, again without a source.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Boundary attention propagating along an object boundary (Grossberg and Raizada 2000)",
+   "figure": null,
+   "shows": "Cited simulation of boundary attention; not reproduced in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Fast-synchronizing ART and grouping circuits (Grossberg and Somers 1991; Grossberg and Grunewald 1997; Yazdanbakhsh and Grossberg 2004)",
+   "figure": null,
+   "shows": "Cited simulations; not reproduced in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Necker cube and bistable transparency (Grossberg and Swaminathan 2004; Grossberg and Yazdanbakhsh 2005)",
+   "figure": null,
+   "shows": "Cited simulations; not reproduced in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Balanced connections growing in development (Grossberg and Williamson 2001)",
+   "figure": null,
+   "shows": "Cited simulation of balanced excitation and inhibition in development; not reproduced in this paper.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Fast feedforward recognition of unambiguous scenes",
+   "source_cited": "Thorpe et al. 1996"
+  },
+  {
+   "finding": "Boundary attention propagating along an object's boundary",
+   "source_cited": "Roelfsema et al. 1998; Grossberg and Swaminathan 2004; Grossberg and Yazdanbakhsh 2005"
+  },
+  {
+   "finding": "Surface attention and the attentional shroud",
+   "source_cited": "Tyler and Kontsevich 1995; Fazl, Grossberg and Mingolla 2007"
+  },
+  {
+   "finding": "Slow perceptual learning without conscious awareness",
+   "source_cited": "Watanabe et al. (2003 or 2001; the text gives both)"
+  },
+  {
+   "finding": "Event-related potential sequences P120, N200 and P300, read as mismatch, arousal and reset",
+   "source_cited": "Banquet and Grossberg 1987"
+  },
+  {
+   "finding": "Overgeneralization in young children",
+   "source_cited": "Chapman et al. 1986; Clark 1973; Smith et al. 1985; Smith and Kemler 1978; Ward 1983"
+  },
+  {
+   "finding": "Medial temporal amnesia (low vigilance) and autism (high vigilance), proposed as vigilance disorders",
+   "source_cited": "Carpenter and Grossberg 1993; Grossberg and Seidman 2006"
+  },
+  {
+   "finding": "Beta oscillations more frequent in deep than in superficial layers",
+   "source_cited": "Buffalo, Fries and Desimone 2004 (Society for Neuroscience abstract)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The paper gives no equations of its own; circuits are described in prose and schematic figures.",
+   "Apart from the gamma and beta bands and the 10 to 20 ms STDP window, no numeric constant is printed, and vigilance rho has no value.",
+   "No network sizes, synaptic kernels, numerical method, step size or simulation protocol are printed.",
+   "The paper shows no simulation output of its own."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The LAMINART equations (Raizada and Grossberg 2001 and related work)",
+   "The SMART equations (Versace and Grossberg 2005, 2006; Grossberg and Versace 2007)",
+   "Parameter values and other quantities from the cited models"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg (1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1999a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg (2001, 2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Versace and Grossberg (2005, 2006)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Versace (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1976)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg (1991); Guenther et al. (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Shadlen and Newsome (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "van Vreeswijk and Sompolinsky (1998)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Raizada and Grossberg (2001) for LAMINART",
+  "Versace and Grossberg (2005, 2006) for SMART",
+  "Grossberg and Versace (2007) for SMART (cited as submitted)"
+ ],
+ "key_claims": [
+  {
+   "claim": "All conscious states are resonant states, and conscious events are a subset of resonant events; the converse is explicitly not predicted.",
+   "page": null
+  },
+  {
+   "claim": "In the sensory and cognitive domain, learning is match learning, and mismatch drives reset and search.",
+   "page": null
+  },
+  {
+   "claim": "Attention and pre-attentive grouping share one modulatory on-center off-surround decision circuit.",
+   "page": null
+  },
+  {
+   "claim": "Deeper cortical layers may express beta oscillations more often than superficial layers, because thalamocortical mismatch can reset them through layers 6 and 4 and mismatch also slows the oscillation. Experimentally reported (Buffalo et al. 2004); the relation to the SMART reset remains to be tested.",
+   "page": 19
+  },
+  {
+   "claim": "Mismatch beta spikes fall outside the STDP window, which greatly lowers the probability that mismatched events are learned.",
+   "page": 14
+  },
+  {
+   "claim": "Vigilance controls category generality, and match tracking gives a minimax learning rule.",
+   "page": 15
+  }
+ ],
+ "limits_stated": [
+  "The relation between the deep-layer beta property and the SMART reset prediction remains to be tested (p. 19).",
+  "The layer difference in beta is an average over time, since interlaminar feedback loops may synchronize all layers during a match (p. 19).",
+  "The predicted intracortical but interlaminar mechanisms in slow learning need testing.",
+  "The characterization of resonant but non-conscious events is called an important research theme and is not resolved.",
+  "The SMART and LAMINART quantitative models are referred to other papers and are not given here.",
+  "The benchmark studies are cited by URL and are not reported in the text."
+ ],
+ "open_points": [
+  "Whether the body's \"Watanabe et al. (2003)\" is an error for 2001 or a separate 2003 work; the reference list has an uncited Seitz and Watanabe (2003).",
+  "Whether Grossberg and Versace (2007) was published: the reference list says submitted, and the Figure 3 caption says reprinted with permission.",
+  "The published venue, if any; the text names only the technical report number.",
+  "Whether the vigilance rho in Figure 2 and the body is the same parameter in every use; the text is consistent but gives no value.",
+  "The source of the SMART simulation claim on p. 19 and of the statement that simulations show mismatches lead to slower beta; neither is cited at that sentence."
+ ],
+ "lamina": [
+  "kernel: shunting on-center off-surround competition with self-normalization and divisive normalization of layer 4 are named as shared mechanisms, with no equation.",
+  "pathway: the 6-to-4 modulatory on-center off-surround, habituative transmitter gates, and STDP coupled to gamma and beta oscillation.",
+  "layer: the layer assignments of LAMINART (layers 6, 4, 2/3 and the layer 5 route) and of the SMART thalamocortical loop, drawn in Figures 1 and 3.",
+  "laminart: the 2/3-6-4-2/3 resonant grouping loop and its hybrid digital and analog coherence.",
+  "match: ART match, reset and search with the orienting system, vigilance control and match tracking.",
+  "learning: match learning in ART, mismatch learning in the Vector Associative Map, and the STDP window; the paper does not name instar or outstar laws."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Pages to view"
+  ]
+ },
+ "verdict_note": "Kind changed from review to theory-no-equations because the paper proposes mechanisms (the SMART thalamocortical loop on p. 14, the gamma and beta prediction on p. 18) and prints no model equations on any of its pages (note sections Equations and Equation reconciliation), and the port verdict stays not-a-model for the same reason."
+}

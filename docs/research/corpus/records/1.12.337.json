@@ -1,0 +1,187 @@
+{
+  "tumbler": "1.12.337",
+  "verdict_note": "The paper states mechanisms in words and figure captions and prints no numbered or displayed equations on pp. 1 to 27 (Equations section; Audit A), so by the rubric it is theory without equations and the verdict is not-a-model.",
+  "title": "Cortical dynamics of three-dimensional form, color, and brightness perception: I. Monocular theory",
+  "authors": ["Stephen Grossberg"],
+  "year": 1987,
+  "venue": "Perception & Psychophysics, 41(2), 87-116",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "bc-system",
+    "fc-system",
+    "end-cuts",
+    "bipole",
+    "cc-loop",
+    "gated-dipole",
+    "filling-in",
+    "oc-filter",
+    "illusory-contours",
+    "neon-color-spreading",
+    "hyperacuity",
+    "double-opponent"
+  ],
+  "summary": "A monocular theory of how form, color and brightness percepts are built, the first half of a two-part pair whose second part is binocular. It proposes a Boundary Contour System of invisible, oriented, cooperative-competitive boundaries, built from oriented masks, an OC filter, two competitive stages and a bipole cooperative loop. It also proposes a Feature Contour System that discounts the illuminant and fills in color and brightness within compartments the boundaries define. The paper applies this architecture to many phenomena, including illusory contours, neon spreading, tissue contrast, hyperacuity, metacontrast and motion segmentation, and argues that boundaries become visible by separating filling-in domains. It has no numbered equations and no printed fitted parameters. Four figures show model outputs on schematic inputs, and the rest is interpretation of earlier data.",
+  "named_models": [
+    "Boundary Contour System (BCS)",
+    "Feature Contour System (FCS)",
+    "Object Recognition System (ORS)",
+    "CC loop",
+    "OC filter",
+    "gated dipole field"
+  ],
+  "mechanisms": [
+    {"name": "oriented masks", "what_it_does": "Elongated receptive fields at every position respond to oriented local contrast, not only to edges.", "page": null},
+    {"name": "OC filter", "what_it_does": "Pairs of like-oriented masks with opposite direction-of-contrast combine into complex-cell-like detectors sensitive to orientation and amount of contrast but not direction of contrast.", "page": null},
+    {"name": "first competitive stage", "what_it_does": "On-center off-surround among like-oriented cells at nearby positions, described as shunting or divisive.", "page": 25},
+    {"name": "second competitive stage (push-pull)", "what_it_does": "Competition between perpendicular orientations at the same position; together with the first stage it produces end cuts.", "page": null},
+    {"name": "CC loop", "what_it_does": "Bipole cells with two receptive-field branches fire only when both are active (statistical and gate); their feedback excites like-oriented first-stage cells, which makes the loop autocatalytic, lets it choose one sharp boundary from a band of orientations, and holds a boundary with hysteresis.", "page": null},
+    {"name": "gated dipole field", "what_it_does": "Second-stage field of on-cells and off-cells; active on-cells excite bipole fields and active off-cells inhibit them, giving spatial impenetrability.", "page": 15},
+    {"name": "multiscale self-similar bipole thresholds", "what_it_does": "Each spatial scale has its own OC filter and CC loop; self-similarity is offered as the reason the Delta-neighborhood factor of 2 to 3 holds across element sizes.", "page": 16},
+    {"name": "double-opponent color cells", "what_it_does": "Respond to color edges after discounting the illuminant in the FC System.", "page": null},
+    {"name": "FC syncytium with BC-gated barriers", "what_it_does": "Filling-in is averaging in electrotonically coupled compartments, attenuated with distance at a determinate rate; BC signals act as inhibitory gates that raise membrane resistance and block spread, and also feed the FC cells.", "page": 20},
+    {"name": "motion dipole field", "what_it_does": "Competitive stages driven by directionally sensitive (Reichardt-type) cells that amplify the preferred dot-density orientation and direction of movement, with the CC loop grouping the result into emergent segmentations.", "page": 26}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 4,
+    "not_printed": [
+      "synaptic weights of the CC loop, OC filter, gated dipole and syncytium",
+      "diffusion constant and syncytial space constant",
+      "time constants",
+      "threshold values",
+      "mask size of the first competitive stage and of the CC loop bipoles",
+      "Gaussian widths, amplitudes and normalization of the difference-of-Gaussian input masks",
+      "filling-in attenuation rate",
+      "integration step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Figure 7 oriented-mask field response to a line end",
+      "figure": "Figure 7 (p. 9)",
+      "shows": "Response of an oriented-mask field to a black vertical line end on white; strong vertical responses along the line sides and very small responses near the end. Reprinted from Grossberg and Mingolla (1985b).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Figure 8 second-stage end cuts",
+      "figure": "Figure 8 (p. 9)",
+      "shows": "Output of the second competitive stage on the Figure 7 input, with horizontal end-cut activations at line ends. Reprinted from the same 1985 publication.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Figure 13 CC loop time course",
+      "figure": "Figure 13 (p. 13)",
+      "shows": "Second-stage y field at six successive times on two noisy vertical inducers and an intervening horizontal element: transient horizontal end cuts, then a sharp vertical boundary formed by bisection until connected.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Figure 14 textural grouping",
+      "figure": "Figure 14 (p. 14)",
+      "shows": "Second-stage equilibrium activities for nine vertical line clusters in eight arrangements (panels a to h), covering colinearity, aligned line ends, broken symmetry, and diagonal bands emerging without diagonal inputs. Reprinted from Grossberg and Mingolla (1986 proceedings); the caption calls it a computer simulation, with no method or step size given.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {"finding": "Illusory contours, including the reverse-contrast Kanizsa square and the illusory circle induced by radial lines", "source_cited": null},
+    {"finding": "Yarbus stabilized-image filling-in, retinal veins and blind-spot filling-in", "source_cited": null},
+    {"finding": "Neon color flanks and spreading, including the Ehrenstein figure and colinear and perpendicular neon groupings", "source_cited": null},
+    {"finding": "End cuts at line ends and area 18 responses to illusory-contour stimuli, acting as logical gates", "source_cited": "von der Heydt et al. (1984)"},
+    {"finding": "Emergent textural grouping and the Julesz Delta-neighborhood", "source_cited": "Julesz"},
+    {"finding": "Large illusory figures failing to form in nearly isoluminant textures", "source_cited": "Cavanagh (1985)"},
+    {"finding": "Scale result for colinear gaps", "source_cited": "Biederman, personal communication (1985)"},
+    {"finding": "Craik-O'Brien-Cornsweet, Bergstrom and Hamada brightness demonstrations", "source_cited": "Cohen and Grossberg (1984a) as simulated"},
+    {"finding": "Goldfish retinal versus cortical filling-in", "source_cited": "Ingle (1985)"},
+    {"finding": "Tissue contrast on red and gray disks", "source_cited": "Helmholtz (as labelled in Section 27)"},
+    {"finding": "Shape from shaded curved surfaces and boundary webs", "source_cited": "Todd and Akerstrom (1986)"},
+    {"finding": "Sine-wave contrast constancy and lateral inhibition", "source_cited": "Sagi and Hochstein (1985)"},
+    {"finding": "Flank repulsion and attraction, central direction-of-contrast zone", "source_cited": "Badcock and Westheimer (1985a, 1985b)"},
+    {"finding": "Vernier acuity and the gap data read as an imaginary-line segmentation cue", "source_cited": "Watt and Campbell (1985)"},
+    {"finding": "Blue cones and border distinctness; edge distinctness; neon effect dependence on wavelength and illuminance", "source_cited": "Boynton et al. (1985); Tansley et al. (1983); Ejima et al. (1984)"},
+    {"finding": "Simple color cells with narrow specificity and double-opponent properties; complex color cells responding with one polarity to equiluminant changes", "source_cited": "Thorell, De Valois and Albrecht (1984)"},
+    {"finding": "Random-dot movement segmentation", "source_cited": "Nakayama et al. (1985); Nakayama and Loomis (1974)"},
+    {"finding": "Metacontrast, with the initial boundary surge squelched before a percept forms", "source_cited": null},
+    {"finding": "McCollough aftereffects obtained with or without attention on the adaptation stimuli", "source_cited": "Houck and Hoffman (1986)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No equations for the OC filter, on-center off-surround kernels, push-pull stage, bipole threshold or gate, gated dipole dynamics, or syncytial diffusion",
+      "No time constants, step size, spatial scales, kernel widths beyond the 16 by 8 mask in Figure 7, or threshold values on any page",
+      "The filling-in attenuation rate is described only as determinate, with no value",
+      "The paper does not say which values from its cited sources it uses or whether values are fitted or chosen",
+      "The model is stated in words and figure captions, not formulas"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Full dynamics and parameters from Grossberg and Mingolla (1985a, 1985b)",
+      "Brightness filling-in fits and values from Cohen and Grossberg (1984a)",
+      "Binocular mechanisms from Part II (Grossberg 1987b)",
+      "Gaussian widths, amplitudes and normalization of the input masks, the gate function, thresholds, diffusion constant and second-stage coupling"
+    ]
+  },
+  "builds_on": [
+    {"work": "Cohen and Grossberg (1984a)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984b)", "relation": "uses"},
+    {"work": "Grossberg (1980, 1981, 1983a, 1983b, 1984, 1987a)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a, 1985b, 1986b, 1987)", "relation": "uses"},
+    {"work": "Grossberg (1976, 1980) gated dipole field", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975), Grossberg (1973), Grossberg and Levine (1975) cooperative-competitive theorems", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985b) OC filter", "relation": "uses"},
+    {"work": "Grossberg (1983a) macrocircuit of Figure 16", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984a)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "cites-for-equations"},
+    {"work": "Land (1977, 1983)", "relation": "compares"},
+    {"work": "De Valois, Albrecht and Thorell (1982)", "relation": "compares"},
+    {"work": "Tansley, Robertson and Maughan (1983)", "relation": "compares"},
+    {"work": "Wilson and Bergen (1979); Wilson (1986)", "relation": "compares"},
+    {"work": "Nakayama and Loomis (1974)", "relation": "compares"},
+    {"work": "Sagi and Hochstein (1985)", "relation": "compares"},
+    {"work": "Spitzer and Hochstein (1985)", "relation": "compares"},
+    {"work": "Livingstone and Hubel (1984a, 1984b)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Mingolla (1985a)",
+    "Grossberg and Mingolla (1985b)",
+    "Cohen and Grossberg (1984a)"
+  ],
+  "key_claims": [
+    {"claim": "Orientational certainty implies positional uncertainty at line ends and corners, which the visual system compensates with short-range end cuts and long-range boundary completion through bipole cells.", "page": 1},
+    {"claim": "All boundaries are invisible within the BC System and gain visibility by separating FC filling-in domains.", "page": null},
+    {"claim": "The illusory-contour and filling-in phenomena listed in the paper are explained by one architecture.", "page": null},
+    {"claim": "Cortical hypercolumns in area 17 form part of a boundary completion and segmentation system rather than an orientation system.", "page": 16},
+    {"claim": "One competitive bandwidth underlies hyperacuity, figural aftereffects, neon spreading, end cuts, colinear grouping of line ends and spatial-frequency lateral inhibition.", "page": 23}
+  ],
+  "limits_stated": [
+    "The monocular analysis is to be modified by later data, and the binocular questions are handled in Part II (Section 33).",
+    "Parametric physiological data on complex-cell responses to isoluminant scenes would be most useful (Section 31, p. 25); the paper does not say whether such data exist.",
+    "Its simulations concern static inputs and do not use the psychophysical data sets as fits.",
+    "The paper does not say which values are fitted and which are chosen."
+  ],
+  "open_points": [
+    "The abstract's habituative transmitters and non-Hebbian adaptive filters are not developed in the body (p. 1).",
+    "The exact role of FIG and FIB signals in the monocular syncytia versus the binocular syncytium is described but not quantified.",
+    "No simulation of the psychophysical stimuli is reported; the cited simulations are not run here.",
+    "The Tansley et al. (1983) edge magnitude is given in words only, as log10 of the difference, with no formula (p. 25).",
+    "Figure 14: the prose cites Grossberg and Mingolla (1985b) while the caption cites the 1986 proceedings."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The first competitive stage is a shunting on-center off-surround (p. 25), and the paper gives a difference-of-Gaussian computation for the elongated input masks (Section 30, p. 23), but no kernel equation is printed."},
+    {"area": "pathway", "how": "The CC loop's bipole AND gate and the gated dipole field with spatial impenetrability (p. 15) are pathway-level terms; BC signals act as inhibitory gates on FC diffusion (p. 20); the habituative transmitter gate appears only in the abstract."},
+    {"area": "fillingin", "how": "The FC System fills in color and brightness by diffusion in a syncytium of compartments whose barriers are set by the BC System (p. 20)."},
+    {"area": "lightness", "how": "The FC System discounts the illuminant to extract contrast-sensitive color and brightness signals before filling-in; no lightness equations are printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

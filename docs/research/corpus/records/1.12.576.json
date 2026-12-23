@@ -1,0 +1,260 @@
+{
+  "tumbler": "1.12.576",
+  "title": "Neural dynamics of grouping and segmentation explain properties of visual crowding",
+  "authors": [
+    "Gregory Francis",
+    "Mauro Manassi",
+    "Michael H. Herzog"
+  ],
+  "year": 2017,
+  "venue": "Psychological Review",
+  "kind": "theory-no-equations",
+  "family": [
+    "boundary-surface-vision",
+    "laminar-vision"
+  ],
+  "tags": [
+    "crowding",
+    "segmentation",
+    "boundary-segmentation",
+    "surface-segmentation",
+    "bipole-grouping",
+    "selection-signal",
+    "vernier",
+    "uncrowding",
+    "template-matching",
+    "layer-2-3",
+    "nest",
+    "closure"
+  ],
+  "summary": "The paper models visual crowding as a consequence of grouping and segmentation in a LAMINART-based circuit. Boundaries are grouped in V2 Layer 2/3 by bipole pooling. Three segmentation layers then let a top-down selection signal spread along connected boundaries or within closed surfaces and suppress boundaries at the selected position. A vernier template sums the responses and gives an evidence measure. Integrate-and-fire simulations in NEST reproduce the qualitative pattern of five crowding findings: flanker length, flanker number, closure, uncrowding by outside squares, and shape similarity. The paper says the model predicts the opposite of the data for long flankers and is quantitatively loose.",
+  "named_models": [
+    "LAMINART"
+  ],
+  "mechanisms": [
+    {
+      "name": "bipole grouping with paired interneurons",
+      "what_it_does": "Pools excitatory input from similarly oriented neighbours along the preferred orientation on both sides; paired interneurons receive opposing excitatory and inhibitory input from the pooling neurons, so interpolation is allowed and extrapolation from an isolated signal is not.",
+      "page": 4
+    },
+    {
+      "name": "boundary segmentation",
+      "what_it_does": "A selection signal spreads along connected boundaries. A tonically active interneuron blocks spread to horizontal neighbours, and boundary activity at the same position disinhibits the spreading interneurons, so the signal cannot jump a gap.",
+      "page": 6
+    },
+    {
+      "name": "surface segmentation",
+      "what_it_does": "A selection signal spreads within closed surfaces with no tonic inhibition. Boundary activity stops spread across an active boundary. A pruning signal, not drawn in the figure, suppresses selection outside a closed boundary.",
+      "page": 6
+    },
+    {
+      "name": "Layer 0 inhibition and release of V1 input",
+      "what_it_does": "Strong inhibition from Layer 0 to Layers 1 and 2 keeps the V1 boundary representation in Layer 0 until a selection signal suppresses Layer 0 at that position, and the released input appears in the other layer.",
+      "page": 6
+    },
+    {
+      "name": "template matching on E_right",
+      "what_it_does": "Two fixed rectangular templates sum neural responses for leftward and rightward targets. Evidence E_right = (V_right - V_left)/(100 + V_right + V_left) is sampled every 50 ms.",
+      "page": 5
+    }
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": [
+      "E_right",
+      "V_right",
+      "V_left"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 11,
+    "not_printed": [
+      "synaptic weights of the 38 synapse types",
+      "template dimensions (described only as fairly large)",
+      "spatial kernel and orientation tuning of bipole pooling",
+      "spatial extent of selection spread",
+      "integrate-and-fire time constants and firing parameters",
+      "NEST time step",
+      "Gabor orientation filter parameters",
+      "units of placement noise"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "integrate-and-fire neurons with static synapses, simulated in NEST; numerical scheme not stated",
+    "step": null,
+    "stated_on_page": 9
+  },
+  "simulations": [
+    {
+      "name": "vernier with half-length, equal-length and long flankers over a range of flanker numbers",
+      "figure": "Figures 12 and 13 (pp. 13-14); Figure 14 (p. 15)",
+      "shows": "Evidence elevation for isolated vs flanked vernier across flanker length and number; long flankers predicted to crowd more than short, the reverse of the data.",
+      "inputs_printed": true
+    },
+    {
+      "name": "segmentation dynamics, five half-length flankers per side",
+      "figure": "Figures 5 and 6 (pp. 7-8)",
+      "shows": "Target isolated in Layer 0 by about 600 ms; segmentation completes in about 350 ms; E_right reaches about 0.45 once the target is isolated.",
+      "inputs_printed": true
+    },
+    {
+      "name": "one surrounding square with four additional flanking squares",
+      "figure": "Figure 7 (p. 9)",
+      "shows": "Uncrowding by squares outside Bouma's window; E_right about 0.46 (text p. 7).",
+      "inputs_printed": true
+    },
+    {
+      "name": "failed boundary segmentation with long flankers",
+      "figure": "Figure 8 (p. 10)",
+      "shows": "Crowding remains when selection fails; some trials succeed when the selection signal avoids the target.",
+      "inputs_printed": true
+    },
+    {
+      "name": "equal-length flankers grouping with the target",
+      "figure": "Figure 9 (p. 11)",
+      "shows": "Strong crowding when target and flankers group and boundary segmentation cannot separate them; E_right about 0.16 (text p. 8).",
+      "inputs_printed": true
+    },
+    {
+      "name": "surface segmentation with flanking rectangles, and a failed case",
+      "figures": "Figures 10 and 11 (p. 12)",
+      "shows": "Surface segmentation separates target from grouped flankers (E_right about 0.49); a misplaced selection signal fails (about 0.25).",
+      "inputs_printed": true
+    },
+    {
+      "name": "closure and uncrowding by squares and diamonds",
+      "figure": "Figures 15-18 (pp. 16-17)",
+      "shows": "Closed flankers crowd less than unclosed; uncrowding with added squares and with shape similarity; Figure 18 rotates shapes by 45 degrees.",
+      "inputs_printed": true
+    },
+    {
+      "name": "grouping demonstration across thirteen stimulus configurations",
+      "figure": "Figure 1 (p. 2), discussed pp. 4, 11, 16-17",
+      "shows": "Boundary output with orientation colour code; equal-length flankers group with the target, half-length flankers form separate groups, long flankers form one distinct group.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Equal-length flankers crowd strongly while shorter or longer flankers crowd less",
+      "source_cited": "Malania, Herzog & Westheimer (2007); Manassi, Sayim & Herzog (2012)"
+    },
+    {
+      "finding": "Crowding is nearly flat in the number of equal-length flankers but falls with more short or long flankers",
+      "source_cited": "Manassi et al. (2012), Figure 13; Malania et al. (2007), Figure 14"
+    },
+    {
+      "finding": "Closed contour flankers crowd less than unclosed flankers with matched total contour",
+      "source_cited": "Manassi et al. (2012), Figure 15"
+    },
+    {
+      "finding": "Additional flanking squares outside Bouma's window give uncrowding",
+      "source_cited": "Manassi, Sayim & Herzog (2013), Figure 16"
+    },
+    {
+      "finding": "Uncrowding depends on the match of shapes at the high level",
+      "source_cited": "Manassi et al. (2013), Figures 17 and 18"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "numerical weights of the 38 synapse types are not given and the paper says they were chosen to produce function",
+      "spatial kernel and orientation tuning of bipole pooling are not printed",
+      "template dimensions are not printed",
+      "spatial extent of selection spread is not printed",
+      "integrate-and-fire time constants and NEST time step are not printed",
+      "Gabor orientation filter parameters are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the NEST code the paper places on the Open Science Framework (address on p. 10); the paper says it reproduces the findings but does not say it holds the weight values",
+      "a choice of weights, checked against the qualitative behaviour, if the code is not used"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Raizada and Grossberg (2001)",
+      "relation": "extends"
+    },
+    {
+      "work": "Cao and Grossberg (2005)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg and Mingolla (1985a)",
+      "relation": "uses"
+    },
+    {
+      "work": "Bhatt, Carpenter and Grossberg (2007)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg (2014)",
+      "relation": "uses"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Segmentation, not boundary grouping alone, decides whether crowding occurs; boundary grouping between target and flankers does not necessarily imply strong crowding.",
+      "page": 18
+    },
+    {
+      "claim": "The model explains the five sets of crowding findings through grouping and segmentation.",
+      "page": 18
+    },
+    {
+      "claim": "Spatial resolution is at no stage per se limited by low-level or high-level bottlenecks, unlike feedforward pooling accounts.",
+      "page": 18
+    },
+    {
+      "claim": "Segmentation lets flankers outside Bouma's window reduce crowding, which confined-window models do not allow.",
+      "page": 16
+    },
+    {
+      "claim": "Top-down selection is imprecise but directed by high-resolution grouping, and the result is robust to imprecise placement.",
+      "page": 19
+    }
+  ],
+  "limits_stated": [
+    "No retina and no fovea/periphery distinction (p. 11).",
+    "Predicts long flankers crowd more than short ones, the reverse of the data (p. 18); the authors suggest changing template height could partly account for this.",
+    "Does not produce quite as strong a crowding effect as the data (p. 18).",
+    "Two-to-four equal-length flanker increase is larger in the model than in Manassi et al. (2012) (p. 19).",
+    "Does not explain Bouma's law, though the authors suggest it could (p. 19).",
+    "Not a complete model of crowding; simulated error bars are not comparable with empirical error bars (p. 11).",
+    "Summary-statistics accounts are named as a promising approach the paper does not simulate (Introduction; Discussion p. 19)."
+  ],
+  "open_points": [
+    "p. 18 refers to the constant in the numerator of Equation 1, but the printed equation has 100 in the denominator; the Figure 3 values fit the denominator.",
+    "The Figure 12 caption attributes panel A to Manassi et al. (2013); the text on p. 11 attributes it to Manassi et al. (2012). Not resolved.",
+    "Figures 9 and 11 are captioned as failed segmentation; the trial shown is not identified.",
+    "Units of placement noise (SD 10) are not stated; selection radius 20 px is printed.",
+    "Template size, bipole kernel, synapse weights and NEST time step are not printed on any page checked.",
+    "Volume and pages (124, No. 4, 483-504) come from the page-1 image header, not the indexed text."
+  ],
+  "lamina": [
+    {
+      "area": "layer",
+      "how": "Input from V1 arrives in Layers 6 and 4 of V2 and feeds the bipole grouping in Layer 2/3 (Figure 2). The three segmentation layers (0, 1, 2) are a separate copy scheme, not the cortical layers."
+    },
+    {
+      "area": "pathway",
+      "how": "Bipole pooling with paired interneurons and boundary-gated selection spread; static synapses, not learning laws."
+    },
+    {
+      "area": "laminart",
+      "how": "The circuit extends LAMINART (Raizada & Grossberg 2001) with the segmentation layers and selection signals."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "Only the template readout (Equation 1, p. 5) is printed as an equation; the integrate-and-fire neuron, static synapse and bipole pooling dynamics are described in words and figures (p. 9 names the model class only), so the equations needed to build the circuit are not in this paper."
+}

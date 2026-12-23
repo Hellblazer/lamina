@@ -1,0 +1,298 @@
+{
+ "tumbler": "1.12.410",
+ "title": "Neural control of interlimb oscillations II. Biped and quadruped gaits and bifurcations",
+ "authors": [
+  "Pribe",
+  "Grossberg",
+  "Cohen"
+ ],
+ "year": 1997,
+ "venue": "Biol. Cybern. 77, 141-152",
+ "kind": "model",
+ "family": [
+  "motor-control",
+  "shunting-network-theory",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "cpg",
+  "g3-gait-generator",
+  "four-channel-oscillator",
+  "go-signal",
+  "arousal-modulation",
+  "phase-replication",
+  "temporal-lag-asymmetry",
+  "walk-run",
+  "shunting-oscillator",
+  "pronk"
+ ],
+ "summary": "Part II of a two-part series extends the two-channel oscillator of part I to a four-channel G3 (GO gait generator) network for quadruped, biped and elephant gaits. One scalar GO signal drives four shunting channels, with asymmetric GO arrival lags and arousal-dependent inhibitory couplings given as a piecewise schedule (Table 1). The simulations give walk, trot, pace and gallop in that order as arousal rises, a frequency that rises with GO, and a walk-to-run switch that keeps the phase relation while the waveform changes. The authors do not claim a quantitative fit to the data.",
+ "named_models": [
+  "G3 (GO Gait Generator) model",
+  "four-channel quadruped gait oscillator",
+  "Ellias-Grossberg oscillator (cpa family)",
+  "two-channel oscillator of Grossberg, Pribe and Cohen (1997)"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting excitatory cell with self-excitation",
+   "what_it_does": "Eq. (1): dx_i/dt = -A x_i + (B - x_i)[f(x_i) + I_i] - (C + x_i) sum_j D_ij g(y_j); each channel's excitatory cell x_i is self-excitatory through f(x_i).",
+   "page": 4
+  },
+  {
+   "name": "Slow inhibitory cell",
+   "what_it_does": "Eq. (2): dy_i/dt = E[(1 - y_i)[x_i]^+ - y_i]; a slow gain that gives the off-surround its delay, so that oscillation needs small E.",
+   "page": 4
+  },
+  {
+   "name": "Signal functions",
+   "what_it_does": "Eq. (4): f and g are rectified Hill-type functions F1 [w]^+^2/(F2 + [w]^+^2) and G1 [w]^+^2/(G2 + [w]^+^2).",
+   "page": 4
+  },
+  {
+   "name": "Four-channel inhibitory coupling (D0 to D3)",
+   "what_it_does": "Recurrent off-surround across four channels (fore-left, fore-right, aft-left, aft-right): D0 self-inhibition, D1 contralateral fore-fore and aft-aft, D2 ipsilateral fore-aft, D3 contralateral (transverse) fore-aft.",
+   "page": 5
+  },
+  {
+   "name": "Single GO signal with asymmetric arrival lags",
+   "what_it_does": "One scalar GO input I to all four channels; symmetry is broken by lags in arrival (sidelag between left and right, hindlag between fore and aft, both together for the fourth channel).",
+   "page": 5
+  },
+  {
+   "name": "Shunting term -y_i[x_i]+ in eq. (2)",
+   "what_it_does": "Added to eq. (2) for the walk-to-run transition in Sect. 6 as stated by the paper.",
+   "page": 5
+  },
+  {
+   "name": "Arousal-dependent modulation of inhibitory couplings",
+   "what_it_does": "Eq. (5) multiplies each D_ij by h_ij(I), given only as a piecewise schedule over four arousal bands (Table 1); presynaptic, postsynaptic and command-cell forms are named, with values given for the command-cell form. Stated as state-dependent functional connectivity.",
+   "page": 7
+  },
+  {
+   "name": "Temporal versus spatial asymmetry",
+   "what_it_does": "Fig. 7 breaks symmetry with an input offset delta to x_1 (spatial); Fig. 8 uses small GO arrival lags (temporal), which the paper reports as the more reliable route and which avoids the pronk at initiation.",
+   "page": 8
+  },
+  {
+   "name": "Phase replication",
+   "what_it_does": "The same phase relations are produced with two waveform shapes, used to pair human walk with the quadruped walk and human run and elephant amble with walk.",
+   "page": 9
+  },
+  {
+   "name": "Walk-to-run switch by GO change",
+   "what_it_does": "Changing I from 0.1 to 0.15 keeps the relative phase and changes the waveform from narrow peaks to broad plateaus.",
+   "page": 10
+  }
+ ],
+ "equations": {
+  "numbered_count": 6,
+  "state_variables": [
+   "x_i (excitatory cell, one per channel)",
+   "y_i (inhibitory cell, one per channel)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 18,
+  "not_printed": [
+   "h_ij(I) functional form between the Table 1 bands",
+   "full four-channel D_ij matrix as a matrix",
+   "numerical integration method",
+   "meaning of Delta t (step or sampling interval)"
+  ],
+  "table_page": 7
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Walk at I = 0.1",
+   "figure": "Fig. 4",
+   "shows": "Walk output with the Fig. 4 parameters, thresholded at 0.33 and shown in Pearson's bar format.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Arousal sequence",
+   "figure": "Fig. 5",
+   "shows": "Trot, pace and gallop appear in that order as arousal rises with fixed coefficients; Fig. 5B with B = 1.05 loses the pace. Duty cycles do not match Fig. 1.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Spatial asymmetry",
+   "figure": "Fig. 7",
+   "shows": "All four gaits from an input offset delta to x_1 with arousal-dependent modulation; slow settling and a pronk at initiation.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Temporal asymmetry and walk-to-pace switch",
+   "figure": "Fig. 8",
+   "shows": "Four gaits from small GO arrival lags with modulation (8A); a fast walk-to-pace switch when I goes from 0.1 to 0.35 at t = 25 (8B).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Frequency against GO",
+   "figure": "Fig. 9",
+   "shows": "Frequency of the four-channel generator in each gait against I; frequency rises monotonically with GO.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Walk to run switch",
+   "figure": "Fig. 10",
+   "shows": "Switch from I = 0.1 to I = 0.15 at t = 30: relative phase unchanged, waveform changes from narrow peaks to plateaus.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Walk and run frequency and duty cycle",
+   "figure": "Fig. 11",
+   "shows": "Walk and run frequencies overlap over arousal; duty cycle separates walk (below 0.23 in text) from run (above 0.31 in text). Values read from the figure are approximate.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Cat walk-trot-pace-gallop sequence as speed increases, with no gallop-to-walk reversal",
+   "source_cited": "Pearson (1976a)"
+  },
+  {
+   "finding": "Hind-limb phase change from anti-phase to in-phase under spinal stimulation in the deafferented spinal cat, with phase transitions matched without modulation",
+   "source_cited": "Grillner and Zangger (1979)"
+  },
+  {
+   "finding": "Human walk and run share limb order but differ in duty cycle; elephant amble and walk pair with them as phase replication",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Numerical integration method and whether Delta t is the integration step are not printed",
+   "Initial-condition policy for Figs. 4 and 10 is not stated; Fig. 9 and Fig. 11 reset per sample",
+   "Threshold for the Fig. 11B duty-cycle measure and for Fig. 5 is not stated",
+   "Fig. 5 uses fixed coefficients, so its pace and gallop labels are not tested against the Table 1 schedule"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A continuous form of h_ij(I) if one is wanted; the printed piecewise Table 1 schedule needs no interpolation, and a continuous form is an added modelling choice",
+   "A limb model with afferent and efferent signalling for a quantitative fit to the data, which the paper says may be required",
+   "The two-channel oscillator and its design rule on inhibitory coefficient ratios from Grossberg, Pribe and Cohen (1997)",
+   "The Ellias and Grossberg (1975) cpa family for the oscillator base"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Ellias and Grossberg (1975)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg, Pribe and Cohen (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Pribe and Cohen (1997)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Stein (1974)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg (1988a, 1988b, 1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hodgkin and Huxley (1952)",
+   "relation": "uses"
+  },
+  {
+   "work": "Golowasch and Marder (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Schoner, Jiang and Kelso (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Yuasa and Ito (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Collins and Stewart (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Miller and Scott (1977)",
+   "relation": "compares"
+  },
+  {
+   "work": "Stafford and Barnwell (1985)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg, Pribe and Cohen (1997)",
+  "Ellias and Grossberg (1975)"
+ ],
+ "key_claims": [
+  {
+   "claim": "One four-channel network driven by a single GO signal produces walk, trot, pace and gallop in that order as arousal rises; the gaits emerge from one circuit.",
+   "page": 3
+  },
+  {
+   "claim": "The same phase relations can be produced with two waveform shapes, which accounts for human walk and run and elephant amble and walk (phase replication).",
+   "page": 9
+  },
+  {
+   "claim": "The model's phase transitions match the Grillner and Zangger (1979) spinal data without modulation.",
+   "page": 4
+  },
+  {
+   "claim": "Arousal-dependent modulation of inhibitory couplings is predicted to be used in the control of quadruped gait transitions in the cat.",
+   "page": 9
+  }
+ ],
+ "limits_stated": [
+  "No afferent feedback; a more quantitative fit to the data may require a limb model with afferent and efferent signalling (p. 8)",
+  "Addresses interlimb timing only, not flexor-extensor coordination (p. 2)",
+  "Fine structure of spikes and bursts is not modelled (p. 4)",
+  "Duty cycles in Fig. 5B do not match Fig. 1 (p. 6)",
+  "The gait sequence depends on initial conditions and parameters (p. 6)",
+  "A pronk appears at initiation in the spatial-asymmetry case; quadrupeds do not show it (pp. 7 to 8)",
+  "Walk and run form one parameter range and trot, pace and gallop another; joining them is the open problem (p. 3)",
+  "The gallop asymmetry in E (eq. 2) is not reported and is left for future work (p. 3)",
+  "The globus pallidus to PPN to medulla pathway proposed for expressing GO is not tested"
+ ],
+ "open_points": [
+  "Integration method, and whether Delta t is the integration step or the sampling interval",
+  "Form of h_ij(I) between the Table 1 bands",
+  "Duty-cycle values for Fig. 11B are read from the figure and approximate; no threshold is stated in the caption, and the text gives 0.23 for walks and 0.31 for runs (p. 9)",
+  "Whether the Fig. 5 threshold is the same 0.33 used in Figs. 4 and 10; none is stated",
+  "Initial-condition policy for Figs. 4 and 10",
+  "Lags differ by figure (cordlag 0.0025 and sidelag 0.001 in Fig. 4; 0.2 and 0.05 in Fig. 5; 0.00025 and 0.0001 in Fig. 8); the text does not explain why",
+  "Fig. 9 and Fig. 11 include arousal-dependent modulation, while Sect. 6 says the walk and run need none; the paper does not reconcile the two",
+  "No fitting procedure is given for the coefficient values"
+ ],
+ "lamina": [
+  "kernel: eqs. (1) to (4) are the shunting excitatory and inhibitory rates with the Hill-type signal functions f and g, the same kernel forms",
+  "pathway: eq. (5) multiplies each inhibitory coupling by h_ij(I), a state-dependent modulation of connectivity; the form is only piecewise",
+  "layer: none; the paper has a two-level x and y oscillator per channel and no cortical layers 6, 4 or 2/3",
+  "cartword: none",
+  "listparse: none",
+  "kg14: none",
+  "laminart: none",
+  "lightness: none",
+  "fillingin: none",
+  "match: none",
+  "learning: none"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters"
+  ]
+ },
+ "verdict_note": "Equations (1) to (4) and the Table 1 values are printed (pp. 4, 7), but no numerical integration method is printed anywhere in the paper and the Fig. 4 walk prints no step size or initial-condition rule (p. 5), so every reported simulation needs a procedure chosen from outside the paper."
+}

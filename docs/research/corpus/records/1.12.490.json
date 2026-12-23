@@ -1,0 +1,137 @@
+{
+  "tumbler": "1.12.490",
+  "verdict_note": "Partly, not yes: the equations are printed (pp. 4-7, 16, 20-21), but no spatial sampling step for the Gaussian kernels and no time-integration scheme is printed (pp. 6-7, the simulations run 12 discrete cycles), and X_theta, which the saliency simulations use, is undefined on p. 7.",
+  "title": "A recurrent model of contour integration in primary visual cortex",
+  "authors": ["Hansen, T.", "Neumann, H."],
+  "year": 2008,
+  "venue": "Journal of Vision",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "contour-integration",
+    "bipole-filter",
+    "shunting-recurrent-loop",
+    "multiplicative-feedback",
+    "cross-orientation-inhibition",
+    "contour-saliency",
+    "orientation-significance",
+    "early-feedback",
+    "dominating-opponent-inhibition",
+    "kapadia-surround",
+    "v1-v2-homology-dispute",
+    "noisy-square"
+  ],
+  "summary": "The paper proposes a recurrent V1 circuit for contour integration. It has LGN on and off cells, simple and complex cells, a shunting combination stage with multiplicative feedback, and a long-range oriented bipole stage with divisive short-range inhibition. The circuit is run on a noisy square, Kapadia-style bar and flanker stimuli, natural images, and saliency and orientation-significance time courses over 12 cycles, with one parameter set. It reproduces the flanker facilitation and texture suppression qualitatively but not the five-bar increase, and it argues against Grossberg's claim that V1 and V2 are homologous.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "LGN on and off channels", "what_it_does": "Difference-of-Gaussians operator with half-wave rectification into on and off channels.", "page": "4"},
+    {"name": "Simple cells with two polarities", "what_it_does": "Correlation of the on and off channels with two shifted anisotropic Gaussians at four orientations, giving light-dark and dark-light cells.", "page": "4"},
+    {"name": "Complex cells", "what_it_does": "Half-wave rectified, blurred sums of opposite-polarity simple cells after mutual inhibition.", "page": "4"},
+    {"name": "Combination stage with feedback", "what_it_does": "Shunting equation for V_theta driven by net_theta = C_theta + delta_V W_theta, so feedback is added to the complex-cell input.", "page": "5"},
+    {"name": "Cross-orientation inhibition", "what_it_does": "Inhibition from V_theta minus V at the orthogonal orientation, entering the excitatory long-range input.", "page": "5"},
+    {"name": "Oriented bipole long-range filter", "what_it_does": "Polar-separable filter with a 20 degree cosine angular profile and a radial function flat to r_max and then Gaussian, applied to V to give the excitatory input net+.", "page": "5"},
+    {"name": "Isotropic short-range divisive inhibition", "what_it_does": "Inhibitory input net- from net+ by orientation-blurred and spatially blurred Gaussians, acting divisively.", "page": "6"},
+    {"name": "Gated long-range shunting stage", "what_it_does": "Shunting equation for W_theta with gate V_theta(1 + eta+ net+) and divisive term eta- W net-, so feedback multiplies existing activity and cannot create activity where input is zero.", "page": "6"},
+    {"name": "Early feedback into simple cells", "what_it_does": "Variant in which feedback also enters the simple-cell stage and controls dominating opponent inhibition through Xi = xi - osgnf(W).", "page": "16"}
+  ],
+  "equations": {
+    "numbered_count": 22,
+    "state_variables": ["V_theta", "W_theta", "C_theta", "net_theta", "net+", "net-", "S", "Xi"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 19,
+    "not_printed": [],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Shunting equations solved at equilibrium (Equations 7 and 14); the recurrent loop is run for 12 cycles on discrete time steps t = 0 to 12.",
+    "step": null,
+    "stated_on_page": "pp. 5-7 for the equilibrium solution and 12 cycles; no integration scheme or step size is printed on any page viewed"
+  },
+  "simulations": [
+    {"name": "Noisy square", "figure": "Figures 4-5 (p. 8)", "shows": "Enhancement of weak contour activity and suppression of noise at 100 percent edge contrast; corners keep multiple orientations.", "inputs_printed": true},
+    {"name": "Kapadia-style bar and flankers", "figure": "Figure 6 (p. 9)", "shows": "Percent change of central bar response for single bar, flankers, texture, and flankers plus texture; model shows flanker increase and texture decrease, data scaled by 10.", "inputs_printed": true},
+    {"name": "Natural images", "figure": "Figures 7-10 (pp. 9-11)", "shows": "Qualitative contour extraction on a cell image, a laboratory scene, a banana close-up and a sweet potato thresholded at 40 percent.", "inputs_printed": true},
+    {"name": "Saliency time course", "figure": "Figures 11-12 (p. 12)", "shows": "Contour saliency r and z rise from (2.3, 2.9) to (5.7, 7.0) over 12 cycles and saturate.", "inputs_printed": true},
+    {"name": "Reduced long-range scales", "figure": "Figure 13 (p. 13)", "shows": "Final saliency (5.1, 6.4), (3.9, 4.5) and (3.0, 3.0) for three smaller long-range extents.", "inputs_printed": true},
+    {"name": "Orientation significance time course", "figure": "Figure 14 (p. 14)", "shows": "Border significance rises from 0.46 to 0.72 and background from 0.31 to 0.33 over 12 cycles.", "inputs_printed": true},
+    {"name": "Analytical significance curve", "figure": "Figure 15 (p. 14)", "shows": "Significance as a function of w_opt for O_max = 4, from 0.33 to 0.83 over w_opt 1 to 10.", "inputs_printed": true},
+    {"name": "Contrast and noise sweep", "figure": "Figure 16 (p. 15)", "shows": "Contour significance rises and background stays near its initial value, averaged over 100 noise realizations.", "inputs_printed": true},
+    {"name": "Early-feedback variant", "figure": "Figures 18-20 (pp. 16-17)", "shows": "Saliency final (6.7, 7.3) against (5.7, 7.0) for the standard model; the same contrast and noise sweep as Figure 16.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Flanker facilitation of a central bar, with less facilitation when texture is added", "source_cited": "Kapadia, Ito, Gilbert and Westheimer (1995), Figure 12C"},
+    {"finding": "Suppression of a central bar response by a random-orientation texture", "source_cited": "Kapadia, Ito, Gilbert and Westheimer (1995), Figure 12C"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No integration scheme or step size is printed; the equilibrium maps (7) and (14) can be iterated directly, but a direct simulation of Equations 5 and 13 needs an integrator the paper does not specify.",
+      "The symbol X_theta in Equations 15 and 18 is not defined on any page viewed, so the net saliency S is not fully specified.",
+      "Equation 11 read literally jumps from 1 to about 0 at r_max = 25, not the smooth Gaussian decay the prose describes."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The Matlab m-files in the paper's Supplementary Material, which are not among its pages.",
+      "A definition of X_theta for the saliency measures.",
+      "A decision on the radial function of Equation 11: the printed jump or the prose's Gaussian decay."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985b)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Neumann and Sepp (1999)", "relation": "uses"},
+    {"work": "Hansen, Sepp and Neumann (2001)", "relation": "uses"},
+    {"work": "Neumann, Pessoa and Hansen (1999)", "relation": "extends"},
+    {"work": "Hansen and Neumann (2004b)", "relation": "uses"},
+    {"work": "Li (1999a, 1999b)", "relation": "uses"},
+    {"work": "Batschelet (1981)", "relation": "uses"},
+    {"work": "Ringach, Hawken and Shapley (1997)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1983)", "relation": "uses"},
+    {"work": "Li (1998, 2000a, 2000b)", "relation": "compares"},
+    {"work": "Ross, Grossberg and Mingolla (2000)", "relation": "compares"},
+    {"work": "Kapadia, Ito, Gilbert and Westheimer (1995)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "A recurrent long-range circuit enhances contours, suppresses noise and keeps multiple orientations at corners and junctions, all with one parameter set.", "page": "pp. 8-9"},
+    {"claim": "The model reproduces the qualitative surround effects of Kapadia et al. (1995) for flankers and texture, but not the increase for five colinear bars in texture.", "page": "p. 9"},
+    {"claim": "Modulatory feedback enhances contours without creating activity where the bottom-up input is zero.", "page": null},
+    {"claim": "Contour saliency and orientation significance rise over about 12 recurrent cycles and then saturate; this is a simulation result, not a stated prediction.", "page": "pp. 7, 12, 14"},
+    {"claim": "Early feedback gives a more salient contour response and late feedback gives higher orientation significance, so the two variants have complementary roles.", "page": "p. 17"}
+  ],
+  "limits_stated": [
+    "The model does not reproduce the Kapadia increase for five colinear bars in a texture; the paper suggests V2 feedback may account for it (p. 9).",
+    "The model operates on a single scale (p. 19).",
+    "There is no symbolic grouping, so contours are not labelled as one contour, and the model does not produce illusory contours (p. 19).",
+    "A formal stability proof for the full two-equation system is not given; the paper calls it a matter of future mathematical investigation, citing Cohen and Grossberg (1983) and Cardanobile et al. (2008) (p. 19).",
+    "The early-feedback control by orientation significance is described as speculative (p. 16).",
+    "A generative-model evaluation is suggested as another route and is not carried out."
+  ],
+  "open_points": [
+    "The definition of X_theta in Equations 15 and 18 is not on any page viewed (p. 7).",
+    "The numerical integration scheme and step size are not printed.",
+    "The starting saliency of the early-feedback variant is not printed; the r and z increases in the text fit a start near (2.7, 3.2) read from Figure 19 (p. 17).",
+    "The orientation significance values printed for the early-feedback variant (about 3.6, 3.3, 0.37 and 3.4 on p. 17) do not read as significance values.",
+    "Equation 11 read literally has a jump at r_max rather than the Gaussian decay the prose describes (p. 5).",
+    "The school of the paper is the note's own classification (other-modelling); the paper builds on Grossberg's framework while arguing against V1-V2 homology."
+  ],
+  "lamina": {
+    "kernel": "Bears on it: the combination stage (Eqs 5-7) and the long-range stage (Eqs 13-14) are shunting equations, and the feedforward path uses difference-of-Gaussians and rectified signal functions (Eqs 1-4).",
+    "pathway": "Bears on it: the bipole excitatory term (Eqs 8-11), the divisive short-range inhibition (Eq 12), the gated long-range term V(1 + eta+ net+) and the divisive term eta- W net- (Eq 13), and the early-feedback opponent inhibition (Eqs 21-22).",
+    "layer": "none; the paper names no laminar layers 6, 4 or 2/3.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "Indirect: the paper argues against Grossberg and colleagues' claim that V1 and V2 are homologous, the framing LAMINART's V1-V2 stack depends on; the paper has no laminar circuit of its own.",
+    "lightness": "none",
+    "fillingin": "none; the paper models contour saliency and orientation significance, not surface filling-in.",
+    "match": "none",
+    "learning": "none; all parameters are fixed across simulations and no learning law is used."
+  },
+  "note_quality": {
+    "verification_verdict": "No single verdict word is recorded. Audit A, Audit B, two Codex reconciliations and an equation reconciliation are recorded, with corrections from each; the equation reconciliation found no row or constant differences.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment", "Parameters (early-feedback variant)"]
+  }
+}

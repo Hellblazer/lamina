@@ -1,0 +1,376 @@
+{
+ "tumbler": "1.12.287",
+ "title": "Laminar Computing by Cerebral Cortex: Towards a unified theory of biological and artificial intelligence",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Oxford University Press (book chapter 10, Conscious Mind, Resonant Brain; pp. 353 to 369)",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "learning-laws"
+ ],
+ "tags": [
+  "laminart",
+  "layer-6-to-4-modulatory",
+  "modulatory-on-center",
+  "folded-feedback",
+  "bipole-grouping",
+  "art-matching-rule",
+  "attention-preattention-interface",
+  "analog-coherence",
+  "watanabe-2001",
+  "kanizsa",
+  "illusory-contours",
+  "feedback-cycles"
+ ],
+ "summary": "Chapter 10 of Grossberg's 2021 book argues that one six-layer circuit, LAMINART, joins preattentive perceptual grouping with top-down attention. Layers 6 and 4 host one shared competitive decision stage, the layer 6-to-4 modulatory on-center off-surround, which both grouping and attention use, so a preattentive grouping can serve as its own attentional prime. The chapter contains no equations and reports no new experiments. It reviews the model's qualitative fits to earlier data on illusory contours, metacontrast, attention, flankers and unattended motion learning, and summarizes simulations from earlier papers.",
+ "named_models": [
+  "LAMINART",
+  "3D LAMINART",
+  "cARTWORD",
+  "LIST PARSE",
+  "Boundary Contour System (BCS)",
+  "ART",
+  "FACADE",
+  "Grossberg and Williamson (2001) developmental model"
+ ],
+ "mechanisms": [
+  {
+   "name": "Direct LGN-to-layer-4 excitation and LGN-to-layer-6 excitation",
+   "what_it_does": "LGN drives layer 4 directly and layer 6; the direct path is needed for layer 4 to fire.",
+   "page": 7
+  },
+  {
+   "name": "Layer 6-to-4 modulatory on-center off-surround",
+   "what_it_does": "Layer 6 projects to layer 4 through an on-center off-surround whose excitation is about balanced by inhibition, so it modulates rather than drives layer 4; it is the shared decision stage for grouping and attention.",
+   "page": 8
+  },
+  {
+   "name": "Complex-cell pooling in layer 2/3",
+   "what_it_does": "Layer 2/3 pyramidal cells pool like-oriented simple cells of opposite contrast polarity.",
+   "page": null
+  },
+  {
+   "name": "Bipole grouping by normalized disynaptic inhibition",
+   "what_it_does": "Long-range horizontal excitation in layer 2/3 converges with normalized short-range disynaptic inhibition, giving two-against-one bipole grouping and one-against-one cancellation for a single cell.",
+   "page": 9
+  },
+  {
+   "name": "Folded feedback from layer 2/3 to layer 6",
+   "what_it_does": "Layer 2/3 feeds back to layer 6, directly or via layer 5; one or a few cycles among layers 2/3, 6 and 4 contrast-enhance the winning grouping.",
+   "page": 10
+  },
+  {
+   "name": "Top-down path from V2 layer 6 to V1 layer 6 and into the 6-to-4 network",
+   "what_it_does": "Apical-dendrite route from V2 layer 6 through V1 layer 5 and layer 1 to V1 layer 6, then into the layer 6-to-4 network.",
+   "page": 2
+  },
+  {
+   "name": "Shared 6-to-4 decision circuit for grouping and attention",
+   "what_it_does": "One competitive circuit serves within-area grouping and between-area attention; a preattentive grouping then primes attention.",
+   "page": 12
+  },
+  {
+   "name": "ART Matching Rule applied to V1-to-LGN feedback",
+   "what_it_does": "Matched bottom-up input is needed to activate, gain-amplify and synchronize LGN firing while top-down signals are active.",
+   "page": 11
+  },
+  {
+   "name": "Orientational competition in layers 4 and 2/3",
+   "what_it_does": "A third inhibitory process separate from the 6-to-4 network and from bipole grouping.",
+   "page": null
+  },
+  {
+   "name": "Shunting on-center off-surround normalization",
+   "what_it_does": "Normalization taken from Chapter 1 and used throughout the circuit.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "rate values",
+   "time constants",
+   "connection strengths",
+   "kernels",
+   "step sizes",
+   "normalization constants",
+   "growth rules",
+   "instar and outstar learning equations"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Developmental simulation of layer 4 and layer 2/3 excitation-inhibition balance (Grossberg and Williamson 2001)",
+   "figure": null,
+   "shows": "Layer 4 balance develops by learned short-range on-center inhibition that balances layer 6 excitation; layer 2/3 balance develops by learned disynaptic inhibition that balances horizontal excitation.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Feedback-cycle enhancement of the winning grouping",
+   "figure": null,
+   "shows": "One or a few cycles of layer 2/3 to 6 to 4 feedback enhance the winning grouping and suppress weaker ones (qualitative).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Attention-driven enhancement along contours (Roelfsema, Lamme and Spekreijse 1998 data; simulation attributed to Grossberg and Raizada in 2000)",
+   "figure": "Figs. 6.5 and 6.6 (cited, not reproduced); Fig. 10.14",
+   "shows": "An attentional spotlight activates layer 6 cells; with grouping signals from layer 2/3, enhancement propagates along the grouping through the 6-to-4-to-2/3 loop.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Attention protecting a target from masking (Reynolds, Chelazzi and Desimone 1999 data)",
+   "figure": "Fig. 10.15",
+   "shows": "Simulated rate against time compared with data.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Flankers enhancing low-contrast and suppressing high-contrast targets (Polat et al. 1998 data; Grossberg and Raizada 2000)",
+   "figure": "Fig. 10.16",
+   "shows": "Simulated layer 4 activity against target contrast, with the response to a Gabor patch without flankers, compared with Polat et al. data in cat area 17.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Attention larger effect on low-contrast targets (DeWeerd et al. 1999 data; Raizada and Grossberg 2001)",
+   "figure": "Fig. 10.17",
+   "shows": "Simulated network threshold against grating contrast, compared with DeWeerd et al. threshold increases.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Orientation contrast from perpendicular surrounds (Knierim and Van Essen 1992 data; Raizada and Grossberg 2001)",
+   "figure": "Fig. 10.18",
+   "shows": "Layer 2/3 output for iso-oriented and perpendicular surrounding textures, compared with normalized data.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Developmental, anatomical and psychophysical sets under the Grossberg and Williamson (2001) model",
+   "figure": null,
+   "shows": "Cat pyramidal projection range and ferret orientation bias with age (developmental); tree shrew projection field and macaque V1 point spread (anatomical, after development); illusory-contour strength by support ratio and inducer density, and Gabor thresholds with collinear flankers (psychophysical, after development); illusory contours in V1 and V2 for closer inducers versus V2 alone for wider separation.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Kanizsa squares and illusory contours form over positions without bottom-up input",
+   "source_cited": "Kanizsa (Fig. 3.3 cited in text)"
+  },
+  {
+   "finding": "Analog grouping strength covaries with evidence",
+   "source_cited": "Fig. 4.37 cited in text"
+  },
+  {
+   "finding": "Fast feedforward recognition",
+   "source_cited": "Thorpe, Fize and Marlot 1996"
+  },
+  {
+   "finding": "Metacontrast masking",
+   "source_cited": "Stigler 1910; Francis 1997, 2000 (BCS/FCS model)"
+  },
+  {
+   "finding": "Attention propagating along real and illusory contours",
+   "source_cited": "Roelfsema, Lamme and Spekreijse 1998 (Figs. 6.5, 6.6 cited; Fig. 10.14)"
+  },
+  {
+   "finding": "Corticogeniculate feedback selects LGN cells matching cortical orientation",
+   "source_cited": "Sillito et al. 1994; Murphy, Duckett and Sillito 1999"
+  },
+  {
+   "finding": "Attention protects a target from a masking stimulus",
+   "source_cited": "Reynolds, Chelazzi and Desimone 1999"
+  },
+  {
+   "finding": "Flankers enhance low-contrast and suppress high-contrast targets",
+   "source_cited": "Polat et al. 1998; Grossberg and Raizada 2000"
+  },
+  {
+   "finding": "Attention has a larger effect on low-contrast targets",
+   "source_cited": "DeWeerd et al. 1999; Raizada and Grossberg 2001"
+  },
+  {
+   "finding": "Orientation contrast from perpendicular surrounds",
+   "source_cited": "Knierim and Van Essen 1992"
+  },
+  {
+   "finding": "Unattended, unaware perceptual learning of coherent motion direction (explained, not simulated)",
+   "source_cited": "Watanabe, Nanez and Sasaki 2001"
+  },
+  {
+   "finding": "Pyramidal cell projection range and ferret orientation bias develop with age (simulated)",
+   "source_cited": "Galuske and Singer 1996; Ruthazer and Stryker 1996"
+  },
+  {
+   "finding": "Tree shrew projection field and macaque V1 point spread (simulated after development)",
+   "source_cited": "Fitzpatrick 1996; Grinvald et al. 1994"
+  },
+  {
+   "finding": "Illusory-contour strength by support ratio and inducer density; Gabor thresholds with collinear flankers (simulated)",
+   "source_cited": "Shipley and Kellman 1992; Lesher and Mingolla 1993; Polat and Sagi 1993"
+  },
+  {
+   "finding": "Human somatosensory attention (cited as consistent)",
+   "source_cited": "Drevets et al. 1995 (PET)"
+  },
+  {
+   "finding": "Preattentive groupings form automatically without conscious attention",
+   "source_cited": "Moore and Egeth 1997"
+  },
+  {
+   "finding": "Attention biases the percept of an ambiguous end-cut image",
+   "source_cited": "Fig. 3.14 (no author cited in note)"
+  }
+ ],
+ "verdict_note": "The chapter prints no model equations on any of its pages (pp. 353 to 369, all 17 page views), so there is nothing to build from and the verdict is not-a-model.",
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The chapter prints no equations.",
+   "No rate values, time constants, strengths, kernels, step sizes or normalization constants are printed.",
+   "Growth rules and the instar and outstar learning equations are not in the chapter.",
+   "The orientational tuning of simple cells is omitted and deferred to Chapter 11.",
+   "The 3D account rests on FACADE, which the chapter defers to Chapter 11."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Grossberg and Williamson (2001) for the developmental simulations and their parameters",
+   "Raizada and Grossberg (2001) for the adult simulations and their parameters",
+   "Chapter 11 of the same book for simple-cell orientational tuning and the 3D FACADE account"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1978a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978c",
+   "relation": "uses"
+  },
+  {
+   "work": "Boundary Contour System (BCS), no year given",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Williamson 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Raizada 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "FACADE (Grossberg 1994, 1997; Grossberg and Kelly 1999; Grossberg and McLoughlin 1997; Grossberg and Pessoa 1998; Kelly and Grossberg 2000; McLoughlin and Grossberg 1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Earlier versions of ART",
+   "relation": "compares"
+  },
+  {
+   "work": "Helmholtz (unconscious inference; no year given)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg and Williamson 2001",
+  "Raizada and Grossberg 2001"
+ ],
+ "key_claims": [
+  {
+   "claim": "The same layer 6-to-4 circuit gives preattentive grouping and top-down attention a common decision stage, the attention-preattention interface.",
+   "page": 12
+  },
+  {
+   "claim": "A preattentive grouping is its own attentional prime and stabilizes its own development.",
+   "page": null
+  },
+  {
+   "claim": "The circuit trades certainty for speed: fast feedforward when data are unambiguous, slower competitive choice when they are not.",
+   "page": 4
+  },
+  {
+   "claim": "Learning without attention can run through the intracortical 2/3-6-4-2/3 loop, and the Watanabe et al. (2001) experiments are predicted to have engaged that loop.",
+   "page": 17
+  },
+  {
+   "claim": "If attention alone could routinely generate full percepts where no bottom-up input exists, external reality and internal fantasy could not be told apart.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "The chapter reports no new experiments; it reviews fits to earlier data.",
+  "Inhibition learning is a current research topic (Dorrn et al. 2010; Vogels et al. 2011).",
+  "The biophysics and biochemistry of corticogeniculate learning are left open.",
+  "3D LAMINART, cARTWORD and LIST PARSE are named and cited, not developed.",
+  "The orientational tuning of simple cells is omitted and deferred to Chapter 11.",
+  "Rivalry is deferred to Chapter 11.",
+  "The dependence of top-down modulation strength on the number of synaptic steps is left as a question for systematic study."
+ ],
+ "open_points": [
+  "The Dorrn et al. and Vogels et al. references could not be checked, since the reference list is not in the extracted chapter (pp. 353 to 369 are all content pages).",
+  "Some citations are not in the reference list as printed.",
+  "The Roelfsema-data simulation is attributed to 2000 with Rajeev Raizada, but the text gives no citation for it.",
+  "Simulation outputs are not printed as numbers; axis values were read from the figures and are approximate.",
+  "The strength of the top-down dependence on synaptic steps is unsettled in the text.",
+  "Index text shows extraction damage (\"layerts\", \"Fromthis\") that is not on any page; it is not in the printed chapter."
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Shunting on-center off-surround normalization is used throughout, taken from Chapter 1 (figs. 1.7, 1.9); the chapter gives no kernel values."
+  },
+  {
+   "area": "pathway",
+   "how": "Layer 6-to-4 modulatory on-center off-surround, bipole grouping by normalized inhibition, and the instar and outstar developmental laws named in the chapter."
+  },
+  {
+   "area": "layer",
+   "how": "Qualitative wiring of layers 4, 6, 5, 2/3 in V1 and V2, with the signs and balance rules."
+  },
+  {
+   "area": "cartword",
+   "how": "Named as a specialization of the same laminar design, cited (Grossberg and Kazerounian 2011, 2016; Kazerounian and Grossberg 2014); not developed in the chapter."
+  },
+  {
+   "area": "listparse",
+   "how": "Named as a specialization of the same laminar design, cited (Grossberg and Pearson 2008; Silver et al. 2011); not developed in the chapter."
+  },
+  {
+   "area": "laminart",
+   "how": "The chapter is the LAMINART macrocircuit account of V1 and V2 layers 6, 4 and 2/3, with folded feedback and the shared decision circuit."
+  },
+  {
+   "area": "match",
+   "how": "The ART Matching Rule governs V1-to-LGN feedback and the claim that the grouping is its own source of expectation."
+  },
+  {
+   "area": "learning",
+   "how": "Cells that fire together wire together is applied to infant and adult learning, and balance is learned by inhibition within layers 4 and 2/3."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

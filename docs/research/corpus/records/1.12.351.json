@@ -1,0 +1,444 @@
+{
+ "tumbler": "1.12.351",
+ "title": "Attention: Multiple types, brain resonances, psychological functions, and conscious states",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Journal of Integrative Neuroscience 20(1): 197-232, IMR Press (DOI 10.31083/j.jin.2021.01.406)",
+ "kind": "review",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "motor-control",
+  "shunting-network-theory",
+  "spatial-navigation",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "art",
+  "resonance",
+  "attention-types",
+  "matching-rule",
+  "hypothesis-testing",
+  "vigilance",
+  "match-tracking",
+  "artmap",
+  "laminart",
+  "smart",
+  "sacccart",
+  "conscious-resonance"
+ ],
+ "summary": "A review by Grossberg of the Adaptive Resonance Theory program and its laminar extensions. It argues that attention is an emergent property of interacting networks, that prototype, boundary, surface, spatial and motor attention are mechanistically distinct, and that conscious states are attentive resonant states. It presents three equations (short-term shunting, medium-term habituative transmitter, gated long-term memory) as building blocks and reviews the ART Matching Rule, hypothesis testing, vigilance, match tracking, ARTMAP, and the LAMINART, SMART, SACCART, ARTSCAN, 3D FORMOTION, ViSTARS, TELOS and GridPlaceMap models. It reports no new simulations or numerical results; its figures summarize cited work.",
+ "named_models": [
+  "Adaptive Resonance Theory (ART)",
+  "ART Matching Rule",
+  "ARTMAP",
+  "fuzzy ARTMAP",
+  "LAMINART",
+  "SMART",
+  "SACCART",
+  "ARTSCAN",
+  "pARTSCAN",
+  "dARTSCAN",
+  "ARTSCAN Search",
+  "3D ARTSCAN",
+  "3D FORMOTION",
+  "ViSTARS",
+  "TELOS",
+  "GridPlaceMap",
+  "SOS (Spatial Object Search)",
+  "dARTEX",
+  "ARTSCENE",
+  "pART macrocircuit"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting on-center off-surround network",
+   "what_it_does": "Short-term memory activity x_i follows a shunting equation with excitatory and inhibitory feedback gated by long- and medium-term traces (Eq. 1).",
+   "page": 5
+  },
+  {
+   "name": "Habituative transmitter gate (MTM)",
+   "what_it_does": "Medium-term transmitter y_ki accumulates at rate H(K - y) and is released at a rate proportional to presynaptic signal f_k (Eq. 2).",
+   "page": 5
+  },
+  {
+   "name": "Gated steepest-descent LTM learning",
+   "what_it_does": "Long-term weights z_ki track a sampled signal h_i, with learning switched on and off by the sampling signal f_k (Eq. 3).",
+   "page": 5
+  },
+  {
+   "name": "Feature-category resonance",
+   "what_it_does": "Bottom-up adaptive filter signals S into category level F2; top-down expectations V from the active category; resonance when they match.",
+   "page": 6
+  },
+  {
+   "name": "ART Matching Rule",
+   "what_it_does": "Top-down modulatory on-center off-surround network in which excitatory priming acts in the on-center and inhibition in the off-surround; volitional gain can turn it into a firing signal.",
+   "page": 18
+  },
+  {
+   "name": "Orienting system and reset",
+   "what_it_does": "Activated when rho|I| - |X*| is greater than zero; resets the active category and triggers arousal.",
+   "page": 23
+  },
+  {
+   "name": "Nonspecific arousal and MTM habituation",
+   "what_it_does": "A nonspecific arousal burst selectively resets active category cells, which are habituated by MTM gating.",
+   "page": 22
+  },
+  {
+   "name": "Hypothesis testing and memory search",
+   "what_it_does": "After mismatch reset, the system searches for another category and tests it by the Matching Rule against vigilance.",
+   "page": 21
+  },
+  {
+   "name": "Vigilance and match tracking",
+   "what_it_does": "Vigilance rho sets the match criterion; after a predictive error it rises to just above the match ratio, the minimax principle.",
+   "page": 25
+  },
+  {
+   "name": "ARTMAP map field",
+   "what_it_does": "Links two ART modules ARTa and ARTb through a map field, learning many-to-one and one-to-many maps.",
+   "page": 24
+  },
+  {
+   "name": "Folded feedback and attention-preattention interface",
+   "what_it_does": "Layer 6 of a higher area sends feedback through layers 5 and 6 to layer 4 of a lower area, forming the top-down modulatory on-center off-surround; one layer 6 to layer 4 decision circuit serves LGN filtering, top-down attention and layer 2/3 grouping.",
+   "page": 26
+  },
+  {
+   "name": "Surface-shroud resonance",
+   "what_it_does": "A surface shroud in PPC inhibits a Category Reset stage, so view-invariant categories bind only to views of the attended object.",
+   "page": 13
+  },
+  {
+   "name": "Gamma and beta oscillations (SMART)",
+   "what_it_does": "A good attentive match gives fast gamma oscillations supporting prototype attention and STDP; a large mismatch gives slower beta oscillations.",
+   "page": 26
+  },
+  {
+   "name": "ACh-mediated vigilance control",
+   "what_it_does": "Mismatch-mediated acetylcholine release from the nucleus basalis reduces the afterhyperpolarization in layer 5, switching between sharp and coarse codes.",
+   "page": 27
+  },
+  {
+   "name": "SC burst and buildup cells (SACCART)",
+   "what_it_does": "Visual, auditory and planned targets are combined in a retinotopic motor error map; agreeing targets resonate and drive map learning.",
+   "page": 28
+  }
+ ],
+ "equations": {
+  "numbered_count": 3,
+  "state_variables": [
+   "x_i (short-term memory activity)",
+   "y_ki (medium-term transmitter)",
+   "z_ki (long-term weight)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A_i",
+   "B_i",
+   "C_i",
+   "D_ji",
+   "E_i",
+   "F_i",
+   "G_ji",
+   "H",
+   "K",
+   "L",
+   "M_k",
+   "signal functions f_j, g_j, h_i",
+   "external inputs I_i and J_i",
+   "vigilance rho (baseline described only as the lowest level giving predictive success, p. 24)",
+   "reaction-time threshold (p. 15)",
+   "initial top-down adaptive weights (p. 21)",
+   "match-tracking increment (pp. 24-25)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ARTSCAN reaction times against Brown and Denny (2007) intra- and inter-object shifts",
+   "figure": "Fig. 20",
+   "shows": "Four cue-target conditions; the model attributes slower inter-object and object-to-location shifts to collapse of the cue's attentional shroud. Text gives the data as 369 +/- 10 ms vs 376 +/- 9 ms (P > 0.87); no model RT series is printed.",
+   "inputs_printed": false
+  },
+  {
+   "name": "dARTSCAN on all nine Brown and Denny conditions",
+   "figure": "Fig. 22",
+   "shows": "dARTSCAN simulates all nine conditions; the original ARTSCAN simulated four.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCAN Search on nine Brown and Denny conditions",
+   "figure": "Fig. 19",
+   "shows": "Also simulates all nine conditions (cited work; no figure of results in the text).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Normalization model of attention and dARTEX texture segmentation",
+   "figure": null,
+   "shows": "The normalization model simulates several attention experiments with one equation; dARTEX uses the same equation to simulate orientation-based texture segmentation data of Ben-Shahar and Zucker. Individual experiments are not named.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCENE natural-scene classification",
+   "figure": null,
+   "shows": "Classifies natural-scene photographs; the text reports it outperforms alternatives using biologically implausible computations. No numbers given.",
+   "inputs_printed": false
+  },
+  {
+   "name": "SMART gamma and beta oscillation dynamics",
+   "figure": "Fig. 36",
+   "shows": "Gamma for good attentive match, beta for large mismatch, with STDP (cited simulation; prose only).",
+   "inputs_printed": false
+  },
+  {
+   "name": "SACCART burst and buildup cell dynamics",
+   "figure": "Figs. 38-40",
+   "shows": "Burst cells respond when planned and reactive cues differ; buildup cells start at the chosen position and spread toward the fovea. Compared with SC burst and buildup data.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ERP oddball sequence (Banquet and Grossberg 2012)",
+   "figure": "Fig. 27",
+   "shows": "P120, N200 and P300 sequence in an oddball task.",
+   "inputs_printed": false
+  },
+  {
+   "name": "TELOS macrocircuit",
+   "figure": "Fig. 41",
+   "shows": "Basal ganglia and saccade selection; learns IF-THEN rules in five simulated primate tasks. Qualitative results only.",
+   "inputs_printed": false
+  },
+  {
+   "name": "GridPlaceMap macrocircuit",
+   "figure": "Fig. 42",
+   "shows": "Hippocampal place-field stability with spatial context; driven by head-velocity and linear-velocity path integration; qualitative results only.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Visual search: inter-object and spatial search behaviour, explained as boundary completion, surface filling-in and attention",
+   "source_cited": "Treisman and Gelade (1980) Feature Integration model; Wolfe (1994) Guided Search; Duncan and Posner work"
+  },
+  {
+   "finding": "Intra-object shifts faster than inter-object and object-to-location shifts (nine conditions, reaction times)",
+   "source_cited": "Brown and Denny (2007); Egly, Driver and Rafal (1994) as background"
+  },
+  {
+   "finding": "Exogenous and endogenous attention shifts",
+   "source_cited": "Posner and Cohen cueing; Theeuwes, Mathot and Grainger (2013)"
+  },
+  {
+   "finding": "MacKay (90 degree) and waterfall (180 degree) aftereffects of form and motion",
+   "source_cited": "Section 2.3, Fig. 10 (MacKay and waterfall illusions; no separate citation in the note)"
+  },
+  {
+   "finding": "V2 to MT form-motion interaction giving moving-form-in-depth estimates; V2 cooling result",
+   "source_cited": "Ponce, Lomber and Born (2008), reported by the author as confirming a 1991 prediction"
+  },
+  {
+   "finding": "Event-related potentials in oddball tasks (P120, N200, P300, processing negativity)",
+   "source_cited": "Banquet and Grossberg (2012)"
+  },
+  {
+   "finding": "Monkey prefrontal and hippocampal recordings in associative learning",
+   "source_cited": "Brincat and Miller (2015)"
+  },
+  {
+   "finding": "Feedback from V1 to LGN; auditory and barrel-cortex analogues",
+   "source_cited": "Sillito et al. (1994); Zhang et al. (1997); Temereanca and Simons (2004)"
+  },
+  {
+   "finding": "Superior colliculus burst and buildup cells in saccade generation",
+   "source_cited": "Grossberg, Roberts, Aguilar and Bullock (1997)"
+  },
+  {
+   "finding": "Hippocampal place-field stability with attention to spatial context",
+   "source_cited": "Kentros et al. (2004)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The paper is a review; it prints the three building-block equations without signal functions f_j, g_j, h_i, connection sets or initial state.",
+   "No numerical value for any constant (A_i, B_i, D_ji, E_i, F_i, G_ji, H, K, L, M_k); the text gives no numerical method and no step size.",
+   "The uppercase factors Y and Z are not defined separately; the subscript order of Y in Eq. 1 is printed both ways (p. 5 and p. 6).",
+   "External inputs I_i and J_i have no values.",
+   "The vigilance rho has no numerical value, though the reset and resonance inequalities are printed (p. 24).",
+   "The Matching Rule and hypothesis cycle are given in words and schematic figures with no numerical rule."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations and parameter values from the primary articles: Grossberg (1968, 1969) for shunting and LTM/MTM equations; Carpenter and Grossberg (1987, 1988, 1990); Carpenter, Grossberg and Reynolds (1991) for ARTMAP.",
+   "dARTEX equation A5 from ref. [145] for the normalization-based Matching Rule.",
+   "The model papers for the assemblies: Grossberg (1999) LAMINART; Grossberg and Versace (2008) SMART; Grossberg, Roberts, Aguilar and Bullock (1997) SACCART; Fazl, Grossberg and Mingolla (2009) ARTSCAN; Chang, Grossberg and Cao (2014) ARTSCAN Search; Brown, Bullock and Grossberg (2004) TELOS; Mhatre et al. (2012) and Pilly and Grossberg (2012) GridPlaceMap.",
+   "The reference list (pp. 32-36) was not part of this review's page reads."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1968, 1969",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1973",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1999 (LAMINART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Versace 2008 (SMART)",
+   "relation": "extends"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla 2009 (ARTSCAN)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao, Grossberg and Markowitz 2011 (pARTSCAN)",
+   "relation": "extends"
+  },
+  {
+   "work": "Chang, Grossberg and Cao 2014 (ARTSCAN Search)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg, Roberts, Aguilar and Bullock 1997 (SACCART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Berzhanskaya, Grossberg and Mingolla 2007 (3D FORMOTION)",
+   "relation": "uses"
+  },
+  {
+   "work": "Browning, Grossberg and Mingolla 2009; Elder, Grossberg and Mingolla 2009 (ViSTARS)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg 2004 (TELOS)",
+   "relation": "uses"
+  },
+  {
+   "work": "Mhatre, Gorchetchnikov and Grossberg 2012; Pilly and Grossberg 2012 (GridPlaceMap)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Ross 1994 (SOS)",
+   "relation": "uses"
+  },
+  {
+   "work": "Rumelhart, Hinton and Williams 1986 (back propagation)",
+   "relation": "compares"
+  },
+  {
+   "work": "Reynolds and Heeger 2009 (normalization model of attention)",
+   "relation": "compares"
+  },
+  {
+   "work": "Desimone 1998; Kastner and Ungerleider 2002 (biased competition)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991 (vector associative maps)",
+   "relation": "compares"
+  },
+  {
+   "work": "Treisman and Gelade 1980; Wolfe 1994 (visual search models)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1968 and 1969 (shunting and LTM/MTM equations)",
+  "Grossberg 1973 (ref. [61], feedback signals that vary in size)",
+  "Carpenter and Grossberg 1987 (ref. 71) and 1988 (ref. 73), for the Matching Rule and ART circuit",
+  "dARTEX, ref. [145], equation A5 (Matching Rule as normalization)",
+  "Fuzzy ARTMAP, ref. [75]"
+ ],
+ "key_claims": [
+  {
+   "claim": "All conscious states are attentive resonant states; a resonance must carry qualia to be reportable, and six resonance types correspond to conscious seeing, recognition, hearing, source recognition, speech and feeling.",
+   "page": 6
+  },
+  {
+   "claim": "Back propagation and deep learning lack explainability and suffer catastrophic forgetting, which ART avoids.",
+   "page": 2
+  },
+  {
+   "claim": "Parietal-prefrontal resonances open basal ganglia gates, and entorhinal-hippocampal resonances stabilize grid and place cell learning (untested predictions).",
+   "page": 30
+  },
+  {
+   "claim": "A V2 to MT form-motion interaction yields fine moving-form-in-depth estimates; the author reports that Ponce et al. (2008) confirmed this 1991 prediction.",
+   "page": 9
+  },
+  {
+   "claim": "Match tracking is a minimax learning principle: after a predictive error, vigilance rises to just above the match ratio, giving up the least generalization that corrects the error.",
+   "page": 25
+  },
+  {
+   "claim": "Self-normalization of the category level is a computational basis of the limited capacity of attention.",
+   "page": 22
+  }
+ ],
+ "limits_stated": [
+  "ART is not a theory of everything (Section 3.2).",
+  "Vector associative map models cannot attend or be conscious (Section 2.5).",
+  "Some predictions are said to be not yet tested experimentally (Section 1.9).",
+  "The boundary of the explanation is the design principles the Method of Minimal Anatomies leaves out (Fig. 4 caption).",
+  "The paper states no numerical limit of its own models."
+ ],
+ "open_points": [
+  "Eq. 1 prints the inhibitory connection term as G_ji Y_ij Z_ji on p. 5 and G_ji Y_ji Z_ji in the p. 6 prose; the note keeps it as printed and does not settle it.",
+  "Signal functions, coefficient values, initial state, the Y and Z definitions and the vigilance value are not printed; the text defers them to cited articles.",
+  "The text does not say whether the listed predictions are tested elsewhere; the note cannot determine this.",
+  "Figure results (Figs. 20, 22, 27 to 42) are images or captions; their data values are not in the extracted text beyond the 369 and 376 ms figures.",
+  "The reference list (pp. 32-36) was not viewed; the extraction repeats some references with changed numbering."
+ ],
+ "lamina": [
+  "kernel: Eq. 1 is a shunting on-center off-surround rate equation with divisive gain terms, the source of the normalized-attention reading; the paper gives no signal functions or constants.",
+  "pathway: Eq. 2 (habituative MTM transmitter) and Eq. 3 (gated steepest-descent LTM) are the pathway-level terms; no constants are printed.",
+  "layer: folded feedback from layer 6 to layer 4 through layers 5 and 6 and the SMART layer 6I/6II circuit (pp. 26-27).",
+  "cartword: none",
+  "listparse: none",
+  "kg14: none",
+  "laminart: LAMINART is reviewed as the laminar V1/V2 assembly with layer 6 feedback and the attention-preattention interface (Section 4).",
+  "lightness: none",
+  "fillingin: boundary-shroud and surface-shroud resonance, boundary completion and surface filling-in, in Sections 2.7 to 2.11.",
+  "match: the ART Matching Rule, the hypothesis-testing cycle, and the vigilance reset inequality rho|I| - |X*| > 0 (pp. 18, 21, 23-24).",
+  "learning: ARTMAP map learning, match tracking as minimax learning, and the gated LTM law (pp. 24-25, Eq. 3)."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equation reconciliation (Eq. 1 subscript)"
+  ]
+ },
+ "verdict_note": "Eqs. (1) to (3) are printed on p. 5, but the signal functions f, g, h, the constants A to M, and the external inputs I and J have no values on any viewed page (pp. 5, 6, 24), and no reported simulation prints its inputs, so each needs choices from outside the paper."
+}

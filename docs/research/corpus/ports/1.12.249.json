@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.249",
+  "headline": "Table 1 part A: recognition errors out of 100 for five similar phoneme words under input noise (sigma 0.1 to 1.0), ARTMAP-DS against fuzzy ARTMAP.",
+  "headline_page": "PDF p. 5",
+  "one_line": "ARTMAP-DS extends fuzzy ARTMAP by discounting shared features to tell similar noisy inputs apart; its headline simulation shows fewer recognition errors.",
+  "equations_complete": false,
+  "state_variables": 7,
+  "missing_total": 10,
+  "resolved_by_held": 2,
+  "named_source_not_held": 1,
+  "no_source": 7,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "baseline ART_a vigilance rho-bar",
+      "class": "constant",
+      "page": "2",
+      "status": "no_source",
+      "source": null,
+      "where": "Symbol only on p. 2; no value on any page, and the paper names no source for it. Fuzzy ARTMAP (1.12.254) also prints no rho_a value on any page."
+    },
+    {
+      "item": "epsilon in the match-tracking increment",
+      "class": "constant",
+      "page": "3",
+      "status": "no_source",
+      "source": null,
+      "where": "Described as vanishingly small on p. 3; no value on any page and no source named."
+    },
+    {
+      "item": "M, input size (length of the input vector)",
+      "class": "constant",
+      "page": "2",
+      "status": "no_source",
+      "source": null,
+      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
+    },
+    {
+      "item": "L, length of the class vector",
+      "class": "constant",
+      "page": "2",
+      "status": "no_source",
+      "source": null,
+      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
+    },
+    {
+      "item": "N, number of F2 category nodes",
+      "class": "constant",
+      "page": "2",
+      "status": "no_source",
+      "source": null,
+      "where": "Defined as a symbol on p. 2; no value printed on any page. The paper names no source."
+    },
+    {
+      "item": "per-phoneme feature encoding of the five words (input vector for STAR, STARK, STIR, SHARK, SHIRK)",
+      "class": "input",
+      "page": "4 to 5",
+      "status": "named_source_not_held",
+      "source": "1.12.326 Grossberg (1978), cited in the paper for primacy gradient input",
+      "where": "The paper gives phoneme strings and the primacy gradient (p. 4) and a separate F2 node per input (p. 5), but no per-phoneme encoding. The 1.12.326 note covers STM and LTM network theory and developmental examples and shows no phoneme encoding."
+    },
+    {
+      "item": "ART_a template learning law (fast learning, beta = 1)",
+      "class": "equation",
+      "page": "3",
+      "status": "resolved_by_held",
+      "source": "1.12.275 Carpenter, Grossberg, Rosen (1991), Fuzzy ART; reached via 1.12.254 Fuzzy ARTMAP, which the paper names for its training",
+      "where": "1.12.275 eq (8) p. 6 (general beta law), eq (23) p. 8 and eq (37) p. 9 (w_j(new) = I and w_j(old), fast learning). The 1.12.254 note says its own learning equations are cited to Fuzzy ART and are not printed in it."
+    },
+    {
+      "item": "map-field weight learning law (outstar)",
+      "class": "equation",
+      "page": "2",
+      "status": "resolved_by_held",
+      "source": "1.12.315 Carpenter, Grossberg, Reynolds (1991), ARTMAP; reached via 1.12.254 Fuzzy ARTMAP, which cites it for ARTMAP and match tracking",
+      "where": "1.12.315 eq (35) p. 19, outstar dw_jk/dt = y^a_j (x_k - w_jk), with initial weights 1 at eq (31) p. 18. The 1.12.254 note says its map-field law is not printed. The link is two hops: this paper names fuzzy ARTMAP, and fuzzy ARTMAP names ARTMAP 1991."
+    },
+    {
+      "item": "stopping rule for the clear-winner loop (run length per test input)",
+      "class": "numerical-procedure",
+      "page": "4",
+      "status": "no_source",
+      "source": null,
+      "where": "The text says the loop repeats until a clear winner emerges (p. 4). No iteration limit is printed on any page, and no source is named."
+    },
+    {
+      "item": "integration method and step (none stated; the model is iterated contrast enhancement and renormalization with no time step)",
+      "class": "numerical-procedure",
+      "page": "all pages",
+      "status": "no_source",
+      "source": null,
+      "where": "No integration method or step size is printed on any page. The paper names no source for either."
+    }
+  ]
+}

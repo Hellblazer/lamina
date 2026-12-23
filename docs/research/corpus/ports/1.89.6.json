@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.89.6",
+  "headline": "Transitive inference over the Frank et al. (2005) five-problem design: percent correct on the test pairs BD, CE, BE and AF, averaged over 57 runs of the episodic model, against the unaware human data (Fig. 10(i)).",
+  "headline_page": "12",
+  "one_line": "Two-layer fusion ART episodic memory with a decaying activation profile; its transitive inference simulation over 57 runs matches the unaware human pattern.",
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 8,
+  "resolved_by_held": 1,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Maximum activation level I in equation (7); the defining sentence is on p. 11 but no value is printed on any page",
+      "class": "constant",
+      "page": "11",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Which test-stage Gaussian standard deviation (0.1, 0.2 or 0.35, mean 0.65) drives the Fig. 10(i) unaware run",
+      "class": "constant",
+      "page": "11",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Encoding of the six stimuli A to F as episodic input attribute vectors",
+      "class": "input",
+      "page": "11",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial activation profile of F2 nodes before the first event of a run (no initial value printed; eq. 7 gives 0 only if it is assumed)",
+      "class": "initial-condition",
+      "page": "7, 11",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of decaying-search iterations and the stopping rule for the continuous search (aware condition)",
+      "class": "numerical-procedure",
+      "page": "7, 12",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Integration method and time step (updates are discrete, one per event; no step or method is printed)",
+      "class": "numerical-procedure",
+      "page": "7, 11",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Procedural reinforcement update: how the immediate reward is written into the procedural fusion ART network (prose only, no equation)",
+      "class": "function-or-kernel",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "1.89.26 (Tan 2007)",
+      "where": "Tan 2007 note shows the direct-access vectors and eqs 1, 2, 7, 8 and a bounded Q-learning rule (p. 4); it does not show an immediate-reward write rule"
+    },
+    {
+      "item": "Direct-access action readout used by the procedural memory (choice, winner, readout of the action field)",
+      "class": "function-or-kernel",
+      "page": "10",
+      "status": "resolved_by_held",
+      "source": "1.89.26 (Tan 2007)",
+      "where": "Tan 2007 note: initial vectors x^c2 = (1,...,1), x^c3 = (1,0) (p. 3); eqs 1, 2 (p. 2); eqs 7, 8 (p. 4); Table 1 step 3 (p. 4)"
+    }
+  ]
+}

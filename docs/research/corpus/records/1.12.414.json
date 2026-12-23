@@ -1,0 +1,422 @@
+{
+ "tumbler": "1.12.414",
+ "title": "Towards a unified theory of neocortex: laminar cortical circuits for vision and cognition",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2006,
+ "venue": "Computational Neuroscience: From Neurons to Theory and Back Again (eds. Cisek, Drew and Kalaska), Elsevier; CAS/CNS Technical Report 2006-008",
+ "kind": "theory-no-equations",
+ "verdict_note": "The paper proposes mechanisms (LAMINART, 3D LAMINART, SMART, ARTSCAN, LIST PARSE) and prints no numbered equations or displayed math on any non-bibliography page viewed (PDF 1-18 and 27-34, note Equations section), so the port verdict stays not-a-model.",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "sequence-working-memory"
+ ],
+ "tags": [
+  "laminart",
+  "layer-6-4-modulation",
+  "folded-feedback",
+  "3d-laminart",
+  "smart",
+  "artscan",
+  "list-parse",
+  "habituative-gate",
+  "attentional-shroud",
+  "bipole-grouping",
+  "balanced-excitation-inhibition",
+  "competitive-queuing"
+ ],
+ "summary": "Grossberg's invited 2006 review of laminar cortical modelling. It argues that one layered circuit, built around a layer 6-to-4 modulatory on-center off-surround loop, underlies development, learning, grouping, attention and 3D vision, and that cortical areas specialize this design. The main vehicle is LAMINART for V1 and V2, with summaries of 3D LAMINART, SMART, habituative transmitter gates, ARTSCAN and LIST PARSE. The paper prints no equations, numerical parameters or new simulations. It cites earlier simulations and states their qualitative outcomes against attention, grouping, contrast and sequence data. It describes circuit topology and expected behaviour, not a portable model.",
+ "named_models": [
+  "LAMINART",
+  "3D LAMINART",
+  "SMART",
+  "ARTSCAN",
+  "LIST PARSE",
+  "Spatial Object Search model"
+ ],
+ "mechanisms": [
+  {
+   "name": "Modulatory on-center off-surround from layer 6 to layer 4 with folded feedback",
+   "what_it_does": "Layer 2/3 feeds back to layer 6, which acts on layer 4 modulatively; the same loop serves bottom-up filtering, layer 2/3 grouping and top-down attention.",
+   "page": "29"
+  },
+  {
+   "name": "Shunting on-center off-surround",
+   "what_it_does": "Inhibitory interactions in layers 4 and 2/3 are stated to be shunting; no kernel is given.",
+   "page": null
+  },
+  {
+   "name": "ART matching rule",
+   "what_it_does": "Stated to hold at every grouping position, which the paper uses to address the illusory-contour problem.",
+   "page": null
+  },
+  {
+   "name": "ART vigilance and mismatch-driven search",
+   "what_it_does": "Feedback selection among competing groupings; vigilance breakdown is proposed to contribute to amnesia and autism.",
+   "page": null
+  },
+  {
+   "name": "Attentional shroud and surface-shroud resonance",
+   "what_it_does": "A surface-based shroud in a spatial-attention area, primed by pre-attentive surface representations and sustained by habituating transmitter gates; collapse resets the active view-invariant category.",
+   "page": "11-13"
+  },
+  {
+   "name": "Inhibition of return",
+   "what_it_does": "Self-inhibition at selected locations weakens an active shroud over time, together with transmitter habituation.",
+   "page": "12-13"
+  },
+  {
+   "name": "Habituative transmitter gate",
+   "what_it_does": "Gates for development, reset and bistability, and for sustaining the attentional shroud.",
+   "page": null
+  },
+  {
+   "name": "Bipole grouping",
+   "what_it_does": "Layer 2/3 long-range excitatory horizontal connections, each balanced by short-range di-synaptic inhibition.",
+   "page": "29"
+  },
+  {
+   "name": "Balanced excitation and inhibition",
+   "what_it_does": "Proposed for layer 4 monocular simple cells, layer 3B binocular simple cells, and to explain spike variability and stable development.",
+   "page": null
+  },
+  {
+   "name": "Analog coherence",
+   "what_it_does": "The 2/3-6-4-2/3 loop stores a winning grouping in a way the paper gives as digital stability with analog sensitivity.",
+   "page": null
+  },
+  {
+   "name": "Competitive queuing",
+   "what_it_does": "Laminar embodiment in LIST PARSE of the item-and-order working-memory scheme.",
+   "page": null
+  },
+  {
+   "name": "LTM Invariance Principle",
+   "what_it_does": "Cited with LIST PARSE to account for primacy, recency and bowing.",
+   "page": null
+  },
+  {
+   "name": "Filling-in within a surface boundary",
+   "what_it_does": "Surface formation within a boundary; named as a mechanism, no equations given.",
+   "page": null
+  },
+  {
+   "name": "Cells that fire together wire together",
+   "what_it_does": "The 2/3-6-4-2/3 loop selects cells that fire together to wire together during development.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "rate or time constants",
+   "weights",
+   "kernel widths, including the Gaussian in the Figure 3 simulation",
+   "thresholds",
+   "learning rates",
+   "step sizes"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Target versus distractor with attention (Reynolds et al. 1999 comparison)",
+   "figure": "Figure 3",
+   "shows": "Target alone gives strong activity; a horizontal distractor reduces it; attention to the target restores it. Caption predicts weak response to distractor alone and a weaker response with distractor attended and target present. Model time course of layer 2/3 output over about 300 ms.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Curve tracing with attention (Roelfsema et al. 1998 comparison)",
+   "figure": "Figure 4",
+   "shows": "Layer 2/3 output for target and distractor over time; attention propagates along the curve, with later enhancement for distal segments.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Collinear facilitation and suppression (Polat et al. 1998 comparison)",
+   "figure": "Figure 5",
+   "shows": "Layer 4 activity at the target position against target contrast, for target alone, target with flankers, and flankers alone.",
+   "inputs_printed": true
+  },
+  {
+   "name": "ARTSCAN letter recognition",
+   "figure": null,
+   "shows": "Accuracy 98.1 per cent on a letter database with varied size, position and orientation; compression factor 430 in category count.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Object-based attention reaction times (Brown and Denney, in press)",
+   "figure": null,
+   "shows": "Faster responses at the non-cued end of an attended object than at a location outside it; slower engagement of a new object when attention must be disengaged first.",
+   "inputs_printed": null
+  },
+  {
+   "name": "LIST PARSE serial and free recall",
+   "figure": null,
+   "shows": "Serial position bowing, error-type distributions, temporal limits on recall accuracy, list-length effects; macaque prefrontal movement sequences as parallel coding.",
+   "inputs_printed": null
+  },
+  {
+   "name": "LAMINART illusory-contour attention flow (Raizada and Grossberg 2001)",
+   "figure": null,
+   "shows": "Flow of attention along an illusory contour, consistent with Moore, Yantis and Vaughan (1998).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Developmental simulation (Grossberg and Williamson 2001)",
+   "figure": null,
+   "shows": "Stable developmental plasticity through intracortical grouping feedback before top-down attention is established.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Disparity-gradient development and Necker cube bistability (Grossberg and Swaminathan 2004)",
+   "figure": null,
+   "shows": "Development of disparity-gradient receptive fields and bistable 3D boundary and surface representations from a 2D Necker cube.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Spatial Object Search fit (Grossberg, Mingolla and Ross 1994)",
+   "figure": null,
+   "shows": "Said to fit quantitatively a large human psychophysical visual search database.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Attention reduces competition from a distractor in macaque V2",
+   "source_cited": "Reynolds, Chelazzi and Desimone 1999"
+  },
+  {
+   "finding": "Attention spreads along an object boundary grouping",
+   "source_cited": "Roelfsema, Lamme and Spekreijse 1998"
+  },
+  {
+   "finding": "Attention flows along an illusory contour",
+   "source_cited": "Moore, Yantis and Vaughan 1998"
+  },
+  {
+   "finding": "Contrast-dependent collinear facilitation and suppression in cat V1",
+   "source_cited": "Polat et al. 1998"
+  },
+  {
+   "finding": "Illusory contours and bipole grouping",
+   "source_cited": "von der Heydt, Peterhans and Baumgartner 1984"
+  },
+  {
+   "finding": "Top-down control of plasticity in inferior colliculus and somatosensory thalamus",
+   "source_cited": "Gao and Suga 1998; Krupa et al. 1999; Parker and Dostrovsky 1999"
+  },
+  {
+   "finding": "Fast feedforward recognition of unambiguous scenes",
+   "source_cited": "Thorpe et al. 1996"
+  },
+  {
+   "finding": "View-invariant object category learning with eye movements and reaction times in object-based attention",
+   "source_cited": "Brown and Denney (in press)"
+  },
+  {
+   "finding": "Visual persistence, afterimages, binocular rivalry and Necker cube bistability",
+   "source_cited": null
+  },
+  {
+   "finding": "Immediate serial recall, free recall, bowing of serial position curves, list-length effects, error types",
+   "source_cited": null
+  },
+  {
+   "finding": "Macaque prefrontal parallel coding of movement sequences during imitation and planned performance",
+   "source_cited": null
+  },
+  {
+   "finding": "Gamma and beta oscillation during match and mismatch",
+   "source_cited": null
+  },
+  {
+   "finding": "On-center off-surround feedback from auditory cortex to MGN and IC",
+   "source_cited": "Zhang, Suga and Yan 1997; Temereanca and Simons 2001"
+  },
+  {
+   "finding": "Rebound of activation after offset in V1; habituation of visual cortical responses",
+   "source_cited": "Ringach et al. 1999; Abbott et al. 1997"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No state equations printed; the paper is a review with no numbered equations.",
+   "No weight kernels or their extents.",
+   "No habituation law or shroud equations.",
+   "Threshold functions and the numerical form of the output function are missing; half-wave rectification is stated only qualitatively.",
+   "Learning laws for the layer 6 to 4 balance and layer 5 to 6 selection are missing.",
+   "ARTSCAN, SMART and LIST PARSE equations are not given.",
+   "No parameter values, numerical method or step size."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The original LAMINART, 3D LAMINART, ARTSCAN, SMART and LIST PARSE articles, which the paper cites and which this text does not supply.",
+   "Layer topology and cell-type signs, taken from Figures 2 and 7 and the text.",
+   "The qualitative results of Figures 3, 4 and 5 as targets for a simulation."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1999a; Raizada and Grossberg 2003",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1976, 1980; Carpenter and Grossberg 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1994, 1997; Grossberg and McLoughlin 1997; Kelly and Grossberg 2000; McLoughlin and Grossberg 1998 (FACADE)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Versace 2005, 2006 (SMART)",
+   "relation": "extends"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla 2005, 2006 (ARTSCAN)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Pearson 2005, 2006 (LIST PARSE)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1978 (Competitive Queuing)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Ross 1994 (Spatial Object Search)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Raizada 2000; Grossberg and Williamson 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Mumford 1992; Rao and Ballard 1999",
+   "relation": "compares"
+  },
+  {
+   "work": "Hubel and Wiesel 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Desimone 1998; Kastner and Ungerleider 2001 (biased competition)",
+   "relation": "compares"
+  },
+  {
+   "work": "Pilly and Grossberg 2005 (Bayesian cortical models)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1999a; Raizada and Grossberg 2003 (LAMINART)",
+  "Fazl, Grossberg and Mingolla 2005, 2006 (ARTSCAN)",
+  "Grossberg and Versace 2005, 2006 (SMART)",
+  "Grossberg and Pearson 2005, 2006 (LIST PARSE)"
+ ],
+ "key_claims": [
+  {
+   "claim": "One laminar circuit, built on a layer 6-to-4 modulatory loop, accounts for development, learning, grouping, attention and 3D vision.",
+   "page": null
+  },
+  {
+   "claim": "Pre-attentive grouping is its own attentional prime, which answers the regress and illusory-contour problems.",
+   "page": "14"
+  },
+  {
+   "claim": "The LAMINART circuit acts as a fast feedforward sweep for unambiguous scenes and as slower feedback selection for ambiguous ones.",
+   "page": null
+  },
+  {
+   "claim": "Layer 5-to-6 horizontal contacts close the 3D loop, and the paper proposes they form selectively during development.",
+   "page": "16"
+  },
+  {
+   "claim": "LIST PARSE and the LTM Invariance Principle account for primacy, recency and bowing in serial recall.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "Whether top-down feedback has the same structure in other areas, and whether it controls plasticity in its target area, are posed as open questions.",
+  "The layer 5-to-6 contacts are described as assumed.",
+  "The convergence of top-down pathways onto the right layer 5 cells may occur through associative learning, a conjecture.",
+  "The 3D model should be checked against the original articles for data support.",
+  "How LAMINART mechanisms specialize in other areas remains to be seen."
+ ],
+ "open_points": [
+  "The year of book publication is not stated; the text gives submission in October 2006 and copyright 2006. The catalog gives 2007.",
+  "Whether the attention leap between layer 6 of different areas is a model result or a proposal is unclear; the text presents it as what the model shows.",
+  "The SMART paragraph claims a quantitative simulation with no figure or numbers.",
+  "The note records that bibliography pages PDF 19-26 were not viewed, so reference-list entries, including the Brown and Denney entry, remain unverified against the page.",
+  "The note does not say which of the cited original articles hold the equations and parameter values; the port assessment says a port would take them from those articles."
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Layer 4 and layer 2/3 inhibition is stated as shunting; no kernel form or signal function is given."
+  },
+  {
+   "area": "pathway",
+   "how": "Modulatory layer 6-to-4 on-center off-surround, bipole horizontal grouping and habituative transmitter gates are described qualitatively; no term equations or learning laws."
+  },
+  {
+   "area": "layer",
+   "how": "Layers 6, 4 and 2/3 of V1 and V2 are described in topology, with the 3D stream through layers 3B, 2/3A and 5."
+  },
+  {
+   "area": "laminart",
+   "how": "LAMINART is the paper's main vehicle for V1 and V2 grouping, feedback selection and attention."
+  },
+  {
+   "area": "listparse",
+   "how": "LIST PARSE is summarized as a laminar prefrontal working memory for event sequences, with serial recall results described but no equations."
+  },
+  {
+   "area": "match",
+   "how": "ART matching rule, vigilance and mismatch-driven search are named as holding at every grouping position, without equations."
+  },
+  {
+   "area": "learning",
+   "how": "Development rules: cells that fire together wire together, layer 2/3 and layer 6-to-4 connection formation (cited simulations), and a proposed layer 5-to-6 selection."
+  },
+  {
+   "area": "fillingin",
+   "how": "Filling-in within a surface boundary is named as a mechanism, with surface formation through the surface stream; no equations."
+  },
+  {
+   "area": "cartword",
+   "how": "none"
+  },
+  {
+   "area": "kg14",
+   "how": "none"
+  },
+  {
+   "area": "lightness",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.384",
+  "headline": "Figure 10 (PDF 19): MT direction output for a diamond rotating behind visible occluders, four frames, consistent with one circular rotation.",
+  "headline_page": "19",
+  "one_line": "Laminar form-and-motion model (3D FORMOTION); its headline simulation has diamond MT output consistent with one circular rotation behind visible occluders.",
+  "equations_complete": true,
+  "state_variables": 14,
+  "quantitative_target": true,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 9,
+  "resolved_by_held": 2,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "items": [
+    {
+      "item": "Boundary threshold T in the orientation-dominance criterion A43 (sets when a V2 boundary is fixed at a depth)",
+      "class": "constant",
+      "page": "47",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Complex-cell gain k_v2 for the V2 boundary term in A28 (form stream, runs if the form system is simulated)",
+      "class": "constant",
+      "page": "44",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Short-range filter kernel widths sigma_x and sigma_y at scales 1 and 2 (A9/A10 Gaussian G); text (PDF 40) and Table A1 (PDF 49) give reversed values",
+      "class": "constant",
+      "page": "40, 49",
+      "status": "resolved_by_held",
+      "source": "1.12.382 Grossberg, Mingolla and Viswanathan (2001)",
+      "where": "A8, p. 45: sigma_GX = 0.5 and sigma_GY = s + 0.5, which gives 0.5 by 1.5 at s = 1 and 0.5 by 2.5 at s = 2, the Table A1 values"
+    },
+    {
+      "item": "Excitatory kernel J widths sigma_x and sigma_y in A12 (Level 4 spatial competition); text (PDF 40) and Table A1 (PDF 49) give reversed values",
+      "class": "constant",
+      "page": "40, 49",
+      "status": "resolved_by_held",
+      "source": "1.12.382 Grossberg, Mingolla and Viswanathan (2001)",
+      "where": "A11, p. 46: sigma_JX = 0.5, sigma_JY = 2.5, matching Table A1"
+    },
+    {
+      "item": "Long-range MT kernel L widths sigma_x and sigma_y in A18; text (PDF 42) and Table A1 (PDF 50) give reversed values",
+      "class": "constant",
+      "page": "42, 50",
+      "status": "named_source_not_held",
+      "source": "1.12.382 Grossberg, Mingolla and Viswanathan (2001), held; its A14 gives an isotropic L with sigma 20, not the anisotropic pair",
+      "where": "A14, p. 46: sigma_LX = sigma_LY = 20"
+    },
+    {
+      "item": "Summation range for the MST activity term in A21 (the index s < S is not defined in the text)",
+      "class": "equation",
+      "page": "43",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stimulus geometry for Figures 10 to 19: rotation radius, speed and frame interval of the diamond display",
+      "class": "input",
+      "page": "19",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration step size for the fourth-order Runge-Kutta integration (fixed step, not printed on any page)",
+      "class": "numerical-procedure",
+      "page": "37",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Position of the four 60 by 60 pieces within the supersampled field for the Lorenceau-Alais displays (supersampling by 3, then subsampling by 3)",
+      "class": "numerical-procedure",
+      "page": "40, 41",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

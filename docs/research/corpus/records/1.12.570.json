@@ -1,0 +1,256 @@
+{
+ "tumbler": "1.12.570",
+ "title": "Early visual cortex as a multiscale cognitive blackboard",
+ "authors": [
+  "Roelfsema, P. R.",
+  "de Lange, F. P."
+ ],
+ "year": 2016,
+ "venue": "Annual Review of Vision Science, 2, 131-151",
+ "kind": "theory-no-equations",
+ "verdict_note": "The paper proposes a verbal blackboard mechanism (blackboard write and read, labeling by enhancement, p. 132-133 and p. 147) and prints no equations anywhere (note Equations section, Audit A: no equation on any content page), so the kind is theory-no-equations and the port stays not-a-model.",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "blackboard",
+  "labeling-by-enhancement",
+  "region-filling",
+  "curve-tracing",
+  "search-then-trace",
+  "working-memory-imagery",
+  "choice-probability",
+  "saccade-remapping",
+  "multiscale-receptive-field",
+  "a-and-n-neurons"
+ ],
+ "summary": "Roelfsema and de Lange review evidence that early visual cortex, mainly V1, may act as a multiscale cognitive blackboard. Higher areas write task-relevant enhancement into it and other areas read it out. The evidence is grouped by task: texture segregation and region filling, curve tracing, working memory and imagery, perceptual decisions, and search-then-trace routines, with saccades and reward added. The paper reports no new data, gives no equations and runs no simulation. Its architecture is verbal, with stated signs but no magnitudes.",
+ "named_models": [
+  "Wimmer et al. 2015 recurrent network (E1, E2, D1, D2), shown in Figure 4c and not run by this paper"
+ ],
+ "mechanisms": [
+  {
+   "name": "Blackboard write and read",
+   "what_it_does": "Higher areas enhance the representation of task-relevant features and suppress the rest in early visual cortex; other areas later read the enhanced pattern. V1 is proposed to store location and elementary features, MT, MST and V4 possibly other features.",
+   "page": "132-133"
+  },
+  {
+   "name": "Region filling by feedback",
+   "what_it_does": "Feedback from higher areas with larger receptive fields, which show pop-out, reaches layers 1 and 5 and amplifies the lower-area representation of the figure's elements. Filling is weaker when attention is directed away from the figure.",
+   "page": "133"
+  },
+  {
+   "name": "Boundary detection by orientation-tuned inhibition",
+   "what_it_does": "Inhibitory connections between neurons tuned to the same orientation with adjacent receptive fields are strong in homogeneous regions and weak at figure-background boundaries. Boundaries are detected in the superficial layers.",
+   "page": "133"
+  },
+  {
+   "name": "Multiscale curve tracing",
+   "what_it_does": "Higher areas with large receptive fields propagate enhancement quickly and send feedback to lower areas. When several curves fall in one higher-area receptive field, propagation there is blocked and lower areas with smaller receptive fields take over, more slowly.",
+   "page": "136-137"
+  },
+  {
+   "name": "Horizontal propagation of enhancement",
+   "what_it_does": "Enhancement spreads about 50 ms per receptive field at the level where progress is fastest, from measurements in monkey V1.",
+   "page": "137"
+  },
+  {
+   "name": "Attention-modulated and unmodulated neurons",
+   "what_it_does": "A-neurons are influenced by attention and N-neurons are not. Higher areas read luminance contrast from N-neurons and relevance from the difference between A and N responses (Pooresmaeili et al. 2010).",
+   "page": null
+  },
+  {
+   "name": "Labeling by enhanced activity",
+   "what_it_does": "The paper proposes that labeling neurons with enhanced activity is the common process behind attention, perceptual grouping, decision and reward effects in early visual cortex.",
+   "page": "147"
+  },
+  {
+   "name": "Parameter transfer through a retinotopic focus",
+   "what_it_does": "A search result (Loc1) serves as the start of a tracing routine, held as a focus of enhanced activity in early visual cortex rather than copied between areas. Illustrated as pseudocode in Figure 5d.",
+   "page": "143"
+  },
+  {
+   "name": "Remapping after saccades",
+   "what_it_does": "Highlighted information on the blackboard is restored quickly after each eye movement; higher areas may help remap it after every saccade.",
+   "page": "145"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 8,
+  "not_printed": [],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Texture segregation and region filling in V1, with feedback to layers 1 and 5",
+   "source_cited": "Mumford et al. 1987; Poort et al. 2012; Self et al. 2012, 2013"
+  },
+  {
+   "finding": "Curve tracing and object-based attention; V1 and FEF labeling near-simultaneous for the same curve",
+   "source_cited": "Roelfsema et al. 1998; Pooresmaeili & Roelfsema 2014; Pooresmaeili et al. 2014"
+  },
+  {
+   "finding": "Tracing processing time independent of viewing distance",
+   "source_cited": "Jolicoeur & Ingleton 1991"
+  },
+  {
+   "finding": "Orientation decoded from V1 to V4 during memorized and mentally rotated gratings",
+   "source_cited": "Albers et al. 2013"
+  },
+  {
+   "finding": "Elevated V1 spiking during maintenance; monkey MT direction activity from learned arrow cues; sample-to-test neuron recruitment",
+   "source_cited": "van Kerkoerle et al. 2014; Albright 2012; Schlack & Albright 2007; Rainer et al. 1999"
+  },
+  {
+   "finding": "Choice probabilities in V2 for binocular disparity; predictive cues and tone cues altering early visual choice-related signals",
+   "source_cited": "Nienborg & Cumming 2009; Kok et al. 2012, 2013, 2014"
+  },
+  {
+   "finding": "Hierarchical decision tree in V1 and V4; search-then-trace task; subtask sequencing",
+   "source_cited": "Lorteije et al. 2015; Moro et al. 2010; Roelfsema et al. 2003"
+  },
+  {
+   "finding": "Preview of a curve brings its response enhancement about 50 ms earlier after a saccade",
+   "source_cited": "Khayat et al. 2004"
+  },
+  {
+   "finding": "V1 and V4 activity scaled by reward",
+   "source_cited": "Stanisor et al. 2013; Baruni et al. 2015"
+  },
+  {
+   "finding": "Late V1 response enhancement in error trials, more than 100 ms after FEF",
+   "source_cited": "Pooresmaeili et al. 2014; Roelfsema & Spekreijse 2001"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equations, kernels, weights or time constants are given anywhere in the paper.",
+   "Stated signs (inhibition strong in homogeneous regions and weak at boundaries; feedback amplifies the figure's elements; higher areas suppress irrelevant features) are qualitative, so magnitudes and functional forms would have to be guessed.",
+   "Latencies and rates are verbal summaries of experiments cited elsewhere and are not checked here."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The equations and parameters of the Wimmer et al. 2015 network in Figure 4c, which the paper describes only qualitatively.",
+   "Rates or weights for the Lorteije et al. 2015 time course (parallel integration from about 115 ms, decision phase near 225 ms).",
+   "The original experimental papers for the magnitudes behind the listed latencies."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Bullier 2001",
+   "relation": "extends"
+  },
+  {
+   "work": "Cavanagh 2011",
+   "relation": "extends"
+  },
+  {
+   "work": "Kosslyn et al. 2001",
+   "relation": "extends"
+  },
+  {
+   "work": "Mumford 1991",
+   "relation": "extends"
+  },
+  {
+   "work": "van der Velde & de Kamps 2006",
+   "relation": "extends"
+  },
+  {
+   "work": "Zylberberg et al. 2011",
+   "relation": "extends"
+  },
+  {
+   "work": "Wimmer et al. 2015",
+   "relation": "uses"
+  },
+  {
+   "work": "Bhatt, Carpenter & Grossberg 2007",
+   "relation": "cites-for-equations"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Wimmer et al. 2015"
+ ],
+ "key_claims": [
+  {
+   "claim": "Early visual cortex, mainly V1, may serve as a multiscale cognitive blackboard on which enhanced activity carries intermediate results of several cognitive operations.",
+   "page": "145-146"
+  },
+  {
+   "claim": "Labeling neurons with enhanced activity is the common process behind attention, perceptual grouping, decision and reward effects in early visual cortex.",
+   "page": "147"
+  },
+  {
+   "claim": "Enhancement spreads horizontally about 50 ms per receptive field, and tracing across scales explains why processing time for a traced curve does not depend on viewing distance.",
+   "page": "136-137"
+  },
+  {
+   "claim": "In error trials a wrong selection appears first in FEF and is imposed on V1 more than 100 ms later.",
+   "page": "137"
+  },
+  {
+   "claim": "After a saccade, highlighted information on the blackboard is restored quickly; a previewed curve brings its enhancement about 50 ms earlier.",
+   "page": "145"
+  },
+  {
+   "claim": "During mental rotation the V1 to V4 BOLD pattern moves from the presented grating to the rotated one, read as a common internal representation for perception and imagery.",
+   "page": "139"
+  }
+ ],
+ "limits_stated": [
+  "The paper presents no new data, no model with equations and no simulation; its architecture is verbal.",
+  "BOLD signals mix spiking and synaptic activity (Logothetis & Wandell 2004).",
+  "Evidence for working memory in sensory areas is described as equivocal (Pasternak & Greenlee 2005).",
+  "Causal evidence for perceptual grouping and object-based attention has remained indirect; the authors suggest future studies test whether interfering with early modulation impairs them.",
+  "Reading the eye-movement landing-position result (Poort et al. 2012) as evidence for blackboard reading is offered as indirect evidence only.",
+  "The fixation-length interpretation (a trade-off between blackboard exchange and new input) is a hypothesis."
+ ],
+ "open_points": [
+  "Future issue 1: whether blackboard architecture is unique to early visual cortex.",
+  "Future issue 2: whether the modulation is causally relevant to perception.",
+  "Whether the succession of segmentation processes occurs for images other than simplified texture stimuli.",
+  "The paper presents the Turing-machine read-write analogy as its own earlier proposal (Zylberberg et al. 2011), not a built-on framework.",
+  "The Figure 1 caption is absent from the text layer and was read from the page image (PDF p. 6); the content of panels a to c rests on that caption and the body text.",
+  "Latencies and rates were not checked against the original studies.",
+  "Two reference entries (pp. 19 to 22) are unreadable in the index."
+ ],
+ "lamina": [
+  {
+   "area": "layer",
+   "how": "Qualitative laminar roles only: feedforward input reaches layers 4 and 6, feedback from higher areas reaches layers 1 and 5, and boundary detection takes place in the superficial layers (p. 133). No layer equations."
+  },
+  {
+   "area": "pathway",
+   "how": "Only the sign of same-orientation inhibition (strong in homogeneous regions, weak at boundaries) and of feedback amplification is stated; no terms, gates or learning laws."
+  },
+  {
+   "area": "fillingin",
+   "how": "Region filling is described qualitatively as following from feedback from higher areas (p. 133); no filling-in equations."
+  },
+  {
+   "area": "none",
+   "how": "No content for kernel, cartword, listparse, kg14, laminart, lightness, match or learning: the paper gives no equations or circuit parameters."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ }
+}

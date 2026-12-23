@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.374",
+  "headline": "Two-dimensional six-stripe comparison (Section 8.1): biased ARTMAP at lambda = 0, 10 and infinity versus fuzzy ARTMAP on 200 sparse and 1,000 dense training points, scored on a 250 by 250 test grid (Figure 10, Table 4).",
+  "headline_page": "Figure 10 p. 34; Table 4 p. 37",
+  "equations_complete": true,
+  "missing_total": 6,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 6,
+  "quantitative_target": true,
+  "state_variables": 3,
+  "one_line": "Fuzzy ARTMAP with a featural bias stage (lambda = 0, 10, infinity). Headline is the six-stripe 2D comparison (Figure 10, Table 4). Parameters, bias closed form and the test grid are printed; the stripe layout, presentation seed, run count, tie-break rule, the Gamma value and the match-tracking integration are not.",
+  "items": [
+    {
+      "item": "Gamma, the fast time-scale rate for MTM variables rho and e_i (only the regime Gamma >> 1 is printed, p. 20)",
+      "class": "constant",
+      "page": "8, 15, 20, 22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stripe geometry and labelling: band boundaries, which label each stripe gets, and the sampling rule for training points (Figure 10 is a picture only; text says six alternating horizontal stripes)",
+      "class": "input",
+      "page": "32, 34",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Random presentation order of training points and its seed (text says selected at random, p. 32)",
+      "class": "numerical-procedure",
+      "page": "32",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of independent runs behind each Table 4 value (p. 37)",
+      "class": "numerical-procedure",
+      "page": "32, 37",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Tie-breaking rule when category choice values coincide (p. 21 says only slight tie-breaking variations)",
+      "class": "numerical-procedure",
+      "page": "21",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration of the match-tracking equation for rho (rate Gamma, stopping at r = 1) in a discrete simulation: method, step, and stopping tolerance (p. 21 gives the ODE and says rho stops infinitesimally above |x|/|A|)",
+      "class": "numerical-procedure",
+      "page": "21",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ],
+  "has_simulation": true,
+  "page_checked": true,
+  "printed_items": 7
+}

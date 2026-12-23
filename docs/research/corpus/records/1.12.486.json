@@ -1,0 +1,155 @@
+{
+  "tumbler": "1.12.486",
+  "title": "How does binocular rivalry emerge from cortical mechanisms of 3-D vision?",
+  "authors": ["Grossberg, S.", "Yazdanbakhsh, A.", "Cao, Y.", "Swaminathan, G."],
+  "year": 2007,
+  "venue": "Technical Report CAS/CNS-2007-010, Boston University, Department of Cognitive and Neural Systems (submitted July 2007; the catalog gives 2008)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": ["3d-laminart", "binocular-rivalry", "bipole-grouping", "orientational-competition", "habituative-transmitter", "flicker-and-swap", "eye-rivalry", "stimulus-rivalry", "surface-filling-in", "amodal-boundaries", "lumped-model", "contrast-duration"],
+  "summary": "The paper extends the 3D LAMINART model of V1, V2 and V4 to binocular rivalry. It argues that bipole grouping, orientational competition and habituative transmitter gates in V2 layer 2/3 are enough to produce oscillating percepts, with visible percepts carried by a surface stream and boundaries treated as amodal. A 15 by 15 simulation of V2 layer 2/3 is reported to reproduce the Mueller and Blake contrast-duration slopes, a dominance-duration distribution described as similar to gamma, and the Flicker and Swap and Lee and Blake rivalry data, the last two with a lumped version of the network. Many other rivalry phenomena are explained qualitatively.",
+  "named_models": ["3D LAMINART", "FACADE", "BCS", "FCS"],
+  "mechanisms": [
+    {"name": "bipole grouping", "what_it_does": "Binocular V2 layer 2/3 grouping cells receive long-range excitation from collinear cells on either side and short-range disynaptic inhibition from a pair of mutually inhibiting interneurons (eqs 1 to 6).", "page": 6},
+    {"name": "orientational competition", "what_it_does": "Each bipole cell receives Gaussian-weighted inhibition from cells of other orientations, gated by the inhibitory transmitter (eq 7).", "page": 8},
+    {"name": "habituative transmitter gates", "what_it_does": "Excitatory and inhibitory transmitters h+ and h- multiply the excitatory and inhibitory signals and recover toward a maximum of 1; they can cause an overshoot and decline but do not by themselves cause rivalry (eqs 8 and 9).", "page": 8},
+    {"name": "interocular competition", "what_it_does": "Competition among V1 monocular channels for the two eyes, where the text says eye rivalry can originate.", "page": null},
+    {"name": "top-down attentional feedback", "what_it_does": "Feedback from V2 grouping to V1 monocular cells, used to explain V1 activity modulation during rivalry.", "page": 24},
+    {"name": "surface filling-in and surface capture", "what_it_does": "A surface stream fills in lightness and color within boundaries and carries the visible rivalry percept; described in text and block diagrams only.", "page": 13},
+    {"name": "amodal boundaries", "what_it_does": "Boundaries are predicted to be amodal, with surfaces carrying the visible percept.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 19,
+    "state_variables": ["x_ijk (binocular V2 bipole activity)", "h+_ijk and h-_ijk (excitatory and inhibitory transmitters)", "s_ijku (interneuron activities)", "O_ijk (orientational competition)", "x^L_k, x^R_k (lumped V1 monocular activities)", "I^L_k, I^R_k (lumped contrast-sensitive inputs, no formula printed)", "h^{L,+}_k, h^{R,+}_k, h^{B,+}_k (lumped transmitters)", "x^B_k, I^B_k, O^B_k (lumped binocular V2 activity, input and inhibition)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 25,
+    "not_printed": ["Euler step size for the Appendix A simulations", "integration method and step size for the lumped model", "formula for the lumped inputs I^L_k and I^R_k (eqs 10 and 11)", "absolute contrast values chosen for the simulations", "noise term in the lumped transmitters (absent by design)"],
+    "table_page": 14
+  },
+  "integration": {
+    "method": "forward Euler for the Appendix A simulations; the lumped model's method is not stated",
+    "step": null,
+    "stated_on_page": "p. 31 (Appendix A); noise added at each integration step, p. 17"
+  },
+  "simulations": [
+    {"name": "contrast-duration (CC, SS, SD)", "figure": "Figure 4a to 4c; Table 2 (p. 14)", "shows": "Dominance and suppression durations against test contrast, with linear slopes that match the sign and order of Mueller and Blake (1989) after one scaling factor taken from the CC dominant slope.", "inputs_printed": true},
+    {"name": "gamma-like dominance distribution", "figure": "Figure 5 (p. 17)", "shows": "Histogram of simulated dominance durations at one contrast, described as similar to gamma with no numbers given.", "inputs_printed": null},
+    {"name": "patchy-to-global sequence", "figure": "Figure 6 (p. 18)", "shows": "Qualitative needle plots of the vector sum of horizontal and vertical units, from patchy to global vertical to patchy to global horizontal; no fixed phase durations.", "inputs_printed": false},
+    {"name": "non-rivalrous control", "figure": "Figure 7 (p. 19)", "shows": "Intermediate state at t1, then convergence to a stable horizontal grouping at t2 when horizontal inputs go to both eyes.", "inputs_printed": null},
+    {"name": "flicker and swap, non-reversal", "figure": "Figure 8 (p. 20)", "shows": "Binocular and monocular activities tracking each eye's input; dominance about 2.3 s by the text.", "inputs_printed": true},
+    {"name": "flicker and swap, reversal trials", "figure": "Figure 9 (p. 21)", "shows": "Dominance about 2.3 s spanning about seven swaps, compared in the text with Logothetis et al. (1996) at about 2.35 s.", "inputs_printed": true},
+    {"name": "eye rivalry at higher contrast and slower swapping", "figure": "Figure 10 (p. 22)", "shows": "Rapid alternations of binocular cells, about every 0.5 s, not the slow alternation of Figure 9.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Contrast-duration properties under continuous contrast, synchronized dominance and synchronized suppression", "source_cited": "Mueller and Blake (1989)"},
+    {"finding": "Variability of durations and a gamma-like dominance distribution", "source_cited": "Levelt (1967)"},
+    {"finding": "Mixed-phase and piecemeal percepts (qualitative)", "source_cited": "Blake, O'Shea and Mueller (1992); Mueller and Blake (1989); Ngo et al. (2000)"},
+    {"finding": "Stimulus rivalry under flicker and eye swaps", "source_cited": "Logothetis et al. (1996)"},
+    {"finding": "Eye rivalry at high contrast and slow swapping", "source_cited": "Lee and Blake (1999)"},
+    {"finding": "Coexistence of stimulus rivalry and eye rivalry (qualitative)", "source_cited": "Bonneh and Sagi (1999); Bonneh, Sagi and Karni (2001), cited as data"},
+    {"finding": "V1 activity about 55 percent of the non-rivalrous response during rivalry (qualitative)", "source_cited": "Polonsky et al. (2000); Lee and Blake (2002)"},
+    {"finding": "Attention switching between superimposed transparent surfaces (qualitative)", "source_cited": "Mitchell, Stoner and Reynolds (2004)"},
+    {"finding": "Monocular rivalry, including vanishing central bars (qualitative)", "source_cited": "Breese (1899); Campbell and Howell (1972); Sindermann and Lueddeke (1972); Maier, Logothetis and Leopold (2005)"},
+    {"finding": "Marroquin patterns (qualitative)", "source_cited": "Wilson, Krupa and Wilkinson (2000)"},
+    {"finding": "Spread of suppression (qualitative, Gaussian kernel)", "source_cited": "Kaufman (1963)"},
+    {"finding": "Dichoptic plaids and binocular summation without a separate process (qualitative)", "source_cited": "Liu, Tyler and Schor (1992)"},
+    {"finding": "Fusion of dichoptic gratings with gaps (qualitative)", "source_cited": "Burke, Alais and Wenderoth (1999)"},
+    {"finding": "General suppression during rivalry (qualitative)", "source_cited": "Blake and Fox (1974); Blake and Lema (1978); Wales and Fox (1970)"},
+    {"finding": "Pattern rivalry of concentric rings and spokes (qualitative)", "source_cited": "none cited for the display"},
+    {"finding": "Eye-to-pattern rivalry shift with coherence (qualitative)", "source_cited": "Bonneh and Sagi (1999); Bonneh, Sagi and Karni (2001)"},
+    {"finding": "Cross-ocular groupings and alternation between composites (qualitative)", "source_cited": "Diaz-Caneja (1928); Kovacs et al. (1996)"},
+    {"finding": "Monocular and binocular rate rise with orientational difference; binocular near-horizontal advantage (qualitative)", "source_cited": "Campbell et al. (1973); O'Shea (1998); Wade (1975)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The lumped model's inputs I^L_k and I^R_k have no formula on p. 34 and are not tied to the stimulus formulas of pp. 20 to 23 in the text.",
+      "No step size is printed for the Appendix A Euler runs or for the lumped model.",
+      "Eq 2 prints x_ijk as its summand where the text describes weights from cells at (p,q).",
+      "The contrast-to-V2 map f(x) = 2.67x + 15/37 (p. 16) reads as 15.37 or as 15 divided by 37; the page does not say which.",
+      "The surface stream, the full V1 monocular and binocular layers and the FACADE macrocircuit are described in text and block diagrams only, with no equations."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The precursor papers for the surface stream and FACADE macrocircuit (Grossberg 1984, 1994; Grossberg and Mingolla 1985), which this note does not cover.",
+      "A step size, from the authors or chosen by the porter.",
+      "A stated substitution of the stimulus formulas of pp. 20 to 23 as the lumped inputs, which the port would have to assume."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985)", "relation": "uses"},
+    {"work": "Grossberg (1987)", "relation": "extends"},
+    {"work": "Grossberg (1994)", "relation": "uses"},
+    {"work": "Grossberg (2003)", "relation": "uses"},
+    {"work": "Grossberg and Seitz (2003)", "relation": "uses"},
+    {"work": "Cao and Grossberg (2005)", "relation": "uses"},
+    {"work": "Grossberg and Swaminathan (2004)", "relation": "uses"},
+    {"work": "Grossberg and Yazdanbakhsh (2005)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Grossberg and Howe (2003)", "relation": "uses"},
+    {"work": "Grossberg (1968, 1972, 1980)", "relation": "uses"},
+    {"work": "Francis and Grossberg (1996); Francis, Grossberg and Mingolla (1994)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Gove, Grossberg and Mingolla (1995)", "relation": "uses"},
+    {"work": "Fang and Grossberg (2007)", "relation": "uses"},
+    {"work": "Wilson (2003, 2005)", "relation": "compares"},
+    {"work": "Freeman (2005)", "relation": "compares"},
+    {"work": "Matsuoka (1984); Mueller (1990); Blake (1989); Lumer (1998)", "relation": "compares"},
+    {"work": "Laing and Chow (2002); Stollenwerk and Bode (2003)", "relation": "compares"},
+    {"work": "Lankheet (2006)", "relation": "compares"},
+    {"work": "Wilson, Krupa and Wilkinson (2000)", "relation": "compares"},
+    {"work": "Liu, Tyler and Schor (1992)", "relation": "compares"},
+    {"work": "Maier, Logothetis and Leopold (2005)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1984) and Grossberg and Mingolla (1985), for the FACADE boundary and surface predictions and the bipole property",
+    "Grossberg (1994), for the FACADE-based account",
+    "Cao and Grossberg (2005) and Grossberg (2003), for the 3D LAMINART V1 and V2 layers, whose equations the paper does not print"
+  ],
+  "key_claims": [
+    {"claim": "Bipole grouping, orientational competition and synaptic habituation in V2 layer 2/3 generate binocular rivalry.", "page": 6},
+    {"claim": "The model quantitatively reproduces the Mueller and Blake contrast-duration slopes, with simulated slopes matching the sign and order of the data.", "page": 14},
+    {"claim": "The model predicts that visible rivalry percepts are formed in the surface stream, and that boundaries are amodal.", "page": null},
+    {"claim": "The same grouping network settles to a stable percept when inputs are fusable.", "page": 19},
+    {"claim": "Habituation alone does not cause rivalry; it can cause an overshoot and then a decline to a steady state.", "page": 33}
+  ],
+  "limits_stated": [
+    "The full multilayer network with feedback was too complicated to simulate, so a lumped model was used (p. 23).",
+    "The simulations use a 15 by 15 grid chosen to reduce computational cost; the model does not restrict cell numbers (p. 31).",
+    "Many phenomena are explained only qualitatively, including the rings-and-spokes account (p. 29).",
+    "Simulated slopes convey sign and ordinal relations rather than exact numbers, because the data are nonlinear (p. 16).",
+    "Some of the Maier et al. manipulations are deferred to a subsequent study (p. 27)."
+  ],
+  "open_points": [
+    "The year: the text says submitted July 2007 and the catalog says 2008; this record uses 2007 as the text shows. The note cannot tell whether a later published version exists.",
+    "Eq 2 summand reads x_ijk, not x_pqk; the note does not repair it.",
+    "Eq 7 prints sigma_p squared in both denominator terms while the text says both sigmas equal 5; the value is not in doubt, only the subscript.",
+    "The text reports 255 transmitter equations against 225 cells; not resolved.",
+    "The 15/37 map on p. 16 may mean 15.37 (which fits the stated V2 range) or 15 divided by 37; the page does not say.",
+    "The lumped inputs I^L_k and I^R_k have no formula on p. 34, and the lumped step size is not printed.",
+    "Figure 5 axes, trial count and histogram are not printed; Figures 8 to 10 traces were read by eye.",
+    "The time scale floor(36t) is not defined as seconds in the text.",
+    "The Lee and Blake (1999) condition is given two ways (text lines 47 and 245); the note follows the Figure 10 description.",
+    "Table 2 CC dominant simulated value (0.30) is not flagged against the scaling factor taken from it on p. 16."
+  ],
+  "lamina": {
+    "kernel": "Eq 1 is a shunting membrane equation for the bipole cell, and eq 7 is an orientational-competition term; both are in the kit's shunting form as the paper writes them.",
+    "pathway": "Habituative transmitter gates h+ and h- (eqs 8, 9, 17 to 19), the bipole kernels W (eqs 3, 4) and disynaptic inhibition (eqs 5, 6).",
+    "layer": "V2 layer 2/3 binocular bipole grouping (eq 1); lumped V1 monocular layers (eqs 10 to 13) and lumped V2 binocular activity (eqs 14 to 16). Layers 6 and 4 are described in text only.",
+    "laminart": "This is a 3D LAMINART extension to binocular rivalry, using the V1, V2 layer 4 and V2 layer 2/3 stages.",
+    "fillingin": "The surface filling-in and capture stream is described in text and block diagrams only, with no equations.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "lightness": "none",
+    "match": "none",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": "Integrable: partly, unchanged (after pass 2, audits A and B, and the two Codex reconciliations, per the note)",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Parameters (15/37 map and lumped inputs)", "Equations (eq 2 summand, eq 7 subscript, 255 count)"]
+  },
+  "verdict_note": "Every equation of the model is printed (pp. 31 to 35), but no step size is printed for any reported simulation and the lumped model's method is also absent (pp. 31, 35), so each simulation needs a numerical choice from outside the paper."
+}

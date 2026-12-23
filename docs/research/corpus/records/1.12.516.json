@@ -1,0 +1,209 @@
+{
+  "tumbler": "1.12.516",
+  "title": "Why Neurons Have Thousands of Synapses, a Theory of Sequence Memory in Neocortex",
+  "authors": ["Jeff Hawkins", "Subutai Ahmad"],
+  "year": 2016,
+  "venue": "Frontiers in Neural Circuits 10:23",
+  "kind": "model",
+  "family": ["sequence-working-memory"],
+  "tags": [
+    "htm-neuron",
+    "active-dendrites",
+    "nmda-spike",
+    "coincidence-detection",
+    "sequence-memory",
+    "temporal-prediction",
+    "mini-columns",
+    "apical-feedback",
+    "permanence-learning",
+    "sparse-distributed-representation",
+    "network-capacity",
+    "cell-death-robustness"
+  ],
+  "summary": "The paper proposes a model pyramidal neuron with active dendrites and a network of such neurons that learns and recalls sequences online, in the HTM line. A dendritic segment with an NMDA-style threshold recognises many sparse patterns, and the three input zones have different roles: proximal input drives spikes, while basal and apical input act as predictions. Mini-columns with fast local inhibition activate predicted cells first. Learning adjusts scalar permanences on potential synapses. A 2048-column simulation reaches the 50% maximum prediction accuracy on an artificial stream, against about 33% for a first-order network, and keeps almost all accuracy with up to about 40% of cells inactivated. The paper has no data of its own and estimates a capacity of about 320,000 transitions for one example.",
+  "named_models": ["HTM neuron", "HTM network", "first-order network (comparison)"],
+  "mechanisms": [
+    {
+      "name": "Dendritic segment coincidence detection with NMDA-style threshold",
+      "what_it_does": "A segment with a threshold of about 10 to 20 co-active synapses recognises a sparse pattern, so one neuron can recognise hundreds of patterns; Equation 1 gives the false-match probability.",
+      "page": "3"
+    },
+    {
+      "name": "Three input zones with separate roles",
+      "what_it_does": "Proximal input can drive a somatic action potential; basal and apical input only depolarise the soma and act as predictions.",
+      "page": "3-4"
+    },
+    {
+      "name": "Predicted-cell-first activation within winning columns",
+      "what_it_does": "A cell in a winning column becomes active if it was predictive; if no cell in the column was predictive, all its cells become active. Fast inhibition lets predicted cells win; the inhibition is described only in prose.",
+      "page": "11 (Equations 2 and 3); prose on 2, 5 and 10"
+    },
+    {
+      "name": "Segment-level permanence learning",
+      "what_it_does": "Segments are reinforced for correctly predicted columns and for unpredicted winning columns; permanences of positive entries rise for presynaptic cells active at t-1 and fall otherwise; a small decay applies to cells that did not become active.",
+      "page": "11 (Equations 4 to 7)"
+    },
+    {
+      "name": "Potential synapses with scalar permanence",
+      "what_it_does": "A synapse is connected (weight 1) when its permanence is above the connection threshold and unconnected (0) otherwise, so synapses grow and are removed from a pool of potential synapses.",
+      "page": "6, 11"
+    },
+    {
+      "name": "Greedy segment creation",
+      "what_it_does": "When no existing segment matches, the software creates one on a random cell and samples its potential synapses from currently active cells.",
+      "page": "11-12"
+    },
+    {
+      "name": "Apical feedback predicting whole sequences",
+      "what_it_does": "Top-down apical expectation predicts several sequence elements at once; Figure 4 is a schematic of the intended behaviour and no simulation of it is reported.",
+      "page": "7"
+    }
+  ],
+  "equations": {
+    "numbered_count": 7,
+    "state_variables": [
+      "cell activity a_ij^t",
+      "predictive state pi_ij^t (printed as Pi^t in the notation)",
+      "winner column set W^t",
+      "active cell set A^t",
+      "connected synapse matrix D~",
+      "positive-entry permanence matrix D-dot (permanences)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "p-- (decay constant; the page says only very small)",
+      "p+ value (only less than 0.1 is printed)",
+      "p- value (only less than 0.1 is printed)",
+      "initial permanence distribution (chosen randomly; no distribution printed)",
+      "theta for the simulations (only around 15 is printed)",
+      "data generator and number of trials for the simulations",
+      "inhibitory process that selects the k winning columns (described as already selected)"
+    ],
+    "table_page": "12 (Methods); also 3, 7 and 8 for the worked and simulation values"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Simulation 1: on-line sequence learning",
+      "figure": "Figure 6A (PDF page 8; setup on page 7)",
+      "shows": "Prediction accuracy starts at zero and climbs to the 50% maximum by about element 2500; a first-order network reaches about 33%; accuracy drops and recovers when the embedded sequences change at element 3000.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Simulation 2: robustness to cell death",
+      "figure": "Figure 6B (PDF page 8)",
+      "shows": "Almost no effect up to about 40% of cells inactivated; above that accuracy falls and then recovers as the network relearns on the remaining cells. Values read from the figure, approximate: the 50%, 60% and 75% curves dip to about 43%, 34% and 18%.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Dendritic NMDA spikes from coincident activation of 8 synapses within 40 micrometres, or up to 20 synapses spread along a segment",
+      "source_cited": "Major et al. 2008, 2013; Larkum et al. 1999; Schiller et al. 2000"
+    },
+    {
+      "finding": "Sparser cell activity during predictable sensory streams, and cells in a mini-column responding uniquely in different temporal contexts",
+      "source_cited": "Vinje and Gallant 2002; Yen et al. 2007; Martin and Schroder 2013"
+    },
+    {
+      "finding": "Synapse counts in hippocampal CA2, several times higher than elsewhere",
+      "source_cited": "Megias et al. 2001"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "p+ and p- have no numeric value, only typically less than 0.1",
+      "p-- decay value is not printed",
+      "initial permanence distribution is not printed",
+      "theta in the simulations is given only as around 15, and the worked example uses 10",
+      "the inhibitory process that selects the k = 40 winning columns is described only as already selected",
+      "the inhibition that makes predicted cells win is described in prose only, with no equation or parameter",
+      "the random data generator and number of trials are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "S1 Text Tables A, B and C, cited for parameters associated with low error rates; not in the extracted text",
+      "S1 Table, the comparison table; not in the extracted text",
+      "numenta/nupic source code on GitHub, cited by the paper; the paper does not say it holds the missing values"
+    ]
+  },
+  "builds_on": [
+    {"work": "Poirazi et al. (2003)", "relation": "extends"},
+    {"work": "Polsky et al. (2004)", "relation": "extends"},
+    {"work": "Chklovskii et al. (2004)", "relation": "uses"},
+    {"work": "Hawkins et al. (2011)", "relation": "uses"},
+    {"work": "Ahmad and Hawkins (2016)", "relation": "cites-for-equations"},
+    {"work": "Major et al. (2008, 2013)", "relation": "cites-for-parameters"},
+    {"work": "Rabiner and Juang (1986)", "relation": "compares"},
+    {"work": "Waibel (1989)", "relation": "compares"},
+    {"work": "Hochreiter and Schmidhuber (1997)", "relation": "compares"},
+    {"work": "Maass (1997); Deneve (2008); Ghosh-Dastidar and Adeli (2009); Jahnke et al. (2015); Memmesheimer et al. (2014)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Ahmad and Hawkins (2016), cited for a more detailed description of Equation (1) and of the model's equations (PDF pages 3 and 8)"
+  ],
+  "key_claims": [
+    {
+      "claim": "A single neuron with thousands of synapses on active dendrites can recognise hundreds of independent sparse patterns with noise tolerance",
+      "page": "3"
+    },
+    {
+      "claim": "This form of sequence memory may be a universal property of neocortical tissue, and each cellular layer implements a variation of a common sequence memory algorithm",
+      "page": "1, 4"
+    },
+    {
+      "claim": "The network reaches the maximum possible prediction accuracy of 50% on an artificial data set, against about 33% for a first-order network",
+      "page": "8"
+    },
+    {
+      "claim": "The network shows almost no loss of accuracy with up to about 40% of cells inactivated",
+      "page": "8"
+    },
+    {
+      "claim": "A network's capacity is measured by the number of transitions it can store; one example stores about 320,000",
+      "page": "9"
+    }
+  ],
+  "limits_stated": [
+    "The model does not treat the precise timing of sequences",
+    "Mini-columns are not required by the theory; the grouping is a set of mutually inhibitory cells sharing feedforward input",
+    "The model is not a biophysically detailed layer model, and a further step is needed to connect the two levels",
+    "For the hippocampus, growing new synapses is too slow for fast learning; the silent-synapse alternative would need many more synapses and is metabolically expensive",
+    "The dendritic spike threshold and the number of synapses per stored pattern are the most critical parameters"
+  ],
+  "open_points": [
+    "theta in the simulations: around 15 in the Methods, 10 in the worked example, minimum 12 for robustness; these are not the same setting",
+    "connection threshold: 0.5 in the Methods; 0.3 appears only as an example in the body",
+    "synapses per segment in the simulations: typically 20 to 40 in one place, up to 40 in another",
+    "p+, p- and p-- values and the initial permanence distribution are not printed",
+    "Equation (1) worked example: the printed false-match probability of 1.6 x 10^-18 does not follow from the equation with s = 20 and theta = 10; recomputed as about 1.65 x 10^-15; the note keeps the printed value",
+    "Figure 6 run lengths (about 7000 elements in 6A, about 9000 in 6B) and the Figure 6B curve values are read from the figure and approximate",
+    "contents of S1 Text (Tables A to C) and S1 Table are not in the extracted text",
+    "the Figure 6 data-generation procedure beyond the stated sequences and sparsity, and the number of trials"
+  ],
+  "lamina": [
+    "kernel: none; the paper uses no shunting on-centre off-surround form",
+    "pathway: dendritic segments with a thresholded coincidence rule (Eq 3) and three input zones with different drive roles; no gated, Hill or habituative terms",
+    "layer: mini-columns of 32 cells with k = 40 winning columns and predicted-cell-first competition (Eq 2); the paper states mini-columns are not required by the theory",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: a segment threshold theta with a false-match probability (Eq 1) is a thresholded match against active cells; the paper does not use the ART matching rule, so this is related but not the same",
+    "learning: segment-level Hebbian-like permanence updates (Eqs 4 to 7); the paper does not use instar or outstar laws"
+  ],
+  "note_quality": {
+    "verification_verdict": "none stated as a single verdict; the note records Audit A, Audit B, and two Codex reconciliation passes, and a second transcription reconciled to the equations table",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "Equations 1 to 7 are printed (pp. 3 and 11), but p+, p-, p-- and the initial permanence distribution are not printed (p. 12 gives only 'less than 0.1' for p+ and p-, and p. 11 calls the decay 'very small'), and theta is only 'around 15' (p. 12), so both simulations need constants chosen from outside the paper."
+}

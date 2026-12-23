@@ -1,0 +1,128 @@
+{
+  "tumbler": "1.12.243",
+  "verdict_note": "The reported fuzzy ARTMAP runs (Table 1, p. 3) need the choice, match, learning and map-field rules, which the paper does not print (it cites Carpenter et al. 1992, p. 2), so no simulation is fully buildable from this paper; the K-NN rows also leave the training-speaker split unspecified.",
+  "title": "Neural network and nearest neighbor comparison of speaker normalization methods for vowel recognition",
+  "authors": ["Carpenter, G. A.", "Govindarajan, K. K."],
+  "year": 1993,
+  "venue": null,
+  "kind": "model-application",
+  "family": ["speech-and-language", "artmap-supervised"],
+  "tags": [
+    "fuzzy-artmap",
+    "k-nearest-neighbor",
+    "speaker-normalization",
+    "bark-scale",
+    "difference-features",
+    "lt-linear-transform",
+    "csi-centroid-subtraction",
+    "vowel-recognition",
+    "peterson-barney-data"
+  ],
+  "summary": "The paper compares speaker normalization schemes for vowel recognition on the Peterson and Barney F0 to F3 data. Fuzzy ARTMAP and K-nearest neighbor (L1 and L2) classify the normalized vectors, trained on 480 vectors from speakers disjoint from the test set. It defines 32 intrinsic methods and 128 extrinsic schemes and scores each by test accuracy. Bark-scale difference features (Diff All) give the best intrinsic result for fuzzy ARTMAP, 83.1 percent. K-NN tends to be a few percent higher but stores all training vectors, while fuzzy ARTMAP codes 22 to 135 F2 nodes. Among extrinsic methods the order is LT, CSi, LS, CS. The authors suggest CSi as a candidate for prototype perception systems because it needs no labelled vowels.",
+  "named_models": ["Fuzzy ARTMAP", "K-nearest neighbor (K-NN)", "LT (linear transformation)", "CS (centroid subtraction)", "CSi (per-frequency centroid subtraction)", "LS (linear scale)"],
+  "mechanisms": [
+    {"name": "Intrinsic speaker normalization", "what_it_does": "Transforms each vowel token using only its own frequencies: 8 scales crossed with 4 frequency combinations, giving 32 methods.", "page": 1},
+    {"name": "Extrinsic speaker normalization", "what_it_does": "Uses all tokens of a given speaker for four adaptation types (LT, CS, CSi, LS) crossed with the 32 intrinsic methods, giving 128 schemes.", "page": 2},
+    {"name": "Psychophysical frequency scales", "what_it_does": "Maps Hz to bark, bark with end-correction, mel and ERB scales by the printed formulas.", "page": 2},
+    {"name": "Log frequency ratios", "what_it_does": "Maps frequencies to log transforms in base 1.06, natural log and base 10.", "page": 2},
+    {"name": "Difference features (Diff Subset, Diff All)", "what_it_does": "Forms differences between transformed frequencies: three adjacent differences (Diff Subset), or all six pairwise differences (Diff All).", "page": 2},
+    {"name": "Centroid subtraction (CS, CSi)", "what_it_does": "Subtracts a speaker mean over all transformed frequencies (CS) or a per-frequency centroid (CSi). Described in prose only.", "page": 2},
+    {"name": "Linear scale (LS)", "what_it_does": "Rescales each frequency to the range 0 to 999 using the speaker's minimum and maximum. Described in prose only.", "page": 2},
+    {"name": "Linear transformation with LMS (LT)", "what_it_does": "Applies a fitted linear map from transformed frequencies to normalized frequencies, with the matrix derived by LMS to minimize mean-squared error against the cross-speaker mean for each vowel. Needs labelled vowels.", "page": 2},
+    {"name": "Fuzzy ARTMAP", "what_it_does": "Two ART modules, ART_a clustering frequency vectors and ART_b clustering vowel categories, joined by a map field. Used as the neural classifier with parameters rho_a-bar 0.0, alpha 0.1, beta 1.0.", "page": 2},
+    {"name": "K-nearest neighbor", "what_it_does": "Classifies by the 10 nearest stored training vectors under the L1 or L2 metric.", "page": 2}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["F_i (Hz)", "F_i' (transformed frequency)", "F_i'' (linearly transformed frequency)", "alpha_ik", "beta_i"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 25,
+    "not_printed": ["LT coefficients alpha_ik and beta_i", "LMS learning rate", "LMS iteration count", "LMS stopping criterion", "LMS initialization", "fuzzy ARTMAP choice function", "fuzzy ARTMAP match function", "fuzzy ARTMAP learning law and map-field rule"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Intrinsic normalization comparison", "figure": "Figure 1 and Table 1 (p. 3)", "shows": "Test-set accuracy of fuzzy ARTMAP and K-NN (L1, L2) over intrinsic methods 1 to 32. Bark Diff All gives 83.1 percent for fuzzy ARTMAP with 43.9 F2 nodes and 85.5 percent for K-NN. Figure 1 is a measured plot, not a circuit simulation.", "inputs_printed": null},
+    {"name": "Extrinsic normalization comparison", "figure": null, "shows": "Best K-NN settings per extrinsic method (CS: ERB, all four frequencies; CSi: log scales, all four frequencies; LS: bark Diff All; LT: Mel for L1 and ERB for L2). Full extrinsic results are in a technical report cited as Carpenter and Govindarajan (1993) and are not tabulated in the paper.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "The fuzzy ARTMAP choice, match, learning and map-field rules are not printed; the paper cites Carpenter et al. (1992) for the classifier.",
+      "The LT coefficients alpha_ik and beta_i are not given, so LT cannot be rebuilt from this paper.",
+      "The LMS learning rate, iteration count, stopping rule and initialization are not given.",
+      "The extrinsic results for LT, CSi, LS and CS are not tabulated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Carpenter et al. (1992) for the fuzzy ARTMAP classifier.",
+      "LMS settings for the LT matrix, from a source other than this paper.",
+      "The technical report Carpenter and Govindarajan (1993) for the extrinsic results.",
+      "The Peterson and Barney (1952) vowel data for the evaluation itself."
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)", "relation": "uses"},
+    {"work": "Dasarathy (1991)", "relation": "uses"},
+    {"work": "Peterson and Barney (1952)", "relation": "uses"},
+    {"work": "Syrdal and Gopal (1986)", "relation": "uses"},
+    {"work": "Gerstman (1968)", "relation": "uses"},
+    {"work": "Watrous (1993)", "relation": "uses"},
+    {"work": "Widrow and Stearns (1985)", "relation": "uses"},
+    {"work": "Nearey (1989) and Miller (1989)", "relation": "uses"},
+    {"work": "Assmann, Nearey and Hogan (1982)", "relation": "uses"},
+    {"work": "Zwicker and Terhardt (1980)", "relation": "cites-for-equations"},
+    {"work": "Traunmüller (1981)", "relation": "cites-for-equations"},
+    {"work": "Fant (1973)", "relation": "cites-for-equations"},
+    {"work": "Moore and Glasberg (1983)", "relation": "cites-for-equations"},
+    {"work": "Carpenter and Govindarajan (1993)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992), for the fuzzy ARTMAP classifier",
+    "Widrow and Stearns (1985), for the LMS derivation of the LT matrix",
+    "Carpenter and Govindarajan (1993) technical report, for the extrinsic results"
+  ],
+  "key_claims": [
+    {"claim": "The psychophysical measures (bark, bark with end-correction, mel, ERB) outperformed the log measures in most cases.", "page": 3},
+    {"claim": "Bark or bark with end-correction with Diff All is the best intrinsic method for fuzzy ARTMAP.", "page": 3},
+    {"claim": "Fuzzy ARTMAP tends to match K-NN within a few percent while coding 22 to 135 F2 nodes against K-NN storage of all 480 training vectors.", "page": 3},
+    {"claim": "The extrinsic order is LT, CSi, LS, CS.", "page": 4},
+    {"claim": "CSi may be the best candidate for prototype human and machine perception systems: it needs less a priori knowledge than LT, less computation, and performance almost as good.", "page": 4}
+  ],
+  "limits_stated": [
+    "LT needs labelled vowels; CS, CSi and LS do not.",
+    "For speaker-independent machine recognition the user must say an initial specified utterance containing the required vowels.",
+    "K-NN performance comes at a storage cost."
+  ],
+  "open_points": [
+    "Venue and volume are not printed on any of the four pages.",
+    "The publication year 1993 comes from the catalog and is not printed on the paper's pages.",
+    "The LT coefficient values, LMS learning rate, iteration count, stopping rule and step size are not given.",
+    "The paper does not define the symbol F^a_2 in the Table 1 headers; the note reads it as the F2 field of ART_a.",
+    "The text says bark Diff All for the best intrinsic and LS cases, while Table 1 gives Be for the best K-NN L2 result; the paper does not settle the terminology.",
+    "The bark row's arctan argument is printed as (F_i/7500)2 in the extraction; the note reads the square inside the arctan, the standard form, and left the row unchanged."
+  ],
+  "lamina": [
+    {"area": "match", "how": "Fuzzy ARTMAP's ART_a and ART_b modules and the printed vigilance rho_a-bar 0.0 and choice and learning parameters alpha 0.1 and beta 1.0; the match and choice functions themselves are not printed."},
+    {"area": "learning", "how": "The LT matrix is fitted by an LMS rule against the cross-speaker mean for each vowel; the rule's settings are not printed and it is not a kit learning law."},
+    {"area": "kernel", "how": "none"},
+    {"area": "pathway", "how": "none"},
+    {"area": "layer", "how": "none"},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "fillingin", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. Audit A checked 43 values and corrected one; Audit B corrected 21 sentences; the Codex reconciliation found one disagreement, note-wrong and corrected. All four pages were viewed.",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Equation or value doubts (bark row)"]
+  }
+}

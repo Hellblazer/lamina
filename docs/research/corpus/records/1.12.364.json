@@ -1,0 +1,274 @@
+{
+  "tumbler": "1.12.364",
+  "title": "Cortical dynamics of three-dimensional form, color, and brightness perception: II. Binocular theory",
+  "authors": ["Stephen Grossberg"],
+  "year": 1987,
+  "venue": "Perception & Psychophysics, 41(2), 117-158",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper is verbal theory: no numbered or displayed model equation appears on any of its 42 PDF pages (Equations section; all pages viewed), so under the rubric it is not-a-model rather than no.",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "bc-system",
+    "fc-system",
+    "binocular-rivalry",
+    "fig-fib",
+    "diffusive-filling-in",
+    "double-opponent",
+    "cc-loop",
+    "gated-dipole",
+    "habituative-transmitter",
+    "masking-field",
+    "mccollough-effect",
+    "scale-equivalence"
+  ],
+  "summary": "Grossberg's second article on three-dimensional form, color and brightness extends the monocular Boundary Contour and Feature Contour mechanisms of its companion paper to binocular viewing. It proposes a binocular boundary system whose competitive and cooperative stages generate filling-in generators and barriers, and a filling-in system with monocular and binocular syncytia and double-opponent networks. The paper has no equations or simulations of its own and gives its architecture in prose and schematic figures. It qualitatively explains binocular rivalry, McCollough aftereffects, transparency, neon color spreading and Emmert's law, and argues that the 2.5-D sketch does not exist.",
+  "named_models": [
+    "Boundary Contour (BC) System",
+    "Feature Contour (FC) System",
+    "CC loop",
+    "masking field",
+    "double-opponent network",
+    "gated dipole field"
+  ],
+  "mechanisms": [
+    {
+      "name": "monocular oriented simple-cell masks",
+      "what_it_does": "Opposite direction-of-contrast mask pairs with rectified output; pairs cooperate at the complex-cell stage to give orientation, contrast, disparity and spatial-frequency sensitivity without direction-of-contrast sensitivity.",
+      "page": null
+    },
+    {
+      "name": "masking field (F1 to F2)",
+      "what_it_does": "Divergent, distance-weighted F1 to F2 filter with intrinsic inhibitory interneurons in F2, tuned by a non-Hebbian adaptive filter (LTM traces); encodes position, orientation, positional and orientational disparity and spatial frequency across spatial scales.",
+      "page": null
+    },
+    {
+      "name": "OC filter and first competitive stage",
+      "what_it_does": "Shunting on-center off-surround across positions within orientations; fused inputs fall on the on-center and disparate rivalrous inputs on the off-surround. Its outputs are binocular complex cells.",
+      "page": null
+    },
+    {
+      "name": "second competitive stage",
+      "what_it_does": "Push-pull competition between orientations at the same position; binocular because its complex-cell inputs are already binocular.",
+      "page": null
+    },
+    {
+      "name": "CC loop (cooperative stage)",
+      "what_it_does": "Oriented bipole cells with long-range collinear cooperation on a gated dipole field whose feedback carries habituating transmitter gates; bipole feedback excites the second competitive stage. One copy per spatial scale.",
+      "page": null
+    },
+    {
+      "name": "filling-in generators (FIG) and barriers (FIB)",
+      "what_it_does": "BC output sends FIG signals (S-shaped functions of BC activity, near binary after segmentation) to the monocular syncytia and FIB signals to the binocular syncytium.",
+      "page": 31
+    },
+    {
+      "name": "monocular syncytium",
+      "what_it_does": "Electrotonic (diffusive) filling-in of FC inputs; a shunting on-center off-surround network reads out spatial discontinuities, and no output occurs without a FIG.",
+      "page": null
+    },
+    {
+      "name": "double-opponent network",
+      "what_it_does": "Red-green, blue-yellow and white-black ON/OFF channels, each a gated dipole field with subtractive ON-OFF opponency; for contrastive colored images a FIG must interpolate ON and OFF inputs for an output to appear.",
+      "page": 37
+    },
+    {
+      "name": "binocular syncytium",
+      "what_it_does": "Diffusive filling-in of binocularly matched FC signals bounded by FIB barriers; disparate like-wavelength FC signals inhibit each other through the double-opponent field.",
+      "page": null
+    },
+    {
+      "name": "habituative transmitter gate",
+      "what_it_does": "Habituates cumulatively, faster for larger signals; its switching is discrete because of the CC loop's hysteresis.",
+      "page": 30
+    },
+    {
+      "name": "non-Hebbian LTM trace in FC pathways",
+      "what_it_does": "Slowly tracks the transmitter-gated FC signal and stays small after the transmitter recovers; each FC pathway multiplies the FC signal, the transmitter gate and the LTM trace.",
+      "page": 34
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "BC activity",
+      "FC signal",
+      "FIG signal",
+      "FIB signal",
+      "transmitter gate",
+      "LTM trace"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "transmitter depletion and recovery rates",
+      "LTM trace rate",
+      "FIG and FIB nonlinearity (S-shaped, attributed to Cohen and Grossberg 1984a without a formula)",
+      "shunting and subtractive coefficients",
+      "cooperative kernel width",
+      "number and spacing of spatial scales (\"several\" and \"multiple\" in the text)",
+      "syncytial coupling and diffusion rate"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "masking-field selectivity simulation (attributed to Cohen and Grossberg 1986)",
+      "figure": "Figure 12",
+      "shows": "Three rows of F2 populations, where row i receives input from exactly i F1 populations; only one population gives a positive STM response.",
+      "inputs_printed": false
+    },
+    {
+      "name": "masking-field simulations (attributed to Cohen and Grossberg 1986)",
+      "figure": "Figure 13",
+      "shows": "Four F1 activity patterns (13a to 13d), with 13c changing the spatial scale of 13a and 13b and 13d changing the internal pattern of 13a and 13c.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Binocular rivalry with perpendicular lines and a fused square in depth (Kaufman stereogram); rivalry in the second competitive stage",
+      "source_cited": "Kaufman 1974"
+    },
+    {
+      "finding": "Rivalry from antiphase sinusoidal and sharp-bar gratings (Kulikowski stereograms); rivalry in the first competitive stage",
+      "source_cited": "Kulikowski 1978"
+    },
+    {
+      "finding": "Variable duration with constant depth of rivalry suppression",
+      "source_cited": "Blake; Fox, Wales and Fox; Hollins and Bailey (Section 27)"
+    },
+    {
+      "finding": "Spared achromatic channel during rivalry, with chromatic suppression",
+      "source_cited": "Smith, Levi, Harwerth and White 1982"
+    },
+    {
+      "finding": "McCollough effect, its monocular and binocular forms, interocular transfer and extinction",
+      "source_cited": "McCollough 1965; Murch 1972; White et al. 1978; Vidyasagar 1976; Savoy 1984; Skowbo and White 1983"
+    },
+    {
+      "finding": "Diamond-rectangle figures",
+      "source_cited": "Broerse and Crassini 1986"
+    },
+    {
+      "finding": "Transparency and neon color spreading",
+      "source_cited": "Metelli 1974 and later work (transparency); Section 21 (neon color spreading) without a named source"
+    },
+    {
+      "finding": "Emmert's law and Fechner's paradox",
+      "source_cited": null
+    },
+    {
+      "finding": "Julesz 5% dot-density stereogram and filling-in across spatial scales",
+      "source_cited": "Julesz (Section 14)"
+    },
+    {
+      "finding": "Glass patterns with stereopsis and chromatic stereopsis",
+      "source_cited": "Earle 1985; Lu and Fender 1972; Russell 1979"
+    },
+    {
+      "finding": "Luminance-depth covariation in proximity",
+      "source_cited": "Schwartz and Sperling 1983; Dosher et al. 1986; Egusa 1983"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No equations are printed on any page; the architecture is given as topology in prose and schematic figures.",
+      "No numerical constants are printed, and the shunting rate, transmitter recovery rate, LTM trace rate and syncytial diffusion have no values.",
+      "The FIG and FIB nonlinearity is called S-shaped but has no formula in the text.",
+      "The cooperative kernel width and the number and spacing of spatial scales are not stated.",
+      "The paper defers its quantitative analysis to other work and does not print the equations of the works it uses."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The FIG nonlinearity and FIRE-era equations from Cohen and Grossberg 1984a",
+      "Gated dipole and habituative transmitter equations from Grossberg 1980 and 1983b",
+      "The monocular BC and FC equations from the companion paper, Grossberg 1987 (Part I)",
+      "The quantitative analysis announced in Section 31, cited as Grossberg and Marshall 1987 (manuscript in preparation)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1987", "relation": "extends"},
+    {"work": "Grossberg 1976b and 1980", "relation": "uses"},
+    {"work": "Grossberg 1983b", "relation": "uses"},
+    {"work": "Grossberg and Levine 1975", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1986", "relation": "uses"},
+    {"work": "Grossberg 1968, 1969, 1976a", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1985a", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1987", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1984a", "relation": "cites-for-equations"},
+    {"work": "Cohen and Grossberg 1984b and Grossberg 1983a (FIRE process)", "relation": "compares"},
+    {"work": "Savoy 1984", "relation": "compares"},
+    {"work": "Carpenter and Grossberg 1983, 1984, 1985", "relation": "compares"},
+    {"work": "Marr and Poggio 1976, 1979; Dev 1975", "relation": "compares"},
+    {"work": "Marr and Nishihara 1978", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Cohen and Grossberg 1984a (FIG nonlinearity, no formula printed here)",
+    "Grossberg 1980 and 1983b (gated dipole field, habituative transmitter, multiple-scale geometry)",
+    "Grossberg 1987 (Part I, monocular BC and FC theory)",
+    "Grossberg and Marshall 1987 (manuscript in preparation; quantitative analysis)"
+  ],
+  "key_claims": [
+    {
+      "claim": "The BC System becomes binocular before the FC System, because complex cells are binocular and the second competitive stage receives binocular inputs.",
+      "page": null
+    },
+    {
+      "claim": "Binocular rivalry (nonselective suppression, switching, afterimages) follows from CC loop feedback, habituating transmitter gates and FIG-dependent suppression of binocularly discordant FC output.",
+      "page": null
+    },
+    {
+      "claim": "Variable duration with constant depth of rivalry suppression follows from five factors: BC contrast sensitivity, size-dependent transmitter habituation, all-or-none switching, the S-shaped FIG nonlinearity, and nonspecific attenuation of FC output without a FIG.",
+      "page": 31
+    },
+    {
+      "claim": "The McCollough effect's monocular and interocular properties follow from FIG signals reaching both monocular syncytia and from non-Hebbian LTM traces in FC pathways.",
+      "page": null
+    },
+    {
+      "claim": "Surfaces appear flat or curved according to the distribution of filled-in activity across spatial scales, and the principle of scale equivalence holds across monocular gradients, motion, disparity and top-down contours.",
+      "page": null
+    },
+    {
+      "claim": "The two-dimensional, 2.5-D sketch does not exist, and double-opponent networks of unoriented color cells compute oriented form-sensitive properties when they interact with BC signals.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "Direct evidence is lacking for a binocular cortical syncytium and for the lateral interactions it needs; the cited evidence (Zeki 1983b) is indirect (Section 19).",
+    "The paper does not treat the role of vergence in absolute depth (Section 10).",
+    "Stereoscopic capture and metacontrast are named as data for later analysis (Section 31).",
+    "The quantitative analysis is under way and is not in this paper (Section 31).",
+    "The proportion of oriented to nonoriented FC cells may vary across species, or oriented cells may be absent (Section 29)."
+  ],
+  "open_points": [
+    "The exact form of the FIG nonlinearity, the transmitter and LTM laws, and every numeric constant, since none is printed.",
+    "The intended dimensionality of the binocular syncytium and the number of spatial scales, left as \"several\" and \"multiple\".",
+    "The Figure 14 caption cites Grossberg and Mingolla (1987) at p. 133, within the reference range 116 to 165; the note records both as the same citation and leaves the page as printed.",
+    "Grossberg and Marshall (1987) is a manuscript in preparation and cannot be checked from this paper.",
+    "Figure 12 caption titles the STM activations as F3; the body and the Codex reconciliation read F2."
+  ],
+  "lamina": {
+    "kernel": "Shunting on-center off-surround competition (OC filter, second competitive stage, monocular syncytium read-out) and the gated dipole field are named, but no kernel equation or constant is printed.",
+    "pathway": "The habituative transmitter gate and the non-Hebbian LTM trace in FC pathways are described qualitatively (pp. 30 and 34); no laws are printed.",
+    "laminart": "The BC System's competitive and cooperative stages (CC loop, second competitive stage) are described in prose and schematics only; the paper gives topology, not a circuit to port.",
+    "fillingin": "FIG and FIB generation, monocular and binocular syncytia and double-opponent filling-in are the paper's central mechanisms; no diffusion rate or FIG function is printed.",
+    "learning": "The non-Hebbian associative law for LTM traces (Grossberg 1968, 1969, 1976a) is named as a contrast to Hebbian learning; no learning equation is printed."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Audit A (Figure 14 page citation; Grossberg and Mingolla 1987 status; text-layer defects)",
+      "Audit B (Figure 12 caption F3 observation not rechecked)",
+      "Codex reconciliation (assertion 6, page-image coverage, left as stated)"
+    ]
+  }
+}

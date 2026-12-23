@@ -1,0 +1,75 @@
+{
+  "tumbler": "1.89.4",
+  "verdict_note": "The paper is a neural recording and decoding study and prints no model equations (the Methods describe linear discriminant analysis in words only, pages 2 and 3), so the verdict is not-a-model and the kind stays experimental-data.",
+  "title": "Parallel processing of serial movements in prefrontal cortex",
+  "authors": ["Averbeck, B. B.", "Chafee, M. V.", "Crowe, D. A.", "Georgopoulos, A. P."],
+  "year": 2002,
+  "venue": "PNAS 99(20), 13172-13177 (from the PDF page footers)",
+  "kind": "experimental-data",
+  "family": ["sequence-working-memory", "neuroscience-data", "motor-control"],
+  "tags": ["parallel-activation", "serial-position", "transposition-errors", "primacy-recency", "prefrontal-ensemble", "linear-discriminant-decoding", "lashley-1951", "inhibitory-interaction"],
+  "summary": "Two rhesus monkeys copied geometric shapes with a joystick, each shape drawn as a sequence of movement segments. Ensembles of prefrontal neurons (area 46) were recorded during the wait, reaction and drawing periods, and linear discriminant classifiers decoded which segment each pattern represented. Before drawing, the rank order of segment representation strength matched the drawing order, and during each segment the representation strength mirrored the U-shaped serial position curve of correct drawing. On error trials the ensemble tended to represent a later segment than the one drawn. The authors read this as support for Lashley's hypothesis that all serial elements are represented in parallel before a sequence starts. No model is presented.",
+  "named_models": ["Houghton (1990) model, whose predicted response profiles the authors compare with their representation strengths (not defined in this paper)"],
+  "mechanisms": [
+    {"name": "parallel response activation", "what_it_does": "All segments of a shape are represented in the prefrontal ensemble before the sequence starts, as Lashley proposed; the representation strength of each segment predicts its serial position.", "page": "1, 3"},
+    {"name": "rank order of representation strength", "what_it_does": "The rank order of segment representation strength during the wait and reaction time matches the drawing order, and the rank order evolves during drawing to keep that code.", "page": "3"},
+    {"name": "within-segment time course", "what_it_does": "A segment's representation peaks near the middle of its execution and falls; the next segment's representation rises from the middle of the current one; the previous and subsequent representations cross at about the onset of the subsequent segment.", "page": "4"},
+    {"name": "transposition error mechanism", "what_it_does": "Noisy representation patterns switch the strongest representation to another segment, usually an adjacent later one, which the authors read as a neural trace of transposition errors.", "page": "5"},
+    {"name": "inhibitory interactions among prefrontal neurons", "what_it_does": "Suggested as a possible source of the distinct patterns that make up the serial code. Not tested in the paper.", "page": "4"}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["filter cutoff for the motor trajectories (cited as Mottet et al. 1994)", "integration step size"],
+    "table_page": null
+  },
+  "integration": {"method": "none; linear discriminant analysis via IMSL routine DDSCRM", "step": null, "stated_on_page": null},
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Serial position curve of correct drawing: primacy and recency, with poorer middle segments", "source_cited": "Robinson and Brown (1926) and Kesner and Novak (1982) for the U-shaped curve across tasks and species; the explanation is the paper's own decoding data"},
+    {"finding": "Error trials show premature representation of subsequent segments, read as transposition errors", "source_cited": "Ellis (1979) for transposition errors in writing"},
+    {"finding": "Error trials and correct trials differ in classification of the serial position (about 70 percent versus about 35 percent)", "source_cited": "none; the paper's own recorded data"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["the paper describes no circuit and no model architecture", "no numbered or displayed equations", "the figure data behind Figures 2 to 4 are not printed in the text"],
+    "what_a_port_needs_from_elsewhere": ["the figure data for Figures 2 to 4, which the text does not print", "the Houghton (1990) model the authors compare against, if a model is to be built"]
+  },
+  "builds_on": [
+    {"work": "Lashley (1951)", "relation": "uses"},
+    {"work": "Houghton (1990)", "relation": "compares"},
+    {"work": "Rumelhart and Norman (1982)", "relation": "uses"},
+    {"work": "Johnson and Wichern (1999)", "relation": "uses"},
+    {"work": "Taira et al. (1996)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": ["Johnson and Wichern (1999), for the discriminant analysis, which the paper describes in words only", "Taira et al. (1996), for the conversion of firing rates to fractional interspike intervals, which the paper describes in words only"],
+  "key_claims": [
+    {"claim": "Before a shape is drawn, every segment is represented in the prefrontal ensemble in parallel, and the strength of the representation predicts its serial position", "page": "1, 3"},
+    {"claim": "The rank order of segment representation strength during the wait and reaction time matches the drawing order, and the rank order evolves during drawing to keep that code", "page": "3"},
+    {"claim": "The strength of segment representation during drawing mirrors the U-shaped serial position curve of percent correct", "page": "4"},
+    {"claim": "The serial position curves can be accounted for by the relative strengths of each segment's representation during its execution", "page": "4, 5"},
+    {"claim": "Error trials show premature representation of subsequent segments, a neural trace of transposition errors", "page": "5"}
+  ],
+  "limits_stated": [
+    "The trial was aborted when the trajectory strayed too far, so a complete transposition could not occur in the task (page 5)",
+    "Serial order information is probably distributed across brain areas, and the interplay among them is not investigated (page 5)",
+    "No evidence that the code is causal; the inhibitory mechanism is suggested, not tested (page 4)",
+    "The regression result is unpublished"
+  ],
+  "open_points": [
+    "The filter cutoff for the motor trajectories (ref. 29) is not printed on any page",
+    "The step size is not printed on any page; the discriminant analysis has no integration step",
+    "The per-bin classifier output behind Figure 2 is not printed in the text",
+    "The unpublished regression and the Carpenter, Pellizzer and Georgopoulos observation cannot be checked from the text",
+    "The paper does not address the selection step that Lashley's scanning mechanism would need after parallel activation",
+    "The venue is resolved from the PDF footers, since the extracted text does not name it"
+  ],
+  "lamina": [
+    {"area": "match", "how": "The paper's error analysis says near-equal representation strengths can switch the strongest representation to an adjacent segment, which is a competition question, but the paper models no selection or reset and so bears on match only loosely."},
+    {"area": "none", "how": "kernel, pathway, layer, cartword, listparse, kg14, laminart, lightness, fillingin and learning: the paper has no model or circuit to bear on them."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

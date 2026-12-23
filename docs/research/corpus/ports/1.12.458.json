@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.12.458",
+  "headline": "Developmental simulation of the projection range of horizontal connections: about 2 hypercolumns before eye opening, about 4 shortly after it, reproducing the doubling of cat projection range (Galuske and Singer 1996).",
+  "headline_page": "PDF 19",
+  "equations_complete": true,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 8,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 4,
+  "state_variables": 13,
+  "quantitative_target": true,
+  "one_line": "Self-organizing laminar V1 network whose horizontal connections develop from noise then rectangle input; the simulated projection range doubles after eye opening.",
+  "items": [
+    {
+      "item": "Integration step size for the cell activation and developmental equations",
+      "class": "numerical-procedure",
+      "page": "PDF 52",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Developmental time step per image (the one Runge-Kutta step taken per training image)",
+      "class": "numerical-procedure",
+      "page": "PDF 52",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Amplitude range of the uniform noise underlying the unstructured Gaussian-filtered input (sigma 0.5, 20,000 images)",
+      "class": "input",
+      "page": "PDF 52",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Distribution of rectangle positions in the structured input (7 rectangles per image, described as randomly placed)",
+      "class": "input",
+      "page": "PDF 18, PDF 52",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Grid size and cell density of each layer (number of positions and orientations simulated; the note says the sparse cell density limits the simulation but gives no value)",
+      "class": "constant",
+      "page": "none stated",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Starting activity of the cells (layers 6, 4, 2/3 and their interneurons and LGN) before the first image; the note records no starting value",
+      "class": "initial-condition",
+      "page": "none stated",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Procedure that reads projection range in hypercolumns from the learned horizontal kernels; the note says range is measured but gives no definition",
+      "class": "numerical-procedure",
+      "page": "PDF 19",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Mapping from model training progress (images or iterations) to postnatal day on the Figure 3 bottom time axis",
+      "class": "numerical-procedure",
+      "page": "PDF 19",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

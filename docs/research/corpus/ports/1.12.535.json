@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.535",
+  "equations_complete": false,
+  "headline": "CapsNet's headline simulation is MultiMNIST segmentation of overlapping digit pairs by reconstruction from the top two digit capsules, reporting 5.0% classification error (5.2% in Table 1), shown in Fig. 5 on PDF p. 7.",
+  "headline_page": "7",
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 3,
+  "missing_total": 7,
+  "named_source_not_held": 3,
+  "no_source": 4,
+  "one_line": "CapsNet, a three-layer vector-capsule network with routing-by-agreement, trained on MNIST; its headline simulation segments overlapping MultiMNIST digit pairs at about 5% error.",
+  "quantitative_target": true,
+  "resolved_by_held": 0,
+  "state_variables": 6,
+  "items": [
+    {
+      "item": "Adam base learning rate (MNIST and MultiMNIST)",
+      "class": "constant",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "TensorFlow default parameters, named on p. 4; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Adam beta1, beta2 and epsilon",
+      "class": "constant",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "TensorFlow default parameters, named on p. 4; not in the collection",
+      "where": null
+    },
+    {
+      "item": "MNIST learning-rate decay period (the MultiMNIST period is 10 times it; the MultiMNIST decay step was chosen on a 10K validation set and its value is not printed)",
+      "class": "constant",
+      "page": 7,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Adam update rule (the optimizer is named as Adam with TensorFlow defaults; its update equations are not printed)",
+      "class": "numerical-procedure",
+      "page": 4,
+      "status": "named_source_not_held",
+      "source": "Adam with TensorFlow defaults, named on p. 4; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Batch size for MNIST and MultiMNIST (only the CIFAR-10 curve states 128)",
+      "class": "numerical-procedure",
+      "page": 11,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Weight initialization (including W_ij and the convolutional weights)",
+      "class": "initial-condition",
+      "page": null,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Total training length and stopping rule for the MultiMNIST run (500 epochs is only where the MNIST routing-logit change settles; the Fig. A.1 axis runs to about 1250 epochs, read from the figure)",
+      "class": "numerical-procedure",
+      "page": 11,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

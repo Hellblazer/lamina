@@ -1,0 +1,431 @@
+{
+ "tumbler": "1.12.368",
+ "title": "Learning Maps to Navigate Space",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Oxford University Press, in Conscious MIND Resonant BRAIN, chapter 16 (DOI 10.1093/oso/9780190070557.003.0016)",
+ "verdict_note": "The SOM laws STM, MTM and LTM are printed (p. 22), but f and g have no printed form, the constants A, B, C, gamma, eta_m, lambda, mu_m and the habituation rate have no values, and no numerical method is stated (pp. 21 to 22), so every reported simulation needs choices from outside the paper.",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "learning-laws",
+  "spatial-navigation",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "grid-cells",
+  "place-cells",
+  "gridplacemap",
+  "gridsmap",
+  "spectral-spacing",
+  "spectral-timing",
+  "som",
+  "stripe-cells",
+  "trigonometry",
+  "sovereign",
+  "art-matching",
+  "theta-readout-readin"
+ ],
+ "summary": "Grossberg's chapter 16 synthesizes how entorhinal grid cells and hippocampal place cells are learned. Two self-organizing maps that use one learning law take stripe-cell inputs to hexagonal grid cells and then to place cells. The paper argues that the trigonometry of stripe-cell coactivation at 60 degrees yields hexagonal grids without oscillatory interference. It proposes a dorsoventral gradient of response rate, Spectral Spacing, for the grid-spacing increase along MEC. It reports simulations of GRIDSmap, GridPlaceMap and Spectral Spacing against data, and sketches the SOVEREIGN navigation controller and SOVEREIGN2. It claims that ART top-down attentive matching stabilizes the learned cells. The chapter does not print the constants of its SOM laws.",
+ "named_models": [
+  "GRIDSmap",
+  "GridPlaceMap",
+  "Spectral Spacing",
+  "Spectral Timing",
+  "SOVEREIGN",
+  "SOVEREIGN2",
+  "HeadMoVVes",
+  "SOM (self-organizing map)",
+  "ART",
+  "SMART",
+  "READ circuit",
+  "Gorchetchnikov and Grossberg (2007) 1D grid-to-place SOM"
+ ],
+ "mechanisms": [
+  {
+   "name": "Self-organizing map with shunting on-center off-surround competition",
+   "what_it_does": "Category cells compete so the most frequent and most energetic input combinations win; each winner's afferent weights learn a normalized time average of its inputs.",
+   "page": "22"
+  },
+  {
+   "name": "Trigonometry of stripe-cell coactivation",
+   "what_it_does": "Stripe cells 60 degrees apart coactivate near-maximally often and with maximal energy, and 90-degree pairs coactivate most often; the SOM codes these, giving hexagonal grids.",
+   "page": "9 to 10, 15 to 16"
+  },
+  {
+   "name": "Stripe-cell ring attractors",
+   "what_it_does": "Linear velocity, modulated by head direction, is integrated along a set of preferred directions to give stripe-cell phases; stripe cells are placed in EC layer III.",
+   "page": "10 to 11, 23"
+  },
+  {
+   "name": "Head-direction modulation of linear velocity",
+   "what_it_does": "Linear velocity input is scaled by the cosine of the difference between heading and each ring's preferred direction.",
+   "page": "23"
+  },
+  {
+   "name": "Habituative transmitter gate (MTM)",
+   "what_it_does": "Gates the output of category cells and sets the duration of gated activity, so slower cells sample larger scales.",
+   "page": "22"
+  },
+  {
+   "name": "Spectral Spacing dorsoventral rate gradient",
+   "what_it_does": "A gradient of response rate along the DV axis of MEC, proposed to produce the observed increase of grid spacing and field width; said to be homologous to Spectral Timing.",
+   "page": "19 to 21"
+  },
+  {
+   "name": "Hierarchy of two identical SOMs (GridPlaceMap)",
+   "what_it_does": "The second SOM learns place cells from grid cells of several scales; place scale equals the least common multiple of grid scales.",
+   "page": "15 to 17"
+  },
+  {
+   "name": "ART top-down attentive matching and reset",
+   "what_it_does": "Top-down matching from CA1 to MEC is said to stabilize learned grid and place cells, and ART reset and memory search underlie remapping and realignment.",
+   "page": "8, 30 to 31"
+  },
+  {
+   "name": "Gamma and beta match and mismatch signatures",
+   "what_it_does": "Gamma and beta oscillations are read as signatures of ART match and mismatch in hippocampus and visual cortex.",
+   "page": "8, 30"
+  },
+  {
+   "name": "Theta rhythm from read-out and read-in dissociation",
+   "what_it_does": "Category cells alternate between read-out and read-in, with back-propagating action potentials as teaching signals, producing an intrinsic theta rhythm.",
+   "page": "38 to 40"
+  },
+  {
+   "name": "Phase precession by shunting category cells",
+   "what_it_does": "Effective input grows as the animal nears the preferred position, giving phase precession; a Gaussian field is given as a classical example.",
+   "page": "40"
+  },
+  {
+   "name": "Cholinergic vigilance control",
+   "what_it_does": "Medial septum acetylcholine is said to modulate vigilance and grid learning.",
+   "page": "33 to 35"
+  },
+  {
+   "name": "SOVEREIGN target-position and difference vector",
+   "what_it_does": "A visual target position vector minus the NET (present position) vector gives a difference vector, scaled by a volitional GO signal into movement.",
+   "page": "41 to 42"
+  },
+  {
+   "name": "Labeled graph of angles and distances",
+   "what_it_does": "Routes are learned as turn angles and straight distances between turns, decomposed as (distance, angle) movements.",
+   "page": "6, 43"
+  },
+  {
+   "name": "Parallel What and Where streams with list-chunk voting",
+   "what_it_does": "Object and movement sequences are stored in working memory, and their list chunks vote on the next behavior.",
+   "page": "42 to 44"
+  },
+  {
+   "name": "Parallel READ circuits for drives",
+   "what_it_does": "One READ circuit per internal drive, coordinated into a sensory-drive heterarchy.",
+   "page": "43 to 44"
+  }
+ ],
+ "equations": {
+  "numbered_count": 4,
+  "state_variables": [
+   "V_j^m (category cell activity)",
+   "z_j^m (habituative transmitter)",
+   "w^m_dpsj (adaptive weight)"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 18,
+  "not_printed": [
+   "A",
+   "B",
+   "C",
+   "gamma",
+   "eta_m",
+   "lambda",
+   "mu_m (rate spectrum)",
+   "habituation rate"
+  ],
+  "table_page": "21"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "GRIDSmap learning run",
+   "figure": "16.9 to 16.12 (pp. 12 to 13)",
+   "shows": "Hexagonal grid fields with multiple phases per scale over trials 1 to 100, with orientation alignment over trials.",
+   "inputs_printed": false
+  },
+  {
+   "name": "GRIDSmap stripe-separation sweep",
+   "figure": "16.13 to 16.15 (pp. 14 to 15)",
+   "shows": "Hexagonal grids for stripe separations of 7, 10, 15, 20 degrees and random; 60 and 45 degree contrasts.",
+   "inputs_printed": true
+  },
+  {
+   "name": "GridPlaceMap hierarchy",
+   "figure": "16.18 (p. 17)",
+   "shows": "Hexagonal grid fields and unimodal place fields from a real rat trajectory.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Spectral Spacing DV gradient",
+   "figure": "16.24, 16.26 to 16.28 (pp. 21 to 24)",
+   "shows": "Grid spacing and field width rise as response rate falls along DV; mean rate falls with response rate.",
+   "inputs_printed": true
+  },
+  {
+   "name": "MPO frequency sweep",
+   "figure": "16.29 (p. 25)",
+   "shows": "MPO frequency falls with decreasing response rate, against data from Giocomo et al. (2007) and Yoshida et al. (2011).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Spatial phases of learned grid and place cells",
+   "figure": "16.30 (p. 25)",
+   "shows": "Phase differences matched to Hafting et al. (2005).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Multimodal place fields in large space",
+   "figure": "16.31 (p. 26)",
+   "shows": "One to three place fields in a 100 by 100 cm space, against Henriksen et al. (2010), Fenton et al. (2008) and Park et al. (2011).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Juvenile grid development",
+   "figure": "16.32 (p. 26)",
+   "shows": "Grid score rises across panels; grid spacing stays fairly flat; scales 20, 35 and 30 cm.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Place, grid and directional cell development",
+   "figure": "16.33 (p. 27)",
+   "shows": "Simulated spatial information and inter-trial stability rise over trials 0 to 30 for place and grid cells; data also show directional cells.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Spiking GridPlaceMap",
+   "figure": "16.34 (p. 27)",
+   "shows": "Theta-modulated place and grid cells with a stripe ring attractor; place cell 10.47 Hz, grid cell 9.55 Hz, stripe ring 1.18 Hz.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Grid-module spacing simulations",
+   "figure": "16.35 (p. 28)",
+   "shows": "Spacing histograms for one and two rates; three-rate case with spacings 23.58, 41 and 63.64 cm and grid scores 1.07, 0.5 and 0.67.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Hippocampal inactivation",
+   "figure": "16.37, 16.38 (pp. 31 to 32)",
+   "shows": "Grid gridness falls after muscimol; model panels b and c give gridness 1.41 and 0.05 against data 1.12 to 0.09.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Medial septum inactivation",
+   "figure": "16.39, 16.40 (pp. 34 to 36)",
+   "shows": "Gridness falls and recovers under reduced response rates and increased leak; simulated gridness 1.13 to -0.46 against data 1.1 to -0.53.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Navigation in virtual cross maze",
+   "figure": "16.48, 16.49 (p. 45)",
+   "shows": "SOVEREIGN path before learning is meandering and after learning is direct to the rewarded object; no quantitative measure.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Earlier 1D grid-to-place SOM (Gorchetchnikov and Grossberg, 2007)",
+   "figure": "16.16 (p. 15)",
+   "shows": "Three populations of five grid cells drive a dentate-gyrus SOM with spiking Hodgkin-Huxley granule cells; place scales 2 m and 5.72 m; only two populations shown.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Earlier simulations summarized: HeadMoVVes, Bonnevie comparator, Ellias and Grossberg (1975)",
+   "figure": "none (pp. 38, 40)",
+   "shows": "HeadMoVVes head-direction calibration is a proof of principle with no equations; a continuous attractor comparator; oscillation from recurrent inhibition.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Hexagonal grid firing fields, with spacing and field size growing along the dorsoventral axis of MEC and differing spatial phases at one location",
+   "source_cited": "Hafting et al. (2005), Sargolini et al. (2006), Brun et al. (2008)"
+  },
+  {
+   "finding": "Dorsoventral gradients of membrane oscillation frequency, EPSP and AHP properties, grid spacing, field width and rates",
+   "source_cited": "Garden et al. (2008), Giocomo et al. (2007), Navratilova et al. (2012), Brun et al. (2008)"
+  },
+  {
+   "finding": "Place fields form in seconds to minutes and stay stable for months",
+   "source_cited": "Wilson and McNaughton (1993), Muller (1996), Frank, Stanley and Brown (2004)"
+  },
+  {
+   "finding": "Grid cell collapse and head-direction tuning after hippocampal muscimol inactivation",
+   "source_cited": "Bonnevie et al. (2013)"
+  },
+  {
+   "finding": "Grid disruption and theta changes after medial septum inactivation",
+   "source_cited": "Brandon et al. (2011), Koenig et al. (2011)"
+  },
+  {
+   "finding": "Grid realignment accompanying global place remapping",
+   "source_cited": "Fyhn et al. (2007)"
+  },
+  {
+   "finding": "Grid modules clustered along the DV axis",
+   "source_cited": "Stensola et al. (2012)"
+  },
+  {
+   "finding": "Grid development in juvenile rats; place, grid and directional cell information across juvenile ages",
+   "source_cited": "Langston et al. (2010), Wills et al. (2010)"
+  },
+  {
+   "finding": "Multimodal place fields in a 100 by 100 cm space",
+   "source_cited": "Fenton et al. (2008), Henriksen et al. (2010), Park et al. (2011)"
+  },
+  {
+   "finding": "Phase precession of place cells",
+   "source_cited": "Text and Figure 16.41 (no named source given in the note)"
+  },
+  {
+   "finding": "Time-cell spread of firing periods increasing with peak firing time",
+   "source_cited": "McDonald et al. (2011)"
+  },
+  {
+   "finding": "Grid cells without oscillatory interference; grid development without theta in bats",
+   "source_cited": "Koenig et al. (2011), Yartsev et al. (2011)"
+  },
+  {
+   "finding": "Social place cells firing in an observing bat",
+   "source_cited": "Omer et al. (2018), Schafer and Schiller (2018, 2020)"
+  },
+  {
+   "finding": "Inverted-U in hippocampal beta power during place field learning",
+   "source_cited": "Berke et al. (2008)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Functions f(V) and g(V) appear only as symbols in the SOM equations (p. 22).",
+   "Constants A, B, C, gamma, eta_m and lambda have no printed values.",
+   "The rate spectrum mu_m has no printed value; the text does not say it equals the 1 to 0.1 response rate gradient.",
+   "The habituation rate has no numeric value on the page.",
+   "No numerical method or step size is stated.",
+   "Stripe-cell ring attractor dynamics are prose only (pp. 10 to 11, 37).",
+   "Head-direction and linear-velocity transduction beyond the cosine modulation is missing, including the HeadMoVVes calibration (p. 38).",
+   "Generation and normalization of the stripe inputs x_dps are not specified (p. 22).",
+   "GridPlaceMap place-cell stage applies the same SOM laws but has no separately parameterized equations (p. 16).",
+   "Phase precession, theta rhythm and READ dipole equations are prose only.",
+   "Parameters of the spiking model in Figure 16.34 are not given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for f, g and the SOM constants, from the Pilly and Grossberg series or the Mhatre et al. (2012) trigonometry, if those sources print them (not checked by the note).",
+   "The mu_m value and habituation rate for Spectral Spacing.",
+   "Ring attractor equations for stripe cells and head direction."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Mhatre, Gorchetchnikov and Grossberg (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gorchetchnikov and Grossberg (2007)",
+   "relation": "extends"
+  },
+  {
+   "work": "Pilly and Grossberg (2012, 2013a, 2013b, 2014); Grossberg and Pilly (2012, 2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gnadt and Grossberg (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fortenberry, Gorchetchnikov and Grossberg (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Spectral Timing (Chapter 15)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fiala, Grossberg and Bullock (1996)",
+   "relation": "cites-for-parameters"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Mhatre, Gorchetchnikov and Grossberg (2012), the trigonometry the current model builds on",
+  "Pilly and Grossberg (2012, 2013a, 2013b, 2014) and Grossberg and Pilly (2012, 2014), the GridPlaceMap source",
+  "Fiala, Grossberg and Bullock (1996), the biophysical account of cerebellar spectral timing only"
+ ],
+ "key_claims": [
+  {
+   "claim": "One SOM learning law with stripe cells and trigonometry explains hexagonal grids without oscillatory interference or fine-tuned asymmetric continuous attractors.",
+   "page": "9 to 10"
+  },
+  {
+   "claim": "A SOM learns the most frequent and most energetic coactivations, so hexagonal grids win over rectangular ones.",
+   "page": "15 to 16"
+  },
+  {
+   "claim": "The same SOM laws learn grid and place cells; place cells learn scales equal to the least common multiple of their grid inputs.",
+   "page": "15 to 16"
+  },
+  {
+   "claim": "A dorsoventral rate gradient (Spectral Spacing) produces the grid spacing gradient and is homologous to Spectral Timing.",
+   "page": "17 to 21"
+  },
+  {
+   "claim": "Hippocampal stability of grid and place cells is ART matching, with gamma and beta signatures of match and mismatch.",
+   "page": "8"
+  },
+  {
+   "claim": "The Bonnevie et al. (2013) model is incompatible with other data and seems incorrect in its present form.",
+   "page": "31"
+  }
+ ],
+ "limits_stated": [
+  "Whether the time-cell spectrum arises from a gradient in one rate parameter remains to be directly tested; the mGluR mechanism is a prediction (p. 20).",
+  "The mapping from stripe cells to single-scale grid cells does not match grid module data without modules; further work on modules is to be desired (p. 22).",
+  "A large-scale model of ACh timing and amplitude is much to be desired (p. 35).",
+  "Calibration of the head-direction ring is a proof of principle (p. 38); SOVEREIGN circuits are not yet joined into SOVEREIGN2 (p. 46).",
+  "Border cell analysis is deferred (p. 41).",
+  "The text does not model stripe-cell generation or explain head-direction calibration by equations.",
+  "The text gives no quantitative measure, reward value or run count for the navigation simulation (p. 45)."
+ ],
+ "open_points": [
+  "Constants A, B, C, gamma, eta_m, lambda, mu_m and the habituation rate have no printed values; f and g have no printed form (p. 22).",
+  "No numerical method or step size is found in the text layer or on the pages viewed.",
+  "Whether the rate gradient used for MEC is data or chosen is not stated; the text does not say which values come from data.",
+  "Whether the spiking model in Figure 16.34 uses the same parameters as the rate model is not settled.",
+  "Stripe-cell layer: text says layer III (p. 10), the Figure 16.7 box reads III, V/VI on the page image, and the extracted text reads II, V/VI.",
+  "Figure 16.29D habituation axis range is a plot reading, not a value.",
+  "Page 31 (Figure 16.37, hippocampal inactivation): the segment log and the page view line disagree on whether the image was checked.",
+  "Figure 16.35 populations with mu = 1 and 0.6 are not identified with mu_m in the figure or text."
+ ],
+ "lamina": {
+  "kernel": "Shunting on-center off-surround competition in each SOM, with the shunting membrane equation (STM, p. 22) as the category cell model.",
+  "pathway": "Habituative transmitter gate (MTM, p. 22) sets gated duration and drives Spectral Spacing; the LTM adaptive weight law (p. 22) is a normalized time-average learning law.",
+  "layer": "Stripe cells in EC layer III and grid cells in EC layer II are entorhinal layers, not the cortical layers 6, 4 or 2/3 roles; no direct bearing on those roles.",
+  "match": "ART Matching Rule with top-down attentive matching from CA1 to MEC, ART reset and memory search for remapping and realignment (pp. 8, 30 to 31).",
+  "learning": "The SOM learning laws STM, MTM and LTM (p. 22) and the Spectral Spacing rate gradient are the learning content of the paper."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Equations (equations (1) to (4) and the Figure 16.25 displays are checked on the page; no verdict line recorded)",
+   "Parameters (constants and mu_m absent from the text)",
+   "Uncertain",
+   "Page views: pages without image check (13, 14, 18, 19, 20, 23, 24, 25, 31, 33, 38, 39)",
+   "Doubts, not changed (Audit B)",
+   "Not settled (Codex reconciliation, second pass)"
+  ]
+ }
+}

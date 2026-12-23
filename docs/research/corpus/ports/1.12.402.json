@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.402",
+  "headline": "Paper I's START, run once on 81 CMT variants at vigilance 0.6, gives nine clusters, with cluster 4 the largest at 53 members (Figure 4, PDF 53).",
+  "headline_page": "PDF 53 (Figure 4); Table 7 on PDF 54",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 1,
+  "missing_total": 6,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 3,
+  "quantitative_target": true,
+  "one_line": "START, a tree-structured ART for grammar-parsed symbolic data; one run on 81 CMT variants at vigilance 0.6 yields nine clusters.",
+  "items": [
+    {
+      "item": "CMT flat file rows: 81 variants by 17 columns (rows not printed; built from OMIM, HPO, UniProtKB and HPRD)",
+      "class": "input",
+      "page": "PDF 47, PDF 70",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Presentation order of the 81 statements in the single pass (only the Figure 3 sweep names shuffled orders)",
+      "class": "input",
+      "page": "PDF 52 to 53",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Handling of multi-category fields (piped multi-valued entries) as regular-expression lists before parsing",
+      "class": "input",
+      "page": "PDF 70",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Syntactic parser X <- Parser(S, G) that turns each statement into a syntax tree (Earley named as the paper's example; not specified as a procedure)",
+      "class": "function-or-kernel",
+      "page": "PDF 31, PDF 37",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Fuzzy intersection (fuzzy AND) used in the activation and match I (1) and I (2) in place of the printed binary intersection",
+      "class": "function-or-kernel",
+      "page": "PDF 34",
+      "status": "resolved_by_held",
+      "source": "1.12.275 (Carpenter, Grossberg and Rosen 1991, Fuzzy ART)",
+      "where": "Fuzzy ART note, eq (3), p. 6: fuzzy AND as componentwise minimum"
+    },
+    {
+      "item": "Grammar inference rule that produces the CMT grammar from the data (Listing 1.1 is printed; the rule is not)",
+      "class": "numerical-procedure",
+      "page": "PDF 33",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

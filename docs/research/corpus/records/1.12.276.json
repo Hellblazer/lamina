@@ -1,0 +1,110 @@
+{
+  "tumbler": "1.12.276",
+  "title": "A Neural Architecture Based on the Adaptive Resonant Theory and Recurrent Neural Networks",
+  "authors": ["Flávio Henrique Teles Vieira", "Luan Ling Lee"],
+  "year": 2007,
+  "venue": "International Journal of Computer Science and Applications, Vol. 4, Issue 3, pp. 45-56",
+  "kind": "model",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": ["art2", "ekf", "recurrent-network", "traffic-prediction", "rate-allocation", "vigilance-reset", "stability-plasticity", "winner-take-all", "nmse", "bellcore-trace"],
+  "summary": "The paper proposes ART2/EKF: an ART2 category network sorts input-output pairs, and each category owns one small recurrent network trained online by an extended Kalman filter. It is applied to two Bellcore network traffic traces. The authors report NMSE of 0.3938 on Bc-Octint and 0.4077 (text) or 0.4057 (Table 1) on Bc-Octext, and Table 1 shows ART2/EKF below batch-trained MLP and FIR-MLP mainly on Bc-Octint. Predictions set a link transmission rate that loses 73,728 bytes against 3,439,800 bytes for a static rate with the same mean. The paper gives no neural data and fits no published cortical experiment, though it says the algorithm mimics human behavior, which it does not test.",
+  "named_models": ["ART2/EKF", "ART2", "Extended Kalman Filter trained recurrent network", "MLP", "FIR-MLP"],
+  "mechanisms": [
+    {"name": "ART2 category choice with winner-take-all F2", "what_it_does": "F2 winner gets the input by the rule g(T_j) = d for the maximal T_j, else 0; T_j sums p_i z_ji.", "page": 6},
+    {"name": "F1 normalization and nonlinearity", "what_it_does": "Sublayers W, X, V, U, P, Q, R normalize the input and apply the piecewise signal function f(x) = 2 theta x^2 / (x^2 + theta^2) for x <= theta, x otherwise.", "page": 6},
+    {"name": "Vigilance reset", "what_it_does": "Reset when rho > (e + ||R||); the active F2 node is disabled and the cycle returns to step 2 without a weight update.", "page": 6},
+    {"name": "Stabilization test", "what_it_does": "Error(i) = U(i) - U*(i); the F1 layer is stable when Error(i) <= ETP. The paper states this is not a training stop.", "page": 6},
+    {"name": "Bottom-up and top-down LTM updates", "what_it_does": "Winning category weights are set to u_i / (1 - d) after resonance (Eqs 18 and 19); earlier state of a winning category is replaced.", "page": 6},
+    {"name": "Recurrent network with unit delay", "what_it_does": "One recurrent network per category; output at n+1 is phi of internal activity v_j(n), a weighted sum over external inputs and outputs (Eqs 20 and 21); phi is a linear ramp.", "page": 7},
+    {"name": "EKF weight training", "what_it_does": "Weights w(n) of each recurrent network are updated by the extended Kalman recursion (Eqs 37 to 44) toward the desired output in quadratic error; the weight transition is the identity with no disturbance term.", "page": 9},
+    {"name": "Stability-plasticity dilemma", "what_it_does": "Named in the text as the ART issue the design addresses; no separate mechanism is defined for it.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 46,
+    "state_variables": ["u (input)", "y (output)", "z_iJ and z_Jj (top-down and bottom-up LTM weights)", "v_j(n) (recurrent internal activity)", "w(n) (EKF weight state)", "P (error covariance)", "K (Kalman gain)", "R (measurement noise covariance)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 19,
+    "not_printed": ["process noise Q(n)", "slope and saturation limits of phi", "number of category subnetworks created on each trace", "Bc-Octint prediction horizon", "trace preprocessing", "number of neurons per subnetwork beyond the stated two"],
+    "table_page": 10
+  },
+  "integration": {
+    "method": "discrete-time extended Kalman recursion (Eqs 32 to 44); the paper states no integration scheme beyond the sample steps",
+    "step": "discrete sample step; sampling rate stated as 0.1 s",
+    "stated_on_page": 11
+  },
+  "simulations": [
+    {"name": "Bc-Octint prediction", "figure": null, "shows": "NMSE 0.3938 for two recurrent networks with five input points, over time instants 801 to 1701; the text does not call this run one-step ahead", "inputs_printed": true},
+    {"name": "Bc-Octext one-step prediction", "figure": "Fig. 4", "shows": "Real-time prediction of the Bc-Octext trace (2046 points) with two inputs; NMSE 0.4077 in the text, 0.4057 in Table 1", "inputs_printed": true},
+    {"name": "NMSE comparison with batch MLP and FIR-MLP", "figure": "Table 1", "shows": "Bc-Octext: MLP 0.4077, FIR-MLP 0.4260, ART2/EKF 0.4057; Bc-Octint: MLP 1.21, FIR-MLP 0.7408, ART2/EKF 0.3938", "inputs_printed": null},
+    {"name": "Dynamic transmission-rate allocation", "figure": "Fig. 5", "shows": "Single-buffer link fed by all points of the Bc-Octint trace at 0.5 s scale; dynamic mean rate 355.840 bytes/s; dynamic loss 73,728 bytes against 3,439,800 bytes for a static rate of equal mean; rule of Eq 46", "inputs_printed": true},
+    {"name": "Byte loss against buffer size", "figure": "Fig. 6", "shows": "Dynamic and static allocation over buffer sizes 0.5 to 1.3 (axis labelled mx bytes, scale undefined); curve values are read from the figure and approximate", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Episodic encoding-specificity effects, which the authors compare with a feature judged irrelevant in an ART2 category never re-entering that category's LTM; asserted and not tested", "source_cited": null},
+    {"finding": "Human behavior, which the authors say the algorithm mimics; no human data is tested", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The body is an ART2 algorithm, a recurrent network and EKF equations, not a laminar circuit; the paper calls itself a useful engineering reference, not a cortical port target",
+      "phi has no formula, slope or saturation limits, and the paper gives no source for them",
+      "Q(n) is printed in Eq 36 with no value anywhere, and the EKF recursion in Eqs 39 to 43 has no Q term",
+      "ART2 control flow is not fully determined: step 10 sends the cycle counter to zero on reset, and no branch is given for a zero counter without reset",
+      "Trace preprocessing and the number of subnetworks created per trace are not given"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A slope and limits for phi, from a recurrent-network source; the paper cites none for this",
+      "ART2 control-flow detail for the zero-counter branch, from Carpenter and Grossberg (1987)",
+      "The preprocessing used on the Bellcore traces, from the trace sources, which the paper does not name"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Bengio, Frasconi and Gori (1993)", "relation": "uses"},
+    {"work": "Singhal and Wu (1989)", "relation": "extends"},
+    {"work": "Puskorius and Feldkamp (1994)", "relation": "extends"},
+    {"work": "Williams (1992)", "relation": "extends"},
+    {"work": "Haykin (1989)", "relation": "extends"},
+    {"work": "Vieira, Lemos and Lee (2003)", "relation": "compares"},
+    {"work": "Chong and Li (1995)", "relation": "compares"},
+    {"work": "Doulamis, Doulamis and Kollias (2003)", "relation": "compares"},
+    {"work": "Qiu, Jiang and Hanlen (2005)", "relation": "compares"},
+    {"work": "MLP and FIR-MLP trained in batch (Table 1)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter and Grossberg (1987), for the ART2 steps the paper restates in Section 3"],
+  "key_claims": [
+    {"claim": "ART2/EKF achieves a smaller NMSE than batch-trained MLP and FIR-MLP, mainly on Bc-Octint", "page": 10},
+    {"claim": "Dynamic rate allocation loses far fewer bytes than a static rate with the same mean (73,728 against 3,439,800 bytes)", "page": 12},
+    {"claim": "The EKF training gives excellent modeling performance for small recurrent networks with a few neurons", "page": 13},
+    {"claim": "A smaller byte loss is guaranteed by ART2/EKF rate control, and the mechanism greatly enhances prediction over other methods", "page": 13},
+    {"claim": "The algorithm mimics human behavior", "page": 3}
+  ],
+  "limits_stated": ["The conclusion restricts the EKF training result to small recurrent networks with a few neurons"],
+  "open_points": [
+    "The source of the ART2 constants a, b, c, d, e in Eq 2 is not given; the paper says they were initially chosen",
+    "The count of recurrent neurons beyond two, and the number of subnetworks the ART2 layer creates on each trace, are not printed",
+    "The time base is 0.5 s for the rate run and 0.1 s for sampling; the paper does not reconcile them",
+    "The meaning of the 800*800*I initial P matrix is not given beyond its printed form",
+    "Table 1 gives 0.4057 for ART2/EKF on Bc-Octext and the text gives 0.4077 for the same run; the paper does not reconcile them",
+    "The buffer model behind the rate results is described only in words",
+    "The Bc-Octint prediction horizon is not stated",
+    "Fig. 6 curve values are read from the figure and are approximate; the scale mx is undefined",
+    "Q(n) has no value; Eqs 42 and 43 predict w and P with no process noise",
+    "The ART2 control flow for a zero counter without reset is not given"
+  ],
+  "lamina": {
+    "kernel": "Eq 11 is a piecewise signal function of the ART2 F1 layer, not the shunting rate; the text has no shunting term",
+    "pathway": "Recurrent unit-delay weighted sums with a linear ramp output (Eqs 20 and 21) and the ART2 bottom-up and top-down LTM laws (Eqs 18 and 19)",
+    "match": "ART2 category choice, the vigilance test rho and the reset condition of step 10 (PDF p. 6) are an ART search and reset",
+    "learning": "EKF training of recurrent weights (Eqs 37 to 44), an online supervised rule",
+    "none": ["layer", "cartword", "listparse", "kg14", "laminart", "lightness", "fillingin"]
+  },
+  "verdict_note": "The equations are printed (PDF pp. 3 to 9), but the recurrent output phi is only a linear ramp with no formula, slope or saturation limits (PDF p. 7), and every reported simulation runs through phi, so a constant must come from outside the paper.",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (Table 1 value mismatch; Fig. 6 readings approximate)", "Parameters (sampling and time base; P initial value)", "Port assessment (zero-counter branch; Q(n))"]
+  }
+}

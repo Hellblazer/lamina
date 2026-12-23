@@ -1,0 +1,150 @@
+{
+  "tumbler": "1.12.472",
+  "title": "Brightness perception, illusory contours, and corticogeniculate feedback",
+  "authors": ["Gove, A.", "Grossberg, S.", "Mingolla, E."],
+  "year": 1995,
+  "venue": "Visual Neuroscience 12, 1027-1052",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "laminar-vision", "shunting-network-theory"],
+  "tags": [
+    "ehrenstein-disk",
+    "brightness-buttons",
+    "corticogeniculate-feedback",
+    "bcs-fcs",
+    "cc-loop",
+    "bipole",
+    "filling-in",
+    "kanizsa-square",
+    "glass-pattern",
+    "cafe-wall-illusion",
+    "endstopping",
+    "reverse-contrast"
+  ],
+  "summary": "Adds a corticogeniculate feedback loop from V1 back to the LGN to the BCS/FCS model, so that top-down endstopped cells enhance LGN ON and OFF activity at line ends. The enhanced input forms brightness buttons, which bipole boundary completion and boundary-gated filling-in then spread. The model is run at equilibrium with one fixed parameter set on the Ehrenstein disk, its reverse-contrast version, Kanizsa squares in single and mixed contrast, two Glass patterns and the cafe wall illusion. It gives a brighter Ehrenstein disk and a darker reverse-contrast disk, completes the mixed-contrast Kanizsa contour with almost no brightness, makes Glass-pattern segmentation depend on simple-cell polarity, and produces skewed brick boundaries in the cafe wall illusion.",
+  "named_models": ["BCS/FCS model with a corticogeniculate loop"],
+  "mechanisms": [
+    {"name": "Shunting on-center off-surround retinal ON and OFF cells", "what_it_does": "Gaussian excitatory and inhibitory interactions give equilibrium ON and OFF activities from the input; half-wave rectification T(x) = max(0, x).", "page": "20-21"},
+    {"name": "LGN relay cells with corticogeniculate feedback (ART matching)", "what_it_does": "Relay cells receive retinal input T(x) and excitatory endstopped feedback E gated by the bottom-up signal, with inhibition from LGN interneurons M (Version II).", "page": "4-5, 21-22"},
+    {"name": "Simple and complex cells", "what_it_does": "Odd-symmetric Gabor filters pool net ON and net OFF input from the two halves of the receptive field; complex cells pool opposite-polarity simple cells.", "page": "22-23"},
+    {"name": "Competition 1 (spatial competition, endstopping)", "what_it_does": "Shunting competition across space endstops complex cells and initiates end cutting.", "page": "23"},
+    {"name": "Competition 2 (orientational competition)", "what_it_does": "Competition across orientation sharpens orientation; its disinhibition gives further end cut signals.", "page": "23-24"},
+    {"name": "Bipole cooperation", "what_it_does": "Two-lobe cooperative filter; each lobe passes through f(x) = T(x)/(E + T(x)) and the lobe sums take the response at orientation r minus the response at the perpendicular orientation. The filter follows circles through the origin.", "page": "24-25"},
+    {"name": "Threshold H(z) before Competition 2F", "what_it_does": "Signal function H(z) = H T(z - J) decides whether the summed bipole output is strong enough to enter the feedback competition.", "page": "25"},
+    {"name": "CC loop (Competition 2F and 1F)", "what_it_does": "Feedback orientational and spatial competition that forms the feedback half of the loop.", "page": "25"},
+    {"name": "Boundary-gated filling-in", "what_it_does": "ON and OFF syncytia diffuse on a four-neighbour lattice, with conductance reduced across BCS boundaries.", "page": "26"},
+    {"name": "Double-opponent ON minus OFF output", "what_it_does": "Surface output is the difference of ON and OFF filling-in activities; it also cancels leakage between the two domains.", "page": "26"}
+  ],
+  "equations": {
+    "numbered_count": 52,
+    "state_variables": ["x+", "x-", "r+", "r-", "E", "M", "A", "B", "s", "c", "w", "y", "z", "u", "v", "s+", "s-"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 65,
+    "not_printed": [
+      "epsilon in eq. 53 (text names gamma = 10000; no value for epsilon is printed)",
+      "time step for the equilibrium solver",
+      "time step for the LSODA check",
+      "convergence tolerance and norm of the CC-loop stopping rule",
+      "orientation dependence of the Gabor gain G for non-horizontal filters (only G = 0.556 for the horizontal filter is printed)"
+    ],
+    "table_page": "21-26"
+  },
+  "integration": {
+    "method": "Equilibrium solution of each stage; the CC loop is cycled through Competition 1, Competition 2, cooperation, Competition 2F and 1F until Competition 1 changes little. Competition 1 was also integrated with LSODA as a check.",
+    "step": null,
+    "stated_on_page": "26"
+  },
+  "simulations": [
+    {"name": "Ehrenstein disk", "figure": "Fig. 9 (p. 8)", "shows": "LGN brightness buttons at line ends, equilibrium BCS boundaries, and a filled-in central disk brighter than the background.", "inputs_printed": null},
+    {"name": "Reverse-contrast Ehrenstein disk", "figure": "Fig. 10 (p. 9)", "shows": "Darkness buttons and a filled-in central disk darker than the background.", "inputs_printed": null},
+    {"name": "Kanizsa square, single contrast", "figure": "Fig. 11 (p. 10)", "shows": "Brightness corners and a filled-in square brighter than the background.", "inputs_printed": null},
+    {"name": "Kanizsa square, mixed contrast", "figure": "Fig. 12 (p. 11)", "shows": "BCS boundaries complete the square; the filled-in interior matches the background.", "inputs_printed": null},
+    {"name": "Glass pattern, like contrast", "figure": "Fig. 13 (p. 12)", "shows": "Circular groupings; 27.9% of complex-cell nodes and 50.2% of BCS nodes quasi-tangent.", "inputs_printed": null},
+    {"name": "Glass pattern, reverse or mixed contrast", "figure": "Fig. 14 (p. 12)", "shows": "Radial completions; 13.5% of complex-cell nodes and 4.0% of BCS nodes quasi-tangent.", "inputs_printed": null},
+    {"name": "Cafe wall illusion", "figure": "Fig. 15 (p. 13)", "shows": "Bipole grouping skews the brick boundaries, so the bricks look trapezoidal.", "inputs_printed": null},
+    {"name": "Two low-luminance bars", "figure": "Figs. 16-19 (pp. 13-16)", "shows": "Retinal and LGN activity, stage-by-stage outputs, and the filled-in result; two boundaries join the bar ends through vertical bipole activations.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Ehrenstein disk interior looks brighter than its exterior (the earlier BCS/FCS versions predicted darker)", "source_cited": null},
+    {"finding": "Brightness buttons at line ends and line-end contrast", "source_cited": "Kennedy (1979, 1988); Day and Jory (1978)"},
+    {"finding": "Length tuning and line-end responses of LGN cells", "source_cited": "Redies et al. (1986); Murphy and Sillito (1987)"},
+    {"finding": "Illusory contour recognized without a visible brightness boundary (mixed-contrast Kanizsa square)", "source_cited": null},
+    {"finding": "Glass-pattern segmentation depends on simple-cell contrast polarity", "source_cited": "Elder and Zucker (1993), whose insensitivity claim the authors answer"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Eq. 24 is referred to in the text (eqns. 21-24) but not printed",
+      "Eq. 53 prints epsilon where the text names gamma; no value for epsilon is printed",
+      "No time step for the equilibrium solver or the LSODA check",
+      "No tolerance or norm for the CC-loop stopping rule",
+      "Solver for the simultaneous filling-in equations 55-56 is not specified",
+      "Discrete Gabor support and sampling for non-horizontal filters are not specified"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A decision on the CC-loop stopping tolerance and norm",
+      "A decision on the filling-in solver",
+      "A decision on the discrete Gabor support and sampling, from which the non-horizontal gains follow under the printed normalization rule"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1976, 1980)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1991, 1993)", "relation": "uses"},
+    {"work": "Grossberg (1983)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a)", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Mingolla (1985b, 1987)", "relation": "uses"},
+    {"work": "Grossberg and Wyse (1991)", "relation": "uses"},
+    {"work": "Cruthirds et al. (1992)", "relation": "uses"},
+    {"work": "Grossberg et al. (1994b)", "relation": "uses"},
+    {"work": "Gove et al. (1994)", "relation": "extends"},
+    {"work": "Kennedy (1979, 1988)", "relation": "uses"},
+    {"work": "Daugman (1980); Marcelja (1980)", "relation": "uses"},
+    {"work": "Petzold (1983)", "relation": "uses"},
+    {"work": "Elder and Zucker (1993)", "relation": "compares"},
+    {"work": "Redies et al. (1986); Murphy and Sillito (1987)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Mingolla (1985a)"],
+  "key_claims": [
+    {"claim": "Endstopped top-down feedback to the LGN, gated by bottom-up input (ART matching), produces brightness buttons at line ends and so a brighter Ehrenstein disk, which the earlier model got wrong.", "page": "4, 8"},
+    {"claim": "Boundaries carry no visible brightness, so an illusory square can be recognized without being seen.", "page": "10-11"},
+    {"claim": "Long-range bipole grouping can override short-range veridical inputs in the cafe wall illusion.", "page": "13"},
+    {"claim": "The polarity-sensitive response of simple cells controls whether Glass-pattern segmentations follow contrast polarity.", "page": "12"},
+    {"claim": "The corticogeniculate loop is part of the ART matching account, and the brightness buttons are an epiphenomenon of that primary function.", "page": null}
+  ],
+  "limits_stated": [
+    "Single-scale and monocular; the multiscale and binocular versions are in other papers (Grossberg 1994; Grossberg et al. 1994b; Pessoa et al. 1994).",
+    "Simulations in Figs. 9 to 14 are shown only at equilibrium; temporal dynamics are in other papers.",
+    "The bipole filter violates the Kellman and Shipley (1991) relatability condition in some near-colinear cases, which the authors call perceptually acceptable.",
+    "CC-loop and LGN-stage approximations are checked only against LSODA integration.",
+    "Perpendicular completion is a local effect that global cues for surface formation and figure-ground may override (Gillam and Goodenough 1994; Grossberg 1994).",
+    "The authors name a second route to brightness buttons (net inhibitory feedback from long-field cells via LGN interneurons) and say the available data favour the modelled route."
+  ],
+  "open_points": [
+    "Eq. 24 is cited in the text (eqns. 21-24) but not printed.",
+    "Eq. 53 uses epsilon; the text names gamma and gives gamma = 10000. The page does not say the two are one constant.",
+    "The Competition 1F display and its kernels (eqs. 46-48) are printed without tags.",
+    "No time step for the equilibrium solver or the LSODA check.",
+    "No tolerance or norm for the CC-loop stopping rule.",
+    "The solver for the simultaneous filling-in equations is not specified.",
+    "The orientation-wrap rule for a difference of 6 is not stated (p. 26).",
+    "The discrete Gabor support and sampling for non-horizontal filters are not stated.",
+    "The Ehrenstein illusory contour data and the cafe wall illusion are shown only as qualitative equilibrium pictures; the quasi-tangent percentages are the only numerical output."
+  ],
+  "lamina": [
+    "kernel: shunting ON and OFF equations (eqs. 1-6, 8-13) and T(x) = max(0, x) (eq. 7) are the kernel's shunting rate and signal function.",
+    "pathway: endstopped feedback E and interneuron inhibition M gate LGN relay cells (eqs. 8-11); bipole f(x) = T(x)/(E + T(x)) (eq. 31) is a gated term.",
+    "layer: the simple and complex cell and competition stages (eqs. 14-29) are cortical stages, but the paper assigns them to no numbered layer.",
+    "laminart: the bipole cooperation and CC loop (eqs. 30-48) are boundary-completion stages in the BCS style; the paper gives no laminar assignment for them.",
+    "lightness: brightness buttons and the ON minus OFF surface output (eq. 57) are the paper's brightness prediction.",
+    "fillingin: boundary-gated diffusion with conductance reduced across boundaries (eqs. 51-56).",
+    "match: the excitatory feedback is gated by bottom-up input (eqs. 8-9), which the paper states as the ART matching rule."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "Every reported simulation runs the CC loop and needs the unprinted stopping tolerance and norm (p. 26), and the surface simulations also need the filling-in conductance constant of eq. 53, which is printed as epsilon with no value while the text names gamma = 10000 (p. 26), so the verdict stays partly."
+}

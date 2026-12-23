@@ -1,0 +1,181 @@
+{
+  "tumbler": "1.12.560",
+  "title": "Incremental integration of global contours through interplay between visual cortical areas",
+  "authors": ["Minggui Chen", "Yin Yan", "Xiajing Gong", "Charles D. Gilbert", "Hualou Liang", "Wu Li"],
+  "year": 2014,
+  "venue": "Neuron 82, 682-694 (May 7, 2014)",
+  "kind": "experimental-data",
+  "family": ["boundary-surface-vision", "neuroscience-data"],
+  "tags": [
+    "contour-integration",
+    "v1-v4",
+    "countercurrent-feedback",
+    "feedforward-pooling",
+    "background-suppression",
+    "classical-rf",
+    "push-pull",
+    "horizontal-connections",
+    "latency-timing",
+    "coherence",
+    "macaque-electrophysiology",
+    "svm-decoding"
+  ],
+  "summary": "Chen and colleagues record simultaneously from V1 and V4 in three awake macaques during a two-alternative contour detection task. The contour is a collinear run of 1, 3, 5 or 7 bars in a field of randomly oriented bars. V4 contour responses begin at response onset (59 ms), before V1 contour facilitation (95 ms) and V1 background suppression (112 ms). V4 contour responses are orientation-tuned and confined to the classical receptive field. V1 contour facilitation does not depend on orientation and persists at 2.5 bar spacing. The authors conclude that contour integration is incremental: fast feedforward pooling in V4 is followed by countercurrent feedback that enhances V1 contour responses and suppresses background. The paper prints no model and no equations, and the feedback is inferred, not measured.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "Fast feedforward pooling in V4",
+      "what_it_does": "V4 contour responses start at response onset (59 ms), are orientation-tuned and bounded by the classical receptive field.",
+      "page": "PDF p. 3 to 6"
+    },
+    {
+      "name": "Countercurrent feedback from V4 to V1",
+      "what_it_does": "Verbal proposal, not measured: feedback enhances V1 contour responses and suppresses background after about 40 ms.",
+      "page": "PDF p. 9 to 10"
+    },
+    {
+      "name": "V1 horizontal connections",
+      "what_it_does": "Verbal alternative to feedback for the V1 contour and background effects; the paper says it cannot separate the two.",
+      "page": "PDF p. 10 to 11"
+    },
+    {
+      "name": "Feedback gating of V1 horizontal connections",
+      "what_it_does": "One sentence, as the paper's own earlier suggestion, that feedback may gate horizontal connections within V1. Not developed further.",
+      "page": "PDF p. 10"
+    },
+    {
+      "name": "Push-pull foreground and background interaction in V1",
+      "what_it_does": "Orientation-independent facilitation of contour sites paired with suppression of background sites.",
+      "page": "PDF p. 7"
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": [
+      "all model constants (the paper has no model)",
+      "d' formula (defined in words only)",
+      "parameter values of the two-phase latency regression"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "V4 contour responses begin at response onset (59 ms), before V1 contour facilitation (95 ms) and V1 background suppression (112 ms)",
+      "source_cited": "this paper's recordings, Figure 2B to 2G, PDF p. 3 to 4"
+    },
+    {
+      "finding": "V4 contour responses are orientation-tuned and confined to the classical receptive field",
+      "source_cited": "this paper's recordings, Figure 3A to 3D and Figure 4, PDF p. 5 to 6"
+    },
+    {
+      "finding": "V4 contour responses are not significant when the contour sits where excitability drops by 85%",
+      "source_cited": "this paper's recordings, Figure 3F to 3G, PDF p. 5"
+    },
+    {
+      "finding": "V1 contour facilitation is independent of orientation and persists at 2.5 bar spacing",
+      "source_cited": "this paper's recordings, Figure 5A to 5D and Figure 6A to 6E, PDF p. 7 to 8"
+    },
+    {
+      "finding": "A jittered 7-bar contour removes the delayed V1 contour signal and the early and late V4 contour signals",
+      "source_cited": "this paper's recordings, Figure 2A and 2F, PDF p. 3 to 4"
+    },
+    {
+      "finding": "Spike-spike coherence changes between V1 and V4 with the contour, and V4 parallel sites rise with V1 contour or background sites in the early and late windows",
+      "source_cited": "this paper's recordings, Figure 7C to 7E, PDF p. 9"
+    },
+    {
+      "finding": "Early cross-correlation between V1 contour sites does not differ across contour lengths, so the early V4 signal is not due to precisely aligned V1 spikes",
+      "source_cited": "this paper's recordings, Figure 2H, PDF p. 3 to 4"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No model is printed: no state equations, connection kernels, time constants or gains, and no stage beyond the verbal V1 and V4 scheme",
+      "Feedback is not measured; its sign and kernel are not given",
+      "The authors leave open whether V1 facilitation comes from feedback alone, from feedback with intrinsic connections, or from V1 horizontal connections"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A published V1-V4 model built from the equations of its own paper",
+      "This paper's timing and dependence results, usable as test targets for such a model: V4 onset about 59 ms; V1 facilitation 95 ms; V1 background suppression 112 ms; V1 delay independent of contour distance and bar spacing; V1 facilitation orientation-independent; V4 bounded by its receptive field; jitter abolishes the delayed signals"
+    ]
+  },
+  "builds_on": [
+    {"work": "Li et al. 2006", "relation": "uses"},
+    {"work": "Sugihara et al. 2011", "relation": "uses"},
+    {"work": "Smith and Kohn 2008", "relation": "uses"},
+    {"work": "Gilbert and Li 2013", "relation": "compares"},
+    {"work": "Gilbert and Sigman 2007", "relation": "compares"},
+    {"work": "Piech et al. 2013", "relation": "compares"},
+    {"work": "Li 1998", "relation": "compares"},
+    {"work": "Hubel and Wiesel 1959", "relation": "compares"},
+    {"work": "Roelfsema et al. 2004", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Contour integration is incremental: V4 contour responses start at response onset and precede V1 contour facilitation and background suppression by about 40 ms",
+      "page": "PDF p. 3 to 4"
+    },
+    {
+      "claim": "V4 contour responses are contained in the classical receptive field and cannot integrate contour elements outside it",
+      "page": "PDF p. 5 to 6"
+    },
+    {
+      "claim": "V1 shows an orientation-independent push-pull between contour and background",
+      "page": "PDF p. 7"
+    },
+    {
+      "claim": "Contour continuity is critical for the V1 and V4 contour signals (jitter control)",
+      "page": "PDF p. 4"
+    },
+    {
+      "claim": "Interareal interactions matter for generating and amplifying contour signals in both areas; the paper presents this as interpretation, not a tested dependence",
+      "page": "PDF p. 9 to 10"
+    }
+  ],
+  "limits_stated": [
+    "The paper gives no quantitative model of its own; it discusses conceptual models and cites earlier modelling studies",
+    "It cannot tell whether V1 enhancement is due to feedback alone or to feedback combined with intrinsic V1 connections",
+    "The constant V1 delay across distance is consistent with feedback but also with a state change in the V1 horizontal network (Piech et al. 2013)",
+    "The latency argument for a feedback origin has been questioned, because latencies overlap widely across areas (Lamme and Roelfsema 2000)",
+    "Large V4 receptive fields may not suit integration of long contour segments (Figure 4F)",
+    "The supplemental data (Figures S1 to S6, Table S1) are cited but not present in the text"
+  ],
+  "open_points": [
+    "Whether V1 contour facilitation is driven by feedback or by V1 horizontal connections is left open by the authors (PDF p. 10)",
+    "The Figure 7D coherence value for V1 background with V4 parallel sites, about 2.5 to 3 x 10^-3, was read from the figure; the note says it should be checked against the PDF p. 9 image, and the Codex reconciliation reports that it matches",
+    "The d' formula and the latency-regression parameters are not printed on any page",
+    "The figure panels are not in the extracted text; key panels (Figure 2A, 2I, 3A, 4E, 5C, 6C, 7C to 7F) were checked only through the page images",
+    "The supplemental figures and table are absent from the indexed text"
+  ],
+  "lamina": {
+    "pathway": "The timing constraints (V4 onset 59 ms; V1 facilitation 95 ms; V1 suppression 112 ms) and the verbal feedforward and feedback paths bear on the timing of pathways. No terms, gains or learning laws are printed.",
+    "laminart": "The paper leaves open whether V1 contour facilitation comes from feedback or from V1 horizontal connections. This is a test target for the V1 side of a LAMINART-style model, not a source of its equations.",
+    "layer": "none stated; the note records no laminar assignment of recording sites",
+    "kernel": "none; no kernel or signal function is printed",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "none",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict. It records Audit A (all 13 PDF pages viewed; venue and units corrected), Audit B (10 sentence corrections, no equation rows changed) and a Codex reconciliation (1 disagreeing row corrected, 5 cannot-tell rows checked on the page).",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The paper is an electrophysiology data paper; it prints no equations and no model of its own, only verbal V1 and V4 mechanisms (Architecture and Equations sections; all 13 PDF pages viewed, PDF p. 10 Discussion, no equations)."
+}

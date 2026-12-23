@@ -1,0 +1,64 @@
+{
+  "tumbler": "1.89.22",
+  "headline": "Figure 23 (PDF p. 16): in a three-field ART 3 hierarchy with fixed weights, nine mismatch resets at rho = .98 end at node 5, a good pattern match, although a poorer rival node has larger weights.",
+  "headline_page": "16",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "ART 3 model: transmitter-based search through a three-field hierarchy. Figure 23 shows nine mismatch resets ending at a good-match node. Run end t = 1.00 is on the figure axis; the simulation equations (30) to (46) are printed; the remaining gaps are eps, the STM sub-step and integrator, the F_a input for nodes 8 to 15, and the uncommitted weight value.",
+  "equations_complete": true,
+  "state_variables": 3,
+  "printed_items": 24,
+  "missing_total": 5,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 1,
+  "named_source_not_held": 0,
+  "no_source": 4,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "eps, the time constant of the layer 1 STM equation (30) that the Figure 23 run integrates; no value on any page (eq. 30 on PDF p. 22 uses it, and the text calls STM 'significantly faster' than LTM without a number)",
+      "class": "constant",
+      "page": 22,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Form of the layer 2 and layer 3 STM dynamics: eqs (34) and (36) give the inputs only with an approximate sign, and the text says these equations are 'similar to the ART 2 equations'",
+      "class": "function-or-kernel",
+      "page": 23,
+      "status": "resolved_by_held",
+      "source": "1.89.25 (Carpenter and Grossberg 1987, ART 2)",
+      "where": "1.89.25 note: membrane form eq. (1) and singular form eq. (3), PDF p. 7; the ART 2 constants A, D and epsilon are not valued there"
+    },
+    {
+      "item": "Input 1 values for F_a nodes i = 8 to 15: Table 3 prints nodes 1 to 7 only, and the Figure 22a text says S_i is 'small' for i = 6, 7 to 15 with no number",
+      "class": "input",
+      "page": 15,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Uncommitted bottom-up LTM weight: Table 2 prints 0.0001 for j = 6 (and the table stops at j = 6, with n_c = 20); the text on PDF p. 22 gives 0.001 for j = 6 and does not give the weights for j = 7 to 20",
+      "class": "input",
+      "page": 22,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "STM integration: Step 4 iterates the F_b and F_c STM equations five times per time step, and the Euler method is stated only for u and v (PDF p. 21); the sub-step size for the STM iterations and the integrator for the x equations are not stated",
+      "class": "numerical-procedure",
+      "page": 21,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

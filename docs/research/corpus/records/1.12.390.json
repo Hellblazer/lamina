@@ -1,0 +1,167 @@
+{
+  "tumbler": "1.12.390",
+  "title": "Learning to Attend, Recognize, and Predict the World: From vigilant conscious awareness to autism, amnesia, and Alzheimer's disease",
+  "authors": ["Stephen Grossberg"],
+  "year": null,
+  "venue": null,
+  "kind": "review",
+  "family": ["art-unsupervised", "artmap-supervised", "laminar-vision", "boundary-surface-vision", "attention-and-search", "learning-laws", "spiking-and-oscillation", "neuroscience-data", "machine-learning-application"],
+  "tags": ["art-matching-rule", "vigilance", "match-tracking", "orienting-system", "habituative-gate", "instar-outstar", "gated-steepest-descent", "gamma-beta", "laminart", "cholinergic-vigilance", "autism", "alzheimers"],
+  "summary": "An expository book chapter, Chapter 5 of a Grossberg book, on the stability-plasticity dilemma. It derives the ART design from a thought experiment about category codes: top-down learned expectations realize the ART Matching Rule, a mismatch triggers a nonspecific arousal burst that resets the active category, and habituative gates and self-normalizing recurrent activity let a new category win the search. Vigilance gates the match threshold, and match tracking raises it to trigger a search. The chapter reviews neurophysiology, ARTMAP applications, and a 4/5 category fit by Distributed ARTMAP, then uses high or low vigilance to account for autism, medial temporal amnesia, schizophrenic hallucinations and Alzheimer's disease. It presents no new simulations. The learning-law forms and vigilance inequalities are printed; the constants are not.",
+  "named_models": ["ART", "ART 1", "ARTMAP", "Fuzzy ARTMAP", "Default ARTMAP", "Distributed ARTMAP", "ARTMAP Information Fusion", "Self-supervised ARTMAP", "Biased ART", "dARTEX", "SMART", "LAMINART", "nSTART", "iSTART", "cARTWORD", "LIST PARSE"],
+  "mechanisms": [
+    {"name": "ART Matching Rule", "what_it_does": "Top-down modulatory on-center off-surround: the expectation sensitizes the F1 cells it matches (two-against-one) and suppresses the rest (one-against-one). Stated in words only.", "page": 7},
+    {"name": "Instar and outstar learning", "what_it_does": "Bottom-up instar law trains traces to a category; top-down outstar law trains expectations from a sampling node.", "page": 16},
+    {"name": "Gated steepest descent", "what_it_does": "Trace change gated by a sampling signal; combines Hebbian and anti-Hebbian properties in one synapse.", "page": 17},
+    {"name": "Self-normalizing recurrent F2 network", "what_it_does": "Shunting on-center off-surround normalizes total activity so activity freed by inhibiting the active category is reallocated during search.", "page": 27},
+    {"name": "Habituative transmitter gates", "what_it_does": "Medium-term memory on category pathways; previously active cells rebound-inhibited, which triggers memory search.", "page": 26},
+    {"name": "Orienting system and nonspecific arousal", "what_it_does": "Mismatch disinhibits the orienting system, which fires a nonspecific arousal burst to all F2 cells and resets the active category.", "page": 24},
+    {"name": "Match and mismatch detectors (PN, N200)", "what_it_does": "Match event is top-down, conditionable and specific; mismatch event is bottom-up, unconditionable and nonspecific.", "page": 28},
+    {"name": "Recurrent double-opponent F2", "what_it_does": "Each category is an ON cell in an ON/OFF opponent pair; arousal inhibits active ON cells and disinhibits OFF cells.", "page": 33},
+    {"name": "Vigilance and match tracking", "what_it_does": "Vigilance is a gain on the orienting system's input from I; match tracking raises it just above the match after a predictive error. The update rule is given in words only.", "page": 36},
+    {"name": "Resonance and direct access", "what_it_does": "Resonance criterion rho|I| - |X*| <= 0 and reset criterion rho > |X*||I|^-1; resonance binds X* to the category.", "page": 37},
+    {"name": "LAMINART and SMART laminar feedback", "what_it_does": "Layer 6 to 4 folded feedback gated by habituative transmitters; a layer 5 spike burst gated through layer 6 resets layer 4.", "page": 47},
+    {"name": "Nucleus basalis ACh modulation", "what_it_does": "Acetylcholine lowers the afterhyperpolarization current of layer 5 cells and so raises vigilance.", "page": 53},
+    {"name": "Bipole grouping in layers 2/3", "what_it_does": "Long-range excitatory horizontal path with a disynaptic shunting, self-normalizing inhibitory network.", "page": 62},
+    {"name": "Up and Down states", "what_it_does": "Layer 6 and 4 recurrent inhibition with a transient layer 5 burst gives a brief Up state, then both populations are silenced in the Down state. Not modeled mathematically.", "page": 64}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["z_ij (LTM trace)", "x_j (F2 activity)", "X* (attended F1 pattern)", "I (input pattern)", "S_i (F1 signal)", "T_j (F2 input)", "f_i (sampling-signal gate)", "h_j (output signal)", "rho (vigilance)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": ["M (gating and decay rate)", "eps (learning rate of Fig. 5.17 law)", "quenching threshold of the sigmoid signal function", "shunting and signal-function constants", "vigilance update rule of match tracking (words only)", "arousal and reset dynamics constants", "ARTMAP map-field constants", "simulation learning rates", "initial weight values (qualitative only)", "number of training epochs for the 4/5 study", "Generalized Context Model sensitivity c", "Eq. (4) of Zaki et al. 2003"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Ehrenstein disk LGN model with V1-to-LGN feedback and boundary completion", "figure": "Figure 5.9", "shows": "Disk brighter than its surround; fill-in stage included. No parameter values or input sizes printed.", "inputs_printed": false},
+    {"name": "Gove, Grossberg and Mingolla 1995 V1-LGN variants", "figure": "Figure 5.6", "shows": "Results cited, not reproduced in the chapter; version II adds a pathway through interneurons.", "inputs_printed": null},
+    {"name": "Letter alphabet categorized by ART 1, unsupervised, without match tracking", "figure": "Figure 5.32", "shows": "Vigilance 0.5 gives 4 categories and vigilance 0.8 gives 9 categories from 20 letters.", "inputs_printed": true},
+    {"name": "Catastrophic forgetting with the ART Matching Rule off, sequence ABCAD", "figure": "Figures 5.35, 5.36", "shows": "With the rule off, oscillating superset recoding and forgetting; with the rule on, stable coding.", "inputs_printed": true},
+    {"name": "Distributed ARTMAP on the 4/5 category structure", "figure": "Figures 5.45, 5.46", "shows": "Recognition errors of 0.51 SSD for the self-supervised variant and 0.34 SSD for the post-training LTM noise variant; the text says both fit all 30 experiments.", "inputs_printed": true},
+    {"name": "SMART spiking simulation of gamma and beta under match and mismatch", "figure": "Figure 5.40", "shows": "Gamma when matched, theta and beta when mismatched, with corticothalamic feedback on and off.", "inputs_printed": false},
+    {"name": "nSTART macrocircuit", "figure": "Figure 5.37", "shows": "Diagram only; the chapter prints no simulation results.", "inputs_printed": null},
+    {"name": "Palma, Grossberg and Versace spiking networks", "figure": null, "shows": "ACh regulating the quenching threshold in recurrent shunting networks. Results cited, not reproduced.", "inputs_printed": null},
+    {"name": "Self-supervised ARTMAP (Amis and Carpenter 2010)", "figure": null, "shows": "Improved test accuracy after unlabeled experience. Results cited, not reproduced.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Ehrenstein disk appears brighter than its surround, with brightness buttons at line ends", "source_cited": "Kennedy 1979, 1988"},
+    {"finding": "LGN responses to line length and line ends in cats, and corticogeniculate feedback", "source_cited": "Murphy and Sillito 1987; Redies, Crook and Creutzfeldt 1986; Sillito et al. 1994; Murphy, Duckett and Sillito 1999"},
+    {"finding": "Attention as top-down modulatory priming, or biased competition", "source_cited": "Zeki and Shipp 1988; Desimone 1998; Kastner and Ungerleider 2001; Reynolds and Heeger 2009"},
+    {"finding": "Auditory and visual hallucinations, and perception of white noise", "source_cited": "Margo, Hemsley and Slade 1981; Gould 1949; Frith 1998"},
+    {"finding": "Oddball ERPs P120, N200 and P300, and Processing Negativity", "source_cited": "Banquet and Grossberg 1987; Naatanen 1982; Naatanen, Simpson and Loveless 1982; Sams et al. 1985"},
+    {"finding": "Medial temporal amnesia of H.M., with declarative memory lost and procedural memory intact", "source_cited": "Scoville and Milner 1957; Corkin 2002; Cohen 1984; Squire and Cohen 1984"},
+    {"finding": "Mismatch-induced beta and match-induced gamma in visual cortex, frontal eye fields and hippocampus", "source_cited": "Buffalo et al. 2011; Buschman and Miller 2009; Berke et al. 2008; Lundqvist et al. 2016, 2018; Bastos et al. 2018"},
+    {"finding": "Low vigilance accounts for medial temporal amnesia category learning data", "source_cited": "Knowlton and Squire 1993; Zaki et al. 2003"},
+    {"finding": "High tonic vigilance in autism, with hyperspecific categories", "source_cited": "Vladusich et al. 2010; Church et al. 2010; Grossberg and Seidman 2006"},
+    {"finding": "Cholinergic loss in the nucleus basalis and Up and Down state changes in Alzheimer's disease and slow wave sleep", "source_cited": "Volgushev et al. 2006; Ju, Lucey and Holtzman 2014; Janeczek et al. 2017"},
+    {"finding": "4/5 category structure learned with experimenter-imposed prototypes", "source_cited": "Smith and Minda 2000; Amis et al. 2009"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Expository chapter; the ART Matching Rule is verbal, with no equation for the top-down expectation or mismatch dynamics",
+      "Constants not printed: M, eps, shunting constants, signal-function and quenching-threshold values",
+      "Match-tracking update rule given in words only",
+      "Arousal and reset dynamics, and the ARTMAP map field, are schematic only",
+      "Numerical method and step size not printed on any of the 66 pages",
+      "SMART and LAMINART laminar circuits are verbal or figure-only",
+      "No reference list in the document"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Carpenter and Grossberg 1987a (ART 1 equations)",
+      "Carpenter et al. 1992 (fuzzy ARTMAP and match tracking)",
+      "Grossberg and Versace 2008 (SMART)",
+      "Raizada and Grossberg 2001 (LAMINART)",
+      "Bhatt, Carpenter and Grossberg 2007 (dARTEX, eq. A5)",
+      "Zaki et al. 2003 (GCM sensitivity and eq. 4)"
+    ]
+  },
+  "verdict_note": "The chapter prints learning-law forms and vigilance inequalities, but the sigmoid quenching threshold has no printed value (PDF 20 to 21) and the Fig. 5.19 arousal and reset dynamics are a schematic with no constants (PDF 24), so no reported simulation has every equation, constant and procedure printed, and the equations a rebuild needs are sent to the cited articles.",
+  "builds_on": [
+    {"work": "Grossberg 1967, 1968d", "relation": "uses"},
+    {"work": "Grossberg 1973", "relation": "cites-for-parameters"},
+    {"work": "Grossberg 1980", "relation": "extends"},
+    {"work": "Carpenter and Grossberg 1987a", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991; Carpenter et al. 1992", "relation": "uses"},
+    {"work": "Raizada and Grossberg 2001; Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Grossberg and Versace 2008", "relation": "uses"},
+    {"work": "Bhatt, Carpenter and Grossberg 2007", "relation": "uses"},
+    {"work": "Amis et al. 2009", "relation": "extends"},
+    {"work": "Franklin and Grossberg 2017", "relation": "uses"},
+    {"work": "Gove, Grossberg and Mingolla 1995", "relation": "uses"},
+    {"work": "Reynolds and Heeger 2009", "relation": "compares"},
+    {"work": "Mumford 1992; Rao and Ballard 1999", "relation": "compares"},
+    {"work": "Kohonen 1984", "relation": "compares"},
+    {"work": "Medin and Schaffer 1978; Smith and Minda 1998, 2000", "relation": "compares"},
+    {"work": "Zaki et al. 2003", "relation": "compares"},
+    {"work": "Lundqvist et al. 2016", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg 1987a (ART 1)",
+    "Carpenter et al. 1992 (fuzzy ARTMAP, match tracking)",
+    "Grossberg and Versace 2008 (SMART)",
+    "Raizada and Grossberg 2001 (LAMINART)",
+    "Bhatt, Carpenter and Grossberg 2007 (dARTEX eq. A5)",
+    "Zaki et al. 2003 (eq. 4)"
+  ],
+  "key_claims": [
+    {"claim": "One mechanism family, ART matching, search and vigilance control, explains category learning, attention, conscious recognition, memory consolidation and several disorders", "page": 1},
+    {"claim": "The ART Matching Rule operates in all brain systems that solve the stability-plasticity dilemma (stated as a claim, not an established result)", "page": 7},
+    {"claim": "Vigilance control lets ART learn concrete or abstract prototypes, and match tracking realizes a minimax rule locally on every trial", "page": 38},
+    {"claim": "Catastrophic forgetting in sequences such as ABCAD occurs without the top-down ART Matching Rule", "page": 43},
+    {"claim": "Feature-category resonance answers the symbol grounding problem, and all conscious states are resonant states", "page": 34},
+    {"claim": "Vigilance set too high (autism) or too low (medial temporal amnesia) accounts for those symptoms", "page": 54}
+  ],
+  "limits_stated": [
+    "Distributed ART is said to need further analysis (p. 25)",
+    "The design and analysis of grandmother cohorts is left as future work (pp. 40 to 41)",
+    "The effect of novelty on beta is not measured (p. 49)",
+    "The ACh release that controls vigilance is said to need measurement (p. 54)",
+    "The Up and Down simulation does not mathematically model how layer 5 cells generate bursts (pp. 64 to 65)",
+    "The vigilance disease account is one part of a larger symptom set (p. 54)",
+    "The proposed rise of baseline vigilance is untested (p. 53)",
+    "The sleep link in autism and schizophrenia needs research (pp. 65 to 66)",
+    "The 4/5 prototypes are experimenter-imposed, and independent evidence for them is missing (pp. 58 to 59)"
+  ],
+  "open_points": [
+    "No byline is printed; Grossberg is inferred from first-person self-citation",
+    "No publication year or venue is printed; the latest citations suggest after 2020",
+    "No equation labels are printed; the labels in the note are the page's own descriptions",
+    "Buschman and Miller year: 2009 in prose and the Figure 5.42 caption, 2007 in one parenthesis (p. 50)",
+    "Figure 5.46 x-axis labels B6 to B9 do not match the Figure 5.45 table labels B1 to B4; both are kept as printed",
+    "Segment 3 page log marks pp. 39, 40, 44 and 51 text-layer only, while its header says all pages were rendered; the note does not settle this",
+    "Segment 4 gives no render mode for ten pages",
+    "Integration method, step size and most constants are not printed anywhere in the chapter"
+  ],
+  "lamina": {
+    "kernel": "Shunting on-center off-surround normalization, contrast enhancement and the sigmoid signal function with quenching threshold are described; constants are not printed.",
+    "pathway": "Instar and outstar LTM laws, gated steepest descent, habituative transmitter gates and gated dipole fields bear directly on this.",
+    "layer": "LAMINART and SMART layer 6 to 4 feedback, layer 5 burst reset of layer 4, layer 2/3 bipole grouping and Up and Down states.",
+    "cartword": "cARTWORD is named only as explained elsewhere in the book; no content.",
+    "listparse": "LIST PARSE is named only as explained elsewhere in the book; no content.",
+    "kg14": "none",
+    "laminart": "LAMINART layer 6 to 4 gated feedback and Developmental LAMINART are cited, with the microcircuits of Figure 5.48.",
+    "lightness": "Ehrenstein brightness with V1-to-LGN feedback (Figures 5.5 to 5.9) bears on the front end; not the Hong and Grossberg solver.",
+    "fillingin": "Figure 5.9 has a fill-in stage and bipole grouping is named (Figure 5.47); no filling-in equations are given.",
+    "match": "ART search and reset: the matching rule, the orienting system, the resonance and reset inequalities, and match tracking.",
+    "learning": "Instar and outstar laws, the Figure 5.17 learning law, vigilance-controlled minimax learning and match tracking."
+  },
+  "note_quality": {
+    "verification_verdict": "Gate: passes after this pass (note's Merge repair section; the note records no separate verdict)",
+    "sections_flagged_uncertain": [
+      "Uncertain: authorship",
+      "Uncertain: year",
+      "Uncertain: venue",
+      "Uncertain: equation labels",
+      "Uncertain: Buschman and Miller year",
+      "Index quality: Figure 5.46 axis labels",
+      "Index quality: Figure 5.40 caption panel letters",
+      "Page views: text-layer pages 20, 21, 23, 25, 26, 27, 29, 30, 33, 34 and segment 4 pages with no render mode",
+      "Merge repair: segment 3 page-log mismatch"
+    ]
+  }
+}

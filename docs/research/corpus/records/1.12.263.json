@@ -1,0 +1,142 @@
+{
+  "tumbler": "1.12.263",
+  "title": "Self-organizing information fusion and hierarchical knowledge discovery: a new framework using ARTMAP neural networks",
+  "authors": ["Carpenter, G. A.", "Martens, S.", "Ogas, O. J."],
+  "year": 2005,
+  "venue": "Neural Networks, 18, 287-295",
+  "kind": "model-application",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "default-artmap",
+    "distributed-coding",
+    "winner-take-all",
+    "one-to-many-learning",
+    "per-pixel-cut",
+    "association-rules",
+    "label-equivalence",
+    "class-levels",
+    "knowledge-hierarchy",
+    "label-fusion",
+    "remote-sensing",
+    "output-refit"
+  ],
+  "summary": "Carpenter, Martens and Ogas apply default ARTMAP to fusing inconsistent labels from remote-sensing images. The network is trained on one-to-many input-label pairs. Each test pixel predicts a variable set of classes, cut at the largest drop in net signal. Association-rule steps with a confidence threshold c and an equivalence threshold e (both set a priori, e = 90%, c = 50%) turn the predicted sets into a class hierarchy with levels. On Monterey (0.5 m) the method recovers the correct rules and finds natural equivalent to vegetation. On Boston (15 m) it recovers the correct rules and levels but finds no equivalence at e = 90%. The paper is not a laminar circuit model. Its one pilot study is hypothetical and has no data.",
+  "named_models": ["default ARTMAP", "distributed ARTMAP", "Neural Fusion Module"],
+  "mechanisms": [
+    {"name": "ART matching rule", "what_it_does": "Relates bottom-up input to on-center/off-surround learned expectations; cited to Carpenter and Grossberg (1987), not restated", "page": 2},
+    {"name": "Code reset criterion", "what_it_does": "Resets the active node when |A and w_J| < rho*M, with vigilance rho >= rho-bar; rho-bar = 0 in all simulations", "page": 5},
+    {"name": "Complement coding and fast learning", "what_it_does": "Codes the M-dimensional input as 2M dimensions; bottom-up and top-down weights are equal (w_ij = w_ji)", "page": 5},
+    {"name": "Winner-take-all training and distributed test coding", "what_it_does": "Training activates a single coding node (y_J = 1); testing uses the distributed code y", "page": 5},
+    {"name": "Output-weight commitment", "what_it_does": "A newly committed coding node gets W_jk = 1 for the current input's class", "page": 4},
+    {"name": "One-to-many label training with cap", "what_it_does": "A pixel is paired with each of its output labels, presented in random order; a class stops receiving pixels at 250", "page": 4},
+    {"name": "Least-squares output refit", "what_it_does": "After training, the output weights W_jk are refit by batch least squares (pinv) to minimise squared error between predicted and actual outputs", "page": 5},
+    {"name": "Per-pixel cut", "what_it_does": "Ranks classes by net signal sigma_k and predicts all classes up to the largest drop between successive ranks", "page": 5},
+    {"name": "Association-rule confidence", "what_it_does": "Confidence C = #(x and y)/#(x) over test pixels; rules kept at C >= c", "page": 6},
+    {"name": "Equivalence", "what_it_does": "x is equivalent to y when #(x and y)/#(y) >= e; pairs that include x are then removed from the list where #(x) <= #(y)", "page": 6},
+    {"name": "No-extinction exception", "what_it_does": "If every rule for a class falls below c, keeps the rule or rules with the largest #(x and y)", "page": 7},
+    {"name": "Level assignment", "what_it_does": "Top level is classes appearing only as consequents; levels are peeled off iteratively, removing rules whose antecedent is placed", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["W_jk", "sigma_k", "C", "A", "w_J", "y"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 5,
+    "not_printed": ["fast-learning rate"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Monterey class-rule graph (four-strip cross-validation, 12 combinations, cap 250)",
+      "figure": "Fig. 3, p. 7",
+      "shows": "All correct rules, each at confidence of at least 67%; the next lower rule (grass implies tree) at 42%; natural equivalent to vegetation for e between 83 and 95%; marginal rules and equivalences in the caption",
+      "inputs_printed": true
+    },
+    {
+      "name": "Boston class-rule graph (same protocol, 41-dimensional inputs)",
+      "figure": "Fig. 4, p. 8",
+      "shows": "All correct rules and levels; no equivalence at e = 90%; three marginal equivalences (park/open space 86% and 85%, residential/built-up 82% and 78%, water/natural 99% and natural/water 68%); eight marginal rules",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Not a laminar or neural dynamics model: the contribution is a rule-extraction procedure over ARTMAP predictions",
+      "ARTMAP choice and learning equations are not printed",
+      "The fast-learning rate is not printed",
+      "The per-pixel cut gives no rule for ties at the largest signal drop (p. 5)",
+      "The 20-dimensional and 41-dimensional input preprocessors are defined outside the text"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Choice and learning equations and the fast-learning rate, from the cited ARTMAP papers (Carpenter 2003; Carpenter, Grossberg and Reynolds 1991)",
+      "Input feature definitions, from the Lincoln Lab preprocessor (Ross et al. 2000) and the Neural Fusion Module (Fay et al. 2003; Waxman et al. 2002)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter (2003)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Milenova and Noeske (1998)", "relation": "uses"},
+    {"work": "Moody and Darken (1989)", "relation": "compares"},
+    {"work": "Parsons and Carpenter (2003)", "relation": "uses"},
+    {"work": "Ross et al. (2000)", "relation": "uses"},
+    {"work": "Fay et al. (2003)", "relation": "uses"},
+    {"work": "Waxman et al. (2002)", "relation": "uses"},
+    {"work": "Carpenter, Martens and Ogas (2004)", "relation": "extends"},
+    {"work": "Agrawal, Imielinski and Swami (1993)", "relation": "compares"},
+    {"work": "Agrawal and Srikant (1994)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter (2003), for the default ARTMAP choice and learning equations and the fast-learning rate",
+    "Carpenter, Grossberg and Reynolds (1991), for ARTMAP learning laws",
+    "Carpenter and Grossberg (1987), for the ART matching rule"
+  ],
+  "key_claims": [
+    {"claim": "The ARTMAP fusion system resolves apparent label contradictions into a consistent class hierarchy without any labeled relations in training", "page": "7-8"},
+    {"claim": "The hierarchy and its confidence values come from the distributed test predictions alone", "page": null},
+    {"claim": "The result holds across pixel resolutions (0.5 m Monterey, 15 m Boston), and the minimum-confidence parameter is not sensitive over wide ranges (c 42 to 67% for Monterey, 38 to 82% for Boston)", "page": "7-8"},
+    {"claim": "The correct class hierarchy may be image-specific and cannot necessarily be defined by an analyst without ad hoc knowledge of the location", "page": null},
+    {"claim": "In Monterey natural is equivalent to vegetation; in Boston natural includes water and open space, and the two are not equivalent", "page": "7-8"}
+  ],
+  "limits_stated": [
+    "Global N or G selection succeeds when most items share a common number of correct output classes; the per-pixel cut does not assume this",
+    "Boston urban ground truth labels are necessarily coarser, since its TM bands are 30 m (60 m thermal, 15 m panchromatic) against the 0.5 m Monterey image",
+    "The rule algorithm has no free parameter needing validation in these runs",
+    "The no-extinction clause can keep low-confidence rules that may be spurious; the user is expected to read the confidence values",
+    "The protocol uses one voter",
+    "The text does not evaluate pilot studies outside imagery",
+    "The pinv second-stage refit is said to be akin to a radial basis function second stage, without comparison"
+  ],
+  "open_points": [
+    "Whether the protease-inhibitor pilot (Sec. 6, p. 8) has any printed data; none is printed and it is described only as hypothetical",
+    "The Step 1, Step 2 and Step 5 class-count tables are printed with closing ellipses, so no full count list is given",
+    "The fast-learning rate and the ARTMAP choice and learning equations are not printed",
+    "The Audit B doubt: the Equation reconciliation section counts 16 second-transcription rows, while the gate's facts count 24; the note's 17 rows were not changed and the count was left for someone to check"
+  ],
+  "lamina": {
+    "kernel": "none; the paper uses no shunting rate or signal function, and sigma_k is a net output signal, not a shunting term",
+    "pathway": "none for habituative gates and rate gates; the W_jk = 1 commitment and least-squares output refit are learning steps of another kind, and instar/outstar are not in the text",
+    "layer": "none",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "Bears on ART search and reset: the reset criterion |A and w_J| < rho*M with rho-bar = 0 is printed on p. 5",
+    "learning": "Bears on training protocol only: one-to-many pairs, the 250-pixel label cap and the commitment rule; no learning law is printed"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Audit B: Equation or value doubts"]
+  },
+  "verdict_note": "The network the paper is about, default ARTMAP, has its choice and learning equations and fast-learning rate left to Carpenter (2003) and Carpenter, Grossberg and Reynolds (1991) (pp. 2 and 5; the fast-learning rate is printed on no page), so the model cannot be built from this paper, though the rule-layer formulas on pp. 6 to 7 are printed."
+}

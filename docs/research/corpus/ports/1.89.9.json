@@ -1,0 +1,55 @@
+{
+  "tumbler": "1.89.9",
+  "headline": "The headline computed result is the head-by-head analysis of pretrained bert-base-cased: each head is sorted into one of four metastable-state classes by the median k of the minimal number of softmax entries reaching 0.90 mass (Fig. A.3, PDF p. 74; described in the text on PDF p. 8 and in A.5.1.1 on PDF p. 73). The paper's main claims (storage, convergence, retrieval bounds) rest on theorems, not on a simulation; the BERT analysis is the one computed result on the transformer side.",
+  "headline_page": "PDF p. 8; PDF p. 73 (A.5.1.1); Fig. A.3 at PDF p. 74",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 8,
+  "equations_complete": true,
+  "state_variables": 1,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 3,
+  "quantitative_target": true,
+  "one_line": "Modern continuous-state Hopfield network whose update equals transformer attention; the headline run sorts pretrained BERT heads into four metastable-state classes by median k at 0.90 softmax mass. The run's inputs (sequences, count, N) and the bert-base-cased weights are not in the paper or the collection.",
+  "items": [
+    {
+      "item": "Sequence length N of the analysed bert-base-cased model (sets the class thresholds N/2, N/8, N/32 on the median k)",
+      "class": "constant",
+      "page": "PDF pp. 8, 73, 74",
+      "status": "no_source",
+      "source": "",
+      "where": "n/a; the pages give N only as a symbol. The value 128 on PDF p. 73 belongs to the BERT-small training setup, not to the analysed bert-base-cased model"
+    },
+    {
+      "item": "Input token sequences over which the per-head k is computed (content and number)",
+      "class": "input",
+      "page": "PDF pp. 8, 73",
+      "status": "no_source",
+      "source": "",
+      "where": "n/a; the text says only 'across sequences' and names no corpus for the analysis"
+    },
+    {
+      "item": "Pretrained bert-base-cased weights (Hugging Face code base; Wolf et al. 2019; BERT model of Devlin et al. 2019)",
+      "class": "input",
+      "page": "PDF pp. 8, 73",
+      "status": "named_source_not_held",
+      "source": "Wolf et al. 2019 (Hugging Face); Devlin et al. 2019 (BERT); neither is in the collection (no matching entry in titles.tsv or aliases.tsv; the only hits on the name strings are unrelated entries such as Gilbert and Maass)",
+      "where": "n/a (not held)"
+    },
+    {
+      "item": "Unit over which the k distribution is formed (per query row of the attention matrix or per whole sequence), the number of samples, and the rule for the per-head median k-bar",
+      "class": "numerical-procedure",
+      "page": "PDF pp. 8, 74",
+      "status": "no_source",
+      "source": "",
+      "where": "n/a; the text says 'across sequences' and the caption says 'distribution', but the unit, the number of samples and how they are drawn are not printed. The median values themselves are printed in each panel of Fig. A.3"
+    }
+  ]
+}

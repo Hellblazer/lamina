@@ -1,0 +1,301 @@
+{
+ "tumbler": "1.12.330",
+ "title": "Real-time learning of predictive recognition categories that chunk sequences of items stored in working memory",
+ "authors": [
+  "Sohrob Kazerounian",
+  "Stephen Grossberg"
+ ],
+ "year": 2014,
+ "venue": "Frontiers in Psychology 5:1053 (Language Sciences section)",
+ "kind": "model",
+ "family": [
+  "learning-laws",
+  "list-chunking-masking-field",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "masking-field",
+  "list-chunks",
+  "item-and-order",
+  "store-2",
+  "habituative-gate",
+  "instar-learning",
+  "art-reset",
+  "asymmetric-inhibition",
+  "magical-number-seven",
+  "word-length-effect"
+ ],
+ "verdict_note": "Equation (6) on page 10 prints the constants E, F, L and H with no values, and no page states the integration method or step size, so every simulation that runs the Masking Field needs constants chosen from outside the paper.",
+ "summary": "The paper adds a real-time learning rule to a Masking Field that chunks sequences held in an Item-and-Order working memory (STORE 2). The adaptive filter from working memory to the Masking Field learns unsupervised, with balanced noisy initial weights and slow learning, or supervised, with an ART-style reset on mismatch. Selectivity without learning holds for four to nine items (64 to 3609 chunks) with no parameter change. Strict unsupervised learning gives every sequence its own chunk; a weaker condition gives 59 to 66 percent. Supervised reset makes all possible sequences learnable. The paper argues that the same design gives the magical numbers four and seven, and it disputes TRACE, MERGE and TISK. It reports no quantitative fit to data.",
+ "named_models": [
+  "Masking Field",
+  "STORE 2",
+  "Item-and-Order working memory",
+  "ART",
+  "ARTWORD",
+  "cARTWORD",
+  "LIST PARSE",
+  "lisTELOS",
+  "TRACE",
+  "MERGE",
+  "TISK"
+ ],
+ "mechanisms": [
+  {
+   "name": "STORE 2 Item-and-Order working memory",
+   "what_it_does": "Stores a sequence as a primacy gradient of activity through layer 1 cells x_i driven by unit pulses, with layer 2 tracking y_i when inputs are off.",
+   "page": 9
+  },
+  {
+   "name": "Masking Field list chunk cells",
+   "what_it_does": "One cell per ordered subsequence of up to four items; bottom-up adaptive input, self-excitation through f, shunted by (1 - c_j), and off-surround inhibition from all chunks.",
+   "page": 10
+  },
+  {
+   "name": "Asymmetric inhibition with conserved synaptic sites",
+   "what_it_does": "Inhibition from chunk k onto chunk j is weighted by g(c_k), by item counts, and by shared items, and is divided by a normalising sum fixing total inhibition per cell at 1.",
+   "page": 10
+  },
+  {
+   "name": "Habituative gate",
+   "what_it_does": "Z_i recovers at rate epsilon and decreases with the signal x_i, linearly and quadratically.",
+   "page": 10
+  },
+  {
+   "name": "Balanced initial weights",
+   "what_it_does": "Initial adaptive weights are a mix of uniform 1/|J| and random noise r_ij, with a fluctuation coefficient p_|J| set so the coefficient of variation is independent of |J|.",
+   "page": 10
+  },
+  {
+   "name": "Sigmoid signal functions",
+   "what_it_does": "Excitatory f(w) and inhibitory g(w) are sigmoids with half-maxima at f0 and g0.",
+   "page": 11
+  },
+  {
+   "name": "Competitive instar learning of adaptive weights",
+   "what_it_does": "W_ij is attracted to x_i over the sum of x_k, gated by f(c_j), so only active cells learn.",
+   "page": 12
+  },
+  {
+   "name": "Supervised ART-style reset",
+   "what_it_does": "Switches off a cell that has committed to another sequence and is selected for this one; a algorithmic stand-in for dynamic ART reset.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 13,
+  "state_variables": [
+   "x_i",
+   "y_i",
+   "c_j",
+   "Z_i",
+   "W_ij"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 17,
+  "not_printed": [
+   "E",
+   "F",
+   "L",
+   "H",
+   "integration method",
+   "step size"
+  ],
+  "table_page": 9
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Selectivity without learning",
+   "figure": "Figures 6-8",
+   "shows": "For the inputs 1, 1-2, 1-2-3 and 1-2-3-4, the correct-length chunk wins for 4, 5, 6, 7, 8 and 9 items (64 to 3609 chunks), with no parameter change, also with one or two redundant cells per sequence.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Unsupervised learning",
+   "figure": "Figures 9-12",
+   "shows": "Five items, 205 sequences cycled at learning rate 0.001. The strict condition learns every sequence to its own chunk; the weaker condition learns 59 to 66 percent. Weights converge to the ground truth.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Supervised learning",
+   "figure": "Figures 13-14",
+   "shows": "Resets of 7, 3, 1, 1, 1 on the first five presentations of 4-3-2-1 and none from the sixth; weights converge faster than in the unsupervised case.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Transient memory span of about four items and immediate span of about seven (magical numbers four and seven)",
+   "source_cited": "Cowan 2001; Miller 1956"
+  },
+  {
+   "finding": "Word length effect in word superiority",
+   "source_cited": "Samuel et al. 1982, 1983"
+  },
+  {
+   "finding": "Serial recall latency data favouring Item-and-Order over rank",
+   "source_cited": "Farrell and Lewandowsky 2004"
+  },
+  {
+   "finding": "Monkey prefrontal recordings during sequential copying of shapes, simulated by LIST PARSE",
+   "source_cited": "Averbeck et al. 2002, 2003a,b; Grossberg and Pearson 2008"
+  },
+  {
+   "finding": "Phonemic restoration",
+   "source_cited": "Warren 1970; Warren and Sherman 1974"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Constants E, F, L and H in equation 6 have no printed values",
+   "Integration method and step size are not stated",
+   "Input gain conflict: 0.01 in equation 2, 0.1 in the text on page 10",
+   "p_|J| is undefined at J = 1 as printed; handling of single items is not stated"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A choice of integrator and step size",
+   "Values for E, F, L and H, which a port would have to calibrate against Figures 6 to 14; the paper does not state those figures as fitting criteria",
+   "A resolution of the input gain conflict"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1978a, b",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski et al. 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg 1986, 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987, 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pearson 2008",
+   "relation": "uses"
+  },
+  {
+   "work": "Silver et al. 2011",
+   "relation": "compares"
+  },
+  {
+   "work": "Grossberg and Kazerounian 2011",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Myers 2000",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1968, 1972",
+   "relation": "uses"
+  },
+  {
+   "work": "Page and Norris 1998",
+   "relation": "compares"
+  },
+  {
+   "work": "Houghton 1990",
+   "relation": "compares"
+  },
+  {
+   "work": "Boardman and Bullock 1991",
+   "relation": "compares"
+  },
+  {
+   "work": "Farrell and Lewandowsky 2004",
+   "relation": "compares"
+  },
+  {
+   "work": "McClelland and Elman 1986",
+   "relation": "compares"
+  },
+  {
+   "work": "Norris et al. 2000",
+   "relation": "compares"
+  },
+  {
+   "work": "Hannagan et al. 2013",
+   "relation": "corrects"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The Masking Field, with asymmetric inhibition, habituative gates and instar learning, learns all sequences up to length four in real time, unsupervised or supervised.",
+   "page": 1
+  },
+  {
+   "claim": "The selectivity of the Masking Field holds without parameter change for four to nine items (64 to 3609 chunks).",
+   "page": 13
+  },
+  {
+   "claim": "Strict unsupervised learning gives every sequence its own chunk; a weaker condition learns 59 to 66 percent.",
+   "page": 16
+  },
+  {
+   "claim": "Supervised reset makes all possible sequences learnable, and removes the need for balanced initial weights and sparse coding.",
+   "page": 12
+  },
+  {
+   "claim": "The same self-similar design gives the magical numbers four and seven: the transient span from bottom-up inputs and the immediate span from ART top-down read-out.",
+   "page": 1
+  },
+  {
+   "claim": "The paper argues against TRACE, MERGE and TISK as models of speech sequences.",
+   "page": 24
+  }
+ ],
+ "limits_stated": [
+  "Learning on a fully connected Masking Field is costly; the sparse-coding route was not fully run because simulations would take weeks (Section 5.2).",
+  "The Masking Field's recurrent connections are not yet learned from the developmental process; cARTWORD integration with real speech is future work (Section 9).",
+  "Simulated inputs are unit pulses to item cells, not acoustic input (Section 6.1.1).",
+  "The reported learning results use repeated presentation; randomized presentation was also learnable (page 9)."
+ ],
+ "open_points": [
+  "Constants E, F, L and H in equation 6 are not printed on pages 10 or 11, or elsewhere in the text.",
+  "No integrator is named and no step size or dt is given.",
+  "The Figure 11 caption trial counts (77, 144, 221, 298, 442) do not match the stated 205-sequence cycle at trials 32,000, 48,000, 54,000 and 90,000.",
+  "Equation 11 leaves the state 0 <= c_j <= 0.2 with c_j^M = J uncovered, so R_j is not a total function as printed.",
+  "The value of J in equation 8 for single items is undefined; the paper does not say how J = 1 is handled.",
+  "Whether the feedback sum over K includes J is not settled by the prose; the printed sum has no exclusion.",
+  "Figure 14 pairs imply 210 trials per repetition against 205 sequences; the ordering is not given.",
+  "The weak-condition figure of 59 percent of 205 is 121, not the 122 printed (minor).",
+  "Figures 6 to 14 are read from the page, but the plotted values are not digitised, so agreement with the text beyond the quoted counts is not measured.",
+  "The paper calls the constants selected, with no fitting procedure, and says no data are fitted."
+ ],
+ "lamina": {
+  "kernel": "Equation 2 is a shunted off-surround of the form x_i x in the layer 1 STORE 2 rate, the same shunting structure as the kernel.",
+  "pathway": "Equation 7 (habituative gate Z_i), the feedback and inhibitory terms of equation 6, and the instar law of equations 12 and 13 are pathway terms.",
+  "listparse": "Figure 4B reprints a LIST PARSE motor-plan simulation for 3-, 4- and 5-item sequences; the paper compares to it and does not change it.",
+  "cartword": "Section 8.11 and Figure 15B reprint the cARTWORD laminar diagram; the paper names real-speech integration as future work.",
+  "match": "Equation 11 is an ART-style reset that switches off a committed cell when selected for another sequence, used in supervised learning.",
+  "learning": "Equations 12 and 13 are the competitive instar learning law for the adaptive filter, gated by f(c_j)."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equation or value doubts (Audit B)"
+  ]
+ }
+}

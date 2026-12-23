@@ -1,0 +1,118 @@
+{
+  "tumbler": "1.12.269",
+  "title": "TopoART: A Topology Learning Hierarchical ART Network",
+  "authors": ["Marko Tscherepanow"],
+  "year": 2010,
+  "venue": "ICANN 2010, Part III, LNCS 6354, pp. 157-167 (Diamantaras, Duch, Iliadis, eds.; Springer)",
+  "kind": "model",
+  "family": ["art-unsupervised"],
+  "tags": ["topoart", "fuzzy-art", "complement-coding", "topology-learning", "permanent-nodes", "counter-removal", "second-best-update", "two-vigilance-levels", "soinn", "connected-components", "jaccard", "facial-images"],
+  "summary": "Tscherepanow (2010) presents TopoART, an unsupervised clustering network in the ART family. Two Fuzzy ART-like components, TopoART a and TopoART b, share complement-coded input. Neurons carry counters, and those below a threshold are removed every tau cycles, so new neurons stay candidates until they become permanent. Edges join the best and second-best neurons, and clusters are connected components of permanent nodes. TopoART b runs at a higher vigilance on inputs that TopoART a has learnt with a permanent node. On a SOINN artificial data set, TopoART a gives two clusters and TopoART b gives five. Representations stay stable across three input phases. On 1783 facial images, the lighting-optimised maxima are Jaccard 0.779 (level a) and 0.671 (level b).",
+  "named_models": ["TopoART", "Fuzzy ART", "SOINN"],
+  "mechanisms": [
+    {"name": "Complement coding", "what_it_does": "Maps the input in [0,1]^d to a 2d-vector of the input and its complement (eq. 2).", "page": 3},
+    {"name": "Choice function", "what_it_does": "Ranks F2 neurons by city-block norm of min(x, w_i) over alpha plus the norm of w_i (eq. 3, alpha = 0.001).", "page": 3},
+    {"name": "Match and reset", "what_it_does": "A neuron resonates when the city-block norm of min(x, w_bm) over the norm of x is at least rho (eq. 4).", "page": 4},
+    {"name": "Best-matching update", "what_it_does": "Moves the resonating neuron toward min(x, w_bm) at rate beta (eq. 5); with beta_bm = 1 this is fast learning (eq. 9).", "page": 4},
+    {"name": "Category size bound", "what_it_does": "Category size S_i is the sum of |(1 - w_{i,d+j}) - w_{i,j}|; the maximum is d(1 - rho) (eqs. 7 and 8).", "page": 4},
+    {"name": "Counter and permanent nodes", "what_it_does": "Each neuron counts the samples it has learnt. Neurons below phi at the removal sweep are deleted every tau learning cycles; neurons that reach phi are permanent and never deleted.", "page": 4},
+    {"name": "Second-best partial learning", "what_it_does": "The second-best neuron sbm is updated at rate beta_sbm < 1 (eq. 10).", "page": 5},
+    {"name": "Edges between bm and sbm", "what_it_does": "An edge joins the best and second-best neurons. Edges carry no age and are deleted only when one of their neurons is deleted.", "page": 5},
+    {"name": "Second vigilance level", "what_it_does": "TopoART b receives an input only when TopoART a has resonated with a permanent best-matching neuron; its vigilance is rho_b = (rho_a + 1)/2 (eq. 11).", "page": 6},
+    {"name": "Connected-component labelling", "what_it_does": "Labels connected components of permanent nodes to form clusters; only permanent nodes enter y(t) and c(t).", "page": 6}
+  ],
+  "equations": {
+    "numbered_count": 12,
+    "state_variables": ["x(t)", "x^F1(t)", "w_i", "z_i^F2(t)", "y_i(t)", "S_i(t)", "n_i^a", "n_i^b", "c(t)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 17,
+    "not_printed": ["d for the artificial data", "tau for the facial-data run", "number of passes over the data", "random seed", "sample order within a phase"],
+    "table_page": "7, 8, 9"
+  },
+  "integration": {
+    "method": null,
+    "step": "One input vector x(t) per learning step, on-line.",
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "SOINN on the stationary artificial data", "figure": "Fig. 2 (p. 6)", "shows": "Layer 1 gives two clusters; layer 2 refines them to five with less noise. Parameters chosen to be comparable to SOINN [12].", "inputs_printed": true},
+    {"name": "Fuzzy ART on the scaled artificial data", "figure": "Fig. 3a (p. 7)", "shows": "With rho = 0.92 and beta = 1, categories cover almost the whole input space because there is no noise filter.", "inputs_printed": true},
+    {"name": "TopoART on the artificial data", "figure": "Fig. 3b and 3c (p. 7)", "shows": "TopoART a (beta_sbm 0.6, rho_a 0.92, tau 100, phi 5) gives two clusters; TopoART b (rho_b 0.96) gives five clusters matching the five components.", "inputs_printed": true},
+    {"name": "TopoART on the non-stationary data", "figure": "Fig. 4 (p. 8)", "shows": "Phases A+E3, B+E2, C+D+E1 with phi 6. Created representations stay stable. E1, E2 and E3 separate in TopoART b and join in TopoART a.", "inputs_printed": true},
+    {"name": "TopoART on facial images", "figure": "Fig. 5 (pp. 9-10)", "shows": "Jaccard J and Rand R against subject and lighting partitions over rho_a from 0.75 to 1, using normalised activation (12). Lighting-optimised maxima J_a 0.779 and J_b 0.671 (p. 10).", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Counter update rule: the text does not say whether the second-best neuron's counter increases, or whether a counter rises when a sample reaches TopoART b only.",
+      "Second-best search scope: the text does not say whether sbm may be a node candidate or only a permanent node.",
+      "Initial weight of a new neuron: the text says the new neuron represents x(t) but does not state the weight.",
+      "Removal sweep timing: tau counts learning cycles, but whether the count is per level and where the sweep sits relative to learning is not printed.",
+      "Whether cluster labels are recomputed each step.",
+      "Tie-breaking when two activations are equal.",
+      "The choices for the items above would have to be guessed and recorded in the port."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fuzzy ART (Carpenter, Grossberg, Rosen 1991) for the base category rule and fast learning.",
+      "SOINN (Furao and Hasegawa 2006) for the artificial data set and the SOINN constants used in the comparison.",
+      "ESOINN (Furao, Ogura, Hasegawa 2007) for the labelling of connected components, cited with SOINN."
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Rosen 1991", "relation": "extends"},
+    {"work": "Furao and Hasegawa 2006", "relation": "uses"},
+    {"work": "Furao, Ogura, Hasegawa 2007", "relation": "uses"},
+    {"work": "Grossberg 1987", "relation": "uses"},
+    {"work": "Tscherepanow, Hillebrand, Hegel, Wrede, Kummert 2009", "relation": "uses"},
+    {"work": "Xu and Wunsch 2009", "relation": "uses"},
+    {"work": "Tscherepanow 2008 (PhD thesis)", "relation": "uses"},
+    {"work": "MacQueen 1967", "relation": "compares"},
+    {"work": "Linde, Buzo, Gray 1980", "relation": "compares"},
+    {"work": "Kohonen 1982", "relation": "compares"},
+    {"work": "Fritzke 1994", "relation": "compares"},
+    {"work": "Anagnostopoulos and Georgiopoulos 2000, 2001", "relation": "compares"},
+    {"work": "Furao, Ogura, Hasegawa 2007 (ESOINN)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Furao and Hasegawa 2006 (SOINN): alpha1, alpha2, alpha3, beta and gamma adopted from it (p. 7); these are SOINN constants, not the TopoART alpha"],
+  "key_claims": [
+    {"claim": "TopoART combines stable on-line learning with topology learning, so clusters of arbitrary shape form from connected categories.", "page": 1},
+    {"claim": "The filter on node candidates reduces sensitivity to noise.", "page": 1},
+    {"claim": "Two levels of detail are learnt in parallel, which SOINN does not do.", "page": 1},
+    {"claim": "TopoART needs four parameters where SOINN needs eight per layer.", "page": 1},
+    {"claim": "Already created representations remain stable when the input distribution changes.", "page": 8}
+  ],
+  "limits_stated": [
+    "Parameters must be chosen with prior knowledge of the input distribution, which the paper calls very difficult in on-line learning.",
+    "The facial-data parameters were chosen to maximise agreement with the subject labels, so the lighting partition is not optimal, and the authors say so."
+  ],
+  "open_points": [
+    "Counter increment for the second-best neuron and the initial weight of a new neuron are not stated.",
+    "Removal timing relative to learning, and whether tau is per level, are not printed.",
+    "d for the artificial data is not printed; the text does not say whether the data are two-dimensional.",
+    "tau for the facial-data run is not printed; page 9 says only that it was adopted from earlier experiments.",
+    "Whether the facial images were presented once or several times, and the sample order, are not printed.",
+    "Whether the facial-data parameters are a single setting or a sweep, and whether the J and R values are single runs or averages, are not printed.",
+    "The school classification (ART family, carpenter-art) is the note's judgment, not the paper's own statement."
+  ],
+  "lamina": [
+    "kernel: none; the paper prints no shunting rate or signal function.",
+    "pathway: eqs. 5, 9 and 10 are fast and partial update laws for the best and second-best neurons; the paper does not relate them to instar or outstar learning.",
+    "layer: none; no layers 6, 4 or 2/3 appear.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: eqs. 3 and 4 are the ART choice and vigilance match with reset; eq. 11 gives a second vigilance level, which bears directly on ART search and reset.",
+    "learning: counter-based removal of node candidates and permanent nodes over tau learning cycles bears on how a learned set is retained; no learning-law records are involved."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. The note has Audit A, Audit B, and two Codex reconciliation passes, and the corrections from them are applied in this record.",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Parameters (d, facial tau, numerical method, samples)", "Simulations 5 (facial-data runs)", "Index quality (extraction damage in the indexed text)"]
+  },
+  "verdict_note": "Equations (1) to (12) are printed (pp. 3 to 6 and 9), so kind stays model; the verdict stays partly because the counter rule, the new-neuron weight and the removal timing are not printed (pp. 4 to 6), and d for the artificial data is not printed on any page, so no simulation has every input and procedure printed."
+}

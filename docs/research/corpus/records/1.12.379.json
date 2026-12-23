@@ -1,0 +1,526 @@
+{
+ "tumbler": "1.12.379",
+ "verdict_note": "No model equation is printed on pp. 1 to 50 (the note's Equations section, every page viewed), so the not-a-model condition holds; the only printed expressions, the products f(x1)z1 and f(x2)z2 on p. 15 and B minus A in Figure 10 on p. 25, are caption-level fragments, not model equations.",
+ "title": "Desirability, availability, credit assignment, category learning, and attention: Cognitive-emotional and working memory dynamics of orbitofrontal, ventrolateral, and dorsolateral prefrontal cortices",
+ "authors": [
+  "Grossberg, S."
+ ],
+ "year": 2018,
+ "venue": "Brain and Neuroscience Advances, volume 2, pages 1-50",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "reinforcement-cogem",
+  "sequence-working-memory"
+ ],
+ "tags": [
+  "cogem",
+  "motivator",
+  "now-print",
+  "part",
+  "read-circuit",
+  "item-and-order",
+  "list-parse",
+  "masking-field",
+  "item-order-rank",
+  "listelos",
+  "laminart",
+  "surface-shroud"
+ ],
+ "summary": "Grossberg (2018) is a theory article that assembles one architecture, predictive ART (pART), for orbitofrontal, ventrolateral and dorsolateral prefrontal cortex and the regions connected to them. Its account has two parts: cognitive-emotional dynamics that give desirability and reward-amplified availability, and working memory dynamics for list chunks, sequences, numerical and spatial order, and feature-based attention. The method is minimal anatomy: a mechanism is added only where a fixed body of data needs it. The paper prints no numbered equations and no parameter values, and it reports no new simulation of its own. Its simulations are cited from earlier models or shown as schematics. It claims that many of its mechanisms anticipated recent prefrontal findings and lists testable predictions.",
+ "named_models": [
+  "predictive ART (pART)",
+  "CogEM",
+  "nSTART",
+  "MOTIVATOR",
+  "Reward Expectation Filter",
+  "READ circuit",
+  "Item-and-Order working memory",
+  "Masking Fields",
+  "LIST PARSE",
+  "Item-Order-Rank working memory",
+  "SpaN",
+  "lisTELOS",
+  "TELOS",
+  "ARTSCENE Search",
+  "ARTSCENE",
+  "ARTSCAN Search",
+  "LAMINART",
+  "FACADE",
+  "Adaptive Resonance Theory (ART)"
+ ],
+ "mechanisms": [
+  {
+   "name": "CogEM cognitive-emotional resonance",
+   "what_it_does": "Object category, value category and object-value category stages in a feedback loop; conditioned reinforcer learning and incentive motivational learning between them",
+   "page": "5-6"
+  },
+  {
+   "name": "Reward expectation filter and Now Print signal",
+   "what_it_does": "Emits dopamine burst and dip signals from striosomes, ventral striatum and PPTN, with adaptive timing from metabotropic glutamate dynamics",
+   "page": "9-11"
+  },
+  {
+   "name": "Polyvalent constraint",
+   "what_it_does": "An object-value category fires most strongly when it receives both object and value input",
+   "page": "7"
+  },
+  {
+   "name": "ART search with orienting reset",
+   "what_it_does": "Bottom-up input, top-down match, mismatch with nonspecific arousal from the orienting system and reset of F2, then search for a better-matching category",
+   "page": "13"
+  },
+  {
+   "name": "Gated dipole with antagonistic rebound",
+   "what_it_does": "Opponent ON and OFF channels with habituative transmitters; rebound follows an input offset or the omission of an expected input",
+   "page": "14-15"
+  },
+  {
+   "name": "READ circuit",
+   "what_it_does": "Recurrent gated dipole with feedback and adaptive weights, giving stable motivation and secondary conditioning",
+   "page": "15-17"
+  },
+  {
+   "name": "Item-and-Order working memory",
+   "what_it_does": "Recurrent shunting on-center off-surround network that stores a primacy gradient, with a rehearsal wave and self-inhibition",
+   "page": "22"
+  },
+  {
+   "name": "Masking Field list chunking",
+   "what_it_does": "Self-similar growth and asymmetric inhibition learn list chunks of variable length",
+   "page": "21, 33-34"
+  },
+  {
+   "name": "LIST PARSE",
+   "what_it_does": "Maps cognitive working memory to VLPFC layers 4 to 6, list chunks to layers 2/3 and motor working memory to DLPFC, under gain-control signals F, V and G",
+   "page": "25"
+  },
+  {
+   "name": "Item-Order-Rank working memory",
+   "what_it_does": "Lets one item occupy several slots of a numerical hypercolumn supplied by parietal cortex",
+   "page": "29-30"
+  },
+  {
+   "name": "lisTELOS",
+   "what_it_does": "Spatial Item-Order-Rank working memory in DLPFC coupled to the saccade system through three basal ganglia gating loops",
+   "page": "27, 29-30"
+  },
+  {
+   "name": "Surface-shroud resonance and Category Reset",
+   "what_it_does": "Holds the attended ITa category while attention stays put; the reset fires and clears the active category when attention shifts",
+   "page": "37-38, 40"
+  },
+  {
+   "name": "ART matching rule in feature-based attention",
+   "what_it_does": "VPA activity is enhanced on a match and suppressed on a mismatch; VPS resonance with the ITa category stores the object in VLPFC",
+   "page": "40-41"
+  },
+  {
+   "name": "LAMINART laminar matching circuit",
+   "what_it_does": "Layer 6 of V2 feeds back to layer 6 of V1, folding the top-down signal to layer 4 as a modulatory on-center off-surround",
+   "page": "41-42"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x1 to x8",
+   "z1",
+   "z2"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "W_iS",
+   "W_SP",
+   "W_PD",
+   "W_RP",
+   "W_RS",
+   "G_P",
+   "rho",
+   "x1 to x8",
+   "z1",
+   "z2",
+   "w_k7",
+   "w_k8",
+   "I",
+   "J"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Selective satiation with food-specific drive reduction",
+   "figure": null,
+   "shows": "Shift of visual cue preference after satiation, intact model against amygdala or OFC lesion; quoted from Grossberg et al. (2008) Figure 8 as text, no image printed",
+   "inputs_printed": true
+  },
+  {
+   "name": "Dopamine burst and dip from the reward expectation filter",
+   "figure": "Figure 4(b) and 4(c), p. 10",
+   "shows": "Burst to unexpected reward, transfer to the CS, dip on omission, Mexican-hat depression under timing variability; model spike traces set against cited dopamine data",
+   "inputs_printed": true
+  },
+  {
+   "name": "MOTIVATOR conditioning, satiety and devaluation",
+   "figure": "Figure 3(a), p. 9",
+   "shows": "Food-specific satiety, Pavlovian conditioning, reinforcer devaluation and simultaneous visual discrimination; reported by citation only",
+   "inputs_printed": null
+  },
+  {
+   "name": "Blocking and unblocking through CogEM competition",
+   "figure": null,
+   "shows": "Blocking of a light added to a buzzer that already predicts food; unblocking when the food is larger on compound trials (Grossberg and Levine 1987)",
+   "inputs_printed": true
+  },
+  {
+   "name": "READ circuit secondary inhibitory conditioning",
+   "figure": "Figure 6(b), p. 15",
+   "shows": "Stable motivation, reset, LTM non-saturation and secondary inhibitory conditioning (Grossberg and Schmajuk 1987)",
+   "inputs_printed": true
+  },
+  {
+   "name": "Sequential copying of shapes in DLPFC and LIST PARSE",
+   "figure": "Figure 9(a) and 9(b), p. 24",
+   "shows": "Averbeck et al. (2002) population activity against LIST PARSE simulation of 3, 4 and 5 item sequences",
+   "inputs_printed": true
+  },
+  {
+   "name": "LIST PARSE primacy and bowed gradients",
+   "figure": "Figure 11, p. 26",
+   "shows": "Six-item primacy gradient (first item about 0.4) and 20-item bowed gradient with extended recency (circled value about 0.18)",
+   "inputs_printed": true
+  },
+  {
+   "name": "lisTELOS oculomotor tasks",
+   "figure": "Figure 13, p. 30",
+   "shows": "Overlap, saccade, gap and delayed saccade timelines; model latencies 137 ms (saccade and overlap), 64 ms (gap), 256 ms (memory-guided); other tasks learned after fixation",
+   "inputs_printed": true
+  },
+  {
+   "name": "Immediate serial recall through Item-Order-Rank memory",
+   "figure": null,
+   "shows": "Cues reproduced in order after the fixation cue is removed as the GO signal (text only)",
+   "inputs_printed": true
+  },
+  {
+   "name": "SEF microstimulation",
+   "figure": "Figure 14, p. 31",
+   "shows": "Saccade convergence after stimulation (Histed and Miller 2006), model reproduction and modelled synaptic habituation gradient over space",
+   "inputs_printed": true
+  },
+  {
+   "name": "ARTSCENE scene classification",
+   "figure": null,
+   "shows": "91.85 percent correct on a test set, 16.5 percent above alternatives (Grossberg and Huang 2009)",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCENE Search contextual cueing",
+   "figure": "Figure 16, p. 39",
+   "shows": "Six contextual cueing conditions, fixation counts (not RTs) against data panels; caption groups (a) to (c) as spatial and (d) to (f) as object cueing",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Food-specific devaluation after selective satiation in monkeys with OFC, VLPFC or amygdala lesions",
+   "source_cited": "Rudebeck et al. (2017), Experiment 2; Malkova et al. (1997)"
+  },
+  {
+   "finding": "VLPFC-lesioned monkeys impaired in probabilistic stimulus-outcome learning across reward schedules",
+   "source_cited": "Rudebeck et al. (2017), Experiment 1"
+  },
+  {
+   "finding": "Blocking of a cue that predicts nothing new, and unblocking",
+   "source_cited": "Kamin (1968, 1969)"
+  },
+  {
+   "finding": "Frustration after a cue predicts less food, and frustrative rebound",
+   "source_cited": "Amsel (1962, 1992)"
+  },
+  {
+   "finding": "Dopamine burst and dip responses to unexpected reward, and adaptively timed reward cancellation",
+   "source_cited": "Schultz et al. (1993, 1997); Hollerman and Schultz (1998); Ljungberg et al. (1992)"
+  },
+  {
+   "finding": "Extinction of conditioned excitors but not conditioned inhibitors",
+   "source_cited": "Lysle and Fowler (1985); Owren and Kaplan (1981); Witcher (1978); Zimmer-Hart and Rescorla (1974)"
+  },
+  {
+   "finding": "Category learning of cat and dog morphs in delayed match-to-category",
+   "source_cited": "Freedman et al. (2001, 2003); Roy et al. (2010)"
+  },
+  {
+   "finding": "Item and context dissociation in perirhinal and parahippocampal cortex",
+   "source_cited": "Aminoff et al. (2007); Diana et al. (2007); Libby et al. (2014)"
+  },
+  {
+   "finding": "Primacy gradients, bowed serial recall, transient span of four items",
+   "source_cited": "Murdock (1962); Cowan (2001); Miller (1956)"
+  },
+  {
+   "finding": "Credit assignment through selective and sustained DLPFC storage in a cue task",
+   "source_cited": "Asaad et al. (2017)"
+  },
+  {
+   "finding": "Pop-out versus conjunction search with LIP, FEF and DLPFC activation order",
+   "source_cited": "Buschman and Miller (2007)"
+  },
+  {
+   "finding": "Contextual cueing, spatial and object",
+   "source_cited": "Chun and Jiang (1998); Chun (2000); Olson and Chun (2002); Jiang and Chun (2001); Lleras and von Muhlenen (2004)"
+  },
+  {
+   "finding": "Word length effect and phonemic restoration",
+   "source_cited": "Samuel et al. (1982, 1983); Warren and Sherman (1974); Repp et al. (1978)"
+  },
+  {
+   "finding": "Feature-based attention in VPA and VPS with eight-item search arrays",
+   "source_cited": "Bichot et al. (2015); Baldauf and Desimone (2014)"
+  },
+  {
+   "finding": "Saccade sequences and rank-sensitive cells in SEF and FEF",
+   "source_cited": "Isoda and Tanji (2002, 2003); Histed and Miller (2006); Yang et al. (2008)"
+  },
+  {
+   "finding": "Oculomotor saccade, gap, overlap and memory-guided latencies",
+   "source_cited": "Hikosaka et al. (1989)"
+  },
+  {
+   "finding": "Lesion discrepancies between excitotoxic and aspiration or radiofrequency lesions",
+   "source_cited": "Rudebeck et al. (2013); Aggleton and Passingham (1981); Jones and Mishkin (1972)"
+  },
+  {
+   "finding": "Underarousal in autism and ADHD and overarousal in schizophrenia, attributed to the gated dipole inverted-U",
+   "source_cited": "none cited in the note's entry for Section 2.16; Baker et al. (2017) cited for underarousal"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equation is printed on pages 1 to 50 for shunting dynamics, habituative transmitter, reset and rebound, hemidisc learning laws, Masking Field growth, rehearsal wave, SNr gate, LIST PARSE gain-control signals, or the lisTELOS and TELOS saccade dynamics",
+   "No rate or time constant, weight, threshold, population size, numerical method or integration step is printed",
+   "Item-Order-Rank hypercolumn sizes are not given"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations and constants from CogEM and MOTIVATOR (Grossberg et al. 2008; Dranias et al. 2008)",
+   "Reward expectation filter equations from Brown et al. (1999)",
+   "READ circuit equations from Grossberg and Schmajuk (1987)",
+   "Item-and-Order and Masking Field equations from Grossberg (1978a, 1978b) and Cohen and Grossberg (1986, 1987)",
+   "LIST PARSE equations from Grossberg and Pearson (2008)",
+   "lisTELOS and TELOS equations from Silver et al. (2011) and Brown et al. (2004)",
+   "ARTSCAN equations from Cao et al. (2011)",
+   "LAMINART equations from Raizada and Grossberg (2001)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1971, 1972a, 1972b, 1982, 2000b)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1973, 1980)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1976a, 1976b, 1980); Carpenter and Grossberg (1987, 1991); Grossberg (2013a, 2017b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Dranias et al. (2008); Grossberg et al. (2008)",
+   "relation": "extends"
+  },
+  {
+   "work": "Brown et al. (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Franklin and Grossberg (2017)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Levine (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Schmajuk (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1978a, 1978b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pearson (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Silver et al. (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown et al. (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg (1986, 1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski et al. (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Repin (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Huang and Grossberg (2010)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao et al. (2011); Fazl et al. (2009); Foley et al. (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg (2001, 2003); Grossberg and Raizada (2000); Grossberg (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. (2002) FACADE",
+   "relation": "uses"
+  },
+  {
+   "work": "Kazerounian and Grossberg (2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Rudebeck et al. (2017)",
+   "relation": "uses"
+  },
+  {
+   "work": "Asaad et al. (2017)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bichot et al. (2015); Baldauf and Desimone (2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Averbeck et al. (2002)",
+   "relation": "uses"
+  },
+  {
+   "work": "Histed and Miller (2006); Yang et al. (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hikosaka et al. (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wilson et al. (2014); Schuck et al. (2016)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rescorla and Wagner (1972); Luce (1977)",
+   "relation": "compares"
+  },
+  {
+   "work": "Suri and Schultz (1998); Montague et al. (1996); Schultz et al. (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Houghton (1990); Page and Norris (1998)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg et al. (2008)",
+  "Dranias et al. (2008)",
+  "Brown et al. (1999)",
+  "Grossberg and Schmajuk (1987)",
+  "Grossberg (1978a, 1978b)",
+  "Grossberg and Pearson (2008)",
+  "Silver et al. (2011)",
+  "Brown et al. (2004)",
+  "Cohen and Grossberg (1986, 1987)",
+  "Cao et al. (2011)",
+  "Raizada and Grossberg (2001)"
+ ],
+ "key_claims": [
+  {
+   "claim": "OFC computes desirability and VLPFC computes availability, and the lesion discrepancies between excitotoxic and aspiration lesions are explained by fibres of passage",
+   "page": "2-3"
+  },
+  {
+   "claim": "The method of minimal anatomies: a model is minimal if removing any mechanism leaves it unable to explain some data; 60 years of such models have anticipated PFC data",
+   "page": "3-4"
+  },
+  {
+   "claim": "DLPFC provides selective and sustained working memory storage that solves structural and temporal credit assignment",
+   "page": "31-32"
+  },
+  {
+   "claim": "VPS and VPA, not previously simulated, carry top-down feature-based attention through the ART matching rule",
+   "page": "40-42"
+  },
+  {
+   "claim": "Many pART explanations can be viewed as confirmed predictions, because the mechanisms predated the experiments",
+   "page": "42"
+  }
+ ],
+ "limits_stated": [
+  "CogEM alone cannot keep attention on through an adaptively timed interval, so hippocampus is needed for trace conditioning and delayed match-to-sample (p. 6)",
+  "Species differences in orbitofrontal lesion effects are not analysed (p. 3)",
+  "The cited data include no recordings from PRC or from PRC-VLPFC interactions (p. 35)",
+  "The VPA-to-FEF mapping is assumed learned, and the paper does not model how that learning occurs (p. 41)",
+  "The temporal-difference models have not been linked to brain structures (p. 11)",
+  "Figure 16 shows fixation counts, not RTs; a combined experimental and modelling RT study remains to be done (p. 36)",
+  "The minimal anatomy of Section 3.30 does not solve selective filtering of targets from distractors (p. 38)",
+  "Self-similar growth in VLPFC is not yet supported by data (p. 34)",
+  "The Figure 13 oculomotor paradigms were simulated earlier by TELOS, and the ISR simulation has no figure (p. 30)",
+  "Future experiments are needed on homeostatic plasticity of arousal (p. 17)"
+ ],
+ "open_points": [
+  "Why the amygdala is a value category, and whether pathways bypass the amygdala, are left open (p. 7); the paper answers part of this on pp. 11 to 12",
+  "The circuit equations are not in this paper; the note says the circuit cannot be rebuilt from it alone",
+  "The Schuck et al. (2016) explanation by pART is not detailed enough in the text to rebuild the model (p. 19)",
+  "The Von Restorff page range in the reference list (299-234) may be a print error; the reference list was not checked entry by entry",
+  "The credit-assignment author is printed Asaad on p. 42 and the bibliography spelling was not settled from the text",
+  "Figure 16 caption groups (e) and (f) differently from the simulation list; the note keeps the caption grouping",
+  "The Section 6 cited on p. 16 cannot be resolved within the paper",
+  "The purpose of the Chang et al. (2014) citation in Section 3.29 is not stated; recorded as cited only"
+ ],
+ "lamina": [
+  "kernel: shunting on-center off-surround and gated dipole opponent processing are named as the working memory and rebound mechanisms, but no equation or constant is printed",
+  "pathway: habituative transmitter gates, Now Print signal, adaptive synapses and READ feedback are named; their learning laws are not printed",
+  "layer: LIST PARSE puts list chunks in VLPFC layers 2/3 and working memory in layers 4 to 6 (p. 25); LAMINART folds layer 6 feedback to layer 4 (pp. 41-42)",
+  "listparse: LIST PARSE is the list chunk circuit of Figure 10, with its gain-control signals F, V and G not given in form",
+  "kg14: the Masking Field chunking of variable-length lists (Sections 3.21 to 3.23, Figure 7) is the nearest published mechanism; no equation is recorded",
+  "laminart: LAMINART matching circuit with layer 6 folded feedback (Figure 18, pp. 41-42)",
+  "match: ART search cycle with orienting reset (Figure 5, p. 13), and the ART matching rule as feature-based attention through VPA and VPS (pp. 40-41)",
+  "learning: LTM Invariance Principle and Normalisation Rule are cited as proved in Grossberg (1973) (p. 28); the hemidisc learning laws are not printed"
+ ],
+ "note_quality": {
+  "verification_verdict": "No material error (Merge repair check: 42 of 43 statements correct, 0 wrong, 0 unsupported, 1 not located on the pages viewed; corrections none)",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Phenomena and data: Asaad and Assad spelling",
+   "Simulations: Figure 16 panel grouping",
+   "Relations: Grossberg (1976a, 1976b, 1980) for ART not located on the pages viewed",
+   "Architecture: Section 6 citation on p. 16 unresolved"
+  ]
+ }
+}

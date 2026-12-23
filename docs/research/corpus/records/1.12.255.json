@@ -1,0 +1,83 @@
+{
+  "tumbler": "1.12.255",
+  "verdict_note": "The ART 2A equations (1) to (7) are printed on pp. 3-4 and kind stays model-application because the paper applies them unchanged to ORL, but the vigilance rho (p. 2 gives only the range [0, 1]), the bias theta, the PCA dimension and the noise and illumination levels behind Table 1 (p. 5) are not printed, so every reported simulation needs values from outside the paper: partly.",
+  "title": "Facial Detection based on PCA and Adaptive Resonance Theory 2A Neural Network",
+  "authors": ["M. P. Mahyabadi", "H. Soltanizadeh", "Sh. B. Shokouhi"],
+  "year": 2006,
+  "venue": "Proceedings of The 2006 IJME - INTERTECH Conference",
+  "kind": "model-application",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": ["art-2a", "pca-eigenfaces", "face-recognition", "orl-dataset", "fast-commit-slow-recode", "vigilance", "choice-parameter", "illumination-robustness", "salt-and-pepper-noise"],
+  "summary": "An application paper on face recognition with the ORL set (400 images, 40 subjects). Eigenface PCA reduces the images to feature vectors, which are classified by an ART 2A network, an MLP and an RBF network. The paper prints the ART 2A preprocessing, choice, match and adaptation equations in full. It reports ART 2A recognition of 97.8 percent against 92.3 for RBF and 87.6 for MLP, and the highest robustness to additive noise and illumination change in its Table 1. It also reports ART 2A training in a few seconds against several minutes for the others. The paper gives no numerical settings for the vigilance, bias, PCA dimension or the robustness levels.",
+  "named_models": ["ART 2A", "MLP", "RBF network", "PCA (eigenfaces)"],
+  "mechanisms": [
+    {"name": "vigilance matching", "what_it_does": "Resonance test: the winner resonates if it is uncommitted or if the match I.W_J reaches the vigilance rho (Eq. 6). Rho is given only as a range [0, 1].", "page": 4},
+    {"name": "bias-based contrast enhancement", "what_it_does": "Noise suppression: unit-length normalization, then components above a bias theta are kept and the rest set to 0 (Eq. 2). Theta is bounded by 1/sqrt(m) (Eq. 3).", "page": 3},
+    {"name": "choice parameter as search depth", "what_it_does": "Bottom-up choice activity for uncommitted prototypes is alpha times the sum of input elements (Eq. 4). Alpha is 0 in the simulations.", "page": 4},
+    {"name": "reset from top-down weights", "what_it_does": "Choice and match define the search over prototypes. The initial top-down weights must be small so that no reset occurs for the first pattern on a cluster unit.", "page": null},
+    {"name": "new cluster installation", "what_it_does": "When the best-fitting prototype fails vigilance, a new cluster is installed, commonly with the current input as its first prototype.", "page": 2},
+    {"name": "fast-commit slow-recode learning", "what_it_does": "The adaptation rule of Eq. 7 sets eta = 1 on first commit to an uncommitted prototype; later patterns use lower eta.", "page": 4},
+    {"name": "eigenface PCA front end", "what_it_does": "Size-equalized, noise-suppressed face images are projected onto eigenfaces, and the projected vectors feed the three classifiers.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 9,
+    "state_variables": ["I (unit-length input)", "W_j (prototype weights)", "t_j (choice activity)", "alpha (choice parameter)", "rho (vigilance)", "theta (bias)", "eta (learning rate)", "g (pixel gray level)", "Delta I (illumination change)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": ["bias theta (only its bound is given)", "vigilance rho (only the range [0, 1] is given)", "eta after the first commit (\"lower values\")", "input dimension m", "number of PCA components or eigenfaces kept", "illumination change Delta I", "noise percentages tested", "noise and illumination levels behind Table 1"],
+    "table_page": 4
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "ORL recognition rate", "figure": "Table 1 (p. 5)", "shows": "Recognition: ART 2A 97.8, RBF 92.3, MLP 87.6 percent, on 7 training and 3 test images per subject", "inputs_printed": true},
+    {"name": "robustness to additive salt-and-pepper noise", "figure": "Table 1 (p. 5), noise ratio defined by Eq. 8", "shows": "ART 2A 44.5, RBF 12.1, MLP 10.3; the noise levels are not printed", "inputs_printed": false},
+    {"name": "robustness to illumination change", "figure": "Table 1 (p. 5), change defined by Eq. 9", "shows": "ART 2A 32.7, RBF 14.5, MLP 10.8; the illumination levels are not printed", "inputs_printed": false},
+    {"name": "training time and response to a new sample", "figure": null, "shows": "Text only (p. 5): ART 2A a few seconds against several minutes for MLP and RBF; MLP and RBF training time rises as samples are added", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "ART 2A is the best classifier under additive random noise and illumination change", "source_cited": null},
+    {"finding": "ART 2A training is about an order of magnitude faster than MLP and RBF (a few seconds against several minutes)", "source_cited": null},
+    {"finding": "ART 2A responds to a new sample immediately, while MLP and RBF training time rises as samples are added", "source_cited": null},
+    {"finding": "ART 2A stays stable in all inspected environments", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["vigilance value not printed", "bias theta value not printed", "learning-rate schedule for eta beyond eta = 1 on first commit not printed", "PCA dimension not printed", "noise and illumination levels behind Table 1 not printed", "reset loop's exact sequence not described", "mapping of cluster outputs to subject labels not described"],
+    "what_a_port_needs_from_elsewhere": ["numeric settings for vigilance, theta, eta schedule, PCA dimension, Delta I and the noise levels", "for a port of the MLP or RBF comparison only: their architectures and training settings, which the paper does not give"]
+  },
+  "builds_on": [
+    {"work": "Frank, Kraiss and Kuhlen (1998)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (year not given in the extracted text)", "relation": "uses"},
+    {"work": "Liu et al. (2003)", "relation": "cites-for-equations"},
+    {"work": "Fausett (1994); Hagan et al. (1996); Haykin (1996)", "relation": "compares"},
+    {"work": "Thomaz et al. (1998); Romero and Betanzos (2001); Timoszczuk and Cabral (1998)", "relation": "compares"},
+    {"work": "Conde et al. (2003); Romdhani (1997); Roseborough and Murase (1995)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "ART 2A reaches 97.8 percent recognition on the ORL set, above RBF at 92.3 and MLP at 87.6", "page": 5},
+    {"claim": "ART 2A is the best classifier under additive random noise and illumination change", "page": 5},
+    {"claim": "ART 2A training is about an order of magnitude faster than MLP and RBF, a few seconds against several minutes", "page": 5},
+    {"claim": "ART 2A responds to a new sample immediately, while MLP and RBF training time rises as samples are added", "page": 5}
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "Which ART 2A cluster count and vigilance produced the Table 1 numbers",
+    "What the robustness rows measure, and at which noise and illumination levels",
+    "Whether the 7 and 3 image split is the same for all three classifiers",
+    "Which sign of Delta I in Eq. 9 is darkening",
+    "Whether the additive salt-and-pepper noise (p. 5) and additive random noise (pp. 2, 5) name one process",
+    "Whether the text-layer counts of tables and figures match the clean reading"
+  ],
+  "lamina": {
+    "match": "Eq. 6 is the ART match and resonance test with vigilance rho, and the choice and match search over prototypes (Eqs. 4 to 6) is the ART search and reset the match package covers. The paper gives no reset numbers.",
+    "learning": "Eq. 7 is a weighted-average adaptation of the winner with fast-commit slow-recode eta; the first commit sets eta = 1 and the later schedule is not printed.",
+    "none": "No shunting rate, signal function, laminar layer, cartword, listparse, kg14, laminart, lightness or filling-in content; the paper uses the terms shunting, masking, STORE, bipole, filling-in and instar/outstar nowhere."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "tumbler": "1.12.522",
+  "verdict_note": "The fGRU equations are printed (pp. 4 and 18), but the IN regularisation eta and the gate biases b_F and b_H have no values (pp. 15 and 18), and every simulation also needs the unprinted BSDS augmentation policy or the external VGG16 weights (pp. 8 and 5), so no simulation is fully printed.",
+  "title": "Recurrent neural circuits for contour detection",
+  "authors": ["Drew Linsley", "Junkyung Kim", "Alekh Ashok", "Thomas Serre"],
+  "year": 2020,
+  "venue": "ICLR 2020 (arXiv:2010.15314v1)",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "deep-learning-or-transformer"],
+  "tags": [
+    "gamma-net",
+    "fgru",
+    "orientation-tilt-illusion",
+    "contour-detection",
+    "bsds500",
+    "sem-membrane",
+    "shunting-suppression",
+    "additive-facilitation",
+    "instance-normalisation",
+    "sample-efficiency",
+    "hgru",
+    "bdcn"
+  ],
+  "summary": "The paper asks whether the orientation-tilt illusion is a fault of biological vision or a by-product of useful computation. It builds the gamma-Net, a deep convolutional network whose recurrent fGRU modules implement the two-stage suppression and facilitation circuit of Maly et al. (2018). Placed in a VGG16 model for BSDS500 contours and a 2D U-Net variant for SEM membranes, it reaches F1 ODS 0.802 against 0.806 for the BDCN and 0.803 for humans, and it is more sample efficient on reduced training sets. Trained on BSDS it shows a repulsion and attraction pattern like the human illusion, and the BDCN does not. The authors read the illusion as a by-product of efficient scene segmentation.",
+  "named_models": ["gamma-Net", "fGRU", "Maly et al. (2018) circuit", "VGG16 with BDCN pipeline", "2D U-Net variant", "BDCN", "U-Net (Lee et al., 2017)"],
+  "mechanisms": [
+    {"name": "Suppressive stage", "what_it_does": "Feedforward drive Z is suppressed by a multiplicative term scaled by the facilitative state and an additive term mu, through the kernel W^S; the stage is rectified.", "page": 3},
+    {"name": "Facilitative stage", "what_it_does": "Driven by the suppressive stage through W^F, with additive facilitation nu; the stage is rectified.", "page": 3},
+    {"name": "Non-negativity constraint", "what_it_does": "Both stages are rectified, so non-negative; the paper says this and the separate stages together enforce functionally distinct processing.", "page": 3},
+    {"name": "fGRU gating", "what_it_does": "Sigmoid channel-selection gate G^S from the previous hidden state, sigmoid facilitation gate G^F, candidate state with additive and multiplicative facilitation, and interpolation of the previous state with the candidate.", "page": 4},
+    {"name": "Horizontal and top-down fGRU configurations", "what_it_does": "Horizontal fGRUs act within a layer with a persistent state; top-down fGRUs link layers, with the lower fGRU state as input and the upper layer's state as hidden state.", "page": "4-5"},
+    {"name": "Channel-symmetric kernels", "what_it_does": "Kernels are constrained to be symmetric between channels, nearly halving the learnable connections; the paper says this improved performance.", "page": 15},
+    {"name": "Instance normalisation of gates and interactions", "what_it_does": "Appendix version adds a global channel gate A^S and local spatial gate M^S from H[t-1] and applies instance normalisation to gates and interactions; the paper says all main-text results use this version.", "page": 18},
+    {"name": "Top-down skip connection", "what_it_does": "The activity of layer l is added to the top-down interactions between layers l and l+1, which the paper says improved training stability.", "page": 18},
+    {"name": "Recurrent timesteps", "what_it_does": "The same gated recurrent update is repeated for 8 timesteps over a static image, with bottom-up and top-down passes per timestep.", "page": "5, 15"}
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": ["H(S)", "H(F)", "H[t]", "S", "H~"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": [
+      "xi, eta, epsilon, tau, sigma (starting circuit time constants and drive gain)",
+      "regularisation eta in instance normalisation",
+      "bias terms b_F and b_H",
+      "learned values of mu, alpha, nu, omega",
+      "learned kernel values (U^S, U^F, U^A, U^M, W^S, W^F, W^H)",
+      "BSDS augmentation policy",
+      "total training epoch cap",
+      "how learning rates were chosen"
+    ],
+    "table_page": "16, 17 (Tables S1 and S2); also pp. 7, 8, 15, 18"
+  },
+  "integration": {
+    "method": "discrete recurrence over a fixed number of timesteps; the text names no integrator for the continuous equations",
+    "step": null,
+    "stated_on_page": true
+  },
+  "simulations": [
+    {"name": "BSDS500 object contours", "figure": "Fig. 2a (p. 6)", "shows": "gamma-Net F1 ODS 0.802 against BDCN 0.806 and humans 0.803 with full augmented training; the text says it outperforms the published F1 ODS of the other approaches it lists", "inputs_printed": true},
+    {"name": "BSDS500 sample efficiency", "figure": "Fig. 2a and 2b (p. 6)", "shows": "gamma-Net trained on 5%, 10% and 100% of the training set without augmentation against the BDCN; the Fig. 2 caption says the gamma-Net outperforms at all three fractions", "inputs_printed": true},
+    {"name": "BSDS500 timesteps", "figure": "Fig. 2c (p. 6)", "shows": "read-out at timesteps 1, 3 and 5 and the prediction for three images; coarse predictions refine to figural contours", "inputs_printed": true},
+    {"name": "SEM membrane detection", "figure": "Fig. 3a and 3b (p. 7)", "shows": "gamma-Net and U-Net on full and reduced SNEMI3D and Ding sets; the gamma-Net matches the U-Net on augmented full sets and is more sample efficient on every reduced set", "inputs_printed": true},
+    {"name": "SEM timesteps", "figure": "Fig. 3c (p. 7)", "shows": "gamma-Net gathers a coarse membrane gist at timestep one and then suppresses organelle contours", "inputs_printed": null},
+    {"name": "Orientation-tilt test", "figure": "Fig. 4b (p. 9)", "shows": "decoders on fixed BSDS-trained models over surround orientations; gamma-Net shows repulsion for similar and attraction for dissimilar orientations, the BDCN shows neither", "inputs_printed": true},
+    {"name": "Lesion comparisons", "figure": "Fig. S4 (p. 22)", "shows": "untied weights, top-down only, horizontal only with 3x3 and 15x15 kernels, no recurrence, no non-negativity, no additive or multiplicative feedback; text reports only the full model and a large-kernel horizontal-only version reproduce both regimes; the caption reports the 3x3 horizontal-only version reproduces repulsion alone; no numbers", "inputs_printed": null},
+    {"name": "Illusion correction", "figure": "Fig. 5a and 5b (p. 10)", "shows": "a fixed orientation readout trained with gamma-Net weights free lowers per-image contour F1 ODS, T(199) = 13.570, p < 0.001; corrected contours bias toward low-level edges", "inputs_printed": true},
+    {"name": "U-Net validation", "figure": "Fig. S1 (p. 19)", "shows": "reference 3D U-Net on SNEMI3D reaches ARAND 0.04, below the human threshold of 0.06", "inputs_printed": null},
+    {"name": "Convergence", "figure": "Fig. S5 (p. 22)", "shows": "L2 norm of differences between successive timestep predictions approaches zero on test images", "inputs_printed": null},
+    {"name": "Learning-rate sweep on small BSDS subsets", "figure": "Fig. S3 (p. 21)", "shows": "searching learning rates did not rescue the model from overfitting", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Orientation-tilt illusion: a central grating is judged tilted away from a similar surround and towards a dissimilar one; the gamma-Net reproduces the repulsion and attraction pattern, the BDCN does not", "source_cited": "O'Toole and Wenderoth, 1977"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "learned values of mu, alpha, nu, omega and all kernels come from training and are not printed",
+      "time constants xi, eta, epsilon, tau, sigma of the starting circuit are not given",
+      "IN regularisation eta and biases b_F and b_H have no values",
+      "the omega product in the candidate state is printed with the convolution sign; whether it is a convolution or an elementwise product is not settled by the text",
+      "Table S1 conv-4-up and conv-3-up print a 1x1 convolution to 8 and 16 channels before the next layer; the table does not say whether this is intended",
+      "BSDS augmentation policy is not described beyond a citation",
+      "which of the Section 3 fGRU and the Appendix A fGRU reproduces the figures is stated only in the appendix"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "VGG16 pretraining weights (external)",
+      "the BDCN pipeline the BSDS model starts from (He et al., 2019)",
+      "the training datasets: BSDS500, SNEMI3D, and the Ding et al. (2016) retina set"
+    ]
+  },
+  "builds_on": [
+    {"work": "Mely, Linsley and Serre (2018)", "relation": "extends"},
+    {"work": "Linsley et al. (2018a)", "relation": "extends"},
+    {"work": "He et al. (2019)", "relation": "uses"},
+    {"work": "Lee et al. (2017)", "relation": "uses"},
+    {"work": "Heck and Salem (2017)", "relation": "uses"},
+    {"work": "Linsley et al. (2019)", "relation": "uses"},
+    {"work": "Xie and Tu (2017)", "relation": "uses"},
+    {"work": "Ulyanov et al. (2016)", "relation": "uses"},
+    {"work": "Vorontsov et al. (2017)", "relation": "uses"},
+    {"work": "Tallec and Ollivier (2018)", "relation": "uses"},
+    {"work": "Cooijmans et al. (2017)", "relation": "uses"},
+    {"work": "He et al. (2019)", "relation": "compares"},
+    {"work": "Hallman and Fowlkes (2015)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Mely, Linsley and Serre (2018): the starting circuit whose hand-tuned parameters the paper does not give",
+    "Lee et al. (2017): SEM architecture and step-halving schedule",
+    "He et al. (2019): BSDS pipeline and VGG16 backbone",
+    "Xie and Tu (2017): BSDS augmentation citation and binary cross-entropy read-out"
+  ],
+  "key_claims": [
+    {"claim": "The orientation-tilt illusion is a consequence of neural strategies for efficient scene segmentation, a byproduct of optimized computations rather than a bug", "page": 10},
+    {"claim": "The gamma-Net matches the BDCN on BSDS500 (F1 ODS 0.802 against 0.806, humans 0.803) and is up to an order of magnitude more sample efficient", "page": 6},
+    {"claim": "The gamma-Net matches the U-Net on augmented full SEM sets and is more sample efficient on every reduced set", "page": 7},
+    {"claim": "The gamma-Net shows repulsion and attraction like the human tilt illusion; the BDCN shows neither", "page": 9},
+    {"claim": "Correcting the illusion lowers the gamma-Net's contour F1 (T(199) = 13.570, p < 0.001)", "page": 10}
+  ],
+  "limits_stated": [
+    "Training gamma-Nets takes much more wall time than feedforward models; learning algorithms and GPU optimizations for RNNs lag behind feedforward counterparts",
+    "The BDCN comparison used the authors' released implementation, retrained in the BDCN routine",
+    "Connectomics hyperparameters were tuned on a synthetic dataset that the paper does not show",
+    "The number of timesteps was set to as many as fit in GPU memory; performance rose with timesteps on a synthetic cell dataset",
+    "The horizontal-only lesion performs worse than the full model on contour detection",
+    "Only the full gamma-Net and the horizontal-only lesion replicate the entire illusion",
+    "Computational evidence only: no fit to human psychophysics, and the comparison to human data is the qualitative pattern in Fig. 4b",
+    "The colour, motion and depth extensions are suspicions and are not tested"
+  ],
+  "open_points": [
+    "Whether the omega product in the candidate state is a convolution or an elementwise product; the text and page print the convolution sign and this is not settled by the text",
+    "Whether the Section 3 fGRU or the Appendix A fGRU reproduces the figures; the appendix says the main-text results use the Appendix A form, the main text does not",
+    "Values of the IN regularisation eta, biases b_F and b_H, and the starting circuit's time constants",
+    "Meaning of the 8-channel and 16-channel 1x1 convolutions in Table S1 (conv-4-up and conv-3-up)",
+    "BSDS augmentation policy, training epochs, and VGG16 pretraining details beyond the citation",
+    "Lesion and sample-efficiency curve values appear only in figures",
+    "Whether the SEM batch of 160 x 160 x 18, step halving and affinity targets apply to the 2D gamma-Net or only to the Lee et al. procedure"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Sec. 3 suppression is multiplicative (shunting) with an additive term, and facilitation is additive, both inside rectifier brackets (p. 3)"},
+    {"area": "pathway", "how": "Sigmoid-gated recurrent terms: the fGRU gates G^S and G^F, the minimal gated unit of Eq. (1) (p. 15), and channel-symmetric kernels (p. 15)"},
+    {"area": "layer", "how": "Recurrent modules sit on the VGG16 conv layers and on a U-Net-style encoder and decoder, with layer order and kernel extents in Tables S1 and S2 (pp. 16-17); not a statement about layers 6, 4 or 2/3"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

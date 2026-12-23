@@ -1,0 +1,373 @@
+{
+ "tumbler": "1.12.487",
+ "title": "3-D vision and figure-ground separation by visual cortex",
+ "authors": [
+  "Grossberg, Stephen"
+ ],
+ "year": 1994,
+ "venue": "Perception & Psychophysics, 55(1), 48-120",
+ "kind": "theory-no-equations",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "facade",
+  "bcs",
+  "fcs",
+  "fido",
+  "bipole",
+  "cc-loop",
+  "end-cut",
+  "neon-colour-spreading",
+  "da-vinci-stereopsis",
+  "size-disparity-correlation",
+  "binocular-rivalry",
+  "double-opponent"
+ ],
+ "summary": "The paper presents FACADE theory, a qualitative account of 3-D vision and figure-ground separation. A boundary contour system builds emergent 3-D boundaries from edge, texture, shading and stereo signals, and a feature contour system fills in brightness, colour and depth inside those boundaries. The binocular filling-in domain is hypothesised as the FACADE representation in area V4. The paper applies one ordered set of rules to a list of percepts, including Da Vinci stereopsis, the Weisstein effect, 3-D neon colour spreading, Kanizsa-Varin displays and binocular rivalry, and it extends the static theory to multiscale binocular stereo and visual search. It prints no equations and no fitted constants, so its content is wiring, signs and qualitative simulation targets.",
+ "named_models": [
+  "FACADE",
+  "BCS (boundary contour system)",
+  "FCS (feature contour system)",
+  "FIDO (filling-in domain)",
+  "ORS (object recognition system)",
+  "SOC filter",
+  "CC loop",
+  "motion BCS with MOC filter and MOCC loop"
+ ],
+ "mechanisms": [
+  {
+   "name": "shunting on-centre off-surround",
+   "what_it_does": "Produces illuminant-discounted feature contour signals in the FCS and is the competition used in the binocular filter and the FACADE filter.",
+   "page": "PDF 20 (Section 11, Figure 13); PDF 55 (Figure 39)"
+  },
+  {
+   "name": "SOC filter and end cuts",
+   "what_it_does": "Two competitive stages, across positions within an orientation and push-pull across orientations within a position, generate end cuts at line ends.",
+   "page": "PDF 26 to 27 (Sections 15, 16)"
+  },
+  {
+   "name": "end gap",
+   "what_it_does": "Cross-orientation inhibition at the second competitive stage keeps end gaps open at gray contours, which the paper uses to explain transparency and boundary detachment.",
+   "page": "PDF 27 to 28 (Section 17); PDF 30 (Section 19)"
+  },
+  {
+   "name": "bipole cell and CC loop",
+   "what_it_does": "A bipole cell fires only when both poles are active, acting as a statistical and gate that completes boundaries across gaps and feeds back to the first competitive stage.",
+   "page": "PDF 28 to 29 (Section 18)"
+  },
+  {
+   "name": "habituative transmitter gate",
+   "what_it_does": "Off-cells rebound when a stimulus ends, which resets a segmentation; the paper also names these gates as the mechanism of a depth reversal over time.",
+   "page": "PDF 30 to 31 (Section 21); PDF 43 to 44 (Section 29)"
+  },
+  {
+   "name": "BB intrascale competition",
+   "what_it_does": "Binocular complex cells within one scale compete across disparities, which sorts segmentations into fused or suppressed.",
+   "page": "PDF 34 to 37; PDF 38 (Section 27); PDF 57 (Section 40)"
+  },
+  {
+   "name": "BB interscale interaction",
+   "what_it_does": "Larger scales tend to inhibit smaller ones within each binocular copy; the paper says the BB interscales are themselves excitatory.",
+   "page": "PDF 37 to 38 (Section 26)"
+  },
+  {
+   "name": "near-zero disparity pool",
+   "what_it_does": "A separate complex-cell pool adds its boundary signals to every nonzero-disparity pool, so horizontal and monocular edges can close region boundaries.",
+   "page": "PDF 5 (Section 2H); PDF 42 (Section 28); PDF 60 (Section 43)"
+  },
+  {
+   "name": "allelotropia",
+   "what_it_does": "Binocular deformation of the edge pattern; gaps are realigned by the nonzero-disparity pool.",
+   "page": "PDF 6 (Section 2F); PDF 57 (Section 40)"
+  },
+  {
+   "name": "monocular FIDO and FF, BF and FB intercopies",
+   "what_it_does": "The monocular FIDO fills in only inside connected boundaries. BF intracopies gate monocular FCS copies, BF intercopies add nearer boundaries to farther ones, and FB intercopies suppress boundaries of occluded regions at smaller disparities.",
+   "page": "PDF 37 to 38 (Section 26); PDF 60 (Sections 43, 44)"
+  },
+  {
+   "name": "double-opponent FACADE filter",
+   "what_it_does": "Each FCS copy has three opponent FIDO pairs (red-green, blue-yellow, white-black), with subtractive opponent interaction between the two syncytia at each position and a shunting on-centre off-surround network.",
+   "page": "PDF 60 to 62 (Sections 44 to 47)"
+  },
+  {
+   "name": "size-disparity correlation",
+   "what_it_does": "Self-similar filters across scales make a larger scale fuse a wider range of disparities and both low and high spatial frequencies, while smaller scales fuse only high-frequency patterns.",
+   "page": "PDF 52 to 56 (Section 38); PDF 53"
+  },
+  {
+   "name": "ORS top-down priming",
+   "what_it_does": "The object recognition system sends learned priming back to the BCS, so a familiar object's segmentation is completed twice; the paper names a 2/3 rule for this priming.",
+   "page": "PDF 34 (Section 24); PDF 64 (Section 49)"
+  },
+  {
+   "name": "motion BCS (MOC filter and MOCC loop)",
+   "what_it_does": "A Where-stream boundary system fed from magnocellular input, with a feedforward MOC filter and a feedback MOCC loop that supplies motion direction from ambiguous data.",
+   "page": "PDF 19; PDF 64 to 67 (Section 49)"
+  },
+  {
+   "name": "multiplexed spatial map with What-and-Where filter",
+   "what_it_does": "Fed by FCS surface representations and motion BCS signals, it organises visual search.",
+   "page": "PDF 64 to 67 (Section 49)"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 23,
+  "not_printed": [
+   "shunting rate constants",
+   "kernel widths and their scale ratios",
+   "bipole gating function",
+   "habituative transmitter law",
+   "FIDO and double-opponent gains or formulas",
+   "disparity-to-scale mapping constants",
+   "integration step size"
+  ],
+  "table_page": "Parameters section of the note; values on PDF 2, 16, 21 to 23, 31 to 36, 43, 55, 59, 67. The 23 printed values are stimulus values, model counts and cited data, and none is a fitted model constant."
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Figure 14 BCS completion of a noise-corrupted rectangle",
+   "figure": "Figure 14 (PDF 22)",
+   "shows": "Ramped noise is ignored; stepped noise gives a vertical boundary. The caption names no source.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Figure 15 textural grouping",
+   "figure": "Figure 15 (PDF 23)",
+   "shows": "CC-loop equilibrium groupings on 12 orientations, collinear, perpendicular or diagonal to the inducing edges. Attributed to Grossberg and Mingolla (1987).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Figure 16 boundary web",
+   "figure": "Figure 16 (PDF 24)",
+   "shows": "Panel (b) is a model output of cooperative CC-loop cells, reproduced from Grossberg and Mingolla (1987); panel (a) is the textured surface of Todd and Akerstrom (1987).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Figure 17 illuminant discounting and brightness",
+   "figure": "Figure 17 (PDF 25)",
+   "shows": "FCS filling-in on one-dimensional luminance profiles for brightness constancy, contrast and assimilation, compared with steady-state activity. Attributed to Grossberg and Todorovic (1988).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Figures 23b and 24b visual persistence",
+   "figure": "Figure 23 (PDF 31); Figure 24 (PDF 32)",
+   "shows": "Persistence falls with flash luminance and duration; illusory-contour persistence exceeds real-contour persistence, peaking at an intermediate duration. Attributed to Francis, Grossberg and Mingolla (in press).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Figures 25 and 26 oscillator synchrony",
+   "figure": "Figure 25 (PDF 35); Figure 26 (PDF 36)",
+   "shows": "Uncoupled and bipole-coupled oscillators on single and double bar inputs; with coupling, units along the bars synchronise within one cycle. Attributed to Grossberg and Somers (1991).",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Da Vinci stereopsis: a monocular region inherits the depth of the adjacent binocular region",
+   "source_cited": "none named for the percept; Sections 2 and 28 and Figures 2, 3 and 29"
+  },
+  {
+   "finding": "Weisstein spatial-frequency effect on perceived depth and figure-ground reversal",
+   "source_cited": "Wong and Weisstein 1982, 1983; Klymenko and Weisstein 1986"
+  },
+  {
+   "finding": "3-D neon colour spreading, with and without transparency",
+   "source_cited": "Redies and Spillmann (1981) for the 2-D displays"
+  },
+  {
+   "finding": "Kanizsa and Varin square displays, including pacman removal and depth reversal",
+   "source_cited": "Nakayama et al. 1990"
+  },
+  {
+   "finding": "Bregman-Kanizsa B shapes seen behind an occluder, and recognition of occluded shapes that are not seen",
+   "source_cited": "Biederman line drawings; Glass pattern (Glass and Switkes 1976)"
+  },
+  {
+   "finding": "Brightness constancy, contrast, assimilation and the Craik-O'Brien-Cornsweet effect",
+   "source_cited": "none named for the percept; model cited to Grossberg and Todorovic 1988 (Figure 17)"
+  },
+  {
+   "finding": "Visual persistence as a function of flash luminance and duration, and persistence of illusory against real contours",
+   "source_cited": "Bowen, Pola and Matin 1974; Meyer and Ming 1988"
+  },
+  {
+   "finding": "Synchronous 40 to 60 Hz oscillations in cat cortex",
+   "source_cited": "Eckhorn et al. 1988; Gray et al. 1989; Gray and Singer 1989"
+  },
+  {
+   "finding": "Binocular rivalry in the Kaufman stereogram",
+   "source_cited": "Kaufman 1974"
+  },
+  {
+   "finding": "Depth attraction at separations below 2' to 8' of arc and depth repulsion at larger separations",
+   "source_cited": "Westheimer and Levi 1987"
+  },
+  {
+   "finding": "Visual search for conjunctions of colour and depth, and for like-coloured targets",
+   "source_cited": "Treisman and Gelade 1980; Wolfe, Cave and Franzel 1989; Egeth et al. 1984"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "no governing equation is printed for any cell, syncytium or filling-in stage",
+   "no shunting constants, kernel widths or scale ratios",
+   "no bipole gating function or habituative transmitter law",
+   "no FIDO or double-opponent gains or formulas",
+   "no disparity-to-scale mapping constants",
+   "no integration method or step size",
+   "no cortical site given for BF or FB intercopies"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "the equations and constants from Grossberg (1987b, 1987c), Grossberg and Mingolla (1985a, 1985b), Grossberg and Marshall (1989), Grossberg and Somers (1991) and Grossberg and Todorovic (1988), checked against this paper's topology"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg and Mingolla (1985a, 1985b, 1987a, 1987b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1987b), monocular theory",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1987c), binocular theory",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Marshall (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Somers (1991, 1992)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Cohen and Grossberg (1984); Grossberg and Todorovic (1988)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter and Grossberg (1987a, 1987b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Marr and Poggio (1979)",
+   "relation": "compares"
+  },
+  {
+   "work": "Nakayama, Shimojo and Silverman (1989); Nakayama, Shimojo and Ramachandran (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Freeman and Ohzawa (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Marshall (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Sutter, Beck and Graham (1989)",
+   "relation": "compares"
+  },
+  {
+   "work": "Grossberg, Mingolla and Todorovic (1989)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1987b)",
+  "Grossberg (1987c)",
+  "Grossberg and Mingolla (1985a)",
+  "Grossberg and Mingolla (1985b)",
+  "Grossberg and Marshall (1989)",
+  "Grossberg and Somers (1991)",
+  "Grossberg and Todorovic (1988)"
+ ],
+ "key_claims": [
+  {
+   "claim": "One set of rules, applied in a prescribed order, explains many 3-D percepts, and removing any rule loses a subset of the data.",
+   "page": "PDF 19"
+  },
+  {
+   "claim": "The article gives a unified account of a large psychophysical and neurobiological data set that other theories have not explained, and its predictions can serve as a basis for experiments.",
+   "page": "PDF 67 (Section 50)"
+  },
+  {
+   "claim": "The Weisstein reversal challenges theories that restrict attention to early stereo processing, and figures can be defined by means other than nearness.",
+   "page": "PDF 9 to 10"
+  },
+  {
+   "claim": "Emergent segmentations are not results of training, and they assume no direction of illumination or object shape.",
+   "page": "PDF 21"
+  },
+  {
+   "claim": "The size-disparity correlation follows from self-similar filters across scales.",
+   "page": "PDF 52 to 56 (Section 38)"
+  },
+  {
+   "claim": "Figure advantage in discrimination follows from BB intrascale selection, not from a separate figure system.",
+   "page": "PDF 57 (Section 39)"
+  }
+ ],
+ "limits_stated": [
+  "The article does not describe mathematical equations or computer simulations, and each process is characterised quantitatively in earlier articles.",
+  "The theory cannot predict unequivocally the processing stage at which each rule is implemented, so it proposes the earliest consistent stage (Section 11).",
+  "Future computational studies may help select optimal parameters for the filters and competitive interactions; the paper does not say whether any values have been chosen (PDF 59).",
+  "The paper says absolute depth measures also require information about the vergence of the eyes (Section 44, PDF 60).",
+  "The model does not simulate the direct relation of persistence to flash luminance (Section 21, PDF 31).",
+  "Graham et al. (1992) needed a compressive nonlinearity, and Lesher and Mingolla (1993) needed competition and cooperation together (Section 20).",
+  "The Freeman and Ohzawa mechanism is not shown to explain allelotropia (Section 40, PDF 58).",
+  "Binding of ORS categories with FCS surface categories goes beyond the scope of the article (Section 49); the attention distribution across spatial and object maps needs more structure.",
+  "Whether the predicted V2 colour representation feeds recognition remains an open question (Section 47).",
+  "The paper leaves open how the time needed to reset a segmentation affects the time to trigger the next one (Section 23, PDF 34)."
+ ],
+ "open_points": [
+  "The exact parameter values of the cited earlier models cannot be checked from this paper.",
+  "Page-image coverage of PDF 39 to 57 is not established: the segment 3 page log lists a view of every page, but its segment check names image views only for PDF 43, 44, 49, 52 and 53.",
+  "Page-image view of PDF 35 and 36 is not established; the segment 2 page log and its check disagree.",
+  "Segment 2 lists Peterhans and von der Heydt (1989) under contrasts, while the master text treats them as support for the bipole prediction. The conflict is recorded, not settled.",
+  "The 2/3 rule of Section 49 was checked against the text layer, not the page image.",
+  "Captions of Figures 27 and 28 have damaged symbols in the text layer; the printed form was read from the page image.",
+  "No cortical site is given for the BF or FB intercopies (PDF 17 and Predictions)."
+ ],
+ "lamina": [
+  "kernel: shunting on-centre off-surround is the competition of the FCS, the binocular filter and the FACADE filter (PDF 20, 55, 60 to 62); no constants are printed.",
+  "pathway: bipole cell AND gate and CC-loop feedback (PDF 28 to 29); habituative transmitter gates in the CC loop and bipole feedback paths (PDF 30 to 31, 43 to 44); BF intracopy gate and BF and FB intercopies (PDF 17, 37 to 38, 60).",
+  "layer: the paper maps stages to V1, V2 and V4 (PDF 17) and gives no assignment to layers 6, 4 or 2/3. The 2/3 rule it names is a top-down priming rule (PDF 64), not a layer assignment.",
+  "cartword: none.",
+  "listparse: none.",
+  "kg14: none.",
+  "laminart: the static BCS stages (simple and complex cells, two competitive hypercomplex stages, bipole CC loop; PDF 26 to 29) bear on the V1 and V2 boundary circuit; the note gives no equations to compare.",
+  "lightness: the FCS filling-in of brightness, contrast and assimilation (Section 14, Figure 17, PDF 21 to 25) bears on brightness computation.",
+  "fillingin: boundary-gated filling-in in the monocular and binocular FIDOs, bounded by BCS boundaries and gated by BF intracopies (Sections 14, 43 to 47; PDF 25, 37 to 38, 60 to 62).",
+  "match: ORS top-down priming and ART-style attentive expectation, which can confirm features in the input but cannot activate features the input lacks (Section 23, PDF 34; Section 49, PDF 64).",
+  "learning: the BF intracopy signals are hypothesised as teaching signals that realign FCS-FCS pathways during experience (PDF 37); the competitive learning of the filter is cited to von der Malsburg (1973) (PDF 53)."
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. Its last check, the Merge repair check, reports 45 sampled statements, 7 wrong page or figure references, 1 unsupported statement and 10 corrections, and says none of the corrections is material.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Page views (PDF 39 to 57 coverage)",
+   "Index quality",
+   "Merge repair (PDF 35 and 36 scope; Peterhans and von der Heydt)"
+  ]
+ },
+ "verdict_note": "The paper prints no model equations: it states that it \"does not describe mathematical equations or computer simulations\" (PDF 3), and no equation is printed on PDF 1 to 74, so the rubric's not-a-model applies."
+}

@@ -1,0 +1,378 @@
+{
+ "tumbler": "1.12.388",
+ "title": "How Laminar Frontal Cortex and Basal Ganglia Circuits Interact to Control Planned and Reactive Saccades",
+ "authors": [
+  "Brown",
+  "Daniel Bullock",
+  "Grossberg"
+ ],
+ "year": 2003,
+ "venue": "Neural Networks (submitted; final revision 14 August 2003; volume and pages not stated in the extracted text)",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "motor-control",
+  "reinforcement-cogem"
+ ],
+ "tags": [
+  "telos",
+  "fef",
+  "basal-ganglia-gate",
+  "indirect-pathway-stop",
+  "plan-layer",
+  "saccade-planning",
+  "sc-feedback",
+  "striatal-competition",
+  "dopamine-burst-dip",
+  "hyperdirect-pathway",
+  "countermanding",
+  "thalamic-habituation"
+ ],
+ "summary": "TELOS is a laminar model of how frontal eye field cortex, basal ganglia, thalamus, superior colliculus and parietal cortex learn and perform reactive and planned saccades. Its fourteen hypotheses are written as 56 numbered differential equations. The direct pathway releases a plan, the indirect pathway can STOP one, feedforward striatal interneurons enforce competition, and dopamine bursts and dips drive opposite learning in the two pathways. The model is trained on five oculomotor tasks, tested on those and on discrimination and countermanding, with one parameter set and Runge-Kutta integration. The authors report correct performance with reaction times of 55 to 233 ms, and claim it reproduces the dynamics of 17 cell types against recorded data in Figures 9 to 11. No new experimental data are reported.",
+ "named_models": [
+  "TELOS",
+  "Grossberg and Kuperstein (1986) ballistic movement model"
+ ],
+ "mechanisms": [
+  {
+   "name": "direct-pathway plan release",
+   "what_it_does": "Direct SPNs inhibit tonic GPi/SNr output, releasing a plan for execution (H3).",
+   "page": "6"
+  },
+  {
+   "name": "indirect-pathway STOP",
+   "what_it_does": "Indirect-pathway activity defers a primed plan through the short striatum-GPe-GPi/SNr route, treated as stronger than the STN route (H6).",
+   "page": "7"
+  },
+  {
+   "name": "feedforward striatal competition",
+   "what_it_does": "Plans bid in parallel through SPN excitation; feedforward GABA interneurons, about 1:20 to SPNs, oppose competing plans (H4, H5, Eqs 29 and 33).",
+   "page": "6-7"
+  },
+  {
+   "name": "hyperdirect cortico-subthalamic lockout",
+   "what_it_does": "Layer Vb collaterals excite the STN, then GPi/SNr, to lock out competing plans during execution (H14). The note says the lockout is incomplete in the model.",
+   "page": "12-13"
+  },
+  {
+   "name": "layer VI arousal of plan cells",
+   "what_it_does": "PFC working memory and ITa drive layer VI, which primes layer III/Va plan cells (Eq 13, H11).",
+   "page": "15"
+  },
+  {
+   "name": "post-saccadic reset",
+   "what_it_does": "SC drives post-saccadic cells that delete an executed plan (Eq 26, H13).",
+   "page": "19"
+  },
+  {
+   "name": "dopamine burst and dip learning",
+   "what_it_does": "Burst N increments direct-pathway weights through D1; dip N-bar increments indirect-pathway weights through D2 (H12, Eqs 52 to 56).",
+   "page": "11-12"
+  },
+  {
+   "name": "thalamic winner-take-all with habituation",
+   "what_it_does": "PNR-THAL cells compete through recurrent inhibition; a habituative transmitter lets a new plan displace a habituated one (Eqs 38 to 40).",
+   "page": "21-22"
+  },
+  {
+   "name": "second-messenger traces",
+   "what_it_does": "Traces of SPN, plan, layer VI and ITa activity carry learning after the movement has stopped (Eqs 41 to 49).",
+   "page": "22-24"
+  },
+  {
+   "name": "gateable cortical zones",
+   "what_it_does": "Three FEF zones (GCZf, GCZt, GCZo) each have a BG-thalamic channel; ITa-to-FEF weights in GCZo map a What input to a Where plan (H9, H10, Eq 56).",
+   "page": "8-10"
+  },
+  {
+   "name": "SC feedback teaching signal",
+   "what_it_does": "Collicular activity above threshold excites same-direction FEF plan cells in all three GCZs (H13).",
+   "page": "12"
+  }
+ ],
+ "equations": {
+  "numbered_count": 56,
+  "state_variables": [
+   "F^(I) FEF input cells",
+   "F^(P) FEF plan cells",
+   "F^(O) FEF output cells",
+   "F^(G) layer VI arousal",
+   "F^(X) post-saccadic cells",
+   "P PPC cells",
+   "S SC cells",
+   "G^(SD), G^(SI), G^(GPe), G^(SNr) SC-projecting BG",
+   "B^(SD), B^(SI), B^(GPi), B^(GPe), B^(STN) thalamus-projecting BG",
+   "V_k PNR-THAL cells",
+   "V^(X) habituative transmitter",
+   "C_j PFC working memory",
+   "T_j ITa cells",
+   "second-messenger traces (B-bar, F-bar, T-bar) and adaptive weights W"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 184,
+  "not_printed": [
+   "Runge-Kutta step size",
+   "initial state of every variable at the start of training",
+   "initial trace and weight values",
+   "general off-pulse value for N and N-bar",
+   "on-line Appendix parameters cited in the Figure 2 caption",
+   "countermanding STOP schedule and fraction of countermanding trials",
+   "basis for the 0.25 release threshold",
+   "derivation of the learning rates 500 and 0.1"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "fourth-order Runge-Kutta in a C++ program",
+  "step": null,
+  "stated_on_page": "26"
+ },
+ "simulations": [
+  {
+   "name": "saccade task, training and first trial",
+   "figure": null,
+   "shows": "First trial saccade at 279 ms (79 ms RT), reward at 379 ms, inputs off at 479 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "fixation task",
+   "figure": null,
+   "shows": "First-trial anticipatory saccade through GCZo; distracter saccade at 361 ms on trial two; then learns to hold fixation, raising the ITa-to-GCZo link from 0.3 to 0.9.",
+   "inputs_printed": true
+  },
+  {
+   "name": "overlap task",
+   "figure": null,
+   "shows": "Correct saccade at 559 ms, target at (2,1) from 200 ms, fixation off at 500 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "gap task",
+   "figure": null,
+   "shows": "Anticipatory saccade at 340 ms; the trial ends before the target at 700 ms. Reward does not withhold the anticipatory saccade.",
+   "inputs_printed": true
+  },
+  {
+   "name": "delay task",
+   "figure": null,
+   "shows": "Erroneous anticipatory saccade at 987 ms; next trial a correct memory saccade at 969 ms, rewarded.",
+   "inputs_printed": true
+  },
+  {
+   "name": "discrimination (choice) task",
+   "figure": null,
+   "shows": "Peripheral fixation-feature stimulus chosen at 402 ms with the fixation light still on; stimulus moves to the fovea at 432 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "countermanding (STOP) task",
+   "figure": null,
+   "shows": "Cancellation is possible if the STOP is not too late; the STOP acts through the indirect pathway. No figure and no latency.",
+   "inputs_printed": false
+  },
+  {
+   "name": "final test, all tasks",
+   "figure": "Table 3",
+   "shows": "Reaction times of 79 (saccade), 55 (overlap), 163 (gap), 233 (delay) and 210 (choice) ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "overlap-task cell dynamics",
+   "figure": "Figure 8",
+   "shows": "21 panels (A to U) of 22 simulated cells in the overlap task. The figure has no recorded data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "FEF cell comparisons",
+   "figure": "Figure 9",
+   "shows": "Simulated FEF traces paired with recorded data from the delay, discrimination and overlap tasks (panels A to G).",
+   "inputs_printed": true
+  },
+  {
+   "name": "BG and thalamic cell comparisons, delay task",
+   "figure": "Figure 10",
+   "shows": "Model GPe and GPi change from baseline, thalamic burst at movement onset, and STN rise after onset, against recorded data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "PPC, SC and SNr cell comparisons, overlap task",
+   "figure": "Figure 11",
+   "shows": "Model SNr dip, SC burst, PPC movement peak and SC fixation cell trace, against recorded data. The caption states no fit measure.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "FEF visual, movement, presaccadic, postsaccadic and set cell activation dynamics (17 cell types in all)",
+   "source_cited": "Schall (1991); Schall et al. (1995a, 1995b); Schall & Bichot (1998); Hanes et al. (1998)"
+  },
+  {
+   "finding": "GPe and GPi pause and burst cells in the delay task",
+   "source_cited": "Turner & Anderson (1997); Schlag-Rey & Schlag (1984); Wichmann et al. (1994)"
+  },
+  {
+   "finding": "SNr pauses before saccades in the overlap task",
+   "source_cited": "Hikosaka & Wurtz (1989)"
+  },
+  {
+   "finding": "PPC movement cell activity",
+   "source_cited": "Kalaska & Crammond (1995)"
+  },
+  {
+   "finding": "SC saccade and fixation cell activity",
+   "source_cited": "Munoz & Wurtz (1993, 1995)"
+  },
+  {
+   "finding": "Thalamic burst cell activity",
+   "source_cited": "Schlag-Rey & Schlag (1984)"
+  },
+  {
+   "finding": "STN burster activity",
+   "source_cited": "Wichmann et al. (1994)"
+  },
+  {
+   "finding": "Saccadic averaging and postural hybrid responses motivate the high SPN threshold (H5)",
+   "source_cited": "Ottes et al. (1984); Horak et al. (1989)"
+  },
+  {
+   "finding": "Choreic coactivation motivates striatal competition (H5)",
+   "source_cited": "J. Mink, personal communication"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "RK4 step size is not printed",
+   "initial state of all variables, traces and weights is not printed",
+   "N and N-bar outside the 100 ms reward pulses are not specified",
+   "countermanding STOP schedule is not printed",
+   "basis of the 0.25 release threshold and of the learning rates 500 and 0.1 is not given"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "values for the unprinted integrator step, initial states and N/N-bar convention, from the authors' C++ program or an earlier report if one exists; the note does not identify either"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1973)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Kuperstein (1986)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gancarz and Grossberg (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Roberts, Aguilar and Bullock (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown et al. (2000)",
+   "relation": "extends"
+  },
+  {
+   "work": "Dominey, Arbib and Joseph (1995); Arbib and Dominey (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Houk and Wise (1995); Beiser and Houk (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Frank, Loughry and O'Reilly (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Durstewitz et al. (2000)",
+   "relation": "compares"
+  },
+  {
+   "work": "Nambu, Tokuno and Takada (2002)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1973), for the shunting membrane equation (PDF 13)",
+  "Grossberg and Kuperstein (1986), for the ballistic movement framework (the note gives no page)",
+  "Parent and Hazrati (1995) and Smith and Bolam (1990), for the weak GPe-STN projection the paper sets as a modelling choice (the note gives no page)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The BG direct pathway gates plan release, the indirect pathway can STOP a released plan, and layers II/III/Va hold plans while layer Vb executes them.",
+   "page": "2"
+  },
+  {
+   "claim": "One parameter set performs all five training tasks and the discrimination and countermanding tasks correctly after training.",
+   "page": "28-30"
+  },
+  {
+   "claim": "The model reproduces the activation dynamics of 17 cell types.",
+   "page": "51"
+  },
+  {
+   "claim": "Dopamine bursts and dips have opposite learning effects on the direct and indirect pathways (H12).",
+   "page": "11-12"
+  },
+  {
+   "claim": "The thalamo-striatal feedback gives a specific teaching signal to the indirect channel (H7). The authors say this rests mainly on anatomy and computation.",
+   "page": "7"
+  }
+ ],
+ "limits_stated": [
+  "Simulations are deterministic and noiseless.",
+  "The SC is simplified, with no buildup cells, and there is no FEF plan-to-SC projection.",
+  "The PFC is a single layer, and SEF is not modelled.",
+  "Striatal recurrent inhibition is not included.",
+  "Choice-making cannot be wholly localised to the striatum.",
+  "Some FEF layer Vb cells show non-motor responses that the authors call epiphenomenal.",
+  "PPC cells lack the tonic baseline seen in the data (Figure 11C).",
+  "The lockout in H14 is incomplete.",
+  "The model learns much faster than real monkeys.",
+  "Serial behaviour by competitive queuing is proposed, not implemented.",
+  "The gap-task version used differs from the express-saccade version (Fischer & Weber, 1993).",
+  "The thalamocortical projection may not reach layer VI and is not restricted to it."
+ ],
+ "open_points": [
+  "Table 3 RTs differ from RTs implied by the text: overlap 55 ms against 59, gap 163 ms against 140, delay 233 ms against 169.",
+  "The text says the model performed seven tasks and learned five; the note reads the two extra as discrimination and countermanding, which have no RT for countermanding.",
+  "Eq 25 sums over (p,q) = (1,1) where Eq 23 uses the complement; the text does not say whether this is intended.",
+  "Eq 33 prints 1.17 and Eq 34 prints .17; both are kept as printed.",
+  "Prose at Eq 55 writes W_ki where the equations write W_ji.",
+  "Hikosaka & Wurtz is cited as 1983 in the body and 1989 in the Figure 11 caption and Table 4; the reference list was not checked.",
+  "Whether the discrimination time of 402 ms is measured from fixation offset, since the fixation light was still on.",
+  "Figure 8 panel S is titled Layer V in the page view; the caption and Eq 21 give layer Vb.",
+  "Figure 8 panel D: caption says GPi/SNr cell of the Target-feature GCZ; page title reads GPe/SNr projection to fixation point gate. The caption is kept.",
+  "Figure 9 panel A delay-task label rests on the caption; the simulated panel title is too small to confirm it.",
+  "The on-line Appendix cited in the Figure 2 caption is not in the paper.",
+  "Catalog gives the author as Daniel H. Bullock; the text prints Daniel Bullock. The text gives no volume or page numbers.",
+  "Extraction is damaged: much of the text and the reference list are duplicated or garbled, and Table 4 has broken rows at page joins."
+ ],
+ "lamina": [
+  "kernel: shunting on-centre off-surround membrane equations (Eqs 6, 11, 12, 14, 21, 27, 33, 35), sigmoid signal functions (Eqs 17, 24, 51) and a rectified fourth power (Eq 48)",
+  "pathway: habituative transmitter (Eqs 39, 40, 42), threshold signal q (Eq 16), feedforward inhibition term (Eq 29), second-messenger traces (Eqs 41, 43, 45 to 47, 49)",
+  "layer: layer VI arousal, layer III/Va plan cells and layer Vb output cells in the FEF; the paper uses no layer 4",
+  "learning: Eqs 52 to 56 are trace-gated products with a dopamine signal N or N-bar; the note says the paper does not name instar or outstar"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equations (rows 25, 33, 34 and the Eq 55 prose)"
+  ]
+ },
+ "verdict_note": "Partly: all 56 equations and the 184 printed constants are on the pages, but the Runge-Kutta step size and the initial state of every variable, trace and weight are printed nowhere (integrator named on PDF page 26; initial states absent across PDF pages 13 to 63), and every reported simulation needs both."
+}

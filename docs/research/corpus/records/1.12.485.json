@@ -1,0 +1,123 @@
+{
+  "tumbler": "1.12.485",
+  "title": "Spatial facilitation by color and luminance edges: Boundary, surface, and attentional factors",
+  "authors": ["Birgitta Dresp", "Stephen Grossberg"],
+  "year": 1999,
+  "venue": "Vision Research 39, 3431-3443",
+  "kind": "experimental-data",
+  "family": ["boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "spatial-facilitation",
+    "chromatic-facilitation",
+    "luminance-facilitation",
+    "isoluminance",
+    "sign-invariant-boundary",
+    "sign-variant-surface",
+    "surface-capture",
+    "attention-capture",
+    "m-p-pathways",
+    "psychophysics"
+  ],
+  "summary": "Three two-alternative detection experiments test whether a briefly flashed line in the gap between two collinear inducers is facilitated the same way when the contrast is colour-defined as when it is luminance-defined. Achromatic inducers facilitate achromatic targets and tend to suppress red ones; red or green inducers facilitate chromatic targets and tend to suppress gray ones. Chromatic facilitation is strongest for isoluminant inducers and needs about 60 ms of inducer exposure, while achromatic facilitation is present at 30 ms. The authors read this as two grouping mechanisms and explain it qualitatively with boundary and surface processes, attention and M and P pathways. No model is simulated and no equations are printed.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "Sign-invariant boundary system pooling achromatic and chromatic signals", "what_it_does": "Pools both colour and luminance signals and both contrast polarities before boundary completion, so boundary cells carry no visible brightness or colour; the pooling is no later than V1 complex cells.", "page": null},
+    {"name": "Short-range polarity-specific simple cells feeding long-range complex cells", "what_it_does": "Oriented short-range simple cells filter inputs before long-range complex cells group signals. The authors judge polarity-specific simple cells alone insufficient for the results.", "page": null},
+    {"name": "Boundary completion", "what_it_does": "Completes boundaries after achromatic and chromatic pooling; boundaries act as barriers to surface diffusion.", "page": 10},
+    {"name": "Sign-variant opponent surface system", "what_it_does": "Carries red-green and blue-yellow opponent components as well as white-black, in separate achromatic and chromatic surface representations, with several depth-selective copies of each.", "page": null},
+    {"name": "Surface filling-in by diffusion with illuminant discounting", "what_it_does": "Discounts the illuminant and fills surfaces in by diffusion, with boundaries as barriers.", "page": 10},
+    {"name": "Surface capture", "what_it_does": "Boundaries control capture so that only surfaces whose boundaries are in phase with the surviving signals fill in.", "page": null},
+    {"name": "Surface competition for attention", "what_it_does": "Attention is drawn to surface representations, which compete with one another; attention on inducers of one depth-separated surface interferes more with targets on the other.", "page": null},
+    {"name": "Transient attention capture", "what_it_does": "Onset transients capture attention on a surface; the authors use this to explain the chromatic suppression at 30 ms, where transients have not yet settled. Offered as a suggestion.", "page": null},
+    {"name": "M and P pathways", "what_it_does": "The M pathway (transient, luminance-sensitive) may explain facilitation with luminance-only stimuli; the P pathway (sustained, isoluminant-sensitive) may explain facilitation with colour-plus-luminance stimuli. The authors say the two are not as separable as first thought.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "connection weights and signs beyond the stated opponent organization",
+      "population sizes",
+      "time constants",
+      "filling-in rate",
+      "boundary and surface coupling strength",
+      "attention gain",
+      "method used to derive the caption theoretical contrast thresholds"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Achromatic inducers facilitate achromatic targets on gray and red backgrounds and tend to suppress red targets", "source_cited": "own experiments, Experiment 1 (Figs. 2 to 5)"},
+    {"finding": "Red or green inducers facilitate chromatic targets and tend to suppress gray targets", "source_cited": "own experiments, Experiment 1 (Figs. 4 and 5)"},
+    {"finding": "Chromatic facilitation is strongest when inducers are isoluminant with the background", "source_cited": "own experiments, Experiment 1"},
+    {"finding": "Achromatic facilitation is present at an inducer exposure of about 30 ms; chromatic facilitation needs about 60 ms", "source_cited": "own experiments, Experiment 3 (Figs. 8 and 9); prediction rests on Leonards and Singer (1998)"},
+    {"finding": "Facilitation holds for gaps of 0 to 30 arcmin, is reduced at 1 degree (especially for chromatic targets), and is no longer different from control at 2 degrees", "source_cited": "own experiments, Experiment 2 (Figs. 6 and 7)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The circuit is described only in words; there are no equations, kernels or printed model parameters.",
+      "Connection signs beyond the stated opponent organization, population sizes and time constants are not given.",
+      "The filling-in rate, boundary and surface coupling, and attention gain are not given, so a port would have to guess them.",
+      "The paper prints no simulation and no numerical method."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The quantitative circuit of the boundary and surface models that the paper cites as its source (Grossberg 1994), since the paper defers the model to that work.",
+      "Parameter values for filling-in, boundary-surface coupling and attention gain, from a model that realises this account."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1994)", "relation": "uses"},
+    {"work": "Dresp and Grossberg (1997)", "relation": "uses"},
+    {"work": "Leonards and Singer (1998)", "relation": "compares"},
+    {"work": "Yu and Levi (1997a)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Achromatic inducers facilitate achromatic targets, and chromatic inducers facilitate chromatic targets; each kind tends to suppress detection of the other.", "page": 4},
+    {"claim": "Chromatic facilitation is strongest for isoluminant inducers.", "page": 5},
+    {"claim": "Achromatic facilitation appears at 30 ms of inducer exposure, and chromatic facilitation needs longer, consistent with the Leonards and Singer (1998) figure-ground data.", "page": 8},
+    {"claim": "Results point to two separate grouping mechanisms, one for luminance-defined and one for colour-defined form grouping.", "page": 10}
+  ],
+  "limits_stated": [
+    "The explanation cannot rest on achromatic versus chromatic processing alone, because a faster achromatic pathway does not explain the whole pattern.",
+    "The M-P speed difference may be too small to account for the timing results.",
+    "The surface explanation is qualitative.",
+    "There are two observers; one is described as 'one of us' and not named (page 2)."
+  ],
+  "open_points": [
+    "Experiment numbering differs between the abstract and the body.",
+    "Target exposure is given as about 32 ms in some sections and 30 ms in others; the inducer exposures used (32, 64, 192 ms or 30, 60, 190 ms) cannot be confirmed from the text.",
+    "The spatial-separation conditions are listed as 0, 20, 30 arcmin and 2 degrees, while the results also refer to 1 degree and state that BD was run only at 0 and 20 arcmin.",
+    "The contrast levels plotted in the figures (about 0.2 to 1.0 D-Lum) are read from the figures and are approximate; the text does not list them.",
+    "Whether observer BD is one of the two authors is not settled by the text.",
+    "The method behind the theoretical contrast thresholds in the captions is not stated, and no significance tests are reported."
+  ],
+  "lamina": [
+    {"module": "kernel", "how": "none; the paper prints no shunting rate or signal function."},
+    {"module": "pathway", "how": "none; the paper gives no term or learning law."},
+    {"module": "layer", "how": "verbal only: the paper locates achromatic and chromatic pooling no later than V1 complex cells."},
+    {"module": "cartword", "how": "none."},
+    {"module": "listparse", "how": "none."},
+    {"module": "kg14", "how": "none."},
+    {"module": "laminart", "how": "verbal only: boundary completion after pooling of colour and luminance signals, with no equations."},
+    {"module": "lightness", "how": "verbal only: illuminant discounting in the surface system."},
+    {"module": "fillingin", "how": "verbal only: surface filling-in by diffusion with boundaries as barriers, and surface capture."},
+    {"module": "match", "how": "none; the paper uses surface competition for attention, not an ART search or reset."},
+    {"module": "learning", "how": "none."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The paper reports three psychophysical detection experiments and prints no model equations on any of its 13 pages (Equations section; Page views, PDF pp. 1 to 13), so it is a data paper and kind stays experimental-data and the port verdict stays not-a-model."
+}

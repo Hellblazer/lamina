@@ -1,0 +1,264 @@
+{
+  "tumbler": "1.12.524",
+  "title": "Cortical Dynamics of Figure-Ground Separation in Response to 2D Pictures and 3D Scenes: How V2 Combines Border Ownership, Stereoscopic Cues, and Gestalt Grouping Rules",
+  "authors": ["Stephen Grossberg"],
+  "year": 2016,
+  "venue": "Front. Psychol. 6:2054 (Perception Science section, Frontiers in Psychology)",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": [
+    "facade",
+    "3d-laminart",
+    "boundary-completion",
+    "surface-filling-in",
+    "surface-contour-feedback",
+    "near-to-far-inhibition",
+    "absolute-to-relative-disparity",
+    "border-ownership",
+    "kanizsa-square",
+    "neon-color-spreading",
+    "attention-shroud",
+    "monocular-boundaries"
+  ],
+  "summary": "Grossberg (2016) combines the FACADE model and its laminar extension, 3D LAMINART, to explain how V2 border-ownership cells combine contrast preference, binocular stereo, side-of-figure, grouping, attention and timing. Boundary completion and surface filling-in run as complementary streams, and surface contour feedback strengthens consistent boundaries and prunes inconsistent ones through near-to-far inhibition. A V1-to-V2 shunting circuit turns absolute into relative disparity; the paper's only model output is tuning curves and shift statistics credited to Grossberg et al. (2011) and compared with Thomas et al. (2002). The paper claims the circuits explain the von der Heydt series of V2 data and makes attention and persistence predictions it calls untested. Its circuit equations are not printed; the rest is verbal explanation of earlier simulations.",
+  "named_models": [
+    "FACADE",
+    "3D LAMINART",
+    "LAMINART",
+    "absolute-to-relative disparity model (Grossberg et al. 2011)"
+  ],
+  "mechanisms": [
+    {
+      "name": "Boundary completion by bipole cells",
+      "what_it_does": "Completes oriented boundaries in V2 interstripes with long-range collinear excitation and short-range inhibition; pools opposite contrast polarities.",
+      "page": null
+    },
+    {
+      "name": "End gaps at T-junctions",
+      "what_it_does": "Stronger horizontal bipole groupings inhibit weaker vertical ones near a junction, creating end gaps.",
+      "page": 7
+    },
+    {
+      "name": "Surface filling-in in FIDOs",
+      "what_it_does": "Filling-in spreads outward within depth-specific filling-in domains per opponent color or lightness; boundaries act as generators and barriers; feature contours seed it.",
+      "page": null
+    },
+    {
+      "name": "Surface capture",
+      "what_it_does": "Feature contour inputs distributed across depths are captured by positionally aligned boundaries.",
+      "page": 5
+    },
+    {
+      "name": "Surface contour network",
+      "what_it_does": "Contrast-sensitive on-center off-surround network acting on filled-in activities within each FIDO; output is sensitive to one contrast polarity only.",
+      "page": null
+    },
+    {
+      "name": "Surface-to-boundary feedback",
+      "what_it_does": "On-center off-surround network returns surface contour signals to the boundaries that induced them; strengthens consistent boundaries and prunes spurious ones at the same position and farther depths.",
+      "page": null
+    },
+    {
+      "name": "Near-to-far surface contour inhibition",
+      "what_it_does": "Inhibition across depth, weakening as depth difference grows, separates figure from ground so border ownership passes to figural boundaries; shown as a depth profile for Kanizsa squares.",
+      "page": 6
+    },
+    {
+      "name": "Monocular boundaries",
+      "what_it_does": "Monocular boundaries are added to binocular boundary representations at all depths along their lines of sight, possibly in layer 4.",
+      "page": 6
+    },
+    {
+      "name": "Absolute-to-relative disparity circuit",
+      "what_it_does": "V1 layer 2/3 complex cells tuned to absolute disparity project to V2 layers 6 and 4 as a shunting on-center off-surround network with lateral inhibition; the inhibition shifts the tuning peak so layer 4 codes relative disparity.",
+      "page": 8
+    },
+    {
+      "name": "Layer 6-to-4 attentional folded feedback",
+      "what_it_does": "Top-down attentional signals enter cortex in layer 1 and prime layer 4 through a layer 6-to-4 modulatory on-center off-surround shunting network.",
+      "page": 11
+    },
+    {
+      "name": "Layer 2/3 bipole loop",
+      "what_it_does": "Horizontal bipole groupings in layer 2/3 engage a layer 2/3-to-6-to-4-to-2/3 loop.",
+      "page": 11
+    },
+    {
+      "name": "Modulatory learned surface-to-boundary feedback",
+      "what_it_does": "Surface-to-boundary feedback multiplies bottom-up signals and cannot drive target cells alone; its connections are learned in a positionally specific way.",
+      "page": null
+    },
+    {
+      "name": "Shunting on-center off-surround attention and grouping selection",
+      "what_it_does": "The V1-to-V2 shunting circuit is claimed to explain contrast gain control, attentional focusing and grouping selection (as cited).",
+      "page": 11
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": [
+      "surface contour network values",
+      "bipole network values",
+      "FIDO filling-in rates",
+      "layer 6-to-4 gains",
+      "depth-decay of inhibition",
+      "criterion for choosing the Figure 12D and Figure 13 values",
+      "kernel shape and units of sigma_inh",
+      "whether D- is a relative or absolute amplitude"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Relative disparity shift (Grossberg et al. 2011 as reprinted)",
+      "figure": "Figures 11 to 13, pages 8 to 10 (captions credit Grossberg et al. 2011)",
+      "shows": "Peak shift of V2 layer 4 disparity tuning as the surround disparity changes, and the shift ratio distribution compared with Thomas et al. (2002); D- and sigma_inh swept over three parameter sets.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Depth ordering of Kanizsa squares",
+      "figure": "Figure 9, page 6",
+      "shows": "Cross-section of total inhibitory signal across depth at two brightness levels.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Border ownership and contrast preference in V2 cells",
+      "source_cited": "Zhou et al. (2000)"
+    },
+    {
+      "finding": "Surround effects in V2 figure-ground responses",
+      "source_cited": "Zhang and von der Heydt (2010) (consistent with the broad off-surround; not simulated)"
+    },
+    {
+      "finding": "Fragmented Cornsweet figures",
+      "source_cited": "Zhang and von der Heydt (2010)"
+    },
+    {
+      "finding": "Stereoscopic edges and figure-ground selectivity in V2",
+      "source_cited": "von der Heydt et al. (2000); Qiu and von der Heydt (2005)"
+    },
+    {
+      "finding": "Attention and figure-ground covariation",
+      "source_cited": "Qiu et al. (2007)"
+    },
+    {
+      "finding": "Figure-ground persistence",
+      "source_cited": "O'Herron and von der Heydt (2009)"
+    },
+    {
+      "finding": "Relative disparity shift statistics",
+      "source_cited": "Thomas et al. (2002)"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "verdict_note": "The note records no numbered equations and no displayed math on PDF pages 1 to 15 (Equations section), so the paper prints no model equations to build; the disparity circuit is described only in words (page 8).",
+    "blockers": [
+      "No equation for the shunting activity, kernels, gains or input mapping of the absolute-to-relative disparity circuit is printed.",
+      "No equations are printed for the surface contour network, surface-to-boundary feedback, bipole grouping, FIDO filling-in or the layer 6-to-4 attention network.",
+      "Only two parameters (D- and sigma_inh) are printed, and only in figure captions.",
+      "The numerical method and step size are not printed on any page.",
+      "Sections 1 and 4 are verbal synthesis, not a model."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Equations and remaining parameters from Grossberg et al. (2011)",
+      "Equations and parameters for angle-cell and collinear bipole learning from Grossberg and Swaminathan (2004)",
+      "Equations for surface contour and filling-in from Fang and Grossberg (2009)",
+      "A numerical scheme and step size, which the paper does not give"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1987, 1994, 1997, 2014)", "relation": "extends"},
+    {"work": "Grossberg (1999); Grossberg and Swaminathan (2004); Grossberg and Yazdanbakhsh (2005); Cao and Grossberg (2005, 2012); Grossberg et al. (2008); Fang and Grossberg (2009); Leveille et al. (2010)", "relation": "extends"},
+    {"work": "Grossberg and Raizada (2000); Raizada and Grossberg (2001)", "relation": "extends"},
+    {"work": "Grossberg et al. (2011)", "relation": "uses"},
+    {"work": "Grossberg et al. (2011)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg et al. (2011)", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Swaminathan (2004)", "relation": "cites-for-equations"},
+    {"work": "Fang and Grossberg (2009)", "relation": "cites-for-equations"},
+    {"work": "Grossberg et al. (2002)", "relation": "uses"},
+    {"work": "Grossberg and Howe (2003); Grossberg (1994, 1997)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Craft et al. (2007)", "relation": "compares"},
+    {"work": "Zhang and von der Heydt (2010)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg et al. (2011)",
+    "Grossberg and Swaminathan (2004)",
+    "Fang and Grossberg (2009)"
+  ],
+  "key_claims": [
+    {
+      "claim": "The combined 3D LAMINART circuits explain the main properties of V2 border-ownership cells in the von der Heydt series, including the time course.",
+      "page": null
+    },
+    {
+      "claim": "Near-to-far surface contour inhibition separates figure from ground, so border ownership passes to the figural boundaries.",
+      "page": null
+    },
+    {
+      "claim": "For complete object boundaries, bottom-up activation is sufficient and comes before horizontal bipole interactions confirm them; filling-in and horizontal grouping run in parallel.",
+      "page": 8
+    },
+    {
+      "claim": "The same feedback helps explain why brighter Kanizsa squares appear nearer.",
+      "page": 6
+    },
+    {
+      "claim": "The V1-to-V2 shunting circuit also explains contrast gain control, attentional focusing and grouping selection (as cited).",
+      "page": 11
+    }
+  ],
+  "limits_stated": [
+    "The disparity model reproduces peak positions and shifts but not all amplitudes of the data (Figure 12 caption, page 9).",
+    "The surround effects of Zhang and von der Heydt (2010) are consistent with the broad off-surround but are not simulated (Section 4).",
+    "The paper says the model is simple.",
+    "The paper calls its Necker cube attention prediction untested (Section 4).",
+    "It criticizes Craft et al. (2007): its top-down signals do not say which positions to target, a problem it says becomes unmanageable in scenes with many objects (Section 5)."
+  ],
+  "open_points": [
+    "The criterion for the Figure 12D and Figure 13 values is not printed; the caption says only 'best results'.",
+    "No equation is printed, so what D- and sigma_inh multiply is not stated.",
+    "Whether D- is a relative or absolute amplitude is not stated; the caption says 'amplitude modulation'.",
+    "The inhibitory kernel shape and the units of sigma_inh are not printed.",
+    "The numerical method and step size for the Grossberg et al. (2011) simulation are not printed.",
+    "Whether Figure 9 is a computed output or a schematic is not stated; it is read as a schematic.",
+    "The Figure 14 caption names V2 layer 6 as the source of top-down attention, while the text and the drawn projection place the entry in layer 1; the note reads the two as consistent.",
+    "Page 12 (Figure 15) was read by the first verifier only; the second verifier did not confirm it."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The absolute-to-relative disparity circuit is a shunting on-center off-surround network with lateral inhibition (Section 2), and the surface contour network is an on-center off-surround network; no kernel equation or shape is printed."},
+    {"area": "pathway", "how": "Modulatory, multiplicative surface-to-boundary feedback and layer 6-to-4 attentional gating; learned surface contour and angle-cell associations, positionally specific."},
+    {"area": "layer", "how": "Absolute-to-relative disparity maps V1 layer 2/3 to V2 layers 6 and 4; attention enters layer 1 and primes layer 4 through layer 6; the layer 2/3 bipole loop runs 2/3-6-4-2/3."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "The 3D LAMINART boundary stream, bipole completion and surface-boundary feedback are the paper's main subject (Sections 1 and 3)."},
+    {"area": "lightness", "how": "Brighter Kanizsa squares appear nearer (Figure 9, page 6), shown as a schematic depth profile of inhibition; no lightness solver is described."},
+    {"area": "fillingin", "how": "Surface filling-in in depth-specific FIDOs, seeded by feature contours and bounded by boundaries, with the surface contour network (Section 1, Section 3)."},
+    {"area": "match", "how": "none; the paper cites ART for modulatory learned feedback in general and does not name the ART matching rule."},
+    {"area": "learning", "how": "Angle-cell to collinear-bipole and surface contour associations are learned during development, as cited (Grossberg and Swaminathan 2004; Grossberg et al. 2002); no learning law is printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters (criterion for Figure 12D and 13 values)",
+      "Simulations (Figure 9 computed or schematic)",
+      "Architecture (layer of top-down attention source)",
+      "Page views (page 12 not confirmed by second verifier)"
+    ]
+  }
+}

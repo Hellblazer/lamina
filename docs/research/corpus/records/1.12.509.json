@@ -1,0 +1,146 @@
+{
+  "tumbler": "1.12.509",
+  "title": "Neural Elements for Predictive Coding",
+  "authors": ["Shipp, S."],
+  "year": 2016,
+  "venue": "Frontiers in Psychology 7:1792",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper proposes a laminar template with mechanisms and prints no model equations (none on pp. 1 to 21; the Figure 1 caption defers to Equation A3 of Kanai et al. 2015, which is not printed here), so the verdict stays not-a-model.",
+  "family": ["laminar-vision", "neuroscience-data"],
+  "tags": [
+    "predictive-coding",
+    "generalized-predictive-coding",
+    "laminar-microcircuit",
+    "expectation-error-precision-units",
+    "sst-martinotti",
+    "pv-interneurons",
+    "corticogeniculate-feedback",
+    "layer-1-apical-targeting",
+    "forward-backward-separation",
+    "free-energy",
+    "template",
+    "review"
+  ],
+  "summary": "Shipp (2016) is a review, not a model paper. It combines generalized predictive coding with the canonical laminar microcircuit to propose a provisional schematic template for one mid-tier visual area. Expectation, error and precision units are assigned to pyramidal subclasses, with SST/Martinotti cells proposed for the negative feedback loop. The paper reviews the evidence for six parts of the template across cortical layers, LGN and cingulate control. It concludes that forward and backward projections come from separate populations, as the theory needs, but that the template omits PV interneurons and much of the microcircuit. The paper contains no simulations and no numbered equations.",
+  "named_models": [
+    "generalized predictive coding (gPC)",
+    "provisional laminar template (Figure 3; the Shipp et al. 2013 template reproduced in Figure 1)",
+    "canonical microcircuit (Bastos et al. 2012)"
+  ],
+  "mechanisms": [
+    {"name": "expectation, error and precision units as pyramidal subclasses", "what_it_does": "Expectation units (rectangles) encode causes; error units (circles) compare a local expectation with a descending prediction; precision units (triangles) control the gain of error units.", "page": "6"},
+    {"name": "negative feedback loop via Martinotti (SST) interneurons", "what_it_does": "Inhibition from error unit back to expectation unit (pathway 8), with SST cells proposed to carry pathways 8 and 14.", "page": "6; 9 to 10"},
+    {"name": "precision as gain on error units", "what_it_does": "Precision acts as a gain on error units, with a link to attention; given only in verbal form (free energy as a weighted sum of squared prediction errors; expected precision from squared prediction error).", "page": "3; 15"},
+    {"name": "PV feedforward divisive gain control", "what_it_does": "PV interneurons named as giving feedforward gain control with divisive action; the template omits a PV role, which the paper calls a clear deficit.", "page": "9 to 10"},
+    {"name": "SST subtractive action with surround suppression", "what_it_does": "SST interneurons named as giving subtractive action and surround suppression.", "page": "9 to 10"},
+    {"name": "canonical microcircuit relays", "what_it_does": "Layer 4 to layer 2/3, layer 2/3 to layer 5, and layer 5 to layer 6 as a weaker final relay; reverse excitatory pyramid-to-pyramid feedback treated as rare or absent at these steps.", "page": "5"},
+    {"name": "layer 1 apical targeting", "what_it_does": "Backward terminations in layer 1: about 20 percent contact inhibitory neurons with cell bodies there, about 80 percent form on apical dendrites of pyramidal cells.", "page": "13 to 14"},
+    {"name": "apical dendrite and calcium spike amplification", "what_it_does": "Named as a shared mechanism, citing Larkum 2013; the paper's own description is not recorded in the note.", "page": null},
+    {"name": "reverse-phase corticogeniculate feedback", "what_it_does": "A layer 6 corticogeniculate simple cell sends a prediction to LGN with reversed sign: a same-phase prediction is subtracted from its own channel and added to the opposite channel; the orthogonal component is a suppressive addition to rival orientation channels. Partly conjectural.", "page": "13"},
+    {"name": "laminar separation of forward and backward source populations", "what_it_does": "Forward (error) and backward (expectation) projecting cells come from separate populations, which the paper calls a successful anatomical prediction of the theory.", "page": "16"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "kernels",
+      "weights",
+      "gains (including the precision gain)",
+      "time constants",
+      "the non-linear backward transform",
+      "nonlinearities generally"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Forward and backward source populations are separated by layer, the laminar pattern the theory needs.", "source_cited": "Figure 2 (p. 5), primate and rodent visual cortex; Section 4 (pp. 3 to 4); Section 12 (p. 16)"},
+    {"finding": "Strong connections between cells with similar receptive-field structure, outnumbered by weaker connections between dissimilar cells, govern receptive-field tuning and dominate phase-dependent membrane-potential modulation.", "source_cited": "Cossell et al. 2015, as reported in Section 6 (p. 9)"},
+    {"finding": "Optogenetic depression of visual responses in layers 2 to 5.", "source_cited": "Olsen et al. 2012; Bortone et al. 2014; fits the template on first inspection but has discrepant aspects (Section 10, pp. 14 to 15)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No numbered or displayed equation on any PDF page",
+      "No kernel, weight, gain, time constant or nonlinearity is given",
+      "The non-linear backward transform has no stated form (the paper says it must be non-linear, p. 11)",
+      "The precision gain is verbal only (pp. 3 and 15)",
+      "The paper is not a port source in the sense the lamina corpus uses"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Equation A3 of Kanai et al. 2015, which the Figure 1 caption cites for the dynamics; not printed here",
+      "A parameterised form of the precision gain and the backward transform, from a later model paper",
+      "Values for every kernel, weight, gain and time scale, from the cited studies or a fitting procedure"
+    ]
+  },
+  "builds_on": [
+    {"work": "Friston and Kiebel 2009", "relation": "uses"},
+    {"work": "Friston 2008, 2009", "relation": "uses"},
+    {"work": "Rao and Ballard 1999", "relation": "extends"},
+    {"work": "Mumford 1992", "relation": "uses"},
+    {"work": "Bastos et al. 2012", "relation": "uses"},
+    {"work": "Shipp et al. 2013", "relation": "uses"},
+    {"work": "Kanai et al. 2015", "relation": "cites-for-equations"},
+    {"work": "Wang et al. 2006", "relation": "uses"},
+    {"work": "Jehee and Ballard 2009", "relation": "uses"},
+    {"work": "Adams et al. 2013a", "relation": "uses"},
+    {"work": "Olsen et al. 2012", "relation": "compares"},
+    {"work": "Bortone et al. 2014", "relation": "compares"},
+    {"work": "Kogo and Trengove 2015", "relation": "compares"},
+    {"work": "Yoshimura and Callaway 2005", "relation": "compares"},
+    {"work": "Wilson et al. 2012", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Kanai et al. 2015 (Equation A3, cited in the Figure 1 caption, p. 4)"
+  ],
+  "key_claims": [
+    {"claim": "Predictive coding theory and the canonical microcircuit can inform each other; the separation of forward and backward source populations is a successful anatomical prediction of the theory.", "page": "16"},
+    {"claim": "The template's crossover action of backward prediction addresses two problems: suppression through an excitatory backward connection, and a negative prediction error.", "page": "14"},
+    {"claim": "The template predicts that minimal forward transmission in mouse V1 is disynaptic or trisynaptic.", "page": "7"},
+    {"claim": "SST/Martinotti neuron characteristics lend themselves to pathways 8 and 14, though they cannot be held to demonstrate that motif.", "page": "9 to 10"}
+  ],
+  "limits_stated": [
+    "The template is minimalist and exploratory.",
+    "Expectation, error and precision units have not yet been satisfactorily distinguished in pyramidal populations.",
+    "Measuring intrinsic connectivity requires paired or multiple intracellular recording.",
+    "The layer 5 and layer 6 studies are restricted to primary areas, which have no backward connections.",
+    "The optogenetic findings do not fit the template cleanly.",
+    "The state units are left out of the template.",
+    "The lack of an overt PV role is a clear deficit (Section 7).",
+    "Rodent and primate differences in cortical organization are treated as unmodelled noise (Section 1).",
+    "A minimal monosynaptic forward transmission in mouse V1 has yet to be demonstrated (Section 5)."
+  ],
+  "open_points": [
+    "The template's expectation, error and precision units are not yet distinguished in pyramidal populations.",
+    "The role of PV interneurons is unsettled; the template omits it.",
+    "The burst-firing hyperpolarization period on p. 12 is printed as '100 m'; the note doubts the unit is ms and does not settle it.",
+    "Figure 5 insets print axes only; sector values are not printed on p. 13.",
+    "Equation A3 of Kanai et al. 2015 cannot be checked against this paper.",
+    "The volume and article number 7:1792 are given, but no page range is shown.",
+    "The author calls the template falsifiable, but the text names no specific falsifying experiment beyond the retrograde-tracing and paired-recording tests in Section 6.",
+    "The school assignment (other-modelling) is the note's judgment from the author's framing, not a statement of the paper."
+  ],
+  "lamina": [
+    "kernel: the paper names PV divisive gain control and SST subtractive action with surround suppression, with no functional form; nothing here can be taken as a kernel.",
+    "pathway: the template's pathways 5, 6, 8, 12, 13 and 14 (Figure 3) and their signs for most connections; topology only, no term or law.",
+    "layer: layers 4, 3B, 2/3, 5 and 6, and layer 1 apical targeting, as the template's assignments for expectation, error and precision units."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters (the '100 m' unit doubt, Audit B)",
+      "Equation reconciliation (second transcription was not blind to the note)",
+      "Index quality (text-layer damage only; page images checked in Audit A)"
+    ]
+  }
+}

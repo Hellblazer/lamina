@@ -1,0 +1,211 @@
+{
+  "tumbler": "1.12.572",
+  "title": "Border ownership from intracortical interactions in visual area V2",
+  "authors": ["Li Zhaoping"],
+  "year": 2005,
+  "venue": "Neuron 47(1), 143-153",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "border-ownership",
+    "v2",
+    "lateral-excitation",
+    "disynaptic-inhibition",
+    "t-junction",
+    "convexity-bias",
+    "conduction-delay",
+    "normalization",
+    "figure-ground",
+    "occlusion",
+    "attention",
+    "contrast-polarity"
+  ],
+  "summary": "Zhaoping builds a network model of V2 in which local intracortical connections alone, with no top-down feedback and no T-junction or corner detectors, assign border ownership to one side of a contour. Each location and orientation has a pair of pyramidal cells preferring opposite owners, each with an inhibitory interneuron, linked by distance-limited excitation and disynaptic inhibition with a convexity bias. The model favors the context-consistent figure for squares, an occluder, a C-shape, a transparent rectangle and four squares, and its signal emerges at about 2 to 3 membrane time constants for squares of three sizes. A contrast-polarity and attention extension is offered as a coarse, speculative addition.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "finite-range lateral excitation",
+      "what_it_does": "Monosynaptic excitation between cells at different locations and orientations, with a seven-case kernel J that depends on the relative angles of the two border segments and decays with distance, vanishing beyond 10 grid units.",
+      "page": 10
+    },
+    {
+      "name": "disynaptic lateral inhibition through paired interneurons",
+      "what_it_does": "A pyramidal cell excites the interneuron at its own location and orientation through W, built from the J values of the two cells with opposite preferred ownership; the interneuron inhibits the pyramidal cells.",
+      "page": 10
+    },
+    {
+      "name": "convexity bias",
+      "what_it_does": "A right-turn link between border segments is stronger than a left-turn link, which biases ownership toward the convex side.",
+      "page": 4
+    },
+    {
+      "name": "T-junction consistency connections",
+      "what_it_does": "For near-perpendicular segment pairs within distance 2 that meet one of two angle-product conditions, J and W take their own expressions, with f_T(d) = (11/90) exp(-d/6); these connections are zero outside the condition.",
+      "page": 10
+    },
+    {
+      "name": "spread of inhibition across orientations (psi)",
+      "what_it_does": "The interneuron's inhibition reaches neighboring orientations at the same location, with weight 0.8 at pi/12 and 0.1 at pi/6.",
+      "page": 10
+    },
+    {
+      "name": "quadratic suppressive normalization",
+      "what_it_does": "A suppressive input of -(a_i)^2/128, where a_i is the summed pyramidal output of nearby locations within 2 grid units.",
+      "page": 10
+    },
+    {
+      "name": "axonal conduction delays",
+      "what_it_does": "Each connection carries a delay drawn from 0.8 to 1.0 membrane time constants; the model is a system of delay differential equations.",
+      "page": 10
+    },
+    {
+      "name": "V1 input spread across orientations",
+      "what_it_does": "Each V1 contour input is spread over orientations by an exponential kernel with I_hat = 3.5 and is given equally to the two opposite-ownership cells, so it carries no ownership bias.",
+      "page": 9
+    },
+    {
+      "name": "contrast-polarity channels (augmented model)",
+      "what_it_does": "Each cell is split into two cells of opposite contrast polarity, with connection strengths reduced to 45 percent for the polarity pairings stated in the Figure 5 legend.",
+      "page": 8
+    },
+    {
+      "name": "attentional input bias",
+      "what_it_does": "Adds 20 percent extra input to the cells that prefer the attended figure.",
+      "page": 8
+    }
+  ],
+  "equations": {
+    "numbered_count": 4,
+    "state_variables": ["x(i,theta) pyramidal state", "y(i,theta) interneuron state"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "integration scheme",
+      "time step",
+      "grid extent",
+      "noise generator",
+      "per-connection delay sample",
+      "strengths of the reduced-input runs on page 7",
+      "significance criterion for latency"
+    ],
+    "table_page": 10
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "square contour at three sizes",
+      "figure": "Figure 3A to 3G",
+      "shows": "BOWN latency of 2 to 3 membrane time constants for all sizes; weaker BOWN signal for larger squares; faster initial rise at corner segments than middle segments in the larger squares.",
+      "inputs_printed": true
+    },
+    {
+      "name": "physiological-style stimuli",
+      "figure": "Figure 4A to 4D",
+      "shows": "Ownership toward the context-favored side for an occluding square, a C-shaped figure, a transparent rectangle and four squares with rounded corners; longer latency and weaker signal for borders in conflicting context.",
+      "inputs_printed": false
+    },
+    {
+      "name": "untested model variants",
+      "figure": "Figure 4E and 4F",
+      "shows": "Dramatic changes in perceived surfaces and ownership under slight stimulus variations, which the paper says the model matches; the variants have no physiological test.",
+      "inputs_printed": false
+    },
+    {
+      "name": "augmented model with polarity and attention",
+      "figure": "Figure 5A and 5B",
+      "shows": "A gray figure with changing contrast polarity still assigned to the gray figure; a transparent occluder over black surfaces seen as four white figures; a 20 percent attentional bias making the central square the figure.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Border-ownership tuning of V2 cells to square, occlusion, C-shape, transparency and four-square stimuli.",
+      "source_cited": "von der Heydt and colleagues; Zhou, Friedman and von der Heydt (2000)"
+    },
+    {
+      "finding": "BOWN latency in V2 of about 30 ms after initial response for squares of 3 and 8 degrees, with the same latency for both sizes.",
+      "source_cited": "Sugihara et al. (2003, abstract)"
+    },
+    {
+      "finding": "BOWN signal strength decreases with figure size.",
+      "source_cited": "Zhou, Friedman and von der Heydt (2000)"
+    },
+    {
+      "finding": "Changes in border-ownership signals for two conflicting contextual cases after small stimulus changes, matched by the model's C and D examples.",
+      "source_cited": "Qiu and von der Heydt (2003, J. Vis., abstract)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [],
+    "what_a_port_needs_from_elsewhere": [
+      "An integration scheme and time step, which the paper does not print; the note says the supplemental material it cites may contain them and is not in the PDF.",
+      "A grid extent, since the grid has wrap-around boundaries but no size is given.",
+      "A noise generator; amplitude 0.2 and correlation time about 10 percent of the membrane time constant are printed, the generator is not.",
+      "A per-connection delay draw; the range 0.8 to 1.0 membrane time constants is printed, the sample is not."
+    ]
+  },
+  "builds_on": [
+    {"work": "Zhou, Friedman and von der Heydt (2000)", "relation": "uses"},
+    {"work": "Angelucci et al. (2002)", "relation": "uses"},
+    {"work": "Girard et al. (2001)", "relation": "uses"},
+    {"work": "Heeger (1992)", "relation": "uses"},
+    {"work": "Sugihara et al. (2003)", "relation": "uses"},
+    {"work": "von der Heydt, Zhou and Friedman (2000 and 2003)", "relation": "uses"},
+    {"work": "Qiu et al. (2001)", "relation": "uses"},
+    {"work": "Qiu and von der Heydt (2003)", "relation": "uses"},
+    {"work": "Amari (1972)", "relation": "uses"},
+    {"work": "Nakayama, He and Shimojo (1995)", "relation": "uses"},
+    {"work": "Finkel and Sajda (1994)", "relation": "compares"},
+    {"work": "Craft et al. (2004)", "relation": "compares"},
+    {"work": "Kikuchi and Akashi (2001)", "relation": "compares"},
+    {"work": "Nishimura and Sakai (2004)", "relation": "compares"},
+    {"work": "Heitger et al. (1992)", "relation": "compares"},
+    {"work": "Heider et al. (2000)", "relation": "compares"},
+    {"work": "Grossberg (1994)", "relation": "compares"},
+    {"work": "Li (1998)", "relation": "compares"},
+    {"work": "Zhaoping (2002)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Local intracortical interactions in a V2 model suffice to produce border-ownership tuning, with no top-down feedback, T-junction labels or other mechanisms beyond V2.", "page": 1},
+    {"claim": "BOWN latency is about 2 to 3 membrane time constants and is roughly invariant to the size of simple square figures, without top-down feedback being necessary for that invariance within a range of sizes.", "page": 7},
+    {"claim": "The model assigns ownership to the figure side favored by context for squares, an occluding square, a C-shaped figure, a transparent rectangle and four squares.", "page": 6},
+    {"claim": "The BOWN latency of 2 to 3 times the axonal conduction delay lets contextual information propagate over 2 to 3 times the longest intracortical connection.", "page": 7},
+    {"claim": "Top-down mechanisms may play only a modulatory role.", "page": 7}
+  ],
+  "limits_stated": [
+    "The model is minimal and omits spikes, ion channels and surface feature information in the main text.",
+    "The stability analysis is approximate, because of known difficulties with delay differential equations, and is supported by simulation.",
+    "The model is single-scale; the author notes that real cortex may have scale-invariant connections.",
+    "The conduction latency range is an assumption drawn from one data set and an unpublished analysis.",
+    "The luminance and attention extensions are coarse and speculative.",
+    "T-junction and corner detectors are absent by design.",
+    "No end-stopping simulation is shown for the end-stopping property the T-junction connections predict."
+  ],
+  "open_points": [
+    "The f_1 and f_2 clause prints both as zero for d = 0 as well as d > 10; the note records it as printed and notes that the sums already exclude same-location connections.",
+    "The numerical integration scheme, time step, grid size and noise generator are not printed on any page; the supplemental material may contain them, and the note could not check that.",
+    "The exact delay sample per connection is not given; only the range is printed.",
+    "The latency significance criterion and the reduced-input strengths and sizes on page 7 are not given.",
+    "The supplemental figures cited on page 10 are not in the PDF."
+  ],
+  "lamina": [
+    "kernel: the rate function g_x is piecewise linear with threshold 1 and saturation 2, and g_y is a three-piece function; the rate equations are additive, with no shunting term.",
+    "pathway: distance-decaying excitatory J with a seven-case kernel, disynaptic inhibitory W, the T-junction rules and the normalization input; no habituative gates or learning laws.",
+    "layer: the model has two populations, pyramidal and interneuron, per location and orientation; the note gives no assignment to layers 6, 4 or 2/3.",
+    "laminart: the paper is a V2 border-ownership model; Grossberg (1994) is cited only as a contrast, and no LAMINART component is used.",
+    "none for cartword, listparse, kg14, lightness, fillingin, match and learning: the paper uses none of these mechanisms."
+  ],
+  "verdict_note": "No integration scheme, time step, grid extent or noise generator is printed on pages 9 or 10 (both checked as page images), and the Figure 3 square simulation on page 5 needs all four, so the verdict is partly rather than yes.",
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Audit A corrected 16 items and overturned 3 of 22 absence claims; Audit B corrected 14 sentences; two Codex reconciliation passes left 2 disagreements, both resolved as note-wrong on pages 9 and 10 and corrected in the note.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

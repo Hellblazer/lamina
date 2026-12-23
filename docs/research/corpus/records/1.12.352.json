@@ -1,0 +1,343 @@
+{
+  "tumbler": "1.12.352",
+  "title": "How a Brain Sees: Constructing Reality",
+  "authors": [
+    "Stephen Grossberg"
+  ],
+  "year": 2021,
+  "venue": "Oxford University Press, chapter 3 of Conscious MIND Resonant BRAIN (DOI 10.1093/oso/9780190070557.003.0003)",
+  "kind": "theory-no-equations",
+  "family": [
+    "boundary-surface-vision"
+  ],
+  "tags": [
+    "boundary-completion",
+    "surface-filling-in",
+    "fido",
+    "end-gaps",
+    "bhlaw",
+    "afilm",
+    "neon-colour-spreading",
+    "kanizsa-square",
+    "boundary-webs",
+    "attentional-shroud",
+    "figure-ground",
+    "invisible-boundaries"
+  ],
+  "summary": "The chapter argues that visual perception is built from two complementary processes. Boundary completion forms object outlines inward between collinear inducers, oriented and insensitive to contrast polarity. Surface filling-in spreads brightness and colour outward from sources within depth-selective domains, unoriented and polarity-sensitive. Its central claim is that boundaries are invisible and seen only through the surfaces they contain, and that all conscious visual qualia are surface percepts. Illusions such as the Kanizsa square and neon colour spreading motivate the two processes, which the chapter then extends to texture grouping, shading, figure-ground separation, lightness anchoring (BHLAW, aFILM) and paintings. The results are qualitative. The text gives no equations or parameters, and some figures rest on simulations published elsewhere.",
+  "named_models": [
+    "BHLAW (Blurred Highest Luminance As White)",
+    "HLAW (Highest Luminance As White)",
+    "aFILM (Anchored Filling-In Lightness Model)"
+  ],
+  "mechanisms": [
+    {
+      "name": "boundary completion",
+      "what_it_does": "Forms object outlines inward between pairs or more collinear inducers, oriented, insensitive to contrast polarity; cells pool both polarities with orientation tuning.",
+      "page": null
+    },
+    {
+      "name": "surface filling-in within FIDOs",
+      "what_it_does": "Spreads brightness and colour outward from sources within depth-selective filling-in domains, without orientation, sensitive to contrast polarity; stops at boundaries.",
+      "page": null
+    },
+    {
+      "name": "feature contours and boundary contour signals",
+      "what_it_does": "Feature contours (surface brightness signals) are induced just inside boundaries, captured by boundary contour signals, and fill in within FIDOs.",
+      "page": null
+    },
+    {
+      "name": "multiple-scale boundary webs",
+      "what_it_does": "Boundary cells at several scales; small cells respond nearest a bounding contour.",
+      "page": null
+    },
+    {
+      "name": "cooperative-competitive grouping feedback",
+      "what_it_does": "Feedback across space and orientation selects a sharp grouping from an initially fuzzy band of orientations.",
+      "page": 14
+    },
+    {
+      "name": "end gaps",
+      "what_it_does": "Form where a stronger boundary abuts a weaker like-oriented one. The text defers their mechanism to Chapter 4.",
+      "page": 32
+    },
+    {
+      "name": "first competitive stage",
+      "what_it_does": "Spatial competition between like-oriented boundary signals, named as one stage in hypercomplex cell computation. Its form is not given.",
+      "page": null
+    },
+    {
+      "name": "shunting on-center off-surround illuminant discounting",
+      "what_it_does": "Discounts the illuminant and normalises activities without saturation before boundary formation. Stated in words only.",
+      "page": 21
+    },
+    {
+      "name": "BHLAW lightness anchoring",
+      "what_it_does": "Blurs a highest-luminance region with a kernel; a region smaller than the kernel appears self-luminous, a region as large as or larger than it is renormalised to white. Described in words only.",
+      "page": 28
+    },
+    {
+      "name": "aFILM",
+      "what_it_does": "Anchored filling-in lightness model, named as the published model in Grossberg and Hong (2006); the text gives its output only.",
+      "page": 27
+    },
+    {
+      "name": "surface-shroud resonance and attentional shroud collapse",
+      "what_it_does": "A shroud collapses by inhibition of return or activity-dependent habituation, releasing attention to a new surface.",
+      "page": null
+    },
+    {
+      "name": "T-junction figure-ground trigger",
+      "what_it_does": "T-junctions between figure and background are said to start figure-ground separation. The full mechanism is deferred to Chapter 4.",
+      "page": null
+    },
+    {
+      "name": "Olitski mist mechanism",
+      "what_it_does": "Gradual chromatic and luminance gradients form multiple-scale boundary webs on depth-selective surfaces, giving a sense of looking into mist. Verbal account only.",
+      "page": null
+    },
+    {
+      "name": "Davis band grouping",
+      "what_it_does": "Weak boundaries between low-contrast stripes let filling-in span several stripes, grouping them into bands; larger groupings drive larger spatial scales. Verbal account only.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "feature contour signals",
+      "boundary contour (BC) signals",
+      "surface brightness"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "kernel sizes",
+      "rates",
+      "thresholds",
+      "weights",
+      "gains",
+      "BHLAW blurring kernel",
+      "first competitive stage form",
+      "boundary-web scale set",
+      "depth-selective FIDO equations",
+      "feedback equations choosing the final grouping",
+      "signs between populations"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {
+      "name": "Kanizsa square percept",
+      "figure": "3.8 (PDF p. 9)",
+      "shows": "Feature contours just inside the pac-man boundaries, the square boundary they define, and filled-in surface brightness of the square. Source: Gove, Grossberg and Mingolla 1995.",
+      "inputs_printed": true
+    },
+    {
+      "name": "reverse-contrast Kanizsa square percept",
+      "figure": "3.9 (PDF p. 9)",
+      "shows": "Dark and bright feature contours roughly balance, so the square boundary is present but the surface is not brighter than the background. Source: Gove, Grossberg and Mingolla 1995.",
+      "inputs_printed": null
+    },
+    {
+      "name": "grouping simulations",
+      "figure": "3.18",
+      "shows": "Emergent vertical, vertical and horizontal, horizontal, and horizontal and diagonal boundaries from arrays of 3 by 3 objects of six vertical segments. The caption and text disagree on panel letters. Source: Grossberg and Mingolla 1987.",
+      "inputs_printed": true
+    },
+    {
+      "name": "SAR image processing",
+      "figure": "3.24 (PDF p. 21)",
+      "shows": "Illuminant discounted without saturation; multiple-scale boundary webs and fill-in recover small posts as well as trees and shadows. Source: Mingolla, Ross and Grossberg 1999.",
+      "inputs_printed": true
+    },
+    {
+      "name": "aFILM double brilliant illusion",
+      "figure": "3.33 (PDF p. 27)",
+      "shows": "Anchored lightness output, panel D. Source cited in figure as Grossberg and Hong (2004); text cites Grossberg and Hong (2006).",
+      "inputs_printed": true
+    },
+    {
+      "name": "BHLAW rule and Gilchrist key data",
+      "figure": "3.36 and 3.37 (PDF pp. 28-29)",
+      "shows": "BHLAW succeeds on Gilchrist key data where HLAW fails (Figure 3.35 is the HLAW baseline). Self-luminous versus white depends on region size against kernel size. Source: Grossberg and Hong 2004, 2006.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Kanizsa square brightness; brighter squares look closer",
+      "source_cited": "Ashley 1898; Dosher, Sperling and Wurst 1986"
+    },
+    {
+      "finding": "Neon colour spreading",
+      "source_cited": "Varin 1971; van Tuijl 1975; van Tuijl and de Weert 1979"
+    },
+    {
+      "finding": "Texture grouping by collinear and nearer inducers (Beck's L and T texture; tripartite texture)",
+      "source_cited": "Beck; Beck, Sutter and Ivry"
+    },
+    {
+      "finding": "Global letter forms",
+      "source_cited": "Navon"
+    },
+    {
+      "finding": "Glare, double brilliant illusion and gloss by attached highlight",
+      "source_cited": "Zavagno 1999; Bressan 2001; Beck and Prazdny 1981"
+    },
+    {
+      "finding": "Highest Luminance As White rule, Gelb effect and Area effect",
+      "source_cited": "Wallach 1976; Gilchrist et al. 1999"
+    },
+    {
+      "finding": "Blind spot and retinal veins are not normally seen (stabilised images fade; retinal jiggle)",
+      "source_cited": null
+    },
+    {
+      "finding": "Depth from a 2D textured disk and shaded ellipse; 3D surface from discrete black shapes",
+      "source_cited": "Todd and Akerstrom 1987"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "no numbered or displayed equations in the text",
+      "no numeric kernel, weight, rate, threshold or gain anywhere in the text",
+      "form of the first competitive stage not given",
+      "depth-selective FIDO equations not given; deferred to Chapters 4 and 11",
+      "feedback equations that choose the final grouping not given",
+      "BHLAW blurring kernel not given",
+      "aFILM equations not printed in this text",
+      "form of the signs between populations not given"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "aFILM equations and parameters from Grossberg and Hong (2006)",
+      "Kanizsa and reverse-contrast simulation equations from Gove, Grossberg and Mingolla (1995)",
+      "grouping equations from Grossberg and Mingolla (1987)",
+      "SAR processing from Mingolla, Ross and Grossberg (1999)",
+      "end-gap and depth material from Chapters 4 and 11 of the same book"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1984a",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg 2008",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg and Zajac 2017",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Gove, Grossberg and Mingolla 1995",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla 1987",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Hong 2004",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Hong 2006",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Pinna and Grossberg 2005",
+      "relation": "uses"
+    },
+    {
+      "work": "Mingolla, Ross and Grossberg 1999",
+      "relation": "uses"
+    },
+    {
+      "work": "Wallach 1976",
+      "relation": "corrects"
+    },
+    {
+      "work": "Livingstone and Hubel 1988",
+      "relation": "compares"
+    },
+    {
+      "work": "Searle 1998",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Hong 2006",
+    "Gove, Grossberg and Mingolla 1995",
+    "Grossberg and Mingolla 1987",
+    "Mingolla, Ross and Grossberg 1999"
+  ],
+  "key_claims": [
+    {
+      "claim": "All boundaries are invisible: boundaries carry no visible quality of their own and are seen only through the surfaces they contain.",
+      "page": null
+    },
+    {
+      "claim": "All conscious visual qualia are surface percepts; the author predicted this in 1984.",
+      "page": null
+    },
+    {
+      "claim": "The boundary and surface streams are computationally complementary, and their interaction gives complementary consistency.",
+      "page": null
+    },
+    {
+      "claim": "Recognition can occur without seeing, as with the offset grating; retinal veins and the blind spot are not seen because they are stabilised images.",
+      "page": null
+    },
+    {
+      "claim": "Emergent boundaries help break camouflage, as with a Dalmatian in snow, where local curves and surface elements would be insufficient.",
+      "page": null
+    },
+    {
+      "claim": "BHLAW decides whether a highest-luminance region appears white or self-luminous by comparing its size with the blurring kernel.",
+      "page": 28
+    }
+  ],
+  "limits_stated": [
+    "The simulations in Figures 3.8 and 3.9 do not include the 3D mechanisms that produce depthful figure-ground percepts; these are deferred to Chapter 4.",
+    "The genetic and developmental mechanisms of the complementary streams are not yet well understood.",
+    "A full explanation of how brain processes realise geometrical concepts remains to be given.",
+    "Several figures are referenced but not reproduced, including Figure 1.21 for the stream assignments."
+  ],
+  "open_points": [
+    "Form of the first competitive stage (named in the Figure 3.28 caption; no detail given).",
+    "BHLAW blurring kernel size and form; the text describes it in words only.",
+    "Depth-selective FIDO equations and the boundary-web scale set; the text defers them to Chapters 4 and 11 and promises no equations.",
+    "Feedback equations that choose the final grouping.",
+    "Whether the Figure 3.13 and 3.14 orientation results are the same as the grouping simulations of Figure 3.18.",
+    "End-gap formation and the T-junction trigger are deferred to Chapter 4 and are not explained in this text.",
+    "Figure 3.1 right-edge inset is not legible at print resolution, so its wiring and parameters are not determinable.",
+    "Tables 1.1, 1.3 and 1.4 are cited by number; whether they are in this extract is not determinable.",
+    "Author, year and publisher are printed on PDF page 1, not in the extracted text; the book title is from the running head."
+  ],
+  "lamina": [
+    "kernel: the shunting on-center off-surround that discounts the illuminant before boundary formation (Figure 3.24 caption, PDF p. 21), stated in words only.",
+    "lightness: BHLAW, the lightness anchoring rule inside aFILM, decides white or self-luminous by kernel size against the highest-luminance region (PDF pp. 28-29); no equations.",
+    "fillingin: surface filling-in spreads outward from sources within depth-selective FIDOs and is gated by boundary contours; qualitative only, no equations or parameters.",
+    "laminart: the text assigns the boundary stream to interblob and the surface stream to blob pathways (LGN to V1 to V2 to V4), with no layer 6, 4 or 2/3 detail; a partial conceptual parallel only.",
+    "pathway, layer, cartword, listparse, kg14, match, learning: none; the text names no habituative gate, learning law, or ART search and reset rule."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. It records audit A, audit B, an equation reconciliation (0 rows, no change) and a Codex reconciliation (21 rows: 16 agree, 4 disagree, 1 cannot tell; the 4 disagreements were judged note-wrong and corrected).",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Architecture"
+    ]
+  },
+  "verdict_note": "The chapter prints no numbered or displayed model equations on any of its 36 PDF pages (note, Equations section, checked on every page image), so by the rubric it is theory-no-equations and not-a-model; its aFILM and BHLAW equations sit in Grossberg and Hong (2006), not here."
+}

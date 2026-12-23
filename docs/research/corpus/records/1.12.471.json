@@ -1,0 +1,298 @@
+{
+  "tumbler": "1.12.471",
+  "title": "Pre-attentive segmentation in the primary visual cortex",
+  "authors": [
+    "Li, Zhaoping"
+  ],
+  "year": 2000,
+  "venue": "Spatial Vision 13(1), pp. 25-50",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "attention-and-search"
+  ],
+  "tags": [
+    "bow-tie",
+    "pop-out",
+    "iso-orientation-suppression",
+    "collinear-facilitation",
+    "contour-enhancement",
+    "texture-border",
+    "homogeneity-breakdown",
+    "saliency",
+    "v1-horizontal-connections",
+    "figure-ground-asymmetry",
+    "interneuron",
+    "textons"
+  ],
+  "summary": "Li (2000) models contextual influence in V1 as a grid of hypercolumns, each with 12 orientation pairs of one pyramidal cell and one interneuron. Pyramidal cells excite collinear neighbours and inhibit orthogonally displaced ones through interneurons, giving a bow-tie pattern. Two coupled rate equations are simulated, and the time average of the pyramidal outputs serves as saliency. The model suppresses a target most with iso-oriented surrounds, facilitates collinear targets, raises responses at texture borders and small pop-out targets, and segments equal-statistics textures and a degraded photograph. The author argues this gives pre-attentive segmentation without classification and gives both contour enhancement and boundary highlights in one circuit. Its suppression exceeds the averaged data in Figure 3I, and the full parameter set is in Li (1998a).",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "homogeneity breakdown as salience cue",
+      "what_it_does": "Horizontal intracortical connections raise the response where input homogeneity breaks down, so region borders and pop-out targets become salient.",
+      "page": 1
+    },
+    {
+      "name": "bow-tie horizontal connections",
+      "what_it_does": "Pyramidal cells excite collinear, similarly oriented cells monosynaptically and inhibit similar-orientation cells with orthogonal centre placement disynaptically through interneurons.",
+      "page": 4
+    },
+    {
+      "name": "iso-orientation suppression",
+      "what_it_does": "Surround bars of the same orientation as a central target suppress its response most, random surrounds less and orthogonal surrounds least.",
+      "page": 9
+    },
+    {
+      "name": "collinear facilitation",
+      "what_it_does": "A low-contrast target aligned with high-contrast bars has its response raised, which the paper treats as contour enhancement.",
+      "page": 9
+    },
+    {
+      "name": "within-hypercolumn inhibition across orientations",
+      "what_it_does": "Each location inhibits its other orientations through a spread function psi(Delta theta) acting on the interneurons.",
+      "page": 7
+    },
+    {
+      "name": "time-averaged oscillatory output as saliency",
+      "what_it_does": "The recurrent excitatory and inhibitory cells settle into oscillation, and the time average of the pyramidal outputs over several cycles is the saliency value.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 2,
+    "state_variables": [
+      "x_{i theta} (pyramidal potential)",
+      "y_{i theta} (interneuron potential)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": [
+      "alpha_x",
+      "alpha_y",
+      "psi(Delta theta) form and value",
+      "J_o",
+      "J and W kernels (sign rules only)",
+      "g_x and g_y functional forms and parameters",
+      "I_c",
+      "I_o"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "surround suppression",
+      "figure": "3A to D",
+      "shows": "Response to a central target at input 3.5 alone or with parallel, random or orthogonal surround bars, normalized to the isolated bar; compared with Knierim and van Essen (1992).",
+      "inputs_printed": true
+    },
+    {
+      "name": "near-threshold target facilitation",
+      "figure": "3E to H",
+      "shows": "A target at input 1.05 alone, aligned with high-contrast bars, and on a random background; compared with Kapadia et al (1995). Caption responses 0.07, 0.19, 0.30, 0.33.",
+      "inputs_printed": true
+    },
+    {
+      "name": "pop-out and contour enhancement",
+      "figure": "4",
+      "shows": "Small region pops out with response 2.42 times background (A); contour at input 1.2 with contour responses 0.42 +/- 0.03 and background 0.18 +/- 0.08 (B). No data compared.",
+      "inputs_printed": true
+    },
+    {
+      "name": "two-region texture border",
+      "figure": "5",
+      "shows": "Most salient column sits near the region boundary, (r, z) = (3.7, 4.0). Compared with Wolfson and Landy (1995) for the border-parallel effect.",
+      "inputs_printed": null
+    },
+    {
+      "name": "border orientation contrast, orientation noise and bar spacing",
+      "figure": "6 A to I",
+      "shows": "Border response as border orientation contrast (90, 30, 15 degrees), within-region orientation noise (13, 25, 34 degrees average) and bar spacing (2, 3, 4) vary; (r, z) values reported for C, I, H and F.",
+      "inputs_printed": null
+    },
+    {
+      "name": "segmentation performance versus border contrast and bar spacing",
+      "figure": "6 J and K",
+      "shows": "Percentage correct against Nothdurft (1991) for two conditions (J), and detectability against Nothdurft (1985) at fixed 90 degree border contrast (K). Model points read from the figure.",
+      "inputs_printed": null
+    },
+    {
+      "name": "predicted border-cell orientation tuning",
+      "figure": "6 L",
+      "shows": "Model prediction of border-cell tuning to border orientation at fixed 90 degree border contrast; no experimental data.",
+      "inputs_printed": null
+    },
+    {
+      "name": "complex and stochastic textures",
+      "figure": "7 A to D",
+      "shows": "Textures with equal bar statistics; weakest case B with (r, z) = (1.1, 1.5), the others z near or above 3. No comparison data.",
+      "inputs_printed": null
+    },
+    {
+      "name": "pop-out asymmetry",
+      "figure": "8",
+      "shows": "Cross among bars against bar among crosses: horizontal bar in the cross at 3.4 times background, most salient point in the other display at no more than 1.2. Compared with Treisman and Gormican (1988) and Treisman and Gelade (1980).",
+      "inputs_printed": null
+    },
+    {
+      "name": "degraded photograph",
+      "figure": "9",
+      "shows": "Photograph sampled by even and odd CRF filters with border highlighted; qualitative.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Iso-oriented surround suppression is strongest, random weaker, orthogonal weakest",
+      "source_cited": "Knierim and van Essen (1992)"
+    },
+    {
+      "finding": "Collinear surrounds facilitate a target",
+      "source_cited": "Kapadia et al (1995)"
+    },
+    {
+      "finding": "Texture border and pop-out responses fall with lower orientation contrast, more orientation noise and wider bar spacing",
+      "source_cited": "Nothdurft (1991) and Nothdurft (1985)"
+    },
+    {
+      "finding": "Cross-versus-bar pop-out asymmetry",
+      "source_cited": "Treisman and Gormican (1988); Treisman and Gelade (1980)"
+    },
+    {
+      "finding": "Contour enhancement at low input; no data compared",
+      "source_cited": "Kapadia et al (1995); Kovacs and Julesz (1993)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "forms and values of g_x and g_y (sigmoid-like firing functions, not printed)",
+      "alpha_x and alpha_y decay rates",
+      "spread psi(Delta theta) of within-hypercolumn inhibition",
+      "J_o self excitation",
+      "spatial and orientation kernels of J and W (sign rules only)",
+      "I_c and I_o background and normalization inputs",
+      "integration method, step size, simulation length, oscillation averaging window"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Li (1998a) full parameter set, which the paper cites and does not reproduce",
+      "Heeger (1992) input normalization, cited for I_c and I_o"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Li (1998a)",
+      "relation": "cites-for-parameters"
+    },
+    {
+      "work": "White (1989)",
+      "relation": "uses"
+    },
+    {
+      "work": "Douglas and Martin (1990)",
+      "relation": "uses"
+    },
+    {
+      "work": "Heeger (1992)",
+      "relation": "cites-for-parameters"
+    },
+    {
+      "work": "Grossberg and Mingolla (1985)",
+      "relation": "compares"
+    },
+    {
+      "work": "Grossberg et al (1997)",
+      "relation": "compares"
+    },
+    {
+      "work": "Nothdurft (1997)",
+      "relation": "compares"
+    },
+    {
+      "work": "Malik and Perona (1990)",
+      "relation": "compares"
+    },
+    {
+      "work": "Knierim and van Essen (1992)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kapadia et al (1995)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Li (1998a) for the complete parameter set",
+    "Heeger (1992) for the input normalization of I_c and I_o"
+  ],
+  "key_claims": [
+    {
+      "claim": "Breakdown of input homogeneity marks region borders and salient targets, so contextual influence in V1 does pre-attentive segmentation without classification",
+      "page": 1
+    },
+    {
+      "claim": "The same circuit gives contour enhancement and region boundary highlights, which the author calls a first for a V1 model",
+      "page": null
+    },
+    {
+      "claim": "Surround suppression and collinear facilitation in the model match the cited experimental trends",
+      "page": 9
+    },
+    {
+      "claim": "V1 has more computational power than is usually assumed",
+      "page": null
+    },
+    {
+      "claim": "Predictions: border-tuned cells, bow-tie horizontal connections, and stimulus-dependent biases in border location",
+      "page": 22
+    }
+  ],
+  "limits_stated": [
+    "The model is primitive and lacks multiscale sampling, motion, disparity, ocularity, scale and colour selectivity",
+    "It gives one salience value per location, taken from the most active bar",
+    "It does not classify regions, smooth region features or sharpen boundaries as Malik and Perona (1990) models do",
+    "Each linked pair interacts by excitation or by inhibition only, while cortex appears to have both",
+    "Experimental connection data disagree about spatial and orientation dependence",
+    "The quantitative match depends on input contrast",
+    "Model suppression is stronger than the averaged experimental data in Figure 3I",
+    "The model finds some regions easier or harder to segment than humans do",
+    "The connections may be learnable or plastic (Karni and Sagi 1991; Sireteanu and Rieth 1991; Polat and Sagi 1994)",
+    "The photograph result is limited by front-end sampling"
+  ],
+  "open_points": [
+    "Forms and values of g_x, g_y, psi, J, W, alpha_x, alpha_y, J_o, I_c and I_o are not printed on any of the 27 PDF pages",
+    "Numerical method, step size, simulation length, oscillation period and initial conditions are not printed",
+    "Figure values read from plots (3I, 3J, 6J, 6K) are not in the text; only the author's description is",
+    "Whether the bow-tie profile is a design assumption or a fit is not settled; the author calls it a prediction and gives no fitting procedure",
+    "Whether oscillation phase is used is not settled; the author says it is not",
+    "The 2.0 input assigned to Figures 4A and 5 to 8 was not verified against a page",
+    "The Figure 7 equal-bar-statistics wording was not verified; PDF p. 17 was not viewed in the Codex pass"
+  ],
+  "lamina": [
+    "kernel: the firing functions g_x and g_y are described only as sigmoid-like, with no form printed, so the paper bears on the signal functions without supplying them",
+    "pathway: the bow-tie pattern of monosynaptic excitation and disynaptic inhibition through interneurons, with the collinear and orthogonal rules, is a pathway specification",
+    "layer: the paper pairs one pyramidal cell with one interneuron per orientation and names no cortical layer, so no mapping to layers 6, 4 or 2/3 is stated",
+    "laminart: both concern V1 horizontal connections and border salience; this paper has no LAMINART layers or its front end",
+    "fillingin: filling-in appears only as a psychophysical phenomenon the model reads as failed highlighting; no filling-in stage is built",
+    "learning: the connections may be learnable or plastic, with cited work; no learning law is given",
+    "none for cartword, listparse, kg14, lightness and match: the paper uses no ART matching, instar or outstar learning, masking field or habituative gates"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. Audit A viewed every PDF page; audit B counted 105 checked items and corrected 9; two Codex reconciliation passes, and the second recorded 0 note errors.",
+    "sections_flagged_uncertain": [
+      "Parameters: functional forms and values of g_x, g_y, psi, J, W, alpha, J_o, I_c, I_o are absent from the page",
+      "Simulations: Figure 3 and Figure 6 panel tables are garbled in the text layer; figure values read from plots",
+      "Port assessment: partial; depends on the unreproduced Li (1998a) parameter set",
+      "Uncertain: bow-tie as design or fit; oscillation phase use",
+      "Index quality: equation text layer damaged on p. 7, though the page prints clean"
+    ]
+  },
+  "verdict_note": "Equations (1) and (2) are printed on p. 7, but g_x, g_y, alpha_x, alpha_y, psi, J_o, the J and W kernels, I_c, I_o and the integration method are not printed on any page (p. 7 to 8), and every reported simulation needs them, so none is fully printed."
+}

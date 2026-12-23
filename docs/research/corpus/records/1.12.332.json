@@ -1,0 +1,358 @@
+{
+ "tumbler": "1.12.332",
+ "verdict_note": "Equations and the main-stage constants are printed on pp. 18-27, but the forced-choice time distribution (p. 26), the mapping of frame durations onto the 0.001 s integration step (pp. 23-24) and the fractional-dot handling of the stimulus (p. 23) are not printed, and every simulation needs them, so a port must choose them from outside the paper.",
+ "title": "Temporal dynamics of decision-making during motion perception in the visual cortex",
+ "authors": [
+  "Grossberg, S.",
+  "Pilly, P. K."
+ ],
+ "year": 2008,
+ "venue": "Vision Research 48 (2008) 1345-1373",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "other"
+ ],
+ "tags": [
+  "motion-decision",
+  "mode",
+  "lip-rcf",
+  "basal-ganglia-gate",
+  "habituative-transmitter",
+  "feature-tracking",
+  "motion-capture",
+  "shunting-competition",
+  "mst-mt-feedback",
+  "choice-probability",
+  "forced-choice",
+  "viewing-duration"
+ ],
+ "summary": "Grossberg and Pilly (2008) build MOTION DECISION (MODE), a network that runs from non-directional and directional transient cells through V1, MT, MST and a two-population LIP recurrent competitive field gated by the basal ganglia. The model is run on random dot motion stimuli. It reproduces LIP firing time courses, psychometric and chronometric functions, the viewing-duration effect, and error-trial LIP responses. The authors state that the RT distributions and the correct-versus-error LIP differences were not specifically sought in the design. The equations are all printed (35 numbered), but the constants of Eqs. 6 to 8 are not printed.",
+ "named_models": [
+  "MOTION DECISION (MODE)",
+  "3D FORMOTION",
+  "Motion Boundary Contour System",
+  "Roitman and Shadlen (2002) RT model",
+  "Usher and McClelland (2001) leaky competing accumulator (comparator)"
+ ],
+ "mechanisms": [
+  {
+   "name": "Non-directional ON transient cell with habituative transmitter gate",
+   "what_it_does": "Shunted leaky integrator of luminance increment gated by a habituative transmitter, giving a transient pulse (Eqs. 9 to 11).",
+   "page": 24
+  },
+  {
+   "name": "Directional inhibitory interneuron and directional transient cell",
+   "what_it_does": "Interneuron inhibits the transient input from the opposite direction; the directional transient cell combines transient input with that inhibition, rectified and thresholded (Eqs. 12 to 14).",
+   "page": 24
+  },
+  {
+   "name": "V1 short-range directional filter",
+   "what_it_does": "Integrates directional signals along an anisotropic Gaussian kernel and thresholds the result (Eqs. 15 to 17).",
+   "page": 25
+  },
+  {
+   "name": "Spatial and opponent competition",
+   "what_it_does": "Shunting on-center off-surround with anisotropic excitatory kernel and isotropic off-surround offset in the opposite direction, plus a push-pull term between opposite directions (Eqs. 18 to 21).",
+   "page": 25
+  },
+  {
+   "name": "MT long-range filter with MST-to-MT top-down matching",
+   "what_it_does": "Pools competed signals over a larger scale; MST winner suppresses other directions through a directionally asymmetric inhibitory kernel (Eqs. 22 to 27).",
+   "page": 25
+  },
+  {
+   "name": "MST directional grouping",
+   "what_it_does": "All directions compete at each position; feature-tracking signals win and propagate across space via MST-to-MT feedback (Eq. 28).",
+   "page": 26
+  },
+  {
+   "name": "LIP recurrent competitive field",
+   "what_it_does": "Two populations, one per choice target, with bottom-up input, pro-saccade input from foveal MST, recurrent self-excitation and off-surround inhibition through sigmoidal signal functions (Eqs. 29 to 34).",
+   "page": 26
+  },
+  {
+   "name": "Basal ganglia movement gate",
+   "what_it_does": "Switches self-excitation gain from g_d to g_BG when a population crosses a threshold; described by the authors as highly simplified.",
+   "page": 26
+  },
+  {
+   "name": "Forced choice",
+   "what_it_does": "Top-down volitional input added after a random time between 1000 and 1100 ms in the RT task when neither population has reached threshold.",
+   "page": 26
+  },
+  {
+   "name": "Post-saccadic inhibition",
+   "what_it_does": "Switches G_I from 0 to 30 when LIP activity crosses the saccade criterion Gamma2.",
+   "page": 26
+  },
+  {
+   "name": "Brownian internal noise in LIP",
+   "what_it_does": "Gaussian increment of variance sigma^2 times dt per step in LIP equations (29) and (34); the only stochastic term in the RT and FD tasks apart from the MT and MST noise of Fig. 15.",
+   "page": 26
+  },
+  {
+   "name": "Operant strengthening of MST-to-LIP connections",
+   "what_it_does": "Assumed to form the foveal-MST to non-foveal-LIP connections; not simulated.",
+   "page": 11
+  }
+ ],
+ "equations": {
+  "numbered_count": 35,
+  "state_variables": [
+   "V (membrane potential)",
+   "x and z (transient cell and habituative transmitter)",
+   "b, c^d, e^d (transient, interneuron, directional transient)",
+   "f^d, h^d (short-range filter and competition)",
+   "m (MT)",
+   "T (MST)",
+   "y_d (LIP decision cell)",
+   "Y_d (rectified accumulator)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 52,
+  "not_printed": [
+   "sigma in Eq. 6",
+   "A, lambda, g, sigma in Eq. 7",
+   "alpha, beta, gamma, delta in Eq. 8",
+   "sigma and theta for the 2002 FD task (restated only as values inferred from the shared equation)",
+   "distribution of the forced-choice time between 1000 and 1100 ms (uniform is an inference)"
+  ],
+  "table_page": "24-27"
+ },
+ "integration": {
+  "method": "Forward Euler, fixed step, MATLAB 7.1",
+  "step": "0.001 s",
+  "stated_on_page": 24
+ },
+ "simulations": [
+  {
+   "name": "RT task, correct trials",
+   "figure": "Fig. 5a and 5b; Fig. 6a to d; Fig. 10; Fig. 14a",
+   "shows": "LIP firing against time for T_in and T_out, psychometric and chronometric functions, LIP buildup against RT",
+   "inputs_printed": true
+  },
+  {
+   "name": "Fixed-duration task 2002",
+   "figure": "Fig. 5c and 5d; Fig. 14c and 14d",
+   "shows": "LIP response with 1 s viewing and a delay, no initial pause",
+   "inputs_printed": true
+  },
+  {
+   "name": "Fixed-duration task 2001",
+   "figure": "Fig. 5e and 5f; Fig. 9; Fig. 14e and 14f",
+   "shows": "LIP response over viewing and delay, error-trial LIP responses at four coherences",
+   "inputs_printed": true
+  },
+  {
+   "name": "Viewing-duration effect",
+   "figure": "Fig. 7b and 7d",
+   "shows": "Accuracy against viewing time at several coherences, compared with Gold and Shadlen (2003)",
+   "inputs_printed": true
+  },
+  {
+   "name": "RT error trials",
+   "figure": "Fig. 8",
+   "shows": "LIP responses on error trials at 3.2% and 6.4% coherence",
+   "inputs_printed": true
+  },
+  {
+   "name": "MT and MST responses",
+   "figure": "Fig. 11",
+   "shows": "MT and MST responses against correlation for preferred and anti-preferred directions, with linear and quadratic fits",
+   "inputs_printed": true
+  },
+  {
+   "name": "RT histograms with and without forced choice",
+   "figure": "Fig. 12 and Fig. 13",
+   "shows": "Correct and error RT distributions; some correct RTs above 1500 ms without forced choice",
+   "inputs_printed": true
+  },
+  {
+   "name": "MT and MST noise",
+   "figure": "Fig. 15",
+   "shows": "Results at two sigma_0 levels stay qualitatively the same; threshold ratio 0.893",
+   "inputs_printed": true
+  },
+  {
+   "name": "Earlier 3D FORMOTION percepts",
+   "figure": "Fig. 16",
+   "shows": "Earlier motion-stage simulations, context only, not this paper's LIP model",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "LIP responses in the RT task on correct and error trials, and psychometric and chronometric functions",
+   "source_cited": "Roitman and Shadlen (2002)"
+  },
+  {
+   "finding": "LIP responses in the fixed-duration task",
+   "source_cited": "Shadlen and Newsome (2001); Roitman and Shadlen (2002)"
+  },
+  {
+   "finding": "Influence of viewing duration on accuracy",
+   "source_cited": "Gold and Shadlen (2003)"
+  },
+  {
+   "finding": "MT responses against coherence for preferred and anti-preferred directions",
+   "source_cited": "Britten et al. (1993)"
+  },
+  {
+   "finding": "Prior-probability effect (no figure)",
+   "source_cited": "Mazurek et al. (2005)"
+  },
+  {
+   "finding": "Microstimulation effect",
+   "source_cited": "Ditterich et al. (2003)"
+  },
+  {
+   "finding": "Effect of more choice targets",
+   "source_cited": "Churchland et al. (2005)"
+  },
+  {
+   "finding": "Coherence-independent dip and rise in LIP about 90 ms after motion onset, attributed by the paper to a foveal transient",
+   "source_cited": "Roitman and Shadlen (2002) data in Fig. 5a"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Constants of Eq. 8 (alpha, beta, gamma, delta) are given only as roles, not values",
+   "Constants of Eqs. 6 and 7 are not printed",
+   "Sigma and theta for the 2002 FD task are not restated",
+   "Forced-choice time distribution between 1000 and 1100 ms is not stated",
+   "Mapping of frame durations onto the 0.001 s integration step is not stated",
+   "Fractional signal-dot counts, dot collisions and boundary handling in the directional stages are not specified",
+   "Foveal-MST to non-foveal-LIP connections are assumed and not simulated",
+   "Data source for the RT theta value of 35 is not named"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for alpha, beta, gamma and delta of Eq. 8 from a source other than this paper; the note names none",
+   "The data source for the RT theta estimate, which the paper does not name"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Berzhanskaya, Grossberg and Mingolla (2007)",
+   "relation": "extends"
+  },
+  {
+   "work": "Chey, Grossberg and Mingolla (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Viswanathan (2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1980)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1972)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gold and Shadlen (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pilly and Grossberg (2005, 2006)",
+   "relation": "extends"
+  },
+  {
+   "work": "Usher and McClelland (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ditterich (2006a, 2006b)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mazurek et al. (2003)",
+   "relation": "compares"
+  },
+  {
+   "work": "Wang (2002)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gold and Shadlen (2001, 2007)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Myung (2003) for the maximum-likelihood fitting method of Eq. 35",
+  "Shadlen and Newsome (2001), Figs. 8 and 12, for the 2001 FD theta and Gamma2 values",
+  "Roitman and Shadlen (2002), Figs. 7, 9 and 11, for the RT-task Gamma2 value"
+ ],
+ "key_claims": [
+  {
+   "claim": "The MT and MST feedback loop explains how ambiguous motion signals are captured by feature-tracking signals, with capture depending on coherence and viewing duration",
+   "page": null
+  },
+  {
+   "claim": "The LIP recurrent competitive field explains LIP responses in the RT and FD tasks",
+   "page": null
+  },
+  {
+   "claim": "The RT distributions, correct-versus-error LIP differences, RT properties and LIP buildup-RT relation are emergent and were not specifically sought in the model design and parameter choices",
+   "page": 14
+  },
+  {
+   "claim": "Bayesian concepts are not needed to explain the data; the model is not a Bayesian inference",
+   "page": 19
+  },
+  {
+   "claim": "The model's emergent properties fit the widest range of decision-making data in this paradigm of any available model",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "The basal ganglia gating is highly simplified (Section 4.5)",
+  "Learning of foveal-MST to non-foveal-LIP connections is assumed and not simulated (p. 11)",
+  "The model has no OFF cells, so second-order motion is not treated (A.3.1)",
+  "Low MT and MST choice probabilities are attributed to LIP noise (Section 3.2)",
+  "The model does not settle which saccade area (SC, FEF, area 46) selects the target (Section 4.5)",
+  "The paper points to Brown et al. (2004) for a fuller treatment of prefrontal and basal ganglia gating (Section 4.5)"
+ ],
+ "open_points": [
+  "Whether the other saccade areas also select the target is not settled (Section 4.5)",
+  "The locus of the decision-maker in abstract tasks is open (Section 4.5)",
+  "How the monkey learns the task strategy, and how human task switching by instruction works, are left open (Section 4.5)",
+  "Forced-choice time distribution is inferred to be uniform, not stated",
+  "Sigma and theta for the 2002 FD task are inferred from the shared equation",
+  "Equation 8 constants, and Eq. 6 and Eq. 7 constants, are not printed on any page",
+  "Noise scaling for MT and MST: the printed expression does not evaluate to the stated 0.0938 (p. 25); the value 0.1 is used"
+ ],
+ "lamina": [
+  "kernel: the shunting membrane and shunting competition forms (Eqs. 10, 18, 23, 28, 29) and the Eq. 8 membrane equation are shunting rate forms the kernel would implement",
+  "pathway: habituative transmitter gate (Eq. 11), rectified and thresholded signal terms (Eqs. 14, 17, 21), recurrent self-excitation and off-surround signal functions (Eqs. 32, 33), and the basal ganglia gain switch (g_d to g_BG)",
+  "layer: no mapping to layers 6, 4 or 2/3 is stated; the stages are V1, MT, MST and LIP",
+  "learning: operant strengthening of MST-to-LIP connections is assumed and not simulated",
+  "match: the MST-to-MT top-down matching signal (Eqs. 23, 25, 26) is a feedback match that suppresses non-winning directions, which is related to but not an ART search or reset"
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict. Audit A rechecked all 35 equation rows and 84 values with no changes; Audit B corrected 14 sentences; the equation reconciliation found 0 differences; the second Codex pass corrected 2 rows, both note errors, and left 0 unresolved.",
+  "sections_flagged_uncertain": [
+   "Uncertain: forced-choice time between 1000 and 1100 ms is a uniform draw inferred, not stated",
+   "Uncertain: sigma and theta for the 2002 FD task are not restated",
+   "Uncertain: Eq. 8 constants are not printed",
+   "Port assessment (h): forced-choice time distribution",
+   "Port assessment (i): RT theta data source not named",
+   "Index quality: text layer reads for mu, Gamma1, Gamma2 and sigma are resolved by page images"
+  ]
+ }
+}

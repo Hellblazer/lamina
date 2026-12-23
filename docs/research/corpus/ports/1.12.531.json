@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.531",
+  "headline": "Spontaneous activity of the 77,169-neuron layered network in the reference parametrization: per-layer rates, ISI CV and synchrony (Figure 7B, PDF p. 23)",
+  "headline_page": "PDF p. 23",
+  "one_line": "Current-based leaky integrate-and-fire model of eight layer-by-cell-type populations; its spontaneous run gives layer rates near awake in vivo values.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "Truncation thresholds of the Gaussian synaptic weight and delay distributions",
+      "class": "constant",
+      "page": "PDF pp. 9 to 10",
+      "status": "named_source_not_held",
+      "source": "Nordlie et al. (2009), not held",
+      "where": "Not in this paper. The note says the parameters follow Nordlie et al. (2009) (PDF p. 10) and prints no thresholds."
+    },
+    {
+      "item": "Handling of negative Gaussian draws for weights and delays (sign constraint)",
+      "class": "function-or-kernel",
+      "page": "PDF pp. 9 to 10",
+      "status": "named_source_not_held",
+      "source": "Nordlie et al. (2009), not held",
+      "where": "Not in this paper. The note says draws are sign-constrained (PDF p. 10) and gives no rule for negative draws."
+    },
+    {
+      "item": "Integration scheme for the LIF neuron equations and the update algorithm of NEST's grid-constrained solver",
+      "class": "numerical-procedure",
+      "page": "PDF p. 13 (solver); PDF p. 11 (neuron equations)",
+      "status": "named_source_not_held",
+      "source": "Gewaltig and Diesmann (2007) (NEST); Djurfeldt et al. (2010), neither held",
+      "where": "Not in this paper. The note says the solver's update algorithm is not stated and the neuron integration is left to Table 2 and NEST."
+    },
+    {
+      "item": "Initial state at t = 0 (membrane potentials and synaptic currents) and any discarded transient before the recorded window",
+      "class": "initial-condition",
+      "page": "PDF p. 23",
+      "status": "no_source",
+      "source": "none",
+      "where": "The note gives the Figure 7 run lengths (60 s rates and CV, 5 s synchrony) but no initial state and names no source for one."
+    },
+    {
+      "item": "Activity of the thalamic population Th during the spontaneous run",
+      "class": "input",
+      "page": "PDF p. 12 (nu_th); PDF p. 29",
+      "status": "no_source",
+      "source": "none",
+      "where": "The note gives nu_th = 15 Hz for the input period only (PDF p. 12). No spontaneous rate for Th is stated."
+    },
+    {
+      "item": "Synaptic weight and delay of the external Poisson background input",
+      "class": "input",
+      "page": "PDF p. 12 (nu_bg = 8 Hz); PDF p. 9",
+      "status": "no_source",
+      "source": "none",
+      "where": "The note gives the background rate and the external counts k_ext (PDF p. 12) but no weight or delay for background synapses."
+    }
+  ]
+}

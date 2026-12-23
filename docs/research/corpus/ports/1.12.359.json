@@ -1,0 +1,108 @@
+{
+  "tumbler": "1.12.359",
+  "headline": "The OBTS simulation fits the orientation-based texture segmentation data of Ben-Shahar and Zucker (2004), with correlations 0.95 at 5 degrees and 0.91 at 10 degrees (Fig. 3, p. 5; Fig. 8, p. 20).",
+  "headline_page": "5",
+  "one_line": "dARTEX, a laminar V1-V2-LGN-V4 model with distributed ART texture classification; its orientation-segmentation simulation tracks human data (r = 0.95 and 0.91).",
+  "equations_complete": true,
+  "state_variables": 13,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 3,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 8,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Category pool size N in the dART expectation sum over categories (A.35); the paper gives only the initial committed count C = 1 and recruitment (B.1)",
+      "class": "constant",
+      "page": "33",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Constant 98 in the normalisation of the vertical pooling kernel D_j (A.38); the paper does not say what it is",
+      "class": "constant",
+      "page": "33",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Orientation index R, the horizontal orientation in the pooling kernel (A.39); no number is given, and the note records no pooling choice for Fig. 3",
+      "class": "constant",
+      "page": "34",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Amplitude I_pq of the volitional spotlight at the image centre (A.33); the 3 by 3 support and gain beta_r = 2 are given, not the magnitude",
+      "class": "constant",
+      "page": "32",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Right bipole half-kernel of A.23 (only the left half is printed, for i < 0); its mirror form is inferred",
+      "class": "function-or-kernel",
+      "page": "31",
+      "status": "named_source_not_held",
+      "source": "Ross, Grossberg and Mingolla (2000), 1.12.440; Grossberg and Swaminathan (2004), 1.12.397",
+      "where": "Neither note shows this form. 1.12.440 Eq. (26) is a cos-power arctan kernel. 1.12.397 Eqs (18)-(19) use sigma_p and sigma_q with a sign(x) mirror, not the sigma_z, omega_z, psi_z of A.23."
+    },
+    {
+      "item": "OBTS stimulus layout: how the 21 by 21 bar grid at 10 degrees of visual angle maps onto the 256 by 256 pixel input, bar and background values, and the orientation field for each curvature-discontinuity condition",
+      "class": "input",
+      "page": "14",
+      "status": "named_source_not_held",
+      "source": "Ben-Shahar and Zucker (2004), 1.12.475",
+      "where": "The held note gives the right-helicoid orientation field (Eq. 6, p. 11) and states that the pixel scale is not printed (Port assessment). It has no bar grid."
+    },
+    {
+      "item": "Simulated boundary location in pixels: pooling centres q_Lower and q_Upper (A.38); the experiment put the boundary 2.5 degrees above or below fixation, and the simulation used the lower one",
+      "class": "input",
+      "page": "33",
+      "status": "named_source_not_held",
+      "source": "Ben-Shahar and Zucker (2004), 1.12.475",
+      "where": "The held note gives no pixel position for the boundary or for fixation offset in pixels."
+    },
+    {
+      "item": "Initial state of the integrated stages A.21 (bipole), A.31 (filling-in) and A.33 (surface attention)",
+      "class": "initial-condition",
+      "page": "27",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Fixed step size and solver tolerance for the adaptive ode23 integrator; the paper gives only the 0.25 percent equilibrium test",
+      "class": "numerical-procedure",
+      "page": "27",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Solution method for the interneuron stage A.29, which the paper does not name among the integrated stages",
+      "class": "numerical-procedure",
+      "page": "27",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Readout that turns the two salience values of A.36 into a predicted percent correct; the paper gives a left or right wedge response but no decision rule or mapping",
+      "class": "numerical-procedure",
+      "page": "14",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "tumbler": "1.12.479",
+  "headline": "Iterated ODD-kernel lateral model on the 2AFC amoeba task: model ROC and AUC against iteration k = 0 to 4 for K up to 4, compared with human ROC curves (Figure 6, PDF p. 9).",
+  "headline_page": "PDF p. 9 (Figure 6); fitted rate on p. 8 (Figure 7 right, p. 10)",
+  "one_line": "A V1 lateral-iteration model with image-learned kernels matches human contour-detection ROC curves at low complexity, implying about 37.5 ms per iteration.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 4,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 2,
+  "missing_total": 13,
+  "resolved_by_held": 0,
+  "named_source_not_held": 5,
+  "no_source": 8,
+  "items": [
+    {
+      "item": "A: amplitude of the filter subunit, set so excitatory total is 20.0 and inhibitory total -40.0; no value printed",
+      "class": "constant",
+      "page": 16,
+      "status": "named_source_not_held",
+      "source": "MATLAB/Octave code at a SourceForge address (pp. 15, 17), not held and not inspected",
+      "where": null
+    },
+    {
+      "item": "A0: polar radius offset in the amoeba radius function; no value printed",
+      "class": "constant",
+      "page": 14,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "W+: positive ODD-kernel normalization; no value printed (set to total strength 325)",
+      "class": "constant",
+      "page": 17,
+      "status": "named_source_not_held",
+      "source": "MATLAB/Octave code at a SourceForge address (pp. 15, 17), not held and not inspected",
+      "where": null
+    },
+    {
+      "item": "W-: negative ODD-kernel normalization; no value printed (set to total strength 325)",
+      "class": "constant",
+      "page": 17,
+      "status": "named_source_not_held",
+      "source": "MATLAB/Octave code at a SourceForge address (pp. 15, 17), not held and not inspected",
+      "where": null
+    },
+    {
+      "item": "G: gap-interval symbol in the amoeba generator (first gap starts on 1, C/G); undefined on the page",
+      "class": "constant",
+      "page": 14,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Eq. 2 amoeba radius function: printed right side has no polar-angle term, so the generator cannot be reproduced literally",
+      "class": "equation",
+      "page": 14,
+      "status": "named_source_not_held",
+      "source": "Wilkinson, Wilson and Habak (1998), cited for radial-frequency patterns (p. 3); not held",
+      "where": null
+    },
+    {
+      "item": "Eq. 3 filter-bank weight: exponents print with +1/2 and no minus sign; the convention for rotating the flank offset f with theta is not stated",
+      "class": "equation",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Eq. 8 origin element: how the element at the origin enters the coactivation sum is not shown",
+      "class": "equation",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Eq. 10 orientation indexing: theta' convention and modulo-pi orientation convention are ambiguous",
+      "class": "equation",
+      "page": 17,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Training and test image sets (40,000 target and 40,000 distractor; 1,000 + 1,000 test): depend on the amoeba generator, whose gap interval and radius function are incomplete",
+      "class": "input",
+      "page": 14,
+      "status": "named_source_not_held",
+      "source": "MATLAB/Octave code at a SourceForge address (pp. 15, 17), not held and not inspected",
+      "where": null
+    },
+    {
+      "item": "Random seed or generator state for the image sets; software named (MATLAB 7.0 RAND, Octave 3.2.3) but no seed given",
+      "class": "input",
+      "page": 14,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Fitting procedure for Eq. 1 (algorithm, error weighting) used to obtain the model rate 1.26 per iteration and the 37.5 ms estimate",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Integration method and step: no integrator or time step stated; iteration count k stands in for time, with kernel rounding to the integer grid",
+      "class": "numerical-procedure",
+      "page": 17,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ],
+  "verdict_note": "Port verdict in the note stays partly; this count covers only the headline model iteration experiment."
+}

@@ -1,0 +1,422 @@
+{
+  "tumbler": "1.12.343",
+  "title": "Adaptively Timed Learning (chapter 15 of Conscious MIND Resonant BRAIN)",
+  "authors": [
+    "Stephen Grossberg"
+  ],
+  "year": 2021,
+  "venue": "Conscious MIND Resonant BRAIN, Oxford University Press, chapter 15 (book title and publisher as printed on p. 1)",
+  "kind": "model",
+  "family": [
+    "timing",
+    "reinforcement-cogem",
+    "motor-control",
+    "learning-laws"
+  ],
+  "tags": [
+    "spectral-timing",
+    "gated-steepest-descent",
+    "habituative-gate",
+    "weber-law",
+    "nstart",
+    "cerebellar-timing",
+    "basal-ganglia-snc",
+    "foveate",
+    "gated-pacemaker",
+    "crib",
+    "autism-istart",
+    "fragile-x"
+  ],
+  "summary": "A synthesis chapter, not a new model paper. It explains how a spectrum of differently timed cells, learned with the Gated Steepest Descent law and habituative transmitter gates, lets the brain bridge gaps of hundreds of milliseconds to seconds in trace conditioning. The same scheme is extended to hippocampal nSTART, cerebellar mGluR timing, basal ganglia reward expectation through SNc and striosomes, FOVEATE saccades, the Gated Pacemaker, autism, Fragile X syndrome and the CRIB model of imitation. In its simulations the population output shows a Weber law and an inverted-U over interstimulus interval. Most circuits are given only in words and diagrams, and no model constant is printed.",
+  "named_models": [
+    "spectral timing model (START)",
+    "nSTART",
+    "iSTART",
+    "CogEM",
+    "ART",
+    "FOVEATE",
+    "Gated Pacemaker",
+    "CRIB",
+    "MOTIVATOR",
+    "SMART"
+  ],
+  "mechanisms": [
+    {
+      "name": "spectral timing",
+      "what_it_does": "A spectrum of cells with different rates r_i responds to one CS, so the population, though no single cell, times the interval; the population output peaks near the ISI.",
+      "page": 3
+    },
+    {
+      "name": "habituative transmitter gate",
+      "what_it_does": "Each cell's signal is gated by a transmitter y_i with accumulation at rate C and habituation at rate D, driven by f(x_i).",
+      "page": 6
+    },
+    {
+      "name": "Gated Steepest Descent learning law",
+      "what_it_does": "The LTM trace z_i learns toward I_US, gated by the sampling signal f(x_i) y_i.",
+      "page": 7
+    },
+    {
+      "name": "Weber law and inverted-U in ISI",
+      "what_it_does": "Population timing yields scalar (Weber) timing and an inverted-U of conditioning against ISI.",
+      "page": 3
+    },
+    {
+      "name": "nSTART hippocampal consolidation",
+      "what_it_does": "Timing-based consolidation with endogenous activation after trials end, with BDNF modulation; distinguished from the mismatch-based ART consolidation.",
+      "page": 17
+    },
+    {
+      "name": "cerebellar mGluR calcium-gradient timing",
+      "what_it_does": "Parallel-fibre synapses active at the US time are weakened by climbing-fibre LTD, disinhibiting deep nuclear cells in a timed way; the timing comes from delayed calcium release.",
+      "page": 13
+    },
+    {
+      "name": "SNc expectation filter",
+      "what_it_does": "A CS-activated excitatory path to SNc, a US-driven burst, and an adaptively timed striosomal inhibition that cancels the US excitation when reward matches expectation.",
+      "page": 22
+    },
+    {
+      "name": "striosomal learning rule",
+      "what_it_does": "Striosomal weights Z_ij are learned from the CS only when a CS working-memory input, a Ca2+ spike and a dopamine burst coincide.",
+      "page": 22
+    },
+    {
+      "name": "SNr gates (GO and STOP pathways)",
+      "what_it_does": "Direct-pathway (GO) and indirect-pathway (STOP) activity sets the state of basal ganglia loop gates.",
+      "page": 25
+    },
+    {
+      "name": "FOVEATE saccade generator",
+      "what_it_does": "A recurrent LLBN, EBN, IBN and OPN network cycling through charge, burst, shutdown and reset to produce saccades.",
+      "page": 27
+    },
+    {
+      "name": "Gated Pacemaker",
+      "what_it_does": "A recurrent shunting on-center off-surround network with habituative gates, driven by tonic arousal; underlies repetitive behaviour in the chapter's account.",
+      "page": 29
+    },
+    {
+      "name": "surface-shroud resonance (CRIB)",
+      "what_it_does": "Binds the teacher's and learner's coordinate systems through interpersonal circular reactions, proposed as the basis of imitation learning.",
+      "page": 33
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "x_i",
+      "y_i",
+      "z_i",
+      "R"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "A",
+      "B",
+      "n",
+      "C",
+      "D",
+      "E",
+      "r_i",
+      "r_j",
+      "number of spectral cells in a general spectrum",
+      "initial values",
+      "numerical method and step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "population timing with one CS-US ISI",
+      "figure": "Figure 15.3 (panels a to d)",
+      "shows": "Individual cells do not time the delay but the population does; Weber and inverted-U behaviour; four conditioning trials then one recall trial.",
+      "inputs_printed": true
+    },
+    {
+      "name": "learned spectrum after four trials",
+      "figure": "Figure 15.3b (pp. 5, 7)",
+      "shows": "Learned responses are largest for cells whose sampling signals are largest when the US occurs; none peaks at the ISI alone.",
+      "inputs_printed": true
+    },
+    {
+      "name": "two-ISI conditioning",
+      "figure": "Figure 15.5 (p. 5)",
+      "shows": "Summed output R with a double-peaked response, about 6.5 near 200 msec and 4.5 near 800 msec (read from figure).",
+      "inputs_printed": null
+    },
+    {
+      "name": "six-cell spectrum with summed output",
+      "figure": "Figures 15.7 to 15.13 (pp. 6-8), six cells from Grossberg and Schmajuk 1989",
+      "shows": "Step CS input, transmitter dynamics, learning across six cells, and the summed output R.",
+      "inputs_printed": null
+    },
+    {
+      "name": "cerebellar ablation premature responses",
+      "figure": "Figure 15.24b (p. 18)",
+      "shows": "Premature short-latency response after cerebellar cortex ablation, compared with data in 15.24a.",
+      "inputs_printed": true
+    },
+    {
+      "name": "adaptively timed LTD and nuclear disinhibition",
+      "figure": "Figure 15.25 (p. 19)",
+      "shows": "LTD trace across trials and nuclear activation peaking at about 500 msec.",
+      "inputs_printed": null
+    },
+    {
+      "name": "SNc responses in three reward conditions",
+      "figure": "Figure 15.28 (p. 21)",
+      "shows": "Model traces for reward alone, CS then reward, and CS alone, compared with Schultz et al. 1993 raster data; the page view does not confirm the dip at expected reward.",
+      "inputs_printed": null
+    },
+    {
+      "name": "gait patterns",
+      "figure": "Figure 15.35b (p. 26)",
+      "shows": "Walk, trot, pace and gallop at GO values I = 0.150, 0.250, 0.300 and 0.360.",
+      "inputs_printed": true
+    },
+    {
+      "name": "saccade staircase",
+      "figure": "Figure 15.36b (p. 27)",
+      "shows": "Three-saccade staircase produced by a sustained LLBN input or a prolonged SC gate opening, with eye position sampled at regular intervals.",
+      "inputs_printed": null
+    },
+    {
+      "name": "circadian activity under light and dark schedules",
+      "figure": "Figure 15.38b (p. 29)",
+      "shows": "Two simulations of activity under light (L) and dark (D) schedules, per the caption.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Weber law in conditioned eye blink responses across ISIs",
+      "source_cited": "Smith 1968; Millenson, Kehoe and Gormezano 1977"
+    },
+    {
+      "finding": "Population and single-cell timing in hippocampal and cerebellar responses (dentate granule cell spectrum, CA3 population response, time cells)",
+      "source_cited": "Nowak and Berger 1992; Berger and Thompson 1978; MacDonald et al. 2011"
+    },
+    {
+      "finding": "Hippocampal lesion effects on recent but not remote trace-conditioning learning",
+      "source_cited": "Takehara et al. 2003; Thompson, Moyer and Disterhoft 1996; Kim et al. 1995"
+    },
+    {
+      "finding": "Premature responses after cerebellar cortex ablation",
+      "source_cited": "Perrett, Ruiz and Mauk 1993"
+    },
+    {
+      "finding": "Dopamine bursts and dips in response to expected and unexpected reward",
+      "source_cited": "Schultz et al. 1993; Ljungberg et al. 1992; Hollerman and Schultz 1998"
+    },
+    {
+      "finding": "Gait transitions walk, trot, pace and gallop",
+      "source_cited": "Pribe, Grossberg and Cohen 1997"
+    },
+    {
+      "finding": "Saccade staircases",
+      "source_cited": "Schiller and Stryker 1972"
+    },
+    {
+      "finding": "Short-latency eye blink responses and failure of temporal reproduction in autism",
+      "source_cited": "Sears et al. 1994; Grossberg and Seidman 2006; Szelag et al. 2004"
+    },
+    {
+      "finding": "Repetitive behaviour in autism",
+      "source_cited": "Bodfish et al. 2000 and others"
+    },
+    {
+      "finding": "Delayed non-match to sample performance in monkeys (claimed as explained; text only)",
+      "source_cited": "Gaffan 1974; Mishkin and Delacour 1975"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Values of the constants A, B, n, C, D, E and r_i are not printed anywhere in the paper",
+      "Number of spectral cells in a general spectrum, the spread of rates, and initial values are not given",
+      "Numerical method and step size are not printed",
+      "Dynamic equations for the cerebellar, basal ganglia, FOVEATE and Gated Pacemaker circuits are not in the text; only the inline products I_iW_iS and G_ijY_ijZ_ij (p. 22)",
+      "Learning equations for SNc pathway weights W_iS and Z_ij are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Constants and simulation settings from Grossberg and Schmajuk 1989 (six-cell simulation of Figure 15.12)",
+      "Circuit equations and parameters for the cerebellar mGluR model from Fiala, Grossberg and Bullock 1996",
+      "Basal ganglia SNc and striosome equations from Brown, Bullock and Grossberg 1999",
+      "FOVEATE equations from Gancarz and Grossberg 1998 and Gated Pacemaker equations from Carpenter and Grossberg 1983",
+      "Locomotor CPG equations from Pribe, Grossberg and Cohen 1997 and CRIB equations from Grossberg and Vladusich 2010"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg and Schmajuk 1989",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Merrill 1992, 1996",
+      "relation": "uses"
+    },
+    {
+      "work": "Franklin and Grossberg 2017",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg and Seidman 2006",
+      "relation": "uses"
+    },
+    {
+      "work": "Fiala, Grossberg and Bullock 1996",
+      "relation": "uses"
+    },
+    {
+      "work": "Brown, Bullock and Grossberg 1999",
+      "relation": "uses"
+    },
+    {
+      "work": "Pribe, Grossberg and Cohen 1997",
+      "relation": "uses"
+    },
+    {
+      "work": "Gancarz and Grossberg 1998",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg 1983",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Vladusich 2010",
+      "relation": "uses"
+    },
+    {
+      "work": "Gorchetchnikov and Grossberg 2007; Grossberg and Pilly 2012, 2014",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Kishnan 2018",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Seitz 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Clark and Squire 1998",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Schmajuk 1989",
+    "Fiala, Grossberg and Bullock 1996",
+    "Brown, Bullock and Grossberg 1999",
+    "Gancarz and Grossberg 1998",
+    "Carpenter and Grossberg 1983",
+    "Pribe, Grossberg and Cohen 1997",
+    "Grossberg and Vladusich 2010",
+    "Franklin and Grossberg 2017"
+  ],
+  "key_claims": [
+    {
+      "claim": "A population of differently timed cells gives a Weber law and an inverted-U of conditioning against ISI, though individual cells do not time the delay",
+      "page": 3
+    },
+    {
+      "claim": "The hippocampal nSTART circuit explains why hippocampal lesions affect recent but not remote trace-conditioning learning, through a timing-based consolidation mechanism",
+      "page": 17
+    },
+    {
+      "claim": "A cerebellar mGluR and calcium-gradient version simulates the premature responses after cerebellar cortex ablation reported by Perrett, Ruiz and Mauk (1993)",
+      "page": 18
+    },
+    {
+      "claim": "The SNc reward expectation filter explains dopamine bursts and dips",
+      "page": 21
+    },
+    {
+      "claim": "Repetitive behaviour in restricted environments follows from tonically active GO signals energized by the circadian pacemaker, which keep gates open and repeat behaviours",
+      "page": 29
+    },
+    {
+      "claim": "Surface-shroud resonance is a mechanistic account of imitation learning from joint attention and of how mirror-neuron properties arise",
+      "page": 33
+    }
+  ],
+  "limits_stated": [
+    "The episodic-memory question is left open; a full analysis will require additional research",
+    "The autism account is marked as a proposal, and its outstanding questions are listed as open",
+    "The nucleus accumbens route is given as a working hypothesis (more NAc inhibition of GPi could be one cause of perseverative behaviour)",
+    "How to break the autism vicious circle is listed as an open question"
+  ],
+  "open_points": [
+    "Values of the constants A, B, n, C, D, E and r_i, and the number of spectral cells, are not printed",
+    "Whether the Figure 15.24 and 15.28 simulations were run with the printed settings; only the ISI is given",
+    "The meaning of Ca2+ spike in Figure 15.30 beyond the text's own gloss",
+    "Learning equations for the SNc pathway weights W_iS and Z_ij are not printed, though the text calls both adaptive",
+    "Whether the Figure 14.4c simulations of five conditions A to E are reproduced here or only cited; no simulation is shown in this chapter",
+    "The dip at expected reward in Figure 15.28 is not confirmed on the page image"
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "States the spectral activation dx_i/dt = r_i[-A x_i + (1 - B x_i) I_CS] and the sigmoid signal f(x_i) = x_i^n/(B^n + x_i^n) (p. 6); constants not printed."
+    },
+    {
+      "area": "pathway",
+      "how": "Habituative transmitter dy_i/dt = C(1 - y_i) - D f(x_i) y_i (p. 6) and the doubly gated output R = sum f(x_i) y_i z_i (p. 7); E is not defined on the page."
+    },
+    {
+      "area": "layer",
+      "how": "No laminar structure is described in the note; the circuits are hippocampal, cerebellar and basal ganglia."
+    },
+    {
+      "area": "cartword",
+      "how": "none"
+    },
+    {
+      "area": "listparse",
+      "how": "none"
+    },
+    {
+      "area": "kg14",
+      "how": "none"
+    },
+    {
+      "area": "laminart",
+      "how": "none"
+    },
+    {
+      "area": "lightness",
+      "how": "Figure 15.22 (turtle cone light adaptation, p. 13) is offered as a retinal analogue of the spectrum with a calcium-gradient transmitter; no lightness equations are given."
+    },
+    {
+      "area": "fillingin",
+      "how": "none"
+    },
+    {
+      "area": "match",
+      "how": "Contrasts the timing-based consolidation of nSTART with the mismatch-based ART consolidation of Chapter 5 (p. 17); no ART search or reset equation is printed here."
+    },
+    {
+      "area": "learning",
+      "how": "Gated Steepest Descent law dz_i/dt = E f(x_i) y_i[-z_i + I_US] (p. 7); cerebellar LTD and LTP rules in text (pp. 12-14); striosomal three-way coincidence rule (p. 22)."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Parameters",
+      "Uncertain",
+      "Index quality",
+      "Simulations (Figures 15.24 and 15.28 settings)"
+    ]
+  },
+  "verdict_note": "The core spectral-timing equations (dx_i/dt, f(x_i), dy_i/dt, dz_i/dt and R) are printed on pp. 6-8, but the constants A, B, n, C, D, E and r_i and the numerical method are not printed for any simulation (checked on all 33 pages), so the port must choose them."
+}

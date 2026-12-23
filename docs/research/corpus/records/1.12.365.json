@@ -1,0 +1,352 @@
+{
+ "tumbler": "1.12.365",
+ "title": "The Link between Brain Learning, Attention, and Consciousness",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 1999,
+ "venue": "Consciousness and Cognition 8, 1-44 (1999)",
+ "kind": "theory-no-equations",
+ "verdict_note": "The paper prints two inline conditions, the resonance inequality and the reset condition (p. 30), but no rate or learning equations to build ART, ARTPHONE, ARTSTREAM or the brightness model; those are cited to earlier papers, so the verdict is no.",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "motor-control",
+  "speech-and-language"
+ ],
+ "tags": [
+  "adaptive-resonance",
+  "art-matching-rule",
+  "vigilance",
+  "resonance-inequality",
+  "layer-6-4-circuit",
+  "artphone",
+  "artstream",
+  "ehrenstein-brightness",
+  "brightness-buttons",
+  "facade",
+  "amnesia-orienting-subsystem",
+  "instar-learning"
+ ],
+ "summary": "Grossberg's review-style theory article restates Adaptive Resonance Theory as an account of stable learning and conscious experience. Its central hypothesis is that all conscious states are resonant states: top-down expectations matched to bottom-up data trigger resonance, and only resonant states drive learning. The paper maps the matching and resonance rules onto early vision, object recognition, auditory streaming, speech perception, somatosensory and cognitive-emotional processing, and proposes a layer 6 to layer 4 circuit in V1 and V2. It summarizes earlier simulations (ARTPHONE, ARTSTREAM, a corticogeniculate brightness model, an ART amnesia model) in words and figures. It prints two inline conditions (resonance and reset) and no numbered equations or parameter values.",
+ "named_models": [
+  "ART",
+  "ARTPHONE",
+  "ARTSTREAM",
+  "corticogeniculate brightness model (Gove, Grossberg and Mingolla 1995)",
+  "FACADE",
+  "ART model of hippocampal amnesia",
+  "vector associative map"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART matching rule (top-down on-center off-surround with nonspecific inhibition)",
+   "what_it_does": "Top-down expectation excites nodes consistent with the winner; alone it is cancelled by nonspecific inhibition, while with bottom-up input matched nodes are fully activated and others inhibited. Qualitative only.",
+   "page": "18"
+  },
+  {
+   "name": "Resonance inequality",
+   "what_it_does": "Condition under which an F1-F2 resonance develops, so that the attentional focus X* inhibits the orienting subsystem A more than the input I excites it.",
+   "page": "30"
+  },
+  {
+   "name": "Reset condition",
+   "what_it_does": "Arousal burst or novelty wave that resets F2 when the match ratio is small or vigilance is high.",
+   "page": "30"
+  },
+  {
+   "name": "Orienting subsystem and vigilance",
+   "what_it_does": "Subsystem A receives F1 activity (inhibitory) and input I (excitatory), and is set by vigilance rho, which can vary across learning trials.",
+   "page": "25, 31"
+  },
+  {
+   "name": "ART search",
+   "what_it_does": "Input sets STM pattern X, F2 selects Y, top-down LTM forms prototype V, and mismatch with I yields attended X*; reset of A starts a memory search.",
+   "page": "28"
+  },
+  {
+   "name": "Instar learning rule (gated steepest descent)",
+   "what_it_does": "Weight w_ij increases when S_i and x_j are both active and decreases when S_i is inactive and x_j is active; no change otherwise. Learning acts on the attended vector X*, so categories are prototypes.",
+   "page": "26, 29"
+  },
+  {
+   "name": "Layer 6 to layer 4 on-center off-surround in V1 and V2",
+   "what_it_does": "Top-down attentional feedback from layer 6 of V2 to layer 6 of V1, then layer 6 to layer 4 of V1; balancing on-center against off-surround modulates layer 4 without fully activating it.",
+   "page": "24"
+  },
+  {
+   "name": "Corticogeniculate feedback and endstopping (brightness button)",
+   "what_it_does": "Endstopped cortical cells feed back to LGN cells, excitatory on supporting cells and inhibitory on the rest; ON and OFF LGN cells are weaker at line ends. Feeds a boundary-gated filling-in domain.",
+   "page": "20-23"
+  },
+  {
+   "name": "Habituative process",
+   "what_it_does": "Collapses a resonance over time and resets boundaries, letting a distinct resonance follow a long silence.",
+   "page": "16"
+  },
+  {
+   "name": "Vector associative map",
+   "what_it_does": "Implements the inhibitory matching of the Where/How stream for spatial and motor learning.",
+   "page": "26-27"
+  },
+  {
+   "name": "Double-opponent networks (FACADE)",
+   "what_it_does": "Form surface representations in both amodal and modal cases.",
+   "page": "39"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "rho",
+   "I",
+   "X*",
+   "S_i",
+   "x_j",
+   "w_ij"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "vigilance rho",
+   "ARTPHONE simulation parameters",
+   "ARTSTREAM simulation parameters",
+   "step size"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ARTPHONE on variable-rate speech",
+   "figure": "Fig. 4 (data), Figs. 5 and 6 (schematics), pp. 14-15",
+   "shows": "Fused [iga] or [iba] and whether the second stop is heard as distinct, by silence interval; the paper says the model simulates Repp (1980) quantitatively, and no model output is drawn",
+   "inputs_printed": true
+  },
+  {
+   "name": "ARTSTREAM on auditory continuity",
+   "figure": "Fig. 2 p. 9; model Figs. 7 and 8, pp. 17-18",
+   "shows": "Tone perceived as continuing through noise when the tone resumes and not otherwise; no quantitative output in the text",
+   "inputs_printed": true
+  },
+  {
+   "name": "Corticogeniculate brightness model (Gove, Grossberg and Mingolla 1995)",
+   "figure": "Fig. 11, p. 23 (input Fig. 11A)",
+   "shows": "LGN ON and OFF responses, boundary equilibrium, and filled-in brightness, with the disk lighter than the surround",
+   "inputs_printed": true
+  },
+  {
+   "name": "ART search and amnesia model (earlier model)",
+   "figure": "Figs. 12 and 13, pp. 25 and 28",
+   "shows": "No simulation output or protocol printed; lesion results of the earlier model are reviewed in words (p. 32)",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Ehrenstein disk illusory brightness and illusory contours; offset-grating amodal boundary",
+   "source_cited": null
+  },
+  {
+   "finding": "Auditory continuity illusion",
+   "source_cited": null
+  },
+  {
+   "finding": "Phonemic restoration",
+   "source_cited": "Warren (1984); Warren and Sherman (1974)"
+  },
+  {
+   "finding": "Variable-rate VC-CV speech perception with silent intervals ([ib]-[ga], [ib]-[ba])",
+   "source_cited": "Repp (1980)"
+  },
+  {
+   "finding": "Spectral-content experiments on list categories",
+   "source_cited": "Samuel (1981)"
+  },
+  {
+   "finding": "Kennedy brightness buttons at line ends",
+   "source_cited": "Kennedy (1979, 1988)"
+  },
+  {
+   "finding": "Corticogeniculate length tuning and LGN responses peaking at line ends",
+   "source_cited": "Murphy and Sillito (1987); Redies et al. (1986)"
+  },
+  {
+   "finding": "Synchronization of corticogeniculate responses",
+   "source_cited": "Sillito et al. (1994)"
+  },
+  {
+   "finding": "Attention effects in V2 and V4",
+   "source_cited": "Reynolds et al. (1995)"
+  },
+  {
+   "finding": "PET data on somatosensory priming",
+   "source_cited": "Drevets, Burton and Raichle (1995)"
+  },
+  {
+   "finding": "Medial temporal amnesia and IT reset",
+   "source_cited": "Miller, Li and Desimone (1991)"
+  },
+  {
+   "finding": "Hippocampectomy effects in monkeys and rats",
+   "source_cited": "Gaffan (1985); Pribram (1986); Deadwyler, West and Lynch (1979); Deadwyler, West and Robinson (1981)"
+  },
+  {
+   "finding": "Handwriting size and speed changed by acts of will; tool use with learned parameters",
+   "source_cited": "Bullock, Grossberg and Mannes (1993); Bullock, Grossberg and Guenther (1994)"
+  },
+  {
+   "finding": "Reaching patient data for the What and Where split",
+   "source_cited": "Goodale and Milner (1992)"
+  },
+  {
+   "finding": "Visual cortex data modeled with the habituative law",
+   "source_cited": "Abbott et al. (1997)"
+  },
+  {
+   "finding": "Classical and instrumental conditioning; human decision making under risk",
+   "source_cited": "Grossberg (1987b); Grossberg and Gutowski (1987)"
+  },
+  {
+   "finding": "Superior colliculus learning of saccade control",
+   "source_cited": "Grossberg, Roberts, Aguilar and Bullock (1997)"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "No numbered equations and no rate or learning equations are printed",
+   "No parameter values are printed, including vigilance",
+   "The form of the on-center off-surround kernels and the sign structure are described only qualitatively",
+   "LGN and endstopping equations are not given",
+   "ARTPHONE and ARTSTREAM equations are not in the paper"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "ART choice, search, learning and STM equations (Grossberg 1976a,b, 1978, 1980, 1982; Carpenter and Grossberg 1987a)",
+   "ARTPHONE equations and parameters (Grossberg, Boardman and Cohen 1997)",
+   "ARTSTREAM equations (Govindarajan et al. 1995; Grossberg 1998b)",
+   "Corticogeniculate brightness model (Gove, Grossberg and Mingolla 1995)",
+   "ART search and amnesia model (Carpenter and Grossberg 1993; Grossberg and Merrill 1996)",
+   "Vector associative map (Gaudiano and Grossberg 1991)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1976a,b, 1978, 1980, 1982",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987a",
+   "relation": "uses"
+  },
+  {
+   "work": "Gove, Grossberg and Mingolla 1995",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Govindarajan, Grossberg, Wyse and Cohen 1995; Grossberg 1998b (ARTSTREAM)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter and Grossberg 1993; Grossberg and Merrill 1996 (amnesia model)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991 (vector associative map)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1998a (laminar circuits of V1 and V2)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1994, 1997; Grossberg and McLoughlin 1997 (FACADE)",
+   "relation": "uses"
+  },
+  {
+   "work": "Werbos 1974; Parker 1982; Rumelhart, Hinton and Williams 1986 (backpropagation)",
+   "relation": "compares"
+  },
+  {
+   "work": "Kennedy 1979, 1988 (brightness buttons)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1976a,b, 1978, 1980, 1982",
+  "Carpenter and Grossberg 1987a",
+  "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+  "Govindarajan, Grossberg, Wyse and Cohen 1995; Grossberg 1998b (ARTSTREAM)",
+  "Gove, Grossberg and Mingolla 1995 (brightness model)",
+  "Carpenter and Grossberg 1993; Grossberg and Merrill 1996 (amnesia model)",
+  "Gaudiano and Grossberg 1991 (vector associative map)"
+ ],
+ "key_claims": [
+  {
+   "claim": "All conscious states are resonant states: top-down expectations matched to bottom-up data, with attention focused on the expected clusters, produce resonance, and only resonant states trigger learning",
+   "page": "3"
+  },
+  {
+   "claim": "The matching rule assures stable learning, and familiar inputs directly access the category with the globally best match",
+   "page": "10, 32"
+  },
+  {
+   "claim": "The layer 6 to layer 4 on-center off-surround circuit in V1 and V2 realizes the ART matching circuit, and this circuit is predicted throughout sensory and cognitive neocortex",
+   "page": "24"
+  },
+  {
+   "claim": "Procedural memories are unconscious because inhibitory matching in the Where stream cannot sustain a resonance",
+   "page": "36"
+  },
+  {
+   "claim": "FACADE predicts that amodal percepts may form in V2 or earlier and that modal surface representations first appear in V4",
+   "page": "38-39"
+  }
+ ],
+ "limits_stated": [
+  "Resonance does not settle visibility: amodal and modal representations may both be resonant, so further mechanisms are needed to explain which resonant representations are modal (p. 39)",
+  "Double-opponent networks are predicted not to generate visible color in amodal surfaces, and another factor must be sought (p. 39)",
+  "How top-down strength depends on source area and synaptic distance has not been systematically studied (p. 33)",
+  "The ART Hypothesis is not asserted in the converse direction (p. 3)"
+ ],
+ "open_points": [
+  "The numerical value of vigilance is not printed anywhere in the paper",
+  "ARTPHONE and ARTSTREAM parameters, the numerical method and any step size are not printed",
+  "The model's own Repp (1980) shift is not reported; the 100 to 150 ms shift is Repp's measured difference",
+  "Table 1 (p. 29): the extracted text shows three case columns and the page view shows four; the fourth case (S_i and x_j both inactive, no change) rests on the page view, and the note leaves a page-image check open",
+  "Whether the Sillito et al. (1994) quotation is exact is unclear from the text",
+  "The ART amnesia model gives no protocol or measurements in this text"
+ ],
+ "lamina": [
+  "kernel: the on-center off-surround and the ON and OFF center-surround signs are described only qualitatively, with no kernel form given",
+  "pathway: the habituative process that collapses resonance (p. 16) and the instar gated steepest descent law (pp. 26, 29)",
+  "layer: layer 6 to layer 4 on-center off-surround in V1 and V2, with layer 2/3 horizontal self-stabilization (p. 24)",
+  "cartword: none",
+  "listparse: none",
+  "kg14: none",
+  "laminart: proposes the layer 6 and layer 4 realization of the ART matching circuit in V1 and V2 (p. 24)",
+  "lightness: corticogeniculate ON and OFF LGN responses and their weaker combined contribution at line ends, with the brightness button (pp. 20-23)",
+  "fillingin: the brightness button feeds a boundary-gated filling-in domain; Fig. 11D shows the filled-in disk (p. 23)",
+  "match: ART matching rule, the resonance inequality and reset condition (p. 30), vigilance and orienting subsystem (pp. 25, 31), and ART search (p. 28)",
+  "learning: instar law (pp. 26, 29) and vector associative map for the Where stream (pp. 26-27)"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Audit B (Table 1 doubt, not changed)"
+  ]
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "tumbler": "1.12.482",
+  "title": "Texture segregation, surface representation, and figure-ground separation",
+  "authors": ["Stephen Grossberg", "Luiz Pessoa"],
+  "year": 1996,
+  "venue": "Technical Report CAS/CNS-TR-96-025, Boston University (August 1996, revised June 1997)",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "facade",
+    "chromatic-texture-segregation",
+    "element-arrangement",
+    "spatial-impenetrability",
+    "boundary-surface-feedback",
+    "filling-in",
+    "near-far-pruning",
+    "size-disparity",
+    "segregation-score",
+    "double-opponency",
+    "bipole-cells",
+    "opponent-colour"
+  ],
+  "summary": "The paper applies FACADE theory, the boundary contour system and feature contour system with binocular depth, to chromatic texture segregation of red and blue square element arrangements. It adds context-sensitive boundary grouping and boundary-surface feedback to oriented filtering, which the authors say cannot completely explain the data. A simplified subset (ON-cells, four orientations, two bipole stages, two disparity planes) is simulated and scored by a segregation measure M over top and bottom halves. Table 1 gives seven scores, and the authors say their ordering qualitatively matches human reports. No quantitative fit to human ratings is given, and the filling-in equations are not implemented.",
+  "named_models": ["FACADE", "BCS", "FCS"],
+  "mechanisms": [
+    {"name": "Shunting on-centre off-surround cells", "what_it_does": "Discount the illuminant in the monocular preprocessing stage (LGN-like cells), then feed the BCS, FCS and complex-cell pathways.", "page": 13},
+    {"name": "Oriented simple cells with polarity opponency", "what_it_does": "Half-wave rectified DOOG filters at four orientations, six cell types per orientation (one per polarity of each of three opponent fields).", "page": 31},
+    {"name": "Complex cells", "what_it_does": "Pool across contrast polarity and colour; receive top-down boundary completion (B) and surface feedback (F, G).", "page": 31},
+    {"name": "Bipole cells in the cooperative-competitive loop", "what_it_does": "AND gate over left and right lobes; both lobes must be active for the cell to fire, so a boundary does not extend past a line end without a second aligned line.", "page": 32},
+    {"name": "Spatial impenetrability", "what_it_does": "Orientational competition inhibits grouping across regions of noncolinear elements.", "page": 11},
+    {"name": "Monocular filling-in domains", "what_it_does": "Diffusion restricted by BCS boundaries; described but not simulated, with simple-cell contours standing in for filling-in boundaries.", "page": 9},
+    {"name": "Double-opponent output", "what_it_does": "Subtracts OFF from ON activity at FCS output; described but not computed in the simulations.", "page": 16},
+    {"name": "Boundary-surface feedback", "what_it_does": "FCS to BCS feedback (pathway 7): excitatory at the same disparity, inhibitory at smaller disparities.", "page": 16},
+    {"name": "Near-to-far boundary pruning", "what_it_does": "Inhibitory feedback from surfaces at larger disparity removes boundaries at smaller disparity, letting occluded boundaries complete behind occluders.", "page": 15},
+    {"name": "Size-disparity correlation", "what_it_does": "Larger scales fuse a wider disparity range; competition across disparity sharpens this.", "page": 14},
+    {"name": "Segregation score M", "what_it_does": "Weights each depth and orientation discriminability between top and bottom halves by its share of complex-cell energy.", "page": 42}
+  ],
+  "equations": {
+    "numbered_count": 32,
+    "state_variables": [
+      "x, ON-cell activity (eq 1; called y in the text on p. 37)",
+      "c, complex-cell activity (eqs 12, 17)",
+      "V, sharpened bipole activity (eq 25)",
+      "L1, R1, L2, R2, bipole lobes (eqs 20, 21, 27, 28)",
+      "F, G, surface feedback signals (eqs 12 to 19)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 17,
+    "not_printed": [
+      "T, output threshold (eq 9)",
+      "d, bipole spatial offset (eqs 22, 23)",
+      "kernel support",
+      "image grid size",
+      "stimulus sizes in pixels, except the 22-pixel spacing in Figure 19A",
+      "input encoding of I^R, I^B and I^A"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Equilibrium solutions of the printed equations (dx/dt = 0 for eqs 1 and 5; eqs 12 and 17 assumed to reach equilibrium fast; eq 25 stated as its equilibrium output). No integrator is named.",
+    "step": null,
+    "stated_on_page": 38
+  },
+  "simulations": [
+    {"name": "Black background", "figure": "Table 1; Figure 16", "shows": "M = 45.73 from feedforward complex-cell activity; the caption says vertical responses are stronger on top, which the page shows only weakly", "inputs_printed": false},
+    {"name": "White background", "figure": "Table 1; Figure 17", "shows": "M = 20.85; feedforward responses drawn similar for top and bottom", "inputs_printed": false},
+    {"name": "Horizontal and vertical interspaces", "figure": "Table 1; Figure 18", "shows": "M = 25.17 for horizontal and 35.57 for vertical interspaces; vertical segregation stronger", "inputs_printed": false},
+    {"name": "Horizontal white lines in front", "figure": "Table 1; Figure 20", "shows": "M = 49.94; D1 horizontal responses dominate, D2 vertical groupings denser on top", "inputs_printed": false},
+    {"name": "Squares in front on white background", "figure": "Table 1", "shows": "M = 19.06", "inputs_printed": false},
+    {"name": "Squares in front on black background", "figure": "Table 1", "shows": "M = 54.33", "inputs_printed": false},
+    {"name": "Beck luminance series", "figure": "Figure 19B", "shows": "Entire-interspace and horizontal-interspace segregation fall from about 45 to about 21 and 25 over intensity 0 to about 32; vertical-interspace curve stays near 35.5. The caption says the same trends appear; no fit statistic is given.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Segregation is strong on a black background and weak on a white background", "source_cited": "Beck (1994); Pessoa, Beck and Mingolla (1996)"},
+    {"finding": "Segregation is stronger with vertical than horizontal interspaces; horizontal interspaces interfere more", "source_cited": "Beck (1994)"},
+    {"finding": "Segregation falls as interspace luminance rises, more steeply when the whole or the horizontal interspaces brighten", "source_cited": "Beck (1994), Experiment 1"},
+    {"finding": "Segregation depends on the ratio of interspace to square luminance, and contrast polarity matters", "source_cited": "Pessoa et al. (1996)"},
+    {"finding": "Horizontal white lines seen in front improve segregation", "source_cited": "Pessoa and Beck (unpublished)"},
+    {"finding": "Squares seen in front on a white background do not improve segregation", "source_cited": "Pessoa et al. (1996)"},
+    {"finding": "Small vertical segments added to horizontal white lines weaken segregation; no simulation", "source_cited": "informal observations (no citation given)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "T, the output threshold of eq 9, is not printed",
+      "d, the bipole offset of eqs 22 and 23, is not printed",
+      "eq 17 uses a D2 excitatory FCS signal F for which no assignment is printed",
+      "grid size, kernel support, stimulus sizes in pixels and input encoding of I^R, I^B, I^A are not printed",
+      "the filling-in equations are not printed and not simulated",
+      "no integrator, step size or convergence criterion is stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the binocular and filling-in definitions that the paper cites to Grossberg and McLoughlin (1997) (p. 9)",
+      "values of T and d, and the D2 excitatory signal, from the authors or another source",
+      "a grid and stimulus geometry for reproducing Table 1"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a, 1985b, 1987)", "relation": "extends"},
+    {"work": "Grossberg (1987a, 1987b, 1994)", "relation": "extends"},
+    {"work": "Grossberg and McLoughlin (1997)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "cites-for-equations"},
+    {"work": "Grossberg, Mingolla and Todorovic (1989)", "relation": "cites-for-equations"},
+    {"work": "Grossberg, Mingolla and Williamson (1995)", "relation": "compares"},
+    {"work": "Graham, Beck and Sutter (1992)", "relation": "compares"},
+    {"work": "Sutter, Beck and Graham (1989)", "relation": "compares"},
+    {"work": "Beck (1994)", "relation": "compares"},
+    {"work": "Pessoa, Beck and Mingolla (1996)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and McLoughlin (1997)",
+    "Grossberg and Todorovic (1988)",
+    "Grossberg, Mingolla and Todorovic (1989)",
+    "Grossberg (1987a)"
+  ],
+  "key_claims": [
+    {"claim": "Filtering by oriented channels alone cannot completely explain chromatic segregation; boundary grouping and boundary-surface feedback are needed", "page": 2},
+    {"claim": "The mechanisms explain the Beck (1994) and Pessoa et al. (1996) asymmetries: black versus white background, vertical versus horizontal interspaces, and the effect of binocular depth", "page": 2},
+    {"claim": "The ordering of the Table 1 scores qualitatively matches the relative segregation reported by human subjects", "page": 32},
+    {"claim": "The black-background result arises from feedforward complex-cell responses alone", "page": 32},
+    {"claim": "Near-to-far boundary pruning from surface feedback accounts for the disparity results", "page": 25},
+    {"claim": "Early filtering alone does not determine rapid texture segregation; boundary and surface stages matter, and amodal completion changes segregation with little effect on early filtering", "page": 34}
+  ],
+  "limits_stated": [
+    "The model is simplified both to focus on the most relevant processes and to achieve computational tractability (p. 8)",
+    "The simulated subset omits the competition across position and orientation among hypercomplex cells (p. 31)",
+    "The disparity and grouping equations were simplified for these simulations (p. 30)",
+    "Only ON-cells are simulated; the FIDO-black activity is omitted (pp. 19 to 20, 31)",
+    "Only red and blue squares are simulated, equiluminant between colours (pp. 39 to 40)",
+    "The filling-in equations are not implemented; simple-cell contours stand in for filling-in boundaries (pp. 39 to 40)",
+    "The double-opponent stage is described but not computed (pp. 16, 31)",
+    "No quantitative comparison with human data is given (p. 32); no error bars or variance across stimuli or runs are reported"
+  ],
+  "open_points": [
+    "T (eq 9), d (eqs 22, 23), kernel support, grid size and input encoding are not printed",
+    "Eq 17 uses a D2 excitatory FCS signal F with no printed assignment",
+    "The complex-cell rectifier is not printed: the text says full-wave across polarity (p. 31; p. 10), while eq 9 and Figure 3 give half-wave at simple cells",
+    "The Table 1 caption cites Equation 21 for the score; the score is eq 32, and the caption is probably wrong (p. 34)",
+    "The Beck data are cited as Figure 6, left (p. 5), which does not resolve; the data are Figure 19A",
+    "Figure 16 top vertical panel is slightly brighter than the bottom; the caption's stronger-on-top claim is a visual judgement at this resolution",
+    "Whether Table 1 used the grid and stimulus sizes of Figures 16 to 20 is not stated",
+    "Step size, iteration count and convergence criterion are not stated",
+    "The catalog gives 1998 and the report gives 1996 and revised June 1997; the text is the technical report, not the journal version",
+    "Eq 1 names the activity x; the text on p. 37 calls it y"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eq 1 is the shunting ON-cell rate with excitatory and inhibitory terms; its equilibrium (eq 5) and the bipole shunting sharpening (eq 25) use the same form; eq 11 is the signal function w^n/(A^n + w^n) with n = 3, A = 0.3."},
+    {"area": "pathway", "how": "Gaussian centre and surround kernels (eqs 3, 4), oriented DOOG kernels (eqs 6 to 8), the complex-cell input sum (eq 12) and the surface feedback terms are pathway terms."},
+    {"area": "laminart", "how": "The bipole cooperative-competitive loop (eqs 20 to 29), which the paper simplifies from Grossberg, Mingolla and Williamson (1995), is the boundary circuit type that LAMINART uses; the paper uses no LAMINART layers."},
+    {"area": "fillingin", "how": "Boundary-gated filling-in is described (pp. 9, 16) but its equations are not printed or simulated; simple-cell contours stand in for filling-in boundaries (pp. 39 to 40)."}
+  ],
+  "verdict_note": "Equations 1 to 32 are printed (pp. 37 to 43), but the output threshold T of Eq. 9 (p. 39), the bipole offset d of Eqs. 22 and 23 (p. 41) and the image grid are not printed, and every reported simulation needs them, so the verdict is partly.",
+  "note_quality": {
+    "verification_verdict": "Merge repair check: 35 of 36 sampled statements correct, 1 wrong (a page citation, not material), 0 unsupported. Equation rows: 32 of 32 checked against page images; the second transcription agreed on every row and every parameter value.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Table 1 caption (Equation 21 reference)"]
+  }
+}

@@ -1,0 +1,326 @@
+{
+ "tumbler": "1.12.328",
+ "title": "SOVEREIGN: An Autonomous Neural System for Incrementally Learning to Navigate Towards a Rewarded Goal",
+ "authors": [
+  "Gnadt, W.",
+  "Grossberg, S."
+ ],
+ "year": 2008,
+ "venue": "In Motion Planning, edited by X.-J. Jing. InTech (book chapter)",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "motor-control",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "spatial-navigation",
+  "timing"
+ ],
+ "tags": [
+  "sovereign",
+  "form-motion-competition",
+  "fuzzy-art",
+  "list-chunks",
+  "store-working-memory",
+  "masking-field",
+  "gated-dipole",
+  "arousal-burst",
+  "cogem",
+  "spectral-timing",
+  "go-erg-gates",
+  "motivated-choice"
+ ],
+ "summary": "The chapter presents SOVEREIGN, an animat controller that learns to reach a rewarded goal in a virtual 3D plus-maze by incremental, self-organized learning. A What stream (Fuzzy ART categories) and a Where stream (motion) compete for approach versus head-orienting, parallel visual and motor working memories with list chunking store routes, and drive representations pick which learned plan is read out. The key simulation is a Motivated Choice Experiment: the animat learns a Forward-Left-Forward route to food when hungry and a Forward-Right-Forward route to water when thirsty, and reproduces each under the matching drive. The text reports no fit to quantitative data; its results are movement trajectories and chunk snapshots shown in figures.",
+ "named_models": [
+  "SOVEREIGN",
+  "LAMINART",
+  "FORMOTION",
+  "Fuzzy ART",
+  "STORE working memory",
+  "CogEM",
+  "spectral timing",
+  "VITE",
+  "FLETE"
+ ],
+ "mechanisms": [
+  {
+   "name": "form-motion competition",
+   "what_it_does": "Parvo (What) and Magno (Where) signals compete to decide between continuing an approach and making a head-orienting turn; learned category amplification by drive feedback tips the competition.",
+   "page": "6, 14, 9-10"
+  },
+  {
+   "name": "Fuzzy ART categorization of the Invariant Visual Target Map",
+   "what_it_does": "Classifies the log-polar, coarse-coded target map incrementally into object categories.",
+   "page": "14"
+  },
+  {
+   "name": "STORE visual and motor working memories with list chunking",
+   "what_it_does": "Stores object categories in short-term memory and chunks them into list categories; the motor working memory does the same for motor commands; the two run in parallel.",
+   "page": "8"
+  },
+  {
+   "name": "masking field sequence chunking",
+   "what_it_does": "Chunks stored sequences into list categories; the chapter names masking fields as the chunking circuit without giving its equations.",
+   "page": "9-10"
+  },
+  {
+   "name": "gated dipole with habituative transmitter gates",
+   "what_it_does": "Opponent drive channels; a gated multipole extends the dipole to several drive channels.",
+   "page": "9"
+  },
+  {
+   "name": "arousal burst and antagonistic rebound",
+   "what_it_does": "An unexpected event triggers a nonspecific arousal burst; on top of baseline tonic arousal it can cause an antagonistic rebound in the OFF channel.",
+   "page": "9"
+  },
+  {
+   "name": "CogEM reinforcement",
+   "what_it_does": "Drive representations combine drive inputs with a primary reward or conditioned reinforcer, and learned reinforcement-motivational loops feed back to visual categories.",
+   "page": "9-10"
+  },
+  {
+   "name": "spectral timing",
+   "what_it_does": "Adaptively timed learning, named as one of the circuits combined in SOVEREIGN.",
+   "page": "9-10"
+  },
+  {
+   "name": "GO and ERG release gates",
+   "what_it_does": "GO gates release consummatory and exploratory movement; the ERG (endogenous random generator) is an internal arousal source active in a new environment and is inhibited by consummatory drive.",
+   "page": "9-10, 14-17"
+  },
+  {
+   "name": "difference-vector motor control (TPV, NET, DV)",
+   "what_it_does": "Reactive Difference Vector is stored target position minus NET activity, with the subtraction made through learned weights; the Planned Difference Vector is the top-down command from the motivated decisions minus NET; one volitional signal GO_P releases approach or orienting.",
+   "page": "14-17"
+  },
+  {
+   "name": "Top-down Readout Mismatch",
+   "what_it_does": "Can elicit a control signal that selects a different top-down signal when the discrepancy is large; strong motion interrupting a planned response is the chapter's example.",
+   "page": "17"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "learning-rate values (described only as slow)",
+   "thresholds",
+   "time step",
+   "numerical integration method",
+   "form of the GO and ERG gates",
+   "which values are fitted or chosen"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Reactive exploration trial",
+   "figure": "Figures 3a-3d (p. 12) and Figure 4 (p. 13)",
+   "shows": "Approach and head-orienting alternation in a novel maze; a leftward motion signal interrupts an approach to the triangle; the Triangle-Square list chunk is associated with the hunger drive; the animat reaches the rewarded goal at the end of the West arm. Figure 4 labels (F1,L) and (F1,S) give forward-left and forward-straight movements.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Motivated Choice Experiment",
+   "figure": "Figures 7a-7c (p. 19) and Figures 8a-8b (p. 20); Section 3.1 (pp. 17-18)",
+   "shows": "Five hungry trials with food at the end of Forward-Left-Forward, five thirsty trials with water on Forward-Right-Forward, then an eleventh hungry retest. Hungry chunks read out Forward-Left then Forward-Straight; thirsty chunks read out Forward-Right then Forward-Straight; reactivating the rewarded plan raises approach speed and Parvo gain. Results are trajectories and chunk snapshots shown only in the figures.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equation, parameter value, integration method or time constant is printed on any page.",
+   "The circuit of each stage is pointed to in cited papers without showing they suffice.",
+   "Glue (gain, thresholds, GO timing, chunk-learning rule) would have to be guessed.",
+   "Figures 1-8 are not indexed as text, so the chunk contents and trajectories cannot be read from the text layer."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations and parameters of the cited circuits: LAMINART/FORMOTION, Fuzzy ART, STORE, masking fields, gated dipoles, CogEM, spectral timing, GO and ERG gates.",
+   "The chunk-learning rule and the GO/ERG gate forms.",
+   "The Motivated Choice protocol can serve as a test case, since its trial structure and expected chunk outcomes are stated."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Raizada and Grossberg, 2003",
+   "relation": "uses"
+  },
+  {
+   "work": "Berzhanskaya, Grossberg and Mingolla, 2007",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao and Grossberg, 2005",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Viswanathan, 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Yazdanbakhsh, 2005",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al., 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al., 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter and Grossberg, 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg, 1986",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg, 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Myers, 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pearson, 2007",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, 1980",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, 1984a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Seidman, 2006",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill, 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill, 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Fiala, Bullock and Grossberg, 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg, 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg, 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Pribe, Grossberg and Cohen, 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Barto and Sutton, 1981",
+   "relation": "compares"
+  },
+  {
+   "work": "Dayan, 1987",
+   "relation": "compares"
+  },
+  {
+   "work": "Schmajuk, 1990",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter et al., 1991",
+  "Bradski, Carpenter and Grossberg, 1994",
+  "Cohen and Grossberg, 1986",
+  "Grossberg and Merrill, 1992",
+  "Bullock and Grossberg, 1988",
+  "Pribe, Grossberg and Cohen, 1997",
+  "Raizada and Grossberg, 2003"
+ ],
+ "key_claims": [
+  {
+   "claim": "SOVEREIGN is a single end-to-end autonomous controller that learns route plans and balances reactive and planned behavior by bottom-up and top-down salience.",
+   "page": "2-3"
+  },
+  {
+   "claim": "The authors believe it is the first neural model to coordinate this range of behavioral competences in an autonomous self-organizing controller that runs in real time.",
+   "page": "2"
+  },
+  {
+   "claim": "Reliable single-trial learning can occur if the goal is found during exploration.",
+   "page": null
+  },
+  {
+   "claim": "The same visual or motor sequence can drive different responses under different drives.",
+   "page": null
+  },
+  {
+   "claim": "No explicit spatial goal gradient is needed, unlike the models of Barto and Sutton (1981), Dayan (1987) and Schmajuk (1990) that the chapter cites as examples.",
+   "page": "21"
+  }
+ ],
+ "limits_stated": [
+  "All behaviors are route-based.",
+  "The model does not include hippocampal place fields, head-direction cells or the theta rhythm; developing it would require understanding how place fields form, notably entorhinal grid cells.",
+  "Figure-ground separation is simplified to yellow targets.",
+  "View-invariant 3D recognition is future work.",
+  "The circuit realizations 'will doubtless be modified'.",
+  "The visual environment is simplified.",
+  "The chapter says it does not attempt to explain place-cell navigation."
+ ],
+ "open_points": [
+  "The results of the Motivated Choice Experiment are in Figures 7 and 8, which are not indexed; exact chunk contents and trajectories cannot be read from the text.",
+  "The reference list prints the 2008 entry as 'Neural Networks, in press'; this text does not contain that version, so whether it differs is not determinable.",
+  "The GO_M gate in Figure 5 is not named in the text.",
+  "The sign of the input to the Top-down Readout Mismatch is not printed (Figure 6, page 16).",
+  "Time step, learning-rate values, thresholds and the form of the GO and ERG gates are not printed on any page.",
+  "The chapter points to cited papers for the circuit of each stage without showing those papers suffice."
+ ],
+ "lamina": [
+  "kernel: none; no shunting rate or signal function is printed.",
+  "pathway: gated dipoles with habituative transmitter gates, the arousal burst and rebound, and GO and ERG release gates are named circuits; no terms or learning laws are printed.",
+  "layer: none; LAMINART is named for form and motion, but no layer 6, 4 or 2/3 role is given.",
+  "cartword: none.",
+  "listparse: list chunking by masking fields and working memory for visual and motor sequences; the chunking rule is not printed.",
+  "kg14: none.",
+  "laminart: LAMINART and FORMOTION supply the form-motion competition, cited with no equations.",
+  "lightness: none.",
+  "fillingin: none.",
+  "match: Fuzzy ART categorizes the target map incrementally; the chapter prints no search or reset equations.",
+  "learning: a slow learning rate and top-down adaptive weights are named qualitatively; no law is printed."
+ ],
+ "note_quality": {
+  "verification_verdict": "Note records Audit A and Audit B, an equation reconciliation (0 rows, 0 values, nothing corrected) and a Codex reconciliation (9 disagreements, 3 material corrections applied). No single verdict word is recorded.",
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ },
+ "verdict_note": "The paper prints no numbered or displayed equation and no parameter value on any of its 27 pages, so the port verdict is not-a-model; the circuit equations it relies on are only cited to other works (p. 9)."
+}

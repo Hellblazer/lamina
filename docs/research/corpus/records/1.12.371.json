@@ -1,0 +1,302 @@
+{
+  "tumbler": "1.12.371",
+  "title": "Thalamocortical dynamics of the McCollough effect: Boundary-surface alignment through perceptual learning",
+  "authors": ["Stephen Grossberg", "Seungwoo Hwang", "Ennio Mingolla"],
+  "year": 2002,
+  "venue": "Submitted to Vision Research; Technical Report CAS/CNS TR-01-004, revised February 2002",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "learning-laws"],
+  "tags": [
+    "mccollough-effect",
+    "facade",
+    "allelotropia",
+    "binocular-boundary",
+    "corticogeniculate-feedback",
+    "habituative-transmitter",
+    "bcs-fcs",
+    "fido",
+    "opponent-color",
+    "interocular-transfer",
+    "anomalous-me",
+    "white-field"
+  ],
+  "summary": "The paper extends FACADE theory of binocular 3-D vision to the McCollough effect, a long-lasting, orientation-contingent complementary color aftereffect. It models the effect as adaptive alignment of boundary and surface representations, with habituative transmitter gates in chromatic opponent circuits and learning in three pathways. One parameter set is reported to fit thirteen cases taken from McLoughlin (1995), including the interocular properties and the anomalous ME of MacKay and MacKay (1973). The authors report a small mismatch in the Binocular and Monocular Opposite case, which they attribute to parameter choice. Four further phenomena are discussed without simulation.",
+  "named_models": ["FACADE", "McCollough effect model (this paper)", "McLoughlin (1995) model", "Savoy (1984) model"],
+  "mechanisms": [
+    {
+      "name": "shunting on-center off-surround input stage (Stage I, retina/LGN)",
+      "what_it_does": "Three inputs per eye (achromatic, magenta, green), each a shunting on-center off-surround cell with Gaussian excitatory and inhibitory kernels; the achromatic input drives the chromatic inputs at fraction rho.",
+      "page": 6
+    },
+    {
+      "name": "habituative transmitter gate on LGN output (Pathway 1)",
+      "what_it_does": "Transmitter habituation proportional to input and to available transmitter; the gated output is the half-wave rectified signal times the transmitter.",
+      "page": 7
+    },
+    {
+      "name": "BCS cells as binocular and monocular OR gates (Stage IV)",
+      "what_it_does": "Cells tuned to 45 and 135 degrees and to three ocularities; binocular cells respond strongly to binocular and weakly to monocular stimulation, and monocular cells the reverse. Activity is set to one of four constants at stimulus edges, not computed from simple or complex cells.",
+      "page": 8
+    },
+    {
+      "name": "corticogeniculate multiplicative feedback gate (Pathway 2)",
+      "what_it_does": "Top-down multiplicative gate from V1 BCS to LGN transmitter output; its weights learn only when presynaptic BCS and postsynaptic LGN transmitter are both active. The paper places the long-lasting orientation-contingent part of the ME here.",
+      "page": 8
+    },
+    {
+      "name": "monocular opponent color cells (Stage III, Pathway 3)",
+      "what_it_does": "Opponent output R = [r - r']+ for magenta and green from the feedback-gated LGN outputs.",
+      "page": 9
+    },
+    {
+      "name": "cortical bottom-up FCS learning (Pathway 5)",
+      "what_it_does": "Learned weights from monocular color cells to binocular FCS cells, aligning monocular color with binocular color.",
+      "page": 9
+    },
+    {
+      "name": "binocular summation with saturating signal functions (Stage V)",
+      "what_it_does": "Excitatory squared-saturating and inhibitory linear-saturating signal functions of the two eyes' inputs drive a membrane equation; binocular transmitter habituation is included for symmetry and said not to be critical.",
+      "page": 9
+    },
+    {
+      "name": "binocular boundary pathway (Pathway 4)",
+      "what_it_does": "Learned weights from BCS cells to binocular FCS cells, with a power-law sharpening of the boundary signal; the text calls it a barrier to filling-in.",
+      "page": 9
+    },
+    {
+      "name": "boundary-gated filling-in in binocular FIDO (Stage VI)",
+      "what_it_does": "Diffusion with permeabilities that fall as boundary signals rise, nearest-neighbour filling-in, and opponent processing of magenta against green; Pathway 6 turns the filled-in activities into surface color.",
+      "page": 9
+    }
+  ],
+  "equations": {
+    "numbered_count": 33,
+    "state_variables": [
+      "s_i (retina/LGN membrane)",
+      "t_i (monocular transmitter)",
+      "z_ji (corticogeniculate weight)",
+      "Z_i (bottom-up FCS weight)",
+      "s^b_i (binocular summation membrane)",
+      "t^b_i (binocular transmitter)",
+      "B_ji (binocular boundary weight)",
+      "x_i (FIDO activity)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 52,
+    "not_printed": ["L_2 in Eq 24 (the parameter block prints L_1 = 1.0 for this constant)"],
+    "table_page": 41
+  },
+  "integration": {
+    "method": "Euler's method, in C on Linux with a GNU compiler; the simulations solve Eqs 8 and 20 at equilibrium",
+    "step": 0.2,
+    "stated_on_page": 35
+  },
+  "simulations": [
+    {
+      "name": "Standard Binocular",
+      "figure": "Figure 4, p. 15",
+      "shows": "Binocular aftereffect about 100 against 78 to 80 in each monocular test, with the R.S. and M.B. data and the McLoughlin model plotted as well.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Standard Binocular, doubled adaptation",
+      "figure": "Figure 5, p. 15",
+      "shows": "Both binocular and monocular aftereffects grow, to about 160 binocular and about 125 in each monocular test. The absolute adaptation duration is not stated.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Standard Monocular",
+      "figure": "Figures 6 and 7, pp. 16 to 17",
+      "shows": "Aftereffect in the adapted eye only, about 85 in the right monocular test and 0 in the left; binocular about 50.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Monocular Same",
+      "figure": "Figure 8, p. 18",
+      "shows": "About 85 in all three tests, with a larger binocular test.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Monocular Opposite",
+      "figure": "Figure 9, p. 19",
+      "shows": "Binocular near 0; right monocular about +85 to +90 and left monocular about -85.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Binocular and Monocular Opposite (six stimuli C1 to C6)",
+      "figure": "Figures 10 and 11, pp. 19 and 21",
+      "shows": "Figure 10: FACADE about -3 binocular and -28 in each monocular test, against data about +20 and -40 and -20. Doubling the binocular adaptation (Figure 11) gives about 50 binocular and about +12 monocular, against data of about 60 and near 0; the sign of the monocular aftereffect reverses.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Anomalous ME (uniform color to one eye, achromatic grating to the other)",
+      "figure": "Figures 12 and 13, pp. 22 and 23",
+      "shows": "FACADE about -25 binocular, -37 right monocular and +8 left monocular, against data of 0 to 3, -33 and -47, and 8 to 12. FACADE is the only simulated model.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Monocular adaptation with white field occluding the unadapted eye",
+      "figure": "Figure 14, p. 25",
+      "shows": "FACADE about 46 binocular, 85 right monocular and 0 left monocular, against data of 32 to 50, 100 to 115, and 0 to 3. Two added assumptions are needed to reach a near-zero unadapted eye.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Like Color",
+      "figure": "Figure 15, p. 27",
+      "shows": "FACADE about 70 binocular, 97 right monocular and 10 left monocular, against data of about 48, 68 to 70 and 8 to 18.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Different Color",
+      "figure": "Figure 16, p. 28",
+      "shows": "FACADE about 47 binocular and 87 right monocular, against data of 35 to 50 and 90 to 115; left monocular near 0.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Isoluminant adaptation (after Stromeyer and Dawson 1978)",
+      "figure": "Figure 17, pp. 28 to 29",
+      "shows": "No aftereffect; all series within about 20 of zero, error bars included.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Binocular rivalry (different color and orientation, after White et al. 1978)",
+      "figure": "Figure 18, p. 30",
+      "shows": "FACADE about 37 binocular and about 70 monocular, against data of about 52 and 86 binocular and 80 to 103 monocular. Rivalry itself is not implemented; binocular BCS activity is set to 75 percent.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Standard ME: binocular and monocular aftereffects with the binocular test stronger than either monocular test, for subjects R.S. and M.B.",
+      "source_cited": "McLoughlin (1995)"
+    },
+    {
+      "finding": "Interocular non-transfer of the ME under monocular adaptation",
+      "source_cited": "McLoughlin (1995)"
+    },
+    {
+      "finding": "Binocular and monocular opposite aftereffects, with sign reversal when binocular adaptation is doubled",
+      "source_cited": "Vidyasagar (1976)"
+    },
+    {
+      "finding": "Anomalous ME: same-hue effect through the right monocular test",
+      "source_cited": "MacKay and MacKay (1973)"
+    },
+    {
+      "finding": "Monocular adaptation with a white field occluding the unadapted eye",
+      "source_cited": "Lehmkuhle and Fox (1976); McLoughlin (1995)"
+    },
+    {
+      "finding": "Like-color and different-color interocular cases",
+      "source_cited": "White et al. (1978)"
+    },
+    {
+      "finding": "Isoluminant adaptation fails to induce the ME (simulated)",
+      "source_cited": "Stromeyer and Dawson (1978)"
+    },
+    {
+      "finding": "Binocular rivalry with different colors and orientations",
+      "source_cited": "White et al. (1978)"
+    },
+    {
+      "finding": "Fixation versus scanning induction (discussed, not simulated)",
+      "source_cited": "Stromeyer and Dawson (1978)"
+    },
+    {
+      "finding": "Extinction by achromatic viewing (discussed, not simulated)",
+      "source_cited": "Skowbo et al. (1974); Savoy (1984)"
+    },
+    {
+      "finding": "Duration versus number of presentations (discussed, not simulated)",
+      "source_cited": "Skowbo and White (1983)"
+    },
+    {
+      "finding": "Time course of establishment (discussed, not simulated)",
+      "source_cited": "Riggs et al. (1974)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The constant in Eq 24 is printed as L_2 in the equation and as L_1 = 1.0 in the parameter block; the text does not settle which symbol is meant, so a port must choose.",
+      "The McLoughlin (1995) data and the color and orientation of each panel of the thirteen cases appear only in figure images; the prose fixes only some stimuli (Standard Binocular, C1, C3 and C4 of Figure 10, the Figure 9 C1 and C3, the rivalry pairs and the isoluminant stripes).",
+      "Whether the parameters other than the four BCS constants were fitted or chosen is not stated; the text says only that they are fixed across cases.",
+      "No endpoint rule for Eq 32 (N_i = {i-1, i+1}), no initial FIDO activity, no convergence rule for filling-in, and no stopping rule for bottom-up FCS learning.",
+      "The absolute duration of the doubled adaptation in Figures 5 and 11 is not stated.",
+      "BCS activity is assigned as four constants at edges, not computed from simple or complex cells, and binocular rivalry habituation is not implemented."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "McLoughlin (1995) data for the thirteen cases, which this paper gives only as plotted figure series.",
+      "A choice between L_1 and L_2 for the binocular transmitter constant; the only printed value is 1.0.",
+      "Stimulus definitions for each panel of Figures 4 to 18, taken from the figure images or from McLoughlin (1995)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1987, 1994, 1997) and Grossberg and McLoughlin (1997)", "relation": "extends"},
+    {"work": "Grossberg and Kelly (1999)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Francis and Grossberg (1996); Francis, Grossberg and Mingolla (1994)", "relation": "uses"},
+    {"work": "Abbott et al. (1997)", "relation": "compares"},
+    {"work": "Grunewald and Grossberg (1998); Gove, Grossberg and Mingolla (1995)", "relation": "uses"},
+    {"work": "McLoughlin (1995)", "relation": "compares"},
+    {"work": "Savoy (1984)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The McCollough effect emerges from adaptive alignment of boundary and surface representations, with habituative transmitter gates in chromatic opponent circuits.",
+      "page": 30
+    },
+    {
+      "claim": "Interocular non-transfer under monocular adaptation follows from the learning law and the architecture.",
+      "page": 31
+    },
+    {
+      "claim": "The anomalous ME arises because color transfers through the binocular FCS stage and orientation transfers through the binocular BCS stage.",
+      "page": 31
+    },
+    {
+      "claim": "Pathways 4 and 5 are not critical for the core ME properties, because in typical experiments both eyes see the same color; they matter for the anomalous ME and the different-color interocular data.",
+      "page": 10
+    },
+    {
+      "claim": "Acquisition depends on the duration of adaptation, not on the number of presentations.",
+      "page": 33
+    }
+  ],
+  "limits_stated": [
+    "The parameter sets are not necessarily optimal.",
+    "The fit to the Binocular and Monocular Opposite case needs a parameter explanation: monocular adaptation outweighs binocular adaptation in the chosen parameters.",
+    "The white-field case needs two added assumptions, and the authors speculate that the small anomalous tendency may be an artifact.",
+    "Binocular rivalry habituation is not implemented, and BCS activity is assigned rather than computed.",
+    "The stimuli are one-dimensional, with one black and two colored stripes; the authors expect more stripes to give similar results.",
+    "Other presentation schedules were run but are not reported.",
+    "Other binocular boundary-to-monocular-surface paths may act in tandem with Pathway 2, but only the LGN feedback path is simulated.",
+    "The binocular boundary pathway stops at the 50th iteration, in the middle of learning.",
+    "Fitting all cases with one parameter set is harder once the extra degrees of freedom needed to align and fuse monocular color into a binocular percept are included.",
+    "Eq 17 gives zero LGN output when the feedback gains A_j are zero, so bottom-up signals could not activate the boundary stages; the authors take A_j as constants and say the formulation is equivalent for the simulated times."
+  ],
+  "open_points": [
+    "Whether the binocular transmitter constant is L_1 or L_2 (Eq 24 and the parameter block disagree).",
+    "Whether the parameters other than the four BCS constants were fitted or chosen; the text does not say.",
+    "The color and orientation of each stimulus of the thirteen cases beyond the ones fixed in the prose; the other assignments appear only in the figures.",
+    "The absolute duration of the doubled adaptation in Figures 5 and 11.",
+    "No endpoint rule for Eq 32, no initial FIDO activity, no convergence rule for filling-in, and no stopping rule for bottom-up FCS learning.",
+    "Whether the journal version differs from the Technical Report.",
+    "The readout is named \"red\" and \"green\" where the stimuli are magenta and green; the note records this as a printed naming inconsistency, not a model constant."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The Stage I retina/LGN cell is the shunting on-center off-surround form (Eq 8), with Gaussian excitatory and inhibitory kernels (Eqs 9 and 10) and its equilibrium (Eq 11). Stage V uses different saturating signal functions f and g (Eqs 21 and 22) inside a binocular membrane equation (Eq 20)."},
+    {"area": "pathway", "how": "Habituative transmitter gates in Pathways 1 and the binocular gate (Eqs 13, 14, 24 and 25), and three learning laws gated by joint pre- and postsynaptic activity (Eqs 16, 27 and 29). The binocular transmitter constant is printed inconsistently (L_2 in Eq 24, L_1 in the block)."},
+    {"area": "layer", "how": "The BCS stage (V1 and V2) is not built as a layer role kernel; its activity is set to four constants at stimulus edges (Eq 15), so no layer 6, 4 or 2/3 mapping is given."},
+    {"area": "fillingin", "how": "Boundary-gated diffusive filling-in in binocular FIDO: permeabilities that fall with boundary signals (Eq 28), nearest-neighbour diffusion with a boundary input (Eqs 31 and 32), and opponent output (Eq 33). Eq 32 has no stated endpoint rule and no convergence rule is given."},
+    {"area": "learning", "how": "Three learning laws, each gated by joint pre- and postsynaptic activity: corticogeniculate (Eq 16), bottom-up FCS (Eq 27) and binocular boundary (Eq 29). Pathways 4 and 5 share one law. The paper gives no stopping rule for bottom-up FCS learning, and binocular boundary learning is stopped at the 50th iteration."}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Its passes are Audit A (equations and parameters at 200 dpi), Audit B (about 120 factual statements, 7 corrected), the equation reconciliation against a second transcription (33 rows, 1 corrected), the merge check, and the Codex reconciliation (99 rows, 4 disagreements, all corrected or resolved on the page).",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment, items (a) to (d) and (g)", "Parameters (fitted, chosen or from data)", "Simulations (figure readings)"]
+  },
+  "verdict_note": "Eq 32 gives the neighbourhood N_i = {i-1, i+1} but no endpoint rule, and the paper prints no initial FIDO activity or filling-in convergence rule (p. 40), so every filled-in readout needs a choice from outside the paper."
+}

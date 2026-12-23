@@ -1,0 +1,102 @@
+{
+  "tumbler": "1.12.521",
+  "title": "Brain-Like Object Recognition with High-Performing Shallow Recurrent ANNs",
+  "authors": ["Jonas Kubilius", "Martin Schrimpf", "Kohitij Kar", "Rishi Rajalingham", "Ha Hong", "Najib J. Majaj", "Elias B. Issa", "Pouya Bashivan", "Jonathan Prescott-Roy", "Kailyn Schmidt", "Aran Nayebi", "Daniel Bear", "Daniel L. K. Yamins", "James J. DiCarlo"],
+  "year": 2019,
+  "venue": "NeurIPS 2019; arXiv:1909.06161v2 (28 Oct 2019)",
+  "kind": "model",
+  "family": ["deep-learning-or-transformer", "neuroscience-data"],
+  "tags": ["cornet-s", "brain-score", "recurrent-cnn", "ventral-stream", "object-recognition", "unrolled-recurrence", "skip-connection", "bottleneck-block", "object-solution-time", "imagenet", "cifar-100-transfer", "depth-15"],
+  "summary": "The paper builds Brain-Score, a composite of four neural and behavioral benchmarks (V4 and IT firing rates, human choices, and IT object solution times), and uses it to guide CORnet-S, a shallow recurrent convolutional network with four areas mapped to V1, V2, V4 and IT. V2, V4 and IT are one small block applied repeatedly to its own output; V1 is feedforward. CORnet-S has the top Brain-Score among the models compared (0.471), reaches 73.1% ImageNet top-1 at depth 15, and transfers best among shallow models on CIFAR-100. Among circuit variants, recurrence within blocks is the main factor for both Brain-Score and ImageNet accuracy. The IT population's per-image object solution times correlate at r = .25 with monkey IT, and feedforward models score zero on that measure.",
+  "named_models": ["CORnet-S", "Brain-Score", "IamNN", "AlexNet", "ResNet", "BaseNets"],
+  "mechanisms": [
+    {"name": "Recurrence within an area", "what_it_does": "V2, V4 and IT blocks pass their output back as their own next input, unrolled over repeat counts 2, 4 and 2; the same area is applied again with no weight-tying rule written out.", "page": 3},
+    {"name": "Bottleneck block with gate", "what_it_does": "Two 1x1 convolutions around a 3x3 stride-2 convolution that expands features fourfold; the block's input is replaced by its output, with a gate (form printed in the Figure 4 legend).", "page": 3},
+    {"name": "Hard and soft gate", "what_it_does": "Hard gate blocks input at t > 0; soft gate is sigmoid(input + state). The paper says the gate type did not matter in Section 4.3.", "page": 8},
+    {"name": "Batch normalization per time step", "what_it_does": "Batch normalization after each convolution except the first 1x1, not shared over time, following Jastrzebski et al. 2017.", "page": 3},
+    {"name": "Skip connection", "what_it_does": "A skip connection attributed to He et al. 2016; the paper says it was not informed by cortical circuitry properties. Its removal lowers ImageNet by 2 and Brain-Score by 1.", "page": 8}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": ["each area's output, fed back as its next input over the repeat count"], "has_appendix_of_equations": null},
+  "parameters": {"printed_count": null, "not_printed": ["channel width of each area and of V1", "stride of the V1 3x3 convolution", "pooling and stride of the V2, V4 and IT bottleneck beyond stride 2", "padding and trunk initialization", "exact placement of the skip connection", "decay meaning of the OST l2 value (0.463 as printed)", "numerical integration step or solver tolerance"], "table_page": null},
+  "integration": {"method": "none; discrete-time recurrent unrolling, trained by SGD with momentum and cross-entropy", "step": null, "stated_on_page": 8},
+  "simulations": [
+    {"name": "Brain-Score and ImageNet comparison of published networks and BaseNets", "figure": "Figure 1; Section 4.1", "shows": "ImageNet top-1 against Brain-Score across many networks; CORnet-S is top on Brain-Score at 0.471", "inputs_printed": true},
+    {"name": "Generalization tests", "figure": "Figure 2", "shows": "Brain-Score components against new IT neurons on old images, new neurons on MS COCO, new behavior on 20 categories, and CIFAR-100 transfer; correlations .87, .57, .85, .64", "inputs_printed": true},
+    {"name": "Depth comparison", "figure": "Figure 3; Section 4.2", "shows": "Depth against Brain-Score, ImageNet top-1 and CIFAR-100 transfer (AlexNet 8 layers 57.7%, IamNN 14 layers 69.6%, CORnet-S 15 layers 73.1%)", "inputs_printed": true},
+    {"name": "Circuitry variants", "figure": "Figure 4; Section 4.3", "shows": "Changes in ImageNet top-1 and Brain-Score (V4, IT, behavior only) for recurrence, bottleneck width, skip connection, areas, convolutions, normalization and gate form", "inputs_printed": true},
+    {"name": "Neural dynamics: object solution time", "figure": "Figure 5; Section 4.4", "shows": "Per-image CORnet-S object solution time against monkey IT, r = .25, p < 1e-6; feedforward models score 0", "inputs_printed": true},
+    {"name": "Feature count against neural score", "figure": "Figure 6; Appendix D", "shows": "Neural score against number of features in top layers; V4 r = .65 with behavior, IT r = .87, V4 with more than 1,000 features r = .46", "inputs_printed": true},
+    {"name": "Early and late spike-rate predictions", "figure": "Figure 7; Appendix E", "shows": "Early (90 to 110 ms) and late (190 to 210 ms) predictions against ImageNet performance", "inputs_printed": true},
+    {"name": "106 CORnet configurations", "figure": "Figure 8; Appendix F", "shows": "ImageNet top-1 against behavioral score across configurations at several training points; r = .89", "inputs_printed": true},
+    {"name": "Neural predictivity", "figure": "Section 3.1; Appendix A (Table 1)", "shows": "PLS regression, median Pearson r per neuron; CORnet-S V4 .65, IT .6", "inputs_printed": true},
+    {"name": "Behavioral predictivity", "figure": "Section 3.2; Table 1", "shows": "Pearson correlation of model predictions with primate choices after normalization; CORnet-S .382", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Macaque V4 and IT firing rates to synthetic object images (88 V4 sites, 168 IT sites)", "source_cited": "Majaj et al. 2015"},
+    {"finding": "Human two-alternative object choices on 2,400 images in 24 categories", "source_cited": "Rajalingham et al. 2018"},
+    {"finding": "Monkey IT object solution times, 424 sites, 1,318 grayscale images", "source_cited": "Kar et al. 2019"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["channel width of each area and of V1 is not printed", "V1 3x3 convolution stride not stated", "padding and trunk initialization not stated", "skip connection placement not settled by the page", "OST classifier l2 value unclear as printed", "model is discrete-time recurrent, not a continuous-time dynamical model", "not spiking"],
+    "what_a_port_needs_from_elsewhere": ["the Brain-Score platform code at github.com/brain-score", "the pretrained CORnet-S checkpoints named in the paper's GitHub link", "the Majaj 2015, Rajalingham 2018 and Kar 2019 data sets for the benchmark scores"]
+  },
+  "builds_on": [
+    {"work": "He et al. 2016", "relation": "uses"},
+    {"work": "Liao and Poggio 2016", "relation": "uses"},
+    {"work": "Jastrzebski et al. 2017", "relation": "uses"},
+    {"work": "Kubilius 2018", "relation": "extends"},
+    {"work": "Majaj et al. 2015", "relation": "uses"},
+    {"work": "Rajalingham et al. 2018", "relation": "uses"},
+    {"work": "Kar et al. 2019", "relation": "uses"},
+    {"work": "Liang and Hu 2015", "relation": "compares"},
+    {"work": "Zamir et al. 2017", "relation": "compares"},
+    {"work": "Nayebi et al. 2018", "relation": "compares"},
+    {"work": "Leroux et al. 2018", "relation": "compares"},
+    {"work": "Kornblith et al. 2018", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "CORnet-S is the top model on Brain-Score (0.471), with best ImageNet top-1 among models of depth below 50", "page": 13},
+    {"claim": "Recurrence is the main predictor of both Brain-Score and ImageNet top-1 among circuit variants", "page": 8},
+    {"claim": "CORnet-S partly captures the temporal dynamics of monkey IT object solution times (r = .25), which feedforward models do not", "page": 9},
+    {"claim": "Model scores on Brain-Score correlate with the four additional generalization tests, which the authors read as support for Brain-Score reflecting overall model quality", "page": 7}
+  ],
+  "limits_stated": [
+    "No biologically plausible learning mechanism; trained by SGD with cross-entropy on labelled ImageNet",
+    "Retina and LGN are not modeled; areas are limited to four, which the authors say they are excited to relax",
+    "The skip connection is not circuit-motivated",
+    "Hyperparameters were not optimized for the variants, so reported differences may shrink",
+    "Brain-Score averages four scores without normalizing their scales, which may penalize low-variance scores",
+    "Brain-Score is itself a transfer task, so retraining affected model classes might change it; claims are reserved to the pre-trained checkpoints",
+    "No noise ceiling is given for the OST comparison",
+    "Above 70% ImageNet top-1 no significant correlation with Brain-Score (p >> .05)"
+  ],
+  "open_points": [
+    "OST classifier l2 value 'decaying with 0.463' is not clear as printed (coefficient, decay rate or other)",
+    "The 74.4% top-1 epoch appears only in the text on page 7, not in Table 1",
+    "Channel widths and skip connection placement are not printed on any page",
+    "Section 2.3 says the recurrent networks were 'only tested on CIFAR-100 at best', but Section 2.3 also describes Spoerer et al. 2017 on an MNIST-based task; the note records the conflict without resolving it",
+    "Number of BaseNets and of networks in Figure 1 is not stated as a count",
+    "Image content of Figures 1 to 8 is absent from the text layer; the note's page views cover them, and Figures 5 to 8 were not re-checked in the second Codex pass"
+  ],
+  "lamina": [
+    "kernel: none; no shunting form appears on any page",
+    "pathway: the gate in Figure 1 and its hard and soft forms (p. 8) are gated-input terms, a loose match to gated pathway terms; the paper gives no learning law for them",
+    "layer: none; the paper maps four areas to V1, V2, V4 and IT without laminar detail",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none; filling-in does not appear on any page",
+    "match: none; ART search and reset do not appear on any page",
+    "learning: none; SGD with cross-entropy, no instar or outstar law"
+  ],
+  "note_quality": {
+    "verification_verdict": "no single verdict field in the note; it records Audit A, Audit B, two Codex reconciliation passes, and page views of all 17 PDF pages",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters (OST l2 value)", "Equation reconciliation (page 14 from the text layer only)", "Index quality (figure content absent from text layer)"]
+  }
+,
+  "verdict_note": "CORnet-S channel width for each area and for V1 is not printed on any page (p. 3 says only that the neuron count per area varies), so no reported simulation can be rebuilt from the paper alone; the architecture, repeat counts and training schedule are printed (pp. 3-4)."
+}

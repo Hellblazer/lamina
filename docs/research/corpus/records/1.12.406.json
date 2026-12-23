@@ -1,0 +1,379 @@
+{
+  "tumbler": "1.12.406",
+  "title": "How we see art and how artists make it",
+  "authors": [
+    "Stephen Grossberg"
+  ],
+  "year": 2018,
+  "venue": "In Contreras-Vidal, Robleto, Cruz-Garza, Azorin and Nam (Eds.), Mobile Brain-Body Imaging and the Neuroscience of Art, Innovation, and Creativity. Cham: Springer Nature Switzerland AG (book chapter)",
+  "kind": "theory-no-equations",
+  "family": [
+    "boundary-surface-vision",
+    "laminar-vision",
+    "art-unsupervised"
+  ],
+  "tags": [
+    "facade",
+    "3d-laminart",
+    "boundary-web",
+    "bipole",
+    "end-cut",
+    "filling-in",
+    "bhlaw",
+    "lightness-anchoring",
+    "self-luminosity",
+    "surface-shroud-resonance",
+    "feature-category-resonance",
+    "painting"
+  ],
+  "summary": "A book chapter that comments on the numbered slides of a 2017 lecture. It reviews the FACADE and 3D LAMINART family of boundary and surface models, along with the laminar computing, complementary computing, hierarchical resolution of uncertainty and ART work behind them, and applies them to the paintings of ten artists analysed in Grossberg and Zajac (2017). It presents no new equations and no new data. Its claims are that boundaries are invisible in the boundary stream, that visible colour and lightness are gated surface filling-in results, that bipole cells realise boundary grouping, and that conscious seeing and knowing are surface-shroud and feature-category resonances.",
+  "named_models": [
+    "FACADE",
+    "3D LAMINART",
+    "aFILM",
+    "SACCART",
+    "SAC-SPEM",
+    "TELOS",
+    "lisTELOS",
+    "3D FORMOTION",
+    "ART"
+  ],
+  "mechanisms": [
+    {
+      "name": "complementary computing (boundary and surface streams)",
+      "what_it_does": "Boundaries are computed in the interblob (boundary) stream and surfaces in the blob (surface) stream; boundaries are invisible in the boundary stream.",
+      "page": 14
+    },
+    {
+      "name": "simple and complex cells",
+      "what_it_does": "Simple cells detect oriented contrast of one polarity each; complex cells pool both polarities, which makes boundaries invisible in the boundary stream.",
+      "page": null
+    },
+    {
+      "name": "bipole property",
+      "what_it_does": "Layer 2/3 bipole cells receive colinear long-range excitation from both poles and disynaptic inhibition through a recurrent interneuron pool that normalises total inhibition; one lateral inducer is roughly balanced, while two or more aligned neighbours (two-against-one) or direct body excitation can activate the cell.",
+      "page": 18
+    },
+    {
+      "name": "end-cut and end-gap",
+      "what_it_does": "Hypercomplex cells give a precisely aligned end cut at line ends, where complex cells leave a gap; end-cuts contain colour at line ends.",
+      "page": 20
+    },
+    {
+      "name": "hypercomplex orientational competition",
+      "what_it_does": "An on-centre off-surround over position with like orientation, followed by competition between orientations at the same position with maximal inhibition between perpendicular orientations; disinhibition at perpendicular orientations gives end-cuts.",
+      "page": null
+    },
+    {
+      "name": "boundary web and multi-scale depth",
+      "what_it_does": "Boundary webs at several receptive-field scales generate depth; bigger scales are associated with nearer depths.",
+      "page": null
+    },
+    {
+      "name": "boundary-gated filling-in",
+      "what_it_does": "Lightness and colour spread within surfaces, gated by boundaries, after discounting of the illuminant.",
+      "page": null
+    },
+    {
+      "name": "lightness anchoring (HLAW and BHLAW)",
+      "what_it_does": "The highest luminance is set to white (HLAW); the blurred highest luminance is set to white (BHLAW). The outcome depends on the width of the blurring kernel relative to the luminance step.",
+      "page": 27
+    },
+    {
+      "name": "surface-shroud resonance",
+      "what_it_does": "A PPC attention shroud resonates with V4 surfaces; this is the account of conscious seeing.",
+      "page": 28
+    },
+    {
+      "name": "feature-category resonance",
+      "what_it_does": "IT categories resonate under ART; this is the account of conscious knowing.",
+      "page": 28
+    },
+    {
+      "name": "hierarchical resolution of uncertainty",
+      "what_it_does": "Bottom-up, horizontal and top-down interactions overcome the complementary deficiencies of the processing streams; conscious states mark representations complete enough for action.",
+      "page": null
+    },
+    {
+      "name": "ART learning in bottom-up and top-down weights",
+      "what_it_does": "ART learning acts on bottom-up and top-down weights. No instar or outstar law is printed.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "bipole kernel",
+      "hypercomplex stage values",
+      "filling-in stage values",
+      "attention shroud values",
+      "receptive-field size",
+      "BHLAW blurring kernel width",
+      "step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "line-end end-cut",
+      "figure": "Slide 83 (PDF page 20)",
+      "shows": "Complex and hypercomplex responses to a line end: complex cells leave a gap at the bottom, hypercomplex cells give an aligned end cut plus fuzzy responses at nearly horizontal orientations. Described in the text only.",
+      "inputs_printed": false
+    },
+    {
+      "name": "bipole network steady state",
+      "figure": "Slide 90 (PDF page 21)",
+      "shows": "Steady-state responses to four inputs, giving vertical, horizontal and emergent diagonal boundaries. Described in the text only.",
+      "inputs_printed": false
+    },
+    {
+      "name": "synthetic aperture radar processing",
+      "figure": "Slides 57 to 59 (PDF pages 15 and 16)",
+      "shows": "Input, discounted feature image, boundary image and filled-in surface; the surface comes from three boundary scales combined as a weighted sum. Described in the text only; no source paper is cited.",
+      "inputs_printed": false
+    },
+    {
+      "name": "aFILM lightness simulation (double brilliant illusion)",
+      "figure": "Slide 127 (PDF page 26)",
+      "shows": "aFILM simulations of the double brilliant illusion. Content not printed in the PDF.",
+      "inputs_printed": false
+    },
+    {
+      "name": "BHLAW rule",
+      "figure": "Slides 132 to 134 (PDF pages 27 and 28)",
+      "shows": "BHLAW compared with HLAW, which can drive the scene into darkness under intense light; in Slide 133 the step looks self-luminous, in Slide 134 the whole step looks white. Qualitative only.",
+      "inputs_printed": false
+    },
+    {
+      "name": "shape from texture and multi-scale depth",
+      "figure": "Slide 114 (PDF page 25)",
+      "shows": "Five white disks with black shapes, from rounded in depth on the left to flat on the right. Claimed to match human depth judgments; no numerical fit and no citation.",
+      "inputs_printed": false
+    },
+    {
+      "name": "boundary grouping and completion (earlier, cited)",
+      "figure": null,
+      "shows": "Grossberg and Mingolla (1985) used the oriented bipole receptive field to simulate boundary grouping and completion, with the most collinear inputs weighted most. Not shown in this chapter.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Craik-O'Brien-Cornsweet percept (earlier, cited)",
+      "figure": null,
+      "shows": "Grossberg and Todorovic (1988) simulated the percept, with a matching-gray surround giving a different percept. Not shown in this chapter.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Invisible (amodal) boundaries in offset gratings, Kanizsa squares and the Ehrenstein figure",
+      "source_cited": null
+    },
+    {
+      "finding": "Neon colour spreading",
+      "source_cited": null
+    },
+    {
+      "finding": "Amodal completion of occluded rectangles; blind spot and retinal veins; Craik-O'Brien-Cornsweet effect",
+      "source_cited": "Grossberg and Todorovic (1988) for the Craik-O'Brien-Cornsweet percept (pages 13 and 14)"
+    },
+    {
+      "finding": "Bipole grouping and end-cut responses",
+      "source_cited": "Grossberg and Mingolla (1985) for boundary grouping (page 18)"
+    },
+    {
+      "finding": "Watercolour illusion (Baer, Pinna)",
+      "source_cited": null
+    },
+    {
+      "finding": "Double brilliant illusion",
+      "source_cited": null
+    },
+    {
+      "finding": "Visual agnosia with preserved reaching",
+      "source_cited": null
+    },
+    {
+      "finding": "Shape from texture and shading, with depth judgments",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The chapter is a commentary and prints no equations for simple, complex or hypercomplex cells, the bipole kernel, the normalising interneuron pool, boundary-gated filling-in, the scale-to-depth mapping, the attention shroud or ART resonance.",
+      "No parameter values are printed, and no integration method or step size is named.",
+      "The text gives no equation source for the model; it cites Grossberg (1987, 1994) for the FACADE and 3D LAMINART extension."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Equations for simple, complex and hypercomplex cells and the bipole kernel (Grossberg 1987, 1994)",
+      "Normalising interneuron pool equations",
+      "Boundary-gated filling-in equations",
+      "Mapping from receptive-field scale to depth",
+      "Attention shroud and ART resonance equations",
+      "Parameter values for each stage"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla 1985a, 1985b",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Todorovic 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1987",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg 1994",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg 1997",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Zajac 2017",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg 1973",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg 1980",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "von der Heydt, Peterhans and Baumgartner 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Kapadia, Ito, Gilbert and Westheimer 1995",
+      "relation": "uses"
+    },
+    {
+      "work": "Field, Hayes and Hess 1993",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 2017b",
+      "relation": "uses"
+    },
+    {
+      "work": "Franklin and Grossberg 2017",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 2017a",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Kishan 2018",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Seidman 2006",
+      "relation": "uses"
+    },
+    {
+      "work": "Hong (aFILM and BHLAW, no year in the text)",
+      "relation": "uses"
+    },
+    {
+      "work": "Ramachandran (bag of tricks, no year in the text)",
+      "relation": "compares"
+    },
+    {
+      "work": "Deep Learning (Slide 163, no citation)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1987",
+    "Grossberg 1994"
+  ],
+  "key_claims": [
+    {
+      "claim": "All boundaries are invisible in the interblob (boundary) stream, because complex cells pool both contrast polarities.",
+      "page": 14
+    },
+    {
+      "claim": "Visible colour and lightness come from surface filling-in, gated by boundaries.",
+      "page": null
+    },
+    {
+      "claim": "Sharp boundaries emerge from fuzzy bipole receptive fields through network interactions.",
+      "page": null
+    },
+    {
+      "claim": "All conscious states are resonant states; conscious seeing is a surface-shroud resonance and conscious knowing is a feature-category resonance.",
+      "page": 28
+    },
+    {
+      "claim": "For Monet's Rouen cathedral, sunset light gives coarser boundary webs and less depth, while full sunlight gives finer webs and more depth.",
+      "page": 25
+    },
+    {
+      "claim": "Olitski's diffuse boundary webs fill in to a coloured fog with ambiguous depth.",
+      "page": 26
+    }
+  ],
+  "limits_stated": [
+    "The chapter does not explain aesthetic beauty or emotion; it defers to Perlovsky (2010) and Grossberg (2013, 2017b).",
+    "It summarises slides and so omits much data.",
+    "The arguments are an overview, and the technical details can be worked out once the right path is known."
+  ],
+  "open_points": [
+    "Publication year: the text gives only 'Submitted: November 8, 2018'; the catalog title says 2019. The year field uses 2018 from the text.",
+    "Page range of the chapter in the book is not stated.",
+    "Source of the SAR image (Slides 57 to 59) is not cited.",
+    "The exact slide-to-page mapping follows the text's own slide references, because the PDF prints no slide figures.",
+    "Whether the ART learning law is instar or outstar is not stated.",
+    "The contents of the aFILM and BHLAW simulations are not printed.",
+    "Field, Hayes and Hess (1993) is cited in the text but missing from the printed reference list.",
+    "Citation mismatches: Grossberg and Kishan (2018) against 'Kishnan' in the list; Kapadia et al. (1995) with four names in the text and three in the list; Grossberg (1987) is part II in the list but unspecified in the text.",
+    "Whether the Grossberg and Zajac (2017) analysis of paintings uses the same equations is not stated."
+  ],
+  "lamina": [
+    "kernel: the shunting competition is named (Grossberg 1973, review 1980) but no shunting equation is printed.",
+    "pathway: bipole property (one-against-one, two-against-one) and complex-cell polarity pooling are described qualitatively; no learning law is printed.",
+    "layer: layer 2/3 bipole circuit (page 18) and the hypercomplex stage of the end-cut circuit; the interblob and blob streams are named, without layer assignments beyond these.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: FACADE and 3D LAMINART boundary and surface theory, with bipole grouping and end-cuts; described without equations.",
+    "lightness: aFILM lightness anchoring and the HLAW and BHLAW rules (pages 26 to 28), described qualitatively.",
+    "fillingin: boundary-gated filling-in of lightness and colour, after discounting the illuminant; no equations printed.",
+    "match: ART resonance as surface-shroud and feature-category resonance (page 28), with the stability-plasticity claim; no match or reset rule is printed.",
+    "learning: ART learning in bottom-up and top-down weights, with no instar or outstar law printed."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The chapter prints no numbered or displayed equations on any printed page 1 to 32, so there is no model to build; it proposes mechanisms in prose and sends the reader to Grossberg (1987, 1994) for the equations."
+}

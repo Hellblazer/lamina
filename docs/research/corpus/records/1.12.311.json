@@ -1,0 +1,299 @@
+{
+ "tumbler": "1.12.311",
+ "title": "Neural dynamics of variable-rate speech categorization",
+ "authors": [
+  "Grossberg, S.",
+  "Boardman, I.",
+  "Cohen, M."
+ ],
+ "year": 1997,
+ "venue": "Journal of Experimental Psychology: Human Perception and Performance, 23(2), 481-503",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "list-chunking-masking-field",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "artphone",
+  "habituative-transmitter",
+  "resonance",
+  "mismatch-reset",
+  "habituative-collapse",
+  "gain-control",
+  "rate-invariance",
+  "geminate-cluster",
+  "repp-1980",
+  "orienting-subsystem",
+  "item-working-memory",
+  "list-chunk"
+ ],
+ "summary": "The paper presents ARTPHONE, a two-level model of variable-rate speech categorization: a shunting working memory of phonetic items, a list-chunk level, habituative transmitter gates, and an automatic gain control driven by a running estimate of input rate. It argues that a conscious speech percept is a resonant state, that the single-cluster boundary is set by mismatch reset and the single-geminate boundary by habituative collapse. With the printed parameters, simulations of the six Repp (1980) conditions produce psychometric curves that shift with mean silent interval, and the simulated geminate boundary lies about 150 ms after the cluster boundary. The mean error is 14 percent, and the high-anchor cluster and low-anchor geminate boundaries are somewhat shifted from the data.",
+ "named_models": [
+  "ARTPHONE",
+  "ARTSTREAM",
+  "FLMP",
+  "IAM",
+  "TRACE"
+ ],
+ "mechanisms": [
+  {
+   "name": "item working memory",
+   "what_it_does": "Shunting on-center off-surround activity w_j for items, with excitation from bottom-up input and top-down feedback from the list chunk, gain-scaled by g(r) (Eq. 1).",
+   "page": 10
+  },
+  {
+   "name": "list chunk level",
+   "what_it_does": "Each list chunk u_j is driven only by a thresholded item signal max(w_j - gamma, 0) gated by the bottom-up transmitter (Eq. 3).",
+   "page": 10
+  },
+  {
+   "name": "habituative transmitter gates",
+   "what_it_does": "Bottom-up gate z_jw depleted by the item signal and top-down gate z_ju depleted by the chunk activity, each recovering at rate zeta, with mass-action depletion h(x) = lambda x + mu x^2 (Eqs. 4 to 8).",
+   "page": 11
+  },
+  {
+   "name": "automatic gain control",
+   "what_it_does": "Gain g(r) = chi + phi r^eta scales the rate of both levels; r tracks total input with time constant 1/nu, gated off after a window tau following the last input above epsilon (Eqs. 2, 9, 10).",
+   "page": 11
+  },
+  {
+   "name": "resonant boost and habituative collapse",
+   "what_it_does": "A single input drives a resonant rise of u past threshold, after which transmitters habituate and u collapses; a second input in the same item fuses or separates by this collapse, giving the geminate case.",
+   "page": 14
+  },
+  {
+   "name": "mismatch reset",
+   "what_it_does": "A different second item resets the first chunk before it resonates, giving the cluster case; in the optional orienting subsystem the match m below vigilance rho sends an arousal signal a = psi max(0, rho - m) into the chunk equation (Eqs. 12 to 14).",
+   "page": 15
+  }
+ ],
+ "equations": {
+  "numbered_count": 17,
+  "state_variables": [
+   "w_j",
+   "u_j",
+   "z_jw",
+   "z_ju",
+   "r"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 15,
+  "not_printed": [
+   "epsilon",
+   "input pulse amplitude"
+  ],
+  "table_page": 8
+ },
+ "integration": {
+  "method": "fourth-order Runge-Kutta with an event scheduler that sets input variables and holds other values constant between events",
+  "step": "0.1 (unit not printed)",
+  "stated_on_page": 12
+ },
+ "simulations": [
+  {
+   "name": "single phone input",
+   "figure": "Figure 10",
+   "shows": "Resonant boost of w and u, then transmitter depletion and collapse of u.",
+   "inputs_printed": false
+  },
+  {
+   "name": "decay rate sweep",
+   "figure": "Figure 11",
+   "shows": "Small delta gives oscillation between u and w; for given alpha, oscillation sets a lower bound on delta.",
+   "inputs_printed": true
+  },
+  {
+   "name": "phonemically related inputs (geminate)",
+   "figure": "Figure 12",
+   "shows": "Two suprathreshold peaks of u for two inputs to the same item, separated by habituative collapse.",
+   "inputs_printed": true
+  },
+  {
+   "name": "phonemically unrelated inputs (cluster)",
+   "figure": "Figure 13",
+   "shows": "A second, different item resets the first chunk; only the second is detected.",
+   "inputs_printed": null
+  },
+  {
+   "name": "transmitter habituation",
+   "figure": "Figure 14",
+   "shows": "Effect of lambda (mu = 0) and mu (lambda = 0) on u; the text says mu gives the more robust dynamic reset.",
+   "inputs_printed": true
+  },
+  {
+   "name": "gain and habituation",
+   "figure": "Figure 15",
+   "shows": "Onset and offset times against gain g for each mu, with lambda = 0.1; larger mu narrows the onset-offset gap at low gain.",
+   "inputs_printed": true
+  },
+  {
+   "name": "rate estimator",
+   "figure": "Figure 16",
+   "shows": "Estimate r traced over 10 warm-up and 100 trials, and over single trials for each silent interval.",
+   "inputs_printed": null
+  },
+  {
+   "name": "peak and trough detection",
+   "figure": "Figure 17",
+   "shows": "Schematic of peak and trough detection with Gaussian noise before comparison with theta; not simulation output.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Repp (1980) psychometric functions",
+   "figure": "Figures 7 and 8",
+   "shows": "Two-stop probability against silent interval for six cluster and geminate conditions (no, low and high anchor); boundaries shift with mean silence; RMS error 14 percent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "mismatch reset by orienting subsystem",
+   "figure": "Figure 18",
+   "shows": "Stop-cluster input with arousal signal from the second input; chunk u_1 drops and resonance with w_1 is quenched.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Boundary between one and two stops in VC-CV and VC1-C2V pairs shifts with mean silent interval (range-frequency effect on silence).",
+   "source_cited": "Repp (1980)"
+  },
+  {
+   "finding": "Hearing two like stops (geminate) needs about 150 ms more closure than hearing two unlike stops (cluster).",
+   "source_cited": "Repp (1980)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "value of epsilon is not printed",
+   "input pulse amplitude is not printed",
+   "step size 0.1 has no printed unit",
+   "orienting match in Eq. 12 does not match the text's normalized dot product",
+   "item threshold symbol is gamma in the formula and alpha in the text",
+   "parameter values differ across figures (gamma, zeta, mu, theta)"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "choices for epsilon and the input amplitude, checked against Figures 7 and 8",
+   "a single parameter set, which the paper calls future work for all data"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1978/1982b",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen & Grossberg 1986, 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter & Grossberg 1992, 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a, 1976b, 1980; Carpenter & Grossberg 1991, 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1968, 1969",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano & Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter & Grossberg 1987b",
+   "relation": "uses"
+  },
+  {
+   "work": "Boardman, Cohen & Grossberg 1993",
+   "relation": "corrects"
+  },
+  {
+   "work": "Repp 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Massaro 1989; Massaro & Cohen 1991, 1993; Massaro & Oden 1995",
+   "relation": "compares"
+  },
+  {
+   "work": "McClelland & Elman 1986",
+   "relation": "compares"
+  },
+  {
+   "work": "McClelland & Rumelhart 1981; Rumelhart & McClelland 1982",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1986, sections 28 and 45, for the habituation and gain control the paper names"
+ ],
+ "key_claims": [
+  {
+   "claim": "A conscious speech percept is an emergent resonant state, and the 150 ms geminate-cluster gap comes from the suprathreshold phase of the chunk response.",
+   "page": 15
+  },
+  {
+   "claim": "The cluster boundary is set by mismatch reset and the geminate boundary by habituative collapse.",
+   "page": 15
+  },
+  {
+   "claim": "With the stated parameters, the model produces psychometric curves for all six Repp (1980) conditions that shift with mean silent interval, with a mean error of 14 percent.",
+   "page": 15
+  },
+  {
+   "claim": "Gain control makes the percept invariant under changes in mean input rate.",
+   "page": 11
+  },
+  {
+   "claim": "The Repp shifts are captured with two processes only, a working memory and a chunking network, which the paper calls parsimonious.",
+   "page": 7
+  }
+ ],
+ "limits_stated": [
+  "The high-anchor cluster and low-anchor geminate boundaries are somewhat shifted from the data.",
+  "A grand unified simulation with one parameter set for the wider speech, language and motor data is future work.",
+  "A monotone change in the gain function cannot both delay the cluster onset and advance the geminate offset.",
+  "There are no individual data, so single-listener variability cannot be checked.",
+  "List nodes of length greater than one are not included, so the gray chip / great ship case is not addressed.",
+  "The simulations include no adaptive weights.",
+  "The multiple-scale masking field version is future work."
+ ],
+ "open_points": [
+  "Eq. 12: the printed numerator does not match the text's normalized dot product (PDF p. 16).",
+  "Eq. 15: the printed minimum is 1/2 at I2 = w1, while the formula gives 1/sqrt(2) there (PDF p. 17).",
+  "Item threshold symbol: gamma in Eq. 3, alpha in the text (PDF p. 10).",
+  "Transmitter roles: the opening sentence of the transmitter section (PDF p. 11) names z_ju bottom-up and z_jw top-down, which contradicts the equations; the record follows the equations (z_jw bottom-up, z_ju top-down).",
+  "Value of epsilon and the input pulse amplitude are not printed; the pulse height of about 0.1 a.u. is read from figures.",
+  "Parameter values differ across figures (gamma 0.097 or 0.1, zeta 0.11 or 0.1, mu 2.2 or 2, theta 0.22 or 0.2); it is not stated whether Figures 7 and 8 use the Figure 7 set for all six curves.",
+  "Step size 0.1 has no printed unit."
+ ],
+ "lamina": {
+  "kernel": "Eq. 1 is a shunting on-center off-surround rate with gain g(r) for items; the paper's form is not the (a - b) times product form the kernel file names.",
+  "pathway": "Habituative transmitter gates (Eqs. 4 to 8) and the gain g(r) (Eq. 2) with its rate estimator (Eqs. 9 to 11).",
+  "listparse": "List chunk level u_j (Eq. 3) reads item activity as top-down expectation; the paper uses single-item list nodes only.",
+  "match": "Orienting match m and mismatch reset with arousal a = psi max(0, rho - m) (Eqs. 12 to 14); Eq. 12's form is unresolved.",
+  "cartword": "none",
+  "layer": "none",
+  "kg14": "none",
+  "laminart": "none",
+  "lightness": "none",
+  "fillingin": "none",
+  "learning": "none"
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equations (Eq. 12 and Eq. 15 rows)",
+   "Architecture (transmitter gate roles, PDF p. 11)"
+  ]
+ },
+ "verdict_note": "Every reported simulation needs an input pulse amplitude that the paper never prints (PDF p. 13 says only 'fixed amplitude'), and the threshold epsilon in Eq. 10 is unprinted (PDF p. 11), so no simulation is fully printed and the verdict stays partly."
+}

@@ -1,0 +1,92 @@
+{
+ "tumbler": "1.12.526",
+ "headline": "Layer-1 interaction maps with feedback from layer 2 become more co-linear and gain end-zone activity, with the first map shown at 30 degrees (Fig 5).",
+ "headline_page": "PDF p. 11 (Fig 5); quantitative curves in Figs 6, 8 and 9 at pp. 12 and 14",
+ "equations_complete": true,
+ "missing_constants": 2,
+ "missing_functions_or_kernels": 2,
+ "missing_inputs": 2,
+ "missing_initial_conditions": 0,
+ "missing_numerical_procedure": 3,
+ "missing_total": 9,
+ "state_variables": 2,
+ "resolved_by_held": 0,
+ "named_source_not_held": 4,
+ "no_source": 5,
+ "quantitative_target": true,
+ "one_line": "Two-layer predictive-coding and sparse-coding convolutional network (SDPC); feedback from layer 2 makes layer-1 interaction maps more co-linear and raises end-zone activity.",
+ "items": [
+  {
+   "item": "alpha_i, the l0 bound in Eq 1; dropped for the l1 term in Eq 4 and not valued",
+   "class": "constant",
+   "page": "4, 25",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Convolution padding (strides are printed in Table 1; padding is not)",
+   "class": "constant",
+   "page": "25",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Inference iteration count (inference stops on the fixed-point test of Eq 17; no count printed)",
+   "class": "numerical-procedure",
+   "page": "24",
+   "status": "named_source_not_held",
+   "source": "Sulam et al. 2017 (ref 37), cited for the convergence of alternating inference and learning; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Filter selection: 13 of 64 first-layer filters removed as poorly fitted, criterion not stated; 51 orientations used in the tests",
+   "class": "input",
+   "page": "9, 12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Local contrast normalization: form and parameters",
+   "class": "function-or-kernel",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "Ref 40, cited in the text for local contrast normalization, is absent from the reference list",
+   "where": ""
+  },
+  {
+   "item": "Whitening: form and parameters",
+   "class": "function-or-kernel",
+   "page": "25",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "STL-10 natural image set used as training and test input (splits printed, images not in the paper)",
+   "class": "input",
+   "page": "25",
+   "status": "named_source_not_held",
+   "source": "STL-10 is not in the collection",
+   "where": ""
+  },
+  {
+   "item": "Batch size for the natural-image training run (only the face batch of 10 is printed)",
+   "class": "numerical-procedure",
+   "page": "25",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "S1 Algo pseudo-code, named on p. 24 and not printed on any page",
+   "class": "numerical-procedure",
+   "page": "24, 28",
+   "status": "named_source_not_held",
+   "source": "Supporting information of this paper; the body is not printed",
+   "where": ""
+  }
+ ]
+}

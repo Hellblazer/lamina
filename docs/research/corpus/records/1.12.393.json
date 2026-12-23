@@ -1,0 +1,380 @@
+{
+ "tumbler": "1.12.393",
+ "title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
+ "authors": [
+  "Andy Clark"
+ ],
+ "year": 2013,
+ "venue": "Behavioral and Brain Sciences, 36(3)",
+ "kind": "theory-no-equations",
+ "verdict_note": "Clark proposes mechanisms (explaining away, duplex architecture, precision weighting) and prints no model equations on any page (note, Equations section, p. 1 to 64 with the page log as corrected in Adjudicated fixes 1), so kind is theory-no-equations and the port verdict stays not-a-model.",
+ "family": [
+  "attention-and-search",
+  "laminar-vision",
+  "motor-control",
+  "neuroscience-data",
+  "other"
+ ],
+ "tags": [
+  "predictive-processing",
+  "free-energy",
+  "explaining-away",
+  "precision-weighting",
+  "duplex-architecture",
+  "hyperpriors",
+  "active-inference",
+  "dark-room",
+  "attention-as-precision",
+  "bayesian-brain",
+  "binocular-rivalry",
+  "sparse-coding"
+ ],
+ "summary": "Clark presents hierarchical predictive processing as one account of perception, action and cognition. Perception explains away a driving signal with top-down predictions, so that only prediction error moves forward, and action makes sensory input match predictions, so the two share one computational logic. The paper is prose only: it prints no equations, runs no simulation of its own and gives no model constants. Its evidence is reports of other papers' models and experiments, including Rao and Ballard (1999), Egner et al. (2010) and an analytic Gowaty and Hubbell curve. Clark concludes that the framework is integrative rather than revolutionary, with an empirical bet that precision-weighted prediction error is computed widely. Thirty Open Peer Commentaries and the author's response follow.",
+ "named_models": [
+  "action-oriented predictive processing",
+  "Rao and Ballard (1999) predictive coding network",
+  "Helmholtz Machine",
+  "Coherent Infomax",
+  "Switch Point Theorem (Gowaty and Hubbell)",
+  "free-energy principle"
+ ],
+ "mechanisms": [
+  {
+   "name": "explaining away",
+   "what_it_does": "Top-down predictions cancel a driving signal so that only the residual prediction error travels forward.",
+   "page": "7 to 8"
+  },
+  {
+   "name": "duplex architecture",
+   "what_it_does": "Each level has distinct representation units (conditional expectations of causes) and error units (mismatch); forward connections carry error and backward connections carry predictions.",
+   "page": "7 to 8, 12"
+  },
+  {
+   "name": "precision weighting",
+   "what_it_does": "A gain on error units, varied with the reliability of the signal; described as the inverse of variance.",
+   "page": "9 to 10, 59"
+  },
+  {
+   "name": "hyperpriors",
+   "what_it_does": "Priors on the reliability of expectations, implemented by winner-takes-all lateral inhibition; include one object in one place at one time and a unimodal world state.",
+   "page": "5, 16, 23"
+  },
+  {
+   "name": "active inference",
+   "what_it_does": "Motor intentions elicit proprioceptive input that is predicted, so action makes sensory input match predictions.",
+   "page": "5 to 6"
+  },
+  {
+   "name": "free-energy principle",
+   "what_it_does": "Surprisal minimisation, with free energy always greater than surprisal; stated in words only.",
+   "page": "6 to 7"
+  },
+  {
+   "name": "attention as gain on error units",
+   "what_it_does": "Feature-based and spatial attention both raise gain on prediction-error units at many levels.",
+   "page": "58"
+  },
+  {
+   "name": "anti-Hebbian feedforward suppression",
+   "what_it_does": "A feedforward network alters ganglion-cell receptive fields to suppress correlated components; amacrine-cell synapses offered as a plausible implementation.",
+   "page": "4"
+  },
+  {
+   "name": "Coherent Infomax",
+   "what_it_does": "Local selectivity, dynamic grouping and context-dependent gain control, described as a candidate microcircuit within PP.",
+   "page": "42 to 43, 58"
+  },
+  {
+   "name": "sparse coding with lateral inhibition",
+   "what_it_does": "A generative model minimising reconstruction error and basis-function use gives receptive-field-like filters; lateral inhibition implements sparseness.",
+   "page": "52 to 53"
+  },
+  {
+   "name": "Kalman filtering",
+   "what_it_does": "Multidimensional Kalman filters in which measurement error adjusts attention weights; cited as a candidate architecture.",
+   "page": "44"
+  },
+  {
+   "name": "temporal-difference learning",
+   "what_it_does": "Striatal reward valuation as input to cortical processing; the note records it as Rescorla-Wagner conditioning rather than Bayesian equilibration.",
+   "page": "45 to 46"
+  },
+  {
+   "name": "maximal mutual information and dark-room avoidance",
+   "what_it_does": "Proposed escape from the worry that a surprisal minimiser settles into a predictable environment; Clark answers in the response.",
+   "page": "12, 40, 61 to 63"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "representation units",
+   "error units"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "integration step size",
+   "gain on error units",
+   "learning rate",
+   "precision weight",
+   "time constant",
+   "number of units per level",
+   "attention gain values",
+   "hyperprior parameterisation",
+   "dark-room term formula",
+   "free-energy formula"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "S1, Rao and Ballard (1999) predictive coding network",
+   "figure": null,
+   "shows": "Oriented edges and bars at the first level, combinations at the second, and extra-classical receptive-field effects; reported as that paper's result.",
+   "inputs_printed": true
+  },
+  {
+   "name": "S2, Hosoya et al. (2005) anti-Hebbian feedforward network",
+   "figure": null,
+   "shows": "The network learns to be insensitive to the most correlated features, which the author says matches ganglion-cell behaviour.",
+   "inputs_printed": false
+  },
+  {
+   "name": "S3, Rao and Ballard (1999) end-stopping simulation",
+   "figure": null,
+   "shows": "End-stopping appears because extended segments are more predictable and error responses fall.",
+   "inputs_printed": false
+  },
+  {
+   "name": "S4, Egner et al. (2010) model comparison",
+   "figure": null,
+   "shows": "Error (face-surprise) units contribute twice as much to the fMRI signal as representation (face-expectation) units.",
+   "inputs_printed": null
+  },
+  {
+   "name": "S4a, Zahedi et al. (2010) robotic sensorimotor loops",
+   "figure": null,
+   "shows": "Learning of complex coordination dynamics when predictive information in the loops is maximised; no quantitative results on the page.",
+   "inputs_printed": false
+  },
+  {
+   "name": "S5, Gowaty and Hubbell Switch Point Theorem curve",
+   "figure": "Figure 1, p. 36",
+   "shows": "Average lifetime fitness against switch point rule at fixed inputs: rises, peaks at about 64 near rule 57, falls to about 61 at rule 100 (read from the figure, approximate). Analytic solution, no sweep.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Binocular rivalry as bistable inference under a one-object hyperprior",
+   "source_cited": "Hohwy et al. (2008)"
+  },
+  {
+   "finding": "Retinal ganglion cells change receptive-field behaviour within seconds in varying environments (about 50 percent in salamanders and rabbits)",
+   "source_cited": "Hosoya et al. (2005)"
+  },
+  {
+   "finding": "Surround and end-stopping effects, with response smallest when the centre is predicted by its surround",
+   "source_cited": "Rao and Sejnowski (2002); Rao and Ballard (1999)"
+  },
+  {
+   "finding": "Biphasic LGN response reverses preferred stimulus within about 20 ms",
+   "source_cited": "Jehee and Ballard (2009)"
+  },
+  {
+   "finding": "Repetition suppression falls when repetition is improbable, and responses decrease to predictable stimuli",
+   "source_cited": "Summerfield et al. (2008); Alink et al. (2010); den Ouden et al. (2010)"
+  },
+  {
+   "finding": "Fusiform face area responses are a sum of feature-expectation and surprise responses",
+   "source_cited": "Egner et al. (2010)"
+  },
+  {
+   "finding": "Reportable conscious onset differs by around 100 ms with and without apt expectations (quoted, not checked)",
+   "source_cited": "Melloni et al. (2011)"
+  },
+  {
+   "finding": "Motion illusions appear as Bayes-optimal percepts",
+   "source_cited": "Weiss et al. (2002)"
+  },
+  {
+   "finding": "Humans approximate Bayes-optimal weighting of uncertain cues",
+   "source_cited": "Berniker and Kording (2008); Kording et al. (2007); Yu (2007)"
+  },
+  {
+   "finding": "Delusions and hallucinations as disturbances in generation and weighting of prediction error",
+   "source_cited": "Corlett et al. (2009a, 2009b, 2010); Fletcher and Frith (2009)"
+  },
+  {
+   "finding": "Patients with schizophrenia compensate for a movement deviation without attributing the discrepancy to themselves",
+   "source_cited": "Daprati et al. (1997), as reported by Gerrans"
+  },
+  {
+   "finding": "Context effects reach early visual cortex",
+   "source_cited": "Murray et al. (2002); Smith and Muckli (2010); Murray et al. (2006); Muckli et al. (2005); Muckli (2010); Kriegstein and Giraud (2006); Langner et al. (2011)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equation is printed on any content page, so neither the coupling of representation and error units nor the learning rule can be written down from the paper",
+   "No layer sizes, gains, weights or time constants are printed",
+   "No integrator, time step, solver or convergence criterion is stated",
+   "No numerical mapping from precision to gain; precision is named as inverse variance only",
+   "The hyperprior is named as unimodal but has no parameterisation",
+   "Learning is described in words only (reduction of prediction error across the cascade; anti-Hebbian retinal learning)"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Friston (2009, 2010) and Friston and Stephan (2007) for the free-energy and precision formulation",
+   "Rao and Ballard (1999) for the predictive coding network equations",
+   "Little and Sommer (2011) for the mutual-information term",
+   "Gowaty and Hubbell (2005, 2009) for the Switch Point Theorem expression",
+   "Egner et al. (2010) for the fMRI model and its parameters"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Helmholtz (1860)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hinton et al. (1995), Helmholtz Machine wake-sleep learning",
+   "relation": "uses"
+  },
+  {
+   "work": "Rao and Ballard (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Friston (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Friston and Stephan (2007)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Friston et al. (2010)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Hohwy et al. (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hosoya et al. (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Egner et al. (2010)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Knill and Pouget (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Weiss et al. (2002)",
+   "relation": "uses"
+  },
+  {
+   "work": "Spratling (2008a)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lee et al. (2005), feedforward attention account of rivalry",
+   "relation": "compares"
+  },
+  {
+   "work": "Maloney and Mamassian (2009), look-up table alternative",
+   "relation": "compares"
+  },
+  {
+   "work": "Little and Sommer (2011), mutual information",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Friston (2009)",
+  "Friston (2010)",
+  "Friston and Stephan (2007)",
+  "Friston et al. (2012)",
+  "Little and Sommer (2011)",
+  "Gowaty and Hubbell (2005)",
+  "Gowaty and Hubbell (2009)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Action-oriented predictive processing offers a computationally tractable version of the Bayesian brain hypothesis and says something about cortical microcircuitry",
+   "page": "14"
+  },
+  {
+   "claim": "The account predicts distinct neural encodings for representation and error",
+   "page": "14"
+  },
+  {
+   "claim": "Perception, action and attention fall under one account of reducing sensory prediction error; the framework is integrative rather than revolutionary",
+   "page": "20"
+  },
+  {
+   "claim": "Feature-based and spatial attention are both explained by gain on prediction-error units at many levels",
+   "page": "58"
+  },
+  {
+   "claim": "Predictive processing is an intermediate-level description of cortical processing, not a full cognitive architecture",
+   "page": "63"
+  }
+ ],
+ "limits_stated": [
+  "Direct neural evidence that error and representation units are functionally distinct is still missing",
+  "Evidence for Bayesian computation is largely indirect",
+  "The account does not specify the overall form of the cognitive architecture",
+  "It does not settle the exploration-exploitation balance",
+  "It does not settle whether the perceptual and doxastic components are independent",
+  "Whether the framework is more radical than standard computationalism cannot yet be answered with any authority",
+  "The link between emotional feeling and prediction error is unresolved, as is the relation between awareness and the models",
+  "Abstract domains may need symbolic inputs",
+  "The author concedes the account must meet the full range of empirical results, and calls it early days",
+  "The rivalry case needs much more defence, and the Charles Bonnet argument is not general"
+ ],
+ "open_points": [
+  "Melloni et al. (2011) timing figure of around 100 ms is quoted by Clark and not checked against that paper",
+  "Gowaty and Hubbell peak (about 64 near rule 57) and end value (about 61 at rule 100) were read from the figure and are approximate; the SPT expression is not printed",
+  "Bowman et al. ERP figure gives no participant count, averaging method or condition labels",
+  "Block and Siegel worked example (70 percent, 82 percent) is illustrative, not measured; Clark restates it without a source for measurement",
+  "Journal page range is not printed in the text read; year, venue and volume come from the page footers, and the indexed catalog metadata is wrong",
+  "Figure 1 on p. 48 is read as adapted from Seth et al. (2011), as its caption says",
+  "Many pages were read through the text layer only; the note's page-view log marks image views on selected pages, and the reference list was counted rather than read"
+ ],
+ "lamina": {
+  "kernel": "none; the shunting rate and signal functions are not written in the paper",
+  "pathway": "partly: precision as a multiplicative gain on error units (p. 27, Bowman et al.) and the habituative-style anti-Hebbian retinal suppression (p. 4) are named, with no term or constant given",
+  "layer": "partly: superficial pyramidal cells as error units and deep pyramidal cells as representation units (p. 8, after Friston 2005), and Keller et al. (2012) putative error neurons in layers 2/3 (pp. 30 to 31, 55); the paper names layers but gives no layer model",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "none stated; the layer 2/3 error-unit claim (p. 8, Keller et al. 2012) is the only layer-level statement the note records",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "partly: ART matching against recognition error is cited to Grossberg (2013) at p. 41 by a commentator, and the response's prediction-versus-error matching is described qualitatively",
+  "learning": "partly: learning is named in words only, as reducing prediction error across the cascade (p. 4) and as empirical Bayes (p. 16); no learning law is written"
+ },
+ "note_quality": {
+  "verification_verdict": "metadata-wrong, text good (the note's Index quality section); audits A and B, the merge check and the Codex reconciliation were applied, and adjudicated fix 1 corrected an unsupported image-view claim",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality (journal page range and bibliographic metadata)",
+   "Simulations (Gowaty and Hubbell peak and end values read from the figure)",
+   "Parameters (Bowman et al. participant count and Block and Siegel example)",
+   "Page views (pages read through the text layer only)"
+  ]
+ }
+}

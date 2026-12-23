@@ -1,0 +1,296 @@
+{
+  "tumbler": "1.12.268",
+  "title": "Adaptive Resonance Associative Map",
+  "authors": [
+    "Ah-Hwee Tan"
+  ],
+  "year": 1995,
+  "venue": "Neural Networks, Vol. 8, No. 3, pp. 437-446",
+  "kind": "model",
+  "family": [
+    "artmap-supervised",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "aram",
+    "art-map",
+    "match-tracking",
+    "code-stabilization",
+    "complement-coding",
+    "choice-function",
+    "bidirectional-recall",
+    "heteroassociative-memory",
+    "counterpropagation",
+    "bam-comparison",
+    "iris-sonar-classification"
+  ],
+  "summary": "Tan (1995) introduces the Adaptive Resonance Associative Map (ARAM), a supervised heteroassociative memory made of two ART modules that share one category field, so each category node encodes a whole pattern pair. Resonance in both modules precedes learning, and recall runs in either direction. On iris, ARAM is slightly above a counterpropagation network. On sonar it matches K-nearest-neighbour and beats back-propagation, at 22 to 70 category nodes. On associative recall of picture pairs and a ten-pair set, the paper reports stronger noise immunity than three BAM learning rules. With match tracking and gamma = 1 it emulates ARTMAP's search and test dynamics, as the paper states.",
+  "named_models": [
+    "ARAM (Adaptive Resonance Associative Map)",
+    "Fuzzy ARAM",
+    "ARTMAP",
+    "ART modules (ART 1, ART 2, ART 2-A, fuzzy ART)",
+    "Counterpropagation network",
+    "BAM (Kosko's rule)",
+    "BPSL",
+    "BPHSL",
+    "Back-propagation",
+    "K-nearest-neighbour (KNN)",
+    "Concept Hierarchy Memory Model"
+  ],
+  "mechanisms": [
+    {
+      "name": "Complement coding of both inputs",
+      "what_it_does": "Forms A = (a, a^c) and B = (b, b^c) as the F1a and F1b inputs; not used in the associative recall experiments.",
+      "page": 5
+    },
+    {
+      "name": "Choice function",
+      "what_it_does": "Scores each F2 node j as T_j = gamma |A and w_j^a| / (alpha_a + |w_j^a|) + (1 - gamma) |B and w_j^b| / (alpha_b + |w_j^b|).",
+      "page": 5
+    },
+    {
+      "name": "Fuzzy AND and component-sum norm",
+      "what_it_does": "Fuzzy AND is the componentwise minimum; the norm is the sum of components.",
+      "page": 5
+    },
+    {
+      "name": "Winner-take-all category choice",
+      "what_it_does": "The F2 node with the largest T_j is chosen, so the category field always makes a choice.",
+      "page": 5
+    },
+    {
+      "name": "Top-down priming of both input fields",
+      "what_it_does": "The chosen F2 node's templates give the activities of F1a and F1b (x^a, x^b).",
+      "page": 5
+    },
+    {
+      "name": "Separate resonance tests",
+      "what_it_does": "Each module tests m_J^a >= rho_a and m_J^b >= rho_b, so the two vigilances are set separately.",
+      "page": 5
+    },
+    {
+      "name": "Template learning",
+      "what_it_does": "Updates w_J^a and w_J^b toward the input intersection with rate beta_a or beta_b; beta = 1 for fast learning, and the paper suggests beta = 1 for an uncommitted node and beta < 1 after commitment for noisy inputs.",
+      "page": 5
+    },
+    {
+      "name": "Node recruitment and commitment",
+      "what_it_does": "Templates start at 1; a node is committed after it is selected for encoding, so one node is allocated per novel pair at maximal vigilance.",
+      "page": 5
+    },
+    {
+      "name": "Match tracking",
+      "what_it_does": "After a reset in the category field F2, raises rho_a to slightly above the match value m_J^a, which gives the ARTMAP search cycle.",
+      "page": 6
+    },
+    {
+      "name": "Recall with zero vigilance",
+      "what_it_does": "During recall both vigilances rho_a and rho_b are set to 0, with choice parameters alpha_a = alpha_b = 0.001 in the three-pattern experiment.",
+      "page": 8
+    },
+    {
+      "name": "Instar and outstar learning in the counterpropagation comparison",
+      "what_it_does": "The comparison model's layers 1 to 3 learn by instar and outstar rules; the outstar update is named but not written out.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 12,
+    "state_variables": [
+      "A",
+      "B",
+      "a",
+      "b",
+      "w_j^a",
+      "w_j^b",
+      "T_j",
+      "J",
+      "x^a",
+      "x^b",
+      "y_j",
+      "m_J^a",
+      "m_J^b"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": [
+      "increment by which rho_a is raised after a reset (match tracking is verbal)",
+      "beta_a for committed nodes in the iris runs (Table 1 prints 0.9 without saying which nodes it applies to)",
+      "alpha_a value implied by the first entry 12 in the Table 3 fuzzy ARAM tuples"
+    ],
+    "table_page": 6
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Iris classification",
+      "figure": "Tables 1 and 2",
+      "shows": "Predictive accuracy of ARAM (Table 1 sweeps alpha_a, gamma, baseline vigilance and match tracking) against counterpropagation with 10 to 50 Kohonen units (Table 2); averaged over 100 random 75/75 splits.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Sonar classification",
+      "figure": "Table 3",
+      "shows": "Accuracy, epochs and category nodes of ARAM (slow and fast settings, 20 runs each, and five-way voting) against perceptron, back-propagation and KNN on the Gorman and Sejnowski aspect-angle split.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Three-pattern associative recall",
+      "figure": "Figures 6 to 10",
+      "shows": "Recall of picture-and-name pairs from noisy A or B inputs, 0 to 50 percent noise, ARAM against three BAM learning rules (Kosko, BPSL, BPHSL); ARAM above 90 percent at 40 percent noise.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Ten-pattern associative recall",
+      "figure": "Figures 11 to 14",
+      "shows": "Recall of ten pattern pairs from 0 to 50 percent noise against the same three BAM rules; Kosko's rule stores none of the ten pairs as stable, BPSL and BPHSL store all ten, and ARAM's pairs are stable after two iterations.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Match tracking with gamma = 1 reproduces ARTMAP's search and test dynamics",
+      "source_cited": "Carpenter et al. 1992 (ARTMAP); Tan 1992"
+    },
+    {
+      "finding": "Stronger noise immunity than BAM under three learning rules",
+      "source_cited": "Kosko 1987, 1988, 1992; Zhuang, Huang and Chen 1993 (BPSL and BPHSL settings)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "exact recall readout order beyond the x^a and x^b rules (pp. 5, 8)",
+      "no printed procedure for the case when no F2 node resonates (the page 5 search is cited, but not this case)",
+      "step by which rho_a is raised after a reset (match tracking is given in words only)",
+      "whether the iris beta_a of 0.9 applies to committed nodes",
+      "averaging rule for class predictions in the voting runs",
+      "Kohonen winner-selection rule and outstar update for the counterpropagation comparison (not needed for the ARAM core)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the ART module definitions (Carpenter and Grossberg 1987a, 1987b; Carpenter, Grossberg and Rosen 1991a, 1991b) if the modules are not fixed to one variant",
+      "the counterpropagation rules from Hecht-Nielsen 1987 and 1988 for the comparison model",
+      "the cited literature, which the note says a faithful rebuild needs"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1976a, 1976b",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1987",
+      "relation": "extends"
+    },
+    {
+      "work": "Carpenter 1989",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg 1987a, 1987b",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Rosen 1991a, 1991b",
+      "relation": "uses"
+    },
+    {
+      "work": "Hecht-Nielsen 1987, 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Fisher 1936; Gorman and Sejnowski 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter et al. 1992 (ARTMAP)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kosko 1987, 1988, 1992",
+      "relation": "compares"
+    },
+    {
+      "work": "Lin and Chang 1993",
+      "relation": "compares"
+    },
+    {
+      "work": "Wang, Cruz and Mulligan 1990, 1991",
+      "relation": "compares"
+    },
+    {
+      "work": "Zhuang, Huang and Chen 1993",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1987 (the outstar update is named but not written out, p. 6)",
+    "Hecht-Nielsen 1987, 1988 (the counterpropagation competition rule is not printed)"
+  ],
+  "key_claims": [
+    {
+      "claim": "ARAM is a direct generalization of ART that inherits self-organization, self-stabilization and fast stable learning without separate learning and performance phases.",
+      "page": null
+    },
+    {
+      "claim": "With maximal vigilance ARAM stores and recalls any number of arbitrary pattern pairs perfectly, and it has full memory capacity.",
+      "page": null
+    },
+    {
+      "claim": "ARAM has no spurious memories of the BAM kind, because the category field always makes a choice.",
+      "page": null
+    },
+    {
+      "claim": "On sonar, ARAM's 20-run means (91.6 and 92.9 percent) match KNN and beat back-propagation, and five-way voting reaches 94.2 percent.",
+      "page": 7
+    },
+    {
+      "claim": "ARAM has much stronger noise immunity than BAM under three learning rules.",
+      "page": 8
+    },
+    {
+      "claim": "With match tracking and gamma = 1, ARAM emulates ARTMAP's search and test dynamics.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "On sonar, ARAM creates 22 to 42 category nodes (slow setting) and about 70 (fast setting), against 12 or 24 hidden units for back-propagation and 104 stored patterns for KNN.",
+    "Small choice values can confuse a pattern with its subset pattern.",
+    "For large S, BAM is more economical in weights; the paper reasons that ARAM uses at most about twice BAM's weights in the worst case.",
+    "Vigilance guidance is qualitative only (higher vigilance for high-accuracy applications, low for maximal generalization, p. 4); no numeric rule is given."
+  ],
+  "open_points": [
+    "No numerical integration method or time step is printed; the model runs as discrete presentations with reset and search cycles.",
+    "No convergence proof is printed on any page.",
+    "Whether the Zhuang et al. BPSL and BPHSL settings in Figures 9, 10, 13 and 14 are the paper's own or Zhuang et al.'s; page 8 suggests Zhuang et al.'s.",
+    "Curve readings from Figures 9, 10, 13 and 14 are approximate.",
+    "Table 3 gives the first entry of both fuzzy ARAM tuples as 12, which the header labels alpha_a; the text gives no such value and the audit could not settle it from the page image.",
+    "The sonar voting averaging rule across classes is not stated; the training schedule for multiple orderings is only the averaging sentence.",
+    "The Kohonen winner-selection rule is not printed on any page."
+  ],
+  "lamina": [
+    "kernel: no shunting rate in this paper; eqs 4 and 5 give the fuzzy AND (min) and the component-sum norm used by the choice and match tests",
+    "pathway: eqs 10 and 11 are template learning laws with rate beta (beta = 1 for fast learning); the counterpropagation instar and outstar laws are named, not written out",
+    "match: ART search and reset with separate vigilances rho_a and rho_b in each module (eq 9), match tracking that raises rho_a after a reset in F2, and recall with vigilances at 0",
+    "learning: resonance in both modules precedes learning (code stabilization), with no separate training phase",
+    "layer: none; F1a, F1b and F2 are ART fields, and the counterpropagation layers 1 to 5 use the paper's own numbering, not laminar layers 6, 4 or 2/3"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records Audit A (every equation checked against its printed page, all 11 pages viewed), Audit B (102 sentences checked, 14 corrected, 1 cut, 3 added), and two Codex reconciliation passes with page views; it records no single verdict word.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Simulations (curve readings from Figures 9, 10, 13 and 14 are approximate)",
+      "Equations (Table 3 entry 12, unresolved in Audit B)",
+      "Parameters (iris beta_a applicability)"
+    ]
+  },
+  "verdict_note": "No reported simulation has every constant and procedure printed: the three-pattern recall needs a readout rule beyond eqs (7) and (8) that the paper does not state (p. 8), the sonar runs use alpha_a = 12 that the text never gives (p. 7), and the ten-pattern recall gives no encoding beta, gamma or vigilance (p. 10)."
+}

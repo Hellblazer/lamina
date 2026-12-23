@@ -1,0 +1,173 @@
+{
+  "tumbler": "1.12.440",
+  "title": "Visual cortical mechanisms of perceptual grouping: interacting layers, networks, columns, and maps",
+  "authors": ["Ross, W. D.", "Grossberg, S.", "Mingolla, E."],
+  "year": 2000,
+  "venue": "Neural Networks 13 (2000) 571-588",
+  "kind": "model",
+  "verdict_note": "The equations for every stage are printed (Eqs 1 to 27, pages 7 to 13), but the amplitude of the layer 6 to 4 kernel G^L (Eq 18, page 10) and the constant K in the bipole kernel Z (Eq 26, page 10) are never given, and every simulation of Figs 6 to 11 uses that circuit, so a port needs values from outside the paper.",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": [
+    "bipole",
+    "folded-feedback",
+    "layer-6-4-off-surround",
+    "corticogeniculate-feedback",
+    "illusory-contours",
+    "endstopping",
+    "analog-sensitivity",
+    "disynaptic-inhibition",
+    "shunting",
+    "boundary-completion",
+    "lgn-feedback",
+    "v1-v2-grouping"
+  ],
+  "summary": "The paper gives the equations of a laminar model of V1 and V2 that produces perceptual groupings, including illusory contours, and keeps them analog-sensitive to contrast. Layer 2/3 pyramidal cells excite each other over long-range horizontal connections and are balanced by a disynaptic inhibitory pool. Their output returns through layers 5 and 6 to layer 4 (folded feedback), and layer 6 also acts on the LGN. Simulations of Gestalt displays and of published V1 and V2 data (Figs 6 to 11) show support-ratio and line-end effects, proximity and good continuation, V1 versus V2 differences, pointed versus regular line ends, and noise enhancement. The figures show model activity only; the text reports no quantitative fits.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "bipole property", "what_it_does": "A grouping cell fires on input from both branches of its receptive field; at an interpolated location the cell and one collinear neighbour on each side fully activate the short-range bipole, while at the outer end of an extrapolated boundary only two of three components are active and the boundary is pruned back.", "page": "3, 12"},
+    {"name": "disynaptic inhibition with normalisation", "what_it_does": "Layer 2/3 long-range bipole signal drives a pool of disynaptic interneurons (g f(h^l)) that normalises total inhibition, so one-against-one and two-or-more-against-one inputs are balanced.", "page": "10, 12"},
+    {"name": "bipole signal function", "what_it_does": "f(w) = w / (alpha + w) is the non-linearity applied to layer 2/3 activity in the short- and long-range bipole signals and the disynaptic term.", "page": "10"},
+    {"name": "shunting on-center off-surround, layer 6 to 4", "what_it_does": "Layer 6 drives layer 4 through an on-center off-surround network (Eqs 17 and 18), with a spatial standard deviation of 4.0 and an orientational standard deviation of 45 degrees in Table 3.", "page": "10"},
+    {"name": "folded feedback", "what_it_does": "Layer 2/3 output returns through layers 5 and 6 to layer 4, where it gains access to the layer 6 to 4 network, so completion strength is judged against bottom-up input and weak groupings are shut down.", "page": "6"},
+    {"name": "corticogeniculate on-center off-surround", "what_it_does": "Layer 6 pools its outputs over all cortical orientations and delivers them equally to LGN ON and OFF cells; LGN cells are excited by retinal input and modulated by layer 6 (Eqs 10 to 13).", "page": "6, 9"},
+    {"name": "ON/OFF asymmetry factor and squaring", "what_it_does": "A factor of 4 on the ON sample in Eqs 14 and 15 compensates for weaker ON signals at bright-to-dark edges; the combined simple-cell activations are then squared to sharpen weak versus strong boundary responses.", "page": "9"},
+    {"name": "endstopping by layer 6 to 4 and 6 to LGN inhibition", "what_it_does": "Proposed in the Discussion as a possible contributor to endstopping; the text states this as an interpretation, not a finding.", "page": "16"},
+    {"name": "inverted-U by layer 6 to 4 spatial inhibition", "what_it_does": "As input density rises, each bottom-up input is attenuated more before it activates its target layer 2/3 cells, giving an inverted U in line-end density in Fig 6B.", "page": "14"}
+  ],
+  "equations": {
+    "numbered_count": 27,
+    "state_variables": [
+      "W (shunting state, Eq 2)",
+      "V (equilibrium output, Eq 3)",
+      "V^R+ and V^R- (retinal ON and OFF cells)",
+      "V^L+ and V^L- (LGN ON and OFF cells)",
+      "V^4 (layer 4)",
+      "V^3 (layer 2/3)",
+      "V^6 (layer 6)"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 29,
+    "not_printed": [
+      "C_m (membrane capacitance, Eq 1)",
+      "g_LEAK (leak conductance, Eq 1)",
+      "E_EXCIT, E_INHIB, E_LEAK (reversal potentials)",
+      "layer 6 shunt constants A, B, C and any layer 6 threshold or gain",
+      "amplitude of the layer 6 to 4 kernel G^L (Eq 18)",
+      "scale of the layer 2/3 inhibition kernel G^3s (Eq 23)",
+      "constant K in the orientation term of Eq 26",
+      "normalisation of the kernel Z and its value at m = 0",
+      "V1 to V2 feedforward weights as numbers",
+      "time step and ODE solver",
+      "input amplitudes for each simulated display",
+      "lattice extent for the Fig 6 and Fig 9 simulations beyond the stated image sizes"
+    ],
+    "table_page": "8 to 12 (Tables 1 to 4); g = 2.0 is in the text on page 12, making 30 constants with g"
+  },
+  "integration": {
+    "method": "Equilibrium solutions at each processing stage, iterated over the cycle LGN, 6, 4, 2/3, 6 until no activation changes by more than 10% in a step (2 to 5 iterations typical); the layer 2/3 disynaptic term is taken from the previous step and layer 2/3 is computed twice per iteration. The authors say a full differential-equation comparison confirmed the qualitative behaviour but report no numbers and do not name the solver.",
+    "step": null,
+    "stated_on_page": "11, 13"
+  },
+  "simulations": [
+    {"name": "support ratio and line-end inducers", "figure": "Fig 6A, B", "shows": "Contour strength rises with support ratio and is an inverted U in line-end density; the axis of contour strength is unlabelled.", "inputs_printed": false},
+    {"name": "proximity grid", "figure": "Fig 7A, B", "shows": "Adding horizontal bars makes horizontal grouping grow and suppress vertical grouping through layers 6 and 4. The text says Fig 7A plots simulated values, but no model output panel is printed.", "inputs_printed": false},
+    {"name": "good continuation", "figure": "Fig 8A, B", "shows": "Horizontal bars between square inducers make both perceived and model groupings horizontal. Depth is not handled.", "inputs_printed": false},
+    {"name": "offset gratings, thin inducers, perpendicular inducers", "figure": "Fig 9A, B, C", "shows": "Illusory contours between offset gratings form in V1 and V2 (A); spans with thin inducers form only in V2 (B); perpendicular inducers break vertical grouping in V1 (C). The Kapadia data are from V1 only per the caption; the figure shows V1 and V2 responses.", "inputs_printed": false},
+    {"name": "pointed versus regular line ends", "figure": "Fig 10", "shows": "Offset groupings form for regular line ends and not for pointed ones.", "inputs_printed": false},
+    {"name": "signal-to-noise and camouflage penetration", "figure": "Fig 11A, B", "shows": "A layer 2/3 boundary signal emerges from a noise-degraded dark square on gray.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Illusory contours between pac-man inducers of a Kanizsa square strengthen as the support ratio of real to total contour rises", "source_cited": "Shipley & Kellman 1992"},
+    {"finding": "Illusory contour strength is an inverted U in the number and density of line-end inducers", "source_cited": "Lesher & Mingolla 1993; Soriano, Spillman & Bach 1996"},
+    {"finding": "Ambiguous grouping in a grid and its change when horizontal items are added (proximity)", "source_cited": "Grossberg et al. 1997"},
+    {"finding": "Illusory contours between offset gratings form in V1 and V2", "source_cited": "Grosof, Shapley & Hawken 1993"},
+    {"finding": "Illusory contours spanning wider gaps with thin inducers form in V2, not V1", "source_cited": "von der Heydt, Peterhans & Baumgartner 1984"},
+    {"finding": "V1 responses to perpendicular inducers, which break vertical grouping", "source_cited": "Kapadia et al. 1995"},
+    {"finding": "Illusory contours form perpendicular to regular line ends and not to pointed ones", "source_cited": "Kennedy 1978"},
+    {"finding": "Good continuation: horizontal lines between square inducers break vertical grouping", "source_cited": null},
+    {"finding": "Boundary emergence from noise (signal-to-noise enhancement and camouflage penetration)", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Layer 6 activity cannot be computed from the printed equations: Eq 27 gives layer 6 excitation only, with no shunt constants and no inhibitory input, so the core cannot be run as printed.",
+      "Amplitude of the layer 6 to 4 kernel G^L is not printed (its widths are in Table 3).",
+      "Scale of the layer 2/3 inhibition kernel G^3s is not printed.",
+      "Constant K in Eq 26 is not defined or valued, and the normalisation of Z and its value at m = 0 are not given.",
+      "Reversal potentials, C_m and g_LEAK (Eq 1) are not printed, so the conductance form needs a guess.",
+      "ODE solver and time step are not named; the equilibrium iteration lacks its initialisation, relative-change measure near zero and V2 update schedule.",
+      "V1 to V2 feedforward weights and per-display input amplitudes are not printed."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the layer 6 shunt constants and for layer 6 inhibitory input",
+      "Amplitude of G^L and scale of G^3s",
+      "Value of K and the normalisation of the kernel Z",
+      "V1 to V2 feedforward weights and input amplitudes for each display",
+      "Reversal potentials, C_m and g_LEAK, if the conductance form is used",
+      "Solver and time step for the differential-equation form"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (1980)", "relation": "uses"},
+    {"work": "Grossberg (1994)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "extends"},
+    {"work": "Grossberg (1999)", "relation": "uses"},
+    {"work": "Gove, Grossberg and Mingolla (1995)", "relation": "compares"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "Neumann and Sepp (1999)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Mingolla (1985), for the bipole kernel Z (the paper's Eq 26 is a variant; the exact 1985 form is not stated here)",
+    "Grossberg (1973), for the feedback signal function"
+  ],
+  "key_claims": [
+    {"claim": "A bipole grouping cell can be analog-sensitive, and folded feedback selects winning groupings without losing contrast sensitivity.", "page": "3, 6"},
+    {"claim": "Layer 6 serves feedforward input, intracortical feedback and corticogeniculate feedback.", "page": "6"},
+    {"claim": "The model explains the context sensitivity of boundary groupings through non-classical receptive field properties, and explains proximity and good continuation without fields.", "page": null},
+    {"claim": "The inverted U in line-end density comes from layer 6 to 4 spatial inhibition.", "page": "14"},
+    {"claim": "Layer 6 to 4 inhibition may contribute to endstopping, and corticogeniculate feedback may indirectly influence it.", "page": "16"},
+    {"claim": "Patch-suppressed responses may arise from long-range layer 2/3 grouping combined with layer 6 to 4 interactions in the hypercolumn map.", "page": "16"}
+  ],
+  "limits_stated": [
+    "Depth perception is not in the model (Fig 8 note).",
+    "After-hyperpolarization terms are not included, because groupings were allowed to reach steady state (page 7).",
+    "The simulations compute equilibria at each stage and iterate the stages; a full differential-equation comparison is said to confirm the qualitative behaviour but is not reported (page 13).",
+    "The layer 2/3 disynaptic term is taken from the previous step (page 11).",
+    "The endstopping role of layer 6 to 4 inhibition has been questioned, since layer 6 also enhances excitability of non-length-tuned cells in layers 2/3 and 4 (Grieve & Sillito 1995).",
+    "Parameter sensitivity is described qualitatively in Section 3 (page 10); its extent is not reported in numbers.",
+    "The simulations show activity plots with no goodness-of-fit measure."
+  ],
+  "open_points": [
+    "The printed forms of Eqs 4, 5, 10, 24 and 26 were read from page images; Eq 24 is printed unnumbered and the text cites it as Eq 24.",
+    "Eq 10 prints with no leading term and Eq 12 with a unit term; the note records both as printed.",
+    "The text says the bipole short-range term is about 1.0 after multiplication by g on page 12, while other sentences give 2.0 for the same case. The note reads 1.0 as the pre-gain value; the paper does not state this.",
+    "Parameters are not marked as fitted, hand-chosen or taken from data.",
+    "The V2 scale is set only by doubling C_L and C_W; the text says all other parameters are unchanged.",
+    "Amplitude of G^L, scale of G^3s, value of K, time step and ODE solver are not given.",
+    "Fig 6 contour-strength axis is unlabelled; Fig 11B is not readable at print scale.",
+    "The paper names no model; it refers to 'a neural model' and gives 'Cortical BCS parameters' only as table headings."
+  ],
+  "lamina": [
+    {"component": "kernel", "how": "Eq 2 and Eq 3 are the shunting form and its equilibrium output; Eq 25 is a bipole signal function f(w) = w / (alpha + w)."},
+    {"component": "pathway", "how": "Layer 6 to 4 on-center off-surround (Eqs 17 and 18), disynaptic inhibition g f(h^l) (Eq 24) and the LGN on-center off-surround with layer 6 modulation (Eqs 10 to 13) are off-surround and gated terms."},
+    {"component": "layer", "how": "Eqs 14 to 27 give the layer 6, layer 4 and layer 2/3 populations of V1 and V2 directly; layer 6 is printed with excitation only, so it is not a complete role kernel as printed."},
+    {"component": "laminart", "how": "The paper is an earlier V1 and V2 laminar grouping model with layers 6, 4 and 2/3 and folded feedback; the note does not compare it with LAMINART."},
+    {"component": "lightness", "how": "Retinal ON and OFF cells (Eqs 6 to 9) and the ON/OFF factor of 4 (Eqs 14 and 15) form a front end of the kind lightness uses; the note does not compare them with the lightness front end."},
+    {"component": "match", "how": "Layer 6 to LGN feedback is listed as top-down matching; it is not ART search or reset, and the paper has no learned template."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations (Eqs 4, 5, 10, 24, 26 read from page images; Eq 24 unnumbered)",
+      "Parameters (g = 2.0 against 1.0 after g; G^L amplitude, G^3s scale and K not given)",
+      "Port assessment (numerical method and grouping core)",
+      "Simulations (no per-display input values; Fig 6 axis unlabelled)"
+    ]
+  }
+}

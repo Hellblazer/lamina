@@ -1,0 +1,97 @@
+{
+  "tumbler": "1.89.20",
+  "title": "ART Network based Face Recognition with Gabor Filters",
+  "authors": ["Md. Mozammel Haque", "Md. Al-Amin Bhuiyan"],
+  "year": 2013,
+  "venue": "International Journal of Computer Applications, Vol. 77, No. 13",
+  "kind": "model-application",
+  "family": ["machine-learning-application", "art-unsupervised"],
+  "tags": ["art1", "gabor-filter-bank", "rms-contrast", "histogram-equalization", "binary-patterning", "face-recognition", "cmu-pie", "orientation-normalization"],
+  "summary": "Haque and Bhuiyan (2013) apply a classifier they call ART to face recognition on a 40-subject subset of CMU PIE. The pipeline is rms contrast and illumination normalization, a bank of 15 Gabor filters (five orientations, three frequencies) with orientation-normalized magnitudes, binarization of each magnitude map by 3 by 3 font patterns, and an ART1-style network. They report 91.2 percent correct recognition and 93.2 percent correct rejection, against 75.29 to 84.50 percent for four comparison methods. They claim fewer training iterations than backpropagation, shown in Fig. 8 without iteration counts. The paper does not isolate the rms step, and the ART network and binarization cannot be rebuilt from the text.",
+  "named_models": ["ART (ART1 simplified model, as the paper describes it)", "BPNN", "BP with BAM hybrid network"],
+  "mechanisms": [
+    {"name": "Gabor filter bank", "what_it_does": "Convolves the gray face image with 15 complex Gabor kernels (five orientations, three central frequencies 0.06, 1.0, 1.4).", "page": "2-3"},
+    {"name": "Orientation-normalized Gabor magnitude", "what_it_does": "Divides each channel magnitude by the sum of magnitudes over the five orientations (equation 8).", "page": "3"},
+    {"name": "rms contrast equalization", "what_it_does": "Measures rms contrast (equation 1) and applies a linear gain and offset (equation 2); the paper calls this its contribution.", "page": "2"},
+    {"name": "Histogram equalization", "what_it_does": "Preprocessing step, cited to Peli 1990.", "page": null},
+    {"name": "Binary patterning", "what_it_does": "Replaces each pixel with a 3 by 3 pattern from a binary font set that prints ten gray levels, enlarging the image threefold in each direction.", "page": "3"},
+    {"name": "ART matching, resonance and learning in the resonant state", "what_it_does": "Two layers of binary neurons (F1 comparison, F2 recognition) with learning only in the resonant state; no equations or vigilance value are given.", "page": "3-4"},
+    {"name": "Forward and backward long-term memories", "what_it_does": "Continuous-valued forward memory Wf and binary backward memory Wb between F1 and F2.", "page": "3"},
+    {"name": "Gain control modules and reset module", "what_it_does": "Gain control G1 and G2 and a reset module in the ART stage; their operation is not specified.", "page": "3-4"},
+    {"name": "Backpropagation (comparison only)", "what_it_does": "Backpropagation network and a hybrid BP and BAM network, used as comparison methods in Fig. 8 and Table I.", "page": "4"}
+  ],
+  "equations": {
+    "numbered_count": 8,
+    "state_variables": ["x_i normalized gray level", "xbar mean gray level", "n pixel count", "alpha contrast gain", "beta brightness offset", "f input image and central frequency", "g output image and response", "sigma_x, sigma_y envelope spreads", "theta_n orientation", "p number of orientations", "Re and Im parts of the response", "Q orientation-normalized response"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["alpha and beta (equation 2)", "sigma_x and sigma_y for the channel bank", "gamma (no term in equation 3)", "ART vigilance", "ART learning rate", "number of F2 units", "ART initial weights", "convolution kernel support size and boundary handling", "step size and training schedule"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Gabor response of a typical face to the filter bank", "figure": "Fig. 7", "shows": "Gabor response of one face image; not quantitative.", "inputs_printed": null},
+    {"name": "Rms and illumination equalization examples", "figure": "Fig. 2", "shows": "Equalization of images at five illumination angles; qualitative.", "inputs_printed": true},
+    {"name": "Gabor convolution example", "figure": "Fig. 3", "shows": "Response to a single filter with f = 0.19, theta = 3 pi/4, sigma = 3; qualitative.", "inputs_printed": true},
+    {"name": "Patterning example", "figure": "Fig. 5", "shows": "Original and patterned image; qualitative. The patterning algorithm is not printed.", "inputs_printed": null},
+    {"name": "Training error curve, BP, BP with BAM and ART", "figure": "Fig. 8", "shows": "Error against iteration; read from the figure, about 40,000 (BP), 10,000 (BP with BAM) and 2,000 (ART) iterations to zero error. The text gives no counts.", "inputs_printed": false},
+    {"name": "Recognition comparison", "figure": "Table I", "shows": "Correct recognition and correct rejection: EBGM 75.29 and 78.32; log-polar Gabor 77.38 and 82.33; neural-net Gabor 81.50 and 82.75; hybrid-net Gabor 84.50 and 85.50; ART Gabor 91.2 and 93.2. Rejection protocol and trial count not described.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": ["ART network has no equations, weights, vigilance or learning rule", "F1 inputs (three per neuron) are not named", "combination of the 15 binary maps into the network input is not stated", "binarization fonts are not transcribed and the patterning algorithm is missing", "alpha and beta for the rms scaling are not given", "Gabor kernel support, boundary handling and per-channel frequency are missing"],
+    "what_a_port_needs_from_elsewhere": ["the ART1 equations and parameters from a primary ART source (not cited by this paper)", "the binary font set (Fig. 4) and patterning algorithm", "channel bank sigma values"]
+  },
+  "builds_on": [
+    {"work": "Bhuiyan and Liu 2007", "relation": "cites-for-equations"},
+    {"work": "Andrysiak and Choras 2005", "relation": "cites-for-equations"},
+    {"work": "Zhou and Wei 2006", "relation": "uses"},
+    {"work": "Daugman 1985", "relation": "cites-for-equations"},
+    {"work": "Buhmann et al. 1989", "relation": "cites-for-equations"},
+    {"work": "Peli 1990", "relation": "uses"},
+    {"work": "Sim, Baker and Bsat 2002", "relation": "uses"},
+    {"work": "Wiskott et al. 1997", "relation": "compares"},
+    {"work": "Liu and Wechsler 2002", "relation": "compares"},
+    {"work": "Lades et al. 1993", "relation": "compares"},
+    {"work": "Shan et al. 2005", "relation": "compares"},
+    {"work": "Zhang et al. 2002", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Bhuiyan and Liu 2007 (rms contrast metric)", "Andrysiak and Choras 2005 (Gabor filter design)", "Zhou and Wei 2006 (convolution with Gabor wavelets)", "Daugman 1985 and Buhmann et al. 1989 (Gabor properties)"],
+  "key_claims": [
+    {"claim": "ART with Gabor features reaches 91.2 percent correct recognition and 93.2 percent correct rejection, above the four comparison methods.", "page": "4"},
+    {"claim": "The ART network trains in fewer iterations than the backpropagation network and the BP with BAM hybrid.", "page": "4"},
+    {"claim": "Rms contrast scaling is the novel contribution and improves recognition.", "page": null},
+    {"claim": "Binarizing the Gabor magnitudes is offered as a way around the cost of high-dimensional Gabor features; no cost is measured.", "page": null}
+  ],
+  "limits_stated": ["The feature count is 150,000 per sample (100 x 100 x 15).", "The next step is more complex classifiers and distance measures for Gabor faces with spatial and frequency features."],
+  "open_points": [
+    "Three inputs to each F1 neuron are not named; the ART learning rule and vigilance are not printed.",
+    "Values of alpha and beta, and whether the rms scaling uses the same values for every image.",
+    "What the correct rejection metric measures, and whether comparison methods were rerun on the same probes.",
+    "Iteration counts behind Fig. 8; the x axis allows only approximate readings.",
+    "Fig. 6 is absent from the text; whether this is a missing figure or a numbering slip is not settled.",
+    "Equation (3) carrier is printed without an imaginary unit although the text calls it complex; the paper does not resolve this.",
+    "Whether the 15 binary maps are combined into one network input is not stated."
+  ],
+  "lamina": {
+    "kernel": "none; the paper uses no shunting rate or signal function.",
+    "pathway": "forward and backward long-term memory weights Wf and Wb (page 3); no learning-law equations are given.",
+    "layer": "none; no layers 6, 4 or 2/3 are used.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none; rms and histogram equalization are preprocessing, not the lightness front end.",
+    "fillingin": "none",
+    "match": "ART-style F1 and F2 layers with resonance and reset (pages 3-4), specified only in outline.",
+    "learning": "learning only in the resonant state (page 3-4); no learning equations printed."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (Fig. 8 readings rest on the figure, not a page view of this pass)"]
+  },
+  "verdict_note": "The ART classifier behind the reported 91.2 percent recognition has no equations, weights, vigilance or learning rule printed anywhere in the paper (pages 3 and 4, Section 6), so the equations needed to build the model are not in this paper; the Gabor and rms equations (1 to 8, pages 2 and 3) are printed but do not cover it."
+}

@@ -1,0 +1,420 @@
+{
+  "tumbler": "1.12.408",
+  "title": "How Humans Consciously See Paintings and Paintings Illuminate How Humans See",
+  "authors": [
+    "Grossberg, S.",
+    "Zajac, L."
+  ],
+  "year": 2017,
+  "venue": "Art & Perception 5 (2017) 1-95; DOI 10.1163/22134913-00002059",
+  "kind": "theory-no-equations",
+  "family": [
+    "boundary-surface-vision",
+    "laminar-vision",
+    "art-unsupervised",
+    "attention-and-search",
+    "shunting-network-theory"
+  ],
+  "tags": [
+    "bipole-grouping",
+    "end-cut",
+    "neon-color-spreading",
+    "filling-in",
+    "boundary-web",
+    "lightness-anchoring",
+    "bhcaw",
+    "art-matching-rule",
+    "attentional-shroud",
+    "surface-shroud-resonance",
+    "proximity-luminance-covariance",
+    "size-disparity"
+  ],
+  "summary": "A review in the Grossberg school. It names no new circuit and reports no new simulation. It takes paintings by ten artists and explains each painting's visual effect through published FACADE, 3D LAMINART, ART, ARTSCENE and aFILM processes, running from illuminant discounting and boundary and surface grouping to attention and eye movements. It argues that conscious seeing is a surface-shroud resonance, a hypothesis drawn from earlier Grossberg work. The explanations are qualitative: no parameters are printed, no fits to the paintings are reported, and the figures reprinted from earlier papers are the only simulation output shown.",
+  "named_models": [
+    "FACADE",
+    "3D LAMINART",
+    "ART",
+    "ARTSCENE",
+    "ARTSCENE Search",
+    "3D ARTSCAN Search",
+    "LIGHTSHAFT",
+    "aFILM"
+  ],
+  "mechanisms": [
+    {
+      "name": "Complex-cell pooling of opposite contrast polarities",
+      "what_it_does": "Complex cells pool simple cells of the same orientation and opposite polarity, so boundaries are insensitive to direction of contrast; the text ties this to why all boundaries are invisible.",
+      "page": "p. 12"
+    },
+    {
+      "name": "Discounting the illuminant via feature contours",
+      "what_it_does": "Feature contours are computed where luminance or colour contrast changes rapidly, after shunting on-centre off-surround normalisation, and carry reflectance.",
+      "page": "pp. 16-17"
+    },
+    {
+      "name": "Boundary-gated filling-in in FIDOs",
+      "what_it_does": "Surface colour and brightness fill in within Filling-In DOmains with three opponent pairs per depth; boundaries act as filling-in generators and as barriers, and a gap lets colour spread outside it.",
+      "page": "pp. 16-18, 50"
+    },
+    {
+      "name": "Gist as a texture category",
+      "what_it_does": "A learned network maps coarse boundary/surface textures to scene types, and the largest textures vote for the scene category.",
+      "page": "pp. 17-19"
+    },
+    {
+      "name": "Bipole grouping",
+      "what_it_does": "Bipole cells in V2 layer 2/3 complete boundaries inward between collinear or nearly collinear like-oriented inducers, using long-range excitation along orientation and short-range disynaptic inhibition.",
+      "page": "pp. 36-38; Fig. 21 p. 37"
+    },
+    {
+      "name": "Spatial impenetrability",
+      "what_it_does": "Hypercomplex cells of one orientation inhibit bipole cells of the orthogonal orientation at the same position, blocking unwanted completions.",
+      "page": "pp. 46, 85"
+    },
+    {
+      "name": "End gaps and end cuts",
+      "what_it_does": "A first on-centre off-surround stage across position and a second push-pull stage across orientation produce end cuts at line ends; without the first stage filling-in would leak from line ends.",
+      "page": "pp. 38-40"
+    },
+    {
+      "name": "Shunting competition",
+      "what_it_does": "Divisive as well as subtractive competition reduces a boundary by a balanced line of inhibition without cancelling it, and can open end gaps in weaker abutting boundaries.",
+      "page": "pp. 42-43"
+    },
+    {
+      "name": "Hierarchical resolution of uncertainty",
+      "what_it_does": "Uncertain local signals are resolved at successive levels; the text names boundary grouping, surface filling-in and figure-ground separation as instances, and neon colour spreading as a combination of three.",
+      "page": "pp. 41, 47-48"
+    },
+    {
+      "name": "Neon colour spreading",
+      "what_it_does": "Coordinated end gaps, end cuts and fuzzy-to-sharp groupings let filling-in recover colour across an illusory square; a black arc's higher contrast against white inhibits the abutting blue boundary.",
+      "page": "pp. 41-48"
+    },
+    {
+      "name": "Boundary webs and size-disparity depth",
+      "what_it_does": "Dense boundaries aligned with shading isophotes trap local grey; multiple spatial scales code depth, with larger complex cells fusing larger disparities and coding nearer depth.",
+      "page": "pp. 48-51"
+    },
+    {
+      "name": "Blurred highest-contrast-as-white anchoring (BHCAW, aFILM)",
+      "what_it_does": "Lightness is anchored to a blurred maximum that sits below the scene's highest luminance, so small bright regions look self-luminous.",
+      "page": "pp. 63-64"
+    },
+    {
+      "name": "Proximity-luminance covariance",
+      "what_it_does": "Brighter surfaces are read as nearer, from boundary pruning across depths and the surface-contour signal.",
+      "page": "pp. 67-70, 77-78"
+    },
+    {
+      "name": "Surface-contour feedback and boundary pruning",
+      "what_it_does": "Surface contours from filled-in surfaces, strongest at high-curvature points, feed back to strengthen boundaries at their own depth and inhibit redundant boundaries at the same positions but farther depths; peaks also set eye-movement targets.",
+      "page": "pp. 75-78"
+    },
+    {
+      "name": "Feature-category resonance and ART Matching Rule",
+      "what_it_does": "A top-down expectation from an active category is modulatory (one-against-one) and lets a cell fire when bottom-up and top-down excitation coincide (two-against-one); top-down weights start large and uniform and are pruned on later trials.",
+      "page": "pp. 20-23"
+    },
+    {
+      "name": "ART search cycle, vigilance and match tracking",
+      "what_it_does": "Match, mismatch, arousal burst, reset by the orienting system, search for Y*, then resonance with learning; vigilance is set as low as possible and rises by the smallest amount that triggers search.",
+      "page": "pp. 22-25"
+    },
+    {
+      "name": "Invariant category learning with attentional shroud",
+      "what_it_does": "A shroud in PPC protects the ITa invariant category from parietal category-reset cells; when attention shifts the shroud collapses and the old category is inhibited.",
+      "page": "pp. 27-31"
+    },
+    {
+      "name": "Surface-shroud resonance",
+      "what_it_does": "A recurrent on-centre off-surround network between V4 surfaces and PPC shrouds; the paper proposes it as the process of conscious seeing, coupled to feature-prototype resonance in V2 and V4.",
+      "page": "pp. 32-33, 53"
+    },
+    {
+      "name": "ARTSCENE Search contextual cueing",
+      "what_it_does": "Object and spatial working memories and list chunks (plans), with perirhinal and parahippocampal context, vote for the expected object and position.",
+      "page": "p. 34"
+    },
+    {
+      "name": "Global-to-local spatial attention",
+      "what_it_does": "Monet's first broad layer of strokes fixes tonality and later strokes add detail read globally; attention moves from global to local structure.",
+      "page": "pp. 82-84"
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "input I",
+      "activity X",
+      "signal S",
+      "T",
+      "category Y",
+      "top-down U",
+      "prototype V",
+      "vigilance rho",
+      "X*",
+      "Y*",
+      "layers F1, F2 and orienting system A"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "vigilance rho increment",
+      "shunting constants and rates",
+      "bipole receptive-field width and falloff",
+      "aFILM blurring kernel size",
+      "depth-to-scale map",
+      "depth inhibition strength curve",
+      "attentional shroud fitting parameters and collapse time",
+      "initial top-down weight values (described only as large and uniform, p. 20)",
+      "initial vigilance value (described only as the lowest level with past predictive success, p. 25)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Kanizsa square and reverse-contrast Kanizsa filling-in (Gove et al. 1995)",
+      "figure": "Figs 6 and 7, pp. 10-11",
+      "shows": "Kanizsa interior is brighter than background after filling-in; reverse-contrast interior matches background because bright and dark contributions average out.",
+      "inputs_printed": false
+    },
+    {
+      "name": "End gap and end cut (Grossberg and Mingolla 1985b)",
+      "figure": "Fig. 23, p. 39",
+      "shows": "No response at the line end after the first stage; a positionally accurate, orientationally fuzzy end cut after the second stage.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Simulated bipole receptive field, with data and model renderings",
+      "figure": "Fig. 25, p. 44",
+      "shows": "A simulated bipole receptive field (Grossberg and Mingolla 1985b) beside an association field from Field et al. (1993) and bipole models of Heitger and von der Heydt (1993) and Williams and Jacobs (1997); mixed sources, no protocol printed.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Spatial impenetrability stimuli (Grossberg and Mingolla 1985b)",
+      "figure": "Fig. 26, p. 45",
+      "shows": "Vertical, horizontal and diagonal groupings of three rows of bars moved relative to one another.",
+      "inputs_printed": false
+    },
+    {
+      "name": "aFILM double brilliant model output",
+      "figure": "Fig. 37 lower right, panels C to F, p. 65",
+      "shows": "Stimulus luminance profile, anchored lightness, HC activities and light-adapted state for the double brilliant stimulus; no quantitative comparison with the percept.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Cited simulations not reported here",
+      "figure": null,
+      "shows": "ARTSCAN and 3D ARTSCAN Search (pp. 27-31); ARTSCENE Search contextual cueing (p. 34); LIGHTSHAFT (p. 50); Tse disks and colour assimilation (pp. 77, 81); ARTSCENE scene classification (p. 17); bipole predictions (p. 36); bipole development (p. 43); Necker cube (p. 77); assimilation and contrast (p. 81). The paper prints none of their output.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Kanizsa square is visible; reverse-contrast version is recognised but not seen because bright and dark inducers cancel during filling-in",
+      "source_cited": "Kanizsa 1955, 1974, 1979; Figs 4, 6, 7, pp. 8-11"
+    },
+    {
+      "finding": "Watercolour illusion: yellow spreads across a white interior past a weak boundary, with a rounded 3D percept",
+      "source_cited": "Pinna and Reeves 2006 (stimulus, Fig. 33, p. 59)"
+    },
+    {
+      "finding": "Glare, double brilliant illusion and gloss",
+      "source_cited": "Zavagno 1999; Zavagno et al. 2004; Bressan 2001; Beck and Prazdny 1981 (pp. 64-66)"
+    },
+    {
+      "finding": "Self-luminosity of small bright points on a dark ground (Bleckner)",
+      "source_cited": "Gilchrist et al. 1999 (anchoring data), p. 62"
+    },
+    {
+      "finding": "Depth of Davis's stripes from size-disparity correlation and proximity-luminance covariance",
+      "source_cited": "Julesz and Schumer 1981; Dosher et al. 1986; Egusa 1983 (pp. 67-70)"
+    },
+    {
+      "finding": "Illusory blue square in neon colour spreading",
+      "source_cited": "Varin 1971; Van Tuijl 1975 (first reports, Sect. 3.4)"
+    },
+    {
+      "finding": "Brighter Kanizsa squares look nearer",
+      "source_cited": "Bradley and Dumais 1984; Purghé and Coren 1992 (p. 76)"
+    },
+    {
+      "finding": "Attention raises perceived contrast",
+      "source_cited": "Carrasco et al. 2000; Reynolds and Desimone 2003 (p. 32)"
+    },
+    {
+      "finding": "Domain-independent transient in medial superior parietal lobule on attention shift",
+      "source_cited": "Chiu and Yantis 2009 (pp. 30-31)"
+    },
+    {
+      "finding": "Contextual cueing in visual search, which the text says ARTSCENE Search simulates; the simulations are not reported on these pages",
+      "source_cited": "Brockmole et al. 2006; Chun 2000; Chun and Jiang 1998; Jiang and Chun 2001; Jiang and Wagner 2004; Lleras and von Muhlenen 2004; Olson and Chun 2002 (p. 34)"
+    },
+    {
+      "finding": "Attention shifts before and during search, with a cognitive route and a value-driven route",
+      "source_cited": "Fig. 16, p. 28 (source not named in the note)"
+    },
+    {
+      "finding": "Tonal depth of Monet's Rouen Cathedral series and the sunset and full-sun canvases",
+      "source_cited": "Monet's paintings, Figs 30-31, pp. 55-56 (not a published dataset)"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No numbered or displayed equations are printed; the membrane and shunting equations are named but not written (pp. 22, 43)",
+      "No parameter value is printed for any constant, so vigilance increment, bipole widths, blur kernel, depth-to-scale map, depth inhibition curve and shroud shape are unquantified",
+      "No numerical method, time step or run length is stated",
+      "Circuits are described by topology and sign only; no weights are given (Fig. 21 and the Fig. 14 search cycle)",
+      "ARTSCENE Search pathways in Fig. 20 are unsigned arrows (p. 34)",
+      "The reprinted simulations (Figs 6, 7, 23, 25, 26, 37) print no run settings"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Membrane-level dynamics and shunting constants (Gove et al. 1995; Grossberg and Mingolla 1985b)",
+      "Anchoring blur kernel and BHCAW parameters (Grossberg and Hong 2006; Hong and Grossberg 2004)",
+      "Bipole receptive-field shape and width (Grossberg and Mingolla 1985b; Grossberg and Raizada 2000)",
+      "Depth-to-scale map and depth inhibition curve (Grossberg 1994; Grossberg et al. 2007)",
+      "ART vigilance increment and shroud shape and collapse time (Carpenter and Grossberg 1987, 1991; Fazl et al. 2009)"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1984; Grossberg 1987a, b",
+      "relation": "extends"
+    },
+    {
+      "work": "Cohen and Grossberg 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla 1985a, b",
+      "relation": "uses"
+    },
+    {
+      "work": "Gove et al. 1995",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Raizada 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Cao and Grossberg 2005, 2012; Fang and Grossberg 2009",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and McLoughlin 1997; Kelly and Grossberg 2000 (FACADE)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Hong 2006; Hong and Grossberg 2004 (aFILM)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg et al. 2007 (LIGHTSHAFT)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Huang 2009 (ARTSCENE)",
+      "relation": "uses"
+    },
+    {
+      "work": "Huang and Grossberg 2010 (ARTSCENE Search)",
+      "relation": "uses"
+    },
+    {
+      "work": "Fazl et al. 2009; Grossberg et al. 2011, 2014; Chang et al. 2014 (3D ARTSCAN Search)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg 1987, 1991; Grossberg 1976, 1980 (ART)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 2014 (depth inhibition, Fig. 45)",
+      "relation": "uses"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Gove et al. 1995 (parameters of Figs 6 and 7)",
+    "Grossberg and Mingolla 1985b (parameters of Figs 23, 25 and 26)",
+    "Grossberg and Hong 2006 (parameters of the Fig. 37 aFILM model)",
+    "Grossberg et al. 2007 (LIGHTSHAFT boundary-web simulations)",
+    "Grossberg 1994 (exceptions to the large-scale depth rule, p. 50)"
+  ],
+  "key_claims": [
+    {
+      "claim": "The painters' effects follow from named neural processes; for Monet, near-equiluminant strokes induce boundary webs whose compartments carry colour within forms",
+      "page": "p. 54"
+    },
+    {
+      "claim": "All boundaries are invisible because complex cells pool opposite contrast polarities, which explains why Matisse, Hawthorne and Hensche painted directly in colour",
+      "page": "pp. 12, 81-82"
+    },
+    {
+      "claim": "Conscious seeing is a surface-shroud resonance; the paper puts this forward as a hypothesis",
+      "page": "p. 32"
+    },
+    {
+      "claim": "Lightness anchoring to a blurred highest-contrast-as-white maximum gives small bright regions self-luminosity",
+      "page": "pp. 62-64"
+    },
+    {
+      "claim": "The spatial-scale structure of boundary webs gives depth",
+      "page": "pp. 49-51"
+    }
+  ],
+  "limits_stated": [
+    "The experimental literature cannot be reviewed in full for lack of space, and alternative models are not discussed (p. 4)",
+    "The account of why V2 completes occluded parts while V4 surfaces show only unoccluded regions, the amodal-versus-modal distinction, goes beyond the scope of the article (p. 77)",
+    "The large-scale depth explanation has exceptions, which Grossberg (1994) handles (p. 50)",
+    "The Olitski account is an argument about the viewer's impression of depth, with no measurement (pp. 56-57)",
+    "The paper makes no attempt to describe universal principles of beauty (p. 3)",
+    "The paper reports no quantitative fits to the paintings (no page given)"
+  ],
+  "open_points": [
+    "Whether the shaded-ellipse and perspective analyses are simulated; Fig. 29 cites LIGHTSHAFT for the percept, and that claim was not checked (pp. 49-50)",
+    "Whether the surface-shroud account of conscious seeing has been tested beyond the cited Grossberg articles; the text does not say",
+    "Fig. 37 panels C to F are called model output, but the text does not compare them with the percept (p. 65)",
+    "Fig. 21 is a schematic network diagram with no simulation label, resolved from the page image (p. 37)",
+    "Fig. 27 is a schematic with no credit line (p. 45); Fig. 28 is a stimulus demonstration with no data (p. 46)",
+    "Figures whose content rests on captions and body text, not an image view: Figs 2, 5a, 8, 10, 13, 22, 24, 28, 29, 33-35, 40-42, 46, 47-48",
+    "Equation absence on the 37 pages not viewed as images rests on the text layer",
+    "Analog coherence is sensitivity to the amount of evidence, with no quantitative form (Sect. 3.4, p. 47)",
+    "Fig. 20 caption prints ARTSTREAM Search; the text and diagram say ARTSCENE Search (p. 34)"
+  ],
+  "lamina": [
+    "kernel: shunting on-centre off-surround normalisation and shunting competition (pp. 42-43, 62); the rate form is named, with no constants",
+    "pathway: bipole long-range excitation with short-range disynaptic inhibition (p. 37); surface-contour feedback and boundary pruning (pp. 75-78)",
+    "layer: bipole cells in V2 layer 2/3 (p. 37); V2 layer 4 and layer 2/3 binocular boundaries in the 3D LAMINART macrocircuit (p. 73)",
+    "cartword: none",
+    "listparse: ARTSCENE Search adds object and spatial list chunks (plans), drawn only as a macrocircuit with no dynamics (p. 34)",
+    "kg14: none",
+    "laminart: 3D LAMINART is the circuit behind bipole grouping and the Fig. 43 macrocircuit (pp. 37, 73)",
+    "lightness: aFILM blurred highest-contrast-as-white anchoring and BHCAW self-luminosity (pp. 62-64); Wallach's rule is called wrong in many cases (p. 63)",
+    "fillingin: FIDO filling-in with three opponent pairs per depth and boundary barriers (pp. 16-18, 50)",
+    "match: ART Matching Rule, feature-category resonance, vigilance, match tracking, orienting reset and the search cycle (pp. 20-26)",
+    "learning: qualitative only; top-down weights start large and uniform and are pruned (p. 20); vigilance rises by the smallest amount that triggers search (p. 25)"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict. Its merge-repair check compared 36 statements, corrected 4 and found none unsupported. Its equation-row gate failed on placeholder 'none' rows, and the note records no re-run result.",
+    "sections_flagged_uncertain": [
+      "Uncertain: shaded-ellipse and perspective analyses",
+      "Uncertain: whether the surface-shroud account has been tested beyond Grossberg's articles",
+      "Uncertain: Fig. 37 panels C to F against the percept",
+      "Uncertain: figures not viewed as images",
+      "Uncertain: equations on pages not viewed as images",
+      "Uncertain: analog coherence form",
+      "Page views: p. 79 rendered but not viewed; Fig. 46 rests on the text layer"
+    ]
+  },
+  "verdict_note": "The text layer and the viewed page images of pp. 1 to 95 print no numbered or displayed equations (Equations section; membrane equations are named on pp. 22 and 43 but not written), so no model can be built from this paper and the port stays not-a-model; the kind moves from review to theory-no-equations because the paper proposes mechanisms (for example the surface-shroud resonance account of conscious seeing, p. 32) and prints no model equations."
+}

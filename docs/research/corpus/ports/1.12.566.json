@@ -1,0 +1,22 @@
+{
+  "tumbler": "1.12.566",
+  "headline": "Figure 7 luminance path (PDF p. 6): luminances 140, 80, 115, 150, 215, 82, 145, 400, 510, 104 at adjacent edges of a Mondrian lit from below; the product of the five earlier-over-later ratios is 6.25, the reflectance ratio of the two end areas, with no illumination term needed.",
+  "headline_page": "6",
+  "one_line": "Land and McCann 1971: the headline moves from the Figure 8 machine run to the Figure 7 luminance-path product (PDF p. 6), the first computed result whose inputs are illuminated luminances. Figure 8 assumes uniform illumination, so it does not test the flux-independence claim. The Figure 7 build needs six items, all printed on p. 6 (ten luminances, ratio direction, path order, product, no reset, target 6.25), and reproduces 6.2534.",
+  "equations_complete": true,
+  "state_variables": 1,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 0,
+  "missing_total": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 0,
+  "quantitative_target": true,
+  "items": [],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 6
+}

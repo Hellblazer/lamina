@@ -1,0 +1,258 @@
+{
+ "tumbler": "1.12.299",
+ "title": "S-TREE: self-organizing trees for data clustering and online vector quantization",
+ "authors": [
+  "Marcos M. Campos",
+  "Gail A. Carpenter"
+ ],
+ "year": 2001,
+ "venue": "Neural Networks 14 (2001) 505-525",
+ "kind": "model",
+ "verdict_note": "S-TREE1 and S-TREE2 are printed in full in Appendix A (pp. 19-20), but the node limit U for the vector quantization runs is not printed (Table 2, p. 13) and the Gaussian mixture parameters and Fig. 10 sample count are not given, so every reported simulation needs a constant or input chosen from outside the paper.",
+ "family": [
+  "machine-learning-application",
+  "other"
+ ],
+ "tags": [
+  "s-tree",
+  "s-tree1",
+  "s-tree2",
+  "double-path-search",
+  "tree-pruning",
+  "tree-splitting",
+  "online-vector-quantization",
+  "hard-competition-per-level",
+  "relative-cost-threshold",
+  "principal-component-split",
+  "tsvq",
+  "generalized-lloyd"
+ ],
+ "summary": "Campos and Carpenter present S-TREE, an online algorithm that builds a binary tree of weight vectors for clustering and tree-structured vector quantization. S-TREE1 routes each input from the root along the nearer child, splits the winning leaf when its relative cost passes a threshold, and prunes a cheap leaf when the node limit is reached. S-TREE2 follows the two nearest candidates at each level to reduce the bias of the tree constraint. On the printed examples, S-TREE2 matches or beats k-means on two Gaussian mixtures, and on a Gauss-Markov source and 4 x 4 block compression of Lena it reaches close to generalized Lloyd PSNR at a small fraction of its training time. The paper reports no perceptual or behavioural data.",
+ "named_models": [
+  "S-TREE1",
+  "S-TREE2",
+  "TSVQ",
+  "GLA (generalized Lloyd algorithm)",
+  "K-means (MacQueen 1967, via SPSS)"
+ ],
+ "mechanisms": [
+  {
+   "name": "single-path search (S-TREE1)",
+   "what_it_does": "Routes an input from the root by comparing the two children at each level and taking the nearer, to a winning leaf J.",
+   "page": 20
+  },
+  {
+   "name": "double-path search (S-TREE2)",
+   "what_it_does": "Carries the two nearest candidates down each level, with a load-balancing rule that prefers the shallower leaf while the tree is growing.",
+   "page": 20
+  },
+  {
+   "name": "running-mean weight update on the winning path",
+   "what_it_does": "Updates the cost e_j, count N_j and weight w_j of each node on the root-to-winner path by (A - w_j) / N_j.",
+   "page": 3
+  },
+  {
+   "name": "relative cost measure",
+   "what_it_does": "Divides the current distortion of the winner by a fast moving average of distortion, epsilon = epsilon_0 / epsilon_bar_0.",
+   "page": 5
+  },
+  {
+   "name": "split threshold tracking the winner's cost",
+   "what_it_does": "Moves a threshold E toward the winning leaf's cost, and a leaf splits when its cost exceeds E.",
+   "page": 3
+  },
+  {
+   "name": "leaf split",
+   "what_it_does": "Adds two children to the winning leaf: one with w_J and one with (1 + delta) w_J, each with cost e_J / 2.",
+   "page": 20
+  },
+  {
+   "name": "pruning of the cheapest leaf (Types I to III)",
+   "what_it_does": "Removes the leaf with the smallest cost when its ratio to the winner's cost is at or below Gamma, with three cases for the sibling's status.",
+   "page": 20
+  },
+  {
+   "name": "online moving-average convergence test",
+   "what_it_does": "Compares a moving average of the window total cost across windows and stops when the relative change falls below eta.",
+   "page": 6
+  },
+  {
+   "name": "equal-probability codebook constraint",
+   "what_it_does": "Sets epsilon = 1 so that the leaves are chosen to equalize probability rather than distortion.",
+   "page": 4
+  }
+ ],
+ "equations": {
+  "numbered_count": 10,
+  "state_variables": [
+   "w_j (node weight vector)",
+   "N_j (node update count)",
+   "e_j (node cost)",
+   "E (split threshold)",
+   "epsilon_bar_0 (fast moving average of distortion)",
+   "C_bar_tau (online convergence average)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 10,
+  "not_printed": [
+   "alpha (global rate of the general competitive update; no numeric value, decreases over time)",
+   "p (percent significance level of Eq. 7; no value selected)",
+   "soft-competition node-rate schedule (h_j)",
+   "per-codebook node limit U for the vector quantization runs"
+  ],
+  "table_page": "7 (Table 1), 13 (Table 2), 19 (Table 7)"
+ },
+ "integration": {
+  "method": "none stated; an online discrete update procedure with learning rates",
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "S-TREE1 and S-TREE2 on a four-component Gaussian mixture and a non-Gaussian distribution",
+   "figure": "Figs. 7 and 9 (pp. 6-7)",
+   "shows": "S-TREE1 leaves miss the true centres and the outer leaves cost more in the non-Gaussian case; S-TREE2 gives better centres and boundaries.",
+   "inputs_printed": null
+  },
+  {
+   "name": "S-TREE2 growth on eight 2-D Gaussian components",
+   "figure": "Fig. 10 (pp. 8-9)",
+   "shows": "Step-by-step growth and pruning from the tree before each split or prune to the final tree, including a Type III prune.",
+   "inputs_printed": true
+  },
+  {
+   "name": "TSVQ versus S-TREE2 on eight 2-D and eight 3-D components",
+   "figure": "Figs. 11 and 12 (p. 10)",
+   "shows": "SSE 8.6 (TSVQ) against 6.5 (S-TREE2) in 2-D, and 12.3 against 11.8 in 3-D.",
+   "inputs_printed": true
+  },
+  {
+   "name": "K-means versus S-TREE2 on sixteen 2-D and sixteen anisotropic components",
+   "figure": "Figs. 13 and 14 (p. 11)",
+   "shows": "SSE 5.0 (K-means) against 4.7 (S-TREE2) in 2-D, and 35.8 against 34.7 for anisotropic components.",
+   "inputs_printed": true
+  },
+  {
+   "name": "equal-probability versus equal-distortion codebooks",
+   "figure": "Fig. 17 (p. 12)",
+   "shows": "SSE 8.4 with equal probability and 6.7 with equal distortion, on two clouds of 1000 points and 16 codewords.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Gauss-Markov source, input dimensions 1 to 7",
+   "figure": "Tables 3 and 4 (pp. 14-15); Figs. 18 and 19 (pp. 13-15)",
+   "shows": "PSNR and training time for TSVQ, GLA, S-TREE1 and S-TREE2; at dimension 7 and 128 codewords, 10.7, 11.2, 10.8 and 11.1 dB, with S-TREE2 recovering 83 percent of the GLA gain. PSNR measured on the training set.",
+   "inputs_printed": true
+  },
+  {
+   "name": "4 x 4 block image compression, Lena test image",
+   "figure": "Tables 5 and 6 (pp. 15, 18); Figs. 20 to 24 (pp. 14-17)",
+   "shows": "PSNR and training time from 2 to 512 codewords; at 512 codewords training takes 8.8 s (TSVQ), 105.3 s (GLA), 4.3 s (S-TREE1) and 6.3 s (S-TREE2); S-TREE1 is 0.2 dB below TSVQ at 8 codewords.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Not a Grossberg circuit: no shunting rate, signal functions, gated transmitters, masking fields or ART matching; the layers are tree levels with one hard winner each.",
+   "Type I pruning step 4.4.5 reads 'If Z = 0', where Z is the grandparent of the pruned node, and the update of an existing grandparent's child list has no printed case.",
+   "The global rate alpha of the general competitive update has no numeric value, and no soft-competition schedule is printed.",
+   "No integration step or time-step size is printed on any page."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A convention for the Type I grandparent child-link update, since a literal port cannot set it from the page.",
+   "A numeric value or schedule for alpha, if the general competitive form is to be used rather than the 1/N_j rate.",
+   "A value for the significance level p, if the Eq. 7 split test is to be used; the paper does not use it in its simulations."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Duda and Hart (1973)",
+   "relation": "uses"
+  },
+  {
+   "work": "Linde et al. (1980)",
+   "relation": "compares"
+  },
+  {
+   "work": "Makhoul et al. (1985)",
+   "relation": "compares"
+  },
+  {
+   "work": "MacQueen (1967)",
+   "relation": "compares"
+  },
+  {
+   "work": "Landelius (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Kohonen (1988)",
+   "relation": "compares"
+  },
+  {
+   "work": "Martinetz and Schulten (1991)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Duda and Hart (1973)"
+ ],
+ "key_claims": [
+  {
+   "claim": "S-TREE2 overcomes the tree-structure bias in many cases.",
+   "page": 18
+  },
+  {
+   "claim": "S-TREE2 reconstruction quality approaches GLA while taking less than 10 percent of GLA's computer time.",
+   "page": null
+  },
+  {
+   "claim": "S-TREE compares favorably with TSVQ in both codebook time and image quality.",
+   "page": null
+  },
+  {
+   "claim": "S-TREE1 is a fast tree-structured clustering algorithm with online creation and pruning.",
+   "page": null
+  },
+  {
+   "claim": "S-TREE can be used, with minor changes, for classification, function approximation, density estimation, and curve and surface compression; the paper does not test these.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "S-TREE1 is suboptimal because branching at high levels biases the search (Fig. 7).",
+  "The double-path bias correction weakens as trees get deeper (p. 18).",
+  "S-TREE2 training time eventually exceeds TSVQ's for large codebooks in the Gauss-Markov case, though it stays below GLA.",
+  "Dimension and codebook size grow together in the Gauss-Markov benchmark, which penalizes the online method (p. 14).",
+  "The gap recovered by S-TREE2 falls as codebook size grows.",
+  "TSVQ's training-time savings depend on batch processing, which S-TREE cannot use because it searches from the root for each input (p. 13).",
+  "The convergence test needs a window, and small windows fluctuate.",
+  "The natural-cluster pruning test is described but not used."
+ ],
+ "open_points": [
+  "The unnumbered p integral (p. 8) prints the constant as 1/(2 pi) with no radical; the note records it as printed, and no reported result uses Eq. 7.",
+  "Whether the plus-or-minus values in the result tables are standard deviations or standard errors is not stated.",
+  "The reason T is 1200 for 60,000 Gauss-Markov vectors and 6000 for 16,384 image vectors, outside the 5 to 20 percent range the text states, is not given.",
+  "Whether the table parameters were fitted, chosen by hand, or taken from data is not stated.",
+  "Table 5 has S-TREE1 at 22.4 dB against TSVQ's 22.6 dB at 8 codewords, so the text's claim that S-TREE1 outperformed TSVQ is not uniform.",
+  "The Type I pruning convention for Z = 0 is not settled by the page (p. 20).",
+  "The paper's school is a judgment from its affiliation and text; it does not mention ART or Grossberg."
+ ],
+ "lamina": [
+  "pathway: partly; the winning-path update (A - w_j) / N_j has the shape of the general competitive update, with 1/N_j in place of alpha h_j, and the paper does not identify the two.",
+  "learning: partly; the running-mean weight update and the online moving-average convergence test are learning-rule shapes, not instar or outstar laws."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "The paper's school is a judgment.",
+   "The normalizing constant in the p integral is printed as 1/(2 pi), with no radical.",
+   "The meaning of the plus-or-minus values in the result tables is not stated.",
+   "The reason that T is 1200 and 6000 outside the stated range is not given."
+  ]
+ }
+}

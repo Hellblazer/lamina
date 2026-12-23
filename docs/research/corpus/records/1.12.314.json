@@ -1,0 +1,112 @@
+{
+  "tumbler": "1.12.314",
+  "verdict_note": "Kind stays model because the paper states its own algorithm as numbered rules and prose on pp. 5 to 9 that the note says is detailed enough to rebuild, though it prints no numbered equations; verdict stays partly because the tie-breaker for Fig 31(b) and the order of equal-size rectangles are not printed (pp. 18 to 19) and the random dot inputs are not given.",
+  "title": "CONFIGR: A vision-based model for long-range figure completion",
+  "authors": ["Carpenter, G. A.", "Chaitanya Sai Gaddam", "Mingolla, E."],
+  "year": 2007,
+  "venue": "Neural Networks 20 (2007) 1109-1131",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": ["configr", "figure-completion", "bipole-lobes", "lobe-corner", "empty-rectangle-filling", "complementary-filling-in", "long-range-completion", "random-dot-connection", "amodal-completion", "bcs-fcs", "artmap-recognizer", "horse-occlusion"],
+  "summary": "The paper presents CONFIGR, a rule-based algorithm that completes, connects and unites figures in a binary pixel image. It computes only horizontal and vertical directions: simple cells, complex cells and lobes are derived from image-figure pixels, lobe corners are classed as ground, wall or figure corners, and empty rectangles are filled as ground or figure under explicit stopping and filling rules. The only free parameter is the pixel size. The paper shows completion of a Monterey road image, joining of 40, 360 and 3240 random dots, constellations of dots, and unification of an occluded horse. It also shows that exactly aligned long bars and squares can fill in incorrectly.",
+  "named_models": ["CONFIGR", "CONFIGR 2++", "BCS/FCS", "ARTMAP (recognizer)", "Fuzzy ARTMAP", "Default ARTMAP"],
+  "mechanisms": [
+    {"name": "simple cells", "what_it_does": "N, S, E and W orientation cells at each subpixel sum image-figure subpixel fractions in a 3 by 3 receptive field; active above a threshold between 1/4 and 1/3.", "page": "5"},
+    {"name": "complex cells", "what_it_does": "Horizontal complex cells are active where a north or south simple cell is active; vertical complex cells where an east or west simple cell is active.", "page": "5"},
+    {"name": "lobes", "what_it_does": "Strips three subpixels long that respond at the base when at least two of their three receptive field subpixels are active; later lobes take input from active lobes of the same orientation.", "page": "5"},
+    {"name": "lobe corners", "what_it_does": "Grid subpixels where two perpendicular lobes are active; empty corners are classed as ground corners, wall corners or figure corners.", "page": "6"},
+    {"name": "empty rectangles", "what_it_does": "Spanned by a diagonal pair of empty lobe corners, neither a wall corner, with every interior pixel image-ground; filled as ground or as figure, smallest first.", "page": "6"},
+    {"name": "lobe stopping rule", "what_it_does": "Governs when lobe propagation stops across the lobe iterations.", "page": "9"},
+    {"name": "ground filling by adjacency", "what_it_does": "Fills empty rectangles as ground by the stated ground filling rule, before figure filling in each size pass.", "page": "9"},
+    {"name": "corner-update loops", "what_it_does": "Per-size update of wall corners and rectangles after the rectangles of a loop size are filled, repeated until nothing changes.", "page": "9"},
+    {"name": "coarse-scale labeling rule", "what_it_does": "A coarser pixel is image-figure if its 2 by 2 finer pixels plus half the image-figure count among the surrounding 12 total at least 3.", "page": "4"},
+    {"name": "summed multi-scale figure", "what_it_does": "Sums figure pixels across scales to combine fine and coarse completions, as in the Monterey road example.", "page": "3"},
+    {"name": "complementary filling-in of figure and ground", "what_it_does": "Filling as figure and as ground together is said to block spurious completions.", "page": null},
+    {"name": "BCS/FCS filling-in", "what_it_does": "The filling-in family from which the paper says its goal derives; named as a mechanism of the design lineage.", "page": "4"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["pixel label (image-figure 1, image-ground 0)", "simple cell activity (0 or 1)", "complex cell activity (0 or 1)", "lobe activity (0 or 1)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": ["image size for the horse example (Fig 30)"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": "5 subpixel steps per lobe iteration; no time step is named",
+    "stated_on_page": "5"
+  },
+  "simulations": [
+    {"name": "Monterey road image", "figure": "Figs 1, 24", "shows": "Road contours completed at the fine scale and other figures filled at the coarse scale; concavities in one component inhibit completion until the next coarser scale.", "inputs_printed": null},
+    {"name": "road detail", "figure": "Fig 2a, b", "shows": "Road contours completed with no spurious completions in nearby paved areas.", "inputs_printed": null},
+    {"name": "random dot connection, 40 dots", "figure": "Fig 2c, d; Fig 25", "shows": "41 figure connections with iteration numbers from 3 to 38. The printed degree counts (6, 27, 7 dots) sum to 81, which does not reconcile with 41 edges; the text does not say why.", "inputs_printed": true},
+    {"name": "random dot connection, 360 dots", "figure": "Fig 26", "shows": "466 figure connections on iterations 1 to 23 and 30 rectangles filled as ground on iterations 1 to 14; figure connections peak at 60 on iteration 5.", "inputs_printed": true},
+    {"name": "random dot connection, 3240 dots", "figure": "Fig 27", "shows": "2336 figure connections and 1482 ground connections, with per-iteration breakdowns.", "inputs_printed": true},
+    {"name": "constellations of dots", "figure": "Figs 28, 29", "shows": "In a 60 by 120 crop of the 3240-dot image, about 583 stars are grouped into small, medium and large constellations; several cross the crop border.", "inputs_printed": true},
+    {"name": "Magritte horse (Blank Check)", "figure": "Fig 30", "shows": "The horse is unified when pieces are close and not when far apart; the rider's space stays open; central and leg rectangles fill on iterations 7 and 8.", "inputs_printed": null},
+    {"name": "bars aligned with lobe directions", "figure": "Figs 31 to 35", "shows": "Tilted parallel bars are typically filled appropriately; exactly horizontal or vertical long bars fill in between each other (Fig 32b); slightly tilted bars show cross-talk (Fig 35a).", "inputs_printed": null},
+    {"name": "occluded squares", "figure": "Figs 21, 36, 37", "shows": "A square aligned with the lobe axes fills its centre as ground first; tilted squares at 0, 30, 45 and 60 degrees have their edges completed except where sides align with lobe directions.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Filling-in of occluded contours and surfaces resembles amodal rather than modal completion", "source_cited": "Pessoa and De Weerd 2003"},
+    {"finding": "Sparse dots connect into clusters", "source_cited": null},
+    {"finding": "Segmentation of an occluded object (horse split by occluding trees); Biederman 1987 is cited for scale-invariant completion that the scaled-up horse is said to resemble", "source_cited": "Biederman 1987"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Tie-breaker for Fig 31(b), where three overlapping empty rectangles of size 4 appear; the text does not state which rule decides, though the central pixels fill as ground either way",
+      "Order of rectangles of equal size in the sorted list",
+      "Exact definition of the pixel within the defining perpendicular lobes of a corner",
+      "Image size for the horse example (Fig 30) is not stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The Matlab and C++ code at the URL the paper gives; it is not in the extracted text and was not checked",
+      "The figure images, which are not in the extracted text"
+    ]
+  },
+  "builds_on": [
+    {"work": "Cohen and Grossberg 1984", "relation": "extends"},
+    {"work": "Grossberg and Mingolla 1985a, 1985b", "relation": "extends"},
+    {"work": "Gove, Grossberg and Mingolla 1995", "relation": "compares"},
+    {"work": "Mingolla, Ross and Grossberg 1999", "relation": "compares"},
+    {"work": "Carpenter et al. 1992 (Fuzzy ARTMAP)", "relation": "uses"},
+    {"work": "Carpenter 2003 (Default ARTMAP)", "relation": "uses"},
+    {"work": "Parsons and Carpenter 2003", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "CONFIGR completes sparse, noisy figures with a single free parameter (the pixel size) and no image-specific parameter selection", "page": "4"},
+    {"claim": "CONFIGR joins 40, 360 and 3240 random dots into figures and completes a road contour", "page": "15"},
+    {"claim": "CONFIGR relies on local image-based computations, not minimization of a global cost function as in the Traveling Salesman Problem", "page": "15"},
+    {"claim": "Many elements of the CONFIGR system are new to the modeling literature", "page": "23"},
+    {"claim": "CONFIGR computations might occur in visual area V4, following the recognition sequence cited from Ahissar and Hochstein 2004", "page": "23"}
+  ],
+  "limits_stated": [
+    "The model computes only in the horizontal and vertical directions.",
+    "Exactly aligned images, such as long bars, fill in excessively (Section 7).",
+    "The lobe computations are strictly local, so local evidence can be insufficient (Section 8).",
+    "The algorithm produces connections at image borders from single pixels, which suggests caution near edges (Section 8).",
+    "Section 8 lists open questions for CONFIGR 2++: more than two lobe directions, elements aligned with a finite set of orientations, perturbing the image angle, multiple spatial scales beyond summing figure, global evidence, and image-border effects."
+  ],
+  "open_points": [
+    "The tie-breaker for equal-size overlapping rectangles in Fig 31(b), and the ordering within a size class, are not stated.",
+    "The 40-dot degree counts (81 summed degrees) do not reconcile with 41 connections, and the text gives no reason.",
+    "Figure images (Figs 4 to 37) are not in the extracted text; figure content is taken from captions and body text.",
+    "The horse image size is not stated.",
+    "The paper's school is uncertain: the first author is from the ART line, but the paper says its initial goal was to build upon BCS/FCS. The note records carpenter-art and says the choice should be checked against the catalog.",
+    "Code availability is stated but the code was not checked."
+  ],
+  "lamina": [
+    {"area": "fillingin", "how": "Complementary filling-in of figure and ground, ground filling by adjacency and smallest-first rectangle filling are discrete rules that the paper names as lineage from BCS/FCS filling-in."},
+    {"area": "match", "how": "The recognizer is ARTMAP-style and labels local figure pixels before CONFIGR completes them; the paper does not describe its search or reset."},
+    {"area": "pathway", "how": "Lobe propagation with a stopping rule is a discrete bipole-like pathway; the paper has no terms, gates or learning laws."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment"]
+  }
+}

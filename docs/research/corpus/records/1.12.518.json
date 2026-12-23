@@ -1,0 +1,186 @@
+{
+  "tumbler": "1.12.518",
+  "title": "A Theory of How Columns in the Neocortex Enable Learning the Structure of the World",
+  "authors": ["Jeff Hawkins", "Subutai Ahmad", "Yuwei Cui"],
+  "year": 2017,
+  "venue": "Front. Neural Circuits 11:81",
+  "kind": "model",
+  "family": ["laminar-vision", "other"],
+  "tags": [
+    "htm",
+    "sensorimotor-inference",
+    "allocentric-location",
+    "cortical-columns",
+    "winner-take-all",
+    "object-recognition-by-touch",
+    "lateral-connections",
+    "capacity",
+    "noise-robustness",
+    "l4-l2-3-mapping"
+  ],
+  "summary": "The paper proposes a sensorimotor theory in which each cortical column learns complete three-dimensional objects by combining sensed features with a location signal over successive touches or glimpses. Each column has two layers: an input layer of sparse feature-at-location codes and an output layer holding one stable, sparse object representation, with long-range lateral connections linking columns. Simulations on libraries of up to 500 objects show one column converging in 11 sensations, fewer with several columns, a capacity of several hundred objects, and robustness to 20% sensory and 40% location noise. The authors map the circuit onto L4 and L2/3 and, more tentatively, L6a and L5. Several learning and connection parameters are not printed.",
+  "named_models": ["HTM sensorimotor inference network"],
+  "mechanisms": [
+    {
+      "name": "Input-layer predicted and active states",
+      "what_it_does": "A cell is predicted when a location-vector match reaches the basal threshold on a segment. In a winning mini-column, predicted cells become active first; if none is predicted, all cells in it become active.",
+      "page": 14
+    },
+    {
+      "name": "Output-layer feedforward overlap and selection",
+      "what_it_does": "An output cell's count of input synapses at or above the connection threshold must reach the proximal threshold. Candidates are then active if their count of active basal segments from the previous step reaches the s-th highest such count; if fewer than s cells have lateral support, all candidates with enough feedforward input become active.",
+      "page": 15
+    },
+    {
+      "name": "Winner-take-all inhibition among nearby cells",
+      "what_it_does": "Very fast inhibition lets a predicted cell that also matches the location suppress the other cells in its mini-column.",
+      "page": 12
+    },
+    {
+      "name": "Broad output-layer inhibition",
+      "what_it_does": "Inhibition within the output layer keeps its activity sparse. Inhibitory neurons are not modelled as cells.",
+      "page": 12
+    },
+    {
+      "name": "Long-range lateral connections in the output layer",
+      "what_it_does": "Output cells receive basal input from other output cells in the same and neighbouring columns, each basal segment drawing from one source column. In the Figure 4B experiment every column receives input from every other column.",
+      "page": 6
+    },
+    {
+      "name": "Apical feedback from output to input",
+      "what_it_does": "Output activity gives a slightly lower threshold for input cells that have apical support. The paper calls feedback optional, for robustness to noise and location ambiguity.",
+      "page": 15
+    },
+    {
+      "name": "Allocentric location signal",
+      "what_it_does": "A sparse location vector relative to the object, named as an input to the input layer. The paper does not derive it, and the simulations use random sparse location codes.",
+      "page": 2
+    },
+    {
+      "name": "Permanence learning laws",
+      "what_it_does": "Equations 6 to 8 raise the permanence of active synapses and lower that of inactive ones, for input-layer basal, output-layer feedforward and output-layer basal segments. The increment and decrement values are not printed.",
+      "page": 15
+    }
+  ],
+  "equations": {
+    "numbered_count": 8,
+    "state_variables": [
+      "a_ij^in (input-layer active state)",
+      "pi_ij^in (input-layer predicted state)",
+      "o_k^out (output-cell feedforward overlap)",
+      "W^out (output candidate set)",
+      "a_i^out (output-cell activity)",
+      "rho_i^out (count of active basal segments)",
+      "D (input basal, feedforward f_ijk and output basal permanences)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 22,
+    "not_printed": [
+      "connection threshold",
+      "feedforward threshold theta_c^out",
+      "permanence increments and decrements p+ and p- for the input, feedforward and output populations",
+      "apical threshold reduction value",
+      "value of s for the input layer (inferred from simulation text, not printed against the symbol)"
+    ],
+    "table_page": 15
+  },
+  "integration": {
+    "method": "discrete-time update indexed by t; no integration scheme is named",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "One-column convergence on the first library object", "figure": "Figure 3B", "shows": "The single column converges after 11 sensations.", "inputs_printed": true},
+    {"name": "Three-column convergence on the first library object", "figure": "Figure 3C", "shows": "The three-column network converges after 4 sensations.", "inputs_printed": true},
+    {"name": "Cube and wedge disambiguation", "figure": "Figure 2", "shows": "The first touch is ambiguous between two objects, the second narrows the output to the cube, and the third is resolved. The caption calls the cell counts unrealistically small.", "inputs_printed": false},
+    {"name": "Sensations to recognition against number of learned objects", "figure": "Figure 4A", "shows": "Mean sensations rise with the number of learned objects and fall with the number of unique features; recognition always eventually succeeds.", "inputs_printed": true},
+    {"name": "Sensations to recognition against number of columns", "figure": "Figure 4B", "shows": "For 100 learned objects, the mean number of sensations falls rapidly as columns are added and reaches one.", "inputs_printed": true},
+    {"name": "Recognition fraction against sensations, with and without an ideal observer", "figure": "Figure 4C", "shows": "The one-column network is close to an ideal observer with location; the ideal observer without location does worse.", "inputs_printed": true},
+    {"name": "Capacity against input mini-columns, output cells and number of columns", "figure": "Figures 5A to 5C", "shows": "Capacity rises with input mini-columns and with output cells; a single column recognizes perfectly up to 400 objects per the text, and adding columns has a marginal effect on capacity.", "inputs_printed": true},
+    {"name": "Noise robustness and convergence under location noise", "figure": "Figures 6A and 6B", "shows": "No loss of recognition accuracy up to 20% sensory and 40% location noise; convergence slows as location noise grows.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Simple and complex receptive fields in L4, L6a, L2/3 and L5", "source_cited": null},
+    {"finding": "Border-ownership cells", "source_cited": "Zhou et al., 2000"},
+    {"finding": "Eye-position and body-position modulation of sensory and parietal cells", "source_cited": null},
+    {"finding": "Motor enhancement of S1 corticothalamic responses, cited as support", "source_cited": "Lee et al. (2008)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The connection threshold, the feedforward threshold theta_c^out and every permanence increment and decrement are not printed on any page.",
+      "The apical threshold reduction is not quantified.",
+      "The location signal is not derived, and the simulations use random sparse location codes.",
+      "The capacity analysis, Supplementary Figure 9 and the video are not printed on any page.",
+      "Figures 3 to 6 are images, so their curves cannot be checked from the text."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The GPL v3 source release from Numenta, to confirm the unprinted parameters (the text does not say which it contains).",
+      "The Supplementary Material with the capacity analysis.",
+      "A mechanism for the allocentric location signal, which the paper proposes only as a grid-cell-like hypothesis."
+    ]
+  },
+  "builds_on": [
+    {"work": "Hawkins and Ahmad (2016)", "relation": "extends"},
+    {"work": "Hawkins and Ahmad (2016)", "relation": "uses"},
+    {"work": "Chklovskii et al. (2004)", "relation": "uses"},
+    {"work": "Raizada and Grossberg (2003)", "relation": "compares"},
+    {"work": "Douglas and Martin (1991)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "A single column learns complete three-dimensional objects by integrating touch or sight features with a location signal over time.", "page": 2},
+    {"claim": "A single column can recognize several hundred objects.", "page": 7},
+    {"claim": "Multiple columns reduce the number of sensations needed for recognition.", "page": 7},
+    {"claim": "Without the location signal, recognition takes many more sensations and some objects cannot be distinguished.", "page": 8},
+    {"claim": "Recognition is not impaired by up to 20% sensory and 40% location noise.", "page": 8},
+    {"claim": "The output layer performs the grouping function that explains border ownership.", "page": 10}
+  ],
+  "limits_stated": [
+    "The derivation of the location signal is not solved; the authors say they cannot yet propose a complete mechanism (p. 2).",
+    "The grid-cell-like computation of the location signal is a hypothesis with indirect evidence only (p. 12).",
+    "The mapping to L6a and L5 is described as unclear, because L5 can fire before L6 (p. 10).",
+    "The exact anatomical organization of columns is open, and the model uses discrete column boundaries (p. 11).",
+    "The spatial reach of output-layer lateral connections limits the size of patterns; hierarchy is needed for larger ones (pp. 12 to 13).",
+    "Simultaneous sensing of two objects by one region is not resolved (p. 13).",
+    "Inhibitory neurons are not modelled as cells, and their mapping is left to future work (p. 12).",
+    "The capacity analysis is in the Supplementary Material, which is not printed (p. 7)."
+  ],
+  "open_points": [
+    "The symbols theta_p^out and theta_b^out are not written next to the printed values 3 and 18.",
+    "No value of s is printed; s is used both for the input winner count and for the output minimum (40 printed).",
+    "Equation 5 prints the subscript of xi as t-1, while the text defines xi at t.",
+    "The tilde on A^out in equation 5 is not explained by the notation.",
+    "The p- decrement value for the input layer is not printed.",
+    "Figure 6A is stated as accuracy after 30 touches, while the convergence protocol uses 20 sensations; the text does not reconcile them.",
+    "The capacity claims (400 objects, several hundred) rest on figure data and on the Supplementary Material, which is not printed.",
+    "The recognition procedure uses an inhibitory process whose details are not given, and a random-initial-conditions tie-break.",
+    "The source code release under GPL v3 is noted in the Conflict of Interest statement but is not in the text."
+  ],
+  "lamina": [
+    "kernel: none of equations 1 to 8 is a shunting rate; they are binary threshold counts and selections.",
+    "pathway: equations 6 to 8 are permanence-update laws on potential synapses, but their increment and decrement values are not printed.",
+    "layer: maps the two-layer input and output circuit onto L4 and L2/3 (a primary instance) and, more tentatively, L6a and L5.",
+    "match: recognition uses a per-column overlap criterion (above 30 for the correct stored object, below 30 for every other); no ART search or reset is described.",
+    "learning: permanence learning in equations 6 to 8 (see pathway); the paper does not describe a supervised or ART-style learning trial.",
+    "laminart: the paper cites Raizada and Grossberg (2003) as consistent with its L4 to L2/3 proposal and with long-range lateral grouping in L2/3 (p. 11).",
+    "cartword, listparse, kg14, lightness, fillingin: none."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain: theta_p^out and theta_b^out symbols",
+      "Uncertain: winner count s",
+      "Uncertain: subscript of xi in equation 5",
+      "Uncertain: tilde on A^out in equation 5",
+      "Uncertain: p- decrement symbol and value",
+      "Uncertain: Figure 6A (30 touches) against the 20-sensation protocol",
+      "Uncertain: capacity claims",
+      "Uncertain: connection threshold and permanence values",
+      "Index quality: duplicated and spliced extraction text (figures are images, captions only)"
+    ]
+  },
+  "verdict_note": "Equations (1) to (8) are printed on pp. 14 and 15, but the permanence increments and decrements p+/p- for all three populations and the connection threshold and theta_c^out are printed on no page (note Parameters, all pages viewed), and every simulation involves learning, so each needs values chosen from outside the paper."
+}

@@ -1,0 +1,183 @@
+{
+  "tumbler": "1.12.307",
+  "title": "Depth perception from pairs of overlapping cues in pictorial displays",
+  "authors": [
+    "B. Dresp",
+    "S. Durand",
+    "S. Grossberg"
+  ],
+  "year": 2002,
+  "venue": "Spatial Vision, Vol. 15, No. 3, pp. 255-276",
+  "kind": "experimental-data",
+  "family": [
+    "boundary-surface-vision"
+  ],
+  "tags": [
+    "figural-contrast",
+    "bipole",
+    "facade",
+    "interposition",
+    "partial-occlusion",
+    "t-junction",
+    "x-junction",
+    "surface-filling-in",
+    "exposure-duration",
+    "near-far-depth",
+    "michelson-contrast",
+    "cue-combination"
+  ],
+  "summary": "Three psychophysical experiments test whether luminance contrast combines with pictorial depth cues (interposition, partial occlusion) and how T- and X-junction contour geometry changes that combination for brief 2D figure pairs. Contrast is the main factor in near-far judgments when no other cue is present. Interposition and partial occlusion matter at weaker contrasts and not at strong ones. A filled, opaque surface needs little contrast adjustment even at the shortest exposures, and outlined figures need more, more so at shorter exposures. The authors read the results as support for FACADE's bipole competition and say the view that contrast is an absolute depth cue cannot be fully supported. The paper contains no circuit model and no equations for FACADE.",
+  "named_models": [
+    "FACADE"
+  ],
+  "mechanisms": [
+    {
+      "name": "bipole grouping cells",
+      "what_it_does": "Activated by collinear or almost collinear signals on both sides of the cell body. At a T-junction they respond more to the top of the T than to the stem; at an X-junction the two orientations are balanced. Contrast raises the input to every bipole along a contour. No signs, kernels or equations are given.",
+      "page": "5"
+    },
+    {
+      "name": "BCS-FCS feedback loop",
+      "what_it_does": "FCS outputs feed back to select and strengthen boundaries consistent with filled-in surfaces. The paper predicts that the loop starts figure-ground separation no later than V2.",
+      "page": "3-4"
+    },
+    {
+      "name": "filling-in",
+      "what_it_does": "The FCS fills in surfaces within the boundaries defined by the BCS, with the illuminant discounted. The boundaries can capture surface properties at a depth.",
+      "page": "4"
+    },
+    {
+      "name": "contrast polarity pooling",
+      "what_it_does": "The BCS pools signals from opposite contrast polarities, so its boundaries can surround objects in front of textured backgrounds. The FCS is sensitive to contrast polarity.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 35,
+    "not_printed": [
+      "numerical integration method",
+      "integration step size",
+      "value of the adjustment step in Experiment 3 (printed only as small increments)",
+      "definition of the contrast measure behind the about 31% value"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "Figural contrast is the main factor in near-far judgments when no other cue is present; the pure contrast prediction holds most closely without interposition cues",
+      "source_cited": "this paper, Experiment 1; the earlier contrast-depth findings are Egusa 1983, Schwartz and Sperling 1983, O'Shea et al. 1994"
+    },
+    {
+      "finding": "Interposition has a significant effect at weaker contrasts and none at strong contrasts",
+      "source_cited": "this paper, Experiment 1 (F(3,9)=8.96)"
+    },
+    {
+      "finding": "Partial occlusion from a T-junction is significant at weaker contrasts and not at strong ones",
+      "source_cited": "this paper, Experiment 2 (F(1,3)=15.68)"
+    },
+    {
+      "finding": "A filled, opaque surface needs minimal contrast adjustment even at the shortest exposures; outlined figures need more, and shorter exposures need more contrast",
+      "source_cited": "this paper, Experiment 3"
+    },
+    {
+      "finding": "X-junction figures need more contrast than T-junction figures to look nearer, and the longer exposure needed for X-junctions is consistent with FACADE",
+      "source_cited": "this paper, Experiment 3 introduction (p. 15); no numbers given in the results"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper gives no circuit equations and no parameter values for FACADE.",
+      "The BCS and FCS are described in prose, and the bipole rule is a verbal condition only.",
+      "Figs 4, 6 and 8, which carry the response values, are images; their numbers are not in the text."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The FACADE equations and parameters from Grossberg 1994 and Grossberg 1997.",
+      "The figure values from pages 9, 14 and 18, to test a FACADE implementation against the data."
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1997",
+      "relation": "uses"
+    },
+    {
+      "work": "O'Shea et al. 1994",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1994",
+    "Grossberg 1997"
+  ],
+  "key_claims": [
+    {
+      "claim": "Figural contrast is the main factor in near-far judgments for brief 2D figure pairs when no other cue is present.",
+      "page": "8-10"
+    },
+    {
+      "claim": "Interposition and partial occlusion contribute to perceived depth only together with a cooperative contrast cue; on their own they are not strong enough to beat a strong conflicting contrast cue.",
+      "page": "19-20"
+    },
+    {
+      "claim": "Contrast also strengthens the bipole grouping that the geometry depends on, so contrast and geometry cooperate in the BCS; geometries that activate bipoles effectively compete better with conflicting contrast.",
+      "page": "19-20"
+    },
+    {
+      "claim": "The view that contrast is an absolute, self-sufficient depth cue cannot be fully supported, since contrast also controls geometrical grouping strength.",
+      "page": "19"
+    },
+    {
+      "claim": "Filled surfaces need minimal contrast adjustment at all exposure durations, while outlined figures need more, and shorter exposures need more contrast.",
+      "page": "17"
+    }
+  ],
+  "limits_stated": [
+    "Shape had no effect in Experiments 1 and 2; the authors attribute this possibly to the 32 ms exposure, though they consider masking unlikely (p. 20).",
+    "Whether shape changes that leave junction number, spacing and branch strength unchanged can affect depth percepts is left open (p. 20).",
+    "Shape can act indirectly by changing the number of junctions, their spacing and the strength of their branches (p. 20).",
+    "Two of the three Experiment 3 observers were psychophysically trained and familiar with the procedure.",
+    "The claim that contrast is an absolute depth cue cannot be fully supported (p. 19)."
+  ],
+  "open_points": [
+    "The Experiment 1 and 2 procedures give 32 ms flashes, while the Figure 2 and Figure 5 captions give 128 ms. The paper does not say which duration produced the data.",
+    "L_min and L_max in the Michelson equations are not defined beyond the worked example.",
+    "The about 31% contrast value for bright outlined stimuli (p. 20) is stated as a percentage, but the contrast measure is not defined.",
+    "Figs 4, 6 and 8 are images. The pure contrast curves are not tabulated, and Fig 8 values cannot be read from the text.",
+    "The third Experiment 3 condition (T-junctions with a uniformly luminant surface) is most likely the filled condition. That mapping is the note's reading, and the filled-condition results are reported on p. 17 without numbers.",
+    "The X-junction versus T-junction comparison in Experiment 3 is stated in the introduction and the Discussion without numbers.",
+    "The TAXAN screen used for observer CT has no printed refresh rate."
+  ],
+  "lamina": [
+    {
+      "area": "layer",
+      "how": "The BCS-FCS feedback and the filling-in stage are described in prose (pp. 3-4) with no assignment to layers 6, 4 or 2/3."
+    },
+    {
+      "area": "none",
+      "how": "No kernel, pathway term, cartword, listparse, kg14, laminart, lightness, fillingin, match or learning equation or parameter is given; the bipole rule is verbal only."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain"
+    ]
+  },
+  "verdict_note": "The only printed equations are the two signed Michelson contrast definitions of the stimuli (p. 8), not FACADE equations; FACADE is described in prose (p. 4) and its equations are sent to Grossberg 1994 and 1997, so the paper prints no model equations to build and the verdict is not-a-model."
+}

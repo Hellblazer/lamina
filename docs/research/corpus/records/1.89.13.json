@@ -1,0 +1,111 @@
+{
+  "tumbler": "1.89.13",
+  "title": "A Hybrid ART-GRNN Online Learning Neural Network With a ε-Insensitive Loss Function",
+  "authors": ["Keem Siah Yap", "Chee Peng Lim", "Izham Zainal Abidin"],
+  "year": 2008,
+  "venue": "IEEE Transactions on Neural Networks, vol. 19, no. 9, pp. 1641-1646",
+  "kind": "model",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": ["gart", "gaussian-art", "grnn", "epsilon-insensitive-loss", "online-learning", "category-proliferation", "vigilance", "bootstrap-evaluation"],
+  "summary": "The paper proposes GART, a sequential learner for classification, regression and time-series prediction. A modified Gaussian ART module (MGA) clusters the training samples one at a time into categories with a centre, a standard deviation and a count. A GRNN-style output then forms a ratio of category sums. Winners must pass vigilance tests on both the input and the label, and the loss is epsilon-insensitive. On nine benchmark problems with 50 runs each, GART matches or beats OSELM and several sequential RBF learners on most of them. The accuracy-to-network-size trade-off is shown through the epsilon parameter. The DNA result is weaker, and the authors attribute it to possible overtraining.",
+  "named_models": ["GART", "MGA (modified Gaussian ART)", "GRNN", "OSELM"],
+  "mechanisms": [
+    {"name": "Bayesian choice value", "what_it_does": "Gives each category a posterior P(j given A_k) from a count-based prior and an exponential kernel of the distance; the kernel's constant of proportionality is not printed.", "page": 2},
+    {"name": "Epsilon-insensitive loss", "what_it_does": "Sets lambda to zero when the distance is within epsilon_a and to the excess over epsilon_a otherwise.", "page": 2},
+    {"name": "Standardized L1 distance", "what_it_does": "Sums the absolute differences between input and category centre, each divided by the category standard deviation.", "page": 2},
+    {"name": "Dual-vigilance winner rule", "what_it_does": "Picks the category with the highest choice value among those whose input match reaches rho_a and whose label match reaches rho_b. No match tracking.", "page": 2},
+    {"name": "Category update", "what_it_does": "Updates the winner's count, centre and standard deviation with running-average rules.", "page": 2},
+    {"name": "Category creation", "what_it_does": "Creates a new category with count 1, the sample as centre and gamma_a as initial standard deviation when no category passes vigilance.", "page": 2},
+    {"name": "GRNN output", "what_it_does": "Forms the prediction as a ratio of sums over categories of (mu_j^b / sigma_j^b) and (1 / sigma_j^b), weighted by the category posteriors.", "page": 3}
+  ],
+  "equations": {
+    "numbered_count": 11,
+    "state_variables": ["mu_j^a", "sigma_j^a", "n_j^a", "mu_j^b", "sigma_j^b", "lambda", "delta_kj^a", "P(j given A_k)", "P(A_k given j)", "P(B_k given j)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": ["constant of proportionality in eq. (4)", "numerical integration method and step size", "test-set use in choosing rho_a, gamma_a and epsilon_a", "SinE sampling distribution of x beyond the range 0 to 10", "noise model for SinE", "protocol of the 60-attribute DNA experiment"],
+    "table_page": "3-4"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Experiment A, two intertwined spirals", "figure": "Fig. 2; Tables III and IV", "shows": "Classification accuracy and category count over rho_a, gamma_a and epsilon_a, with decision-region plots for GAM, GRNNFA, OSELM-RBF and GART. Averages of 50 runs; GART 96.16% with 2517.4 categories at rho_a 0.6, gamma_a 0.03, epsilon_a 0.", "inputs_printed": true},
+    {"name": "Experiment B, SinE regression", "figure": null, "shows": "Training and test RMSE (Table V). GART 0.0040 train, 0.0068 test; OSELM-RBF 0.1681 and 0.1695.", "inputs_printed": true},
+    {"name": "Experiment C, benchmark sets", "figure": null, "shows": "Regression RMSE on Auto-MPG, Abalone and California Housing (Table VII); classification accuracy on Image Segmentation, Satellite and DNA (Table VIII); Mackey-Glass RMSE (Table IX). GART is best on test in six of nine, not on Abalone or DNA.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Larger epsilon_a gives a smaller network and lower accuracy: 21.46% fewer categories for epsilon_a 0.3 at a 0.06% accuracy drop, and 50.57% fewer for epsilon_a 0.9 at a 1.17% drop.", "source_cited": "Trade-off in ART-based networks cited to Andonie and Sasu 2006 [23], Srinivasa 1997 [27], Marriott and Harrison 1995 [28]; other neural networks [4], [26] (p. 5)"},
+    {"finding": "Category proliferation in ART-type learners.", "source_cited": "Williamson 1996 [11], Carpenter et al 1991 [14], Carpenter et al 1992 [15], Moore 1988 [25], Gomez-Sanchez et al 2002 [29]"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The constant of proportionality in eq. (4) is not printed; it scales P(A_k|J) against rho_a in eq. (7) and could change the winner if it varies by category.",
+      "rho_b for regression conflicts between the prose (equal to rho_a) and Table I (0).",
+      "gamma_a for the spirals is 0.04 in Table II and 0.03 in Tables III and IV."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice for the eq. (4) constant, since the paper does not settle it.",
+      "A rule for setting rho_a, gamma_a and epsilon_a that does not use the test set; the paper does not say whether one was used.",
+      "The SinE input distribution and the Mackey-Glass generating equation, delay and sampling, neither of which the paper prints.",
+      "Williamson 1996 [11] for the modified GA model whose matching and learning GART adapts."
+    ]
+  },
+  "builds_on": [
+    {"work": "Williamson 1996", "relation": "extends"},
+    {"work": "Specht 1991", "relation": "uses"},
+    {"work": "Parzen 1962", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "uses"},
+    {"work": "Yap et al 2006", "relation": "extends"},
+    {"work": "Chu, Keerthi and Ong 2004", "relation": "cites-for-equations"},
+    {"work": "Xu and Zhang 2004", "relation": "cites-for-equations"},
+    {"work": "Williamson 1996", "relation": "corrects"},
+    {"work": "Lee et al 2004 (GRNNFA)", "relation": "compares"},
+    {"work": "Liang et al 2006 (OSELM)", "relation": "compares"},
+    {"work": "Huang et al 2004 (GAP-RBF)", "relation": "compares"},
+    {"work": "Huang et al 2005 (GGAP-RBF)", "relation": "compares"},
+    {"work": "Platt 1991 (RAN)", "relation": "compares"},
+    {"work": "Kadirkamanathan and Niranjan 1993 (RANEKF)", "relation": "compares"},
+    {"work": "Yingwei et al 1998 (MRAN)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "GART learns online from the first sample, in one pass with no repeated presentation of the data, and is fast and cheap.", "page": 2},
+    {"claim": "The quadratic loss can be influenced by outliers in noisy data, while the epsilon-insensitive loss gives no penalty to small noise values.", "page": 2},
+    {"claim": "GART achieves better results than OSELM and the sequential RBF learners on seven of nine experiments.", "page": null},
+    {"claim": "Epsilon_a gives an explicit trade-off between accuracy and network size.", "page": 5}
+  ],
+  "limits_stated": [
+    "The authors say GART might be overtrained on DNA, likely because the data have many input attributes and all of them are binary (p. 6).",
+    "The authors will investigate dynamic initialization of the standard deviation in MGA to improve robustness (Section IV, p. 6).",
+    "rho_a and gamma_a were chosen by trial and error for the minimum error, with epsilon_a set to 0 during that tuning (pp. 3-4)."
+  ],
+  "open_points": [
+    "rho_b for regression: Table I prints 0, the prose says rho_a. Both are on the page and the conflict is not resolved.",
+    "gamma_a for the spirals: Table II gives 0.04 with 1650.5 categories; Tables III and IV give 0.03 with 2517.4 at the same rho_a and accuracy. Table III at 0.04 gives 96.03 (2047.5), which matches neither.",
+    "Table II intervals for Cal and Sat are printed out of order (p. 3).",
+    "The 50.57% reduction at epsilon_a 0.9 in the text (p. 5); Table IV counts give 50.68%. Source of the difference not known.",
+    "Whether the test set was used in choosing rho_a, gamma_a and epsilon_a; not printed on any page.",
+    "The constant of proportionality in eq. (4); not printed on any page.",
+    "Noise model for the spirals (Gaussian spread, sd 0.025, stated) and for SinE (no noise term stated); SinE x distribution beyond 0 to 10 not stated.",
+    "Whether the 60-attribute DNA experiment uses the same protocol (50 runs, 1000 bootstrap resamples); not stated.",
+    "The seventh of the seven-of-nine claims (Spiral) rests on the text alone: GART is compared with OSELM-RBF (84.09%) and called similar to GRNNFA without a number.",
+    "Table VI prints the Abalone test count as 1,1177 (p. 5); 1,177 is not shown on the page.",
+    "Research-school classification as other-modelling is the note's judgement from the engineering affiliations, not a statement in the paper."
+  ],
+  "lamina": [
+    {"area": "match", "how": "The winner rule of eq. (7) is an ART choice-and-vigilance test with two vigilances, rho_a on the input and rho_b on the label, and no match tracking."},
+    {"area": "learning", "how": "Eqs. (8) and (9) give running-average count, centre and standard-deviation updates for the winner, and category creation on failed vigilance."},
+    {"area": "kernel", "how": "Eqs. (4) and (6) use an exponential kernel of a standardized L1 distance with an epsilon-insensitive loss. This is a Parzen-type density kernel, not the shunting rate or the signal functions."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. It records Audit A (five equation rows corrected, absence claims checked 10, overturned 0), Audit B (10 corrections), a Codex reconciliation and a second Codex pass, each with its changes applied.",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "Eq. (4)'s proportionality constant is printed on no page (pp. 2-3 read in full) and scales the eq. (7) match test in every experiment, so a rebuild must choose it from outside the paper; the equations and per-problem constants are printed (pp. 2-4)."
+}

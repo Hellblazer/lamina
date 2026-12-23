@@ -1,0 +1,103 @@
+{
+  "tumbler": "1.12.508",
+  "title": "Shrinking Bouma's window: How to model crowding in dense displays",
+  "authors": ["Bornet A", "Doerig A", "Herzog MH", "Francis G", "Van der Burg E"],
+  "year": 2021,
+  "venue": "PLoS Computational Biology 17(7): e1009187",
+  "kind": "model-application",
+  "verdict_note": "The note prints no model equations on pages 1 to 11 (Equations section), and the supporting appendices S1 to S7 that hold the model specifications are separate files not in this PDF (page 11 list), so every equation needed to build the seven models lies outside this paper: the verdict is no, not partly, and not not-a-model because the paper is about models whose equations it sends the reader elsewhere for.",
+  "family": ["laminar-vision", "boundary-surface-vision", "deep-learning-or-transformer"],
+  "tags": ["crowding", "bouma-window", "bouma-law", "genetic-algorithm", "laminart", "popart", "popcode", "capsule-network", "grouping-vs-pooling", "dense-displays", "nearest-neighbour-interaction"],
+  "summary": "The paper runs the genetic-algorithm paradigm of Van der Burg, Olivers and Cass (2017) with computational models in place of human observers. Seven models in two families are compared. The feedforward pooling models (a linear Bouma model, a Popcode model, a texture model and a CNN classifier) fail to reproduce the human results. The grouping models (a Laminart segmentation model, a capsule network and the combined Popart model) reproduce them qualitatively. The authors conclude that a grouping and segmentation stage, not a fixed Bouma-window pooling range, determines which flankers interfere with a target. Pooling models tuned to shrink their range in dense displays lose Bouma's law in sparse displays, while the grouping models keep both.",
+  "named_models": ["Bouma model", "Popcode model", "Texture model", "CNN classifier", "Laminart model", "Capsule network", "Popart model"],
+  "mechanisms": [
+    {"name": "Linear pooling interference (Bouma model)", "what_it_does": "Pools flanker information linearly with weights fitted to Bouma's law in sparse displays; specification in S1, not in the text.", "page": 8},
+    {"name": "Population-coding pooling (Popcode)", "what_it_does": "Feedforward feature integration by population coding (Van den Berg et al. 2010); parameters in S2.", "page": 8},
+    {"name": "Summary-statistic pooling (texture model)", "what_it_does": "High-dimensional pooling of low-level summary statistics (Balas et al. 2009); feedforward, S3.", "page": 8},
+    {"name": "Nested convolution and pooling (CNN classifier)", "what_it_does": "Deep feedforward convolutional network (AlexNet named in the Discussion); weights not printed, S4.", "page": 8},
+    {"name": "Illusory-contour segmentation (Laminart)", "what_it_does": "Illusory contours form between well-aligned edges, parsing elements into different network layers; interference stage then as in the Bouma model; fitted to human sparse data (S5).", "page": 9},
+    {"name": "Recurrent routing by agreement (capsule network)", "what_it_does": "Grouping set by recurrently maximising agreement between neuron interpretations; in GA runs the interaction radius shrank to nearest-neighbour distance.", "page": 9},
+    {"name": "Grouping followed by pooling (Popart)", "what_it_does": "Laminart grouping stage feeding a Popcode interference stage (S7).", "page": 9},
+    {"name": "Interaction range set to nearest neighbour", "what_it_does": "The pooling-range parameter of pooling models is modified so interactions shrink to the nearest-neighbour distance (S9 for the control runs).", "page": 9},
+    {"name": "Genetic algorithm selection, crossover and mutation", "what_it_does": "Discrete-generation GA: 20 random displays, 4 parents, 12 children per model, 50 percent crossover, 4 percent mutation per node, 6 generations.", "page": 5}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": null},
+  "parameters": {
+    "printed_count": 19,
+    "not_printed": ["pooling weights of the Bouma model", "population-coding parameters (Popcode)", "texture statistics", "CNN weights", "Laminart interference constants", "capsule network training settings", "Popart combination", "target orientation amplitudes adjusted for capped models", "fitted value of each pooling model's range parameter"],
+    "table_page": "5-6"
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": false},
+  "simulations": [
+    {"name": "Sparse display measure", "figure": "Figure 3, column 1 (page 7)", "shows": "Model accuracy against flanker distance for the four-flanker configuration, with the human curve; Bouma's law is the shape to match.", "inputs_printed": null},
+    {"name": "Proportion measure", "figure": "Figure 3, column 2 (page 7)", "shows": "Accuracy in random dense displays as the proportion of vertical flankers varies from 0.0 to 1.0.", "inputs_printed": true},
+    {"name": "Performance measure", "figure": "Figure 3, column 3 (page 7)", "shows": "Whether model accuracy rose by at least 10 points over six GA generations (green frame).", "inputs_printed": true},
+    {"name": "Selection measure", "figure": "Figure 3, column 4 (page 7); human map in Figure 2C (page 4)", "shows": "Map of vertical versus horizontal flanker proportions selected in generation 6 against random selection, two-tailed t-tests uncorrected.", "inputs_printed": true},
+    {"name": "Control simulations", "figure": "S9 (text on page 9)", "shows": "Pooling models tuned on the selection measure, run on sparse displays; the text says Bouma's law is lost.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Human GA performance over generations and the human selection map in dense displays", "source_cited": "Van der Burg, Olivers and Cass (2017), Figure 2B and 2C"},
+    {"finding": "Bouma's law in sparse displays: crowding by the four nearest flankers", "source_cited": "Van der Burg et al. (2017), Figure 2A"},
+    {"finding": "Human accuracy as a function of the proportion of vertical flankers in random dense displays", "source_cited": "The authors' own human experiment, reported in S8 (not in the text)"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": ["No signs, kernels, connection weights or layer sizes are printed for any model on any page checked.", "The Laminart, Popcode and Popart constants sit in appendices S2, S5 and S7, which are not in the text layer.", "No integration method or step is printed for the Laminart or Popart stages; the simulation is a discrete-generation GA."],
+    "what_a_port_needs_from_elsewhere": ["Supporting appendices S1 to S11 of Bornet et al. (2021), checked separately", "Francis, Manassi and Herzog (2017) for the Laminart circuit", "Van der Burg, Olivers and Cass (2017) for the human GA data and protocol"]
+  },
+  "builds_on": [
+    {"work": "Van der Burg, Olivers and Cass (2017)", "relation": "uses"},
+    {"work": "Holland (1992)", "relation": "uses"},
+    {"work": "Van den Berg, Roerdink and Cornelissen (2010)", "relation": "uses"},
+    {"work": "Balas, Nakano and Rosenholtz (2009)", "relation": "uses"},
+    {"work": "Krizhevsky, Sutskever and Hinton (2012)", "relation": "uses"},
+    {"work": "Francis, Manassi and Herzog (2017)", "relation": "uses"},
+    {"work": "Doerig et al. (2020)", "relation": "uses"},
+    {"work": "Sabour, Frosst and Hinton (2017)", "relation": "uses"},
+    {"work": "Doerig, Bornet, Rosenholtz, Francis, Clarke and Herzog (2019)", "relation": "compares"},
+    {"work": "Doerig, Bornet, Choung and Herzog (2020)", "relation": "compares"},
+    {"work": "Reynolds and Heeger (2009)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Francis, Manassi and Herzog (2017) for the Laminart model", "Van den Berg, Roerdink and Cornelissen (2010) for the Popcode model", "Balas, Nakano and Rosenholtz (2009) for the texture model", "Krizhevsky, Sutskever and Hinton (2012) for the CNN", "Doerig et al. (2020) and Sabour, Frosst and Hinton (2017) for the capsule network", "Van der Burg, Olivers and Cass (2017) for the GA data"],
+  "key_claims": [
+    {"claim": "The four feedforward pooling models (Bouma, Popcode, Texture, CNN classifier) do not reproduce the human GA results.", "page": 8},
+    {"claim": "The grouping models (Laminart, Capsule network, Popart) qualitatively reproduce the GA results, with the interaction radius shrinking to the nearest-neighbour distance.", "page": 9},
+    {"claim": "The Popart model reproduces human behaviour on all four measures.", "page": 9},
+    {"claim": "Tuning pooling models to shrink their range in dense displays removes Bouma's law in sparse displays, while the grouping models keep a Bouma-sized range.", "page": 9},
+    {"claim": "Grouping and segmentation, not Bouma's window, determine which elements interfere.", "page": 10}
+  ],
+  "limits_stated": [
+    "The results show that grouping and segmentation explain crowding best overall, not that they are the only way to shrink Bouma's window in dense displays.",
+    "The authors could not test every model; more GA generations might find good pooling configurations, though they argue that is unlikely.",
+    "Statistical tests were not corrected for multiple comparisons, which the authors say favours finding evidence for Bouma's law.",
+    "The Laminart mechanism works for this grid stimulus, where elements are aligned or not, but the authors expect it to break down for naturalistic stimuli with excess illusory contours.",
+    "How grouping is implemented in humans is stated as an open question.",
+    "The capsule network is hard to train properly.",
+    "The Laminart interference was fitted to human sparse data; the text does not say the Popart combination was fitted separately."
+  ],
+  "open_points": [
+    "Sign, kernel and connection structure of each model, and the values of their constants; these are in appendices not in the extracted text.",
+    "Whether and to what values the Laminart interference parameters were fitted, and what tuned means for each pooling model.",
+    "Numerical method and time step for the Laminart and Popart models; the simulation is a discrete-generation GA.",
+    "Which capped models had their target orientation amplitudes adjusted, and by how much (page 6).",
+    "No numeric threshold is given for Bouma-like performance in the sparse measure; the text points to S10.",
+    "School classification: the text does not use the word Grossberg; the note records other-modelling, and a reader who knows the Laminart lineage may place it under grossberg-school."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Not bearing: the paper prints no shunting rate or signal function."},
+    {"area": "pathway", "how": "Weak: the Laminart interference stage is a pooling term fitted to human sparse data (S5); no term form is printed."},
+    {"area": "layer", "how": "Weak: the Laminart model segments by illusory contours between aligned edges across network layers; no layer assignment for layers 6, 4 or 2/3 is given."},
+    {"area": "laminart", "how": "Direct: the Laminart segmentation model is one of the three grouping models that reproduce the human GA results (pages 8 to 9); the text gives no equations."},
+    {"area": "lightness", "how": "None stated."},
+    {"area": "fillingin", "how": "None stated."},
+    {"area": "match", "how": "None stated."},
+    {"area": "learning", "how": "None stated; the GA is a selection procedure, not a learning law."},
+    {"area": "cartword", "how": "None stated."},
+    {"area": "listparse", "how": "None stated."},
+    {"area": "kg14", "how": "None stated."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict recorded. Audit A and Audit B corrections were applied; the Codex reconciliation checked 23 rows (19 agree, 3 disagree and corrected, 1 cannot tell); pages 7 to 11 were not reopened in the Codex pass.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality (bibliography pages 12 to 14 rely on the text layer only)", "Port assessment (appendix contents unverified)"]
+  }
+}

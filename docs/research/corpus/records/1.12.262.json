@@ -1,0 +1,153 @@
+{
+  "tumbler": "1.12.262",
+  "title": "A model of STDP based on spatially and temporally local information: Derivation and combination with gated decay",
+  "authors": ["A. Gorchetchnikov", "M. Versace", "M. E. Hasselmo"],
+  "year": 2005,
+  "venue": "Neural Networks 18, 458-466",
+  "kind": "model",
+  "family": ["learning-laws", "spiking-and-oscillation"],
+  "tags": [
+    "stdp",
+    "stdp-learning-window",
+    "alpha-conductance",
+    "piecewise-linear-postsynaptic",
+    "soft-bounds",
+    "gated-decay",
+    "instar-outstar",
+    "dual-or-gating",
+    "dual-and-gating",
+    "presynaptic-gating",
+    "postsynaptic-gating",
+    "burst-potentiation"
+  ],
+  "summary": "The paper derives a spike-timing-dependent plasticity rule that uses only information available at the synapse when the change occurs, then adds weight bounds and gated decay forms taken from rate-based learning rules. Integrating the rule over a learning window gives an analytic STDP window with potentiation and depression parts, which the paper states is the equivalent of the Gerstner et al. (1999) rule. Simulations of a three-cell network show that the gating functions change how well learned weights separate, with dual AND gating giving the best A to B and B to A separation. Postsynaptic gating makes the STDP curve favour depression. The paper reports no new experimental data, and no parameter values are taken from data.",
+  "named_models": [
+    "Gerstner et al. (1999) STDP rule (used as comparison)",
+    "Oja rule",
+    "instar and outstar gated decay",
+    "dual OR gating",
+    "dual AND gating"
+  ],
+  "mechanisms": [
+    {"name": "STDP learning window", "what_it_does": "Gives the weight change as a function of the timing difference between presynaptic and postsynaptic signals (eq. 3).", "page": 2},
+    {"name": "Alpha-type synaptic conductance", "what_it_does": "Sets the presynaptic signal X_pre = g_s, a conductance with an alpha time course triggered by the presynaptic spike (eq. 4).", "page": 2},
+    {"name": "Piecewise linear postsynaptic potential", "what_it_does": "Approximates the postsynaptic action potential X_post with depolarization and hyperpolarization segments (eq. 5), later revised to a four-branch form with a threshold and a delayed transition (eq. 14).", "page": 3},
+    {"name": "Hebb rule with substituted terms", "what_it_does": "Integrates dw/dt = lambda X_pre X_post over one learning window to give the analytic weight change (eqs. 6 to 9). The printed eq. 6 has no lambda and no gbar_s.", "page": 3},
+    {"name": "Hard and soft weight bounds", "what_it_does": "Keep weights in an interval; soft bounds (eq. 10) give a bimodal distribution, one-sided bounds a unimodal one.", "page": 4},
+    {"name": "Instar and outstar gated decay", "what_it_does": "Adds a decay term f(X_pre, X_post) w to the learning rule (eq. 11); Table 1 lists the outstar, instar and Oja forms.", "page": 4},
+    {"name": "Oja rule", "what_it_does": "Listed in Table 1 as one of the common gated decay forms.", "page": 4},
+    {"name": "Baseline weight w0 and weight limit", "what_it_does": "Sets the limit of the weight to X_pre X_post (w-hat minus w-check) plus w0 at zero coincidence (eqs. 17 to 21).", "page": 6},
+    {"name": "Extended STDP window with burst-dependent potentiation", "what_it_does": "Adds a transition term and a potentiation term to the window (eqs. 14 to 16), so that a burst lengthens the potentiation component.", "page": 5},
+    {"name": "Presynaptic, postsynaptic, dual OR and dual AND gating", "what_it_does": "Multiply the learning term by f_G (eq. 22) with the forms in eqs. 23 to 27 (no gating, dual OR, presynaptic, postsynaptic, dual AND).", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 27,
+    "state_variables": ["w", "X_pre", "X_post", "g_s", "V_soma", "t"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 30,
+    "not_printed": [
+      "gbar_s (eq. 4)",
+      "V_theta (eq. 14)",
+      "A+, A-, tau+, tau-, s* (eq. 3)",
+      "T (learning interval, eq. 2)",
+      "w_MIN and w_MAX (eq. 10, illustrative only)",
+      "tau for Sections 7 and 8",
+      "A and C for Section 7",
+      "t* for Sections 7 and 8",
+      "integration constant X (eq. 7)",
+      "eq. 23 constant for Section 8"
+    ],
+    "table_page": "6-8"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {"name": "Analytic example 1: STDP window from the simplified rule", "figure": "Figs. 2 and 3, PDF p. 3", "shows": "Potentiation and depression components of the analytic window for normalized parameters, with the three timing cases and the no-learning intervals.", "inputs_printed": true},
+    {"name": "Analytic example 2: extended window", "figure": "Fig. 5, PDF p. 6", "shows": "Total weight change against timing, peaking near 2.0 and troughing near -1.9, with the burst-lengthened potentiation component.", "inputs_printed": true},
+    {"name": "Simulation 1: three-cell weight test", "figure": "Fig. 6, PDF p. 6; Tables 2 to 7, PDF pp. 7-8", "shows": "Asymptotic weights of each cell pair under no, dual OR, presynaptic, postsynaptic and dual AND gating; the gates separate learned weights differently.", "inputs_printed": true},
+    {"name": "Simulation 2: STDP curve by gating function", "figure": "Fig. 7, PDF p. 8", "shows": "Weight change against timing from -30 to 30 ms for the five gating functions; postsynaptic gating favours depression.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "STDP: potentiation when the presynaptic spike precedes the postsynaptic one, depression when it follows", "source_cited": "Bi and Poo (2001); Levy and Steward (1983); Markram et al. (1997)"},
+    {"finding": "A burst gives potentiation where a single spike gives depression or no change", "source_cited": "Dan and Poo (2004), review of the burst effect"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "gbar_s (eq. 4) is not given",
+      "threshold V_theta (eq. 14) is not given",
+      "tau is given only for Figs. 3 and 5, not for Section 8",
+      "the neuron model that produces the Section 8 spikes is not specified",
+      "integration method and step size are not printed on any page",
+      "the constant X in eq. 7 has no value (it cancels in eqs. 8 and 9)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a spike model for Section 8 (only Hodgkin and Huxley (1952) is cited, for spike dynamics)",
+      "values for gbar_s, V_theta and tau for Section 8",
+      "an integration method and step size"
+    ]
+  },
+  "builds_on": [
+    {"work": "Hebb (1949)", "relation": "uses"},
+    {"work": "Gerstner et al. (1999)", "relation": "uses"},
+    {"work": "Levy and Steward (1983)", "relation": "uses"},
+    {"work": "Holmes and Levy (1990)", "relation": "uses"},
+    {"work": "Gorchetchnikov and Hasselmo (2005)", "relation": "uses"},
+    {"work": "Grossberg (1974, 1976a, 1976b)", "relation": "uses"},
+    {"work": "Oja (1982)", "relation": "uses"},
+    {"work": "Abbott and Nelson (2000)", "relation": "cites-for-parameters"},
+    {"work": "Kepecs et al. (2002)", "relation": "cites-for-parameters"},
+    {"work": "Song, Miller and Abbott (2000)", "relation": "cites-for-parameters"},
+    {"work": "Yang, Tang and Zucker (1999)", "relation": "cites-for-equations"},
+    {"work": "Dan and Poo (2004)", "relation": "cites-for-equations"},
+    {"work": "Grossberg, Hwang and Mingolla (2002)", "relation": "cites-for-equations"},
+    {"work": "Porr et al. (2004)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The rule uses only information available at the synapse when the change occurs, and it follows from neurophysiological and psychological research starting with Hebb's postulate.", "page": 1},
+    {"claim": "Integration over a learning period reduces the rule to the equivalent of the Gerstner et al. (1999) rule.", "page": 9},
+    {"claim": "Presynaptic gating separates learned weights better than dual OR gating, and dual AND gating gives the best A to B and B to A separation.", "page": 7},
+    {"claim": "Postsynaptic gating produces asymmetry in the STDP curve, with depression favoured over potentiation.", "page": 8},
+    {"claim": "The two slopes A and C can be calculated from measured durations of the two processes and are more intuitive for experimenters.", "page": 9}
+  ],
+  "limits_stated": [
+    "Gating removes the closed form, so the STDP curves for the gated rules are found by simulation only (p. 8).",
+    "Without gating, the deviation of weights from w0 is too small to be useful, although its sign is correct (p. 7).",
+    "Postsynaptic and dual AND gating have two left zero-crossings, which can account for weights from a cell to itself settling above w0 (p. 9).",
+    "Postsynaptic gating prefers depression; the authors attribute this to enhanced depression while the postsynaptic signal is present (p. 8).",
+    "The relative size of potentiation and depression depends on the parameters; the simulations use w0 minus w-check equal to w-hat minus w0 (p. 9).",
+    "The spike model for the spiking cells of Section 8 is not specified."
+  ],
+  "open_points": [
+    "Eq. (22) takes f_G of the product X_pre X_post, while eqs. (24) to (27) take f_G of X_pre and X_post separately; the simulated gates are the separate-argument forms.",
+    "The text does not say whether Section 8 uses eq. (5) or eq. (14) for X_post; A = -0.175 implies eq. (14).",
+    "The Section 8 time constant tau, the threshold V_theta and the spike model are not given.",
+    "The gated equivalence to the Gerstner et al. (1999) rule is not shown; the analysis (eq. 9) covers only the ungated simplified rule.",
+    "The claim that A and C can be measured as durations has no measured values behind it.",
+    "The integration method and step size are not printed on any page."
+  ],
+  "lamina": [
+    "kernel: none; the paper's rule is not a shunting rate or signal function.",
+    "pathway: a single-synapse learning term with gated decay (eqs. 11, 22) and the piecewise linear X_post (eq. 14); the gating forms f_G (eqs. 23 to 27) bear on how pathway terms could be gated.",
+    "layer: none.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: none.",
+    "learning: the STDP learning law and the instar and outstar gated decay forms (eqs. 1, 3, 11; Table 1); the paper's gating is the closest bearing on the learning laws."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. Equation reconciliation: 27 of 27 rows matched, none changed. Codex second pass: one disagree row, note-wrong, corrected. Note errors confirmed by the second pass: 3.",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment (gaps)", "Parameters (provenance and fitting)", "Index quality (duplicated extraction text)"]
+  },
+  "verdict_note": "Kind stays model: the paper derives its own STDP rule and prints 27 numbered equations; the verdict stays partly because Fig. 3 (p. 3) is drawn with normalized parameters while printed eq. (6) drops lambda and gbar_s with no stated normalization, and Section 7 and Section 8 need gbar_s, tau and V_theta (eqs. 4, 14) that are not printed."
+}

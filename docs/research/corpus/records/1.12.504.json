@@ -1,0 +1,215 @@
+{
+ "tumbler": "1.12.504",
+ "title": "Canonical microcircuits for predictive coding",
+ "authors": [
+  "Andre M. Bastos",
+  "W. Martin Usrey",
+  "Rick A. Adams",
+  "George R. Mangun",
+  "Pascal Fries",
+  "Karl J. Friston"
+ ],
+ "year": 2012,
+ "venue": null,
+ "kind": "review",
+ "family": [
+  "laminar-vision",
+  "neuroscience-data",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "canonical-microcircuit",
+  "predictive-coding",
+  "generalised-predictive-coding",
+  "free-energy",
+  "layer-1-feedback",
+  "precision",
+  "gamma-beta-asymmetry",
+  "feedback-inhibition",
+  "dynamic-causal-modelling"
+ ],
+ "summary": "A review by Bastos, Usrey, Adams, Mangun, Fries and Friston. It takes the Douglas and Martin canonical cortical microcircuit and asks whether its laminar connectivity is what generalised predictive coding requires. It surveys interlaminar, inhibitory and feedback connections, including layer 1 and transthalamic routes, then maps the four lines of generalised predictive coding onto laminar populations and compares the mapping with the Haeusler and Maass (2007) circuit. It reports a claimed correspondence with two connections missing, and derives a prediction that superficial cells carry more gamma and deep cells more beta. No new experiment or simulation is reported.",
+ "named_models": [
+  "canonical cortical microcircuit (Douglas and Martin)",
+  "generalised predictive coding",
+  "Haeusler and Maass (2007) microcircuit"
+ ],
+ "mechanisms": [
+  {
+   "name": "canonical microcircuit",
+   "what_it_does": "Superficial pyramidal cells (layers 2 and 3), deep pyramidal cells (layers 5 and 6) and a common smooth inhibitory population, all receiving thalamic input; the interconnections amplify transient thalamic input into sustained activity.",
+   "page": 4
+  },
+  {
+   "name": "layer 1 feedback inhibition",
+   "what_it_does": "Nearly all layer 1 interneurons are inhibitory and inhibit layer 2/3 apical dendrites; the bottom of layer 1 and top of layer 2/3 is an inhibitory hotspot.",
+   "page": "12-13"
+  },
+  {
+   "name": "generalised predictive coding message passing",
+   "what_it_does": "Prediction errors pass up the hierarchy and predictions pass down; top-down predictions are nonlinear and feedforward is linear, with feedback inhibitory because predictions are subtracted.",
+   "page": "23-24"
+  },
+  {
+   "name": "laminar assignment of predictive coding terms",
+   "what_it_does": "Superficial pyramidal cells carry prediction errors on causes; deep pyramidal cells carry expectations on causes and states; granular spiny stellate cells receive feedforward prediction errors; supragranular interneurons carry expectations that reach deep cells through a nonlinear transformation. The paper says the supragranular-to-deep mapping is not one-to-one.",
+   "page": "26-28"
+  },
+  {
+   "name": "precision as gain control",
+   "what_it_does": "Precision of feedforward errors is placed on superficial pyramidal cells as a gain control on their postsynaptic sensitivity, discussed in terms of attentional modulation.",
+   "page": 28
+  },
+  {
+   "name": "spectral asymmetry",
+   "what_it_does": "Equation 2 gives the Fourier relation between superficial prediction errors and deep expectations, so high frequencies in superficial errors are attenuated on the way to deep expectations.",
+   "page": "29-31"
+  },
+  {
+   "name": "transthalamic routes",
+   "what_it_does": "Posterior medial thalamus, the thalamic reticular nucleus and higher-order nuclei may carry paths between areas; whether they separate feedforward from feedback is left open.",
+   "page": "14-15"
+  }
+ ],
+ "equations": {
+  "numbered_count": 2,
+  "state_variables": [
+   "mu_v (expectations on causes)",
+   "mu_x (expectations on states)",
+   "xi_v, xi_x (precision-weighted prediction errors)"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 17,
+  "not_printed": [
+   "forms of the nonlinear prediction functions g and f",
+   "value or form of precision Pi",
+   "construction of the derivative operator D and number of generalised-coordinate orders",
+   "weights of the two connections missing from Haeusler and Maass (2007)",
+   "time constants",
+   "time step",
+   "numerical integration method"
+  ],
+  "table_page": 27
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Mismatch negativity, repetition suppression and fMRI suppression for predictable stimuli, offered as evidence that the effective feedback is inhibitory",
+   "source_cited": "Garrido et al. 2007, 2009; Todorovic et al. 2011; Desimone 1996; Meyer and Olson 2011; Murray et al. 2002 (pp. 10-11)"
+  },
+  {
+   "finding": "Deep layer 6 drive suppresses LGN responses by 76 percent and V1 responses by about 80 to 84 percent, read as deep feedback inhibition",
+   "source_cited": "Olsen et al. 2012 (p. 11)"
+  },
+  {
+   "finding": "Cooling of V5/MT and V2 reverses the sign of V1 modulation between classical and surround-spanning stimuli",
+   "source_cited": "Hupe et al. 1998; Bullier et al. 1996 (p. 11)"
+  },
+  {
+   "finding": "Layer-specific frequency content: gamma in superficial layers with beta in deep layers, and 50 percent of L2/3 cells gamma-active against under 20 percent in L4C and infragranular layers",
+   "source_cited": "Roopun et al. 2006, 2008; Maier et al. 2010; Buffalo et al. 2011; Livingstone 1996 (pp. 15-16)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "the forms of g and f are not printed on any page",
+   "precision Pi has no printed value or form",
+   "the derivative operator D is not constructed and the generalised-coordinate orders are not stated",
+   "the weights of the two connections the scheme requires are absent from the connectivity data",
+   "no time constants, time step or integration method is printed",
+   "no stimulus or output protocol, since no simulation is reported"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "the forms of g and f and the precision model from Friston (2008, 2010)",
+   "connection strengths and probabilities for the circuit from Thomson et al. (2002) and Haeusler and Maass (2007)",
+   "a population mapping of the Figure 2 populations onto the Figure 5 populations, which the text uses but does not tabulate"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Friston (2008)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Friston (2010)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Thomson et al. (2002)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Haeusler and Maass (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Douglas and Martin (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Mumford (1992)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Friston (2008)",
+  "Friston (2010)",
+  "Thomson et al. (2002) for parameter values"
+ ],
+ "key_claims": [
+  {
+   "claim": "The connectivity of the canonical microcircuit corresponds to the constraints of generalised predictive coding, with two connections missing; the authors call this a remarkable correspondence.",
+   "page": 1
+  },
+  {
+   "claim": "Feedback connections can drive as well as modulate their targets; predictive coding needs feedback that is both driving and context sensitive.",
+   "page": 9
+  },
+  {
+   "claim": "Feedback is inhibitory because top-down predictions are subtracted, and feedback is nonlinear or neuromodulatory while feedforward is linear.",
+   "page": 24
+  },
+  {
+   "claim": "Superficial cells are gamma-weighted and deep cells beta-weighted, because prediction errors carry higher frequencies than predictions.",
+   "page": "29-31"
+  }
+ ],
+ "limits_stated": [
+  "The predicted asymmetry applies to all frequencies, and predictive coding names no characteristic gamma or beta band (p. 30).",
+  "The mapping has many variations; feedback may arise directly from supragranular cells (Markov et al. 2011) (p. 32).",
+  "The splitting of extrinsic streams is predicted only under intrinsic-connectivity constraints (p. 32).",
+  "The evidence for inhibitory feedback has to be weighed carefully (p. 14), and the inhibitory effects of feedback may depend on natural stimuli (p. 11).",
+  "Whether transthalamic paths separate feedforward from feedback is open (p. 15); the integration question is out of scope (p. 16).",
+  "The correspondence is derived, not tested in the paper (summary and Claims)."
+ ],
+ "open_points": [
+  "The venue, journal, volume and pages are not stated in the extracted text; the file is an NIH author manuscript (PMC3777738, from the file name).",
+  "The catalog year 2012 is not printed on the first pages of the extracted text.",
+  "Forms of g, f and Pi, the time step and the integration method are not found in the extracted text.",
+  "Figure 5 connection values are read from a low-resolution bitmap and are approximate; they should be checked against the source figure before quoting.",
+  "Figure 6 peak frequencies (about 20 and 62 Hz) are read from an illustration; the text does not state them.",
+  "The extraction has no heading Discussion; the testability sentence sits under Conclusion, pp. 32-33.",
+  "Reference-list pages 34-47 and Figures 3, 4 and 6 were checked on the text layer in some passes; a person should confirm them on the page."
+ ],
+ "lamina": [
+  "layer: the paper maps superficial, deep and granular populations and their connections (Figure 5, pp. 26-28) and gives layer 1 feedback routes (pp. 12-13); it prints no layer equations.",
+  "pathway: the laminar assignment of prediction errors and expectations (pp. 26-28) and the sign structure of feedforward linear and feedback inhibitory terms (p. 24) bear on the pathway terms, but the paper gives no functional form for them."
+ ],
+ "note_quality": {
+  "verification_verdict": "No verdict word is recorded. The second Codex reconciliation records material corrections 0 and note errors confirmed 2.",
+  "sections_flagged_uncertain": [
+   "Parameters",
+   "Uncertain",
+   "Page views"
+  ]
+ },
+ "verdict_note": "The generalised predictive coding equations (1) and (2) are printed on pp. 23 and 29, but the forms of g and f, the value or form of precision Pi and the construction of the derivative operator D are not printed on any page, and the paper reports no simulation, so the port is partly rather than yes or no."
+}

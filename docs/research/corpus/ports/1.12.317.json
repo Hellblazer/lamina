@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.317",
+  "headline": "Experiment 1 trains LAPART-2 on three overlapping two-class problems and reports test accuracy and template count against the A vigilance rho, with Table 1 giving the rho = 0.1 results.",
+  "headline_page": "Figures 2 to 4 at PDF pages 19 to 21; Table 1 at PDF page 22",
+  "one_line": "LAPART-2, a two-network ART-1 model that learns class-to-class inference, reaches 65-81% test accuracy on three overlapping two-class problems, against Bayesian 73-84%.",
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_total": 7,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 3,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "beta, the choice parameter in the ART-1 choice rule (eq 3); the text never defines it and no value is printed",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stacknet threshold delta used in the simulations (only symbolic in the text, with delta = 1 in one example)",
+      "class": "constant",
+      "page": "8 to 9",
+      "status": "named_source_not_held",
+      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Stacknet minimum and maximum input values used in the simulations (only the stack lengths 1024 and 2 are printed)",
+      "class": "constant",
+      "page": "18",
+      "status": "named_source_not_held",
+      "source": "Healy and Caudell 1993 (Stacknet, cited in text; not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Maximum strength of the learned F2A-to-F2B connection (the text says it rises to its maximum; no value is given)",
+      "class": "constant",
+      "page": "12",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial numerical strength of the F2A-to-F2B connections (described only as too weak to carry a signal)",
+      "class": "initial-condition",
+      "page": "11",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "LAPART-2 step sequence after a lateral reset (described in prose only, not as a procedure or equations)",
+      "class": "numerical-procedure",
+      "page": "13 to 14",
+      "status": "named_source_not_held",
+      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Tie-break rule for choosing among several uncommitted F2A nodes (none given)",
+      "class": "function-or-kernel",
+      "page": "14",
+      "status": "named_source_not_held",
+      "source": "Healy and Caudell 1998 (LAPART-2 algorithm, cited in text; not in collection)",
+      "where": ""
+    }
+  ]
+}

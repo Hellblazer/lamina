@@ -1,0 +1,110 @@
+{
+  "tumbler": "1.12.245",
+  "title": "Self-Organizing Hierarchical Knowledge Discovery by an ARTMAP Information Fusion System",
+  "authors": ["G.A. Carpenter", "S. Martens"],
+  "verdict_note": "The paper's reported simulation runs default ARTMAP, whose choice and learning laws are printed on no page (only the Fig. 2 match condition, p. 3), and the paper sends the reader to Carpenter (2003) and the ART/ARTMAP papers for them, so the equations needed to build the network are not in this paper.",
+  "year": 2005,
+  "venue": "Proceedings of the International Joint Conference on Neural Networks, Montreal, July 31 - August 4, 2005, pp. 452-456",
+  "kind": "method-or-algorithm",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "artmap",
+    "default-artmap",
+    "one-to-many-labels",
+    "implication-rules",
+    "class-hierarchy",
+    "per-pixel-filter",
+    "maximum-drop",
+    "equivalence-classes",
+    "boston-landsat",
+    "knowledge-discovery",
+    "information-fusion",
+    "inconsistent-labels"
+  ],
+  "summary": "Carpenter and Martens add a post-training step to a default ARTMAP network trained with one-to-many labels. A per-pixel maximum-drop filter lets each test pixel predict several classes. The step counts pairwise co-predictions in the test predictions, forms implication rules with confidence, merges classes whose rules run both ways above a threshold, and places classes on levels by repeated removal of antecedents. On a Landsat TM image of Boston (360 by 600 pixels, 13 labels, four vertical strips), the authors report that every class lands on its correct level and all correct rules are found (Fig. 3). The text gives no accuracy figures and no comparison with the earlier global-N method.",
+  "named_models": ["default ARTMAP", "ARTMAP", "ART"],
+  "mechanisms": [
+    {"name": "default ARTMAP network", "what_it_does": "Complement-coded input, winner-take-all training code, fast learning with w_ij = w_ji, a newly recruited node linked to the current class (W_jk = 1), baseline vigilance 0, and a distributed code with net signals to output classes at test time.", "page": 3},
+    {"name": "code reset (match criterion)", "what_it_does": "Resets the code when |A and w_J| < rho M, with rho at or above the baseline vigilance.", "page": 3},
+    {"name": "per-pixel maximum-drop filter", "what_it_does": "Ranks the output classes of a test pixel by net signal and predicts all classes up to the largest drop in signal, so each pixel gets its own number of classes.", "page": 3},
+    {"name": "implication rules with confidence", "what_it_does": "Forms x to y from the test predictions with confidence C = #(x and y) / #(x). Pairs with no co-predicted pixels are omitted. Rules below the minimum confidence c are removed.", "page": 4},
+    {"name": "equivalence by mutual rules", "what_it_does": "Merges classes x and y as equivalent when #(x and y) / #(y) is at least e, and displays them as one node.", "page": 4},
+    {"name": "no-extinction clause", "what_it_does": "For a class whose rules all fall below c, keeps the rule x to y with the largest #(x and y).", "page": 4},
+    {"name": "level assignment by repeated removal", "what_it_does": "Top level holds classes that appear only as consequents. Level 1 holds classes that appear as consequents in no rule. Each next level holds classes that are consequents in no remaining rule. Rules whose antecedent was just placed are removed, and the step repeats until no rules remain.", "page": 5}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["sigma_k (net signal to output class k)", "T_j (net signal to coding node j; symbol only)", "A (complement-coded input)", "y_J (winner-take-all training code)", "w_ij and w_ji (bottom-up and top-down weights)", "W_jk (node-to-class weight)", "C (rule confidence)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 5,
+    "not_printed": ["Gamma (global threshold of the earlier method, not used here)", "ARTMAP choice parameters", "ARTMAP learning parameters beyond fast learning", "training epochs", "number of category nodes", "output of the validation strip", "N (the per-pixel filter has no fixed N)"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {
+      "name": "Boston Landsat TM image protocol",
+      "figure": "Fig. 3 (rule graph, p. 4); Fig. 1 is the data image (p. 2)",
+      "shows": "Rule graph with 15 printed confidence values read from the figure (assignment to arrows approximate) and three levels. Level 1 holds eight classes, level 2 holds water, open space and built-up, level 3 holds natural and man-made. The text says all class rules and levels are produced correctly, with no accuracy table or rule count.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "The ARTMAP choice and learning laws are not printed on any page, so the network can be rebuilt only in part.",
+      "The net signal sigma_k is named but has no closed form.",
+      "The rule procedure is internally inconsistent: the prose says to ignore the class predicted by fewer pixels, while Step 3 removes every pair that includes x, the class with the larger count.",
+      "The validation procedure offered for e and c is not specified."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "ARTMAP choice and learning equations and parameters, from the cited ART, ARTMAP and default ARTMAP papers",
+      "A closed form of the net signal",
+      "The validation procedure for the equivalence and confidence parameters",
+      "The level-graph layout beyond the sentences given in the text"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter (2003)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "cites-for-equations"},
+    {"work": "Parsons and Carpenter (2003)", "relation": "extends"},
+    {"work": "Carpenter, Martens and Ogas (2005)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg (1987)",
+    "Carpenter, Grossberg and Reynolds (1991)",
+    "Carpenter (2003)"
+  ],
+  "key_claims": [
+    {"claim": "ARTMAP can derive a knowledge hierarchy from nominally inconsistent training labels, with no inter-class information given.", "page": null},
+    {"claim": "The method places each class on its correct level and recovers all the correct rules on the Boston image.", "page": 4},
+    {"claim": "The per-pixel filter does not rely on the strong assumption that the correct number of classes per item is approximately uniform across the test set.", "page": 3},
+    {"claim": "The method is not specific to images, and drug resistance and marketing are suggested as other domains.", "page": null},
+    {"claim": "A pilot study on HIV protease inhibitor resistance gives a hypothetical relationship set among protease inhibitors; no data or results are reported.", "page": 5}
+  ],
+  "limits_stated": [
+    "Low-confidence rules are kept through the no-extinction clause; the authors say the user can take these exceptions under advisement, since the summary graph displays each confidence value.",
+    "The equivalence and confidence parameters are set a priori in the simulations (e = 90%, c = 50%); validation is offered as an alternative way to choose them."
+  ],
+  "open_points": [
+    "The Gamma value, the ARTMAP choice and learning parameters, the training epochs, the category-node count and the validation-strip output are not in the text.",
+    "The closed form of sigma_k is not printed.",
+    "Whether the Fig. 3 hierarchy reproduces a known structure or is hypothetical is not stated; the text gives no ground-truth table for it.",
+    "The assignment of the 15 arrow values to individual arrows is approximate.",
+    "The Step 3 comparator is >= on page 4, and the prose conflicts with Step 3 on which pair to drop.",
+    "The pilot-study data are not given."
+  ],
+  "lamina": [
+    "match: the code-reset condition |A and w_J| < rho M with rho at or above the baseline vigilance (p. 3) is the ART match criterion; the choice and search laws are not printed.",
+    "learning: fast learning with w_ij = w_ji and the one-to-many association in training are named (p. 3); the learning laws are not printed.",
+    "none for kernel, pathway, layer, cartword, listparse, kg14, laminart, lightness, fillingin: the paper is not a laminar or dynamical model, has no ODE, shunting rate or circuit, and its only simulation is the image protocol."
+  ],
+  "note_quality": {
+    "verification_verdict": "No verdict word is recorded in the note. Audit A (equation rows and page images), Audit B (sentence audit) and the Codex reconciliation are logged, and their corrections are applied in the note.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment"]
+  }
+}

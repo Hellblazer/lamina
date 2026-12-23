@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.354",
+  "headline": "Figure 5 (p. 10): attention flow along a five-segment dotted illusory contour in the V1 layer 2/3 cross-section, with the attentional Gaussian at the leftmost end.",
+  "headline_page": "10",
+  "one_line": "A laminar V1 and V2 model; its headline simulation shows attention spreading along a dotted illusory contour only where grouping already exists.",
+  "equations_complete": true,
+  "state_variables": 9,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 3,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 6,
+  "items": [
+    {
+      "item": "W+ layer 4 surround kernel: cell values and form",
+      "class": "function-or-kernel",
+      "page": 28,
+      "status": "named_source_not_held",
+      "source": "Grossberg and Williamson (2000) technical report, 1.12.458",
+      "where": "Figure 14 kernel panels only (PDF p. 43 in 1.12.458); W+ starts at zero and is shaped by learning (PDF 47 to 51); no cell values printed. The Raizada paper gives only a colour bar of 0 to 0.6 and an approximately Gaussian shape"
+    },
+    {
+      "item": "W- layer 4 inhibitory kernel: cell values and form",
+      "class": "function-or-kernel",
+      "page": 28,
+      "status": "named_source_not_held",
+      "source": "Grossberg and Williamson (2000) technical report, 1.12.458",
+      "where": "Not among the Figure 14 panels; 1.12.458 gives only the learning rule (PDF 47 to 51); 1.12.502 (p. 22) says W- develops like W+. No values printed"
+    },
+    {
+      "item": "V1 horizontal bipole kernel H (through U and V): cell values and support",
+      "class": "function-or-kernel",
+      "page": 29,
+      "status": "named_source_not_held",
+      "source": "Grossberg and Williamson (2000) technical report, 1.12.458",
+      "where": "Figure 14 shows the vertical-to-vertical U and V panels only (PDF p. 43 in 1.12.458); H starts at zero and is shaped by learning (PDF 47 to 51); no values printed"
+    },
+    {
+      "item": "Attention Gaussian grid spacing",
+      "class": "constant",
+      "page": 27,
+      "status": "no_source",
+      "source": "",
+      "where": "Paper gives only standard deviation 1.5 with no unit or spacing"
+    },
+    {
+      "item": "Lattice size and cell spacing (positions per pixel) for the simulation",
+      "class": "constant",
+      "page": 26,
+      "status": "no_source",
+      "source": "",
+      "where": "Paper states K = 2 orientations and the Figure 5 axis in pixels, but no lattice extent or pixel-to-cell mapping"
+    },
+    {
+      "item": "Dotted-line stimulus geometry: segment length, gap length, number of segments, attention centre",
+      "class": "input",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 5 shows five segments with the attention Gaussian at the leftmost end; the stimulus dimensions are not printed. The paper cites Moore et al. (1998) for a Kanizsa pacmen stimulus, not this one"
+    },
+    {
+      "item": "Integration method and time step for the dynamics not solved to equilibrium (LGN, layer 4 interneurons, layer 2/3, layer 2/3 interneurons)",
+      "class": "numerical-procedure",
+      "page": 24,
+      "status": "no_source",
+      "source": "",
+      "where": "Paper gives equilibrium only for Equations 1, 2, 14 and 17 (pp. 21, 24, 25). Held notes 1.12.458 (PDF 52) and 1.12.502 (p. 22) give 4th-order Runge-Kutta for the sister model; the paper does not cite them for this"
+    },
+    {
+      "item": "Equilibrium stopping rule and run length",
+      "class": "numerical-procedure",
+      "page": 24,
+      "status": "no_source",
+      "source": "",
+      "where": "No stopping rule or run length printed on any content page. Held notes 1.12.458 and 1.12.502 give a 0.002 threshold on mean layer 2/3 change for the sister model; the paper does not cite them for this"
+    },
+    {
+      "item": "Initial state of LGN, layer 4 interneuron, layer 2/3 pyramidal and interneuron activities",
+      "class": "initial-condition",
+      "page": 26,
+      "status": "no_source",
+      "source": "",
+      "where": "No initial state printed; the paper states none"
+    }
+  ]
+}

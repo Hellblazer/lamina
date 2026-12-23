@@ -1,0 +1,296 @@
+{
+ "tumbler": "1.12.374",
+ "verdict_note": "Headline simulation is not fully specified on the page; one smaller worked example or closed-form curve is. The six-point fuzzy ARTMAP training trace at lambda = 0 (Table 1, p. 11; Figures 5c to 5f, p. 12) prints every input, constant and rule it needs, with the match-tracking step given as an equilibrium rule (p. 21), so it is a port-ready simulation; the Figure 5b test grid and the 2D, Boston and Netflix runs still need unprinted data or run choices.",
+ "title": "Biased ART: A neural architecture that shifts attention toward previously disregarded features following an incorrect prediction",
+ "authors": [
+  "Gail A. Carpenter",
+  "Sai Chaitanya Gaddam"
+ ],
+ "year": 2009,
+ "venue": "Boston University Technical Report CAS/CNS TR-2009-003, marked Neural Networks, in press",
+ "kind": "model",
+ "family": [
+  "artmap-supervised"
+ ],
+ "tags": [
+  "biased-art",
+  "biased-artmap",
+  "fuzzy-artmap",
+  "featural-attention-anomaly",
+  "bias-vector",
+  "match-tracking",
+  "vigilance",
+  "reset",
+  "complement-coding",
+  "art-3-medium-term-memory",
+  "next-input-test",
+  "box-geometry"
+ ],
+ "summary": "Carpenter and Gaddam add a featural bias stage to the ART orienting subsystem of fuzzy ARTMAP. After a predictive error, a bias vector grows on the features that the wrongly chosen category attended to. The biased input and weight are used only while searching for a new category, so later searches can give weight to features that were disregarded before. Learning and testing use unbiased quantities. A hand-computed six-point example shows fuzzy ARTMAP over-weighting early critical features. Biased ARTMAP with lambda = 10 or large lambda has higher test accuracy than fuzzy ARTMAP in every two-dimensional case in Table 4 and on every Boston strip in Table 5. Biasing can also add resets or cause Next Input Test failures.",
+ "named_models": [
+  "Biased ARTMAP",
+  "Fuzzy ARTMAP",
+  "Fuzzy ART",
+  "ART 3",
+  "ARTMAP-IC"
+ ],
+ "mechanisms": [
+  {
+   "name": "featural bias vector e",
+   "what_it_does": "Grows on the features attended by the active node after a predictive error (R = r = 1). Update is rectified: lambda times the rectified difference between the biased matched value and the average attended value |x|/2M, minus e_i. Closed-form equilibrium in Cases 1 to 3.",
+   "page": "15, 20, 22"
+  },
+  {
+   "name": "biased input and biased weight in search",
+   "what_it_does": "A~ = [A - e]+ and w~_J = [w_J - e]+ replace the input and weight in the match and reset test (rho |A~| - |x~| > 0). Learning uses the unbiased A and w, and testing sets vigilance to zero so the bias is zero.",
+   "page": "19, 20, 23"
+  },
+  {
+   "name": "ART 3 medium-term memory",
+   "what_it_does": "A transmitter-like search bias in the F0-to-F2 pathway that biases against a node that has just reset. The paper presents it as transmitter depletion or habituation. Used as an existing mechanism, not new.",
+   "page": "13, 14"
+  },
+  {
+   "name": "match tracking",
+   "what_it_does": "Raises vigilance rho at rate Gamma until the reset indicator switches on; decays below the match ratio after reset (MT-, from ARTMAP-IC).",
+   "page": "8, 21"
+  },
+  {
+   "name": "winner-take-all category choice",
+   "what_it_does": "Chooses node J by the choice function T_j with choice parameter alpha, which is 0+ and set to 10^-8 by default.",
+   "page": "20, 21"
+  },
+  {
+   "name": "Next Input Test",
+   "what_it_does": "A test on the training set that the biased search can fail. The paper says such failures tend not to harm test performance and may even help.",
+   "page": "44, 46"
+  }
+ ],
+ "equations": {
+  "numbered_count": 2,
+  "state_variables": [
+   "e_i (bias vector)",
+   "rho (vigilance)",
+   "x (matched pattern)",
+   "A~ (biased input)",
+   "w~_J (biased weight)",
+   "R (predictive error indicator)",
+   "r (reset indicator)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 5,
+  "not_printed": [
+   "Gamma (fast integration rate)",
+   "number of independent runs and random seeds for the 2D simulations",
+   "random presentation orders"
+  ],
+  "table_page": "20"
+ },
+ "integration": {
+  "method": "Closed-form equilibrium of the bias update, taken with Gamma large (Cases 1 to 3); no time-domain integrator is stated",
+  "step": null,
+  "stated_on_page": "22"
+ },
+ "simulations": [
+  {
+   "name": "six-point fuzzy ARTMAP online run",
+   "figure": "Figure 5; Table 1",
+   "shows": "Input 6 resets R1 and activates R2; the test map is dominated by blue.",
+   "inputs_printed": true
+  },
+  {
+   "name": "biased search and bias update, lambda = 3",
+   "figure": "Figure 7a-c",
+   "shows": "Fuzzy match ratio 0.3 against biased 0.223, so for rho between 0.223 and 0.3 only biased ARTMAP resets.",
+   "inputs_printed": true
+  },
+  {
+   "name": "six-point biased ARTMAP, analytical",
+   "figure": "Figure 8; Section 6.2",
+   "shows": "Regimes at lambda thresholds 18.17 and 0.620; input 6 is learned at J = 3 after a predictive error at J = 1 and rejection of J = 2.",
+   "inputs_printed": true
+  },
+  {
+   "name": "three-point example, analytical",
+   "figure": "Figure 9; Table 2; Section 7.2",
+   "shows": "At lambda of at least 0.335 node J = 2 does not reset and expands to include input 3; the test responses predict more blue. Only lambda = 0, 0.335 and 1.231 are analyzed.",
+   "inputs_printed": true
+  },
+  {
+   "name": "six-input binary example, analytical",
+   "figure": "Table 3; Section 7.3",
+   "shows": "Fuzzy and biased ARTMAP differ in prediction on 19 of 64 test inputs; lambda > 9 gives a J = 3 reset. Ties on inputs 2, 4 and 5 for fuzzy ARTMAP.",
+   "inputs_printed": true
+  },
+  {
+   "name": "stripes, sparse and dense",
+   "figure": "Figure 10; Table 4",
+   "shows": "Test accuracy at lambda = 0, 10, infinity: sparse 89.0, 94.3, 93.3; dense 96.8, 98.4, 98.4 (percent).",
+   "inputs_printed": false
+  },
+  {
+   "name": "checkerboard, sparse and dense",
+   "figure": "Figure 11; Table 4",
+   "shows": "After 500 points, fuzzy 53.4 percent and biased lambda = 10 63.3 percent; at 2,000 dense points, fuzzy 77.8, biased lambda = 10 78.2, lambda infinity 81.4 percent.",
+   "inputs_printed": false
+  },
+  {
+   "name": "circle in the square, sparse and dense",
+   "figure": "Figure 12; Table 4",
+   "shows": "Test accuracy sparse 79.3, 80.9, 79.9; dense 93.9, 94.6, 94.3 (percent). Gains less than most other examples.",
+   "inputs_printed": false
+  },
+  {
+   "name": "label-noise runs (10 percent switched labels)",
+   "figure": null,
+   "shows": "Described in words only: fuzzy ARTMAP makes large overlapping boxes early and biased ARTMAP makes point boxes; no table or number is given.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Boston remote sensing, train on three strips and test on the fourth",
+   "figure": "Figure 13; Table 5",
+   "shows": "Class-averaged accuracy per strip; lambda = 10 is above fuzzy ARTMAP on all four strips (95.6, 85.2, 91.0, 88.1 against 92.0, 81.0, 90.6, 83.1).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Netflix movie genre prediction, one epoch",
+   "figure": "Tables 6 and 7",
+   "shows": "Mean per-genre accuracy 39.6 percent for fuzzy ARTMAP and 44.4 percent for biased lambda = 10; chance 7.1 percent. The lambda-infinity setting is not reported.",
+   "inputs_printed": false
+  },
+  {
+   "name": "five-point example",
+   "figure": "Table 8; Figure 14",
+   "shows": "At lambda >= 2.26 biased ARTMAP commits two nodes instead of three, predicts input 5 as blue, and fails the Next Input Test.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Fast online fuzzy ARTMAP over-weights features critical early on (the featural attention anomaly), so the memories it forms distort later predictions and test accuracy",
+   "source_cited": "The authors' own hand-computed six-point example (Table 1, Figure 5); no external experimental data"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Gamma is not given on any page, so the time-domain bias update cannot be set from the text",
+   "No integrator or step size is stated for the time-domain form of the bias update",
+   "Number of runs and random presentation orders for the 2D examples are not printed",
+   "Tie-breaking rule for the binary example is not stated (ties on inputs 2, 4 and 5)",
+   "Reported simulation results depend on Boston and Netflix data and run choices that the paper does not print"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A value of Gamma, or use of the closed-form limit with Gamma large",
+   "A chosen numerical method and step size if the time-domain bias update is ported",
+   "The Boston remote sensing and Netflix benchmark data, which the paper does not print"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Markuzon (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg, and Reynolds (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg (1990)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg, and Rosen (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Gjaja (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Parsons and Carpenter (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bennet and Lanning (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Funk (2006)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Fast online fuzzy ARTMAP learning distorts memories and reduces test accuracy when early critical features are over-weighted",
+   "page": "3, 9"
+  },
+  {
+   "claim": "Biased ARTMAP is consistently better than fuzzy ARTMAP on the small examples and benchmarks, and improves test accuracy in every two-dimensional case in Table 4 and on every Boston strip in Table 5",
+   "page": "3, 33, 40"
+  },
+  {
+   "claim": "The bias is the only free parameter; lambda = 0 gives fuzzy ARTMAP, and default lambda = 10 is near-optimal on small and large examples",
+   "page": "3, 20"
+  },
+  {
+   "claim": "The biased mechanism is a small modular addition to the orienting subsystem and could be added to any ARTMAP version",
+   "page": "4"
+  },
+  {
+   "claim": "Featural biasing should be part of all ARTMAP systems by default",
+   "page": "2, 46"
+  }
+ ],
+ "limits_stated": [
+  "The six-point example shows that bias can add resets, so biasing is not only a source of fewer resets (p. 25)",
+  "The circle-in-the-square problem gains less than most other examples (p. 33)",
+  "The dense checkerboard is an exception to the default-setting result, with a chance input ordering giving a relatively large error patch (p. 33)",
+  "On the checkerboard, biased ARTMAP still makes many errors at 500 points (p. 32)",
+  "Next Input Test failures occur on some checkerboard inputs; the figure for this is not on the pages read (p. 44)",
+  "Requiring a strict pass on every training point may worsen test performance (p. 46)",
+  "Secondary genre predictions are not measured, because the required data are not in the benchmark (p. 46)"
+ ],
+ "open_points": [
+  "Gamma has no value on any page, and the match-tracking and bias-update equations use it with no value",
+  "Runs, random seeds and presentation orders for the 2D simulations are not stated; each training input is presented once (p. 32)",
+  "The lambda bound for input 4 at J = 2 is printed as 109/6 = 18.17 (p. 24); the printed condition e2 <= 6/11 gives 240/13 = 18.46 by the note's own check, so the printed bound does not follow from the printed condition",
+  "Double-bar lambda thresholds on pp. 24-25 are read from the page labels as printed; p. 28 prints a single overbar on 0.335",
+  "Superscript c in the match-tracking equations (pp. 8, 15, 21) is printed as a small letter c and its meaning is not given",
+  "Netflix caption gives 980 movies in seven infrequent genres of 17,770; the benchmark gives 16,840 movies in 14 genres, which leaves 930 out; the paper does not resolve the difference",
+  "Text on p. 40 gives node counts of 13 to 15 for the Boston strips; Table 5 has no node column, so the count cannot be checked on the page",
+  "The label-noise runs (p. 33) are described in words only, so the claim that biasing limits damage from noise is qualitative",
+  "The lambda-to-infinity setting dips slightly relative to lambda = 10 on most rows of Table 4, but not on the dense checkerboard or the dense stripes",
+  "The Figure 14 insets are small and the subscripts were read at 130 dpi",
+  "Section 6.2 (p. 25) cites Figure 8 for input 6 at J = 3 with no panel letter",
+  "The indexed text repeats the Section 10.2 paragraph on p. 44, and the second copy is cut mid-sentence"
+ ],
+ "lamina": {
+  "match": "Primary bearing. The bias changes the ART search: the biased input and weight enter the reset test (rho |A~| - |x~| > 0), the choice of final node, and the medium-term search bias from ART 3 is the same kind of mechanism.",
+  "learning": "Weight learning (w_new = (1 - beta) w + beta (w ^ A), and fast learning w ^ A) uses the unbiased input and weight; the bias is zero during learning and testing.",
+  "pathway": "The biased input A~ = [A - e]+ and biased weight w~ = [w - e]+ are rectified subtractive terms; the bias update is a rectified term with a fast rate Gamma.",
+  "kernel": "The rectification operator [z]+ appears in the bias update. The paper has no shunting rate, so this touches only the signal-function side."
+ },
+ "note_quality": {
+  "verification_verdict": "Audit A: Partial (pp. 15, 17, 22, 32, 37, 45 viewed as images; all_content_pages_viewed false; absence claims not re-checked). Audit B: text checks done, numeric values and page views not re-checked. Merge check and Codex reconciliation done; no single overall verdict is recorded.",
+  "sections_flagged_uncertain": [
+   "Equations: Figure 7b bracket nesting (confirmed in Audit A); Figure 14b inset subscripts (130 dpi); p. 27 and p. 28 rows corrected in the reconciliation",
+   "Parameters: Gamma value; epsilon sign checked on the image",
+   "Integration: no numerical method stated; the closed form is the only method on the page",
+   "Port assessment: the p. 24 lambda bound (109/6 against 240/13)",
+   "Simulations: Netflix movie counts; noise runs (no numbers); Table 4 node counts were checked against the page in Audit A",
+   "Pages 17 and 32 were read from the text layer in the segment pass; Audit A later viewed them as images"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.12.575",
+  "headline": "Invariance of the 21 view-tuned units to rotation, scale and translation, averaging 30.9 degrees, 2.1 octaves and 4.6 degrees",
+  "headline_page": "4",
+  "equations_complete": false,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 1,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 5,
+  "one_line": "A feedforward hierarchy of template filters, MAX pooling and Gaussian view-tuned units; its 21 units show rotation, scale and translation invariance comparable to IT.",
+  "quantitative_target": true,
+  "state_variables": 3,
+  "items": [
+    {
+      "item": "VTU Gaussian response function (response as a Gaussian of distance from the stored C2 centre)",
+      "class": "function-or-kernel",
+      "page": "4-5",
+      "status": "named_source_not_held",
+      "source": "Poggio and Edelman (1990), ref. 15; not in titles.tsv or aliases.tsv",
+      "where": "No equation row for the VTU stage in the note's Equations table (four rows, all S1, C1, S2 and softmax); the note names Gaussian RBF units from Poggio and Edelman (1990)"
+    },
+    {
+      "item": "VTU Gaussian width (sigma)",
+      "class": "constant",
+      "page": "4-5",
+      "status": "named_source_not_held",
+      "source": "Poggio and Edelman (1990), ref. 15; not in titles.tsv or aliases.tsv",
+      "where": "Not printed on any page (note Parameters section)"
+    },
+    {
+      "item": "C2 pooling domain in the simple version (which S2 or C1 units, and which scale range, each C2 cell takes its MAX over)",
+      "class": "constant",
+      "page": "4",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Ten C2 cells and MAX pooling are stated (Fig. 2 caption, page 3); the domain is not given, and the note lists it among the limits left out"
+    },
+    {
+      "item": "S1 filter support (kernel extent in pixels)",
+      "class": "constant",
+      "page": "6",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Standard deviations 1.75 to 7.25 px in 0.5 px steps are printed; the support is not stated"
+    },
+    {
+      "item": "S1 receptive-field centre spacing across the retina",
+      "class": "constant",
+      "page": "6",
+      "status": "no_source",
+      "source": "none named",
+      "where": "The note says only that centres sample the retina densely; no step is printed"
+    },
+    {
+      "item": "Paperclip image set and the 21 randomly selected training views drawn from it, including how rotations in depth were rendered",
+      "class": "input",
+      "page": "4",
+      "status": "named_source_not_held",
+      "source": "Logothetis, Pauls and Poggio (1995), ref. 21, the physiology stimulus set; not in titles.tsv or aliases.tsv",
+      "where": "Note: the 21 units use randomly selected paperclips from the physiology set; no image set is described on pages 4 to 6"
+    },
+    {
+      "item": "Distractor set (60 paperclips) and how distractors are placed in the test display",
+      "class": "input",
+      "page": "4",
+      "status": "no_source",
+      "source": "none named",
+      "where": "The count of 60 is printed (pages 2 and 4); identities and placement are not described"
+    },
+    {
+      "item": "Integration method and step (none; the computation is static feedforward)",
+      "class": "numerical-procedure",
+      "page": "6",
+      "status": "no_source",
+      "source": "none named",
+      "where": "Note Parameters section: not printed on any page; the model has no dynamics, so no integration is described"
+    }
+  ]
+}

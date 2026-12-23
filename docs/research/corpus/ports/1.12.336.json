@@ -1,0 +1,30 @@
+{
+  "tumbler": "1.12.336",
+  "headline": "Unsupervised original START, run once at vigilance 0.6 over the 81 CMT variants, gives nine clusters with the largest at 53 members (Figure 4, PDF p. 19; Table 7, PDF p. 20).",
+  "headline_page": "PDF p. 19 (Figure 4); PDF p. 20 (Table 7)",
+  "one_line": "Symbolic tree ART (START) clusters categorical records parsed by a grammar. One pass at vigilance 0.6 gives nine clusters for 81 Charcot-Marie-Tooth variants.",
+  "equations_complete": false,
+  "missing_total": 10,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 5,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 0,
+  "state_variables": 6,
+  "quantitative_target": true,
+  "items": [
+    {"item": "Full CMT grammar: productions beyond the phenotype and biologic_process rules printed in Listing 1", "class": "input", "page": "7", "status": "no_source", "source": null, "where": "Listing 1 prints two productions; the text says other attributes are omitted for brevity. No other source is named."},
+    {"item": "CMT data rows: 81 variants by 17 columns, with values for the clustered columns", "class": "input", "page": "16", "status": "named_source_not_held", "source": null, "where": "Table 6 prints only part of the data. The paper names OMIM, HPO, UniProtKB and HPRD as the sources; none is in the collection (titles.tsv and aliases.tsv have no entry for them)."},
+    {"item": "Binning rule that maps the CMT numeric columns (protein length, molecular weight) to terminal symbols", "class": "function-or-kernel", "page": "15", "status": "no_source", "source": null, "where": "Page 15 gives range normalization and binning for the real-valued and categorical benchmark sets only. The paper does not say how the CMT numeric columns are binned."},
+    {"item": "Activation of a ProtoNode over its terminal descendants, including how the aligned leaf is found and climbed from", "class": "function-or-kernel", "page": "8", "status": "no_source", "source": null, "where": "Page 8 says activation is evaluated for each terminal descendant, climbing from the aligned leaf, in prose only. The f_T body is not written."},
+    {"item": "Fuzzy-intersection form of the FuzzyART match used in eq. (2)", "class": "function-or-kernel", "page": "8", "status": "resolved_by_held", "source": "1.12.391", "where": "Held note of Brito da Silva, Elnabarawy and Wunsch (2019), survey, Section 2.1.3 Fuzzy ART, pp. 8-9: activation is the fuzzy-min overlap, match is the normalized overlap (Eq. 19). The note gives the form in words, not as a typeset equation."},
+    {"item": "Learning function f_L in Algorithm 1 line 7 (R_J <- f_L(x, R_J))", "class": "function-or-kernel", "page": "9", "status": "no_source", "source": null, "where": "The body of f_L is not written. Eq. (3) on page 9 is the printed PMF update, but the paper does not state that f_L is eq. (3)."},
+    {"item": "New-prototype initialization f_N(x, G) in Algorithm 1 line 13 (R_K = f_N(x, G))", "class": "function-or-kernel", "page": "9", "status": "no_source", "source": null, "where": "Page 9 says a new prototype is a structural clone of the input tree with terminal leaves removed. The body of f_N is not written and no source is named."},
+    {"item": "Initial instance counts N and initial terminal probabilities of a new prototype node", "class": "initial-condition", "page": "9", "status": "no_source", "source": null, "where": "Page 9 says N is a count per terminal updated as samples arrive. No initial value is printed on any page viewed, and no source is named."},
+    {"item": "Presentation order of the 81 rows for the single pass behind Figure 4", "class": "input", "page": "18-19", "status": "no_source", "source": null, "where": "Shuffled presentation order is stated only for the Figure 3 sweep (page 18). The order used for the Figure 4 pass is not stated."},
+    {"item": "Per-variant hyperparameters for the CMT run, held in Supplementary Table S1", "class": "constant", "page": "27", "status": "named_source_not_held", "source": null, "where": "Page 27 cites Supplementary Table S1. The Supplementary Materials are not in the collection, and no per-variant value is printed on any page viewed."}
+  ]
+}

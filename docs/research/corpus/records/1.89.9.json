@@ -1,0 +1,345 @@
+{
+ "tumbler": "1.89.9",
+ "title": "Hopfield Networks is All You Need",
+ "authors": [
+  "Hubert Ramsauer",
+  "Bernhard Schäfl",
+  "Johannes Lehner",
+  "Philipp Seidl",
+  "Michael Widrich",
+  "Thomas Adler",
+  "Lukas Gruber",
+  "Markus Holzleitner",
+  "Milena Pavlović",
+  "Geir Kjetil Sandve",
+  "Victor Greiff",
+  "David Kreil",
+  "Michael Kopp",
+  "Günter Klambauer",
+  "Johannes Brandstetter",
+  "Sepp Hochreiter"
+ ],
+ "year": 2021,
+ "venue": "arXiv:2008.02217v3 [cs.NE], 28 Apr 2021 (no journal or conference named in the text)",
+ "kind": "model",
+ "family": [
+  "deep-learning-or-transformer",
+  "machine-learning-application",
+  "other"
+ ],
+ "tags": [
+  "modern-hopfield",
+  "log-sum-exp-energy",
+  "softmax-update",
+  "transformer-attention",
+  "metastable-states",
+  "storage-capacity",
+  "one-update-retrieval",
+  "cccp-convergence",
+  "hopfield-pooling",
+  "hopfield-layer",
+  "multiple-instance-learning",
+  "gaussian-averaging-head"
+ ],
+ "summary": "The paper replaces the binary Hopfield energy with a continuous-state energy built from a log-sum-exp of stored patterns and derives the update xi_new = X softmax(beta X^T xi). It proves that the update converges globally to stationary points of the energy, that random patterns can be stored exponentially many in the dimension, that well-separated patterns are retrieved in one update with exponentially small error, and that the update equals transformer attention. It defines three Hopfield layers and reports experiments on BERT attention heads, multiple instance learning, 75 small UCI datasets and four drug-design sets. The reported results include state of the art on SIDER and BACE and gains on three of four MIL problems and on immune repertoire classification.",
+ "named_models": [
+  "modern Hopfield network (continuous states)",
+  "Hopfield layer",
+  "HopfieldPooling",
+  "HopfieldLayer",
+  "DeepRC",
+  "bert-base-cased (analysed, not defined)",
+  "Gaussian averaging head"
+ ],
+ "mechanisms": [
+  {
+   "name": "Continuous modern Hopfield energy",
+   "what_it_does": "Energy E = -lse(beta, X^T xi) + 1/2 xi^T xi + const, the negative log-sum-exp of stored-pattern overlaps plus a quadratic term in the state (Eq. 2).",
+   "page": 3
+  },
+  {
+   "name": "Softmax update rule",
+   "what_it_does": "xi_new = X softmax(beta X^T xi): the state is replaced by a softmax-weighted average of the stored patterns (Eq. 3).",
+   "page": 3
+  },
+  {
+   "name": "Global convergence via concave-convex procedure",
+   "what_it_does": "The update is a CCCP step on E, so E decreases and the state sequence converges to stationary points (Theorems 1 and 2; Theorems A1 and A2).",
+   "page": 3
+  },
+  {
+   "name": "Exponential storage of random patterns",
+   "what_it_does": "For random patterns on a sphere, N >= sqrt(p) c^((d-1)/4) patterns are stored with probability 1 - p, with c given through the Lambert W function (Theorem 3; Theorem A5).",
+   "page": 4
+  },
+  {
+   "name": "One-update retrieval",
+   "what_it_does": "For patterns with large separation Delta_i, one update lands near the stored pattern, with an error bounded by a term exponentially small in Delta_i (Theorems 4 and 5; Theorems A8 and A9).",
+   "page": 4
+  },
+  {
+   "name": "Transformer attention identity",
+   "what_it_does": "With beta = 1/sqrt(d_k) and learned W_Q, W_K, W_V, the update rule is the transformer attention softmax(QK^T/sqrt(d_k))V (Eq. 10; Eq. 548; Eq. 555).",
+   "page": 5
+  },
+  {
+   "name": "Metastable-state classes of attention heads",
+   "what_it_does": "Each head is placed in one of four classes by the number of softmax entries needed for 0.90 mass, with thresholds N/2, N/8 and N/32 on the median count (Section 4).",
+   "page": 8
+  },
+  {
+   "name": "Layer Hopfield",
+   "what_it_does": "Maps state patterns R against stored patterns Y through W_Q, W_K, W_V (Figure 3).",
+   "page": 6
+  },
+  {
+   "name": "Layer HopfieldPooling",
+   "what_it_does": "Uses static learned state patterns to pool a stored set into one vector per bag (Figure 4; used for MIL).",
+   "page": 7
+  },
+  {
+   "name": "Layer HopfieldLayer",
+   "what_it_does": "Uses static stored patterns and can replace a fully connected layer (Figure 5; used for drug design).",
+   "page": 7
+  },
+  {
+   "name": "Causal masking by padding",
+   "what_it_does": "Padding of -alpha xi_t entries with alpha going to infinity serves as causal masking for infinitely many stored patterns (Eqs. 444 to 448).",
+   "page": 61
+  },
+  {
+   "name": "Forgetting term",
+   "what_it_does": "A negative term -gamma(t - i) inside the log-sum-exp grows with the age of each stored pattern (Eqs. 451 to 452).",
+   "page": 61
+  },
+  {
+   "name": "Gaussian averaging head",
+   "what_it_does": "Replaces softmax attention with a discrete Gaussian kernel with learned location and scale over equally spaced points; input-independent (Section A.5.1.5).",
+   "page": 75
+  }
+ ],
+ "equations": {
+  "numbered_count": 555,
+  "state_variables": [
+   "xi (state)",
+   "X (stored patterns, columns x_i)",
+   "p (softmax weights)",
+   "E (energy)",
+   "R (state patterns)",
+   "Y (stored patterns)",
+   "Q, K, V (projections)",
+   "Delta_i (pattern separation)",
+   "M (largest pattern norm)",
+   "beta (inverse temperature)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": null,
+  "not_printed": [
+   "chosen beta per dataset in the UCI and drug-design runs",
+   "chosen d_r, d_k and d_v for the MIL, UCI and drug-design experiments (search grids are printed, the selected values are not)",
+   "sequence length of the analysed pretrained bert-base-cased model",
+   "chosen layer sizes of the self-normalising network before the UCI layer",
+   "DeepRC encoder architecture beyond a one-dimensional convolution with position encoding",
+   "random seeds and training split details beyond the stated folds",
+   "metric used for the SIDER and BACE results on page 10 (Table A.5 gives ROC AUC over 50 random splits)"
+  ],
+  "table_page": "Table 1 p. 9; Table 2 p. 9; Table A.1 p. 79; Table A.2 p. 80; Table A.3 p. 82; Table A.4 p. 82; Table A.5 p. 83"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "BERT attention-head operating classes",
+   "figure": "Figure 2 (p. 8); Figure A.3 (p. 74)",
+   "shows": "Heads of pretrained bert-base-cased sorted into four operating classes by the median number of softmax entries needed for 0.90 mass; layer-wise distribution.",
+   "inputs_printed": null
+  },
+  {
+   "name": "BERT-small training run",
+   "figure": "Figure A.4 (p. 76); Figure A.5 (p. 77)",
+   "shows": "Count distributions of operating classes over training (first 20,000 steps and after 1,450,000 steps); Frobenius norm of softmax Jacobian per head.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Immune repertoire classification with DeepRC",
+   "figure": "Table A.1 (p. 79)",
+   "shows": "AUC on simulated and real-world immune repertoires against baselines, including CMV AUC 0.832 for DeepRC.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Multiple instance learning benchmarks",
+   "figure": "Table 1 (p. 9); Table A.2 (p. 80)",
+   "shows": "AUC on Elephant, Fox, Tiger and UCSB for HopfieldPooling against six baselines.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Small UCI benchmark comparison",
+   "figure": "Table 2 (pp. 9 to 10); Table A.3 (p. 82)",
+   "shows": "Average rank difference of a HopfieldLayer against 25 methods on 75 datasets with fewer than 1,000 samples; the table is truncated on p. 9.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Drug design benchmarks",
+   "figure": "Table A.5 (p. 83); Table A.4 (p. 82)",
+   "shows": "ROC AUC over 50 random splits on HIV, BACE, BBBP and SIDER; state of the art reported on SIDER (0.672 +/- 0.019) and BACE (0.902 +/- 0.023).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Gaussian averaging head at initialisation",
+   "figure": "Figure A.6 (p. 78)",
+   "shows": "Attention curves of a Gaussian averaging head for sequence length 128; an analytic plot, not a training run.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "DeepRC encoder beyond its one-dimensional convolution with position encoding (p. 78)",
+   "selected d_r, d_k and d_v for MIL, UCI and drug-design runs are not printed",
+   "UCI network sizes per dataset must be chosen from the printed grids (Table A.3, p. 82)",
+   "drug-design input and target concatenation details beyond the p. 82 description",
+   "seeds and split details beyond the stated folds",
+   "metric for SIDER and BACE is not named on p. 10"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "DeepRC model description or code (Widrich et al. 2020a;b)",
+   "baseline implementations, which the paper takes from other publications (Kucukascı and Baydogan 2018; Carbonneau et al. 2016; Jiang et al. 2020)",
+   "the authors' implementation at github.com/ml-jku/hopfield-layers (linked on p. 83)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Demircigil et al. (2017)",
+   "relation": "extends"
+  },
+  {
+   "work": "Krotov and Hopfield (2016; 2018)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hopfield (1982)",
+   "relation": "compares"
+  },
+  {
+   "work": "Yuille and Rangarajan (2002; 2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Sriperumbudur and Lanckriet (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Olver et al. (2010)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Brauchart et al. (2018)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Hoorfar and Hassani (2008)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Vaswani et al. (2017a;b)",
+   "relation": "compares"
+  },
+  {
+   "work": "Widrich et al. (2020a;b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Klambauer et al. (2017a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Küçükaşcı and Baydoğan (2018)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carbonneau et al. (2016)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Brauchart et al. (2018): proofs of Lemmas A13 and A16 (not in the paper)",
+  "Demircigil et al. (2017): proof of Theorem A10 (not in the paper)",
+  "Olver et al. (2010): Lambert W identities used in Theorems A5 and A6",
+  "Hoorfar and Hassani (2008) and Alzahrani and Salem (2018): Lambert W bounds used in Corollaries A1 and A2",
+  "Gao and Pavel (2017): Lemmas A19 and A26",
+  "Cai et al. (2013): distribution of the minimal angle for random patterns",
+  "Jiang et al. (2020): baseline rows of Table A.5"
+ ],
+ "key_claims": [
+  {
+   "claim": "The continuous update rule converges globally to stationary points of the energy, and the state sequence converges when the stationary set is finite.",
+   "page": 3
+  },
+  {
+   "claim": "Exponentially many random patterns on a sphere can be stored, with N >= sqrt(p) c^((d-1)/4) with probability 1 - p, for the worked settings given.",
+   "page": 4
+  },
+  {
+   "claim": "Well-separated patterns are retrieved in one update, with an error bounded by a term exponentially small in the separation.",
+   "page": 4
+  },
+  {
+   "claim": "The Hopfield update rule is the attention mechanism of the transformer (Eq. 10).",
+   "page": 5
+  },
+  {
+   "claim": "Hopfield layers improve on the state of the art for three of four MIL problems and for immune repertoire classification, and report state of the art on SIDER and BACE.",
+   "page": 9
+  },
+  {
+   "claim": "Heads of pretrained BERT are mostly in metastable states rather than in single-pattern fixed points.",
+   "page": 8
+  }
+ ],
+ "limits_stated": [
+  "Theorem 3 holds for randomly chosen patterns on the sphere (p. 4).",
+  "The retrieval statements need well-separated patterns (p. 5).",
+  "The CCCP argument from Yuille and Rangarajan (2002; 2003) was not rigorous; the paper relies on Sriperumbudur and Lanckriet (2009) (p. 17).",
+  "Global convergence does not imply convergence to a local minimum (Lipp and Boyd 2016, p. 16).",
+  "Theorems A3 and A4 are for beta = 1 and patterns on a sphere; Theorems A5 to A7 are for random patterns with failure probability p.",
+  "The Gaussian averaging head is less expressive than attention because it does not depend on the input, and its N-dependence may be a disadvantage for long sequences (p. 78).",
+  "Overfitting was a problem in the MIL experiments, so bag dropout was used (p. 80).",
+  "Choice of beta is described as crucial for fixed-point dynamics and gradient flow (p. 85).",
+  "The dimension of the associative space trades storage capacity against the size of metastable states (p. 85)."
+ ],
+ "open_points": [
+  "The storage base c is given as >= 3.1546 and >= 1.3718 in Theorem A5 (p. 49) and as >= 3.1444 and >= 1.2585 in Corollary A1 (p. 51); the note does not establish which bound the paper's claim uses.",
+  "Eq. (376) is printed with c-hat where the argument defines d-hat (p. 54).",
+  "The forgetting update (Eqs. 453 and 454) omits gamma, and Eqs. 451 and 452 differ in whether gamma is multiplied by beta (pp. 61 to 62).",
+  "The transformer ratio is printed as 95.5 but the printed expression (2 * 768 * 64) / (2 * 512) evaluates to 96.0 (p. 78).",
+  "Eq. (211) sums to N where the head objective uses index i <= l (p. 35); Eq. (115) writes J^m where Eq. (108) has J_s^m X^T X (p. 25); the coefficient in Eq. (201) is marked uncertain.",
+  "The spurious-state count is not established; the Gaussian mixture form can have more than N modes, and no count is derived (p. 62).",
+  "The text does not state the sequence length of the analysed bert-base-cased model (p. 73).",
+  "Typography of the derivative term in Eq. (546) needs reading from the page image (p. 72).",
+  "Fig. A.1 beta values and the 'Eq. 440' subscript reading remain as the note states them."
+ ],
+ "lamina": [
+  {
+   "area": "none",
+   "how": "The paper names no ART or Grossberg-school work as a source. Its update is a softmax fixed-point map that is not a time-stepped simulation, so it bears on none of the kit's kernel, pathway, layer or assembly pieces as the paper states them."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "No single verdict is recorded. The note lists an equation reconciliation (11 rows differed, corrected), Audit B (10 corrections), Audit A (partial: rows other than Eq. 548 not re-checked, marked open for a full run), a merge check, and two Codex reconciliation passes (19 and 8 disagreement rows, all recorded as note-side errors and corrected).",
+  "sections_flagged_uncertain": [
+   "Index quality",
+   "Uncertain",
+   "Port assessment",
+   "Parameters (storage-base examples, transformer ratio 95.5)",
+   "Equations (rows 201, 211, 376, 451 to 454)",
+   "Audit A (not complete)"
+  ]
+ },
+ "verdict_note": "The update rule, energy and layers are printed (Eqs. 2 and 3, p. 3; Eqs. 548 and 551 to 555, pp. 73 and 84 to 85), but every reported simulation needs a value the paper does not print: the DeepRC encoder beyond a one-dimensional convolution (p. 78), the selected d_r, d_k and d_v (search grids only, pp. 80 to 82), the BERT sequence length (p. 73), or the sigma draw behind the Gaussian head plot (p. 78)."
+}

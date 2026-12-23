@@ -1,0 +1,295 @@
+{
+ "tumbler": "1.89.21",
+ "verdict_note": "Every reported simulation (Figs. 6 to 9, 12 and 13) needs K, L, D_1, D_2, A_1, B_1, C_1, epsilon and an integration method, which the paper gives only as order or inequality constraints (Table 1, PDF 36) or omits, so a port must choose them (note: Port assessment, Parameters).",
+ "title": "A massively parallel architecture for a self-organizing neural pattern recognition machine (ART 1)",
+ "authors": [
+  "Carpenter",
+  "Grossberg"
+ ],
+ "year": 1987,
+ "venue": "Computer Vision, Graphics, and Image Processing 37, 54-115",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "learning-laws"
+ ],
+ "tags": [
+  "art-1",
+  "2/3-rule",
+  "vigilance",
+  "orienting-subsystem",
+  "direct-access",
+  "template-learning",
+  "weber-law",
+  "associative-decay",
+  "gain-control",
+  "code-instability",
+  "search-order",
+  "stability-plasticity"
+ ],
+ "summary": "Carpenter and Grossberg define ART 1, a self-organizing architecture that recognizes arbitrary sequences of binary input patterns. An attentional subsystem holds F1 and F2 short term memory over adaptive long term traces. An orienting subsystem resets F2 when a vigilance test fails, and a 2/3 rule governs top-down template matching and gain control. The paper gives dimensionless STM and LTM equations and proves theorems on direct access, template learning and search order. It reports no experiments of its own. Its evidence is the analysis plus simulations of code instability, context-dependent coding, vigilance-controlled coarseness, a 26-letter alphabet and search order. The claim is that codes self-stabilize for any finite binary list once F1 and F2 have enough nodes.",
+ "named_models": [
+  "ART 1 (the title's name; the text describes it as one class of ART networks for binary inputs)"
+ ],
+ "mechanisms": [
+  {
+   "name": "2/3 rule",
+   "what_it_does": "An F1 node becomes suprathreshold only when two of three sources are active: bottom-up input, top-down template, attentional gain control. Active set X = I when F2 is inactive, X = I intersect V(J) when v_J is active.",
+   "page": 12
+  },
+  {
+   "name": "Orienting reset by vigilance",
+   "what_it_does": "Resets active F2 nodes when the match ratio falls below vigilance rho = P/Q (reset rule n(X)/n(I) < rho).",
+   "page": 16
+  },
+  {
+   "name": "Attentional gain control",
+   "what_it_does": "Nonspecific inhibitory input from F2 activity to F1, J_i^- = sum_j f(x_j).",
+   "page": 20
+  },
+  {
+   "name": "Attentional priming",
+   "what_it_does": "A top-down template from F2 sensitizes F1 without making it suprathreshold.",
+   "page": 11
+  },
+  {
+   "name": "F2 choice rule",
+   "what_it_does": "Signal f(x_j) = 1 for the unreset node with maximal input T_j, 0 otherwise.",
+   "page": 23
+  },
+  {
+   "name": "Bottom-up LTM law with Weber and associative decay rules",
+   "what_it_does": "Bottom-up traces change only where f(x_j) is nonzero; the combined law (41) gives Weber-law equilibrium z_ij = alpha/(beta + n(I)) and decay of traces from inactive F1 nodes.",
+   "page": 27
+  },
+  {
+   "name": "Top-down template learning rule",
+   "what_it_does": "Top-down traces move toward 1 where both nodes are active and decay where v_i is inactive, law (45) or (49).",
+   "page": 28
+  },
+  {
+   "name": "Gated dipole and on-center off-surround feedback",
+   "what_it_does": "Named as processes that can give enduring reset of active F2 nodes and STM normalization.",
+   "page": 10
+  },
+  {
+   "name": "Contrast enhancement for chunks at F2",
+   "what_it_does": "F2 contrast enhancement gives a single choice in the paper's main case, or a chunked representation.",
+   "page": 8
+  }
+ ],
+ "equations": {
+  "numbered_count": 70,
+  "state_variables": [
+   "x_i (F1 STM activity)",
+   "x_j (F2 STM activity)",
+   "z_ij (bottom-up LTM trace)",
+   "z_ji (top-down LTM trace)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 4,
+  "not_printed": [
+   "K (LTM rate; order O(1) only)",
+   "L (learning constant; L > 1 only)",
+   "D_1",
+   "D_2",
+   "A_1",
+   "B_1",
+   "C_1",
+   "epsilon (0 < epsilon << 1 only)",
+   "M (F1 size) for Figs. 12 and 13",
+   "P",
+   "Q"
+  ],
+  "table_page": 36
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Code instability",
+   "figure": "Fig. 6 (PDF 13)",
+   "shows": "Patterns A, B, C, D in order ABCAD for 15 trials. With weak gain control A alternates between two F2 nodes; with strong gain control the code stabilizes by trial 9.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Context and noise",
+   "figure": "Fig. 7 (PDF 15)",
+   "shows": "ABAB then CDCD at vigilance 0.8: A and B get separate categories, C and D share one, and the differing subpattern is removed from the shared template.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Vigilance-controlled coarseness",
+   "figure": "Fig. 8 (PDF 18)",
+   "shows": "Four nested patterns A c B c C c D at six vigilance values, from one category at rho 0.2 to four at rho 0.8.",
+   "inputs_printed": false
+  },
+  {
+   "name": "26-letter alphabet",
+   "figure": "Fig. 9 (PDF 19)",
+   "shows": "26 letters with F2 of 15 nodes at rho 0.5 (8 categories, 7 F2 nodes uncoded) and rho 0.8 (15 categories, one letter rejected). Counts are from the text.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Search order, nine patterns",
+   "figure": "Fig. 12 (PDF 51)",
+   "shows": "Order of subset, mixed and superset template searches on trial 9, with overlap ratios 9/10, 14/16, 7/8 and 17/21 > 14/18.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Search order, eight patterns",
+   "figure": "Fig. 13 (PDF 52)",
+   "shows": "On trial 8 no superset template exists; subset, then mixed templates are searched, and an uncommitted node codes the input.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Featural processing must be sensitive to context: the same one-feature mismatch is informative in a three-feature pattern and noise in a 31-feature pattern",
+   "source_cited": "Posner [20]; Smith and Medin [21] (PDF 5)"
+  },
+  {
+   "finding": "Prototype formation and direct access to a learned category without search; relations among a concept's features and the variability each permits",
+   "source_cited": "Posner (1973); Posner and Keele (1968, 1970); Smith and Medin (1981) (PDF 5)"
+  },
+  {
+   "finding": "Reaction-time and error-rate changes after priming, against lexical decision and word familiarity and recall data",
+   "source_cited": "Grossberg and Stone (1986) [12] (PDF 47)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Constants K, L, D_1, D_2, A_1, B_1, C_1 and epsilon have no printed value, only order or inequality constraints",
+   "No numerical integration scheme, step size or solver is stated",
+   "M and N for the Figs. 12 and 13 simulations are not stated",
+   "Input bit patterns of Figs. 6 to 9, 12 and 13 are shown as figures or described by overlaps only"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for K, L, D_1, D_2, A_1, B_1, C_1 chosen inside the printed constraints (Table 1, PDF 36)",
+   "An integrator and time step for the fast STM equations",
+   "Bit patterns for the simulations, from the figures or another source",
+   "The Weber law generated by STM competition among F1 nodes, which the paper says is developed in reference [33], not here"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (adaptive resonance theory, cited [8])",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (instability analyses, cited [7, 11, 14])",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg [10, 27] (gated dipole field)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg [10, 28] (on-center off-surround feedback)",
+   "relation": "uses"
+  },
+  {
+   "work": "Lin and Segal (1974) [29]",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Malsburg and Willshaw [34]",
+   "relation": "compares"
+  },
+  {
+   "work": "Hebb [35] (postulate)",
+   "relation": "compares"
+  },
+  {
+   "work": "Alternative recognition models, cited [15 to 19]",
+   "relation": "compares"
+  },
+  {
+   "work": "Cohen and Grossberg (1986) [24 to 26] (masking fields)",
+   "relation": "cites-for-equations"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Lin and Segal (1974) [29], cited for the dimensionless STM and LTM equations (PDF 19)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Recognition codes self-stabilize for arbitrary orderings of arbitrarily many, arbitrarily complex binary patterns, given enough F1 and F2 nodes",
+   "page": 1
+  },
+  {
+   "claim": "Theorem 5: for an arbitrary list of binary input patterns, category learning stabilizes after finitely many trials, with all LTM traces approaching limits",
+   "page": 43
+  },
+  {
+   "claim": "Theorem 6: after self-stabilization each input has direct access to the node of its largest subset template, or cannot be coded because F2 has no uncommitted node",
+   "page": 47
+  },
+  {
+   "claim": "Theorem 7 and Lemma 1: under (117) and (118) the search order is subset templates by decreasing size, then superset and mixed templates ordered by (119) and (120)",
+   "page": 51
+  },
+  {
+   "claim": "The architecture avoids the constraints on noise, saturation, capacity, orthogonality and linear predictability that limit alternative models",
+   "page": 1
+  },
+  {
+   "claim": "Recognition time does not grow with code complexity once search is disengaged",
+   "page": 6
+  }
+ ],
+ "limits_stated": [
+  "Inputs are binary (PDF 35 onward)",
+  "Fast learning only in the theorems (PDF 30 onward)",
+  "The Weber rule at F1 is developed elsewhere (PDF 22)",
+  "F2 need not code all inputs when rho is near 1 (PDF 44 to 47)",
+  "The search-order analysis does not say where search ends; the learned set depends on vigilance (PDF 37 to 39)",
+  "Slow learning, forgetting, continuous inputs and the Weber law through STM competition are deferred (PDF 54 to 55)",
+  "Masking field design for higher F levels and preprocessing stages are not analysed (PDF 55)"
+ ],
+ "open_points": [
+  "The conjecture that each member of a cyclic list of n patterns gets direct access after at most n presentations is unproved in the pages read (PDF 47)",
+  "Labels not settled by the page: (39) on PDF 27, (81) on PDF 38, (112) on PDF 46, (122) on PDF 48; eq. (16) is cited but not displayed; (139) and (A15) are cited without display",
+  "Fig. 14d equilibrium (cited (A18)) is not transcribed",
+  "Section 11 gives 15 categories in three presentations at rho 0.8 and two presentations at higher rho; both are kept",
+  "Fig. 6b and Fig. 9 node numbers and letter templates are read from figures at low resolution",
+  "Table 1 on PDF 36 was read from the page image; the text layer garbles it"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "The F1 and F2 STM equations (7) to (9) and the appendix forms (A1) to (A5), with signal functions h(x_i) and f(x_j) (PDF 19, 20, 26, 56)."
+  },
+  {
+   "area": "pathway",
+   "how": "The bottom-up law (41) with Weber and associative decay terms, the top-down template law (45) and (49), and gain-control input J^- (PDF 20, 21, 27, 28, 29)."
+  },
+  {
+   "area": "layer",
+   "how": "The 2/3 rule (eq. 47; A3 and A6 on PDF 56) and the four gain-control designs of Fig. 14 (A11, A16, A21), stated as dynamically equivalent when F2 is active (PDF 58 to 61)."
+  },
+  {
+   "area": "match",
+   "how": "The vigilance reset rule (2) to (5), (23) and the summary reset rule (PDF 16, 23, 35), and the search-order conditions (76) to (80) and (119) to (120) (PDF 37 to 51)."
+  },
+  {
+   "area": "learning",
+   "how": "Fast learning (52) and (53) on PDF 30, asymptotes on PDF 36, initial traces (71) with the direct access and template learning inequalities (PDF 33 to 36)."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Verification: the note records no single verdict. Audits A and B, the merge check and two Codex reconciliation passes are logged; the second pass is partial and lists rows 185, 186, 195, 201, 209, 211, 213, 216, 217, 238, 239, the Parameters rows 262, 266, 268 to 270, the Port assessment rows, and 10 cannot-tell rows as not yet checked",
+   "Equations: labels (39), (81), (112), (122) and (A18) are open; the rows on pages not viewed rest on the text layer",
+   "Uncertain: labels cited in text but not displayed; Section 11 presentation count; Fig. 14d equilibrium",
+   "Port assessment: constants and method are stated as gaps, not verified against a page"
+  ]
+ }
+}

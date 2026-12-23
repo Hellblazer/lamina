@@ -1,0 +1,39 @@
+{
+  "tumbler": "1.12.411",
+  "headline": "Two-channel shunting CPG (eqs 1-4 and 7-10) driven by pulsed anti-phase inputs of rising frequency: anti-phase at 0.1 pulses per unit time, fluctuating at 0.65, in-phase at 0.85 (Fig. 2A to D).",
+  "headline_page": "PDF p. 3 (Fig. 2A to D); inputs and network on PDF p. 3, eqs 1-4 on p. 5, eqs 7-10 on p. 6",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "A two-channel shunting oscillator driven by pulsed anti-phase inputs of increasing frequency switches from anti-phase to in-phase (Fig. 2). Buildable except for the pulse amplitude and the LSODA tolerances.",
+  "equations_complete": true,
+  "state_variables": 4,
+  "quantitative_target": false,
+  "printed_items": 11,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 1,
+  "items": [
+    {
+      "item": "Pulse input level (amplitude of the square-wave input when on)",
+      "class": "inputs",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 9 says the input level was held constant and never gives a value. The Fig. 2A trace shows a height near 0.4 against a 0.5 tick, which is not a stated value. The paper names no source for it."
+    },
+    {
+      "item": "LSODA error tolerances (relative and absolute) and output sampling",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "named_source_not_held",
+      "source": "Petzold and Hindmarsh 1987, LSODA numerical integration package",
+      "where": "p. 3 Fig. 2 caption names LSODA and the 0.001 step but prints no tolerance. The source named is not in titles.tsv or aliases.tsv."
+    }
+  ]
+}

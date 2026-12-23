@@ -1,0 +1,96 @@
+{
+  "tumbler": "1.12.288",
+  "verdict_note": "The paper is about an ART-based face recognizer, but its only ART equation is the vigilance inequality (5) on p. 13, with no choice, learning or weight-update equations, and it cites Grossberg (2013) and Carpenter and Grossberg (1998) for ART itself, so the equations needed to build it are not in this paper.",
+  "title": "Adaptive Resonance Theory-Based Approach for Robust and Efficient Face Recognition",
+  "authors": ["Zangana, H. M.", "Mohammed, A. K.", "Omar, M.", "Mustafa, F. M.", "Vitianingsih, A. V."],
+  "year": 2025,
+  "venue": "Vokasi Unesa Bulletin of Engineering, Technology and Applied Science (VUBETA), Vol. 2, No. 3, pp. 602-618",
+  "kind": "model-application",
+  "family": ["machine-learning-application", "art-unsupervised", "deep-learning-or-transformer"],
+  "tags": ["art", "vigilance", "face-recognition", "cnn-baseline", "incremental-learning", "stability-plasticity", "reset-mechanism", "lfw", "yale", "orl"],
+  "summary": "The paper proposes a face recognition pipeline in which a convolutional network extracts features and an ART-based module, described only in prose and one vigilance inequality, performs recognition and incremental learning without retraining. Evaluation on LFW, Yale and ORL reports 96.2 percent accuracy on LFW against 93.5 percent for an unnamed CNN baseline, with 45 ms against 60 ms per image, and accuracy above 94 percent under 30 percent occlusion. The paper gives no ART dynamics or parameter values, and the note finds it not portable as printed.",
+  "named_models": ["ART module (unnamed variant)", "CNN feature extractor (unnamed architecture)", "CNN baseline (unnamed)"],
+  "mechanisms": [
+    {"name": "Comparison field F1", "what_it_does": "Receives the input pattern and compares it with stored patterns.", "page": 5},
+    {"name": "Recognition field F2", "what_it_does": "Stores learned patterns and updates them on similarity.", "page": 5},
+    {"name": "Reset mechanism", "what_it_does": "Fires when no stored pattern matches.", "page": 5},
+    {"name": "Vigilance category match", "what_it_does": "A new input joins an existing category when the distance between input X and prototype Wj is at most rho; otherwise a new category is created. Stated in prose and equation (5); no value for rho is printed.", "page": 13},
+    {"name": "Stability-plasticity trade-off", "what_it_does": "Stated in prose as the stability argument for ART; no equations.", "page": 13},
+    {"name": "Incremental learning without retraining", "what_it_does": "Claimed as the reason ART suits new identities; no learning rule is written down.", "page": 13},
+    {"name": "CNN convolution and pooling feature extraction", "what_it_does": "Feature stage with convolution, pooling and fully connected layers; ReLU given as an example activation. No layer count or filter sizes.", "page": 7},
+    {"name": "Backpropagation supervised training", "what_it_does": "Supervised training of the network with backpropagation; cross-entropy named as an example loss; Adam or SGD for fine-tuning.", "page": 6},
+    {"name": "Unsupervised clustering of unlabeled data", "what_it_does": "Second learning phase in which the ART module clusters unlabeled images; the weight adjustment by similarity is not written down.", "page": 6},
+    {"name": "Preprocessing", "what_it_does": "Resizes input to 128 by 128 grayscale, with histogram equalization and Gaussian and median filtering.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 5,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["vigilance rho", "learning rate", "number of categories", "initial prototype", "choice parameter", "CNN layer count", "CNN filter size", "CNN training epoch count", "t-test statistic and sample size"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Recognition accuracy, precision, recall and F1 on LFW, Yale and ORL", "figure": "Tables 1 and 2 (PDF p. 10); Figure 2 (p. 11)", "shows": "LFW 96.2 accuracy, 95.8 precision, 96.0 recall, 95.9 F1; Yale 94.8, 94.5, 94.7, 94.6; ORL 95.5, 95.1, 95.3, 95.2. Figure 2 bars match the tables. No split ratio or fold count.", "inputs_printed": false},
+    {"name": "Average recognition time per image", "figure": "Table 3 (PDF p. 10)", "shows": "LFW 45 ms, Yale 42 ms, ORL 40 ms.", "inputs_printed": false},
+    {"name": "ART against CNN baseline on LFW", "figure": "Table 4 (PDF p. 11); Figure 3 (p. 12)", "shows": "Accuracy 96.2 against 93.5, precision 95.8 against 92.9, recall 96.0 against 93.2, F1 95.9 against 93.0, time 45 ms against 60 ms. The CNN baseline is not described and has no stated source.", "inputs_printed": false},
+    {"name": "Robustness to lighting, expression and occlusion", "figure": "Figure 4 (PDF p. 12)", "shows": "Accuracy and error rate against Lighting, Expressions and Occlusions, read approximately from the figure: accuracy about 93 to 95, error about 5 to 7. No pose point is plotted. Text reports accuracy above 94 percent under 30 percent occlusion.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "The ART module is described in prose (F1, F2, reset) and one inequality, with no choice function, match-to-learning rule, weight update, or category creation rule beyond a sentence.",
+      "No vigilance value is printed.",
+      "The CNN front end names layer types but gives no layer count, filter sizes or named architecture.",
+      "The paper offers no circuit and no code or data availability statement."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The dynamics and parameters of the specific ART variant the module implements, which the paper does not name (it cites Grossberg 2013 and Carpenter and Grossberg 1998 for ART itself).",
+      "A named CNN architecture with its layer parameters."
+    ]
+  },
+  "builds_on": [
+    {"work": "CNN-based models (no specific model named)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "ART gives higher accuracy than CNN models while being 25 percent faster.", "page": 11},
+    {"claim": "ART learns new identities without retraining, so it suits real-time security and surveillance.", "page": 13},
+    {"claim": "The method reaches 96.2 percent accuracy on LFW.", "page": 10},
+    {"claim": "The method is robust to low light, partial occlusion and pose change.", "page": 12},
+    {"claim": "The paper claims theoretical justification for ART's advantage over CNNs (contribution 4); the note finds no such derivation in the paper.", "page": 2}
+  ],
+  "limits_stated": [
+    "Scaling to larger data sets is open (Section 3.7.5.2).",
+    "Robustness to adversarial attacks is open (Section 3.7.5.3).",
+    "Real-world deployment is open (Section 3.7.5.4).",
+    "Integration with transfer learning and deep learning is open (Sections 3.7.5.1 and 4).",
+    "The Yale set is restricted to frontal images, and side profiles significantly reduced accuracy, with no numbers given (Section 2.6.1).",
+    "CNN-based models suffered in low-light scenarios, with no numbers given (Section 2.6.1)."
+  ],
+  "open_points": [
+    "Whether the ART module is a specific published variant is not stated.",
+    "Whether the CNN baseline is a specific model, and how its numbers were produced, is not stated.",
+    "Section 2.6.1 says accuracy is above 95 percent on all datasets; Table 1 gives Yale 94.8.",
+    "The occlusion and low-light test protocol (images, count, how occlusion was applied) is not described.",
+    "The paired t-test statistic and sample are absent.",
+    "The F1 equation (4) prints Precision x Recall as both numerator and denominator; as printed it would equal 2 for any inputs, and the table values fit 2PR/(P+R). The note treats this as an error in the paper.",
+    "Training and test split ratio and fold count are absent; cross-validation is mentioned without description."
+  ],
+  "lamina": [
+    {"area": "match", "how": "The paper describes ART search and reset in prose only (F1 comparison, reset when no stored pattern matches, vigilance inequality), with no dynamics."},
+    {"area": "learning", "how": "The paper says the ART module adjusts its weights by similarity, but no weight update is written down."}
+  ],
+  "note_quality": {
+    "verification_verdict": "Not stated in the note. Codex reconciliation recorded 4 material corrections, and Audits A and B recorded corrections to equations, parameters and sentences.",
+    "sections_flagged_uncertain": ["Uncertain", "Equations (F1 denominator, equation 4)", "Simulations (Figure 4 values read approximately)"]
+  }
+}

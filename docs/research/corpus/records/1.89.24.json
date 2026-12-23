@@ -1,0 +1,168 @@
+{
+  "tumbler": "1.89.24",
+  "title": "Default ARTMAP",
+  "authors": ["Gail A. Carpenter"],
+  "year": 2003,
+  "venue": "IJCNN'03, Portland; CAS/CNS Technical Report TR-2003-008",
+  "verdict_note": "The paper states default ARTMAP in full (steps B.1 to C.7 on pp. 4 and 5, parameters in Table II on p. 3), so it is a model; the verdict stays partly because the paper reports no simulation, and the B.8 tie order (p. 5) and the A.11.c thresholds (p. 4) are not printed.",
+  "kind": "model",
+  "family": ["artmap-supervised"],
+  "tags": [
+    "default-artmap",
+    "artmap",
+    "fast-learning",
+    "match-tracking",
+    "mt-minus-search",
+    "cam-rule",
+    "distributed-code",
+    "choice-by-difference",
+    "voting",
+    "complement-coding",
+    "vigilance",
+    "winner-take-all"
+  ],
+  "summary": "Carpenter's 2003 specification of default ARTMAP, a supervised ART-family classifier fixed as one member of the family. It gives the training procedure (winner-take-all coding, match tracking, fast learning with beta = 1), the distributed testing procedure through the increased-gradient CAM rule, the full default parameter set in Table II, and a canonical classification methodology. It reports no experiment, data set or simulation. The paper argues that distributed test-time coding, zero baseline vigilance, single-epoch fast learning, a choice-by-difference signal and five voting networks give a general-purpose default with robust performance in many application domains, citing Parsons and Carpenter (2003) for that comparison.",
+  "named_models": [
+    "Default ARTMAP",
+    "ARTMAP",
+    "fuzzy ARTMAP",
+    "ARTMAP-IC",
+    "distributed ARTMAP",
+    "ART-EMAP",
+    "Gaussian ARTMAP"
+  ],
+  "mechanisms": [
+    {
+      "name": "Complement coding and the ART matching rule",
+      "what_it_does": "Complement-codes the input to A = (a, a^c); a node is accepted when |A ^ w_J| / M >= rho.",
+      "page": 4
+    },
+    {
+      "name": "Vigilance and match tracking",
+      "what_it_does": "Baseline vigilance is zero; after a wrong prediction rho is raised to |A ^ w_J| / M + epsilon, and a new node is committed if no node passes.",
+      "page": 5
+    },
+    {
+      "name": "MT- search",
+      "what_it_does": "Searches the nodes with T_j > alpha M in order of T_j from maximum to minimum; epsilon < 0 codes inconsistent cases.",
+      "page": 5
+    },
+    {
+      "name": "Choice-by-difference signal",
+      "what_it_does": "Input signal T_j = |A ^ w_j| + (1 - alpha)(M - |w_j|), used in both training and testing.",
+      "page": 5
+    },
+    {
+      "name": "Winner-take-all coding in training",
+      "what_it_does": "Sets y_J = 1 for the single chosen node and reads the output from that node's class weight.",
+      "page": 5
+    },
+    {
+      "name": "Distributed code through the increased-gradient CAM rule",
+      "what_it_does": "In testing, y_j is proportional to [1/(M - T_j)]^p over the set of nodes above the alpha threshold, normalised to sum to one.",
+      "page": 5
+    },
+    {
+      "name": "Fast learning",
+      "what_it_does": "Updates the winning weight to beta (A ^ w_J) + (1 - beta) w_J; with beta = 1 the weight becomes the intersection of input and old weight, converging on each trial.",
+      "page": 5
+    },
+    {
+      "name": "Single-epoch training",
+      "what_it_does": "Trains in E = 1 pass over the data, which the paper calls on-line learning.",
+      "page": 3
+    },
+    {
+      "name": "Voting across networks",
+      "what_it_does": "Trains V = 5 networks on different input orders and sums their distributed predictions.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["A", "a", "a^c", "M", "w_j", "T_j", "y_j", "W_jk", "sigma_k", "rho", "rho-bar", "alpha", "beta", "epsilon", "p"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 8,
+    "not_printed": ["A.11.c weighting thresholds beyond the 10 percent false alarm bound"],
+    "table_page": 3
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Step B.8 sorts nodes by T_j with no secondary rule for equal T_j, so the order of tied nodes is open.",
+      "The A.11.c steepest-descent weighting is given in words only, with no values beyond the 10 percent false alarm bound; this blocks only the classification-methodology variants."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A tie-break rule for equal T_j, supplied by the port or from another source.",
+      "Threshold values for A.11.c if the classification-methodology variants are ported."
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Milenova and Noeske 1998", "relation": "uses"},
+    {"work": "Carpenter and Markuzon 1998", "relation": "uses"},
+    {"work": "Carpenter and Gjaja 1994", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "compares"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991", "relation": "compares"},
+    {"work": "Carpenter and Ross 1995", "relation": "compares"},
+    {"work": "Williamson 1998", "relation": "compares"},
+    {"work": "Parsons and Carpenter 2003", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Milenova and Noeske 1998 (distributed ARTMAP, which defines the increased-gradient CAM rule)",
+    "Carpenter and Gjaja 1994 (choice-by-difference signal function)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Default ARTMAP is ready to use as a general-purpose supervised learner with robust performance in many application domains, citing Parsons and Carpenter 2003.",
+      "page": 1
+    },
+    {
+      "claim": "Fast learning lets the system incorporate important but infrequent examples and be trained incrementally (Section III).",
+      "page": null
+    },
+    {
+      "claim": "Distributed code at test time is what separates default ARTMAP from winner-take-all variants, which the paper says show consistent relative deficits in labeling accuracy; no citation or result is given for that statement (Section II).",
+      "page": 2
+    },
+    {
+      "claim": "Summing the distributed predictions of the voters is the better of two voting strategies in most applications (Section III).",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "Fast learning makes each network's memory depend on the order of training input; voting is the remedy offered (Section III).",
+    "Higher baseline vigilance can lower code compression (Section IV).",
+    "The number of voters is a free parameter (Section III).",
+    "The validation-based label adjustments in Section IV.A (A.11.c, A.12) are described but not evaluated.",
+    "The limits are stated without a quantitative test."
+  ],
+  "open_points": [
+    "The upper bound of the alpha range is an unrendered glyph on PDF p. 3; the infinity reading is not confirmed.",
+    "The upper bound of the p range is an unrendered glyph on PDF p. 3; the limit that the CAM rule converges to WTA is cut off in the text layer.",
+    "The tie order for equal T_j at B.8 is not specified.",
+    "The A.11.c weighting is in words only, with no threshold values beyond the 10 percent bound.",
+    "Several Greek symbols print as empty boxes; their readings rest on the step labels and Table II.",
+    "The venue and year come from the PDF page header, not the text body.",
+    "The text does not say whether the IJCNN'03 paper and the technical report are the same document.",
+    "The robust-performance claim rests on the cited Parsons and Carpenter (2003) and was not checked."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The signal T_j = |A ^ w_j| + (1 - alpha)(M - |w_j|) and the CAM power law [1/(M - T_j)]^p are scalar signal functions on overlap, not the shunting rate."},
+    {"area": "match", "how": "The complement-coded ART matching rule, vigilance, match tracking and the MT- search are the ART search and reset that the match area describes."},
+    {"area": "learning", "how": "The B.11 update with beta = 1 is a discrete intersection rule on the winning weight, not a pathway learning term."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (alpha and p upper bounds and Greek symbol readings)"]
+  }
+}

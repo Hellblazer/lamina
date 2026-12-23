@@ -1,0 +1,279 @@
+{
+ "tumbler": "1.12.526",
+ "title": "Sparse deep predictive coding captures contour integration capabilities of the early visual system",
+ "authors": [
+  "Boutin V",
+  "Franciosini A",
+  "Chavane F",
+  "Ruffier F",
+  "Perrinet L"
+ ],
+ "year": 2021,
+ "venue": "PLoS Comput Biol 17(1): e1008629",
+ "kind": "model",
+ "verdict_note": "The equations (Eqs 1 to 25, pp. 4 to 26) are printed, but the fixed-point threshold T_fp that ends inference in every simulation has no value on any content page (p. 24 names it; Table 1 on p. 25 prints T_stab, linked only by inference), and the inference iteration count and convolution padding are not printed either.",
+ "family": [
+  "boundary-surface-vision",
+  "deep-learning-or-transformer",
+  "laminar-vision",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "sdpc",
+  "predictive-coding",
+  "sparse-coding",
+  "association-field",
+  "interaction-map",
+  "contour-integration",
+  "kfb-feedback",
+  "ista-fista",
+  "convolutional-dictionary",
+  "denoising",
+  "ssim",
+  "end-zone"
+ ],
+ "summary": "The authors build a two-layer convolutional Sparse Deep Predictive Coding (SDPC) network that combines predictive coding between layers with sparse coding within each layer. They read layer 1 as V1 and layer 2 as V2, train it on the Chicago Face Database and STL-10, and probe it with interaction maps and denoising. Without feedback, layer-1 interaction maps already look like association fields. Feedback from layer 2 makes them more co-linear, raises end-zone activity and lowers classical receptive-field and side-zone activity. Feedback also improves layer-1 reconstructions of noisy images, although the network was never trained on degraded images.",
+ "named_models": [
+  "SDPC (Sparse Deep Predictive Coding)"
+ ],
+ "mechanisms": [
+  {
+   "name": "predictive coding between layers",
+   "what_it_does": "Layer 1 receives a top-down prediction D_2^T gamma_2 from layer 2 and passes up the prediction error; the representation error is weighted by kFB.",
+   "page": 4
+  },
+  {
+   "name": "sparse coding by soft thresholding",
+   "what_it_does": "Activity is inferred by a gradient step followed by a non-negative soft threshold, the l1 relaxation of an l0 constraint.",
+   "page": 6
+  },
+  {
+   "name": "convolutional dictionaries with reciprocal weights",
+   "what_it_does": "Feedforward weights D_i and feedback weights D_i^T are reciprocal in each layer.",
+   "page": 6
+  },
+  {
+   "name": "feedback strength kFB",
+   "what_it_does": "Scales the coupling from layer 2 into layer 1; kFB = 0 leaves independent LASSO problems.",
+   "page": 6
+  },
+  {
+   "name": "back-projection to effective dictionary",
+   "what_it_does": "Maps an activity map of layer i back to visual space through D_1 ... D_i.",
+   "page": 5
+  },
+  {
+   "name": "association field and interaction map",
+   "what_it_does": "Averages the activity of neighbouring neurons around a central preferred orientation, giving a map read as a contour-integration field.",
+   "page": 10
+  },
+  {
+   "name": "end-zone and side-zone selectivity",
+   "what_it_does": "Reads the interaction map along the preferred axis (end-zone) and beside it (side-zone), with and without feedback.",
+   "page": 14
+  }
+ ],
+ "equations": {
+  "numbered_count": 25,
+  "state_variables": [
+   "gamma_i",
+   "D_i",
+   "x",
+   "kFB",
+   "lambda_i",
+   "theta",
+   "a-bar"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 9,
+  "not_printed": [
+   "alpha_i (l0 bound)",
+   "value of the fixed-point threshold T_fp",
+   "number of inference iterations",
+   "convolution padding"
+  ],
+  "table_page": 25
+ },
+ "integration": {
+  "method": "Iterative soft thresholding (FISTA, an accelerated ISTA) for inference, alternated with stochastic gradient descent on the dictionaries (Algorithm 1)",
+  "step": "eta_c equal to the inverse of the largest eigenvalue of D_i^T D_i",
+  "stated_on_page": 24
+ },
+ "simulations": [
+  {
+   "name": "dictionary learning on natural images and faces",
+   "figure": "Fig 2",
+   "shows": "Learned receptive fields and reconstructions of both layers at kFB = 1",
+   "inputs_printed": true
+  },
+  {
+   "name": "recruitment versus feedback strength",
+   "figure": "Fig 3",
+   "shows": "Percentage of active layer-1 neurons for kFB from 0 to 4",
+   "inputs_printed": true
+  },
+  {
+   "name": "interaction maps",
+   "figure": "Figs 5, 7, S3, S4",
+   "shows": "Interaction maps at 30 and 45 degrees and for six orientations, with and without feedback",
+   "inputs_printed": true
+  },
+  {
+   "name": "co-linearity and co-circularity versus kFB",
+   "figure": "Fig 6",
+   "shows": "Ratios relative to kFB = 0 in end-zone and side-zone",
+   "inputs_printed": true
+  },
+  {
+   "name": "relative activity of the interaction map",
+   "figure": "Figs 8, 9",
+   "shows": "Activity in end-zone, side-zone and classical RF, and along the preferred axis, for kFB from 1 to 4",
+   "inputs_printed": true
+  },
+  {
+   "name": "denoising of Gaussian noise",
+   "figure": "Figs 10, 11, S5, S6",
+   "shows": "SSIM of layer-1 and layer-2 representations for sigma 0 to 5, natural and faces, without retraining",
+   "inputs_printed": true
+  },
+  {
+   "name": "sparsity and denoising",
+   "figure": "Figs 12, 13",
+   "shows": "SSIM for lambda_1 of 0, 1.5 and 3.0 at kFB = 4, natural and faces",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "feedback-dependent facilitation of end-zone activity and suppression of side-zone activity",
+   "source_cited": "V1 and V4 feedback experiments cited in the text; the note does not name them and the paper does not analyse them"
+  },
+  {
+   "finding": "end-stopping",
+   "source_cited": null
+  },
+  {
+   "finding": "attention",
+   "source_cited": null
+  },
+  {
+   "finding": "cooling experiments",
+   "source_cited": null
+  },
+  {
+   "finding": "backward masking (psychophysics)",
+   "source_cited": "Wyatte et al. 2012 and 2014; taken from the literature and not tested in the paper"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "value of the fixed-point threshold T_fp (named T_stab in Table 1; the link is an inference)",
+   "inference iteration count not printed",
+   "alpha_i not valued (dropped for the l1 term)",
+   "convolution padding not printed",
+   "selection of 51 orientations from 64 with 13 removed is not stated"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "training data: Chicago Face Database and STL-10 splits",
+   "supplementary pseudo-code S1 Algo, named on p. 24 and not printed"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Rao and Ballard 1999",
+   "relation": "extends"
+  },
+  {
+   "work": "Sulam et al. 2017",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Beck and Teboulle 2009",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Sun et al. 2019 and Boutin et al. 2020",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Millidge et al. 2020",
+   "relation": "compares"
+  },
+  {
+   "work": "Friston 2008 and 2010 (free-energy framework)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gregor et al. 2011",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Sulam et al. 2017 (ref 37): hierarchical linear model of Eq 1, back-projection of Eq 3, convergence of alternating inference and learning",
+  "Beck and Teboulle 2009 (ref 69): ISTA and the inference step size",
+  "Sun et al. 2019 (ref 38) and Boutin et al. 2020 (ref 39): stacked LASSO sub-problems at kFB = 0"
+ ],
+ "key_claims": [
+  {
+   "claim": "The first layer learns Gabor-like V1 filters, and its interaction maps look like association fields even with feedback off.",
+   "page": 11
+  },
+  {
+   "claim": "Feedback from layer 2 makes layer-1 interaction maps more co-linear, raises end-zone activity and lowers classical RF and side-zone activity.",
+   "page": 14
+  },
+  {
+   "claim": "Feedback recruits more layer-1 neurons.",
+   "page": 8
+  },
+  {
+   "claim": "Feedback improves the structural similarity of layer-1 reconstructions of noisy images, although the network was never trained on degraded images.",
+   "page": 16
+  },
+  {
+   "claim": "Sparsity helps most when the input is strongly degraded.",
+   "page": 18
+  },
+  {
+   "claim": "To the authors' knowledge, this is the first time one model describes recurrent and feedback effects at both the neural and representational levels.",
+   "page": 2
+  }
+ ],
+ "limits_stated": [
+  "kFB and lambda_i are fixed values; attention may weight feedback by uncertainty, so the paper suggests input-specific values.",
+  "FISTA does not learn a lateral connectivity matrix; Gregor et al. (2011) is named as an unbuilt alternative.",
+  "Convolutional weight sharing is not biologically plausible, although locally connected synapses might serve.",
+  "The SDPC uses point estimates, a simplified version of free-energy models that estimate whole distributions.",
+  "On non-degraded images, layer-1 SSIM falls slightly as feedback or sparsity rises; the authors hypothesise the fixed parameters cause this.",
+  "Deeper networks for V4 and IT and precision-weighted message passing are named but not built.",
+  "The psychophysical comparisons are taken from the literature and not tested."
+ ],
+ "open_points": [
+  "The fixed-point threshold is named T_fp in the text and T_stab in Table 1; the identity is an inference.",
+  "The number of inference iterations and the value of alpha_i are not printed on any content page.",
+  "The 51 orientations in the Wilcoxon tests are inferred from 64 minus 13 removed; the text does not state the link.",
+  "The Chicago Face Database split (721 training, 400 test of 1804) leaves 683 images unassigned, and no page says what they are.",
+  "The Fig 3 bar heights and the curves in Figs 6, 8 to 13 are read from figures approximately.",
+  "It is not stated which Table 1 values were fitted and which were chosen; kFB = 1 is stated as fixed by choice.",
+  "Reference 40 is cited in the text but missing from the list; reference 9 is cut short as printed.",
+  "The S1 Algo pseudo-code is not printed on any page."
+ ],
+ "lamina": [
+  "kernel: the non-negative soft threshold (Eq 16) is a signal rule; the paper has no shunting rate.",
+  "pathway: the gradient inference (Eq 5) and dictionary learning (Eq 6) are linear terms with a threshold, not habituative or rate gates.",
+  "layer: layers 1 and 2 are convolutional stages read as V1 and V2, not laminar roles 6, 4 or 2/3.",
+  "learning: dictionary learning by gradient step (Eq 6) is a learning law, not the instar or outstar law.",
+  "laminart: feedback-driven association fields and end-zone effects touch the contour questions LAMINART addresses; no shared mechanism is printed."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters (T_fp and T_stab identity, alpha_i)",
+   "Simulations (Fig 3 values read approximately)"
+  ]
+ }
+}

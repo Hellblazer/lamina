@@ -1,0 +1,125 @@
+{
+  "tumbler": "1.12.318",
+  "title": "iCVI-ARTMAP: Accelerating and improving clustering using adaptive resonance theory predictive mapping and incremental cluster validity indices",
+  "authors": ["Leonardo Enzo Brito da Silva", "Nagasharath Rayapati", "Donald C. Wunsch II"],
+  "year": 2020,
+  "venue": null,
+  "kind": "model",
+  "verdict_note": "Table 1 (PDF p. 7) leaves p_i, Sigma_data and mu_data undefined and the iNI variant, reported in every synthetic and real-set comparison, needs them, while Algorithm 1 line 8 (p. 12) conflicts with the batch initialization of Section 4.5 (p. 11), so no reported simulation is fully printed.",
+  "family": ["art-unsupervised"],
+  "tags": ["icvi", "fuzzy-artmap", "fuzzy-art", "map-field", "cluster-validity-index", "merge-split", "incremental-update", "ini", "dual-vigilance", "fast-commit", "shrinkage", "offline-clustering"],
+  "summary": "iCVI-ARTMAP is an offline incremental clustering model built on fuzzy ARTMAP. It replaces the ARTb module with an incremental cluster validity index (iCVI) that chooses each sample's cluster label, and it caches cluster frequencies, means, compactness and covariances, updated recursively for add, remove, merge, split and no-operation steps. A merge and split heuristic runs once per epoch. Six iCVIs are tested (iNI, iCH, iWB, iXB, iDB, iPBM). On 16 synthetic sets the iNI variant has the lowest average ARI rank (1.78). On four real image sets it is competitive after DynAE or PCA projection. The authors report recursive updates up to two orders of magnitude faster than batch CVI computation. Performance depends on the chosen iCVI.",
+  "named_models": ["iCVI-ARTMAP", "iNI-ARTMAP", "bCVI-ARTMAP", "Fuzzy ART", "Fuzzy ARTMAP", "Dual vigilance fuzzy ART (DVFA)", "DynAE", "k-means", "GMM", "Spectral clustering", "VAT+FA", "VAT+DVFA"],
+  "mechanisms": [
+    {"name": "Fuzzy ART choice, match and resonance tests", "what_it_does": "Chooses the ARTa winner by choice activation T_j, checks the match M_J against vigilance rho_a, and learns the winner weight with rate beta_a (Eqs 1 to 4).", "page": 5},
+    {"name": "ARTMAP map field", "what_it_does": "Many-to-one matrix W^ab from ARTa categories to cluster labels, with its own match test (vigilance rho_ab) and learning rule (Eqs 5 to 7); label is the arg-max of the resonant row (Eq 29).", "page": 5},
+    {"name": "Fast commit", "what_it_does": "A new ARTa category takes the input as its weight and a row of ones in the map field; the design has no uncommitted node.", "page": 8},
+    {"name": "Incremental cluster validity index assignment", "what_it_does": "Assigns the sample to the cluster whose iCVI value is best when the sample is placed there (one-hot y, Eq 18).", "page": 8},
+    {"name": "Merge and split heuristic", "what_it_does": "Runs once per epoch: merges pairs while the iCVI improves and at least three clusters exist, and splits while fewer than k clusters exist and a split is possible; map field columns are updated by Eqs 19 to 24.", "page": 8},
+    {"name": "Compactness and mean recursions", "what_it_does": "Crisp compactness and mean updates on adding a sample (Eqs 9 to 15), taken from Moshtaghi et al. (2019) and Brito da Silva et al. (2020).", "page": 6},
+    {"name": "Recursive covariance update", "what_it_does": "Updates the cluster covariance on adding a sample (Eq 16); the first coefficient is printed as (n(t+1) - 2)/(n_i(t+1) - 1), with n not defined in the text.", "page": 6},
+    {"name": "Five-case cached statistic updates", "what_it_does": "Updates frequency, mean, compactness and covariance for add, remove, merge, split and no-operation (Eqs 25 to 28), so the iCVIs are not recomputed from scratch.", "page": 10},
+    {"name": "Pruning and shrinkage", "what_it_does": "When a sample leaves a category, its weight shrinks to the meet of the samples that remain; empty categories are pruned (Eq 30).", "page": 11}
+  ],
+  "equations": {
+    "numbered_count": 30,
+    "state_variables": ["T_j", "M_J", "w_j", "M^ab_J", "W^ab", "y", "CP_i", "n_i", "mu_i", "g_i", "N", "Sigma_i", "T^b_i"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": ["m (membership exponent in Eq 8; implemented compactness is crisp)", "c (Eq 23; read from the constant row, not chosen)", "p_i (Table 1 iNI row)", "Sigma_data (Table 1 iNI row)", "mu_data (Table 1 iCH, iWB, iPBM rows)"],
+    "table_page": 15
+  },
+  "integration": {
+    "method": null,
+    "step": "one sample per time step; no step size printed",
+    "stated_on_page": 9
+  },
+  "simulations": [
+    {"name": "Synthetic benchmark", "figure": "Table 4; Figures 4 and 5", "shows": "Best ARI over the parameter grid on 16 synthetic sets; printed average rank of iNI is 1.78, the lowest; GMM 3.56 and SC 4.88 are second and third.", "inputs_printed": true},
+    {"name": "Real image sets", "figure": "Table 5; Figure 3", "shows": "Best ARI on Olivetti (PCA 20), USPS, MNIST-test, MNIST and Fashion MNIST (DynAE 10); iNI average rank 1.20, GMM 2.40, iCH 4.30.", "inputs_printed": true},
+    {"name": "Epoch timing, batch versus incremental", "figure": "Figure 6", "shows": "Elapsed seconds for one epoch on ellipsoid.100d40c.1 as k goes from 2 to 40; average gain 53 times over the six CVIs. Curves are read from the figure, so values are approximate.", "inputs_printed": true},
+    {"name": "iCVI-selected parameters", "figure": "Tables 6 and 7", "shows": "ARI when rho_a and rho_ab are chosen by the iCVI value instead of ARI; iNI stays best on synthetic sets (average rank 1.72).", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "p_i, Sigma_data and mu_data used in Table 1 are not defined on any content page",
+      "The meaning of n in Eq 16 is not defined in the text",
+      "Algorithm 1 line 8 initializes from X_std, which conflicts with the batch initialization in Section 4.5",
+      "Match tracking epsilon is an input with no update rule"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Definitions of p_i, Sigma_data and mu_data for the iCVI formulas in Table 1",
+      "Meaning of n in the first coefficient of Eq 16",
+      "A ruling on the Algorithm 1 initialization conflict"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter et al. (1991)", "relation": "uses"},
+    {"work": "Carpenter et al. (1992)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Moshtaghi et al. (2019)", "relation": "cites-for-equations"},
+    {"work": "Brito da Silva et al. (2020)", "relation": "extends"},
+    {"work": "Brito da Silva and Wunsch (2017)", "relation": "uses"},
+    {"work": "Brito da Silva et al. (2019)", "relation": "compares"},
+    {"work": "Carpenter et al. (1995)", "relation": "cites-for-equations"},
+    {"work": "Mrabah et al. (2020)", "relation": "uses"},
+    {"work": "Handl and Knowles (2005)", "relation": "uses"},
+    {"work": "Lughofer (2008)", "relation": "compares"},
+    {"work": "Chenaghlou (2019)", "relation": "compares"},
+    {"work": "Xu et al. (2012)", "relation": "compares"},
+    {"work": "Smith et al. (2015)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter et al. (1991) for fuzzy ART, Eqs 1 to 4",
+    "Carpenter et al. (1992) for the fuzzy ARTMAP map field, Eqs 5 to 7",
+    "Carpenter et al. (1995) for the map field learning rule, Eq 7",
+    "Moshtaghi et al. (2019) and Brito da Silva et al. (2020) for the compactness and mean recursions, Eqs 8 to 15",
+    "Reference [62] for the recursive covariance, Eq 16",
+    "Ibrahim et al. (2018) for the membership exponent m, Eq 8 (no value given)"
+  ],
+  "key_claims": [
+    {"claim": "iCVI-ARTMAP is the first integration of iCVIs into an ARTMAP model, with fast recursive updates of the CVI variables for offline incremental clustering.", "page": 1},
+    {"claim": "iNI-ARTMAP outperforms fuzzy ART, dual vigilance fuzzy ART, k-means, GMM, spectral clustering and hierarchical clustering in the vast majority of the synthetic sets.", "page": 16},
+    {"claim": "iNI-ARTMAP performs competitively on the real sets after PCA or DynAE projection.", "page": 18},
+    {"claim": "The recursive computation gives speed-ups of up to two orders of magnitude over batch CVI computation (average 53 times on one data set).", "page": 19},
+    {"claim": "With the iCVI and a search range given, the method removes the need to set the two vigilance parameters carefully.", "page": 20}
+  ],
+  "limits_stated": [
+    "Performance depends on the selected iCVI and on its suitability to the data (abstract, Section 6).",
+    "Execution time is longer than that of the contenders, because iCVI values for every candidate assignment are computed across epochs (Section 5.7).",
+    "The number of clusters k must be supplied; the clustering experiments use the ground-truth count, and the method is not tested for choosing k.",
+    "The ground-truth partition is not the optimum of some CVIs (Section 5.7, Figure 5).",
+    "The speed comparison covers one data set.",
+    "Merges and splits are run only once per epoch because of cost (Section 4.3)."
+  ],
+  "open_points": [
+    "Table 2 lists five real image rows, while Section 5.1 says four real world image data sets; the intended count is not stated.",
+    "The meaning of n in Eq 16 is not settled by the text.",
+    "p_i, Sigma_data and mu_data are not defined on pages 1 to 20.",
+    "The hardware for the timing run is not printed; the speed figures come from one data set.",
+    "The number of shuffles of the synthetic sets is not stated.",
+    "Venue is not shown in the extracted text; the reference list (PDF pages 21 to 25) was not viewed.",
+    "Algorithm 1 initialization conflicts with the Section 4.5 text; match tracking epsilon has no update rule."
+  ],
+  "lamina": [
+    {"area": "match", "how": "Eqs 1 to 3 and 6 give the ART choice, match and resonance tests with reset through the map field, the closest published form to lamina's ART search and reset."},
+    {"area": "learning", "how": "Eqs 4 and 7 are the fuzzy ART and ARTMAP map field learning rules with rates beta_a and beta_ab."},
+    {"area": "kernel", "how": "None: the paper has no shunting rate or signal function."},
+    {"area": "pathway", "how": "None: no habituative gate, instar or outstar term is named on any content page."},
+    {"area": "layer", "how": "None: the model is not a laminar circuit."},
+    {"area": "cartword", "how": "None."},
+    {"area": "listparse", "how": "None."},
+    {"area": "kg14", "how": "None."},
+    {"area": "laminart", "how": "None."},
+    {"area": "lightness", "how": "None."},
+    {"area": "fillingin", "how": "None."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict recorded. The note records Audit A (all content pages 1 to 20 checked as images), Audit B (text audit, 12 corrections), and two Codex reconciliation passes; the second pass records 0 material corrections.",
+    "sections_flagged_uncertain": ["Uncertain: Table 2 row count", "Uncertain: meaning of n in Eq 16", "Uncertain: speed figures from one data set; hardware not printed"]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tumbler": "1.12.310",
+  "headline": "Simulation 1 runs 25 DG granule cells with prewired EC weights on grid periods of 40 and 50 cm over a 6 m track, and 10 of the 25 cells develop place fields (Figure 3a and 3b).",
+  "headline_page": "9-10",
+  "one_line": "Spiking dentate gyrus granule cells driven by periodic grid-cell inputs; the 40/50 cm simulation gives place fields in 10 of 25 cells.",
+  "equations_complete": false,
+  "state_variables": 4,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 1,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 4,
+  "items": [
+    {"item": "Prewired EC-to-DG weights for 24 of the 25 granule cells (Table 1a prints one cell: 0.9 on the strong grid index, 0.05 elsewhere)", "class": "constant", "page": "9", "status": "no_source", "source": "", "where": "The paper says 25 custom weight sets were used and prints one; the other 24 are not given and no source is named for them"},
+    {"item": "Axonal delays built into the time reset of the conductance shape in eq. (4)", "class": "constant", "page": "16", "status": "named_source_not_held", "source": "Gorchetchnikov and Hasselmo (2005), cell model implemented in KInNeSS; not in the collection", "where": "Paper states the cell model is from that source; no delay values are printed"},
+    {"item": "EC grid-burst input waveform (burst shape and firing profile of each grid input)", "class": "input", "page": "15", "status": "no_source", "source": "", "where": "Paper calls EC cells periodic burst generators with no waveform or equation; the 10 Hz theta-bound rate (p. 9) is the only printed input parameter"},
+    {"item": "EC grid input phase relative to position", "class": "input", "page": "15", "status": "no_source", "source": "", "where": "Not printed; no source named"},
+    {"item": "Integration method and time step for the spiking simulation", "class": "numerical-procedure", "page": "1-23 (none printed)", "status": "named_source_not_held", "source": "KInNeSS package, Gorchetchnikov and Hasselmo (2005); not in the collection", "where": "Paper names KInNeSS for the simulations and states no integrator or step; the held note 1.12.262 covers an STDP rule only and gives no integrator"},
+    {"item": "Spike reset rule after the quadratic integrate-and-fire threshold is crossed", "class": "function-or-kernel", "page": "18", "status": "named_source_not_held", "source": "Gorchetchnikov and Hasselmo (2005), cell model; not in the collection", "where": "Eq. (9) gives the current and the threshold; no reset is printed"},
+    {"item": "Initial conditions: somatic, dendritic and interneuron potentials and synaptic conductance time states at t = 0", "class": "initial-condition", "page": "16-18", "status": "no_source", "source": "", "where": "Paper states spike reset and initial conditions are not given; no source named"}
+  ]
+}

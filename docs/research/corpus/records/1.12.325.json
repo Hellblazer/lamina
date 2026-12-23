@@ -1,0 +1,420 @@
+{
+ "tumbler": "1.12.325",
+ "title": "A Path Toward Explainable AI and Autonomous Adaptive Intelligence: Deep Learning, Adaptive Resonance, and Models of Perception, Emotion, and Action",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2020,
+ "venue": "Frontiers in Neurorobotics 14:36",
+ "kind": "review",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "boundary-surface-vision",
+  "deep-learning-or-transformer",
+  "motor-control",
+  "reinforcement-cogem",
+  "spatial-navigation",
+  "speech-and-language"
+ ],
+ "tags": [
+  "adaptive-resonance",
+  "matching-rule",
+  "vigilance",
+  "match-tracking",
+  "fuzzy-artmap",
+  "vite",
+  "vam",
+  "direct",
+  "sovereign",
+  "motivator",
+  "fidos",
+  "back-propagation"
+ ],
+ "summary": "Grossberg's review argues that back propagation and deep learning cannot give explainable, reliable adaptive intelligence, and that Adaptive Resonance Theory and the biological models built on it can. It contrasts 17 properties of ART with back propagation, describes the ART matching rule, search cycle and match tracking, and surveys its perception, emotion, motor and navigation models. It reports no new simulations. It summarizes earlier ART, VITE, VAM, DIRECT and SOVEREIGN results and shows fuzzy ARTMAP only as schematics. Its equations appear as prose or figure-level expressions, so none of the models can be integrated from the paper.",
+ "named_models": [
+  "ART",
+  "ART 1",
+  "Fuzzy ARTMAP",
+  "ARTMAP",
+  "ARTSTREAM",
+  "FACADE",
+  "MOTIVATOR",
+  "VITE",
+  "VAM",
+  "DIRECT",
+  "DIVA",
+  "SOVEREIGN",
+  "SOVEREIGN2",
+  "GridPlaceMap",
+  "ARTSCAN",
+  "CRIB"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART matching rule",
+   "what_it_does": "Modulatory on-center off-surround: bottom-up input and top-down expectation together fire matched cells (two-against-one); unmatched cells are inhibited (one-against-one).",
+   "page": 7
+  },
+  {
+   "name": "Orienting system and vigilance reset",
+   "what_it_does": "Net input rho|I| - |X*| drives arousal and a non-specific reset to F2 when positive; resonance when nonpositive.",
+   "page": 14
+  },
+  {
+   "name": "Memory search",
+   "what_it_does": "Reset inhibits the winning category Y, removes top-down V and begins a search for a new category Y*.",
+   "page": 8
+  },
+  {
+   "name": "Feature-category resonance",
+   "what_it_does": "Synchronizes and prolongs STM in the matched pattern and triggers learning in bottom-up and top-down LTM traces.",
+   "page": 9
+  },
+  {
+   "name": "Shunting competition in F2",
+   "what_it_does": "Recurrent lateral inhibition normalizes activity (contrast normalization) and selects the categories with the largest inputs.",
+   "page": 6
+  },
+  {
+   "name": "Complement coding",
+   "what_it_does": "Input and target vectors are coded as (a, a^c) and (b, b^c) with a^c = 1 - a and b^c = 1 - b.",
+   "page": 14
+  },
+  {
+   "name": "Match tracking",
+   "what_it_does": "When ARTb mispredicts, vigilance in ARTa is raised just above the analog match, giving minimax learning; a prediction counts only when the analog match exceeds rho_a.",
+   "page": 12
+  },
+  {
+   "name": "Boundary-gated filling-in in FIDOs",
+   "what_it_does": "Boundary contour and feature contour signals converge in depth-selective filling-in domains.",
+   "page": 15
+  },
+  {
+   "name": "Surface-shroud resonance",
+   "what_it_does": "Predicted resonance between V4 surfaces and the parietal attentional shroud.",
+   "page": 15
+  },
+  {
+   "name": "Stream-shroud resonance",
+   "what_it_does": "Predicted auditory analogue of surface-shroud resonance; the paper calls it an assumption.",
+   "page": 16
+  },
+  {
+   "name": "Drive-value and cognitive-emotional resonance",
+   "what_it_does": "Object categories in ITA and RHIN, value categories in AMYG and LH, object-value categories in ORB and MORB; conditioned reinforcer learning ITA to AMYG and incentive motivational learning AMYG to ORB.",
+   "page": 17
+  },
+  {
+   "name": "VITE difference vector and GO outflow",
+   "what_it_does": "D = T - P is thresholded as [D]+ = max(D, 0); the outflow [D]+ G, with G the GO signal, is integrated by P until P equals T.",
+   "page": 18
+  },
+  {
+   "name": "Match and mismatch learning",
+   "what_it_does": "Match learning in the What stream and mismatch learning in the Where stream, together giving a self-stabilizing system.",
+   "page": 18
+  },
+  {
+   "name": "VAM mismatch learning",
+   "what_it_does": "Endogenous random generator ERG+ and opponent ERG- with a Now Print gate carry P to T; D drives LTM changes in the T-to-D pathway during calibration.",
+   "page": 19
+  },
+  {
+   "name": "Back-propagation error transport",
+   "what_it_does": "Output error delta_k and weight-transported hidden error delta_j, cited as the non-local teaching signal the paper contrasts with local teaching in VAM.",
+   "page": 3
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "delta",
+   "S",
+   "x",
+   "w",
+   "theta",
+   "rho",
+   "I",
+   "X*",
+   "a",
+   "b",
+   "D",
+   "T",
+   "P",
+   "G",
+   "dP/dt"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 3,
+  "not_printed": [
+   "learning rate in the Figure 7 simulations (text says high, no number)",
+   "theta_j and theta_k bias terms in Figure 1 (symbols only)",
+   "sigmoid f (drawn, no formula)",
+   "initial vigilance (stated as as low as possible; no number)",
+   "rho_a (no numeric value)",
+   "lambda, theta_Z* and Fisher matrix F in the Kirkpatrick et al. method",
+   "VITE parameters for the Georgopoulos fits",
+   "VAM and T-to-D gains",
+   "LTM learning rates and laws",
+   "step size and numerical integration method"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ABCAD list catastrophic forgetting in ART 1 with and without top-down matching (Carpenter and Grossberg 1987)",
+   "figure": "Figure 6 (page 10); input constraints in Figure 5 (page 9)",
+   "shows": "Category coding of pattern A on each presentation: node 1 when first in the sequence, node 2 when fourth, so A is recoded on every trial.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Alphabet learning in ART 1 at vigilance 0.5 and 0.8 (Carpenter and Grossberg 1987)",
+   "figure": "Figure 7 (page 11)",
+   "shows": "Four categories learned from the first 20 letters at vigilance 0.5 and nine at 0.8, as stated in the text; the figure shows templates, not counts.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Fuzzy ARTMAP map and match tracking",
+   "figure": "Figures 8 and 9 (page 12)",
+   "shows": "Schematics adapted from Carpenter et al. 1992 and Carpenter and Grossberg 1992; no data.",
+   "inputs_printed": false
+  },
+  {
+   "name": "VITE simple arm movement compared with Georgopoulos et al. (1982) monkey recordings",
+   "figure": "Figure 13 (page 20)",
+   "shows": "Four VITE curves (difference vector, GO signal, present position, outflow velocity) against time from 0 to 1.49, placed beside a motor-cortex histogram and raster; the match is shown by this comparison and described in the text. Values read from figure, approximate.",
+   "inputs_printed": false
+  },
+  {
+   "name": "VAM calibration (Gaudiano and Grossberg 1991, 1992)",
+   "figure": "Figure 12B (page 19), schematic",
+   "shows": "Workspace sampling during a critical period and learning of the LTM traces used by later volitional reaches.",
+   "inputs_printed": false
+  },
+  {
+   "name": "DIRECT simulations (Bullock et al. 1993)",
+   "figure": null,
+   "shows": "First-try reaching, tool-tip placement without measuring tool length or angle, reaching with the elbow fixed, and memory-guided reach when blindfolded. Stated in prose.",
+   "inputs_printed": null
+  },
+  {
+   "name": "SOVEREIGN virtual-reality navigation (Gnadt and Grossberg 2008)",
+   "figure": null,
+   "shows": "Navigation to a rewarded goal, described in prose on page 23.",
+   "inputs_printed": null
+  },
+  {
+   "name": "CRIB shared-attention skill learning (Grossberg and Vladusich 2010)",
+   "figure": null,
+   "shows": "Cited as explaining and simulating learning from a teacher at another spatial location; no results or protocol given.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Catastrophic forgetting in back propagation and in ART without top-down matching",
+   "source_cited": "McCloskey and Cohen 1989; Ratcliff 1990; French 1999 (cited for the forgetting phenomenon); the ABCAD simulation is Carpenter and Grossberg 1987"
+  },
+  {
+   "finding": "Motor-cortex cell activity around movement onset during arm reaching, matched by the VITE difference vector and GO signal",
+   "source_cited": "Georgopoulos et al. 1982"
+  },
+  {
+   "finding": "Neglect, agnosia and sustained-attention deficits after parietal lesions, cited as support for surface-shroud resonance",
+   "source_cited": null
+  },
+  {
+   "finding": "Stable category coding in ART with match learning, against unstable coding without top-down matching",
+   "source_cited": "Carpenter and Grossberg 1987"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "The paper is a review; it gives no single circuit to rebuild.",
+   "ART short-term memory equations and long-term memory learning laws are not given.",
+   "Fuzzy ARTMAP algebraic equations are explicitly not reviewed in the paper (section 2.14, page 14).",
+   "VITE rate equations for T, P and G and their constants are not given.",
+   "VAM, DIRECT, DIVA and MOTIVATOR are given as block diagrams and prose only; SOVEREIGN as prose only."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Membrane and learning equations for ART, from the primary ART papers (Carpenter and Grossberg 1987, 1988).",
+   "Fuzzy ARTMAP algebraic equations (Carpenter et al. 1992).",
+   "VITE rate equations, gains and step size (Bullock and Grossberg 1988, 1989).",
+   "VAM gains and calibration (Gaudiano and Grossberg 1991, 1992).",
+   "SOVEREIGN results and equations (Gnadt and Grossberg 2008; Grossberg 2019a, 2020)."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg 1987, 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991, 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock et al. 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Guenther 1995",
+   "relation": "uses"
+  },
+  {
+   "work": "Gnadt and Grossberg 2008",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 2019a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. 2004",
+   "relation": "uses"
+  },
+  {
+   "work": "Dranias et al. 2008; Grossberg 2018",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pilly 2014",
+   "relation": "uses"
+  },
+  {
+   "work": "Rumelhart et al. 1986",
+   "relation": "compares"
+  },
+  {
+   "work": "Hinton et al. 2012; Le Cun et al. 2015",
+   "relation": "compares"
+  },
+  {
+   "work": "Kirkpatrick et al. 2017",
+   "relation": "compares"
+  },
+  {
+   "work": "Clune et al. 2013",
+   "relation": "compares"
+  },
+  {
+   "work": "Velez and Clune 2017",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Back propagation and deep learning cannot give explainable, reliable adaptive intelligence, while ART resolves the stability-plasticity dilemma and catastrophic forgetting.",
+   "page": 5
+  },
+  {
+   "claim": "Vigilance sets how concrete or general the learned prototypes are and, within those limits, protects earlier categories from catastrophic forgetting.",
+   "page": 10
+  },
+  {
+   "claim": "Match learning in the What stream and mismatch learning in the Where stream are complementary and together give a self-stabilizing system.",
+   "page": 18
+  },
+  {
+   "claim": "Surface-shroud resonance between V4 and posterior parietal cortex is a prediction of the surface system.",
+   "page": 15
+  },
+  {
+   "claim": "The VITE difference vector and GO signal match motor-cortex recordings from reaching monkeys.",
+   "page": 20
+  }
+ ],
+ "limits_stated": [
+  "Fuzzy ARTMAP's algebraic equations will not be reviewed in the paper (section 2.14, page 14).",
+  "The SOVEREIGN and SOVEREIGN2 results are summarized in Grossberg (2019a, 2020), not in this paper (section 6, page 23).",
+  "The conversion of rate models to spiking models is asserted for rate models whose cells obey the membrane equations, citing Cao and Grossberg 2012, with no spiking equations given.",
+  "The auditory stream-shroud resonance is called an assumption, supported by evidence summarized in Grossberg (2017b) (section 3.3).",
+  "The surface-shroud, stream-shroud and conscious-state claims are predictions (sections 3.2, 3.3, 5.1)."
+ ],
+ "open_points": [
+  "VITE parameters used for the Georgopoulos fits are not printed on any page.",
+  "VITE outflow is printed as [D]+ G in running text and Figure 12A; the extracted text shows a dot on G that the page does not show, so the page view decides.",
+  "The Figure 7 template count (four and nine categories) comes from the page 10 text; figure panels were not counted template by template.",
+  "Figure 13 axis values are read from the figure and are approximate.",
+  "Fuzzy ARTMAP rectangle update rule is stated in prose and is not printed as a formula; it is not in the equations list.",
+  "The catalog entry has no author and no year; the paper gives Stephen Grossberg as sole author and 2020."
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "F2 is a shunting competitive field with contrast normalization (section 2.4, 2.6); the paper gives no shunting rate equation."
+  },
+  {
+   "area": "pathway",
+   "how": "VITE difference vector with the thresholded term [D]+ = max(D, 0) and the GO-signal product [D]+ G (section 5.2); LTM learning laws are not given."
+  },
+  {
+   "area": "layer",
+   "how": "none. The paper's levels are ART F1 and F2 and VITE stages, not layers 6, 4 or 2/3."
+  },
+  {
+   "area": "cartword",
+   "how": "none."
+  },
+  {
+   "area": "listparse",
+   "how": "none."
+  },
+  {
+   "area": "kg14",
+   "how": "none."
+  },
+  {
+   "area": "laminart",
+   "how": "none. Boundary and surface systems are described in FIDO terms, not as LAMINART circuits."
+  },
+  {
+   "area": "lightness",
+   "how": "none."
+  },
+  {
+   "area": "fillingin",
+   "how": "Boundary-gated filling-in in depth-selective FIDOs from boundary and feature contour signals (section 3.1, page 15)."
+  },
+  {
+   "area": "match",
+   "how": "ART matching rule, vigilance inequality rho|I| - |X*|, orienting reset, memory search and match tracking (sections 2.5 to 2.13, pages 6 to 14)."
+  },
+  {
+   "area": "learning",
+   "how": "ART bottom-up and top-down LTM learning on resonance, and match versus mismatch learning in VITE and VAM (pages 9, 18, 19); the paper does not use the terms instar or outstar."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain: VITE outflow array form, VITE fit parameters, Figure 7 template count",
+   "Equations: section 2.13 rewrite and VITE outflow rows, where extracted text and page views differ (page view decided)",
+   "Index quality: catalog author and year missing; duplicated extraction text"
+  ]
+ },
+ "verdict_note": "The paper prints a few expressions from its models (the vigilance inequality on p. 14 and the VITE outflow [D]^+ G on p. 18) but not the ART short-term and long-term memory equations or the VITE rate equations, and it sends the reader to the primary papers for them (pp. 14, 18), so the equations needed to build its models are not in this paper."
+}

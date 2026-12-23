@@ -1,0 +1,154 @@
+{
+  "tumbler": "1.12.470",
+  "title": "A Neural Model of Contour Integration in the Primary Visual Cortex",
+  "authors": ["Zhaoping Li"],
+  "year": 1998,
+  "venue": "Neural Computation 10, 903-940",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "spiking-and-oscillation"],
+  "tags": [
+    "contour-integration",
+    "association-field",
+    "excitatory-inhibitory-oscillator",
+    "disynaptic-inhibition",
+    "top-down-control",
+    "synchrony",
+    "closure-effect",
+    "heeger-normalization",
+    "v1-saliency"
+  ],
+  "summary": "Li builds a model of contour enhancement in V1 from known V1 elements. Each grid point holds 12 edge segments, and each segment is an excitatory cell driving an inhibitory interneuron. Colinear monosynaptic excitation links segments on a smooth contour, and disynaptic inhibition links segments orthogonal to the line between them. The paper analyses a single edge, a line and a circle, then simulates synthetic and natural images. Contours come out more salient than noise, closed contours more than open ones, and aligned segments oscillate in synchrony. Top-down control on inhibitory cells can enhance, suppress or fill in a contour without creating one absent from the input. The closure effect is much weaker than psychophysics, and the model is single-scale.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "local excitatory-inhibitory oscillator", "what_it_does": "Each segment's excitatory cell drives its own inhibitory cell with unit weight, and the inhibitory output acts back on the excitatory cell; the pair is the recurrent unit of the circuit.", "page": 7},
+    {"name": "colinear horizontal excitation (J)", "what_it_does": "Monosynaptic positive input from the output of segments on a smooth contour through both cells; large for smooth contours, falls with curvature and distance. The paper calls the colinear component an association field after Field et al. (1993).", "page": 11},
+    {"name": "disynaptic orthogonal inhibition (W)", "what_it_does": "Output of a segment is routed through the inhibitory cell of another location to inhibit the excitatory cell when the preferred orientations are roughly orthogonal to the displacement between them.", "page": 11},
+    {"name": "self-excitation (J_o)", "what_it_does": "Excitatory self-feedback term with strength J_o = 0.8; with the colinear term it sets the linear eigenvalue of a contour.", "page": 7},
+    {"name": "hypercolumn-internal inhibition (psi)", "what_it_does": "Inhibitory output of orientation neighbours within one hypercolumn acts on the excitatory cell, weighted by an even function of the orientation difference (1 at zero, 0.8 at 15 degrees, 0.7 at 30 degrees, 0 otherwise).", "page": 32},
+    {"name": "squared-activity normalization current", "what_it_does": "Background current to excitatory cells equal to -2.0 times the square of a local mean of g_x; the paper cites Heeger (1992) and says other short-time-constant interneurons could carry it.", "page": 32},
+    {"name": "top-down control on inhibitory cells", "what_it_does": "A control current applied to inhibitory cells of target segments with orientation spread psi; positive control suppresses a contour and negative control enhances it, and a control on an absent line creates no response.", "page": 21},
+    {"name": "synchrony and oscillation as readout of contour strength", "what_it_does": "Oscillation strength and synchrony between segments rise with contour length, smoothness and closure; the linearized analysis gives a common amplitude and phase for a constant-curvature contour with uniform inputs.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 26,
+    "state_variables": ["x_i,theta (excitatory cell)", "y_i,theta (inhibitory cell)", "g_x (excitatory output)", "g_y (inhibitory output)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "integration method and time step",
+      "grid spacing in physical units",
+      "grid size of each simulation",
+      "noise distribution",
+      "input strengths for the Figure 5B edge map",
+      "set S in the normalization term A.6"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "synthetic image", "figure": "5A", "shows": "Line and circle segments are roughly 2.5 times as salient as noise segments; output is the temporal average of g_x over 24 membrane time constants.", "inputs_printed": true},
+    {"name": "edge map of a natural photograph", "figure": "5B", "shows": "Weak contours at the chin, hat brim and hat top are more or less preserved; the paper names aliasing, artificial gaps and single-scale sampling as failures.", "inputs_printed": false},
+    {"name": "straight line enhancement and fill-in", "figure": "6A, 7, 9C", "shows": "Segments on a line act as isolated edges until some reach threshold, then subthreshold segments fill in from their neighbours.", "inputs_printed": true},
+    {"name": "open and closed contours, line and circle", "figure": "7", "shows": "The closed line is the most salient; the text does not quantify the gap to the circle; segments near the ends of an open contour lose 20 to 30 percent.", "inputs_printed": true},
+    {"name": "oscillation of line and circle", "figure": "7", "shows": "The line oscillates at a lower frequency and with stronger oscillation than the circle; the paper says the nonlinearity makes the frequency prediction imprecise.", "inputs_printed": true},
+    {"name": "asynchronous onset of two line groups", "figure": "8A", "shows": "Synchrony within the line is reached within one oscillation cycle after the later group starts.", "inputs_printed": null},
+    {"name": "overlapping circle and line with simultaneous onset", "figure": "8B", "shows": "Line segments synchronize more with each other than circle segments do; circle segments near the line are distorted.", "inputs_printed": null},
+    {"name": "top-down control of circle, line and gapped line", "figure": "9A-9C", "shows": "Enhancement of the circle, suppression of the line, no line created by control on an absent line, and a gapped line filled in more completely under control than by V1 excitation alone.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Contextual enhancement of V1 responses by collinear bars in the surround", "source_cited": "Kapadia, Ito, Gilbert and Westheimer (1995)"},
+    {"finding": "Stronger contour enhancement at low input contrast", "source_cited": "Kapadia et al. (1995); Kovacs and Julesz (1993)"},
+    {"finding": "Weak closure effect in contour detection", "source_cited": "Kovacs and Julesz (1993)"},
+    {"finding": "Detection of smooth contours among random edge segments", "source_cited": "Field, Hayes and Hess (1993)"},
+    {"finding": "Oscillations at 40 to 60 Hz and synchrony between distant cells", "source_cited": "Gray and Singer (1989); Eckhorn et al. (1988); Singer and Gray (1995)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The integration method and time step are not stated.",
+      "The grid spacing in physical units and the grid size of each simulation are not stated.",
+      "The boundary condition for open contours and for images is not stated; only the line's periodic boundary is given.",
+      "The set S in the normalization term A.6 is not defined.",
+      "The input strengths for Figure 5B are not printed.",
+      "The noise distribution is not given.",
+      "The sign rule for the angles theta1 and theta2 is given in words only.",
+      "The third case of A.2 is printed as 0 < L_y <= y, which is probably meant as L_y <= y."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice of integrator, time step and grid size, which a port would have to make and record.",
+      "A source for the Figure 5B edge-detection input strengths, which the paper names but does not give.",
+      "Heeger (1992) for the form and scope of the normalization, which the paper follows after that model."
+    ]
+  },
+  "builds_on": [
+    {"work": "Shepherd (1990)", "relation": "uses"},
+    {"work": "Li and Hopfield (1989)", "relation": "uses"},
+    {"work": "Li (1990)", "relation": "uses"},
+    {"work": "Somers, Todorov, Siapas and Sur (1995)", "relation": "uses"},
+    {"work": "Heeger (1992)", "relation": "uses"},
+    {"work": "Zucker, Dobbins and Iverson (1989)", "relation": "compares"},
+    {"work": "Grossberg and Mingolla (1985)", "relation": "compares"},
+    {"work": "Yen and Finkel (1997)", "relation": "compares"},
+    {"work": "Braun, Niebur, Schuster and Koch (1994)", "relation": "compares"},
+    {"work": "Shashua and Ullman (1988)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Contour enhancement and neural synchrony can come from known V1 elements alone, and both grow with contour length, smoothness and closure.", "page": null},
+    {"claim": "Top-down feedback to inhibitory cells can enhance, suppress or segment contours without creating contours absent from the input.", "page": 21},
+    {"claim": "Line and circle segments are roughly 2.5 times as salient as noise segments in the synthetic image.", "page": 14},
+    {"claim": "Enhancement of a contour segment against background reaches 200 to 300 percent near threshold and about 100 percent at higher input strengths.", "page": 15}
+  ],
+  "limits_stated": [
+    "The closure effect is much weaker than in psychophysics, and the paper does not know whether more sophisticated neurons or mechanisms beyond V1 would strengthen it.",
+    "The model is single-scale, so it cannot represent contours defined at several scales; image sampling is a problem for natural images.",
+    "The model addresses only the local saliency of segments, not the saliency of a whole contour.",
+    "Stereo, motion, colour and other dimensions are not included, though the paper says they could be added.",
+    "The flexible gain control and receptive-field adaptation of V1 are not captured; the normalization is a fixed squared-activity current.",
+    "Tilt illusion results depend on how the contextual stimuli are placed and are ambiguous; illusory contours are not modelled, and the way higher areas compute the control signal is not modelled.",
+    "Idealizations: a 1:1 ratio of excitatory to inhibitory cells, no connections between inhibitory cells, and no direct visual input to inhibitory cells; the paper says these can be relaxed without essential change but does not show it.",
+    "Saliency measured as a temporal average changes little with contour characteristics, while a peak measure changes more.",
+    "Contour integration is most likely completed by higher visual centres, which are absent from the model; the model aims at how V1 contributes rather than at best contour performance.",
+    "The oscillation may be an epiphenomenon, since the enhancement problem does not need it."
+  ],
+  "open_points": [
+    "The numerical method, time step, grid spacing and number of grid points in each simulation are not in the extracted text.",
+    "The sign rule for theta1 and theta2 is given in words only.",
+    "The set S in A.6 is not defined; only the neighbourhood S_i is.",
+    "The third case of A.2 is printed as 0 < L_y <= y, and the intended condition is not settled by the page.",
+    "The noise distribution is not given.",
+    "The signed fractional power in W (p. 33) is printed without absolute-value signs, and the paper does not resolve it.",
+    "The Figure 5B input strengths are named as coming from edge detection on a photograph, but the values are not printed.",
+    "The grid is hexagonal in the Figure 7 example; the grid of the other simulations is not stated.",
+    "Which V1 cells are the true feedback targets is not clear; the paper chooses inhibitory interneurons and calls the evidence mixed.",
+    "The text cites Yen and Finkel as 1996 in section 4.4 and as 1997 in the reference list; the note uses 1997."
+  ],
+  "lamina": {
+    "kernel": "Gain functions A.1 and A.2 are piecewise-linear signal functions with threshold and saturation for g_x and g_y; the note does not say whether the cell dynamics are shunting.",
+    "pathway": "Colinear excitation J, disynaptic orthogonal inhibition W, hypercolumn inhibition psi (A.3), top-down control (A.4) and the normalization current (A.6) are weighted horizontal and feedback terms.",
+    "layer": "One excitatory-inhibitory pair per segment in V1; the paper assigns no cells to layers 6, 4 or 2/3.",
+    "cartword": null,
+    "listparse": null,
+    "kg14": null,
+    "laminart": null,
+    "lightness": null,
+    "fillingin": null,
+    "match": null,
+    "learning": null
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Codex reconciliation, second pass (left unverified)"
+    ]
+  },
+  "verdict_note": "The equations are printed (3.1 to 3.20, A.1 to A.6), but the text prints no integrator, time step or physical grid spacing for any simulation (the Parameters section, p. 31 to 33, names none), so every simulation needs a numerical choice from outside the paper."
+}

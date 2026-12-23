@@ -1,0 +1,27 @@
+{
+  "tumbler": "1.12.568",
+  "headline": "Figure 7: the completion field for two source-sink pairs, summed over 36 orientations, with sigma squared = 0.005 and tau = 20 (first simulated result, reported before the Ehrenstein and Kanizsa demonstrations).",
+  "headline_page": "PDF p. 14",
+  "equations_complete": true,
+  "state_variables": 4,
+  "missing_total": 7,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "quantitative_target": false,
+  "one_line": "Stochastic completion field: a random walk prior with decay whose source-sink product gives illusory contour shape and salience. Figure 7 shows two source-sink completions.",
+  "items": [
+    {"item": "Monte Carlo segment length (trajectories are chains of segments with real-valued endpoints)", "class": "numerical-procedure", "page": "13", "status": "no_source", "source": null, "where": null},
+    {"item": "Per-step conversion of the angle variance sigma squared into Monte Carlo angle increments", "class": "numerical-procedure", "page": "13", "status": "no_source", "source": null, "where": null},
+    {"item": "Monte Carlo time step", "class": "numerical-procedure", "page": "13", "status": "no_source", "source": null, "where": null},
+    {"item": "Quadrature convention for the continuous-angle convolutions", "class": "numerical-procedure", "page": "13", "status": "no_source", "source": null, "where": null},
+    {"item": "Discrete subsampling rule from the continuous field to the 128 x 128 x 36 arrays", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": null, "where": null},
+    {"item": "Grid spacing in physical units", "class": "constant", "page": "14", "status": "no_source", "source": null, "where": null},
+    {"item": "Time unit for the decay fraction 1 - e^(-1/tau)", "class": "constant", "page": "6", "status": "no_source", "source": null, "where": null}
+  ]
+}

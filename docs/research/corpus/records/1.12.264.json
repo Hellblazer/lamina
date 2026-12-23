@@ -1,0 +1,229 @@
+{
+  "tumbler": "1.12.264",
+  "title": "How Do We See a Changing World?",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Conscious MIND Resonant BRAIN, Oxford University Press, pp. 280-288 (book chapter 7)",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": [
+    "bcs",
+    "laminart",
+    "smart",
+    "gated-dipole",
+    "habituative-gate",
+    "boundary-reset",
+    "visual-persistence",
+    "illusory-contour",
+    "spatial-impenetrability",
+    "antagonistic-rebound",
+    "kanizsa-inducers",
+    "orientation-adaptation"
+  ],
+  "summary": "Chapter 7 of Grossberg's Conscious MIND Resonant BRAIN asks how boundaries are formed and then reset when a scene changes, so that they do not leave comet tails behind moving objects. Its answer adds habituative transmitter gates to the spatial competition pathways of the BCS, which turns the boundary circuit into a set of gated dipoles. Offset of an input then produces an antagonistic rebound in the perpendicular orientation channel, which inhibits the bipole cells supporting the boundary. The chapter reports that this one mechanism qualitatively and parametrically matches visual persistence data: flash duration and luminance for real and illusory contours, orientation adaptation, flanker spacing and interstimulus interval. Only the Figure 7.2b simulation is called qualitative; no equations or parameter values are printed.",
+  "named_models": [
+    "BCS (Boundary Contour System)",
+    "LAMINART",
+    "SMART",
+    "gated dipole microcircuit"
+  ],
+  "mechanisms": [
+    {
+      "name": "habituative transmitter gate (MTM trace)",
+      "what_it_does": "Added at the synaptic knobs of the spatial competition pathways, so that habituation acts before orientational competition.",
+      "page": 4
+    },
+    {
+      "name": "gated dipole with antagonistic rebound",
+      "what_it_does": "Each tonic hypercomplex channel is one side of a gated dipole; offset of an input gives a rebound in the perpendicular orientation channel.",
+      "page": 6
+    },
+    {
+      "name": "tonic arousal, opponent interaction and half-wave rectified output",
+      "what_it_does": "Three of the four ingredients of the rebound, listed with the habituative transmitters; the chapter prints no functional form for them.",
+      "page": 4
+    },
+    {
+      "name": "spatial impenetrability by rebound inhibition",
+      "what_it_does": "The rebound inhibits the bipole cells that supported the boundary, which is the same mechanism the chapter gives for bipole reset.",
+      "page": null
+    },
+    {
+      "name": "boundary reset as an emergent property",
+      "what_it_does": "Reset comes from several mechanisms acting together, not from a separate reset unit.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 5,
+    "not_printed": [
+      "rate equation constants of the BCS, LAMINART and SMART",
+      "habituation law",
+      "rebound and inhibition gains",
+      "kernels and field sizes",
+      "time constants",
+      "simulation step",
+      "fitted parameters, if any",
+      "flash durations and luminances used in the simulations beyond the five legend luminances"
+    ],
+    "table_page": 5
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "persistence against flash duration and luminance (BCS)",
+      "figure": "7.2b",
+      "shows": "Qualitative reproduction of the decreasing persistence trends for real contours; the text calls this simulation qualitative.",
+      "inputs_printed": null
+    },
+    {
+      "name": "illusory and real contour persistence (BCS)",
+      "figure": "7.4b",
+      "shows": "Reset times for Kanizsa squares with edge and line-end inducers (two upper curves), and three real-contour curves that replicate the Bowen et al. data.",
+      "inputs_printed": null
+    },
+    {
+      "name": "inward erosion of an illusory contour",
+      "figure": "7.5",
+      "shows": "Boundary signal strength over time and space as the illusory contour erodes from its inducers to its middle; the text says it was published as Figure 8 of Francis, Grossberg, and Mingolla (1994).",
+      "inputs_printed": null
+    },
+    {
+      "name": "persistence against target-to-masker distance (BCS)",
+      "figure": "7.7b",
+      "shows": "Persistence falls as trailing flankers come closer; the dashed line with spatial competition switched off removes the effect.",
+      "inputs_printed": null
+    },
+    {
+      "name": "interstimulus interval simulation (Francis 1996)",
+      "figure": null,
+      "shows": "The BCS simulates the Castet, DiLollo and Hogben data, in which test persistence decreases as the interval to a displaced flanker grows. Text only; no numerical output is given.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Persistence of real contours falls with flash duration and rises with luminance",
+      "source_cited": "Bowen, Pola, and Matin, 1974; Breitmeyer, 1984; Coltheart, 1980"
+    },
+    {
+      "finding": "Persistence of illusory contours from Kanizsa inducers rises and then falls over flash duration",
+      "source_cited": "Meyer and Ming, 1988; Reynolds, 1981"
+    },
+    {
+      "finding": "Inward erosion of illusory contours from the inducers toward the middle",
+      "source_cited": "Ringach and Shapley, 1996 (the chapter presents it as its own 1994 prediction)"
+    },
+    {
+      "finding": "Adaptation by oriented stimuli: persistence drops after the same orientation and rises after the perpendicular one",
+      "source_cited": "Meyer, Lawson, and Cohen, 1975"
+    },
+    {
+      "finding": "Persistence of a test line falls as trailing flanking lines come closer",
+      "source_cited": "Farrell, Pavel, and Sperling, 1990"
+    },
+    {
+      "finding": "Persistence of a test falls as the interstimulus interval to a displaced flanker grows",
+      "source_cited": "Castet, DiLollo and Hogben (no year given in the text); simulated in Francis, 1996"
+    },
+    {
+      "finding": "Gray/great speech effect: a longer silence makes gray more often heard as great",
+      "source_cited": "none given; the chapter refers to its full treatment in Chapter 12"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "rate equations of the BCS, LAMINART and SMART are not printed in this chapter",
+      "the habituation law is not printed",
+      "rebound and inhibition gains, kernels, sizes and time constants are not printed",
+      "the simulation step is not printed",
+      "the luminance and duration inputs of the simulations are not printed beyond the Figure 7.2a legend"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "BCS, LAMINART and SMART equations, from the circuit chapters the text cites (Figures 4.32, 4.39 and 5.38)",
+      "the basic equations and the gated dipole equations of Chapter 2 and Chapter 1 (Figures 2.9 to 2.11 and 1.14 to 1.15)",
+      "the persistence model parameters, from Francis and Grossberg (1996) and Francis, Grossberg, and Mingolla (1994), which the chapter cites for its persistence results"
+    ]
+  },
+  "builds_on": [
+    {"work": "BCS (Figure 4.32 of the book)", "relation": "uses"},
+    {"work": "LAMINART (Figure 4.39 of the book)", "relation": "uses"},
+    {"work": "SMART (Figure 5.38 of the book)", "relation": "uses"},
+    {"work": "gated dipoles (Chapter 1, Figures 1.14 and 1.15; Figure 2.11)", "relation": "uses"},
+    {"work": "Embedding Constraint (Chapter 2)", "relation": "uses"},
+    {"work": "Francis and Grossberg, 1996", "relation": "extends"},
+    {"work": "Francis, Grossberg, and Mingolla, 1994", "relation": "extends"},
+    {"work": "Francis, 1996", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Figures 2.9 to 2.11 of the book (basic equations, cited only as examples)",
+    "Figures 1.14 and 1.15 of the book (gated dipole)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Boundary reset is an emergent property of the BCS with habituative transmitter gates; no separate reset unit is needed.",
+      "page": null
+    },
+    {
+      "claim": "The same circuits form and reset a boundary; the chapter presents this as a hypothesis backed by its 1994 and 1996 predictions.",
+      "page": null
+    },
+    {
+      "claim": "One mechanism gives qualitative and parametric agreement with persistence data for real and illusory contours, orientation adaptation and flanker spacing.",
+      "page": 5
+    },
+    {
+      "claim": "Illusory contours persist longer than real contours of the same length, because reset signals arise only at input offsets.",
+      "page": null
+    },
+    {
+      "claim": "Key persistence properties are computed in visual cortex where illusory contours form, notably V2, rather than at earlier sites.",
+      "page": 7
+    }
+  ],
+  "limits_stated": [
+    "The Figure 7.2b simulation is qualitative, not quantitative, because the model simplifies the brain processes between retina and a conscious judgment.",
+    "The text names no limits beyond the qualitative fit of Figure 7.2b and these simplifications; page 2 states a quantitative claim that the chapter does not qualify in the same way."
+  ],
+  "open_points": [
+    "The text says the Figure 7.6 data are shown along with our simulations, but the rendered page shows one panel and no separate simulation (page 8). Bar heights are read from the figure as approximate: about -34 and -19 for same orientation, +16 and +22 for orthogonal.",
+    "Whether the SMART and LAMINART extensions use the same reset mechanism is a claim in the text; no figure in this chapter shows it.",
+    "Whether any parameter was fitted to the data is not stated.",
+    "The Castet, DiLollo and Hogben attribution is taken from the text and not checked against the cited article; no year is given.",
+    "The Figure 7.2a duration axis (ticks at 100, 200 and 300 msec, data to about 350 msec) is read from the figure as approximate; the Bowen et al. luminance and duration values are not in the text.",
+    "The gray/great speech treatment is in Chapter 12, which is not in this text."
+  ],
+  "lamina": [
+    "kernel: the half-wave rectified output is one of four ingredients of the rebound (Figure 7.1); no function or threshold value is printed.",
+    "pathway: habituative transmitter gates (MTM traces) at the synaptic knobs of the spatial competition pathways (Figure 7.1); the habituation law is not printed.",
+    "layer: hypercomplex and bipole cells of the BCS and LAMINART (Figures 4.32, 4.39) carry the boundary; no layer 6, 4 or 2/3 assignment is given in this text.",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: LAMINART is named as an incremental extension of the BCS to which habituative gates can be added; the reset claim for it is asserted, not shown by a figure here.",
+    "lightness: none",
+    "fillingin: none; illusory contour formation is discussed as a boundary effect only",
+    "match: none",
+    "learning: none; the habituative gate is described as a transmitter habituation without a printed learning law"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Simulations (Figure 7.6 'along with our simulations' claim)",
+      "Parameters (approximate figure readings)"
+    ]
+  },
+  "verdict_note": "No model equations are printed on any of the nine pages of the chapter (note, Equations and Page views sections; PDF pp. 1-9), so the paper prints no model to build and the verdict is not-a-model."
+}

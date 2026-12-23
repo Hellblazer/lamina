@@ -1,0 +1,461 @@
+{
+ "tumbler": "1.12.401",
+ "title": "How the Brain Sees: Fundamentals and Recent Progress in Modeling Vision",
+ "authors": [
+  "Stephen Grossberg",
+  "Ennio Mingolla"
+ ],
+ "year": 2005,
+ "venue": "Annual Meeting of the Vision Sciences Society tutorial slides (Parts 1 and 2), May 6, 2005",
+ "kind": "review",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "boundary-contour-system",
+  "feature-contour-system",
+  "bipole",
+  "shunting-on-center-off-surround",
+  "noise-saturation",
+  "boundary-gated-filling-in",
+  "laminart",
+  "3d-laminart",
+  "folded-feedback",
+  "attention-grouping-decision-circuit",
+  "neon-color-spreading",
+  "transparency"
+ ],
+ "summary": "A two-part tutorial deck on Grossberg's boundary and surface theory of vision. Part 1 covers the boundary contour system and feature contour system, the shunting on-center off-surround network that solves the noise-saturation dilemma, end cuts and bipole grouping, recurrent shunting networks with their global theorems, and boundary-gated filling-in. Part 2 covers the laminar LAMINART model of V1 and V2, attention and grouping as one decision circuit, and the 3D LAMINART model of stereopsis, figure-ground separation, transparency and neon color spreading. The deck argues that a few mechanisms explain a large data base. It prints the shunting equations but no numerical constants, and its circuit diagrams carry no weights.",
+ "named_models": [
+  "Boundary Contour System (BCS)",
+  "Feature Contour System (FCS)",
+  "LAMINART",
+  "3D LAMINART",
+  "FACADE",
+  "Grossberg and Todorovic 1988 macrocircuit",
+  "Grossberg and Howe 2003 3D LAMINART"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting on-center off-surround network",
+   "what_it_does": "Gives ratio sensitivity and automatic gain control over a bounded activity range, solving the noise-saturation dilemma.",
+   "page": "18 to 22"
+  },
+  {
+   "name": "Distance-dependent shunting network",
+   "what_it_does": "Feedforward network with Gaussian excitatory and inhibitory kernels; equilibrium is a difference of Gaussians over a sum of Gaussians.",
+   "page": "24 to 25"
+  },
+  {
+   "name": "End cuts and endstopping",
+   "what_it_does": "Two stages of competition (short-range, same orientation, then across orientation) that produce endcuts at line ends and endstopped responses.",
+   "page": "32 to 36"
+  },
+  {
+   "name": "Cooperative-competitive loop",
+   "what_it_does": "Long-range oriented cooperation between line-end inducers (bipoles) and short-range inhibition, acting as a decision over contextually best orientation.",
+   "page": "39 to 43"
+  },
+  {
+   "name": "Bipole grouping",
+   "what_it_does": "A cell with collinear input from both sides is excited; input from one side is not (two-against-one rule).",
+   "page": "41 and 62 to 63"
+  },
+  {
+   "name": "Recurrent shunting network with feedback signal f",
+   "what_it_does": "Recurrent competition whose total activity and pattern are governed by the feedback shape g(w) = f(w)/w; the global theorems give storage, winner-take-all or noise suppression by feedback class.",
+   "page": "46 to 52"
+  },
+  {
+   "name": "Sigmoid signal function with quenching threshold",
+   "what_it_does": "Proposed signal function giving one stable equilibrium and total-activity normalization; tunable threshold drawn but not given a formula.",
+   "page": "53 to 54"
+  },
+  {
+   "name": "Boundary-gated filling-in",
+   "what_it_does": "Feature signals fill within closed boundaries; a gap lets the fill spread out of the region.",
+   "page": "29 to 31 and 90 to 91"
+  },
+  {
+   "name": "LAMINART layer 6 to 4 on-center off-surround",
+   "what_it_does": "Direct LGN-to-layer-4 input together with the 6-to-4 on-center off-surround gives bottom-up contrast normalization; on-center excitation is subthreshold and primes.",
+   "page": "64 to 65"
+  },
+  {
+   "name": "Folded feedback from layer 2/3 groupings",
+   "what_it_does": "Groupings in layer 2/3 feed back to the 6-to-4 on-center off-surround, enhancing the strongest grouping and suppressing weaker ones.",
+   "page": "66"
+  },
+  {
+   "name": "Top-down attention through 1-to-5-to-6 path",
+   "what_it_does": "Modulatory on-center off-surround that acts on layer 6; grouping and attention converge on the same layer 2/3, 4 and 6 cells as one decision circuit.",
+   "page": "70 to 72"
+  },
+  {
+   "name": "3D LAMINART disparity filter and line-of-sight inhibition",
+   "what_it_does": "Disparity-selective filter in V2 layer 2/3 with line-of-sight inhibition for the correspondence problem; monocular boundaries are added along lines of sight.",
+   "page": "88 to 94, 99"
+  },
+  {
+   "name": "Surface-to-boundary feedback",
+   "what_it_does": "Feedback from filled-in surfaces to V2 boundaries that removes redundant boundaries and initiates figure-ground separation.",
+   "page": "99 to 103"
+  },
+  {
+   "name": "Monocular same-polarity competition in V1 layer 4",
+   "what_it_does": "Competition between like-polarity contrasts, called monocular, used to explain transparency, neon spreading and stratification.",
+   "page": "120 to 124"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x_i",
+   "x",
+   "I_i",
+   "I",
+   "theta_i",
+   "X_i",
+   "f",
+   "g",
+   "w_ijk",
+   "y_ijk",
+   "O_ijk",
+   "V"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "mu",
+   "v",
+   "a",
+   "T",
+   "n",
+   "quenching threshold"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Gestalt grouping (proximity and good continuation)",
+   "figure": "slides 20 to 21 (pp. 68 to 69)",
+   "shows": "Cooperation strengthens horizontal grouping; competition breaks vertical grouping. Outputs image-only, no measures; no citation given.",
+   "inputs_printed": true
+  },
+  {
+   "name": "V1 and V2 grouping responses to inputs A, B, C",
+   "figure": "slide 22 (p. 69)",
+   "shows": "Simulated V1 and V2 responses; the C column shows no V2 response.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Endcut simulation",
+   "figure": "slide 68 (p. 34)",
+   "shows": "Bar-end stimulus giving weak output and an endcut, drawn as oriented filter vector fields. No parameters or numerical result.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Synthetic aperture radar enhancement (Mingolla et al. 1999)",
+   "figure": "slides 88 to 89 (p. 44)",
+   "shows": "Input, feature, boundary and filling-in panels at three scales.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Roelfsema et al. 1998 attention along a curve",
+   "figure": "slides 33 to 34 (p. 75)",
+   "shows": "Layer 2/3 activity against time; target peaks near 0.19 at about 50 ms and settles near 0.07 against about 0.05 for the distractor.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Polat et al. 1998 collinear flanker effect",
+   "figure": "slides 36 to 38 (pp. 76 to 77)",
+   "shows": "Layer 4 activity against target contrast (5 to 30 percent), with facilitation at low and suppression at high contrast, matching the data panel.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Smallman and McKee ratio constraint",
+   "figure": "slide 58 (p. 87)",
+   "shows": "Log-log plot of minimum matching contrast; model points lie on the data line of slope 1. Data comparison, not a model run.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Da Vinci stereopsis five-plane simulations",
+   "figure": "slides 72 to 76 (pp. 94 to 96)",
+   "shows": "Five depth planes across V4 surfaces, V2 initial and final boundaries, V1 binocular boundaries and monocular boundaries. Annotated, no readout.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Stereogram simulations (Fang and Grossberg 2004, 2005)",
+   "figure": "slides 43, 88 to 90 (pp. 80, 102 to 103)",
+   "shows": "Surface lightness segregated into far, fixation and near planes; boundaries before and after surface-to-boundary feedback.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Bregman-Kanizsa simulation (Kelly and Grossberg 2000)",
+   "figure": "slides 105 to 108 (pp. 111 to 112)",
+   "shows": "Boundaries and surfaces before and after feedback at near and far depths; amodal completion; predicted V4 enrichment and pruning, panels a to f.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Stratification simulation (Kelly and Grossberg 2000)",
+   "figure": "slides 111 to 112 (p. 114)",
+   "shows": "Petter support-ratio figure and endgaps and filling-in at near and far depths.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Benary cross and White's effect simulations",
+   "figure": "slides 113 to 116 (pp. 115 to 116)",
+   "shows": "Panels (a) to (f); which panels are boundary or surface output is not labelled, and no readout is stated.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Non-transparent, neon, non-neon and split-contrast simulations",
+   "figure": "slides 135 to 139 (pp. 126 to 128)",
+   "shows": "Near and far depth boundaries, bipole completion and filled-in surfaces after contrast-sensitive feedback.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Attention on overlapping squares",
+   "figure": "slide 134 (p. 125)",
+   "shows": "Boundary output before and after attention; attention makes either boundary stronger. Which one is not stated in the text.",
+   "inputs_printed": true
+  },
+  {
+   "name": "COCE dot-size maps",
+   "figure": "slides 59 to 60 (p. 30)",
+   "shows": "Output panels for closure and for unbounded filling-in. Slides do not say whether these are simulation outputs and give no parameters.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Lists of 22 and 27 named simulations with one parameter set each",
+   "figure": "slides 70 and 87 (pp. 93, 102)",
+   "shows": "Names only (nine names under a 22 heading; ten names and six under Other data for 27). No outputs or values on those pages.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Brightness and color filling-in in the Craik-O'Brien-Cornsweet and related effects, with closed compartments required",
+   "source_cited": "Grossberg and Todorovic 1988 (slides 57 to 60)"
+  },
+  {
+   "finding": "Collinear facilitation of near-threshold targets and suppression of high-contrast targets in cat V1",
+   "source_cited": "Polat et al. 1998 (slides 36 to 38)"
+  },
+  {
+   "finding": "Attention flowing along a curve in macaque V1",
+   "source_cited": "Roelfsema et al. 1998, credited to Grossberg and Raizada 2000 (slides 33 to 34)"
+  },
+  {
+   "finding": "Long-range boundary completion and the bipole property",
+   "source_cited": "Kapadia et al. 1995; Bosking et al. 1997 (slides 8 to 10, 81 to 88)"
+  },
+  {
+   "finding": "Neon color spreading and the Ehrenstein figure",
+   "source_cited": "Redies and Spillmann 1981 (slides 110 to 114, 117 to 132)"
+  },
+  {
+   "finding": "Support-ratio effect in the Petter figures and inverted-U in Shipley-Kellman and Lesher-Mingolla data",
+   "source_cited": "Petter 1956; Shipley and Kellman 1992; Lesher and Mingolla 1993 (slides 18, 111)"
+  },
+  {
+   "finding": "Da Vinci stereopsis and its polarity-reversed variants",
+   "source_cited": "Nakayama and Shimojo 1990; Gillam, Blackburn and Nakayama 1999 (slides 71 to 75)"
+  },
+  {
+   "finding": "Bregman-Kanizsa figure-ground separation",
+   "source_cited": "Nakayama, Shimojo and Silverman 1988 (slides 45, 91 to 92)"
+  },
+  {
+   "finding": "Horizontal bipole advantage at occlusion T-junctions and balanced competition at X-junctions",
+   "source_cited": "Dresp, Durand and Grossberg 2002 (slide 97)"
+  },
+  {
+   "finding": "Ratio constraint and contrast-specific binocular fusion",
+   "source_cited": "Smallman and McKee 1995; McKee et al. 1994 (slide 58)"
+  },
+  {
+   "finding": "Polarity effects on neon spreading and illusory contours",
+   "source_cited": "Takeichi, Shimojo and Watanabe 1992 (slides 124, 132, 133)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The deck is a tutorial, and no numerical constant (A, B, C, D, E, mu, v, a, T, n, quenching threshold) is given a value.",
+   "The sigmoid signal function is drawn on slides 105 to 108 and never written as a formula.",
+   "The LAMINART, 3D LAMINART and 3D grouping circuits are diagrams with no connection weights, kernel shapes or pathway strengths.",
+   "Equation row 23 prints f(x_i) under the sum over k != i, which conflicts with the pattern analysis of rows 24 to 32 that needs competition through X_k.",
+   "Equation row 20 prints the same lower-case index k in both terms of the cross-orientation rectification, which gives zero output as printed; the spatial kernel A_pqij of row 18 has no form.",
+   "No numerical method or step size is stated."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Constants, signal function and step size from the cited journal papers (Kelly and Grossberg 2000; Fang and Grossberg 2004, 2005; Cao and Grossberg 2004, 2005; Grossberg and Howe 2003; Grossberg and Swaminathan 2004).",
+   "Full global-theorem statements and the feedback classes from Grossberg 1973.",
+   "The Roelfsema simulation inputs and readout from Grossberg and Raizada 2000, and the Polat simulation protocol from Polat et al. 1998.",
+   "A stated decision on the summand of row 23 before the feedback network can be rebuilt."
+  ]
+ },
+ "verdict_note": "The deck prints shunting, distance-dependent and recurrent equations (rows 1 to 32, pp. 19 to 52), so it is not a not-a-model case, but no constant is given a value and no integration method or step is stated on any page (Parameters table, pp. 19 to 52), so every reported simulation needs choices from outside the paper.",
+ "builds_on": [
+  {
+   "work": "Grossberg 1973",
+   "relation": "uses"
+  },
+  {
+   "work": "Hodgkin and Huxley 1952; Grossberg 1968; Carpenter 1981",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Mingolla 1985",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg, Mingolla and Ross 1997",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1976, 1980; Carpenter and Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Howe 2003",
+   "relation": "extends"
+  },
+  {
+   "work": "Cao and Grossberg 2004, 2005",
+   "relation": "uses"
+  },
+  {
+   "work": "Fang and Grossberg 2004, 2005",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Swaminathan 2004",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Yazdanbakhsh 2005",
+   "relation": "uses"
+  },
+  {
+   "work": "Kelly and Grossberg 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Todorovic 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Raizada 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Williamson 2001",
+   "relation": "compares"
+  },
+  {
+   "work": "Dresp, Durand and Grossberg 2002",
+   "relation": "compares"
+  },
+  {
+   "work": "Heeger 1992, 1993; Douglas et al. 1995",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Werblin 1970",
+   "relation": "cites-for-parameters"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1973 (shunting network, noise-saturation solution, global theorems)",
+  "Hodgkin and Huxley 1952; Grossberg 1968; Carpenter 1981 (membrane equation matched to the shunting form)",
+  "Heeger 1992, 1993 and Douglas et al. 1995 (distance-dependent equilibrium and cross-orientation normalization, cited together)",
+  "Grossberg 1981 (shift property, attributed on slide 46)",
+  "Werblin 1970 (mudpuppy retina traces)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Shunting on-center off-surround networks give ratio sensitivity over a wide dynamic range and automatic gain control, and the slide says ratios require ON-center OFF-surround anatomies.",
+   "page": "21"
+  },
+  {
+   "claim": "Total activity of the shunting network is bounded for all inputs, which the slide calls normalization and limited capacity.",
+   "page": "22"
+  },
+  {
+   "claim": "Quantitative simulations of identified cells in anatomically supported laminar networks produce circuit dynamics whose emergent properties mimic percepts.",
+   "page": "4"
+  },
+  {
+   "claim": "Grouping and attention share one decision circuit: they obey seemingly contradictory constraints and converge on the same layer 2/3, 4 and 6 cells.",
+   "page": "72 to 74"
+  },
+  {
+   "claim": "Boundary-surface consistency implies figure-ground separation, and the 3D LAMINART model simulates Da Vinci percepts without explicit knowledge of occlusion.",
+   "page": "83, 94"
+  },
+  {
+   "claim": "Monocular same-polarity competition in V1 layer 4 explains the role of contrast relations in transparency, neon spreading and stratification.",
+   "page": "120, 128"
+  }
+ ],
+ "limits_stated": [
+  "The model handles only planar 3D surfaces in its earlier form; slanted and curved surfaces are answered YES with a citation (slide 142).",
+  "Winner-take-all is too severe and stores only one feature, and the faster-than-linear signal goes to infinity and is not realistic (slides 105 and 106).",
+  "A feedforward ON-center OFF-surround shunting network is not enough for grouping with coherent binding (slide 91).",
+  "Stability questions for recurrent networks call for greater mathematical analysis (slide 93).",
+  "Chaos is listed among long-run behaviours and marked not in Grossberg 1973 (slide 95).",
+  "The slide asks Is this just more of the same? and does not answer it as a limit (slide 7)."
+ ],
+ "open_points": [
+  "Layer-by-layer connection weights, kernel shapes beyond the Gaussians, and pathway strengths for LAMINART and 3D LAMINART are not in the text; the diagrams are images.",
+  "No constant has a numerical value, and the sigmoid signal function has no formula.",
+  "Row 20 prints lower-case k in both terms of the cross-orientation rectification, while row 19 defines x_ijk with w_ijK; the page does not say which was meant.",
+  "Row 23 prints f(x_i) under the sum over k != i; the page does not show f(x_k).",
+  "Heeger is dated 1992 on slide 49 and 1993 on slide 75 as printed.",
+  "Hupe and Luck are dated 1998 and 1994 on slides 26 and 31, and 1997 in the citation list; the text does not settle which is right.",
+  "Whether the 22 and 27 simulation lists share one parameter set is not stated; each heading gives a set for its own list.",
+  "Which Benary cross and White's effect panels are boundary or surface output, and what the readouts are, are not stated.",
+  "The Necker cube result on slide 147 names no source; slide 142 cites Grossberg and Swaminathan 2004.",
+  "The Gestalt and V1/V2 grouping simulations on slides 20 to 22 carry no citation.",
+  "Cyclopean inhibition is in an earlier form and is marked gone in the current legend (slide 81).",
+  "Whether the question on slide 77 or 78 about 3D grouping of planar, textured, slanted and curved boundaries belongs to slide 77 or 78 is not clear from the text."
+ ],
+ "lamina": {
+  "kernel": "Yes. The shunting rate and its distance-dependent form (rows 1 to 8, 15 to 17), the 3D term of row 18 and the cross-orientation normalization (rows 20 to 22) are printed; the sigmoid signal function is drawn but has no formula.",
+  "pathway": "Yes. The Gaussian excitatory and inhibitory kernels, two-against-one bipole terms, the feedback shape g(w) = f(w)/w, and monocular same-polarity competition are described; no weights are given.",
+  "layer": "Yes. Layer 6 to 4 on-center off-surround, layer 4 to 3B to 2/3A routing, and attentional input to layer 6 are described in words, with the 3B to 2/3A wiring stated (p. 92).",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "Yes. LAMINART layers 6, 4 and 2/3 of V1 and V2, folded feedback, and the 3D LAMINART extension are the deck's main subject.",
+  "lightness": "Partly. The deck discusses the Retinex two-step strategy, illuminant discounting and brightness constancy (slides 21 to 24, 54), but not the Hong and Grossberg solver.",
+  "fillingin": "Yes. Boundary-gated filling-in with closed compartments and the COCE closure (slides 57 to 67) and 3D boundary-gated filling-in (slides 63 to 66, 90 to 91).",
+  "match": "none",
+  "learning": "Partly. Slide 147 says the LAMINART model shows horizontal connections growing in development into bipole grouping, and learned weights from angle cells to disparity-gradient cells are described (slides 147 to 149). No learning law is printed."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ },
+ "from_segment": false
+}

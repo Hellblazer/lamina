@@ -1,0 +1,33 @@
+{
+  "tumbler": "1.12.355",
+  "headline": "CogEM model's interstimulus-interval simulation: conditioning speed as an inverted-U of ISI (Figure 13.13, bottom row)",
+  "headline_page": "10",
+  "equations_complete": false,
+  "missing_total": 13,
+  "resolved_by_held": 0,
+  "named_source_not_held": 12,
+  "no_source": 1,
+  "state_variables": 6,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "one_line": "CogEM model of emotion-cognition learning; its headline simulation shows an inverted-U of conditioning across interstimulus intervals, with no parameters printed.",
+  "items": [
+    {"item": "Transmitter accumulation rate A and target level B of the gated dipole gate (values not printed)", "class": "constant", "page": "22-23", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held; the chapter names it as the published simulation", "where": ""},
+    {"item": "Learning, sampling, arousal, polyvalent-cell and drive gains and rates of the CogEM circuit (none printed)", "class": "constant", "page": "12-14", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Constant transmission delay from sampling cell S_i to its border B_i (no value)", "class": "constant", "page": "13", "status": "no_source", "source": "", "where": ""},
+    {"item": "Signal function f: increasing, faster than linear at small activity; positive threshold assumed only (no form given)", "class": "function-or-kernel", "page": "24, 27-28", "status": "named_source_not_held", "source": "Grossberg (1972a, 1972b), named for the dipole equations, not held", "where": ""},
+    {"item": "CogEM circuit state equations for the sensory, sampling, arousal and drive stages, with their connection signs (prose and Figure 13.11 image only)", "class": "equation", "page": "8, 12-14", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Outstar LTM learning law (LTM trace as weighted average of the STM pattern while the sampling signal is on; cited, not printed)", "class": "equation", "page": "12, 17", "status": "named_source_not_held", "source": "Grossberg, Chapter 5 of Conscious MIND Resonant BRAIN (Figure 5.14), not held", "where": ""},
+    {"item": "CS and US timing for the ISI simulation: ISI values, CS and US durations, trial structure (figure axis 0 to 14 only)", "class": "input", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Sampling interval length (shown in Figure 13.13 top row, no value)", "class": "input", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Magnitudes of CS and US inputs and of tonic arousal and phasic US input used in the simulation", "class": "input", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Initial conditions: transmitter levels, STM and LTM values at the start of each run", "class": "initial-condition", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Integration method, time step and time unit", "class": "numerical-procedure", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "Run length (trials per ISI) and stopping rule", "class": "numerical-procedure", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""},
+    {"item": "SPEED readout: how the simulated conditioning response is converted to the plotted speed (axis 8 to 48)", "class": "function-or-kernel", "page": "10", "status": "named_source_not_held", "source": "Grossberg and Levine (1987), not held", "where": ""}
+  ]
+}

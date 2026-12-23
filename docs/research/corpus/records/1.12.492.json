@@ -1,0 +1,107 @@
+{
+  "tumbler": "1.12.492",
+  "title": "Contour Integration by the Human Visual System: Evidence for a Local \"Association Field\"",
+  "authors": ["Field, D. J.", "Hayes, A.", "Hess, R. F."],
+  "year": 1993,
+  "venue": "Vision Research, 33(2), 173-193",
+  "kind": "theory-no-equations",
+  "family": ["neuroscience-data", "boundary-surface-vision"],
+  "tags": ["association-field", "good-continuation", "contour-integration", "gabor-elements", "orientation-linking", "phase-invariance", "path-segregation", "psychophysics"],
+  "summary": "The paper reports five psychophysics experiments on whether observers pick out a smooth path of 12 oriented Gabor elements among 244 randomly oriented background elements, using two-alternative forced choice. Path detection holds for orientation steps up to 60 deg at 1.0 s. Side-to-side placement, orientation jitter and wider spacing reduce detection, and random phase has no significant effect under these conditions. The authors interpret the results as a local, orientation-selective, elongated association field. They describe it in words and in a diagram, give no equations, parameters or circuit, and say it is not a necessary model of early visual processing.",
+  "named_models": ["association field"],
+  "mechanisms": [
+    {"name": "association field", "what_it_does": "A region around each element in which other elements are linked when their orientation and position satisfy joint constraints; linking is described as stronger along the element's long axis and orientation selective.", "page": 18},
+    {"name": "joint position and orientation constraint", "what_it_does": "Detection falls when orientation jitter is added to each element, which the authors take as showing a joint constraint on position and orientation.", "page": 13},
+    {"name": "phase-invariant linking", "what_it_does": "If the random-phase result holds, the linking is phase invariant and more analogous to a complex cell; the authors state this conditionally.", "page": 17}
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 28,
+    "not_printed": [
+      "fit parameters of the weighted error function (Figs 7 and 9)",
+      "tabulated proportion-correct values behind Figs 7, 9, 11, 13 and 15",
+      "any field equation or constant for the association field",
+      "rule choosing between the two orientation-jitter values (plus or minus 10 deg in the step list, plus or minus 5 deg in the Fig. 5 caption)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Path detection up to orientation steps of 60 deg at 1.0 s and 45 deg at 0.25 s", "source_cited": "this paper's Expt I (Fig. 7)"},
+    {"finding": "Side-to-side element alignment significantly reduces detection relative to end-to-end", "source_cited": "this paper's Expt II (Fig. 9); the authors say it confirms Beck, Rosenfeld and Ivry (1989)"},
+    {"finding": "Random orientation jitter relative to the path impairs detection", "source_cited": "this paper's Expt III (Fig. 11)"},
+    {"finding": "Detection decreases with element spacing, and observers do the task at 0.9 deg spacing", "source_cited": "this paper's Expt IV (Fig. 13)"},
+    {"finding": "Random relative phase has no significant effect under these conditions", "source_cited": "this paper's Expt V (Fig. 15)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "no field equation, shape or link-strength function for the association field; the field is a diagram (Fig. 16) and prose only",
+      "orientation tuning at each position is described qualitatively, not in printed form",
+      "the data appear only as plotted curves, with no tabulated values",
+      "fit parameters of the weighted error function are not printed",
+      "the two jitter magnitudes do not reconcile"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a quantitative field shape and link strength as a function of position and orientation difference",
+      "a decision on the stage of processing at which the field lies, which the authors leave open"
+    ]
+  },
+  "builds_on": [
+    {"work": "Beck, Rosenfeld and Ivry (1989)", "relation": "compares"},
+    {"work": "Uttal (1975)", "relation": "uses"},
+    {"work": "Smits, Vos and van Oeffelen (1985)", "relation": "uses"},
+    {"work": "Nothdurft (1991)", "relation": "uses"},
+    {"work": "Glass (1969)", "relation": "uses"},
+    {"work": "Gigus and Malik (1991)", "relation": "compares"},
+    {"work": "Parent and Zucker (1989)", "relation": "compares"},
+    {"work": "Sha'ashua and Ullman (1988)", "relation": "compares"},
+    {"work": "Nothdurft (1985)", "relation": "compares"},
+    {"work": "Landy and Bergen (1991)", "relation": "compares"},
+    {"work": "Sutter, Beck and Graham (1989)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Observers detect a path of elements whose successive orientation steps are up to 60 deg at 1.0 s stimulus duration, and up to 45 deg at 0.25 s.", "page": 9},
+    {"claim": "Side-to-side alignment of path elements significantly reduces detection, compared with end-to-end alignment.", "page": 11},
+    {"claim": "Random orientation jitter of each element relative to the path substantially reduces detection.", "page": 13},
+    {"claim": "The results suggest the linking is stronger along the long axis of an element than orthogonal to it, and is orientation selective, which the authors describe as an association field.", "page": 18},
+    {"claim": "Random relative phase has no significant effect under these conditions, though the authors say phase may matter at broader bandwidths.", "page": 17}
+  ],
+  "limits_stated": [
+    "a single spatial frequency band was used",
+    "the field size is not determined and depends on the conditions",
+    "display size and element spacing are confounded in Expt IV, so the drop at large spacing may partly come from peripheral presentation",
+    "phase may matter at broader bandwidths, so no conclusion that phase is irrelevant in all conditions",
+    "two observers, both authors",
+    "the physiological discussion is speculative, and the association field is not a necessary model of early visual processing",
+    "a single-detector explanation is unlikely because about 4098 path detectors per location would be needed",
+    "no evidence at present that V1 lateral connections follow the position-orientation constraints found here"
+  ],
+  "open_points": [
+    "The jitter magnitude is unreconciled: plus or minus 10 deg in the step list (PDF p. 7) against plus or minus 5 deg on the segment angle in the Fig. 5 caption (PDF p. 6).",
+    "The printed 2^12 = 4098 disagrees with 2^12 = 4096 (PDF p. 15).",
+    "The printed ratio 'over 16 times the sigma' at 0.9 deg does not match sigma = 1/16 deg, which gives 14.4 (PDF p. 11).",
+    "The fit parameters of the weighted error function and the tabulated proportion-correct values are not printed.",
+    "Whether the association field is a stage of early or late processing is left open by the authors."
+  ],
+  "lamina": [
+    {"area": "laminart", "how": "The field is a qualitative linking of oriented responses with joint position and orientation constraints, which the authors compare with lateral V1 connections, so it bears on boundary grouping. The paper gives no equations for it."},
+    {"area": "layer", "how": "The authors say the stage is not determined and may be early or late, so the paper does not place the field in layers 6, 4 or 2/3."},
+    {"area": "kernel", "how": "No sign or kernel is given for the association field. The only printed kernel is the Gabor stimulus element (Eq. 1), which describes a stimulus rather than a model term."}
+  ],
+  "verdict_note": "The association field is stated only in words and in a diagram (Fig. 16, PDF p. 18), and the paper's one numbered equation (1, PDF p. 4) defines the stimulus Gabor, not a model term, so no model equations are printed to build from.",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters"]
+  }
+}

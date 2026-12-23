@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.510",
+  "headline": "Simulated isoresponse contours of the MT response to two stimuli in one receptive field, averaged over 100 model neurons, are concave above 40% contrast and convex below 30%, as in Heuer and Britten's data (Figure 2).",
+  "headline_page": "PDF p. 3 (Figure 2)",
+  "one_line": "A single-neuron divisive normalization model in which attention changes one slope term; its headline simulation reproduces contrast-dependent response summation in MT.",
+  "equations_complete": true,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "Spontaneous activity m in the hyperbolic-ratio CRF (Eq 8) and in the direct-input inversions (Eqs 10 to 12); no simulation setting gives m",
+      "class": "constant",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "Albrecht and Hamilton 1982, named as the source of the CRF form (not in collection)",
+      "where": null
+    },
+    {
+      "item": "Gamma distribution shape and scale for u, s, alpha, n and c50; the paper gives only the means (3.4, 0.05, 0.2, 3.6, 0.21) and calls the distributions second order",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Heuer and Britten 2002, named as the source of the median n and c50 values (not in collection)",
+      "where": null
+    },
+    {
+      "item": "Contrast range and step of the sampled grid for the two stimuli; contrasts are said to vary independently, with no values printed",
+      "class": "input",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Method for extracting the isoresponse contours from the averaged response surface (grid resolution, interpolation, contour levels)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Procedure for drawing the parameters of the 100 model neurons (random seed and sampling order for the Gamma and Gaussian draws)",
+      "class": "numerical-procedure",
+      "page": 12,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

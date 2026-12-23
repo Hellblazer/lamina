@@ -1,0 +1,136 @@
+{
+  "tumbler": "1.89.22",
+  "verdict_note": "Stays partly: the simulations integrate the layer STM equation (30) on page 22, which carries a time constant eps that no page prints, so every simulation needs eps chosen from outside the paper.",
+  "title": "ART 3: Hierarchical search using chemical transmitters in self-organizing pattern recognition architectures",
+  "authors": ["Carpenter, G. A.", "Grossberg, S."],
+  "year": 1990,
+  "venue": "Neural Networks, 3, 129-152",
+  "kind": "model",
+  "family": ["art-unsupervised", "attention-and-search"],
+  "tags": [
+    "art-3",
+    "chemical-transmitter-search",
+    "presynaptic-transmitter",
+    "bound-transmitter",
+    "reset-as-modulator",
+    "mismatch-reset",
+    "input-reset",
+    "reinforcement-reset",
+    "vigilance",
+    "distributed-code",
+    "hierarchical-art",
+    "search-hypothesis"
+  ],
+  "summary": "The paper introduces ART 3, in which the search after a mismatch runs on chemical-synapse dynamics: presynaptic transmitter accumulates and is released, bound transmitter is inactivated by a nonspecific reset signal, and the reset acts between fields rather than at F2. The search is built on two hypotheses about release and inactivation. Simulations of a three-layer F1 hierarchy with fixed weights show a series of mismatch resets that ends at a category with a good pattern match even when a poorer match has larger weights. Input reset, reinforcement reset and vigilance change are shown with the same mechanisms, and search time stays roughly constant across the two vigilance values compared. The equations are described as illustrative, and the paper has no empirical data sets.",
+  "named_models": ["ART 3", "ART 2", "ART 1"],
+  "mechanisms": [
+    {"name": "presynaptic transmitter accumulation and release", "what_it_does": "u_ij fills toward the LTM trace z_ij and is released at rate S_i f(x_j), with f positive at rest and zero when significantly hyperpolarized", "page": 7},
+    {"name": "bound transmitter inactivation by reset", "what_it_does": "bound transmitter v_ij, the fraction of released transmitter that binds postsynaptically, is inactivated by the reset signal (Search Hypothesis 2)", "page": 7},
+    {"name": "shunting postsynaptic activity", "what_it_does": "x_j is driven toward A by excitatory inputs and toward -B by inhibitory inputs, with reset as an inhibitory input", "page": 7},
+    {"name": "reset as nonspecific modulator", "what_it_does": "a single nonspecific reset signal modulates bound transmitter and intrafield excitation, so every field in the hierarchy can be homologous", "page": 8},
+    {"name": "interfield reset", "what_it_does": "the reset acts between fields at the synapse rather than shutting off the active category at F2 as in ART 1 and ART 2", "page": 5},
+    {"name": "mismatch reset search", "what_it_does": "series of mismatch resets before the matched category is selected at high vigilance", "page": 16},
+    {"name": "input reset", "what_it_does": "a change in input resets the active node by the same mechanism as a mismatch reset", "page": 16},
+    {"name": "reinforcement reset and vigilance change", "what_it_does": "reinforcement can drive a reset or raise vigilance, starting a search after resonance", "page": 18},
+    {"name": "vigilance match rule", "what_it_does": "reset ratio of matched output norms compared with vigilance rho, with 0 < rho < 1", "page": 24},
+    {"name": "top-down weights as a multiple of bottom-up weights", "what_it_does": "top-down LTM weight is a constant multiple (10) of the bottom-up weight", "page": 22},
+    {"name": "automatic STM reset by input sequences", "what_it_does": "STM reset occurs from real-time input sequences, with no separate reset at input onset or offset", "page": 12},
+    {"name": "hyperpolarizable alternative system", "what_it_does": "variant with B > 0 in which postsynaptic nodes can be hyperpolarized", "page": 21}
+  ],
+  "equations": {
+    "numbered_count": 46,
+    "state_variables": ["u_ij", "v_ij", "z_ij", "x_j", "w_j", "S_i", "rho"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 20,
+    "not_printed": ["A", "B", "epsilon (time constant)", "threshold and slope of the release function f", "formula for the intrafield feedback term"],
+    "table_page": 23
+  },
+  "integration": {
+    "method": "first-order (Euler) approximation for the transmitter variables u and v; the authors say the IMSL Gear package gives essentially identical solutions at higher cost",
+    "step": "delta t = .005 (Equation (23))",
+    "stated_on_page": "21 (method and step); 24 (five STM iterations per step)"
+  },
+  "simulations": [
+    {"name": "mismatch reset series at rho = .98", "figure": "Figure 23", "shows": "nine mismatch resets; node 5 selected at t = .215; input reset to node 1 at t = .8", "inputs_printed": true},
+    {"name": "search at rho = .94", "figure": "Figure 24", "shows": "seven mismatch resets; node 5 at t = .19; no input reset at the switch; search time roughly invariant with vigilance", "inputs_printed": true},
+    {"name": "reinforcement-induced vigilance increase", "figure": "Figure 25", "shows": "node 1 chosen and resonance at once; vigilance raised to .98; search to node 5 at t = .19, interval .09 instead of .215", "inputs_printed": true},
+    {"name": "input hysteresis under slow deformation", "figure": "Figure 26", "shows": "node 5 stays active until t = 1.28, then an input reset selects node 1; choice is history-dependent, not a blend", "inputs_printed": null},
+    {"name": "distributed code", "figure": "Figure 27", "shows": "two nodes jointly represent the category for 2.6 < t < 7; one node chosen for 7.7 < t <= 9", "inputs_printed": null},
+    {"name": "alternative system with hyperpolarizable nodes", "figure": "Figure 28", "shows": "duplicates the conditions of Figure 25 and gives similar results; caption prints node j = 5 both at t = .44 and at the switch at t = .8", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "A, B and epsilon are not given numerical values on any page",
+      "the release function f has no printed threshold or slope (Figure 12 is qualitative)",
+      "the intrafield feedback term in the general Equations (3), (6) and (7) is a bracketed placeholder with no formula",
+      "Table 2 gives 0.0001 for uncommitted weights and the text on page 22 gives 0.001",
+      "the paper does not say which of its two illustrative systems the simulations follow"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for A, B and epsilon, and a release-function threshold and slope, from outside this paper"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987a", "relation": "extends"},
+    {"work": "Carpenter and Grossberg 1987b", "relation": "uses"},
+    {"work": "Grossberg 1976a", "relation": "uses"},
+    {"work": "Grossberg 1976b", "relation": "uses"},
+    {"work": "Grossberg 1982a", "relation": "uses"},
+    {"work": "Cohen, Grossberg and Stork 1988", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1989", "relation": "corrects"},
+    {"work": "Carpenter and Grossberg 1988", "relation": "uses"},
+    {"work": "Grossberg 1982b", "relation": "uses"},
+    {"work": "Grossberg 1984", "relation": "uses"},
+    {"work": "Grossberg and Levine 1987", "relation": "uses"},
+    {"work": "Ito 1984", "relation": "uses"},
+    {"work": "Kohonen 1984", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg 1987b (ART 2): the STM equations used for Figures 23 to 27 are described as similar to ART 2 except during reset (page 22)"
+  ],
+  "key_claims": [
+    {"claim": "A chemical-synapse search (transmitter release, bound-transmitter inactivation, reset as modulator) gives parallel hypothesis-testing search in an ART hierarchy with fast or slow learning, distributed or compressed codes, and real-time input sequences.", "page": 5},
+    {"claim": "ART 3 needs no new nodes or pathways beyond those already in the ART 2 module.", "page": 11},
+    {"claim": "Reset removes transmitter from the pathways that caused the error.", "page": 10},
+    {"claim": "Search time is roughly constant over the vigilance values compared, because at lower vigilance each erroneous node stays active longer and releases more transmitter before its reset.", "page": 17},
+    {"claim": "Reinforcement can act through vigilance, through reset of active features, or through a shift in attention, with adaptive weights changed only indirectly.", "page": 13}
+  ],
+  "limits_stated": [
+    "The equations are described as illustrative, and considerable parameter variation is said to give similar results.",
+    "Simulations hold the LTM weights constant because the search runs on a shorter timescale than learning (Section 19).",
+    "The normalization uses the Euclidean norm, which the authors say may be replaced by another norm if direct access to the category is not needed.",
+    "The three-layer F1 structure is used throughout, and the authors say many versions exist within the constraints.",
+    "The simulations need STM at F_a to be reset frequently, or new input values may go unnoticed under strong feedback within F_a (Section 26).",
+    "The conclusion gives no list of open problems."
+  ],
+  "open_points": [
+    "Figure 28 caption prints j = 5 for both the node that becomes active at t = .44 and the node it switches to at t = .8; the note keeps the printed reading.",
+    "A, B and epsilon are not printed on any page.",
+    "The release function f has no printed threshold or slope on any page.",
+    "The intrafield feedback formula is not written on any page.",
+    "Uncommitted LTM weight: 0.0001 in Table 2, 0.001 in the text on page 22; the paper does not resolve this.",
+    "Figure 26 caption prints the rho = .98 interval as 1 < t <= 2, with no leading point, which does not match the .1 boundary of the preceding interval; Equation (22) and the Section 23 body give t >= .1 and t > .1.",
+    "Equations (38) and (39) print x_i^c1 with subscript i, although Equation (9) makes release depend on the postsynaptic index j; the note keeps the printed index."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Equation (3) is a shunting membrane equation of the kernel form, with excitatory drive toward A and inhibitory drive toward -B; the release function f is not printed numerically, so the kernel's signal functions are not fixed by this paper."},
+    {"area": "pathway", "how": "Transmitter accumulation, release and inactivation (Equations (1), (2), (9), (10)) are gated pathway terms in which release is S_i f(x_j) and bound transmitter is inactivated by reset; the simulation release terms in (38) to (41) are p_5 (x + p_6) with p_5 = 0.1 and p_6 = 1.0."},
+    {"area": "layer", "how": "The simulation fields are three-layer F1 structures: layer 1 input (Equations (30) and (31)), layer 2 input S^b1 + p_2 S^b3 (Equation (34)), layer 3 input S^b2 + p_4 times the top-down bound transmitter sum (Equation (36)), with outputs normalized by the Euclidean norm."},
+    {"area": "match", "how": "ART search and reset: the reset ratio r^b is compared with vigilance rho^b (Equations (44) to (46)), and the search is a series of mismatch resets carried by transmitter release."},
+    {"area": "learning", "how": "LTM weights are held constant during simulations, and the top-down weight is set to 10 times the bottom-up weight (Equation (24)); the paper gives no learning law of its own beyond the instar and outstar form of its equations."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "fillingin", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A (page-image check of equations, parameters and simulations), Audit B (sentence audit), an equation reconciliation against a blind second transcription, and two Codex reconciliation passes, with corrections applied in place.",
+    "sections_flagged_uncertain": ["Uncertain"]
+  }
+}

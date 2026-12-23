@@ -1,0 +1,156 @@
+{
+  "tumbler": "1.89.2",
+  "verdict_note": "The equations (1) to (28) are printed, but the cell window bounds of PDM_ms and PPM_m (equations 11, 12, 17; PDF pp. 36 and 40) are not, and every reported simulation runs through those maps, so a port must choose them.",
+  "title": "A self-organizing neural model of motor equivalent reaching and tool use by a multijoint arm",
+  "authors": ["Daniel Bullock", "Stephen Grossberg", "Frank H. Guenther"],
+  "year": 1992,
+  "venue": "CAS/CNS Technical Report CAS/CNS-92-025, Boston University (front matter reads: Journal of Cognitive Neuroscience, in press)",
+  "kind": "model",
+  "family": ["motor-control", "learning-laws"],
+  "tags": [
+    "direct-model",
+    "std-map",
+    "motor-equivalence",
+    "motor-babbling",
+    "outstar-learning",
+    "vite",
+    "tool-use",
+    "blind-reaching",
+    "position-direction-map",
+    "erg",
+    "visual-shift",
+    "nonlinear-integration"
+  ],
+  "summary": "The paper builds the DIRECT model, a self-organizing controller that learns during random motor babbling a map from spatial difference-vector directions to joint rotations, and uses it to reach a target on a simulated planar three-joint arm. A motor-to-spatial map is learned in the same babbling phase. Six simulations report normal reaching, reaching with a 150 mm tool, a clamped elbow, blind reaching, a 30 degree visual shift and a nonlinear integration rule, five of them without retraining. The authors argue that the spatial-direction map gives motor equivalence and handles tools and perturbations within one movement, and that it reproduces open-loop pointing error accumulation and the lower accuracy of blind reaches. Trajectories are shown only as plots, and no error measures are reported.",
+  "named_models": ["DIRECT", "VITE", "AVITE", "VAM", "FLETE", "VITEWRITE"],
+  "mechanisms": [
+    {"name": "Spatial difference vector DV_s", "what_it_does": "Difference between the spatial target position TPV_s and the multimodal end-effector position PPV_sm, one component per coordinate (equation 9).", "page": 35},
+    {"name": "Position-direction map PDM_ms", "what_it_does": "Gated cell grid of 30 x 7 x 7 x 7 = 10,290 cells that combines DV_s with the present motor configuration to give the motor direction DV_m (equations 10 to 12).", "page": 36},
+    {"name": "Endogenous random generator (ERG)", "what_it_does": "Drives DV_m during babbling with a uniform random value on one member of each antagonist pair and zero on the other; off during performance.", "page": 37},
+    {"name": "Outstar learning of direction-to-rotation traces", "what_it_does": "Learns LTM traces z_ki from PDM_ms to DV_m with gamma = 1 and delta = 0.2 (equation 14).", "page": 38},
+    {"name": "Linear and nonlinear joint integration", "what_it_does": "Integrates net DV_m activity into joint angle commands with epsilon = 0.25; the nonlinear rule of equation 16 is used in Simulation VI.", "page": 39},
+    {"name": "Motor-to-spatial map PPM_m", "what_it_does": "One joint-configuration cell per box in a 25 x 25 x 25 grid, projecting through outstar traces Z_ki to PPV_sm (equations 17 to 21).", "page": 40},
+    {"name": "Normalisation with visual dominance at PPV_sm", "what_it_does": "Combines visual end-effector input and the motor-derived estimate, with high visual gain; equation 18 is its equilibrium form and equations 19 and 20 are its large-gain limits.", "page": 41},
+    {"name": "Self and other gate", "what_it_does": "Routes visual input to PPV_s or TPV_s depending on whether attention is on the self or on a target; no equations given.", "page": 25},
+    {"name": "Corollary discharge for blind reaching", "what_it_does": "Replaces visual input to PPV_sm with the motor pathway PPV_m to PPM_m to PPV_sm.", "page": 29},
+    {"name": "Body-centred representation by VAM and neck signals", "what_it_does": "Vector Associative Map for head-centred and body-centred coding, with neck signals giving the body-centred frame; described, not given equations.", "page": 31}
+  ],
+  "equations": {
+    "numbered_count": 28,
+    "state_variables": ["z_ki", "Z_ki", "r_i", "a_i", "c_k", "m_i", "d_i", "j_k", "DV_s", "DV_m", "PDM_ms", "PPM_m", "PPV_m", "PPV_sm", "TPV_s", "ERG term x_i"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": ["alpha", "beta", "zeta", "k_i", "x_eye", "y_eye", "cell window bounds d_i^(k-), d_i^(k+), a_j^(k-), a_j^(k+)", "psi_max", "psi_min"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "fourth-order Runge-Kutta for the arm; the learning equations (14, 21) and map equations (18 to 20) are not stated as discretised",
+    "step": 0.4,
+    "stated_on_page": 26
+  },
+  "simulations": [
+    {"name": "Simulation I, normal reaching", "figure": "Figure 8a; Figure 7b", "shows": "Visually guided reaches; trajectories match linear interpolation in spherical coordinates; one trajectory roughly matches Hollerbach, Moore and Atkeson (1986) human data.", "inputs_printed": true},
+    {"name": "Simulation II, reaching with a tool", "figure": "Figure 8b", "shows": "Reach with a 150 mm tool at 160 degrees to the hand, no retraining; similar results claimed for other lengths and angles without data.", "inputs_printed": true},
+    {"name": "Simulation III, clamped joint", "figure": "Figure 8c", "shows": "Elbow held at 140 degrees in performance only; target reached.", "inputs_printed": true},
+    {"name": "Simulation IV, blind reaching", "figure": "Figure 8d", "shows": "Visual input to PPV_sm off, corollary discharge used; said to be nearly identical to Figure 8a; accuracy limited by coarse PPM_m coding.", "inputs_printed": true},
+    {"name": "Simulation V, visual shift", "figure": "Figure 8e", "shows": "30 degree rotation of DV_s before PDM_ms; target reached without retraining.", "inputs_printed": true},
+    {"name": "Simulation VI, nonlinear rotation commands", "figure": "Figure 8b as cited in the text; caption of Figure 8f reads nonlinear muscle plant activities (unresolved)", "shows": "Nonlinear integration rule of equation 16 used in training and performance; trajectories similar to earlier runs.", "inputs_printed": null},
+    {"name": "Figure 7b fingertip simulation", "figure": "Figure 7b", "shows": "Hollerbach et al. (1986) fingertip targets reached by linear interpolation in spherical coordinates; trajectories only.", "inputs_printed": true},
+    {"name": "Figure 14 direction tuning", "figure": "Figure 14a and 14b", "shows": "Model DV_m tuning curve over a 360 degree sweep, and average of 500 curves set against the Kalaska et al. (1989) curve; authors say quantitative comparison is not appropriate.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Joint contributions to handwriting scale with figure size", "source_cited": "Lacquaniti, Ferrigno, Pedotti, Soechting and Terzuolo (1987)"},
+    {"finding": "Reaching with a 40 cm rod strapped to the forearm gives trajectories similar to unloaded reaching", "source_cited": "Lacquaniti, Soechting and Terzuolo (1982)"},
+    {"finding": "Error accumulation in open-loop serial pointing", "source_cited": "Bock and Eckmiller (1986)"},
+    {"finding": "Blind reaches are less accurate than visual reaches", "source_cited": "Bock and Eckmiller (1986); Ott and Eckmiller (1988); Soechting and Flanders (1989)"},
+    {"finding": "Simulated reach trajectories resemble human fingertip and arm trajectories", "source_cited": "Hollerbach, Moore and Atkeson (1986)"},
+    {"finding": "Broad directional tuning of motor cortex cells may arise from a distributed direction-to-rotation mapping", "source_cited": "Georgopoulos et al. (1982, 1984, 1986); Kalaska et al. (1989); Caminiti, Johnson and Urbano (1990)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Cell window bounds of PDM_ms (equations 11, 12) and PPM_m (equation 17) are not printed; zone counts are printed but not the boundaries beyond the Appendix A joint ranges.",
+      "alpha and beta of equation 8, the eye position x_eye and y_eye of equations 27 and 28, and zeta of equation 18 are not printed.",
+      "psi_max and psi_min of the nonlinear rule (equation 16) are not given as values; Appendix A joint ranges are not stated to be them.",
+      "The discretisation of the learning equations (14, 21) and map equations (18 to 20) is not stated.",
+      "The vector-to-map step that builds the receptive fields has no equation; the simulations used preformed fields.",
+      "The distribution of random initial configurations and the joint ranges for trial starts are not stated.",
+      "PDM_ms activity is all or none, so DV_m magnitude does not track DV_s magnitude (stated limit)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A vector-to-map learning rule, if the preformed receptive fields are to be learned (feature maps: Grossberg 1976, 1982; Kohonen 1988, as named by the paper).",
+      "The endogenous random generator as specified in Gaudiano and Grossberg (1991).",
+      "The VITE trajectory and GO framework (Bullock and Grossberg 1988a, 1988b) if the duration and velocity properties are wanted, since DIRECT is intended to keep them.",
+      "The body-centred representation and VAM (Gaudiano and Grossberg 1991; Bullock, Greve, Grossberg and Guenther 1992 and related), which the paper cites for the body-centred frame.",
+      "Inverse dynamics, which the paper assumes are handled by the FLETE spinal and cerebellar circuits and does not model."
+    ]
+  },
+  "builds_on": [
+    {"work": "Bullock and Grossberg (1988a, 1988b)", "relation": "uses"},
+    {"work": "Bullock and Grossberg (1989, 1991)", "relation": "uses"},
+    {"work": "Gaudiano and Grossberg (1991)", "relation": "uses"},
+    {"work": "Grossberg (1968, 1969, 1973, 1976, 1982, 1986)", "relation": "uses"},
+    {"work": "Grossberg and Kuperstein (1986, 1989)", "relation": "uses"},
+    {"work": "Bullock and Grossberg (1988a)", "relation": "uses"},
+    {"work": "Bullock, Greve, Grossberg and Guenther (1992); Greve et al. (1992); Grossberg et al. (1992); Guenther et al. (1992)", "relation": "extends"},
+    {"work": "Burnod et al. (1990)", "relation": "uses"},
+    {"work": "Berkinblit, Gelfand and Feldman (1986)", "relation": "corrects"},
+    {"work": "Hinton (1984)", "relation": "compares"},
+    {"work": "Mel (1990)", "relation": "compares"},
+    {"work": "Greene (1982)", "relation": "compares"},
+    {"work": "Soechting and Lacquaniti (1981)", "relation": "compares"},
+    {"work": "Jordan (1988); Kawato (1990); Uno, Kawato and Suzuki (1989); Shanno (1990)", "relation": "compares"},
+    {"work": "Bullock, Grossberg and Mannes (1992), VITEWRITE", "relation": "extends"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Gaudiano and Grossberg (1991), cited for the endogenous random generator and the VAM and AVITE transforms; the paper does not print the ERG range source separately from its own page 38 statement",
+    "Grossberg (1976, 1982), cited for the feature-map vector-to-map step, which has no equation in this paper"
+  ],
+  "key_claims": [
+    {"claim": "The one-to-many spatial-direction map is linear in the superposition sense, so combinations of synergies stay correctly directed for small movements, while the spatial-target-position map is nonlinear and combinations do not stay on target.", "page": 11},
+    {"claim": "Babbling-based learning of the direction-to-rotation and motor-to-spatial maps is sufficient for reaching, tool use, clamped joints, a visual shift and blind reaching, with no retraining in five of six simulations.", "page": 30},
+    {"claim": "The model predicts the error accumulation in open-loop serial pointing reported by Bock and Eckmiller (1986), and says the spatial-direction map predicts it while the spatial-target-position map does not.", "page": 14},
+    {"claim": "Synergy-based and optimization-based approaches lose flexibility to constraints that arise during performance, while the DIRECT model compensates on-line without relearning.", "page": 49},
+    {"claim": "Blind reaches are less accurate than visual reaches because the motor-to-spatial map codes joint space coarsely, and a finer map would help.", "page": 30}
+  ],
+  "limits_stated": [
+    "The implementation is two-dimensional and simplified; the model is planar with theta fixed at zero.",
+    "PDM_ms activity is all or none, so DV_m magnitude does not track DV_s magnitude as it does in VITE; the synthesis is left to VITEWRITE and future work.",
+    "The wrist is a redundant extra joint, and the paper does not claim to match human wrist motion.",
+    "The simulated arm geometry differs from a monkey arm in three dimensions.",
+    "The exact parameter values of section 4.3 were not optimised.",
+    "The STD and VITE correspondence is stated as broadly consistent, not derived.",
+    "STD produces error accumulation in open-loop series, which the authors call a disadvantage shared with human performance.",
+    "The blind-reach result depends on the resolution of PPM_m.",
+    "Motor cortex comparison rests on one averaged simulated tuning curve, which the authors say is not appropriate for quantitative analysis.",
+    "The clamped-joint and visual-shift tolerance of under 90 degrees holds only if the clamped arm allows a configuration that ends at the target and visual guidance is continuous."
+  ],
+  "open_points": [
+    "Simulation VI is cited as Figure 8b, which is the label the text also gives Simulation II, and the Figure 8 caption fixes panel (b) as the pointer reach. The citation is recorded as printed.",
+    "Figure 8f is captioned nonlinear muscle plant activities, while section 3.8 describes the nonlinear rotation-command rule; which panel shows Simulation VI is not established from the extracted text.",
+    "The note's segment report and page log disagree on whether PDF p. 44 (Figure 13) was viewed as an image; the page was not re-checked in the merge.",
+    "The Figure 14 sweep is taken from the text on PDF p. 46; the axis values on PDF p. 80 were not read.",
+    "Trajectory details in Figures 7b and 8 to 11 are read by eye and not measured.",
+    "The equation (8), (18), (22), (11, 12, 17), (27, 28) constants are not printed on any page; the port cannot use them without choices.",
+    "The venue is given only as Journal of Cognitive Neuroscience, in press, on the front matter."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The DV_m activities use shunting membrane dynamics (PDF p. 38), the basis of equation 13; the note does not give a shunting-rate form beyond that."},
+    {"area": "pathway", "how": "Outstar learning laws (equations 14 and 21, with gamma = 1, delta = 0.2, eta = 1, kappa = 0.2) and the gated position-direction and motor-to-spatial map terms."},
+    {"area": "layer", "how": "none"},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "fillingin", "how": "none"},
+    {"area": "match", "how": "none; the vector-to-map step is named as feature-map learning and has no equation."},
+    {"area": "learning", "how": "Babbling-phase learning of the direction-to-rotation and motor-to-spatial maps, with random motor commands and no goal."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (Simulation VI figure label)", "Pages to view (PDF p. 44 and Figure 8b pages)", "Port assessment (choices a port would make)"]
+  }
+}

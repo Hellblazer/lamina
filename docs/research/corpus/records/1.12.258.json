@@ -1,0 +1,226 @@
+{
+  "tumbler": "1.12.258",
+  "title": "Wavelet-based feature-adaptive adaptive resonance theory neural network for texture identification",
+  "authors": [
+    "Jian Wang",
+    "Golshah Naghdy",
+    "Philip Ogunbona"
+  ],
+  "year": 1997,
+  "venue": "Journal of Electronic Imaging 6(3), 329-336",
+  "kind": "model",
+  "family": [
+    "art-unsupervised",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "fuzzy-art",
+    "feature-adaptive-art",
+    "gabor-wavelets",
+    "input-layer-growth",
+    "complement-coding",
+    "fast-commitment",
+    "texture-classification",
+    "brodatz",
+    "vigilance",
+    "error-counter"
+  ],
+  "summary": "The paper builds a two-stage texture classifier. A Gabor wavelet filter bank feeds a fuzzy ART network that adds one Gabor frequency to its input layer whenever the error ratio over a block of 200 inputs reaches 92 percent. On 50 Brodatz textures photographed under changing orientation, lighting and distance, the adaptive system reaches 0.90 to 0.92 accuracy across 10 to 50 groups (Table 2) and 0.92 to 0.93 for its neural network (Table 3). Fixed-feature ART with 4, 8 or 12 features falls to between 0.65 and 0.92 at 50 groups. Against the minimum-distance system of Naghdy et al. (1996) it reports 0.93 against 0.66 at 50 groups.",
+  "named_models": [
+    "feature-adaptive ART",
+    "fuzzy ART",
+    "ART1",
+    "Gabor wavelet extractor"
+  ],
+  "mechanisms": [
+    {
+      "name": "Gabor wavelet filter bank",
+      "what_it_does": "Complex Gabor filter pairs (Eq 13) are convolved with the texture at 100 positions; the magnitude of each pair's response (Eq 14) is averaged over positions as one feature.",
+      "page": 4
+    },
+    {
+      "name": "Feature normalization and complement coding",
+      "what_it_does": "The feature vector is normalized to sum to one (Eq 15) and complement-coded (Eqs 10 and 11), giving 2M components.",
+      "page": 5
+    },
+    {
+      "name": "Fuzzy choice function and winner",
+      "what_it_does": "F2 nodes are scored by the fuzzy choice function (Eq 3); the maximum wins (Eq 4).",
+      "page": 3
+    },
+    {
+      "name": "Vigilance match and reset",
+      "what_it_does": "The match m (Eq 7) is compared with vigilance rho; on failure the winner is reset and the search stops without trying other F2 nodes.",
+      "page": 3
+    },
+    {
+      "name": "Fuzzy ART learning law",
+      "what_it_does": "The winner's bottom-up weights move toward the fuzzy AND of input and weight with rate beta (Eq 8); beta is set to 0.5 for the feature-adaptive system.",
+      "page": 3
+    },
+    {
+      "name": "Fast commitment",
+      "what_it_does": "Beta is 1.0 for an uncommitted node and below 1.0 once committed (general description). The paper does not say whether beta = 0.5 applies to committed nodes only.",
+      "page": 3
+    },
+    {
+      "name": "Input-layer self-organization",
+      "what_it_does": "Input and error counters run over blocks of 200 inputs; at the end of a block with error ratio Er of at least 92 percent, one Gabor frequency is added, growing F1 and the weight arrays.",
+      "page": 5
+    }
+  ],
+  "equations": {
+    "numbered_count": 16,
+    "state_variables": [
+      "bottom-up weights w_j",
+      "top-down weights w~_J",
+      "F2 choice T_j",
+      "match m",
+      "error ratio Er",
+      "complement-coded input I"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": [
+      "choice parameter alpha (Eq 3)",
+      "vigilance rho used in the experiments",
+      "symbolic N in Eq 13",
+      "numerical method and step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Five tests of self-organization",
+      "figure": "Table 1",
+      "shows": "Accuracy on 1000 images (200 per test) before self-organization (8 features) and after (12 features): 0.90 to 0.94, 0.92 to 0.95, 0.84 to 0.89, 0.87 to 0.92, 0.91 to 0.93. Er threshold 1.0.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Adaptive system against fixed ART",
+      "figure": "Table 2",
+      "shows": "Accuracy at 10 to 50 groups: adaptive system 0.92, 0.91, 0.92, 0.90, 0.92; fixed ART with 4 features falls to 0.65 at 50 groups; fixed 8 to 0.83; fixed 12 to 0.92.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Neural network against minimum-distance system",
+      "figure": "Table 3",
+      "shows": "Neural network 0.93, 0.92, 0.92, 0.92, 0.93 against minimum-distance system (Naghdy et al. 1996, 12 features) 0.94, 0.93, 0.90, 0.87, 0.66 at the same group counts.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The growth rule is not unambiguous: Eq 16 defines an error fraction, while the threshold of 1.0 on p. 6 implies every input must be an error.",
+      "Choice parameter alpha (Eq 3) has no value on any page.",
+      "The vigilance used in the experiments is not printed.",
+      "The symbolic N in Eq 13 is not assigned, although four orientations are stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value for alpha from the fuzzy ART source (Carpenter, Grossberg and Rosen 1991).",
+      "Gabor wavelet parameters from Naghdy, Wang and Ogunbona (1996), which the paper says it uses exactly."
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Carpenter and Grossberg (1988)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Rosen (1991)",
+      "relation": "uses"
+    },
+    {
+      "work": "Naghdy, Wang and Ogunbona (1996)",
+      "relation": "uses"
+    },
+    {
+      "work": "Naghdy, Wang and Ogunbona (1996)",
+      "relation": "compares"
+    },
+    {
+      "work": "Bovik, Clark and Geisler (1990)",
+      "relation": "compares"
+    },
+    {
+      "work": "Greenspan et al. (1994)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg (1988), for the base ART1 description",
+    "Carpenter, Grossberg and Rosen (1991), for the fuzzy ART choice, match, learning and fast-commitment rules (ref. 10, p. 3)",
+    "Naghdy, Wang and Ogunbona (1996), for the Gabor wavelet parameters (ref. 1, p. 4)"
+  ],
+  "key_claims": [
+    {
+      "claim": "The adaptive system classifies up to 50 Brodatz textures at a stable rate of about 93 percent with a compact feature vector and efficient real-time processing.",
+      "page": 7
+    },
+    {
+      "claim": "The adaptive system outperforms all previous generations of Gabor-based texture classification methods.",
+      "page": 7
+    },
+    {
+      "claim": "Growing the input layer is the novelty: the ART systems in refs 8 to 10 self-organize only the output layer and weights.",
+      "page": null
+    },
+    {
+      "claim": "A system with a fixed number of features cannot perform effectively as the number of test cases grows.",
+      "page": null
+    },
+    {
+      "claim": "Input-layer self-organization makes the system more robust to noisy inputs.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "A high vigilance can split one texture into many classes; the authors answer that more features fix this.",
+    "A threshold of 100 percent makes the system self-organize too often and may miss the target accuracy; a threshold too low leaves the system stable until the user's requirement fails (p. 5).",
+    "The paper states no limitations section and no open problems."
+  ],
+  "open_points": [
+    "Whether the 1000 images in Table 1 are the total over five tests or per test.",
+    "The Table 2 and Table 3 adaptive values differ at the same group counts and feature sizes; the text does not explain it.",
+    "The leading j in Eq 13 is the imaginary unit by inference; the alpha^j terms carry the octave index.",
+    "The Er threshold for Tables 2 and 3 is not stated; 92 percent is the setting the text gives for this work.",
+    "Whether the reported 93 percent is measured on the 50-group test with 12 features or averaged over groups.",
+    "Whether beta = 0.5 applies to committed nodes only, whether the counters reset after a growth step, and whether old weights are retrained.",
+    "Figure 2, the network diagram with the error node and reset wave, is an image and is not in the extracted text."
+  ],
+  "lamina": [
+    {
+      "area": "match",
+      "how": "The choice function (Eqs 3, 4), vigilance match (Eq 7) and reset-and-stop search are the ART search and reset of the paper; the match and reset here are the fuzzy ART forms."
+    },
+    {
+      "area": "learning",
+      "how": "The fuzzy ART learning law (Eq 8, beta = 0.5) and fast commitment (beta = 1.0 for uncommitted nodes) bear on the learning record of a trial."
+    },
+    {
+      "area": "pathway",
+      "how": "The fuzzy AND (min, Eq 5) and the bottom-up and top-down weight updates are learning-law forms that the pathway learning laws could take."
+    },
+    {
+      "area": "kernel",
+      "how": "Only the Gabor filter (Eq 13) is printed as a kernel; it is not a shunting rate or a signal function."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "No overall verdict word is recorded in the note. It has Audit A (equations and values checked, one absence claim overturned), Audit B (15 sentences corrected) and two Codex reconciliation passes (material corrections recorded in each).",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment"
+    ]
+  },
+  "verdict_note": "The equations are printed (Eqs 1 to 16, pp. 2 to 5), but the choice parameter alpha in Eq 3 has no value on any page and the vigilance used in the experiments is not printed (pp. 3, 5), so every reported simulation needs constants chosen from outside the paper."
+}

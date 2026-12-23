@@ -1,0 +1,123 @@
+{
+  "tumbler": "1.12.372",
+  "verdict_note": "The paper prints its own NormNet equations (Eqs. 1 to 9 and A1 to A9, pp. 10 to 15 and 33 to 35), so kind stays model, but no simulation is fully printed because the vigilance values rho_a and rho_ab and the choice parameter alpha appear on no page viewed (pp. 15, 33 to 35) and the integration method and step for Eqs. 4 and 5 are not stated (pp. 10 to 16), so the verdict stays partly.",
+  "title": "Speaker normalization using cortical strip maps: A neural model for steady state vowel categorization",
+  "authors": ["Heather Ames", "Stephen Grossberg"],
+  "year": 2008,
+  "venue": "Journal of the Acoustical Society of America, in press (Technical Report CNS/CAS-TR-08-005)",
+  "kind": "model",
+  "family": ["speech-and-language", "artmap-supervised", "shunting-network-theory"],
+  "tags": ["normnet", "anchor-map", "stream-map", "strip-maps", "fuzzy-artmap", "speaker-normalization", "vowel-identification", "coincidence-gate", "diagonal-sum", "asymmetric-competition", "artstream", "f0-role"],
+  "summary": "Ames and Grossberg propose NormNet, which maps a steady-state vowel spectrum from a speaker-dependent to a speaker-independent form using two crossed tonotopic strip maps. Asymmetric on-center off-surround competition in the Anchor Map selects the lowest active frequency as an anchor, coincidence detection shifts Stream Map activity into the anchor strip, and a diagonal sum reads out the normalized spectrum, which fuzzy ARTMAP categorizes. On 1,520 Peterson and Barney tokens synthesized with flat F0, the model identifies 79.96 percent correctly, against 72.7 percent for listeners in Hillenbrand and Gayvert (1993). Without the normalization stage accuracy falls to 71.95 percent. The authors call the model a proof of principle and their comparisons with listeners qualitative.",
+  "named_models": ["NormNet", "ARTSPEECH", "ARTSTREAM", "SPINET", "fuzzy ARTMAP", "ARTWORD"],
+  "mechanisms": [
+    {"name": "Gammatone filterbank with ERB spacing", "what_it_does": "Fourth-order gammatone filters with center frequencies spaced in ERB units, followed by log mapping, half-wave rectification and low-pass filtering; the SPINET front end is modified this way.", "page": "10-11"},
+    {"name": "Anchor Map shunting on-center off-surround competition", "what_it_does": "Shunting competition with signal function f(x) = x^2 in which the lowest active frequency wins and inhibits higher frequencies, selecting the anchor.", "page": 11},
+    {"name": "Coincidence detection gated by the anchor", "what_it_does": "Coincidence cells at the intersections of anchor rows and stream columns, gated by a sigmoid of the anchor activity, move Stream Map activity into the anchor strip.", "page": "11-12"},
+    {"name": "Diagonal summation readout", "what_it_does": "Each cell of the speaker-independent S field sums the coincidence cells along one diagonal of the crossed maps, giving the normalized spectrum.", "page": 13},
+    {"name": "Fuzzy ARTMAP choice, match and reset", "what_it_does": "Category choice, a match test against vigilance, reset after mismatch with the choice value of the reset node set to zero for the rest of the presentation, and match tracking through the map field.", "page": "15, 33-34"},
+    {"name": "Map-field predictive mismatch test", "what_it_does": "Tests the map-field output against the map-field vigilance and the label activity, triggering match tracking when the test fails.", "page": 35},
+    {"name": "Exclusive allocation from ARTSTREAM", "what_it_does": "Proposed as the source of the streaming half of the design; stream separation is neither needed nor simulated because only isolated vowels are input.", "page": "9-10"}
+  ],
+  "equations": {
+    "numbered_count": 17,
+    "state_variables": ["x_i0 (Anchor Map cell activity)", "x_ij (coincidence cell at anchor row i, stream column j)", "I_i0 (Anchor Map input)", "I_j (Stream Map input at strip j)", "s_m (speaker-independent S field cell)", "A (complement-coded input)", "w_j (category expectation or weights)", "T_j (category choice value)", "x^ab (map-field output)", "y_J (F2a node output)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": ["alpha (ART choice parameter)", "rho_a (baseline vigilance)", "rho_ab (map-field vigilance)", "F0 injection amount", "integration method and time step for Eqs. 4 and 5", "grid size and cells per strip of the Anchor and Stream maps", "treatment of Eq. 8 index at filterbank edges"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Filterbank size", "figure": "Figure 8", "shows": "No effect of filterbank size from 100 to 400 filters (F[6,14] = 0.338); adding F0 to the Anchor Map lowers performance by about 5 percent.", "inputs_printed": true},
+    {"name": "Dynamic range", "figure": "Figure 9 (a) and (b)", "shows": "Best performance when the low filter endpoint is below 100 Hz, with negative slope against low endpoint; near-zero slope against high endpoint from 5 to 8 kHz.", "inputs_printed": true},
+    {"name": "Training set size", "figure": "Figure 10", "shows": "Without F0 the mean peaks at about 80.1 percent at 400 tokens; performance is better without F0 at every training size.", "inputs_printed": true},
+    {"name": "Vowel duration", "figure": "Table II", "shows": "Mean 79.96, 79.28 and 79.96 percent at 62.5, 300 and 600 ms; duration effect small (F[2,9] = 0.2428).", "inputs_printed": true},
+    {"name": "F0 conditions", "figure": "Table III", "shows": "Mean 79.96 with no F0, 76.45 with F0 in the Anchor Map only, 77.33 with F0 in both maps (F[2,39] = 41.58).", "inputs_printed": true},
+    {"name": "Comparison with human listeners", "figure": "Tables IV and V, Figure 11", "shows": "Overall 79.96 plus or minus 0.81 percent against 72.7 percent for listeners; per-vowel, talker-group and confusion-matrix comparisons; model confusions differ from listeners on AA, AO, AH and UW.", "inputs_printed": true},
+    {"name": "Without normalization", "figure": null, "shows": "Classification falls to 71.95 percent and fuzzy ARTMAP forms about thirty categories instead of ten.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Listener identification of steady-state vowels, 72.7 percent with flat F0 (74.8 percent with F0 movement); the model is compared with this result.", "source_cited": "Hillenbrand and Gayvert (1993)"},
+    {"finding": "Tense-lax confusions: IH heard as IY, UH as UW, AE as EH. The model shows IH as IY and UH as UW confusions and AE as EH weakly (9.25 percent against 28.0 percent for listeners).", "source_cited": "Hillenbrand and Gayvert (1993)"},
+    {"finding": "Listener accuracy by talker group (men 74.4, women 72.2, children 70.0 percent). The model's talker-group pattern is reported beside these values.", "source_cited": "Hillenbrand and Gayvert (1993)"},
+    {"finding": "Talker-switching costs, adaptation across repeated syllables, and gender expectation. The model does not simulate these; the paper offers them as consistent with its account.", "source_cited": "Kato and Kakehi (1988) for adaptation; talker-switching and gender-expectation studies as cited on p. 27"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Vigilance values rho_a and rho_ab are not printed on any page viewed",
+      "Choice parameter alpha is not printed",
+      "Integration method and step size for the Anchor Map and coincidence ODEs are not stated",
+      "Grid size and cells per strip of the two maps are not printed",
+      "The F0 injection amount is not given",
+      "Edge handling of the Eq. 8 diagonal index is not stated",
+      "Whether the two decay constants of Eqs. 4 and 5 are one tied parameter is not stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fuzzy ARTMAP default values from Carpenter et al. (1992), which the paper cites for ART defaults",
+      "The Hillenbrand and Gayvert (1993) synthesis method, to reproduce the stimuli",
+      "ARTSTREAM strip-map and frequency-strip definitions from Grossberg et al. (2004), which the paper cites",
+      "The SPINET front end of Cohen, Grossberg and Wyse (1995), which the modified filterbank builds on"
+    ]
+  },
+  "builds_on": [
+    {"work": "Cohen, Grossberg and Wyse (1995)", "relation": "uses"},
+    {"work": "Grossberg et al. (2004)", "relation": "uses"},
+    {"work": "Grossberg (2003)", "relation": "uses"},
+    {"work": "Grossberg (1973, 1980)", "relation": "cites-for-equations"},
+    {"work": "Carpenter et al. (1992)", "relation": "cites-for-equations"},
+    {"work": "Holdsworth et al. (1988); Patterson et al. (1988); Cohen et al. (1995)", "relation": "uses"},
+    {"work": "Glasberg and Moore (1990)", "relation": "cites-for-parameters"},
+    {"work": "Slaney (1998)", "relation": "uses"},
+    {"work": "Peterson and Barney (1952)", "relation": "uses"},
+    {"work": "Hillenbrand and Gayvert (1993)", "relation": "compares"},
+    {"work": "Nearey (1979); Syrdal and Gopal (1986); Turner and Patterson (2003)", "relation": "compares"},
+    {"work": "Johnson (1997a, 1997b, 2005, 2006)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter et al. (1992), for fuzzy ARTMAP defaults (p. 13)", "Glasberg and Moore (1990), for the ERB function cited in Eq. 2 (p. 11)"],
+  "key_claims": [
+    {"claim": "Strip maps with asymmetric competition produce a speaker-independent representation from a single utterance, without stored exemplars or a teaching signal.", "page": 2},
+    {"claim": "Identification by the model, at 79.96 percent, is comparable to human listeners on similar vowel stimuli, with the comparison qualitative.", "page": 23},
+    {"claim": "The normalization stage is needed: without it, classification falls to 71.95 percent and about thirty categories form instead of ten.", "page": 25},
+    {"claim": "The model keeps speaker identity: it marks the speaker-dependent frequencies, from which speaker properties can be computed in a complementary stream.", "page": 4},
+    {"claim": "Adding F0 to the Anchor Map lowers performance, which the authors read as showing that F0 in the original spectrum is enough for typical speech.", "page": 30}
+  ],
+  "limits_stated": [
+    "The paper is a proof of principle with a simplified pipeline, and streaming is not simulated (pp. 10-11, 31).",
+    "The data are three-formant steady-state synthesized vowels without durational or contextual cues (p. 27).",
+    "The comparisons with listeners are qualitative only (p. 22).",
+    "The model is biased toward lower F1 than listeners and may be affected by the low filter endpoint (p. 25).",
+    "The simulations use only vowel data, with no competing language context (p. 25).",
+    "The small duration effect may reflect the steady-state stimuli (p. 21)."
+  ],
+  "open_points": [
+    "Equation (7) is not printed; numbering skips from (6) to (8) (pp. 12-13).",
+    "Integration method, time step and grid resolution are not stated on pp. 10-16.",
+    "Vigilance values rho_a and rho_ab and the choice parameter alpha are not found on any page viewed. Page 35 prints that rho_a is reset to its baseline at the start of each input presentation, but the baseline value is not given.",
+    "Whether the decay A in Eq. 4 and the decay A in Eq. 5 are one constant or two is not stated.",
+    "The index order that makes the printed sum in Eq. 4 select the lowest frequency is not stated in the text.",
+    "The F0 injection amount is not given.",
+    "The low endpoint of the main configuration conflicts: Table II caption gives 10 to 100 Hz, the body text on p. 21 gives 20 to 100 Hz; the paper does not say which was run.",
+    "The talker-group means (80.35, 82.76, 72.71) average 78.6 with equal weights, against the overall 79.96; the weighting is not stated.",
+    "The children-lowest accuracy and the lowest-error statement conflict on p. 22; the conflict is in the paper.",
+    "Figure readings (Figures 8 to 10, 11) are approximate readings from page images.",
+    "The reference list (pp. 36-47) was read from the text layer only."
+  ],
+  "lamina": {
+    "kernel": "Eq. 4 is a shunting on-center off-surround rate with A = 0.1, B = 1 and signal function f(x) = x^2, the same form as the shunting rate in the kernel.",
+    "pathway": "Eq. 5 is a coincidence term g(x_i0) I_j gated by a sigmoid (Eq. 6, b = 100, c = 0.5), and Eq. 8 is a diagonal sum over crossed maps.",
+    "match": "Fuzzy ARTMAP choice (A3), winner (A6), vigilance match and reset (A7, Eq. 9), and map-field mismatch test (A9) are ART search and reset.",
+    "learning": "The fuzzy ARTMAP learning law (A8) is a componentwise-minimum update with beta = 1 (fast learning), a law of its own in the paper and not an instar or outstar law."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality", "Page views"]
+  }
+}

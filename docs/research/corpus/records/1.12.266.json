@@ -1,0 +1,85 @@
+{
+  "tumbler": "1.12.266",
+  "title": "Linking Attention to Learning, Expectation, Competition, and Consciousness",
+  "authors": ["Grossberg, S."],
+  "year": 2005,
+  "venue": "Neurobiology of Attention (Elsevier), chapter 107",
+  "kind": "theory-no-equations",
+  "verdict_note": "The chapter prints no numbered or displayed equations (Equations section; Audit A, PDF pp. 1 to 9 viewed), so the port verdict is not-a-model, and it proposes mechanisms (the ART Matching Rule, folded feedback and the 6 to 4 preattentive-attentive interface, p. 5) without printing model equations, so the kind is theory-no-equations rather than review.",
+  "family": ["art-unsupervised", "laminar-vision", "attention-and-search"],
+  "tags": ["art-matching-rule", "attention-modulation", "on-center-off-surround", "folded-feedback", "layer-6-4-interface", "biased-competition", "resonance-synchronization", "laminart", "sos-visual-search", "attentional-priming", "vigilance", "corticogeniculate-feedback"],
+  "summary": "A chapter that summarizes Grossberg's ART and LAMINART models as they bear on attention, learning, expectation, competition and consciousness. It restates the ART Matching Rule and a top-down modulatory on-center off-surround circuit that realizes it. It argues that attention modulates cortical feedback rather than driving cells, and that the layer 6 to layer 4 path is a preattentive-attentive interface. It compares the model's simulations of macaque V2 competition (Reynolds et al. 1999) and V1 curve tracing (Roelfsema et al. 1998) with recorded data, and cites an earlier visual-search fit (SOS). It prints no equations and reports no new simulations.",
+  "named_models": ["ART", "LAMINART", "SOS (Spatial Object Search)"],
+  "mechanisms": [
+    {"name": "ART Matching Rule", "what_it_does": "Four-part condition under which top-down expectations stabilize learning: bottom-up activation, top-down priming, match and mismatch.", "page": "pp. 2-3"},
+    {"name": "Top-down modulatory on-center off-surround network", "what_it_does": "Realizes the matching rule; on-center receives excitation and inhibition in combination and reaches at most subliminal activation from top-down input alone.", "page": "p. 3"},
+    {"name": "Adaptive bottom-up and top-down weights (LTM) and short-term memory", "what_it_does": "ART level with two adaptive pathways; top-down expectation focuses the bottom-up STM pattern and suppresses activity lacking top-down support.", "page": "p. 2"},
+    {"name": "Folded feedback and 6 to 4 on-center off-surround", "what_it_does": "Feedback from higher cortex reaches layer 6 and is folded back into layer 4.", "page": "p. 4"},
+    {"name": "Layer 2/3 to 6 to 4 to 2/3 grouping loop", "what_it_does": "Enhances stronger groupings and inhibits weaker ones in ambiguous and complex scenes; competition in layers 4 and 2/3 attenuates layer 2/3 amplitude and rate.", "page": "p. 6"},
+    {"name": "Divisive contrast normalization in layer 4", "what_it_does": "On-center off-surround in layer 4 that normalizes contrast; cited to Grossberg 1980 and Heeger 1992.", "page": "p. 4"},
+    {"name": "Resonance and synchronization", "what_it_does": "Resonance may lead to synchronization, which may facilitate learning.", "page": "p. 8"},
+    {"name": "Vigilance control of prototype generality", "what_it_does": "Named as a link of attention to learning; no mechanism detail given.", "page": null},
+    {"name": "Biased competition", "what_it_does": "Attention works through competitive mechanisms; the paper says Desimone 1998 restates the ART prediction.", "page": null},
+    {"name": "Preattentive-attentive interface at the 6 to 4 circuit", "what_it_does": "Shared decision circuit for preattentive filtering, grouping and attentional priming.", "page": "p. 5"}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {"printed_count": 0, "not_printed": ["constants", "rates", "weights", "time constants", "kernel widths", "number of cells", "step size", "initial conditions", "width and amplitude of the Gaussian attention input"], "table_page": null},
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Attention and competition model (after Grossberg and Raizada 2000)", "figure": "Figure 107.3 (D data, E simulation)", "shows": "Response of a vertically oriented model cell under target alone, target with distractor, and target with distractor and attention on the target; compared with Reynolds et al. (1999) data. Attention is a Gaussian of activity fed back into layer 6.", "inputs_printed": false},
+    {"name": "LAMINART simulation of curve tracing", "figure": "Figure 107.4 (A to C)", "shows": "Enhancement of activity along the attended curve, compared with Roelfsema et al. (1998) data; panel C reprinted from Grossberg and Raizada (2000).", "inputs_printed": false},
+    {"name": "SOS visual-search fit (Grossberg, Mingolla and Ross 1994)", "figure": null, "shows": "Fit to a large human visual-search psychophysical database; no fit statistics or individual runs are supplied.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Competition between target and distractor in macaque V2, and restored response when the target is attended", "source_cited": "Reynolds, Chelazzi and Desimone (1999)"},
+    {"finding": "Attention spreading along a curve, with enhancement about 200 ms after initial activity and later in distal segments", "source_cited": "Roelfsema, Lamme and Spekreijse (1998)"},
+    {"finding": "Attention along an illusory contour, said to be consistent with the LAMINART simulation", "source_cited": "Moore, Yantis and Vaughan (1998); Raizada and Grossberg (2001)"},
+    {"finding": "Human visual-search data", "source_cited": "Grossberg, Mingolla and Ross (1994)"},
+    {"finding": "V1 to LGN feedback synchronizes relay cell firing; top-down signaling alone cannot fully activate LGN cells", "source_cited": "Sillito et al. (1994)"},
+    {"finding": "V2 feedback modulates V1 center-surround responses", "source_cited": "Hupe et al. (1997)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["The paper prints no equation, numerical parameter, step size or initial condition.", "The Gaussian attention input into layer 6 has no width or amplitude.", "The simulations give stimulus conditions and plotted quantities, but no parameters."],
+    "what_a_port_needs_from_elsewhere": ["Equations and parameters of Grossberg 1980, 1999a and 1999b", "Equations and parameters of Raizada and Grossberg 2001", "Parameters of the simulation in Grossberg and Raizada 2000"]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1991", "relation": "uses"},
+    {"work": "Grossberg 1980", "relation": "uses"},
+    {"work": "Grossberg 1999a", "relation": "uses"},
+    {"work": "Grossberg 1999b", "relation": "uses"},
+    {"work": "Raizada and Grossberg 2001", "relation": "uses"},
+    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Grossberg et al. 1994", "relation": "uses"},
+    {"work": "Mumford 1992", "relation": "compares"},
+    {"work": "Rao and Ballard 1999", "relation": "compares"},
+    {"work": "Desimone 1998", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg 1980", "Grossberg 1999a", "Grossberg 1999b", "Raizada and Grossberg 2001", "Grossberg and Raizada 2000"],
+  "key_claims": [
+    {"claim": "The ART Matching Rule, realized by a top-down modulatory on-center off-surround network, lets top-down expectations stabilize learning.", "page": "pp. 2-3"},
+    {"claim": "Attention is modulatory rather than driving; top-down signals alone cannot fully activate LGN cells.", "page": "p. 3"},
+    {"claim": "The layer 6 to layer 4 path is a preattentive-attentive interface.", "page": "p. 5"},
+    {"claim": "Top-down on-center off-surround attentional feedback exists in every sensory and cognitive system capable of stable online learning.", "page": "p. 5"},
+    {"claim": "Attention can leap between brain regions through layer 6 and modulate cells without firing them.", "page": "p. 9"}
+  ],
+  "limits_stated": ["The paper says its own focus is the microarchitecture of attention, and cites earlier models for visual search (p. 9) and visual motion (p. 5)."],
+  "open_points": [
+    "Whether the Figure 107.3E simulation uses the Sillito et al. V1 to LGN circuit is not stated.",
+    "The source and implementation of the top-down inhibition named on p. 3 are not stated.",
+    "Figure values in the Simulations section are approximate readings from image-only panels (107.3D, 107.3E, 107.4B, 107.4C).",
+    "The extracted reference list repeats entries and garbles a Kapadia entry; the printed list is the reference.",
+    "The SOS fit to human visual-search data has no fit statistics or runs in the text."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Partly: the on-center off-surround balance and divisive contrast normalization in layer 4 (Grossberg 1980; Heeger 1992), described qualitatively, with no kernel given."},
+    {"area": "pathway", "how": "The top-down modulatory on-center off-surround network and the adaptive bottom-up and top-down weights (LTM), described in words."},
+    {"area": "layer", "how": "The layer 6, 4 and 2/3 wiring of Figure 107.2, folded feedback and the 2/3 to 6 to 4 to 2/3 grouping loop."},
+    {"area": "laminart", "how": "The LAMINART circuit is the paper's central laminar model; the paper gives its wiring and predictions, not its equations."},
+    {"area": "match", "how": "The ART Matching Rule, match and mismatch, and vigilance control of prototype generality."},
+    {"area": "learning", "how": "Stable learning and attentional priming are linked; the paper argues learning and information processing must be codesigned."}
+  ],
+  "note_quality": {"verification_verdict": null, "sections_flagged_uncertain": ["Uncertain", "Simulations (figure readings are approximate and were not checked by Audit B)", "Page views (Audit B did not check)"]}
+}

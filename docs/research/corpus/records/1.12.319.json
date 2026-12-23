@@ -1,0 +1,107 @@
+{
+  "tumbler": "1.12.319",
+  "title": "A Quantitative Evaluation of the AVITEWRITE Model of Handwriting Learning",
+  "authors": ["R. W. Paine", "S. Grossberg", "A. W. A. Van Gemmert"],
+  "year": 2004,
+  "venue": "Human Movement Science (in press)",
+  "kind": "model-application",
+  "family": ["motor-control", "timing"],
+  "tags": ["avitewrite", "handwriting", "cortico-cerebellar-loop", "difference-vector", "purkinje-spectrum", "working-memory-readout", "go-signal", "attention-radius", "two-thirds-power-law", "minimum-snap-comparator", "coarticulation", "trial-averaging"],
+  "summary": "The paper tests AVITEWRITE, a cortico-cerebellar model of handwriting learning, against handwriting data from seven adults who wrote the cursive letters e, l, i, o and t over ten trials each. Each of the 35 subject-letter prototypes is learned by tracing and compared with human x and y position, velocity, acceleration, tangential velocity and the two-thirds power law. The average total correlation is 0.89 with a variable time shift and 0.80 with zero shift, and it ranges from 1.0 to 0.63 across letters and subjects. The paper reports a minimum snap comparator at 0.97 but uses per-curve parameters, and it did not rerun that model. It also reports averaged versus unaveraged trials, attention radius and spectral density effects, coarticulation, and a preliminary novel-curve test without numbers.",
+  "named_models": ["AVITEWRITE", "minimum snap model (Edelman and Flash 1987, comparator, not rerun)"],
+  "mechanisms": [
+    {"name": "Visual difference vector", "what_it_does": "DV_vis decays at rate mu1 and is driven by mu2 times (TPV minus PPV); the drive is switched off when R times H(tube) exceeds eps. It drives reactive movement and activates a muscle synergy.", "page": "PDF pp. 3 to 5, 19"},
+    {"name": "Cerebellar adaptive timing (Purkinje spectrum)", "what_it_does": "A population of phase-delayed spectral responses g_i to a conditioned stimulus, with weights z_i learned by a law gated by g_i and by H(TPV minus PPV); output R is the sum of g_i z_i terms.", "page": "PDF pp. 4, 19 to 20"},
+    {"name": "Working memory buffer with gated readout", "what_it_does": "Stores the sampled output R(t_i) and reads it out while DV_gate is at or below zero; the initial value WM(0) = R(0).", "page": "PDF pp. 20 to 21"},
+    {"name": "Memory-modulated target", "what_it_does": "The target TPVm advances by the size-scaled velocity command DVs on each step, and the gating difference DV_gate = TPVm minus PPV controls the WM readout.", "page": "PDF pp. 20 to 21"},
+    {"name": "GO signal", "what_it_does": "A volitional first-order signal G relaxes toward J with rate gamma1; its value GO scales present-position velocity and sets overall speed. Attributed to basal ganglia control in the text.", "page": "PDF pp. 4, 20"},
+    {"name": "Size-controlling signal", "what_it_does": "A signal S = 0.3, printed as GRO on the page, scales the difference vector to set letter size. It is separate from GO.", "page": "PDF p. 20"},
+    {"name": "Attention-based target selection", "what_it_does": "Target position TPV is chosen on the template curve within the attention radius; at the start of learning it is chosen in a predefined forward direction. The full algorithm is deferred to Grossberg and Paine (2000).", "page": "PDF pp. 3, 17 to 18"},
+    {"name": "Muscle low-pass filtering", "what_it_does": "The acceleration profile is passed through a first-order filter to represent muscle filtering; the model output is treated as outflow commands rather than actual arm movement.", "page": "PDF p. 21"}
+  ],
+  "equations": {
+    "numbered_count": 17,
+    "state_variables": ["DV_vis", "PPV", "TPV", "TPVm", "DVs", "DV_gate", "g_i", "z_i", "R", "WM", "G", "GO", "A", "A_f"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": ["k (proportionality constant in eqs 16 and 17)", "initial value of DV_vis", "integration method", "integration time step", "attention radius used for each subject's letter (Table 4 gives per-letter means only)", "origin of the constants held fixed across humans and letters"],
+    "table_page": "PDF p. 21 (Table 4, attention radius and trials to learn); equation constants PDF pp. 19 to 22"
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": false},
+  "simulations": [
+    {"name": "Simulation 1: tracing of 35 subject-letter prototypes", "figure": "Tables 1 and 2 (PDF p. 9); Figs. 3 to 6 (PDF pp. 8, 10, 11, 12)", "shows": "Average total correlation 0.89 +/- 0.10 with variable shift and 0.80 +/- 0.12 with zero shift; 2/3 law correlations 0.83 and 0.86 with variable shift; poor cases attributed to stretching or compression of velocity and acceleration profiles.", "inputs_printed": false},
+    {"name": "Simulation 2: averaged versus unaveraged trials for subject 1", "figure": "Fig. 8 (PDF p. 13)", "shows": "Averaged and fifth-trial human data correlate 0.96 +/- 0.03; model correlation 0.94 +/- 0.09 with the averaged template and 0.87 +/- 0.12 with the unaveraged trial.", "inputs_printed": false},
+    {"name": "Simulation 3: spectral density and attention radius for letter O, subject 3", "figure": "Table 3 (PDF p. 17); Fig. 9 (PDF p. 14)", "shows": "Average correlation rises from 0.63 to 0.76 when Delta t goes from 0.06 to 0.055 and r_a from 0.07 to 0.075.", "inputs_printed": null},
+    {"name": "Simulation 4: coarticulation in connected letters", "figure": "Fig. 7 (PDF p. 12)", "shows": "The second e in eele has the smallest overlap, as in human data from Thomassen and Schomaker (1986); no numbers given.", "inputs_printed": null},
+    {"name": "Simulation 5: novel curve learned by adults and by the model", "figure": "Fig. 10 (PDF p. 15)", "shows": "Adults copy smoothly on trial 1; the model starts naive and produces segmented profiles. Described as a preliminary attempt with no numbers.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Human handwriting kinematics (position, velocity, acceleration, tangential velocity) of seven adults writing cursive e, l, i, o, t", "source_cited": "The authors' own data collection (PDF p. 6)"},
+    {"finding": "Two-thirds power law between angular velocity and curvature in handwriting", "source_cited": "Lacquaniti, Terzuolo and Viviani (1983)"},
+    {"finding": "Smallest overlap for the second e in connected eele", "source_cited": "Thomassen and Schomaker (1986)"},
+    {"finding": "Bell-shaped velocity profiles, inverse curvature and velocity relation, and size and speed scaling with preserved letter shape as emergent properties", "source_cited": "Introduction claim, with Fig. 2 reproduced from Grossberg and Paine (2000)"},
+    {"finding": "Attention effects on learning", "source_cited": "Hopfinger et al. (2000), Richer et al. (1999), Jueptner et al. (1997a, 1997b)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["Attention-based target selection is only partly described; the full algorithm is deferred to Grossberg and Paine (2000)", "Integration method and time step are not printed", "Constant k in eqs 16 and 17 is not given", "Initial value of DV_vis is not printed", "Per-subject attention radius is not printed; Table 4 gives per-letter means"],
+    "what_a_port_needs_from_elsewhere": ["Grossberg and Paine (2000) full implementation, for target selection and the integration scheme", "A source for the parameter values fixed across letters and subjects, which the text does not give"]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Paine (2000)", "relation": "uses"},
+    {"work": "Edelman and Flash (1987)", "relation": "compares"},
+    {"work": "Edelman and Flash (1987)", "relation": "cites-for-equations"},
+    {"work": "Fiala, Grossberg and Bullock (1996); Grossberg and Merrill (1992, 1996)", "relation": "uses"},
+    {"work": "Contreras-Vidal, Grossberg and Bullock (1997)", "relation": "uses"},
+    {"work": "Barto et al. (1999)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Paine (2000), for the full implementation, target selection and integration (PDF pp. 17, 18)"],
+  "key_claims": [
+    {"claim": "AVITEWRITE reproduces human handwriting kinematics with an average total correlation of 0.89 with variable shift and 0.80 with zero shift across 35 subject-letter prototypes", "page": "PDF pp. 2, 9"},
+    {"claim": "Bell-shaped velocity profiles, an inverse curvature and velocity relation, and a two-thirds power law emerge in the model when a letter is learned", "page": "PDF p. 6"},
+    {"claim": "Attention, varied here only through the radius, has a strong but not complete influence on variability across letters and subjects", "page": "PDF p. 17"},
+    {"claim": "Decreasing the attention radius raises the correlation at the cost of more learning trials, and an excessively small radius may prevent convergence", "page": "PDF p. 13"},
+    {"claim": "Averaging trials gives a template that the model tracks better: 0.94 with the averaged template against 0.87 with an unaveraged trial", "page": "PDF pp. 11, 13"}
+  ],
+  "limits_stated": [
+    "Performance varies widely, from 1.0 to 0.63 total correlation",
+    "The minimum snap model fits better (0.97), although it uses a parameter set per curve",
+    "Lack of teaching-signal normalization, traced to the letter i, where distant targets on the shallow upstroke give large difference vectors",
+    "The model does not normalize writing size as humans do; too small or too large an input slows convergence or degrades profiles",
+    "Human prototypes are the first letter of each connected string, which the text names as a limit",
+    "Learning of novel shapes is preliminary and tested only in adults",
+    "Accurate learning at several sizes is said to need interaction with basal ganglia, which the simulations do not model beyond the GO and size signals",
+    "The model does not explicitly describe motor primitives, and its start-up segmentation differs from adults",
+    "The model output is treated as outflow commands, not actual arm movement",
+    "The correlation index can exceed 1.0, as in some Edelman and Flash (1987) figures"
+  ],
+  "open_points": [
+    "The integration method, the time step and the simulation's time base are not printed on any page viewed",
+    "The constant k in the power law is not given",
+    "The initial value of DV_vis is not printed; the forward-direction rule for TPV is only partly described",
+    "The per-subject attention radius is not printed; Table 4 gives per-letter means only",
+    "Whether basal ganglia GO and size control are modeled beyond the single first-order equation is not clear from the text",
+    "The 0.97 minimum snap correlation is taken from Edelman and Flash (1987) and was not recomputed",
+    "The publication year 2004 comes from the catalog only; the text shows only in press"
+  ],
+  "lamina": [
+    {"area": "pathway", "how": "Eqs 2 and 4 build the output as a sum of spectral terms g_i z_i, each gated by a Purkinje spectrum."},
+    {"area": "learning", "how": "Eq 3 is a teaching-signal-gated weight law for z_i, with gate H(TPV minus PPV); the paper gives no normalization for that signal."},
+    {"area": "match", "how": "Eq 11 gates the working-memory readout by the difference between a memory-modulated target and present position; this is not ART search or reset."},
+    {"area": "kernel", "how": "Eqs 1, 7 and 8 are linear decay and drive forms, not shunting rate equations; no shunting kernel is used."},
+    {"area": "layer", "how": "None: the working memory buffer and trajectory generator are not mapped onto layers 6, 4 or 2/3."},
+    {"area": "cartword", "how": "None: the paper models handwriting, not cARTWORD's word-level chunking."},
+    {"area": "listparse", "how": "None."},
+    {"area": "kg14", "how": "None."},
+    {"area": "laminart", "how": "None."},
+    {"area": "lightness", "how": "None."},
+    {"area": "fillingin", "how": "None."}
+  ],
+  "verdict_note": "Kind changed to model-application because the paper tests the existing AVITEWRITE model of Grossberg and Paine (2000) against handwriting data and does not change its equations; the verdict stays partly because the integration method and time step are printed on no page viewed (PDF pp. 1 to 22) and the attention-based target selection that all 35 prototype simulations need is deferred to Grossberg and Paine (2000) (PDF p. 17).",
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. The note records Audit A (equations and values, one change), Audit B (eight corrections), an equation reconciliation (no differences), and two Codex reconciliation passes with three material corrections in the second pass.",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Index quality"]
+  }
+}

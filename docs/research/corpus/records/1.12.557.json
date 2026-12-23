@@ -1,0 +1,224 @@
+{
+ "tumbler": "1.12.557",
+ "title": "Three letters from Nature 395 (1998) in one PDF: vertebral pneumaticity in theropods; V1 enhancement during curve tracing; RVM muscimol and cannabinoid analgesia",
+ "authors": [
+  "Letter 1: not printed in full (initials B.B.B., P.J.M., J.G., N.B. in the acknowledgements)",
+  "Letter 2: Roelfsema, Lamme, Spekreijse",
+  "Letter 3: Meng, Manning, Martin, Fields"
+ ],
+ "year": 1998,
+ "venue": "Nature 395, pp. 376-381 (page footers read 24 September 1998; journal name not in the indexed text)",
+ "kind": "experimental-data",
+ "family": [
+  "attention-and-search",
+  "laminar-vision",
+  "other"
+ ],
+ "tags": [
+  "vertebral-pneumaticity",
+  "air-sacs",
+  "curve-tracing",
+  "v1-modulation-index",
+  "object-based-attention",
+  "rvm",
+  "muscimol",
+  "win55212-2",
+  "cannabinoid-analgesia",
+  "tail-flick"
+ ],
+ "summary": "Three Nature letters in one file. The first argues from vertebral pneumatic foramina that cervical air sacs were already present in non-avialan theropods, so axial pneumaticity cannot be taken as an adaptation for flight per se. The second records multi-unit activity from 45 macaque V1 sites during curve tracing and finds responses enhanced along the whole target curve, including where it crosses a distractor, which the authors suggest is a correlate of object-based attention. The third shows that muscimol injected into the rat RVM blocks the tail-flick analgesia of WIN55,212-2 without changing its rotarod effect. No model is defined or simulated in any letter.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "Curve-tracing rate enhancement in V1",
+   "what_it_does": "Responses of V1 neurons whose receptive field lies on the target curve are enhanced relative to a distractor curve (median modulation index 0.27); the authors conjecture attentive selection between two equally salient curves as the cause.",
+   "page": "376-381 (Letter 2; Fig. 1 on p. 378)"
+  },
+  {
+   "name": "Pneumatic foramina and air-sac distribution",
+   "what_it_does": "Vertebral pneumatic foramina are used to infer which air sacs invaded the trunk skeleton of theropods and Archaeopteryx before birds.",
+   "page": "376 (Letter 1)"
+  },
+  {
+   "name": "RVM-mediated cannabinoid analgesia",
+   "what_it_does": "A brainstem circuit through the RVM that is needed for morphine analgesia is also needed for WIN55,212-2 analgesia; muscimol inactivation of the RVM blocks the analgesic effect.",
+   "page": "381 (Letter 3; Fig. 1 on p. 381)"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": null,
+  "not_printed": [
+   "integration method and step (no model simulated)",
+   "Letter 1 Archaeopteryx and sacral figures (not in the file)",
+   "Letter 3 Methods: anaesthesia, cannulation, RVM coordinates, injection volume",
+   "Letter 3 Results after mid-sentence truncation on p. 381",
+   "Letter 3 sample sizes beyond n = 6 and n = 5 per group"
+  ],
+  "table_page": "5 (Letter 2 Methods: monitor, fixation, luminance, analysis windows, microsaccade window, bins)"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Median V1 modulation index 0.27 (P < 0.0005) for receptive fields on the target curve, with latency 235 ms against a visual response latency of 35 ms; the authors present the latency as a measure of the time needed to direct attention.",
+   "source_cited": "Own recordings from 45 V1 sites in two monkeys (Letter 2, Fig. 1)"
+  },
+  {
+   "finding": "Enhancement survives microsaccade exclusion and eye-position stratification (median index 0.28, P < 0.005), though the significance of the difference is reduced.",
+   "source_cited": "Own recordings (Letter 2, Fig. 2)"
+  },
+  {
+   "finding": "Muscimol in the RVM abolishes the WIN55,212-2 tail-flick effect at 0.125 and 0.25 mg/kg while leaving the rotarod effect unchanged.",
+   "source_cited": "Own experiment in rats (Letter 3, Figs 1 and 2)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No model equations, weights or kernels in any of the three letters; each reports data.",
+   "Letter 3 is truncated mid-Results, so its Methods and discussion are not in the file."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A model paper that defines the attentive-selection or horizontal-connection mechanism as equations",
+   "Per-site modulation index values (the paper gives histograms only)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Motter 1993",
+   "relation": "compares"
+  },
+  {
+   "work": "Press and van Essen 1997",
+   "relation": "compares"
+  },
+  {
+   "work": "Luck et al. 1997",
+   "relation": "compares"
+  },
+  {
+   "work": "Jolicoeur, Ullman and MacKay 1986",
+   "relation": "uses"
+  },
+  {
+   "work": "Pringle and Egeth 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Lamme 1995; Zipser et al. 1996; Knierim and Van Essen 1992",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Gauthier 1986; Sereno 1991; Juul 1994",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Ruben et al. 1997",
+   "relation": "corrects"
+  },
+  {
+   "work": "Forster et al. 1998; Norell and Makovicky 1997",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "At least the cervical air sacs were already in place in non-avialan theropods, and axial pneumaticity cannot be considered an adaptation for flight per se.",
+   "page": "376"
+  },
+  {
+   "claim": "Responses to all segments of the target curve are enhanced together, even where the target crosses a distractor curve.",
+   "page": "376-381"
+  },
+  {
+   "claim": "Rate modulations in V1 strongly suggest a correlate of object-based attention; the enhancement should depend on grouping cues such as collinearity and connectedness.",
+   "page": "378-380"
+  },
+  {
+   "claim": "A brainstem circuit contributing to morphine analgesia is also required for cannabinoid analgesia.",
+   "page": "381"
+  },
+  {
+   "claim": "Cannabinoids act on RVM neuronal activity in a manner similar to, but pharmacologically dissociable from, morphine.",
+   "page": "381"
+  }
+ ],
+ "limits_stated": [
+  "It is impossible at present to determine which of the two air sacs invaded the sacrum in non-bird theropods with pneumatic sacral vertebrae (Letter 1).",
+  "The sample has relatively few recordings from the upper cortical layers, because the electrodes sit 1 to 2 mm below the surface (Letter 2).",
+  "Microsaccade exclusion and stratification reduced the significance of the difference between conditions, but the modulation index was virtually unaltered (Letter 2, p. 3)."
+ ],
+ "open_points": [
+  "Letter 3 is truncated: its Results stop mid-sentence on p. 381, and the Methods, discussion and reference list are not in the file.",
+  "Letter 1 title, opening and Figures 1 and 2 are not printed on any page; PDF p. 1 begins mid-letter.",
+  "Figure 4e (Letter 2): panel labels give MI = 0.35 without an intersection and 0.18 with one; the p. 4 text gives 0.35 with and 0.18 without. The paper does not say which is right.",
+  "Sample sizes for sessions other than those listed, and the RVM coordinates of Letter 3, are not printed.",
+  "Letter 3 reference list is not in the file; its citations (refs 15 to 23) cannot be resolved to authors and years."
+ ],
+ "lamina": [
+  {
+   "item": "kernel",
+   "how": "none; no shunting or signal function is written in any letter"
+  },
+  {
+   "item": "pathway",
+   "how": "none; no terms or learning laws are given"
+  },
+  {
+   "item": "layer",
+   "how": "Letter 2 names horizontal V1 connections between collinear neurons as a possible route for attentive modulation, and its sample is weighted away from the upper layers; a suggestion, not a layer model"
+  },
+  {
+   "item": "cartword",
+   "how": "none"
+  },
+  {
+   "item": "listparse",
+   "how": "none"
+  },
+  {
+   "item": "kg14",
+   "how": "none"
+  },
+  {
+   "item": "laminart",
+   "how": "Letter 2's curve-tracing enhancement along collinear, connected contours is a data target a V1-V2 circuit could be checked against; the letter gives no circuit"
+  },
+  {
+   "item": "lightness",
+   "how": "none"
+  },
+  {
+   "item": "fillingin",
+   "how": "none"
+  },
+  {
+   "item": "match",
+   "how": "none"
+  },
+  {
+   "item": "learning",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. It records Audit A (equations table, parameters and wording corrected), Audit B (99 sentences checked, 15 edits), and a Codex reconciliation (50 cross-check rows, 46 agree, 2 note-wrong and corrected, 2 cannot-tell resolved on the page). Equation reconciliation: 2 of 2 rows matched.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Phenomena and data (Letter 2 Figure 4e)",
+   "Parameters (Letter 3 Methods)"
+  ]
+ },
+ "verdict_note": "The three letters are recordings and drug experiments and print no model equations; the only formulas, the modulation index and the normalization by Rp - Fs in running text on PDF p. 5, are analysis formulas for recorded data, so the paper is experimental-data and not-a-model."
+}

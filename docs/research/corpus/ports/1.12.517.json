@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.12.517",
+  "headline": "Dynamic representational distance learning trains six-layer convolutional networks to match MEG representational-distance trajectories of V1-3, V4t/LO and IT/PHC; recurrent BLT networks fit better than ramping feedforward ones (Simulation 3, Figure 3B-C, PDF p. 11; numbers on PDF p. 10).",
+  "headline_page": "PDF p. 11 (Figure 3B-C); numbers PDF p. 10",
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_total": 12,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 10,
+  "quantitative_target": true,
+  "one_line": "Six-layer convolutional networks trained to match MEG representational-distance movies; recurrent BLT versions track the ventral-stream dynamics better than ramping feedforward ones.",
+  "items": [
+    {
+      "item": "Mini-batch size M",
+      "class": "constant",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Weight initialisation of all network weights",
+      "class": "initial-condition",
+      "page": "not printed",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial value of the ramping self-connection omega_n per layer",
+      "class": "initial-condition",
+      "page": "not printed",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial values of the readout self-connection and lateral readout weights",
+      "class": "initial-condition",
+      "page": "not printed",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Weight-normalisation reparameterisation and whether a fixed scale is applied",
+      "class": "constant",
+      "page": "not printed",
+      "status": "named_source_not_held",
+      "source": "Salimans and Kingma 2016 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Brightness, saturation and contrast jitter magnitudes for training images",
+      "class": "input",
+      "page": "19",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Size of the fully connected top-down readout into the final BLT layer",
+      "class": "constant",
+      "page": "20 to 21",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of time steps T used in the loss sums",
+      "class": "constant",
+      "page": "23",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Exact time points used in the RDL error sums (window sampling)",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "RDM downsampling and averaging detail beyond the window description",
+      "class": "numerical-procedure",
+      "page": "15 to 17",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "MEG category RDM movies used as dRDL training targets (61 by 61 per time point)",
+      "class": "input",
+      "page": "22",
+      "status": "named_source_not_held",
+      "source": "Cichy et al. 2014 (MEG data set; not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Training stopping rule beyond the fixed run length of 4 million mini-batches",
+      "class": "numerical-procedure",
+      "page": "23",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "tumbler": "1.12.317",
+  "verdict_note": "The paper prints the LAPART-2 equations and Stacknet rule, but the ART-1 choice parameter beta in eq (3) (PDF p. 7) and the Stacknet minimum, maximum and threshold used in the simulations (PDF p. 18) are printed nowhere, so every simulation needs values chosen from outside the paper.",
+  "title": "Lateral priming adaptive resonance theory (LAPART)-2: innovation in ART",
+  "authors": ["T.P. Caudell", "M.J. Healy"],
+  "year": 2000,
+  "venue": "CRC Press LLC, Chapter 6 of an unnamed book (volume and page range not printed)",
+  "kind": "model",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "lapart-2",
+    "lapart-1",
+    "art-1",
+    "stacknet",
+    "complement-coding",
+    "lateral-reset",
+    "vigilance-reset",
+    "two-pass-convergence",
+    "data-compression-bound",
+    "class-to-class-inference",
+    "template-proliferation",
+    "winner-take-all"
+  ],
+  "summary": "The chapter presents LAPART-2, a change to the LAPART-1 adaptive inference network built from two ART-1 subnetworks, A and B, coupled by learned class-to-class connections. The change is to the lateral reset: after a lateral reset only an uncommitted A node may be chosen, which forces learning. Under two hypotheses on the input pairs, the authors prove that a fixed training set is learned in two passes with no resets, and that the number of laterally connected template pairs is bounded by the number of input pairs when B inputs have one size. Real-valued inputs are coded by Stacknet with complement coding. On three synthetic two-class problems, test accuracy at rho = 0.1 is 75%, 81% and 65%, which the authors describe as close to a Bayesian classifier, with about 0.25 A templates per sample.",
+  "named_models": ["LAPART-2", "LAPART-1", "ART-1", "Stacknet", "Bayesian classifier (comparison only)"],
+  "mechanisms": [
+    {"name": "Class template as pattern minimum", "what_it_does": "Each F2 class template is the pattern minimum of the inputs assigned to that node, and is updated on resonance as the intersection of the input with the old template.", "page": 6},
+    {"name": "ART-1 vigilance reset", "what_it_does": "An F2 node is reset when the overlap of the input with its template, divided by the input size, falls below rho.", "page": 6},
+    {"name": "ART-1 choice rule", "what_it_does": "The winning F2 node maximises an overlap-over-(beta plus template size) score among nodes that pass vigilance; beta is printed but its value is not.", "page": 7},
+    {"name": "Winner-take-all F2 competition", "what_it_does": "The F2 layer is a winner-take-all competition over the adaptive F1 to F2 connections.", "page": 5},
+    {"name": "Stacknet stack numeral", "what_it_does": "Threshold units with inhibition from each unit to all higher units map an analog input to a fixed-length binary stack numeral whose ones count tracks magnitude.", "page": 9},
+    {"name": "Complement coding", "what_it_does": "The input and its complement are concatenated so that all inputs have the same size, so that ART-1 learning converges in one epoch for any input set.", "page": 10},
+    {"name": "Class-to-class inference connections", "what_it_does": "Each F2A node can be wired by a strong, exclusive connection to one F2B node, implementing an A class implies B class inference.", "page": 11},
+    {"name": "Lateral reset", "what_it_does": "A failed B vigilance test sends a fixed signal to the A vigilance node, disqualifying the active A node; the B test is |IB and TB_j| / |IB| < rho_B.", "page": 12},
+    {"name": "LAPART-2 forced learning after lateral reset", "what_it_does": "After a lateral reset only an uncommitted F2A node may be chosen, so a new A class and a new A to B connection are learned.", "page": 13},
+    {"name": "Two-pass learning", "what_it_does": "With the two data hypotheses, the network settles in two passes through a fixed training set, with no resets, no new templates and no change in A assignments after the second pass.", "page": 16}
+  ],
+  "equations": {
+    "numbered_count": 4,
+    "state_variables": [
+      "class template T_i (pattern minimum of assigned inputs)",
+      "input pattern I (complement-coded for A and B)",
+      "A-to-B lateral connection weights",
+      "vigilance rho (A) and rho_B (B)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": [
+      "beta in the ART-1 choice rule (eq 3)",
+      "Stacknet minimum and maximum used in the simulations",
+      "Stacknet threshold delta used in the simulations",
+      "Bayesian classifier parameters",
+      "value of the maximum learned F2A-to-F2B connection weight"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Experiment 1: classification on three overlapping two-class problems",
+      "figure": "Figures 2, 3 and 4 (pages 19 to 21); Table 1 (page 22)",
+      "shows": "Test correct out of 1000 and A template count against rho from 0.1 to 0.95, averaged over 20 orderings; at rho = 0.1, LAPART-2 gives 75%, 81% and 65% against Bayesian performance of about 75%, 84% and 73%, with 1.4, 1.3 and 1.8 training epochs.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "beta in eq (3) is printed but its value is not printed on any page",
+      "Stacknet minimum, maximum and threshold used in the simulations are not printed",
+      "the exact LAPART-2 step sequence is described only in prose (Section 3.1)",
+      "no tie-break is given for choosing among several uncommitted F2 nodes"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the proofs and possibly the step sequence, from reference [11], which the text cites but which is not in the corpus",
+      "values for beta and the Stacknet parameters, which the text does not supply"
+    ]
+  },
+  "builds_on": [
+    {"work": "Healy, Caudell and Smith 1993; Healy and Caudell 1997; Caudell and Healy 1996", "relation": "extends"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Healy and Caudell 1993", "relation": "uses"},
+    {"work": "Healy and Caudell 1998", "relation": "cites-for-equations"},
+    {"work": "Georgiopoulos, Heileman and Huang 1991", "relation": "uses"},
+    {"work": "Healy 1993; Healy 1999", "relation": "uses"},
+    {"work": "Georgiopoulos, Huang and Heileman 1994", "relation": "compares"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "compares"},
+    {"work": "Heilman, Georgiopoulos, Healy and Verzi 1997", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Healy and Caudell 1998 (LAPART-2 algorithm, cited in the text)",
+    "reference [11] in the paper (proofs of the theorems; the note does not give its author-year)"
+  ],
+  "key_claims": [
+    {"claim": "LAPART-2 converges in two passes through a fixed training set under two data hypotheses, with no resets, no new templates and no change in A class assignments after the second pass.", "page": 16},
+    {"claim": "The number of laterally connected template pairs does not exceed the number of input pairs when all B inputs have the same size.", "page": 16},
+    {"claim": "Restricting the choice to uncommitted F2A nodes after a lateral reset forces learning, which removes the non-convergence of LAPART-1 on a training set.", "page": 13},
+    {"claim": "On the three classification problems, LAPART-2 generalises close to a Bayesian classifier; at rho = 0.1 the authors report 75%, 81% and 65%.", "page": 22},
+    {"claim": "Convergence occurs on average in less than two epochs, and about 0.25 A templates are created per training sample.", "page": 22}
+  ],
+  "limits_stated": [
+    "The algorithmic modifications are insufficient by themselves for a convergence proof, which is why the two data hypotheses are stated (Section 3.2).",
+    "Hypothesis (ii) is hard to verify for a given application and is probably stronger than necessary; the authors refer to a further modification in reference [11].",
+    "For pure classification problems such as those in Section 5, hypothesis (ii) may easily be shown to hold.",
+    "Hypothesis (i), fixed input size, may appear to be a strong constraint, but it is less strong than the complement-coding practice in ARTMAP.",
+    "The generalisation study covers classification only; generalisation for rule learning and inference is noted as an issue but is not studied.",
+    "A theoretical understanding of generalisation in LAPART class architectures is still under development.",
+    "Some memorisation is expected, since LAPART-2 makes templates that serve only one training pattern."
+  ],
+  "open_points": [
+    "The value of beta in eq (3) is not printed; the page prints it, but the text never defines it.",
+    "Eq (2) and eq (3) share the vigilance rho; the text implies this without saying so.",
+    "The Stacknet minimum, maximum and threshold used in the simulations are not printed.",
+    "The Bayesian classifier's method and parameters are not printed.",
+    "The proofs of the theorems are in reference [11], which is not in the corpus, so whether the two-pass bound holds in the simulated setting cannot be checked from the text beyond the authors' statement.",
+    "Figure 4 caption reads aligned normal distributions while its panel titles read overlapping normal distributions; both are printed on page 21.",
+    "The volume number and page range are not printed.",
+    "The catalog year (2018) does not match the printed copyright line (2000)."
+  ],
+  "lamina": [
+    {"area": "match", "how": "ART-1 vigilance reset (eq 2) and the choice rule (eq 3), plus the B-side lateral reset test (page 12) and the uncommitted-node restriction after a lateral reset (pages 13 to 14)."},
+    {"area": "learning", "how": "Template learning on resonance by pattern minimum (eq 4), and learning of the A-to-B class connections (pages 11 to 14). Neither is an instar or outstar law."},
+    {"area": "none", "how": "No shunting rate or signal function (kernel), no pathway term or gate, no layer 6, 4 or 2/3 role, and no bearing on cartword, listparse, kg14, laminart, lightness or fillingin."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters (beta, Stacknet values, Bayesian method)",
+      "Index quality (extraction damage, reference [8] and [2]/[3] duplicates, catalog year)",
+      "Equations (eq 3 beta undefined)"
+    ]
+  }
+}

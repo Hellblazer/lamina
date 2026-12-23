@@ -1,0 +1,165 @@
+{
+  "tumbler": "1.12.496",
+  "title": "Lateral Interactions Between Spatial Channels: Suppression and Facilitation Revealed by Lateral Masking Experiments",
+  "authors": ["Uri Polat", "Dov Sagi"],
+  "year": 1993,
+  "venue": "Vision Research 33(7), 993-999",
+  "kind": "experimental-data",
+  "family": ["neuroscience-data"],
+  "tags": [
+    "lateral-interaction",
+    "contrast-detection",
+    "suppression",
+    "facilitation",
+    "gabor-masking",
+    "spatial-channels",
+    "orientation-tuning",
+    "spatial-frequency-tuning",
+    "disinhibition",
+    "surround-inhibition"
+  ],
+  "summary": "Polat and Sagi measure how the detection threshold for a foveal Gabor target changes when two high-contrast Gabor masks sit above and below it at varying distances, using a two-alternative temporal forced-choice task. Within about two wavelengths the masks raise the threshold (suppression). From about 1.5 to 2 wavelengths out to about ten, they lower it by up to a factor of two (facilitation), with the minimum near three wavelengths. The pattern scales with wavelength, both zones show orientation and spatial-frequency specificity (the facilitation zone more sharply), and the authors read the data as an excitatory center of about two wavelengths with an inhibitory surround to about eight. The paper has no model equations and no simulations; it reports human psychophysics only.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "lateral interaction between spatial filters",
+      "what_it_does": "Excitation from channels within about two wavelengths and inhibition from channels at larger distances. The authors say it need not lie within one filter layer.",
+      "page": 6
+    },
+    {
+      "name": "disinhibition",
+      "what_it_does": "In the inhibition-only alternative, suppression is direct inhibition between neighboring filters and facilitation is disinhibition, which needs spontaneous activity that keeps adjacent filters inhibited. The authors judge this alternative less plausible.",
+      "page": 6
+    },
+    {
+      "name": "antagonistic weighting function",
+      "what_it_does": "Feedforward scheme in which higher-level cells integrate the thresholded output of local band-limited filters, with an excitatory center of two wavelengths and an inhibitory zone to eight. Stated in words only; no equation is printed.",
+      "page": 6
+    },
+    {
+      "name": "inhibition reducing spontaneous noise",
+      "what_it_does": "Proposed reading in which inhibition lowers spontaneous activity near the detection site and so improves detection. On this reading the threshold effect should reverse for suprathreshold contrast judgments. Argued, not tested.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 2,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 8,
+    "not_printed": [
+      "A_t as one model constant (measured per observer and condition; values appear only in figure captions)",
+      "block amplitude and separation schedules (held constant within a block; not tabulated)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "Threshold elevation for the target within about two wavelengths of the masks (suppression)",
+      "source_cited": "the paper's own psychophysics, Fig. 2 (p. 3)"
+    },
+    {
+      "finding": "Threshold reduction from about 1.5 to 2 out to about ten wavelengths, up to a factor of two, minimum near three wavelengths (facilitation)",
+      "source_cited": "the paper's own psychophysics, Fig. 2 (p. 3)"
+    },
+    {
+      "finding": "Pattern scales with wavelength rather than absolute size",
+      "source_cited": "the paper's own psychophysics, Fig. 3 (p. 4)"
+    },
+    {
+      "finding": "Orientation specificity: masking absent at 90 deg, present at 15 deg; enhancement halves at 15 deg and nears zero at 30 deg; suppression detectable at 45 deg",
+      "source_cited": "the paper's own psychophysics, Figs 4 and 5 (p. 4)"
+    },
+    {
+      "finding": "Spatial-frequency specificity, with enhancement narrower in spatial frequency than suppression",
+      "source_cited": "the paper's own psychophysics, Figs 6 and 7 (p. 5)"
+    },
+    {
+      "finding": "Test and mask of opposite sign give practically the same enhancement, read as evidence that enhancement is not linear integration",
+      "source_cited": "the paper's own control experiment (Results, p. 4)"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper has no model; equations (1) and (2) define stimuli, not dynamics",
+      "The shape, weights and gain function of the interaction kernel are not given",
+      "The feedforward weighting function is stated only in words (p. 6)",
+      "Block-level amplitudes and separations are not tabulated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A mathematical sign convention for the excitatory center and inhibitory surround",
+      "A chosen kernel shape and weights, constrained by the stated interaction profile and the orientation and spatial-frequency tuning of each zone"
+    ]
+  },
+  "builds_on": [
+    {"work": "Tolhurst and Barfield (1978)", "relation": "uses"},
+    {"work": "Gabor (1946)", "relation": "uses"},
+    {"work": "Sagi (1990)", "relation": "compares"},
+    {"work": "Rubenstein and Sagi (1990)", "relation": "compares"},
+    {"work": "Kulikowski and King-Smith (1973)", "relation": "compares"},
+    {"work": "Watson, Barlow and Robson (1983)", "relation": "cites-for-parameters"},
+    {"work": "Wilson (1983)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Masks raise the target threshold within about two wavelengths and lower it from about 1.5 to 2 out to about ten wavelengths, with the minimum near three wavelengths.",
+      "page": 3
+    },
+    {
+      "claim": "The interaction scales with wavelength rather than absolute size, and doubling target and mask size did not change the interaction range.",
+      "page": 4
+    },
+    {
+      "claim": "Orientation and spatial-frequency specificity is weaker in the suppression zone than in the facilitation zone.",
+      "page": 5
+    },
+    {
+      "claim": "Enhancement is not due to linear integration, shown by the opposite-sign control.",
+      "page": 4
+    },
+    {
+      "claim": "An excitatory center of about two wavelengths with an inhibitory surround to about eight fits the data and agrees with the three and nine wavelengths of Sagi (1990).",
+      "page": 6
+    },
+    {
+      "claim": "The data hold whichever model is adopted, and the inhibition-only account is less plausible because the two zones have different tuning.",
+      "page": 6
+    }
+  ],
+  "limits_stated": [
+    "Suppression-zone standard errors are larger than enhancement-zone ones, probably from instability due to practice (observer GH was retested after one year)",
+    "Orientation and spatial-frequency maxima and minima were read by eye from Figs 5 and 7",
+    "Whether long-range cortical interactions (Gilbert and Wiesel, 1989; Grinvald et al., 1989) underlie the effect is unresolved"
+  ],
+  "open_points": [
+    "Whether the enhancement is the same size for opposite-sign test and mask is stated in one sentence with no numbers (p. 4)",
+    "The suprathreshold account, in which the threshold effect reverses for contrast judgments, is argued but not tested in the text",
+    "The feedforward weighting function has no printed equation",
+    "Isolated-target amplitudes vary by observer and figure; TK appears only in the Fig. 7 caption and legend"
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "The stated interaction profile (suppression within about two wavelengths, facilitation to about ten, wavelength scaling) is a constraint a spatial shunting-rate interaction term would have to match; the paper gives no kernel equation."
+    },
+    {
+      "area": "pathway",
+      "how": "The paper's excitatory-center, inhibitory-surround weighting is a candidate lateral kernel for an off-surround or gated pathway term; the paper contrasts it with within-filter linear integration."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "Psychophysics only: the paper prints no model equations (eqs 1 and 2 define stimuli, and its interaction account is stated in words on p. 6), so kind stays experimental-data and the verdict stays not-a-model; the note's Simulations section reports no simulations."
+}

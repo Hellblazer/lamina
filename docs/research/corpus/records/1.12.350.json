@@ -1,0 +1,145 @@
+{
+  "tumbler": "1.12.350",
+  "title": "How a Brain Makes a Mind: Physics and psychology split as brain theories were born",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Oxford University Press, Conscious MIND Resonant BRAIN, Chapter 2 (DOI 10.1093/oso/9780190070557.003.0002)",
+  "kind": "model",
+  "family": ["shunting-network-theory", "learning-laws", "sequence-working-memory", "art-unsupervised"],
+  "tags": [
+    "shunting-on-center-off-surround",
+    "noise-saturation-dilemma",
+    "adaptation-level",
+    "mtm-habituative-gate",
+    "gated-steepest-descent",
+    "ratio-contrast",
+    "shift-property",
+    "hartline-ratliff-miller",
+    "informational-noise-suppression",
+    "serial-learning",
+    "mudpuppy-retina",
+    "opposite-attracts"
+  ],
+  "summary": "A book chapter giving an argued historical and methodological account of mind-brain theory and of how the author derives neural networks from behavioral data. It presents a sequence of network types in prose and in the equations of its figures: shunting on-center off-surround networks, a multi-scale network, an adaptation level with inhibition that can go below zero, and habituative (MTM) and gated steepest descent (LTM) laws. It claims these solve the noise-saturation dilemma, suppress informational noise and explain serial learning data. It names no new experiment and no simulated output; the data are cited from earlier literature.",
+  "named_models": [
+    "Additive Model",
+    "Shunting Model",
+    "shunting on-center off-surround network",
+    "McCulloch-Pitts threshold system",
+    "Perceptron",
+    "Caianiello model",
+    "ADALINE",
+    "MADALINE",
+    "Brain-State-in-a-Box",
+    "Kohonen SOM",
+    "Hartline-Ratliff-Miller recurrent inhibition",
+    "Hodgkin-Huxley membrane equation",
+    "Adaptive Resonance Theory (cited)"
+  ],
+  "mechanisms": [
+    {"name": "shunting on-center off-surround", "what_it_does": "Mass-action dynamics dx_i/dt = -A x_i + (B - x_i) I_i - x_i sum_{k != i} I_k; equilibrium x_i = B I_i/(A + I) gives normalized, bounded activity.", "page": 25},
+    {"name": "noise-saturation solution (infinite dynamic range)", "what_it_does": "Relative input theta_i = I_i/I keeps the profile graded as total input grows; at large total input every cell saturates near B.", "page": 24},
+    {"name": "adaptation level and inhibitory saturation", "what_it_does": "With B much larger than C, the term -(x_i + C) sum_{k != i} I_k lets inhibition drive activity below zero; for uniform input x_i = 0 for any I.", "page": 28},
+    {"name": "informational noise suppression", "what_it_does": "Out-of-phase inputs sum to a suppressed pattern and in-phase matched inputs to an amplified one; the matched-pattern equation has total input I + J.", "page": 30},
+    {"name": "habituative transmitter gate (MTM)", "what_it_does": "dy_ki/dt = H(K - y_ki) - L f_k(x_k) y_ki; the gate divides presynaptic signal by a time average of earlier input.", "page": 15},
+    {"name": "gated steepest descent (LTM)", "what_it_does": "dz_ki/dt = M_k f_k(x_k)(h_i(x_i) - z_ki); the trace moves toward the postsynaptic sampled signal when the presynaptic sampling signal is on.", "page": 15},
+    {"name": "Additive and Shunting STM models", "what_it_does": "Additive model dx_i/dt = -A_i x_i + sum_j f_j B_ji z_ji - sum_j g_j C_ji Z_ji + I_i; Shunting model adds (B_i - C_i x_i) and (E_i X_i + F_i) gain terms that keep activities bounded.", "page": 14},
+    {"name": "Hartline-Ratliff-Miller recurrent inhibition", "what_it_does": "Recurrent inhibition h_i = e_i minus a sum over j of the rectified, time-integrated h_j, with the threshold-linear signal [w - r]^+; the chapter calls it a precursor of the Additive Model.", "page": 19},
+    {"name": "membrane equation (shunting from membrane dynamics)", "what_it_does": "C dV/dt = (V+ - V) g+ + (V- - V) g- + (V^p - V) g^p; the shunting form arises for V+ = B, C = 1, V- = V^p = 0, g+ = I_i, g- = sum_{k != i} I_k.", "page": 26},
+    {"name": "shift property (Weber law)", "what_it_does": "In log coordinates K = ln I_i, x_i(K,J) = B e^K/(A + e^K + J) shifts right by S = ln((A + J_1)/(A + J_2)) as the off-surround total J changes.", "page": 27},
+    {"name": "multi-scale ratio contrast", "what_it_does": "Gaussian on-center and broader off-surround kernels give x_i = I sum_k theta_k F_ki/(A + I sum_k theta_k G_ki), with F = B C_ki - D E_ki (difference of Gaussians) and G = C_ki + E_ki (sum of Gaussians).", "page": 32}
+  ],
+  "equations": {
+    "numbered_count": null,
+    "state_variables": ["x_i", "y_ki", "z_ki", "X_i", "theta_i", "V", "h_j", "K", "J"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 4,
+    "not_printed": ["A", "A_i", "B", "C", "D", "E", "F", "H", "K", "L", "M_k", "Gamma_j", "r", "w", "mu", "nu", "alpha", "n", "B_ji", "D_ji", "h_i (LTM target function)", "f_j, g_j, f_k (signal functions)", "Caianiello LTM rates and bounds", "Perceptron threshold and decay rate", "Brain-State-in-a-Box saturation levels"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Serial learning: bowed serial position curve, forward and backward associations, and ABC asymmetry; these motivated the early STM and LTM laws", "source_cited": "Hovland (1938) for the bowed curve; the associative tradition of Pavlov, Hull, Thorndike, Skinner, Tolman and Estes, which the laws go beyond"},
+    {"finding": "Phonemic restoration: future context changes the percept of noisy past input", "source_cited": "Figure 1.22 and Table 1.4 (cited from Chapter 1)"},
+    {"finding": "Anterograde and retrograde error gradients by list position", "source_cited": "Figure 2.7 (no source named in the note)"},
+    {"finding": "Brightness constancy and brightness contrast; desaturation of the average color of a scene", "source_cited": "Figures 2.17 and 2.18; Helmholtz (1866, 1875) for the desaturation observation"},
+    {"finding": "Weber law shift property in mudpuppy retina", "source_cited": "Werblin (1971), cited in the prose; Figure 2.26 credits Werblin (1970)"},
+    {"finding": "Horseshoe crab retinal recurrent inhibition", "source_cited": "Hartline and Ratliff (Figure 2.13)"},
+    {"finding": "Squid giant axon spike propagation", "source_cited": "Hodgkin and Huxley (1952), Figure 2.14"},
+    {"finding": "Synchronous dynamics predicted in the mid-1970s, later supported by experiment", "source_cited": "Gray and Singer (1989); Eckhorn et al. (1988)"},
+    {"finding": "LTM law: a trace increases when it matches large STM activity and decreases when it matches small activity", "source_cited": "Levy, Brassel and Moore (1983); Levy and Desmond (1985); Rauschecker and Singer (1979); Singer (1983)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Most constants (A, B, C, D, E, F, H, K, L, M_k, Gamma_j, r, w, mu, nu) appear only as symbols; no value is printed.",
+      "Signal functions f_j, g_j and f_k are unspecified; the text says only that the product terms are nonlinear.",
+      "The Figure 2.35 kernel shapes are Gaussian in form, but C, E, mu and nu have no values.",
+      "No numerical integration method, step size, initial condition or input specification is stated.",
+      "The chapter prints no simulated output, so there is nothing to reproduce from it."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the unvalued constants and the rule that sets them (the adaptation-level choice B = (n-1)C is a design constraint, not a fit).",
+      "Signal function forms and the LTM target h_i.",
+      "A numerical method and step size, and the input specification.",
+      "The simulations deferred to Chapter 4 and later chapters."
+    ]
+  },
+  "builds_on": [
+    {"work": "Pavlov 1927; Hull 1943; Thorndike 1927; Skinner 1938; Tolman 1948; Estes 1950", "relation": "extends"},
+    {"work": "Helmholtz 1866, 1875", "relation": "uses"},
+    {"work": "Hartline and Ratliff 1957; Ratliff, Hartline and Miller 1963", "relation": "extends"},
+    {"work": "Hodgkin and Huxley 1952", "relation": "cites-for-equations"},
+    {"work": "Carpenter 1976 to 1981", "relation": "uses"},
+    {"work": "Zeiler 1963", "relation": "uses"},
+    {"work": "Grossberg 1967", "relation": "extends"},
+    {"work": "Grossberg 1973", "relation": "extends"},
+    {"work": "Grossberg 1972c, 1976a, 1976b; von der Malsburg 1973", "relation": "extends"},
+    {"work": "Carpenter and Grossberg 1981", "relation": "cites-for-equations"},
+    {"work": "Widrow 1962", "relation": "compares"},
+    {"work": "McCulloch and Pitts 1943; Caianiello 1961; Rosenblatt 1958, 1962; Hebb 1949; Anderson et al. 1977; Kohonen 1984; Amari 1972; Werbos 1974; Parker 1982; Rumelhart, Hinton and Williams 1986; Hinton et al. 2012; LeCun, Bengio and Hinton 2015", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Shunting on-center off-surround networks solve the noise-saturation dilemma, giving infinite dynamic range and total activity normalization.", "page": 25},
+    {"claim": "An adaptation level with broken symmetry between excitation and inhibition suppresses informational noise.", "page": 29},
+    {"claim": "Out-of-phase inputs are suppressed and in-phase matched inputs amplified by the same mechanisms.", "page": 30},
+    {"claim": "The STM, MTM and LTM laws, with gated steepest descent learning, explain the serial learning data.", "page": 15},
+    {"claim": "Behaviorally derived networks have predicted data that later experiments supported 5 to 30 years after publication.", "page": null},
+    {"claim": "Back propagation and Deep Learning are neo-classical models; the non-local transport of weights has no analog in brains.", "page": null}
+  ],
+  "limits_stated": [
+    "No model explains everything, and the boundary between known and unknown must be characterized.",
+    "There are no algorithms at present for the autonomous adaptation method.",
+    "The Hodgkin-Huxley model is a curve fit to one cell type.",
+    "The author knows no experiments that have tried to explain how intracellular adaptation parameters and intercellular connectivity are coordinated.",
+    "Vision simulations are deferred to Chapter 4 and later chapters."
+  ],
+  "open_points": [
+    "Constant values are unprinted for most symbols, and the integration method and step size are not stated on any of the 36 pages.",
+    "C has three roles in the chapter: membrane capacitance (Figure 2.24, C = 1), inhibitory saturation (Figure 2.28, no value) and the amplitude of the Figure 2.35 kernel (no value). The text at line 725 and line 798 assigns the excitatory and inhibitory saturation roles in opposite ways, and the chapter does not reconcile them.",
+    "The p. 25 prose equilibrium x_i = I_i/(A+I) drops B; Figure 2.23 prints x_i = BI_i/(A+I), and the figure form is recorded as the row.",
+    "The Figure 2.26 credit (Werblin 1970) and the prose citation (Werblin 1971) disagree; not resolved.",
+    "Equation rows for Figures 2.9, 2.21, 2.24, 2.32 and 2.35 rest on page views because the extraction did not carry them.",
+    "The Figure 2.33 opposite-attracts rule is printed as C/B = 1/(n-1); the chapter calls it a prediction beyond current data, and no experiment is cited for it."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The shunting rate dx_i/dt = -A x_i + (B - x_i) I_i - x_i sum I_k (Figs 2.20 to 2.23) and the membrane equation (Fig 2.24) are the shunting forms the kernel implements; the signal functions f, g are unspecified."},
+    {"area": "pathway", "how": "The MTM habituative gate (Fig 2.11) and the Additive model's feedback terms (Fig 2.9) are pathway terms; the gated LTM law and the MTM gate are both printed with their equations."},
+    {"area": "learning", "how": "The LTM gated steepest descent dz/dt = M f (h - z) (Fig 2.11) and the Hebbian and anti-Hebbian LTM rule (p. 15) are the learning laws; the chapter prints no learning-rate values."},
+    {"area": "match", "how": "The matched-pattern result (Figs 2.31 and 2.32) gives in-phase amplification and out-of-phase suppression; the ART matching rule and reset are cited (Figs 1.25, 2.2) and not built here."},
+    {"area": "lightness", "how": "Ratio-contrast with DOG and SOG kernels (Figs 2.34 to 2.36) and the brightness constancy and contrast figures (2.17, 2.18) are the lightness phenomena the chapter models; no lightness equations are built beyond these."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations", "Index quality"]
+  },
+  "verdict_note": "The chapter prints the author's own STM, MTM, LTM and multi-scale equations (Figs 2.9 to 2.35, pp. 14 to 32), so it states its own model; the verdict stays partly because it reports no simulation and prints no value for most constants, no signal function and no integration method (p. 23 gives only the proportionality constant 1)."
+}

@@ -1,0 +1,186 @@
+{
+  "tumbler": "1.12.326",
+  "title": "Communication, memory, and development",
+  "authors": ["Stephen Grossberg"],
+  "year": 1978,
+  "venue": "Progress in Theoretical Biology, Volume 5 (eds. R. Rosen and F. Snell), Academic Press, pp. 184 to 230",
+  "kind": "model",
+  "family": ["shunting-network-theory", "learning-laws", "spiking-and-oscillation", "other"],
+  "tags": [
+    "shunting-on-center-off-surround",
+    "stm-ltm",
+    "dipole",
+    "quenching-threshold",
+    "sigmoid-signal",
+    "hysteresis",
+    "traveling-waves",
+    "gastrulation",
+    "slime-mold-aggregation",
+    "hydra-regeneration",
+    "reaction-diffusion",
+    "camp-cgmp-dipole"
+  ],
+  "summary": "Grossberg's 1978 book chapter applies the shunting on-center off-surround network and the STM and LTM equations to several developmental systems: geniculocortical tuning, sea urchin gastrulation, Hydra regeneration, Rhodnius cuticle folds, slime mold aggregation and cell streaming. The core circuits are 31 numbered equations covering normalization, a signal function with a quenching threshold, competitive masking, dipoles, hysteresis, traveling waves and an LTM gate. The chapter presents the developmental examples as formally similar to these networks, and calls that similarity an analogy. It prints no numerical parameter values, names no integrator, and reports qualitative simulation outcomes from figures without numeric axes.",
+  "named_models": [
+    "neural STM and LTM model",
+    "shunting on-center off-surround network",
+    "dipole (antagonistic pair)",
+    "Gierer and Meinhardt activator-inhibitor model (compared, Table II)"
+  ],
+  "mechanisms": [
+    {"name": "feedforward on-center off-surround (shunting)", "what_it_does": "Each input excites its own population and inhibits all others by mass action, giving normalization and adaptation.", "page": "eq. 3, PDF p. 5; Section III"},
+    {"name": "recurrent on-center off-surround", "what_it_does": "Recurrent signals from the populations add a reverberating on-center off-surround that keeps the suprathreshold pattern.", "page": "eq. 5, PDF p. 5; eq. 9 with kernels C and D, PDF p. 9"},
+    {"name": "signal function with quenching threshold", "what_it_does": "A faster-than-linear signal at small values and linear above transition level D decides between noise amplification and winner-take-all; the quenching threshold QT sets the cut-off between significant and insignificant data.", "page": "Table I, PDF p. 6; Figure 5, PDF p. 7; Section IV"},
+    {"name": "sigmoid signal from a threshold distribution", "what_it_does": "A Gaussian spread of thresholds makes the average signal a sigmoid, so randomness suppresses noise.", "page": "eq. 6, PDF p. 7; Figure 6"},
+    {"name": "competitive group interaction (masking field)", "what_it_does": "Competitive intergroup interactions select a leadership group; the mean threshold M controls how many groups survive.", "page": "eq. 7, PDF p. 8; Figure 7; Section VI"},
+    {"name": "dipole", "what_it_does": "Two cells excite themselves and inhibit each other, storing a ratio; excised, it holds a posture.", "page": "eqs. 10 to 12, PDF p. 11; Section VIII"},
+    {"name": "hysteresis and peak shift from narrow on-center, broad off-surround", "what_it_does": "Lines merge at a critical separation, and activity peaks shift and drift toward larger B_i.", "page": "Figures 9 and 10, PDF p. 10; Section VII"},
+    {"name": "traveling waves from delayed inhibition", "what_it_does": "A slower inhibitory response or a broader on-center relative to the off-surround produces traveling pulse trains; an initial imbalance triggers sustained periodic pulses.", "page": "eq. 13 and 14, PDF p. 11; Figures 12 and 13, PDF p. 12; Section IX"},
+    {"name": "LTM gate", "what_it_does": "An LTM trace multiplicatively gates the normalized STM signal; after tuning the traces become parallel to the pattern.", "page": "eqs. 15 to 20, PDF pp. 13 to 14; Section X"},
+    {"name": "adaptive resonance (cross-layer reverberation)", "what_it_does": "Listed as a mechanism of the recurrent network; the chapter gives no search or reset rule.", "page": "Section VII (citing Grossberg 1976c)"},
+    {"name": "cAMP and cGMP antagonistic dipole as intracellular memory", "what_it_does": "A pair of antagonistic cyclic nucleotides proposed as the chemical counterpart of the STM dipole and the LTM dipole.", "page": "Sections XVIII and XXI, PDF pp. 21 to 25; predicted, not modeled"},
+    {"name": "nonspecific shunt (tuning of excitability)", "what_it_does": "A nonspecific signal that moves the mean threshold M changes which group wins.", "page": "Section VI, PDF p. 8"}
+  ],
+  "equations": {
+    "numbered_count": 31,
+    "state_variables": ["x_i", "y_i", "x(w,t)", "y(w,t)", "z_ij", "w_ij", "X_i", "u_i"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "A (decay rate)",
+      "B (saturation level, B_i in eq. 7)",
+      "C and D (kernel and slope symbols; D is also the hybrid transition level)",
+      "E_ij (LTM averaging rate)",
+      "epsilon (quenching threshold, eq. 18)",
+      "alpha and beta (kernel amplitude and width, eq. 29)",
+      "D_x and D_y (diffusion coefficients, eqs. 21 and 22)",
+      "A-hat, B-hat, C-hat, D-hat, E-hat (inhibitory population constants, eq. 14)",
+      "b_ij (breakage rate, eq. 26)",
+      "M (mean threshold of the Gaussian)",
+      "threshold spread (variance not stated)",
+      "n, m (population and cell counts)",
+      "T (individual threshold)",
+      "C_i (relative unit-message size, eq. 8)",
+      "C_ki and D_ki kernel shapes beyond C falling faster than D",
+      "B(w), B-hat(w), I(w) (spatial functions of eqs. 21 and 22)",
+      "c_ij(t) (structural factor of eq. 23)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "signal function and quenching threshold", "figure": "Figure 5, PDF p. 7", "shows": "Hybrid and sigmoid signal shapes; the STM activity keeps only the cells above the quenching threshold, drawn as two peaks.", "inputs_printed": false},
+    {"name": "Gaussian threshold sigmoid", "figure": "Figure 6, PDF p. 7", "shows": "Gaussian threshold density and the resulting sigmoid signal.", "inputs_printed": false},
+    {"name": "leadership in competitive groups", "figure": "Figure 7, PDF p. 8", "shows": "Initial and final activity by group; the group with the largest initial activity or largest B_i takes over, and small M equalizes the groups.", "inputs_printed": false},
+    {"name": "binocular line hysteresis", "figure": "Figure 9, PDF p. 10", "shows": "Two input lines merging into one activity hump in a recurrent on-center off-surround network.", "inputs_printed": false},
+    {"name": "peak shift and drift", "figure": "Figure 10, PDF p. 10", "shows": "Peaks shifted outward from each line, and a drift toward larger B_i that slows as B_i flattens.", "inputs_printed": false},
+    {"name": "traveling pulse trains", "figure": "Figure 13, PDF p. 12", "shows": "Pulses traveling one way from a ramp profile and both ways from a centre-peaked profile, with a small uniform background input.", "inputs_printed": false},
+    {"name": "interior peaks in rectangular inputs", "figure": "Figure 14, PDF p. 13", "shows": "Plateau with edge peaks for a rectangle, and interior peaks for a wider rectangle.", "inputs_printed": false},
+    {"name": "LTM retuning", "figure": "Figure 15, PDF p. 14", "shows": "With small initial z_ij(0), the winning signal grows while others stay constant, so the winning connection vector approaches the picture.", "inputs_printed": false},
+    {"name": "gradient in the Hydra and reaction-diffusion scheme", "figure": "Figure 17, PDF p. 15", "shows": "Decaying activity over positions 1 to 4; rapid inhibitor equilibration gives an asymptotic pattern, slow equilibration gives traveling waves.", "inputs_printed": false},
+    {"name": "cell motion in colonies", "figure": "Figure 20, PDF p. 22", "shows": "Cell positions in the plane with the angle theta_ij between neighbours.", "inputs_printed": false},
+    {"name": "slime mold cAMP gradient", "figure": "Figures 21 and 22, PDF p. 23", "shows": "Two Gaussian on-center profiles, well separated and overlapping; across a slug, a cross-hatched rear and a sharp front peak, with motion toward the front. Uniform slugs split toward their ends.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Kitten visual cortex after early experience: loss of responsiveness to unexperienced features and enhanced responses to experienced ones", "source_cited": "Hubel and Wiesel 1970; Hirsch and Spinelli 1971; Blakemore and Cooper 1970"},
+    {"finding": "Binocular line hysteresis: lines seen as one until a critical separation and merged again at a smaller distance", "source_cited": "Fender and Julesz 1967"},
+    {"finding": "Visual illusions and aftereffects: line neutralization, tilt aftereffect, angle expansion, negative afterimages, spatial frequency adaptation, binocular locking", "source_cited": "Levine and Grossberg 1976"},
+    {"finding": "Mudpuppy retinal light adaptation, analogous to the normalization of eq. 4", "source_cited": "Werblin 1971"},
+    {"finding": "Sea urchin blastula-to-gastrula changes: pseudopod formation, adhesiveness and contraction", "source_cited": "Gustafson and Wolpert 1967"},
+    {"finding": "Hydra head regeneration after grafts of head and section pieces", "source_cited": "Wilby and Webster 1970a,b; Wolpert et al. 1971"},
+    {"finding": "Rhodnius cuticle folds and transplanted cells that keep their set concentration", "source_cited": "Lawrence 1970 to 1972; Lawrence, Crick and Munro 1972"},
+    {"finding": "Slime mold hysteresis among clumped amoebas, contrast enhancement at slug ends, motion toward the front-end gradient", "source_cited": "Bonner 1967, 1969, 1974; Keller and Segel 1970"},
+    {"finding": "Cell streaming and division in colonies", "source_cited": "Steinberg 1970; Johnson 1974"},
+    {"finding": "Norepinephrine and serotonin in reward and punishment centers, with a cAMP and cGMP parallel", "source_cited": "Wise, Berger and Stein 1973"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No numerical value is printed for any parameter (A, B, C, D, E, epsilon, alpha, beta, D_x, D_y, b_ij, M, threshold spread, hatted constants).",
+      "Signal functions f and g are fixed only by shape and example forms (w(1+w)^-1, w^2, x^r), so no circuit integrates without choices.",
+      "Kernel shapes C_ki and D_ki are given only as C falling faster than D.",
+      "No step size, integrator, grid or numerical initial values for any simulation.",
+      "Eq. 8 prefactor is unresolved; with the paper's change of variables it differs from eq. 7 by C_i.",
+      "Figures have no numeric value axes."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numerical parameter values for A, B, C, D, E, epsilon, alpha, beta, D_x, D_y, b_ij, M and the threshold spread.",
+      "Choices for the signal functions f and g and the kernel shapes C_ki and D_ki.",
+      "An integration method, step size, grid and initial conditions for each run."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Grossberg 1976a,b,c", "relation": "uses"},
+    {"work": "Grossberg 1969", "relation": "uses"},
+    {"work": "Grossberg 1971, 1972a, 1974", "relation": "uses"},
+    {"work": "Ellias and Grossberg 1975", "relation": "uses"},
+    {"work": "Levine and Grossberg 1976", "relation": "uses"},
+    {"work": "Grossberg and Levine 1975", "relation": "uses"},
+    {"work": "Levine 1974", "relation": "uses"},
+    {"work": "Grossberg 1972d, 1977a", "relation": "uses"},
+    {"work": "Grossberg 1975, 1976c", "relation": "uses"},
+    {"work": "Grossberg 1978a", "relation": "uses"},
+    {"work": "Grossberg 1972b,c, 1975", "relation": "uses"},
+    {"work": "Turing 1952", "relation": "extends"},
+    {"work": "Gustafson and Wolpert 1967", "relation": "extends"},
+    {"work": "Wolpert 1969", "relation": "extends"},
+    {"work": "Keller and Segel 1970", "relation": "extends"},
+    {"work": "Gierer and Meinhardt 1972", "relation": "extends"},
+    {"work": "Lawrence et al. 1972", "relation": "extends"},
+    {"work": "Meinhardt and Gierer 1974", "relation": "extends"},
+    {"work": "Kauffman 1971a,b", "relation": "compares"},
+    {"work": "Hartline-Ratliff (Ratliff 1965)", "relation": "compares"},
+    {"work": "Wilson and Cowan 1973", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1973 (signal-function results, Table I)",
+    "Grossberg 1969 (LTM dipole in the cholinergic synapse)"
+  ],
+  "key_claims": [
+    {"claim": "STM normalization and contrast enhancement come from the same shunting on-center off-surround; the choice between noise amplification and winner-take-all is settled by a signal function that is faster than linear at small values and linear above its transition level D.", "page": "PDF pp. 6 to 7; Section IV"},
+    {"claim": "A Gaussian spread of thresholds produces a sigmoid signal, so randomness suppresses noise.", "page": "PDF p. 7; Section V"},
+    {"claim": "Developmental events (tuning, gastrula syncytium formation, Hydra head placement, Rhodnius folds, slime mold aggregation and slug motion) are formally similar to the STM and LTM principles. The paper calls this an analogy, not an identity.", "page": "Sections X to XX; Section XIV"},
+    {"claim": "An initial imbalance in activity triggers sustained periodic pulses; the pacemaker impression is false, since interactions among populations produce the waves.", "page": "PDF p. 12; Section IX"},
+    {"claim": "A pair of antagonistic cyclic nucleotides maintains an intracellular memory; cAMP and cGMP are the candidates.", "page": "Sections XVIII and XXI"}
+  ],
+  "limits_stated": [
+    "Sustained oscillations cannot store a spatial pattern in STM unless supplemented by an input source (Section IX); faster oscillations might preserve order, as a conjecture.",
+    "The reaction-diffusion analysis of Gierer and Meinhardt does not disclose why the regulation property holds (Section XIII).",
+    "The paper calls the developmental comparison an analogy and asks how complete it is (Section XIV).",
+    "The chemical part is said to be developed more completely elsewhere (Section XXI).",
+    "The Hartline-Ratliff model is set aside as additive and incapable of STM (Section XX).",
+    "Binary serial switching rules cannot capture these dynamics, citing Grossberg 1978a (Section III)."
+  ],
+  "open_points": [
+    "The mean threshold M and the variance of the threshold spread are not stated.",
+    "Eq. 8: the printed prefactor x_i is kept; the change of variables on PDF p. 8 accounts for B_i and the argument of f but not the prefactor, which becomes C_i x_i, so the text does not settle it.",
+    "Figure axes are unnumbered, so the simulation parameters and scales are not recoverable from the chapter.",
+    "The reference list is garbled: Grossberg 1975 appears under two journal entries, Grossberg 1977 appears as 1977e and 1977a, and Kauffman is spelled Kaufman in the references. Whether the 1975 and 1977 entries match the text's citations is not settled.",
+    "Eq. 26's glyph after S_i is a delta at 300 dpi; the note keeps the uncertainty flag although the check settled it."
+  ],
+  "lamina": [
+    {"bucket": "kernel", "how": "Eqs. 1 to 5 give the passive and recurrent shunting rate, and the signal function discussion (Table I, Section IV) bears on the choice of f."},
+    {"bucket": "pathway", "how": "Eq. 9 gives the kernel-weighted recurrent pathway with separate excitatory and inhibitory terms; eqs. 10 and 11 give the dipole pair."},
+    {"bucket": "layer", "how": "Eqs. 13 and 14 give an excitatory and an inhibitory population with separate rates and time constants; the paper names no laminar layer, so the bearing is indirect."},
+    {"bucket": "learning", "how": "Eqs. 15 to 20 give the LTM trace law gated by normalized STM, and Section X states that traces become parallel to the pattern; the chapter does not call this an instar."},
+    {"bucket": "match", "how": "Eq. 18 gives a choice rule S_j > max(epsilon, S_k), and adaptive resonance is listed as a mechanism (Section VII); the chapter gives no ART search or reset rule."},
+    {"bucket": "cartword, listparse, kg14, laminart, lightness, fillingin", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equation 8 prefactor (note Uncertain section and Codex reconciliation)",
+      "Equation 26 delta glyph (page view settled at 300 dpi; note still flags it)",
+      "Reference-list conflicts (Index quality and Uncertain sections)",
+      "Mean threshold M and threshold spread (Parameters)"
+    ]
+  },
+  "verdict_note": "The core equations are printed (PDF pp. 4 to 11), but no parameter has a printed value and no simulation states an integration method or initial data, and the signal functions are fixed only by shape (PDF p. 6), so every reported simulation needs choices from outside the paper (Parameters and Simulations sections of the note)."
+}

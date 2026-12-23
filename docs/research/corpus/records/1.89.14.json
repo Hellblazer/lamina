@@ -1,0 +1,193 @@
+{
+  "tumbler": "1.89.14",
+  "title": "Bayesian ARTMAP for regression",
+  "authors": ["L.M. Sasu", "R. Andonie"],
+  "year": 2013,
+  "venue": "Neural Networks",
+  "kind": "model",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "bayesian-artmap",
+    "bar-regression",
+    "map-field",
+    "gaussian-categories",
+    "match-tracking",
+    "hypervolume-bound",
+    "posterior-average",
+    "universal-approximation",
+    "best-approximation",
+    "stone-weierstrass",
+    "fuzzy-art",
+    "conditional-independence"
+  ],
+  "summary": "Sasu and Andonie extend Vigdor and Lerner's Bayesian ARTMAP, a classifier, to regression, giving BAR. BAR keeps Gaussian categories and single-epoch online learning. It runs two Fuzzy ART-style modules joined by a map field of co-activation counts, and predicts with a posterior-weighted average of output category means. The paper proves BAR a universal approximator on a compact set by Stone-Weierstrass. It argues the best-approximation property only for a degenerate network with one Gaussian per training pattern. On four benchmarks BAR is described as comparable with MLP, RBF and FAMR. On Communities and Crime the paper reports how input and output category counts and two S_MAX bounds relate to RMSE.",
+  "named_models": ["BAR (BA for Regression)", "Bayesian ARTMAP (BA)", "FAMR", "RBF", "MLP"],
+  "mechanisms": [
+    {
+      "name": "Gaussian categories",
+      "what_it_does": "Each ART_a and ART_b category is a Gaussian with a mean, a covariance matrix and a count, not a hyperrectangle or weight vector.",
+      "page": 4
+    },
+    {
+      "name": "Map field of co-activation counts",
+      "what_it_does": "Matrix W^ab of counts between input and output categories; gives the joint (eq. 1) and conditional (eq. 2) probabilities.",
+      "page": 4
+    },
+    {
+      "name": "Hypervolume-bounded category creation",
+      "what_it_does": "Searches ART_b and ART_a for a category whose covariance hypervolume is within S_MAX^b or S_MAX^a, and creates one if none qualifies. Step 1 resets the input bound to baseline for each pair.",
+      "page": 4
+    },
+    {
+      "name": "Posterior-maximising ART_a choice",
+      "what_it_does": "Chooses the input category J that maximises the posterior (eq. 6); the bound is lowered when match tracking fails and the choice repeats.",
+      "page": 5
+    },
+    {
+      "name": "Match tracking",
+      "what_it_does": "Tests P(w_K^b given w_J^a) against P_min (eq. 11); on failure the winner's bound is lowered below its hypervolume and the winner is disqualified. Observation 2 passes the test when a new ART_a category was created.",
+      "page": 5
+    },
+    {
+      "name": "Running-average learning",
+      "what_it_does": "Updates the winning category's mean, diagonal covariance and count by running averages (eqs. 12 to 14), excluding a newly added ART_a category; increments the map-field count.",
+      "page": 5
+    },
+    {
+      "name": "Covariance postprocessing",
+      "what_it_does": "Multiplies each input covariance by half the maximum distance between two input centroids, so distant test patterns are not left with too tight a Gaussian.",
+      "page": 5
+    },
+    {
+      "name": "Posterior-average prediction",
+      "what_it_does": "Returns f(a) as the sum over output categories of P(w_k^b given a) times mu_k^b (eq. 18), with conditional independence of a and w_k^b given w_j^a (eq. 16).",
+      "page": 5
+    }
+  ],
+  "equations": {
+    "numbered_count": 28,
+    "state_variables": [
+      "input category means mu_j^a and output category means mu_k^b",
+      "input and output covariances Sigma_j^a and Sigma_k^b",
+      "category counts n_j^a and n_k^b",
+      "map-field co-activation counts W^ab"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": [
+      "lambda (small positive constant in eqs. 8 and 10)",
+      "chosen S_MAX^a and S_MAX^b values for each dataset",
+      "amount of the S_MAX decrease in Step 4",
+      "m (output dimension) for each dataset"
+    ],
+    "table_page": 7
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Benchmark comparison against MLP, RBF, FAMR",
+      "figure": "Table 2, page 8",
+      "shows": "RMSE and MAE, averaged over ten random permutations, for BAR and comparators on CPU, Boston Housing, Wisconsin Breast Cancer and Communities and Crime.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Training time on one CPU permutation",
+      "figure": "Timing text, page 8",
+      "shows": "Training time for MLP 0.14 s, RBF 0.02 s, FAMR 0.04 s, BAR 0.06 s.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Learning dynamics on Communities and Crime",
+      "figure": "Tables 3 and 4 (pages 8 and 9); Figures 1 and 2 (pages 10 and 11)",
+      "shows": "Average input and output category counts against S^a and S^b bounds; training and validation RMSE against log S^b (Figure 1) and against log maximal input hyper-volume (Figure 2).",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "lambda has no value on any page (eqs. 8 and 10)",
+      "chosen S_MAX values per dataset are not printed, only the search grids",
+      "c_i and phi_i in the final sum of eq. (19) are not defined",
+      "the amount of the S_MAX decrease in Step 4 is described in prose only"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a value for lambda",
+      "the S_MAX values selected per dataset, or a rule to reproduce them",
+      "the decrement rule for S_MAX in Step 4",
+      "the definitions of c_i and phi_i, though the expanded sum on page 6 gives the function"
+    ]
+  },
+  "builds_on": [
+    {"work": "Vigdor and Lerner 2007", "relation": "extends"},
+    {"work": "Lerner and Guterman 2008", "relation": "cites-for-equations"},
+    {"work": "Tang and Han 2010", "relation": "cites-for-equations"},
+    {"work": "Girosi and Poggio 1989", "relation": "uses"},
+    {"work": "Mulero-Martinez 2008", "relation": "uses"},
+    {"work": "Carpenter et al. 1992", "relation": "compares"},
+    {"work": "Williamson 1996", "relation": "compares"},
+    {"work": "Marti et al. 2002", "relation": "compares"},
+    {"work": "Poggio and Girosi 1990", "relation": "compares"},
+    {"work": "Andonie and Sasu 2006", "relation": "compares"},
+    {"work": "Verzi et al. 2003", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Lerner and Guterman 2008 (reading of eq. 16)"
+  ],
+  "key_claims": [
+    {
+      "claim": "BAR is a universal approximator of continuous functions on a compact set in R^n, proved by Stone-Weierstrass with the closure argument in Appendix A.",
+      "page": 6
+    },
+    {
+      "claim": "With one input category per training pattern, the functions of eq. (19) have the best-approximation property and a unique best element.",
+      "page": 6
+    },
+    {
+      "claim": "BAR regression performance is comparable with other popular networks, and the choice of network is domain dependent.",
+      "page": 8
+    },
+    {
+      "claim": "The three parameter regions that Vigdor and Lerner report for BA on synthetic classification data do not appear for Communities and Crime, which the authors offer as a possible explanation.",
+      "page": 9
+    }
+  ],
+  "limits_stated": [
+    "The best-approximation result is limited to the degenerate network with one Gaussian per training pattern; the claim for a trained network is not argued.",
+    "Preliminary multi-epoch training, not reported, did not appear to significantly improve RMSE or MAE.",
+    "Noisy real-world data is planned for later work.",
+    "A full non-diagonal covariance needs matrix inversion, and ill-conditioning is more probable for larger n.",
+    "Without the postprocessing step, the Gaussian covariance can become too tight for distant test patterns because of numerical precision."
+  ],
+  "open_points": [
+    "lambda is not printed on any page viewed.",
+    "The chosen S_MAX values and lambda for each benchmark are not printed; only the search grids are.",
+    "m is not given for any dataset; Table 1 lists input attributes and instances only.",
+    "Eq. (19) prints c_i and phi_i in its final sum but does not define them.",
+    "The decrement applied to S_MAX in Step 4 is not printed.",
+    "The text says BAR ties MLP(<=500) on WBC, but Table 2 shows RBF at the same values (0.27, 0.23) and MLP(<=500) at 0.32, 0.25. The table values are recorded.",
+    "The grids for the preliminary multi-epoch BAR trials are not stated.",
+    "Figure 1 training RMSE values are approximate read-offs from a plot.",
+    "Venue volume and pages are not printed on the pages viewed. Page 14 (references) was not viewed."
+  ],
+  "lamina": [
+    "kernel: none. The category densities are Gaussians (eq. 5), not the shunting rate or the signal functions.",
+    "pathway: the running-average updates (eqs. 12 to 14) and the map-field count increment are count-based learning laws, not instar or outstar pathways.",
+    "layer: none. The model is an ART-style statistical network, not a laminar circuit.",
+    "match: the ART search and reset of this paper, with the hypervolume vigilance test (Steps 2 to 4), match tracking (eq. 11) and the posterior-maximising choice (eq. 6). P_min is 0 in the reported runs, so the match-tracking test passes.",
+    "learning: single-epoch online category creation and update; no learning-run record files apply.",
+    "none for cartword, listparse, kg14, laminart, lightness and fillingin."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality (figure values are approximate)"]
+  },
+  "verdict_note": "The equations of BAR are printed (eqs. 1 to 18 and the five-step training loop, pp. 4 to 5), but lambda, which eqs. 8 and 10 need in every run, has no value on any page, and the S_MAX values chosen per dataset are not printed (pp. 7 and 8 give only the search grids), so a port needs values from outside the paper."
+}

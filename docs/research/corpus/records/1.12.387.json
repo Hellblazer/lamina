@@ -1,0 +1,192 @@
+{
+  "tumbler": "1.12.387",
+  "title": "A laminar cortical model of stereopsis and 3D surface perception: closure and da Vinci stereopsis",
+  "authors": ["Yongqiang Cao", "Stephen Grossberg"],
+  "year": 2004,
+  "venue": "Technical Report CAS/CNS-TR-2004-007, Boston University (September 2004)",
+  "verdict_note": "The equations A1 to B12 are all printed (kind model, PDF 48 to 59), but the bar geometry needed for every simulation (Figures 6 to 25) is not printed and the time step of the boundary grouping is not stated (PDF 56), so the verdict stays partly.",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": [
+    "3d-laminart",
+    "da-vinci-stereopsis",
+    "disparity-filter",
+    "line-of-sight-inhibition",
+    "surface-to-boundary-feedback",
+    "perceptual-closure",
+    "obligate-cells",
+    "dichoptic-masking",
+    "correspondence-problem",
+    "polarity-reversal",
+    "boundary-gated-diffusion",
+    "allelotropic-shift"
+  ],
+  "summary": "The report extends the 3D LAMINART model of Grossberg and Howe (2003) to stereoscopic 3D surface perception. It adds surface-to-boundary feedback from V2 thin stripes to V2 layer 4, and it implements the binocular false-match filter as line-of-sight inhibition among V2 layer 2/3 bipole cells, in place of the 2003 layer 4 to 2/3 stage and cyclopean inhibition. The model is run qualitatively on 20 stereo displays from the literature, covering da Vinci stereopsis, perceptual closure, dichoptic masking, contrast effects on correspondence and polarity-reversed stereograms. The authors report that it reproduces the 2003 results and also the closure case and several da Vinci variants the 2003 model could not produce. The text gives no quantitative fit to data.",
+  "named_models": ["3D LAMINART", "LAMINART"],
+  "mechanisms": [
+    {"name": "LGN shunting on-center off-surround", "what_it_does": "Discounts uniform illumination and responds to luminance borders, using a Gaussian off-surround; the paper uses the steady state (A5).", "page": "PDF 48 to 49"},
+    {"name": "Oriented simple cells with contrast polarity", "what_it_does": "Gabor-type filters in layer 4 with one polarity each (dark-light, light-dark, the negative of the first); monocular layer 3B cells have both polarities (A9).", "page": "PDF 49"},
+    {"name": "Obligate binocular cells", "what_it_does": "Layer 3B binocular cells, with interneurons, respond only when left and right inputs are roughly equal; each is sensitive to one contrast polarity (same-sign hypothesis).", "page": "PDF 49 to 50, 58"},
+    {"name": "Allelotropic shift", "what_it_does": "Disparity-dependent positional shift s between left and right inputs, from Table 1 (-8, -4, 0, 4, 8).", "page": "PDF 50"},
+    {"name": "Bipole grouping with interneuron inhibition", "what_it_does": "Collinear long-range excitation with disynaptic inhibition through one interneuron per branch, plus competition across orientation and position (V1 layer 2/3, V2 layer 2/3).", "page": "PDF 51 to 54"},
+    {"name": "Monocular-binocular interface in V2 layer 4", "what_it_does": "Adds V1 layer 2/3 monocular cells to all depth planes along their lines of sight and binocular cells in their own disparity plane (A27), then modulates layer 4 by surface-to-boundary feedback (A28).", "page": "PDF 53 to 54"},
+    {"name": "Line-of-sight (disparity) inhibition", "what_it_does": "Inhibition across depth planes with coefficients M (Table 2) that favour the fixation plane; this is the disparity filter, moved to V2 layer 2/3 and made symmetric about fixation.", "page": "PDF 54 to 55"},
+    {"name": "Boundary-gated diffusion filling-in", "what_it_does": "Surface filling-in in V2 thin stripes, with a diffusion gate that falls as adjoining boundary activity rises; steady state used in the simulations (A36 to A45).", "page": "PDF 55 to 56"},
+    {"name": "Surface-to-boundary feedback", "what_it_does": "Oriented filters on filled-in surfaces, rectified and summed over both polarities, fed back to V2 layer 4; strengthens boundaries around filled-in regions and prunes redundant ones (A29, A46 to A48).", "page": "PDF 54, 56"},
+    {"name": "V4 binocular filling-in", "what_it_does": "Binocular lightness input filled in by diffusion at steady state (A49 to A50), with delta = 1000 and rho = 400.", "page": "PDF 57"},
+    {"name": "Obligate system", "what_it_does": "Coupled binocular cell and interneuron system (B1 to B5) with an ordering condition (B8) and three equilibrium cases (B9 to B12); converges to a unique equilibrium for constant inputs, proof omitted.", "page": "PDF 58 to 59"}
+  ],
+  "equations": {
+    "numbered_count": 62,
+    "state_variables": [
+      "x (LGN)",
+      "s (simple cell)",
+      "b (layer 3B binocular cell)",
+      "q (layer 3B interneuron)",
+      "c (V1 layer 2/3 binocular complex cell)",
+      "s^c (V1 interneuron)",
+      "c^L, c^R (V1 layer 2/3 monocular complex cell)",
+      "v (V2 layer 4)",
+      "g (V2 layer 2/3 bipole cell)",
+      "s^g (V2 interneuron)",
+      "F (filled-in monocular surface)",
+      "f (surface-to-boundary feedback)",
+      "w (V4 binocular surface)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 67,
+    "not_printed": ["delta_I (A19, A34)", "epsilon (A36)", "constants A, B, C of A2", "time step", "beta_2 in the B10 case condition"],
+    "table_page": "PDF 50 (Table 1), PDF 55 (Table 2)"
+  },
+  "integration": {
+    "method": "Steady state for most stages (A5, A20, A21, A45, A50, B9 to B12); no numerical integrator is stated. Full-time equations A13, A25, A30 and A36 are given without a step size. No steady state is printed for the V2 interneurons (A34).",
+    "step": null,
+    "stated_on_page": "PDF 56 (\"in each time step of boundary grouping\"); no step size on any page"
+  },
+  "simulations": [
+    {"name": "Original da Vinci display", "figure": "6", "shows": "Thin bar appears behind thick bar at Far; no surface at Fixation; the row with line-of-sight inhibition off keeps extra boundaries.", "inputs_printed": false},
+    {"name": "Variant of da Vinci display", "figure": "7", "shows": "Thick bar at Near, thin bar at Fixation, Far empty; thin bar behind thick bar.", "inputs_printed": false},
+    {"name": "2003 model on variant input", "figure": "8", "shows": "Closed box at Near, partial frames at Fixation and Far; a spurious grey surface at Fixation from the thick bar's right edge.", "inputs_printed": false},
+    {"name": "Perceptual closure, enhanced model", "figure": "9", "shows": "Near-plane frame boundaries survive through feedback from monocular surfaces; thin bar at Fixation.", "inputs_printed": false},
+    {"name": "Perceptual closure, 2003 model", "figure": "10", "shows": "Small dots at Near, dark bar at Fixation; no frame.", "inputs_printed": false},
+    {"name": "Basic dichoptic masking", "figure": "11", "shows": "Dark bar at Near only; high-contrast bar masks the low-contrast one.", "inputs_printed": false},
+    {"name": "Release from dichoptic masking", "figure": "12", "shows": "Low-contrast bar released; dark bar with light edge at Far; box boundary at Far.", "inputs_printed": false},
+    {"name": "Variation of release", "figure": "13", "shows": "Two dark bars at Near; box boundary at Near.", "inputs_printed": false},
+    {"name": "Return to masking", "figure": "14", "shows": "Dark bar with light edge at Fixation; other planes empty.", "inputs_printed": false},
+    {"name": "Panum's limiting case with dichoptic masking", "figure": "15", "shows": "Dark bars at Near and Far; Fixation empty.", "inputs_printed": false},
+    {"name": "Correspondence control", "figure": "16", "shows": "Two dark bars at Far; a false near pair from the V1 binocular match is not in the percept.", "inputs_printed": false},
+    {"name": "Three-bar correspondence variant", "figure": "17", "shows": "Three dark bars at Far; three boxes at Far in V2 final boundaries. Grid 30 by 70.", "inputs_printed": false},
+    {"name": "First contrast variation", "figure": "18", "shows": "Dark bars at Near and Far, grey bar at Fixation; the lower-contrast bar resolved by fixation bias and line-of-sight suppression.", "inputs_printed": false},
+    {"name": "Second contrast variation", "figure": "19", "shows": "Dark bar at Near, grey bar at Fixation, dark bar at Far; explanation said to be similar to Figure 18 and omitted.", "inputs_printed": false},
+    {"name": "Venetian blind effect", "figure": "20", "shows": "Two dark bars each at Near, Fixation and Far; none at Very Near or Very Far. Grid 30 by 115.", "inputs_printed": false},
+    {"name": "da Vinci display of Gillam et al. (1999)", "figure": "21", "shows": "One dark bar at Near and one at Far; none at Fixation.", "inputs_printed": false},
+    {"name": "Variant of Gillam et al. display", "figure": "22", "shows": "One dark bar each at Near, Fixation and Far; three surfaces at three depths.", "inputs_printed": false},
+    {"name": "Polarity-reversed stereogram of Grossberg and Howe (2003)", "figure": "23", "shows": "Grey bar with light edge at Far; box boundary at Far.", "inputs_printed": false},
+    {"name": "Variation of polarity-reversed stereogram", "figure": "24", "shows": "Faint dots at Fixation only; bar at Near, bracket at Fixation and bar at Far in final boundaries; no stable surface.", "inputs_printed": false},
+    {"name": "Polarity-reversed da Vinci display", "figure": "25", "shows": "White bar at Near, dark bar at Far; boxes at Near and Far in final boundaries.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Da Vinci stereopsis: thin monocular bar seen behind the thick binocular bar, with its variants", "source_cited": "Nakayama and Shimojo (1990)"},
+    {"finding": "Dichoptic masking of a low-contrast bar by a high-contrast bar", "source_cited": "McKee et al. (1994)"},
+    {"finding": "Release from dichoptic masking, return to masking and masking in Panum's limiting case", "source_cited": "McKee et al. (1995)"},
+    {"finding": "Contrast variations of the correspondence problem, with a two-bar control and a three-bar variant", "source_cited": "Smallman and McKee (1995)"},
+    {"finding": "Venetian blind effect", "source_cited": "Howard and Rogers (1995)"},
+    {"finding": "da Vinci displays with two or three thin bars in the right eye, seen at near and far planes", "source_cited": "Gillam et al. (1999)"},
+    {"finding": "Polarity-reversed da Vinci display", "source_cited": "Nakayama and Shimojo (1990)"},
+    {"finding": "Black and white bars in opposite-polarity stereogram perceived as a bar pair in a far plane", "source_cited": null},
+    {"finding": "Perceptual closure of a rectangular frame by a monocular bar", "source_cited": null},
+    {"finding": "Effect of interocular contrast differences on stereoacuity, claimed explained as well as in Grossberg and Howe (2003), with no new simulation", "source_cited": "Schor and Heckmann (1989)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "delta_I has no printed value; it is needed only if the V2 interneuron equation A34 is integrated, since no steady state is printed for it",
+      "No time step or update order for the boundary grouping; the paper says only \"each time step\" (PDF 56)",
+      "epsilon in A36 is given only as \"much less than 1\"; the steady state A45 used in the simulations does not contain it",
+      "The constants A, B and C of A2 are symbols only and no value is printed",
+      "beta_2 in the B10 case condition is printed without a definition",
+      "The theta and theta_m values in A27 are paired by printed order only",
+      "Bar coordinates and sizes for the stimuli are not printed, so the inputs cannot be set exactly from the page",
+      "The text gives no quantitative fit to data; figures are qualitative percept readouts"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The authors' step rule or time step for the boundary grouping, or the update order used in their simulations",
+      "A value for delta_I, or confirmation that the authors used the steady-state form of A34 with delta_I dropped out",
+      "A value for epsilon if the time-stepped form of A36 is used",
+      "Bar geometry for each simulation figure, which the page does not give"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Howe (2003)", "relation": "extends"},
+    {"work": "Grossberg and McLoughlin (1997)", "relation": "uses"},
+    {"work": "McLoughlin and Grossberg (1998)", "relation": "uses"},
+    {"work": "Grossberg (1994, 1997)", "relation": "uses"},
+    {"work": "Grossberg and Swaminathan (2004)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Raizada and Grossberg (2001)", "relation": "uses"},
+    {"work": "Grossberg and Williamson (2001)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Poggio (1991)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "cites-for-equations"},
+    {"work": "Hodgkin (1964)", "relation": "cites-for-equations"},
+    {"work": "Ohzawa, DeAngelis and Freeman (1990)", "relation": "compares"},
+    {"work": "Marr and Poggio (1976)", "relation": "compares"},
+    {"work": "Grimson (1981)", "relation": "compares"},
+    {"work": "Gillam et al. (1995)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The disparity filter, realised as line-of-sight inhibition among V2 layer 2/3 bipole cells, unifies the correspondence problem with Gestalt grouping and explains the stereopsis data the 2003 model covered.", "page": "PDF 6 to 8, 45"},
+    {"claim": "Surface-to-boundary feedback explains perceptual closure and several da Vinci variants that the 2003 model could not produce, without the cyclopean inhibition of the 2003 model.", "page": "PDF 9 to 10, 22 to 24, 45"},
+    {"claim": "The enhanced model reproduces the 2003 cases, and feedback does not undermine the relative strength of boundaries in them.", "page": "PDF 24, 25, 31, 36"},
+    {"claim": "Visible surfaces in V4 need a closed connected boundary, a prediction about visibility that the paper's own figures do not test.", "page": "PDF 9, 15, 17, 20 to 21, 24 to 25"},
+    {"claim": "Only connected boundaries can fill in and send surface-to-boundary feedback, and a key stage of depthful surface capture occurs in the V2 thin stripes.", "page": "PDF 46"}
+  ],
+  "limits_stated": [
+    "Considers only horizontal and vertical contours and five depth planes, to reduce computation.",
+    "Models achromatic lightness only; chromatic stages are not described.",
+    "No quantitative fit to data; simulations are shown as figures with the authors' account of each percept.",
+    "The fixation-plane advantage may develop from receptive field expansion, and development of the line-of-sight inhibition is left to future work.",
+    "Testing whether V2 thin-stripe interactions support one filling-in stage is listed as open.",
+    "The stereogram work brings the model to the threshold of processing natural 3D scenes, without claiming it reaches that."
+  ],
+  "open_points": [
+    "Whether the \"each time step\" sentence on PDF 56 means an explicit simulation loop or only a steady-state solution repeated.",
+    "delta_I and epsilon have no printed values; the time step is not given; the V2 interneurons have no printed steady state.",
+    "B10 prints beta_2 in its case condition, which is not defined elsewhere; the note keeps it as printed.",
+    "The theta and theta_m pairing in A27 is inferred from printed order.",
+    "Whether the Section 3.3 cases are the same stimuli as in Grossberg and Howe (2003); the text gives no figure number for each 2003 case.",
+    "The physiological labels the authors attach to model cells are used in the text but not mapped for every cell.",
+    "Figure 8 V4 grey bar at Fixation: the image and the paper's account (PDF 17) agree that it is a spurious surface.",
+    "Catalog year 2005 does not match the paper's date of September 2004 and its series number CAS/CNS-TR-2004-007; the record uses 2004."
+  ],
+  "lamina": [
+    "kernel: LGN shunting on-center off-surround (A3 to A5) and Gabor-type oriented filters (A7); the signal functions are rectifiers with thresholds.",
+    "pathway: obligate binocular term with interneuron inhibition (A10 to A12), bipole long-range terms and disynaptic interneurons (A13 to A21, A30 to A35), line-of-sight kernel M (A35, Table 2); habituative gates appear in the Discussion only and not in the equations.",
+    "layer: layer 4 and layer 3B binocular cells in V1 (A9, A10), V2 layer 4 with surface-to-boundary feedback (A27 to A28), V2 layer 2/3 bipole cells (A30 to A35).",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: the paper is a 3D extension of LAMINART (2D bipole grouping in Grossberg and Raizada 2000 and Raizada and Grossberg 2001) and bears on the binocular laminar stages.",
+    "lightness: LGN shunting front end (A3 to A5) and V4 binocular lightness filling-in (A49 to A50), achromatic only.",
+    "fillingin: boundary-gated diffusion of monocular surfaces in V2 thin stripes (A36 to A45) with gate Phi from boundary activity g.",
+    "match: none. The paper has no ART search or reset; its correspondence rule is the line-of-sight disparity filter (A35).",
+    "learning: none. The paper contains no learning law."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain: each time step sentence (PDF 56)",
+      "Uncertain: Figure 8 V4 row",
+      "Uncertain: Section 3.3 cases versus the 2003 stimuli",
+      "Uncertain: physiological labels on model cells",
+      "Uncertain: theta and theta_m pairing in A27",
+      "Uncertain: B10 beta_2 subscript",
+      "Index quality: extraction damage and duplicated paragraphs; bibliography repeats in the Markdown extraction"
+    ]
+  }
+}

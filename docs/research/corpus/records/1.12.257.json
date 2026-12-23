@@ -1,0 +1,215 @@
+{
+  "tumbler": "1.12.257",
+  "verdict_note": "The rule procedure's formulas (confidence C = #(x and y)/#(x), the equivalence ratio, and the Step 5 cut) are printed on page 4, but the default ARTMAP choice, search and learning equations are cited to [21] and not printed, and the feature dimension M is not given on any page, so each simulation needs an input chosen from outside (pages 3 and 4).",
+  "title": "Unifying multiple knowledge domains using the ARTMAP information fusion system",
+  "authors": ["Carpenter, G. A.", "Ravindran, A."],
+  "year": null,
+  "venue": null,
+  "kind": "model",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "artmap",
+    "information-fusion",
+    "default-artmap",
+    "distributed-coding",
+    "one-to-many-prediction",
+    "rule-procedure",
+    "association-rules",
+    "equivalence",
+    "class-hierarchy",
+    "cross-domain-fusion",
+    "remote-sensing",
+    "winner-take-all"
+  ],
+  "summary": "Carpenter and Ravindran present the ARTMAP information fusion system. A default ARTMAP network trained with winner-take-all coding and tested with distributed coding predicts several output classes per pixel. A per-pixel filter and an association-rule procedure turn those predictions into confidence-weighted rules and equivalences, which are drawn as class hierarchies. Fusing two labelling domains on Boston Landsat and Monterey aerial imagery gives one hierarchy holding both domains' rules, plus cross-domain rules and equivalences, with no supervised labelling of the relations. The paper reports graph structure, rule confidences and parameter robustness ranges, not classification accuracy.",
+  "named_models": ["ARTMAP information fusion system", "default ARTMAP"],
+  "mechanisms": [
+    {
+      "name": "Default ARTMAP with winner-take-all training and distributed testing",
+      "what_it_does": "Complement-coded input is coded winner-take-all during training (one category node active) and distributed during testing, so one test pixel can predict several output classes.",
+      "page": 3
+    },
+    {
+      "name": "Committed coding nodes linked to output classes",
+      "what_it_does": "A coding node becomes committed on its first activation and is linked to one output class, with output weight W_jk set to 1 during training.",
+      "page": 3
+    },
+    {
+      "name": "Least-squares retraining of output weights",
+      "what_it_does": "After a post-processing pass that distributes the code y, the output weights W_jk are retrained by batch least squares using the Matlab pseudo-inverse, minimising squared error between predicted and actual outputs.",
+      "page": 3
+    },
+    {
+      "name": "Voting over several networks",
+      "what_it_does": "Several default ARTMAP networks trained in different input orders are combined by voting; five voters are described as a normally good default. The aggregation rule is not stated.",
+      "page": 3
+    },
+    {
+      "name": "Per-pixel class filter",
+      "what_it_does": "Sorts the net class signals sigma_k from largest to smallest and predicts all classes up to the largest drop in signal.",
+      "page": 4
+    },
+    {
+      "name": "Association-rule procedure with equivalences and levels",
+      "what_it_does": "Counts predictions per class and per pair, forms rules x implies y with confidence #(x and y)/#(x), marks equivalence when #(x and y)/#(y) is at least e, removes rules below the minimum confidence c (keeping the best rule for a class whose rules all fall below c), and assigns classes to levels so antecedents sit below consequents.",
+      "page": 4
+    },
+    {
+      "name": "Cross-domain fusion by joint training",
+      "what_it_does": "Training labels from two domains are drawn together, each pixel carrying one label, and the same procedure is run on the joint output to give cross-domain rules and equivalences.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "complement-coded input A",
+      "coding field y (winner-take-all in training, distributed in testing)",
+      "category weight vector w_j",
+      "output weights W_jk",
+      "net class signal sigma_k",
+      "rule confidence C and equivalence threshold e"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["feature dimension M of the default ARTMAP input"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Boston man-made versus natural domain, cross-validated",
+      "figure": "3",
+      "shows": "Rule hierarchy with printed confidences; cross-validation over four vertical strips of the Boston image, training on three and testing on one. Robustness range 39% < c < 94% and e > 87%.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Boston wet versus dry domain, cross-validated",
+      "figure": "4",
+      "shows": "Rule hierarchy for the second Boston labelling, same protocol. Robustness range 34% < c < 98% and e > 89%.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Monterey man-made versus natural domain",
+      "figure": "5",
+      "shows": "Rule hierarchy with printed confidences and equivalences (for example \"97 ↑ = ↓ 99\" in the natural node). Robustness range 42% < c < 78% and 87% < e < 97%. The text does not state the cross-validation partition.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Monterey transportation versus non-transportation domain",
+      "figure": "6",
+      "shows": "Rule hierarchy for the transportation labelling. Robustness range 47% < c < 73%.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Fused Boston hierarchy",
+      "figure": "7",
+      "shows": "Both Boston domains trained together: embedded rules, cross-domain rules (wet implies natural, man-made implies dry) and equivalences (water = eau = wet, open space = recreation, built-up = buildings). Robustness range 25% < c < 92% and 82% < e < 93%. The top-level classes of the two domains do not all appear at the top level of the unified structure.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Fused Monterey hierarchy",
+      "figure": "8",
+      "shows": "Both Monterey domains trained together: cross-domain rules (transportation implies man-made, natural implies non-transportation) and equivalence natural = vegetation. Robustness range 46% < c < 66% and 87% < e < 97%.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The default ARTMAP choice function, search order and learning law are not printed; only the code-reset condition, the match condition rho >= rho-bar and the rule y_J = 1 appear (page 4).",
+      "The distributed activation y is described in words only, with no formula.",
+      "The feature dimension M is not printed on any page.",
+      "The paper's Figures 3 to 8 are images; a port of those hierarchies needs their contents from the page.",
+      "The voter aggregation rule and the Monterey cross-validation partition are not stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Amis and Carpenter (2007), default ARTMAP [21], for the network's choice, search and learning equations",
+      "Carpenter, Milenova and Noeske (1998), Distributed ARTMAP [17], for the post-processing training step"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Martens and Ogas (2005)", "relation": "extends"},
+    {"work": "Carpenter, Martens and Ogas (2004)", "relation": "extends"},
+    {"work": "Carpenter (2003)", "relation": "cites-for-equations"},
+    {"work": "Amis and Carpenter (2007)", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Milenova and Noeske (1998)", "relation": "cites-for-equations"},
+    {"work": "Parsons and Carpenter (2003)", "relation": "uses"},
+    {"work": "Agrawal, Imielinski and Swami (1993)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Amis and Carpenter (2007), default ARTMAP [21]",
+    "Carpenter, Milenova and Noeske (1998), Distributed ARTMAP [17]"
+  ],
+  "key_claims": [
+    {
+      "claim": "The default ARTMAP network makes one-to-many as well as many-to-one maps, and its trained distributed predictions yield a multi-level class hierarchy with confidence-weighted rules.",
+      "page": null
+    },
+    {
+      "claim": "The fusion system infers multi-level and cross-domain rules without any supervised labelling of these relationships.",
+      "page": 6
+    },
+    {
+      "claim": "Independent domains can be fused into one hierarchy containing all rules of each domain, plus cross-domain rules and equivalences.",
+      "page": 6
+    },
+    {
+      "claim": "No explicit domain knowledge is used to find the equivalences, so labels may be in an unknown language.",
+      "page": null
+    },
+    {
+      "claim": "The procedure is a canonical procedure for labelling an arbitrary number of output classes in a supervised learning problem.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "The equivalence threshold e (90%) and minimum confidence c (50%) are set a priori in all simulations; choosing them by validation is offered as an alternative.",
+    "The paper reports structure, rule confidences and parameter ranges, not classification accuracy.",
+    "The Introduction says Section 5 demonstrates performance on multiband sensor data, but Section 5 gives no performance numbers.",
+    "The text has no limitations section."
+  ],
+  "open_points": [
+    "Year and venue are not printed on any page.",
+    "The author given name is Arun on the title page; the catalog gives Anjana and year 2008.",
+    "How the four cross-validation runs are combined is not stated.",
+    "Whether the Monterey runs used the same cross-validation is not stated.",
+    "The feature dimension M is not printed.",
+    "The choice, search and learning equations of the default ARTMAP are not printed.",
+    "The voter aggregation rule is not stated.",
+    "The post-processing distribution of y is described in words only.",
+    "The fast-learning setting is named but its learning equations are not printed."
+  ],
+  "lamina": [
+    {
+      "area": "match",
+      "how": "The default ARTMAP code-reset condition |A and w_J| < rho M and the match condition rho >= rho-bar (vigilance, 0 by default) are printed on page 4, the closest ART search and reset content in the paper."
+    },
+    {
+      "area": "learning",
+      "how": "The output weights are fitted by batch least squares with the pseudo-inverse after a post-processing pass, which is not the instar or outstar law; the fast-learning equations of the default network are not printed."
+    },
+    {
+      "area": "none",
+      "how": "Applies to no other lamina area: the rule procedure is a combinatorial association-rule method, and the paper has no shunting rate, pathway terms or layers."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Year and venue",
+      "Vigilance value (since read as 0 from page 4)",
+      "Monterey cross-validation partition",
+      "Section 5 performance claim",
+      "Post-processing distribution of y",
+      "Fast-learning equations"
+    ]
+  }
+}

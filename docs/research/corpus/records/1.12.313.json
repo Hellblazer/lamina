@@ -1,0 +1,401 @@
+{
+ "tumbler": "1.12.313",
+ "title": "How children learn to understand language meanings: a neural model of adult–child multimodal interactions in real-time",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2023,
+ "venue": "Frontiers in Psychology 14:1216479",
+ "verdict_note": "ChatSOME is described only in prose and the Figure 11 caption (p. 14), with no model equations, parameters or procedure printed; the only printed equations are the unnumbered G-wave formulas of Figure 4 (p. 8), so the paper is about a model whose equations are not in it, which is 'no' and not 'not-a-model' (the rubric's not-a-model requires that no model equations are printed).",
+ "kind": "theory-no-equations",
+ "family": [
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "list-chunking-masking-field",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "chatsome",
+  "cogem",
+  "g-wave",
+  "item-and-order",
+  "map-field",
+  "fuzzy-artmap",
+  "attentional-blocking",
+  "gated-dipole",
+  "surface-shroud",
+  "invariant-category",
+  "joint-attention",
+  "peak-shift"
+ ],
+ "summary": "Grossberg (2023) is a conceptual paper that names a neural architecture, ChatSOME, for how a child learns language meanings from adult interactions in real time. It assembles earlier models (ARTSCAN Search, CogEM, MODE, G-waves, Item-and-Order working memory, Fuzzy ARTMAP) into a region-level account of face and object learning, motion and form, working memory, basal ganglia gating and Map Fields, and it argues that ChatGPT cannot learn incrementally once its parameters are frozen. The paper gives no new equations, simulations or parameter values, and it runs no computation to test the proposal.",
+ "named_models": [
+  "ChatSOME",
+  "ARTSCAN Search",
+  "CogEM",
+  "MODE",
+  "3D FORMOTION",
+  "TELOS",
+  "Item-and-Order working memory",
+  "Item-Order-Rank working memory",
+  "pART",
+  "Fuzzy ARTMAP",
+  "Map Field",
+  "DIRECT",
+  "DIVA",
+  "ART",
+  "ARTMAP"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting on-center off-surround network",
+   "what_it_does": "Recurrent shunting competition that the paper says solves the noise-saturation dilemma; used in Item-and-Order working memory and the motion front end.",
+   "page": 15
+  },
+  {
+   "name": "Gated dipole",
+   "what_it_does": "Opponent channel in which the ON channel responds to onset and the OFF channel gives a rebound; limits motion streaks.",
+   "page": 10
+  },
+  {
+   "name": "Surface-shroud resonance",
+   "what_it_does": "Attentional shroud from PPC via V4 keeps ITa active while view-specific categories are learned.",
+   "page": 5
+  },
+  {
+   "name": "Category reset",
+   "what_it_does": "Inhibits the current ITp view when the top-down expectation does not match.",
+   "page": 5
+  },
+  {
+   "name": "Invariant category learning",
+   "what_it_does": "Bidirectional ITp-ITa links learn a view-invariant face category; Where-to-What links drive the learning.",
+   "page": 5
+  },
+  {
+   "name": "G-wave",
+   "what_it_does": "Gaussian traveling wave made from the waning of one flash and the waxing of the next, passed through a winner-take-all choice network; gives long-range apparent motion.",
+   "page": 8
+  },
+  {
+   "name": "Motion capture and aperture problem",
+   "what_it_does": "Motion signals from the MODE field capture the ambiguous local motion of an aperture.",
+   "page": 9
+  },
+  {
+   "name": "Boundary completion and filling-in",
+   "what_it_does": "Completes an occluded line and fills it in.",
+   "page": 10
+  },
+  {
+   "name": "Peak shift and behavioral contrast",
+   "what_it_does": "Shifts the peak of a response away from a contrasting stimulus in the Johansson display.",
+   "page": 12
+  },
+  {
+   "name": "Item-and-Order working memory with rehearsal wave",
+   "what_it_does": "Stores a primacy gradient of activity and reads it out by a rehearsal wave with self-inhibition of the rehearsed item.",
+   "page": 15
+  },
+  {
+   "name": "List chunks",
+   "what_it_does": "Unitizes word sequences into chunks that prime orienting and sequence performance.",
+   "page": null
+  },
+  {
+   "name": "Cognitive-emotional resonance (CogEM)",
+   "what_it_does": "Loops between prefrontal and temporal cortex and amygdala and hypothalamus that strengthen a face-name association.",
+   "page": 6
+  },
+  {
+   "name": "Attentional blocking and unblocking",
+   "what_it_does": "Conditioned-fear blocking paradigm (Kamin 1968) explained by attention to a learned cue.",
+   "page": 16
+  },
+  {
+   "name": "Map Field",
+   "what_it_does": "Associative map between visual and auditory categories; many-to-one and one-to-many maps.",
+   "page": 17
+  },
+  {
+   "name": "Fuzzy ARTMAP two-network mapping",
+   "what_it_does": "Links two ART networks, with complement-coded inputs A and B.",
+   "page": 17
+  },
+  {
+   "name": "Basal ganglia GO gating",
+   "what_it_does": "Non-specific rehearsal wave and volitional GO signals that gate all cortical loops.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "R_i (long-range interaction, sum over j of r_j G_ji)",
+   "z_i (sharp-motion output)",
+   "J_ik(t) and its time average x_ik(t)",
+   "J_0k, J_Wk, x_0k, x_Wk",
+   "A = (a, a^c) and B = (b, b^c) complement-coded inputs"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "every model constant, including adaptive weight learning rates and unit counts; no value is printed on any page viewed"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "MODE motion and saccade choice",
+   "figure": "Figure 5",
+   "shows": "Cited earlier simulation (Grossberg and Pilly 2008); results not shown in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "TELOS view-to-hand association learning",
+   "figure": null,
+   "shows": "Cited earlier simulation (Section 5.2); results not shown in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "3D FORMOTION form and motion tracking",
+   "figure": null,
+   "shows": "Cited earlier simulation (Section 8); results not shown in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "ARTSCAN Search Where's Waldo search",
+   "figure": "Figure 2B",
+   "shows": "Cited earlier simulation; results not shown in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Johansson display percepts",
+   "figure": "Figure 9",
+   "shows": "Cited earlier explanation and simulation (Grossberg et al. 2011b); this paper prints the qualitative prediction Directional Peak Shift.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Item-and-Order working memory dynamics",
+   "figure": null,
+   "shows": "Cited earlier quantitative simulation (Grossberg and Pearson 2008); results not shown in this paper.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Infant visual and auditory circular reactions and babbling",
+   "source_cited": "Piaget (1945, 1951, 1952)"
+  },
+  {
+   "finding": "Apparent motion (beta motion) in long-range G-wave interactions",
+   "source_cited": "Exner (1875); Kolers (1972)"
+  },
+  {
+   "finding": "Peak shift and behavioral contrast in the Johansson display",
+   "source_cited": "Grossberg, Leveille and Versace (2011a); Johansson (1950)"
+  },
+  {
+   "finding": "Chopsticks illusion, offered as a simpler stimulus with the same properties",
+   "source_cited": "Anstis (1990)"
+  },
+  {
+   "finding": "Working memory storage and rehearsal of item sequences",
+   "source_cited": "Grossberg and Pearson (2008)"
+  },
+  {
+   "finding": "Attentional blocking in conditioned fear",
+   "source_cited": "Kamin (1968)"
+  },
+  {
+   "finding": "Adjective-noun phrase semantics, contrasted and not explained",
+   "source_cited": "Chang et al. (2009); Fyshe et al. (2016, 2019)"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "No equation is printed for any adaptive weight, learning law or activation dynamic.",
+   "No parameter value is printed on any page viewed, and no integration method or step is given.",
+   "The macrocircuit is region-level only; unit counts and unit-level connectivity are not given.",
+   "Sign and kernel of each connection are given only as adaptive or non-adaptive excitatory synapses in the Figure 11 caption.",
+   "GO signal and rehearsal-wave dynamics are not given.",
+   "Reset and shroud rules are not given as functions.",
+   "The glue between the cited earlier models (which equations apply to which region, and how learning is scheduled) is not specified."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations and parameters from MODE (Grossberg and Pilly 2008), ARTSCAN Search (Chang, Grossberg and Cao 2014), Item-and-Order working memory (Grossberg and Pearson 2008; Silver et al. 2011) and Fuzzy ARTMAP (Carpenter et al. 1992).",
+   "Grossberg (2021) for the components it cites to that book.",
+   "The unit-level wiring of Figure 11, which the page image shows and the text does not."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (2021)",
+   "relation": "uses"
+  },
+  {
+   "work": "Piaget (1945, 1951, 1952)",
+   "relation": "uses"
+  },
+  {
+   "work": "Chang, Grossberg and Cao (2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Vladusich (2010)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pilly (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Rudd (1989, 1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Berzhanskaya, Grossberg and Mingolla (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1978)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pearson (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Silver et al. (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter and Grossberg (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Mehanian (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock et al. (1993); Guenther (1995); Guenther et al. (2006)",
+   "relation": "uses"
+  },
+  {
+   "work": "Dranias et al. (2008); Franklin and Grossberg (2017)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hong and Grossberg (2004); Grossberg and Hong (2006)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kamin (1968); Grossberg and Levine (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Chang et al. (2009); Fyshe et al. (2016, 2019)",
+   "relation": "compares"
+  },
+  {
+   "work": "Newport (2023)",
+   "relation": "compares"
+  },
+  {
+   "work": "Srivastava et al. (2015)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (2021)",
+  "Grossberg (1988)",
+  "Grossberg and Todorovic (1988)",
+  "Hong and Grossberg (2004)",
+  "Grossberg and Hong (2006)",
+  "Grossberg (1978a,b) for the LTM Invariance Principle and Normalization Rule",
+  "Grossberg and Pilly (2008)",
+  "Chang, Grossberg and Cao (2014)",
+  "Grossberg and Pearson (2008)",
+  "Silver et al. (2011)",
+  "Carpenter et al. (1992)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The model explains how children learn language meanings in real time through the interaction of vision, attention, object learning, working memory, planning, emotion, volition and goal-directed action.",
+   "page": 2
+  },
+  {
+   "claim": "The earlier biological neural network models it builds on explain hundreds of psychological and neurobiological experiments, and many of their predictions have been confirmed by later experiments.",
+   "page": 2
+  },
+  {
+   "claim": "ChatGPT lacks fast incremental self-stabilizing learning, cannot learn after its parameters are frozen, and does not know the real-world meaning of its predictions.",
+   "page": null
+  },
+  {
+   "claim": "ART solves the stability-plasticity dilemma: fast learning is supported while top-down matching by a learned expectation protects learned weights from catastrophic forgetting.",
+   "page": null
+  },
+  {
+   "claim": "Form and motion are computed in computationally complementary streams: the What stream learns object form categories and the Where stream represents object motion.",
+   "page": null
+  },
+  {
+   "claim": "Three interacting processing levels suffice to store, learn and perform long sequences with repeats, in contrast to deep learning models that may include over 100 networks.",
+   "page": 15
+  }
+ ],
+ "limits_stated": [
+  "The open-ended nature of language means a full account needs many scientists working over years (conclusion).",
+  "The contribution is a theoretical foundation, and the paper runs no computation to show that the processes enable language learning (lines 41, 609)."
+ ],
+ "open_points": [
+  "Whether any part of ChatSOME has been implemented or simulated; the text names no implementation.",
+  "The exact wiring of the macrocircuit, which the text gives only as the Figure 11 caption and an image the extraction does not index.",
+  "The sign and kernel of each connection, which the caption gives only as adaptive and non-adaptive excitatory synapses.",
+  "Which of the cited earlier models the author regards as current.",
+  "Whether the Brown, Bullock and Grossberg (1999) and Carpenter et al. (1998) references are complete, given the splicing in the extraction.",
+  "The citation Grossberg et al. (2011b) for the Johansson display (line 365): the reference list gives 2011b as Grossberg, Markowitz and Cao, and 2011a (Grossberg, Leveille and Versace) fits the topic better. The note records the citation as printed."
+ ],
+ "lamina": [
+  "kernel: Figure 4 prints the long-range Gaussian interaction R_i = sum_j r_j G_ji and the sharp-motion rule; the shunting on-center off-surround network is named for Item-and-Order and the motion front end, with its equation given only in cited sources.",
+  "pathway: gated dipole ON and OFF channels with rebound (Figure 8); Item-and-Order rehearsal wave with self-inhibition (Figure 12).",
+  "match: category reset of the ITp view (Figure 2) and ART matching against a learned expectation that protects learned weights (Section 21).",
+  "learning: adaptive ITp-ITa links, Map Field associations and the LTM Invariance Principle are named; no learning law or rate is printed.",
+  "listparse: list chunks and Item-and-Order working memory with repeats (Section 14; Item-Order-Rank for repeated items, line 450).",
+  "kg14: Map Field linking visual and auditory categories, the nearest analogue to the chunk-to-identity association, not a chunk field.",
+  "fillingin: boundary completion and filling-in of an occluded line (Figure 7).",
+  "lightness: illuminant discounting as the first preprocessing stage (Section 7, lines 267 to 268)."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations (shunting citation at line 321 cites two of the four works named in the text)",
+   "Parameters (last sentence contradicts itself on pages 21 to 24)"
+  ]
+ }
+}

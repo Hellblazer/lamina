@@ -1,0 +1,22 @@
+{
+  "tumbler": "1.89.23",
+  "headline": "Section 7.1 worked example: steady-state codes y and reset-stage signals T(1) of the two-node network for a = (0.7, 0.8), over alpha in {0.01, 0.20, 0.50, 0.80, 0.99} and p in {1, 2, 5}, before learning (Table 1, PDF p. 18). The paper's main results are analytic; this is its only computed result.",
+  "headline_page": "18",
+  "has_simulation": true,
+  "page_checked": true,
+  "equations_complete": true,
+  "state_variables": 10,
+  "missing_total": 0,
+  "printed_items": 15,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 0,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 0,
+  "quantitative_target": true,
+  "one_line": "Distributed ART, an adaptive resonance model with distributed codes and adaptive thresholds. Table 1 (pre-learning codes and signals, two nodes) recomputes from the printed equations and printed thresholds to within rounding (worst gap 0.005, on T(1) at alpha 0.99).",
+  "items": []
+}

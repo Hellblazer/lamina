@@ -1,0 +1,148 @@
+{
+  "tumbler": "1.12.372",
+  "headline": "NormNet maps vowel spectra to a speaker-independent form on strip maps and classifies them with fuzzy ARTMAP, reaching 79.96 percent against 72.7 for listeners.",
+  "headline_page": "PDF p. 22 (Table III, mean 79.96 with no F0); Table IV on PDF p. 23; Figure 11 on PDF p. 26",
+  "one_line": "NormNet maps vowel spectra to a speaker-independent form on strip maps and classifies them with fuzzy ARTMAP, reaching 79.96 percent against 72.7 for listeners.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_total": 16,
+  "missing_constants": 8,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 7,
+  "no_source": 9,
+  "items": [
+    {
+      "item": "ART_a baseline vigilance rho_a (value; restored to baseline at each input presentation)",
+      "class": "constant",
+      "page": "15, 35",
+      "status": "named_source_not_held",
+      "source": "Carpenter et al. 1992, Fuzzy ARTMAP (1.12.254); the paper names it as the source of the ART defaults (p. 13)",
+      "where": "1.12.254 note: vigilance value not printed on any page viewed"
+    },
+    {
+      "item": "Map-field vigilance rho_ab",
+      "class": "constant",
+      "page": "35",
+      "status": "named_source_not_held",
+      "source": "Carpenter et al. 1992 (1.12.254), named as source of ART defaults; ARTMAP 1991 (1.12.315) also checked",
+      "where": "1.12.254 note: vigilance not printed; 1.12.315 note: map-field vigilance rho not found in extracted text"
+    },
+    {
+      "item": "ART choice parameter alpha",
+      "class": "constant",
+      "page": "13, 33",
+      "status": "named_source_not_held",
+      "source": "Carpenter et al. 1992 (1.12.254), named as source of ART defaults",
+      "where": "1.12.254 note: choice equations and parameter values not printed on any page viewed"
+    },
+    {
+      "item": "F0 injection amount into the Anchor Map (F0 energy at the F0 filter)",
+      "class": "constant",
+      "page": "6, 21",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated in the paper; text says only that F0 energy is increased"
+    },
+    {
+      "item": "Headline filterbank size and low-frequency endpoint (printed only as 240 to 260 filters, and as 10 Hz or 20 Hz low endpoint, with the paper naming neither as the run)",
+      "class": "constant",
+      "page": "21 to 22",
+      "status": "no_source",
+      "source": "none",
+      "where": "Table II and III captions and p. 21 body text; no selection rule given"
+    },
+    {
+      "item": "Population sizes of the fuzzy ARTMAP F2 fields (N, Na, Nb)",
+      "class": "constant",
+      "page": "33",
+      "status": "no_source",
+      "source": "none",
+      "where": "paper calls the field population sizes arbitrary and gives no values"
+    },
+    {
+      "item": "Cells per strip and grid resolution of the Anchor and Stream maps",
+      "class": "constant",
+      "page": "10 to 16",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed on pp. 10 to 16; Eq. 8 gives only the diagonal index"
+    },
+    {
+      "item": "Match-tracking increment for rho_a after a reset",
+      "class": "constant",
+      "page": "35",
+      "status": "named_source_not_held",
+      "source": "Carpenter et al. 1992 (1.12.254) and ARTMAP 1991 (1.12.315), named as source of ART defaults",
+      "where": "1.12.254 note: exact match-tracking update not printed; 1.12.315 note: continuous form only, gain given as gamma much greater than 1, no value"
+    },
+    {
+      "item": "Periphery low-pass filter cutoff and exact log-frequency mapping, added to the SPINET front end",
+      "class": "function-or-kernel",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "Cohen, Grossberg and Wyse 1995, SPINET (1.12.413), named as the front end being modified",
+      "where": "1.12.413 note shows the gammatone bank, ERB spacing, rectifier and winner-take-all; no low-pass cutoff or log mapping"
+    },
+    {
+      "item": "The 1,520 steady-state vowel token values (F0, F1, F2, F3) from the 76 speakers",
+      "class": "input",
+      "page": "15 to 16",
+      "status": "named_source_not_held",
+      "source": "Peterson and Barney 1952 database (not in the collection; no title match in titles.tsv or aliases.tsv)",
+      "where": "not held"
+    },
+    {
+      "item": "Flat-F0 synthesis method for the stimuli, and the Slaney (1998) auditory toolbox used as synthesizer",
+      "class": "input",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Hillenbrand and Gayvert 1993 (not in the collection); Slaney 1998 (not in the collection)",
+      "where": "not held"
+    },
+    {
+      "item": "Initial conditions for the Anchor Map activities x_i0 and coincidence activities x_ij",
+      "class": "initial-condition",
+      "page": "11 to 12",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated in the paper"
+    },
+    {
+      "item": "Integration method and time step for the ODEs of Eqs. 4 and 5",
+      "class": "numerical-procedure",
+      "page": "11 to 12",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated on pp. 10 to 16"
+    },
+    {
+      "item": "Settling or stopping rule and time units for the Anchor Map and coincidence ODEs",
+      "class": "numerical-procedure",
+      "page": "11 to 13",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated in the paper"
+    },
+    {
+      "item": "Handling of the Eq. 8 index j minus m outside the filterbank range (zero or wrap)",
+      "class": "numerical-procedure",
+      "page": "13",
+      "status": "no_source",
+      "source": "none",
+      "where": "paper does not say"
+    },
+    {
+      "item": "Random seeds for filterbank choice, token draws and presentation order",
+      "class": "numerical-procedure",
+      "page": "16, 20",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed; the paper says only that the order is random"
+    }
+  ]
+}

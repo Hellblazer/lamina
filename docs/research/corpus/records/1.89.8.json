@@ -1,0 +1,148 @@
+{
+  "tumbler": "1.89.8",
+  "title": "Universal Hopfield Networks: A General Framework for Single-Shot Associative Memory Models",
+  "authors": ["Millidge, B.", "Salvatori, T.", "Song, Y.", "Lukasiewicz, T.", "Bogacz, R."],
+  "year": 2022,
+  "venue": "arXiv preprint (arXiv:2202.04557v2 [cs.NE], 17 June 2022); no journal venue printed",
+  "kind": "model",
+  "family": ["deep-learning-or-transformer", "other"],
+  "tags": [
+    "universal-hopfield",
+    "hopfield-network",
+    "sparse-distributed-memory",
+    "dense-associative-memory",
+    "modern-continuous-hopfield",
+    "manhattan-similarity",
+    "separation-function",
+    "softmax-separation",
+    "energy-lyapunov",
+    "heteroassociation",
+    "transformer-attention",
+    "dot-product-similarity"
+  ],
+  "summary": "Millidge and colleagues set out one framework, the universal Hopfield network, in which associative retrieval is a similarity stage, a separation stage and a projection stage. The classical Hopfield network, sparse distributed memory, dense associative memory and the modern continuous Hopfield network are each presented as one choice of similarity and separation function. The paper writes an energy function and states that it is a Lyapunov function under stated conditions. Its simulations on MNIST, CIFAR10 and Tiny ImageNet find that Manhattan distance gives higher capacity than the dot product for half-masked queries, while the dot product is more robust to additive noise. A small WikiText transformer experiment shows that the similarity function changes perplexity little.",
+  "named_models": [
+    "Universal Hopfield network (UHN)",
+    "Hopfield network (HN)",
+    "Sparse distributed memory (SDM)",
+    "Dense associative memory (DAM)",
+    "Modern continuous Hopfield network (MCHN)",
+    "Continuous SDM"
+  ],
+  "mechanisms": [
+    {"name": "similarity-separation-projection factorisation", "what_it_does": "Forms the output z = P sep(sim(M, q)) from the scores of the query against every stored memory.", "page": "3"},
+    {"name": "separation function as hidden activation", "what_it_does": "Sharpens the similarity scores; the separation function is the hidden activation of a one-hidden-layer network with a linear output, or is binarised in the classical HN.", "page": "3-4"},
+    {"name": "value and memory neuron dynamics", "what_it_does": "Gradient dynamics of value units v and memory units h coupled through the memory matrix M.", "page": "5"},
+    {"name": "energy function", "what_it_does": "Energy with Lagrangians L_v and L_h and one second-order term between value and memory units; reduces to a simpler form when the memory units are fast.", "page": "5-6"},
+    {"name": "energy as Lyapunov function", "what_it_does": "Time derivative of the energy is non-positive when the activation Hessians are positive definite and the input currents are constant.", "page": "13"},
+    {"name": "softmax separation", "what_it_does": "Normalised exponential separation used for the MCHN; one-step equilibrium v* = M sigma(M q).", "page": "6, 18"},
+    {"name": "max and polynomial separation", "what_it_does": "Max and n-th order polynomial separation functions tested for capacity.", "page": "8, 18"},
+    {"name": "Manhattan (l1) similarity", "what_it_does": "Similarity given by the sum of absolute differences; the paper reports it gives higher capacity than the dot product on CIFAR10 and Tiny ImageNet.", "page": "7, 18"},
+    {"name": "SDM threshold top-k", "what_it_does": "Hamming-distance similarity with threshold separation that keeps the top matches, outputs 1 and 0.", "page": "4-5"},
+    {"name": "autoassociative and heteroassociative projection", "what_it_does": "Autoassociation sets the projection P to M; heteroassociation uses a second memory matrix P.", "page": "5, 14"},
+    {"name": "normalised similarity scores", "what_it_does": "Similarity scores are normalised to sum to one and distances replaced by normalised reciprocals; the dot product is normalised by Eq. 13.", "page": "19"},
+    {"name": "self-attention update as retrieval rule", "what_it_does": "The heteroassociative MCHN update is the self-attention update; the transformer attention rule of Eq. 14 uses a similarity inside a softmax with temperature beta.", "page": "4, 9-10, 20"}
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["value units v", "memory units h", "memory matrix M", "query q", "projection matrix P", "output z"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "tau_h (time constant of the memory units)",
+      "hidden-unit integration step",
+      "beta of the Figure 4 retrieval runs",
+      "sigma of the Figure 4 curves",
+      "numeric learning rates of Figure 9 (only axis ticks, approximate)",
+      "bias b components (binary/bipolar conversion)",
+      "magnitudes of the input currents I_i"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Euler discretisation of the value dynamics with unit step",
+    "step": "Delta t = tau_v = 1",
+    "stated_on_page": "6"
+  },
+  "simulations": [
+    {"name": "capacity against similarity function", "figure": "Figure 2 (Section 5.1)", "shows": "Fraction of half-masked, noise-corrupted queries retrieved with summed squared error below 50, as the number of stored images grows, for six similarity functions on MNIST, CIFAR10 and Tiny ImageNet.", "inputs_printed": true, "page": "7"},
+    {"name": "capacity against separation function", "figure": "Figure 3 (Section 5.2)", "shows": "Capacity against separation function with dot-product similarity fixed; max is highest on the CIFAR10 and ImageNet panels, with softmax at beta = 1 performing relatively poorly.", "inputs_printed": true, "page": "8"},
+    {"name": "retrieval under additive noise and masking", "figure": "Figure 4 (Section 5.3)", "shows": "Retrieval rate over 10 runs for a 100-image memory with softmax separation; dot product is more robust to additive noise, Manhattan to small masking fractions.", "inputs_printed": null, "page": "9"},
+    {"name": "auto- and heteroassociative retrieval", "figure": "Figures 5 and 6 (Appendix B)", "shows": "Heteroassociative reconstruction for the MCHN on CIFAR10 and the HN on binarised MNIST; the auto- and heteroassociative capacities are reported as statistically identical.", "inputs_printed": true, "page": "14-15"},
+    {"name": "reconstructions under noise and masking", "figure": "Figures 7 and 8 (Appendix C)", "shows": "Manhattan similarity with softmax separation; perfect reconstruction up to noise variance about 0.5 and masking fraction about 0.5.", "inputs_printed": true, "page": "16-17"},
+    {"name": "reconstruction-error threshold", "figure": "Figures 10 and 11 (Appendix G)", "shows": "Effect of the error threshold on reconstructions and on the CIFAR10 correct-retrieval rate, which is flat around 50.", "inputs_printed": true, "page": "21-22"},
+    {"name": "transformer perplexity on WikiText", "figure": "Figure 9 (Appendix F)", "shows": "Perplexity of small encoder-decoder transformers with different similarity functions over six beta values; similarity changes final perplexity little.", "inputs_printed": null, "page": "20"},
+    {"name": "random masking and inpainting", "figure": "Figures 12 to 14 (Appendix H)", "shows": "Capacity for Manhattan, Euclidean and dot-product similarity under random masking and inpainting; Manhattan best on inpainting, dot product more robust on random masking at high capacity.", "inputs_printed": true, "page": "23-24"}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Manhattan and Euclidean similarity derivatives with respect to v are not printed, so the value dynamics of Eq. 2 cannot be written for the recommended model.",
+      "The paper does not say whether the normalisation of similarity scores (Appendix E) enters the dynamics of Eq. 2 or only the experimental scoring.",
+      "Matrix orientation conflicts: M is N by I on p. 3, while p. 6 prints M sigma(M q) and M sigma(M v^t) without a transpose.",
+      "The sign of the softmax exponent is unresolved: Table 3 prints e^{-beta x} and Section 4 prints e^x.",
+      "Eq. 5 prints the denominator sum over i while the exponent sums over j.",
+      "tau_h, the hidden-unit step and the beta of the Figure 4 runs are not printed.",
+      "The continuous SDM threshold replacement is stated inline as a heuristic, with no equation for the threshold rule or the sign of its exponent."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice of how score normalisation enters the gradient, since the paper leaves it open.",
+      "A value for tau_h and the hidden-unit integration step, or the assumption that the memory units are at their fixed point, which the paper states on p. 6.",
+      "A resolved softmax sign convention and a resolved orientation of M."
+    ]
+  },
+  "builds_on": [
+    {"work": "Krotov and Hopfield (2020)", "relation": "extends"},
+    {"work": "Hopfield (1982, 1984)", "relation": "uses"},
+    {"work": "Kanerva (1988, 1992)", "relation": "uses"},
+    {"work": "Krotov and Hopfield (2016)", "relation": "uses"},
+    {"work": "Demircigil et al. (2017)", "relation": "uses"},
+    {"work": "Ramsauer et al. (2020)", "relation": "uses"},
+    {"work": "Bricken and Pehlevan (2021)", "relation": "uses"},
+    {"work": "Krotov (2021)", "relation": "uses"},
+    {"work": "Ramsauer et al. (2020), MCHN", "relation": "compares"},
+    {"work": "classical Hopfield network (HN)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Krotov and Hopfield (2020)"],
+  "key_claims": [
+    {"claim": "The HN, SDM, DAM, MCHN and continuous SDM are special cases of the universal Hopfield network, differing in similarity and separation functions.", "page": "4-5"},
+    {"claim": "The energy function is a Lyapunov function of the dynamics, given constant input currents and positive-definite Hessians of the activation functions.", "page": "13"},
+    {"claim": "Manhattan distance gives higher retrieval capacity than the dot product for half-masked images from CIFAR10 and Tiny ImageNet, and is more robust to masking.", "page": "7"},
+    {"claim": "The choice of projection matrix, not of the separation stage, decides whether a memory is auto- or heteroassociative, and the two capacities are statistically identical.", "page": "14-15"},
+    {"claim": "The similarity function is the main determinant of retrieval performance, especially for noisy or corrupted queries.", "page": "9-10"}
+  ],
+  "limits_stated": [
+    "The work uses single-layer networks on raw pixels.",
+    "The step that cancels f' in the energy derivation is heuristic for the max function.",
+    "The reconstruction threshold of 50 is heuristic.",
+    "The dot product needs careful normalisation or it fails on dense colour images.",
+    "The transformer experiments are small and the result is preliminary.",
+    "The heteroassociative result is shown for two models only.",
+    "The optimal similarity depends on which perturbations must be corrected (Appendix H)."
+  ],
+  "open_points": [
+    "Eq. 5 denominator index: the page prints i, while j would be expected over stored memories; unchanged in the record.",
+    "Softmax sign: Table 3 prints e^{-beta x}, Section 4 prints e^x; the text does not settle it.",
+    "tau_h value, the hidden-unit step, and the beta and sigma of the Figure 4 runs are not printed on any page.",
+    "Whether Appendix E score normalisation applies to the dynamics of Eq. 2 or only to scoring in the experiments is not stated.",
+    "Figure values are read from plots and are approximate; Figure 9 learning rates are read from axis ticks.",
+    "Printed on the page: unresolved citation (Krotov and Hopfield, 2016; ?) on p. 4, a reference to Section 1.1 on p. 14 with no such section, and MHCN for MCHN on p. 10.",
+    "Figure 2 panel 3 is titled ImageNet on the page while the text says Tiny ImageNet.",
+    "Bibliography pp. 11-12 were not viewed, so the Radhakrishnan 2018 and 2020 entries are unchecked."
+  ],
+  "lamina": {
+    "kernel": "The separation functions (softmax, polynomial, max; Table 3) and the similarity functions play the signal-function role; the paper has no shunting-rate term.",
+    "pathway": "Eq. 2 and Eq. 3 couple value and memory units through similarity terms; no habituative gates or instar or outstar laws are present.",
+    "match": "Retrieval scores every stored memory against the query and sharpens the scores, a parallel analogue of template matching; no reset, vigilance or commitment state is present.",
+    "learning": "No learning law for M is given; the transformer runs of Appendix F are trained with the ADAM optimiser.",
+    "none": ["layer", "cartword", "listparse", "kg14", "laminart", "lightness", "fillingin"]
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "The equations and Table 3 are printed, but the Figure 2 caption (p. 7) does not state whether masking or noise comes first, no printed rule picks the stored memories, and the softmax sign is printed two ways (pp. 6 and 18), so the capacity runs need a choice from outside the paper."
+}

@@ -1,0 +1,212 @@
+{
+ "tumbler": "1.12.446",
+ "verdict_note": "The paper is an experimental data paper whose only display (PDF p. 12) is a psychometric guessing correction, p' = (p - fp)/(1 - fp), so it prints no model equations and the verdict is not-a-model; its postulated horizontal-connection substrate (PDF p. 11) is not an equation set, so the kind stays experimental-data.",
+ "title": "Improvement in visual sensitivity by changes in local context: Parallel studies in human observers and in V1 of alert monkeys",
+ "authors": [
+  "Kapadia",
+  "Ito",
+  "Gilbert",
+  "Westheimer"
+ ],
+ "year": 1995,
+ "venue": "Neuron 15 (1995), 843-856",
+ "kind": "experimental-data",
+ "family": [
+  "boundary-surface-vision",
+  "laminar-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "contour-integration",
+  "colinear-flank",
+  "facilitation",
+  "surround-suppression",
+  "horizontal-connections",
+  "v1",
+  "psychophysics",
+  "complex-background",
+  "good-continuation",
+  "interocular-transfer",
+  "end-inhibition",
+  "saliency"
+ ],
+ "summary": "The paper tests whether contour saliency effects seen in human psychophysics have a counterpart in V1. In human observers, a colinear flank placed near a near-threshold target lowers detection thresholds by up to 40 percent, with the effect falling off with coaxial separation, lateral offset, and orientation difference, and reduced by a T-shaped flank. In awake macaque V1, 42 percent of 291 units or clusters gave significant facilitation when a flank outside the receptive field was added to an optimally oriented bar, with a median peak change of 230 percent; 26 percent were inhibited. A pseudorandom background suppressed the response, and colinear alignment of a few background elements released much of that suppression. The authors postulate superficial-layer long-range horizontal connections as the substrate. No model is built or simulated.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "colinear flank facilitation",
+   "what_it_does": "A flank outside the classical receptive field raises the response to an optimally oriented bar inside it; facilitation is greatest for close, colinear, iso-oriented flanks.",
+   "page": 3
+  },
+  {
+   "name": "background suppression release",
+   "what_it_does": "A pseudorandom background of lines suppresses the response to the central bar; turning a few background elements into colinear alignment with the target releases much of that suppression.",
+   "page": 10
+  },
+  {
+   "name": "long-range horizontal connections (postulated)",
+   "what_it_does": "Plexus of long-range horizontal connections among superficial-layer pyramidal cells, contacting excitatory and inhibitory neurons and linking cells with similar orientation and colinear receptive fields. Postulated as the anatomical basis of the effects; not tested.",
+   "page": 11
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "kernel shape",
+   "sign profile",
+   "coupling strengths"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Threshold reduction by a colinear flank, maximal at close separation and declining past a critical distance",
+   "source_cited": "this paper (Figure 2, PDF p. 2)"
+  },
+  {
+   "finding": "Lateral displacement of the flank cuts the enhancement, faster than equal displacement along the axis",
+   "source_cited": "this paper (Figure 3, PDF p. 3)"
+  },
+  {
+   "finding": "Threshold reduction largest for matched orientation and declining with orientation difference",
+   "source_cited": "this paper (Figure 4, PDF p. 3)"
+  },
+  {
+   "finding": "Threshold reduction significantly reduced when the flank is a T-shape rather than a continuous line",
+   "source_cited": "this paper (Figure 5, PDF p. 4)"
+  },
+  {
+   "finding": "Interocular transfer of the effect: 98 percent in one observer, 65 percent in another, taken to place the effect at cortical level",
+   "source_cited": "this paper (text, PDF p. 2; no figure)"
+  },
+  {
+   "finding": "42 percent of 291 V1 units or clusters facilitated by a flank outside the receptive field, median peak change 230 percent; 26 percent inhibited",
+   "source_cited": "this paper (PDF p. 3)"
+  },
+  {
+   "finding": "Facilitation depends on coaxial separation (47 of 56 facilitatory cells), lateral offset (21 of 33) and orientation offset (19 of 35)",
+   "source_cited": "this paper (Figures 8 to 10, PDF pp. 6 to 8)"
+  },
+  {
+   "finding": "Facilitation eliminated in 5 of 10 cells when the flank is a T-shape",
+   "source_cited": "this paper (Figure 11, PDF p. 9)"
+  },
+  {
+   "finding": "Of 60 cells in a complex background, 21 were significantly inhibited by it, and 9 of those increased firing when background elements were aligned with the target",
+   "source_cited": "this paper (Figure 12, PDF p. 10)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "no circuit or model equations are printed; the one display is a psychophysical scoring correction",
+   "no kernel shape, sign profile or coupling strengths are printed",
+   "population histograms (Figures 8E, 9E, 10E) are described qualitatively, with no bin-level values in the text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a circuit model with a horizontal-connection kernel whose parameters are chosen by the modeller",
+   "a fit of those parameters to the reported threshold changes and population counts"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Dresp (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Polat and Sagi (1993, 1994)",
+   "relation": "compares"
+  },
+  {
+   "work": "Knierim and Van Essen (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lamme (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Westheimer (1965, 1967)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The substrate for contour integration and saliency is present in V1",
+   "page": 1
+  },
+  {
+   "claim": "Facilitation from outside the receptive field is greatest for close, colinear, iso-oriented flanks, and the population's dependencies resemble those of the psychophysical thresholds",
+   "page": 3
+  },
+  {
+   "claim": "The flank's influence depends on cortical interactions, not retinal or thalamic ones",
+   "page": 2
+  },
+  {
+   "claim": "Colinear alignment of background elements releases much of the suppression imposed by a background",
+   "page": 10
+  },
+  {
+   "claim": "The anatomical basis is the long-range horizontal connections of superficial-layer pyramidal cells",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "Psychophysical stimuli were at threshold and physiological stimuli suprathreshold; unknown whether this reflects a species difference or threshold-level V1 responses that never reach awareness",
+  "Psychophysical stimuli were attended and discriminated; physiological stimuli were unattended",
+  "Joining target and flank into a continuous line eliminated the physiological facilitation; the effect is said to be most effective for contours made of segments with gaps",
+  "For some subjects psychophysical facilitation was smaller when the lines were closest than when slightly displaced",
+  "Feedback from higher areas cannot be ruled out",
+  "Three observers were authors, well practised in the task",
+  "Recording sites were not analysed histologically"
+ ],
+ "open_points": [
+  "The interocular transfer result has no figure; the 98 and 65 percent values are in the text only",
+  "A binocular foveal experiment on one observer is reported as data not shown",
+  "The angular population figure is printed as 56 percent (19 of 35), which is 54 percent on the arithmetic",
+  "The text does not say whether the 60 complex-background cells are among the 291",
+  "Laminar position of recorded cells rests on the 500 micrometre restriction alone",
+  "Whether the contextual effects contribute to filling-in of illusory contours (Kanizsa, 1979) is offered and not tested"
+ ],
+ "lamina": [
+  {
+   "component": "laminart",
+   "how": "Contour integration and good continuation in V1 through long-range horizontal connections between colinear cells; the paper gives the data a LAMINART-type horizontal interaction would have to reproduce."
+  },
+  {
+   "component": "layer",
+   "how": "The paper places the horizontal effect in superficial layers (the recordings are restricted to the superficial 500 micrometres), which bears on layer 2/3."
+  },
+  {
+   "component": "pathway",
+   "how": "The postulated horizontal connections and their sign-dependent surround influence are a candidate pathway term; the paper gives no term form or weights."
+  },
+  {
+   "component": "fillingin",
+   "how": "The paper suggests contextual effects may contribute to filling-in of illusory contours; offered as possible and not tested."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "interocular transfer has no figure",
+   "binocular foveal data not shown",
+   "Figure 10 angular count 56 vs 54 percent",
+   "membership of the 60 complex-background cells in the 291",
+   "laminar position rests on the 500 micrometre limit"
+  ]
+ }
+}

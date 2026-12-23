@@ -1,0 +1,361 @@
+{
+ "tumbler": "1.12.359",
+ "title": "Texture segregation by visual cortex: Perceptual grouping, attention, and learning",
+ "authors": [
+  "Bhatt, R.",
+  "Carpenter, G. A.",
+  "Grossberg, S."
+ ],
+ "year": 2007,
+ "venue": "Vision Research 47, 3173-3211",
+ "kind": "model",
+ "family": [
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision"
+ ],
+ "tags": [
+  "dartex",
+  "artex",
+  "distributed-art",
+  "bipole-grouping",
+  "surface-attention",
+  "shroud",
+  "obts",
+  "brodatz",
+  "filling-in",
+  "corticogeniculate-feedback",
+  "end-cut",
+  "two-against-one"
+ ],
+ "summary": "The paper presents dARTEX, a laminar model of LGN, V1, V2 and V4/PPC circuits that segments and classifies textures and forms boundaries. It extends ARTEX by wiring a distributed ART classifier into the boundary system, so learned texture expectations feed back into boundary processing. Boundary grouping, boundary-gated filling-in and form-fitting spatial attention shrouds are combined in one hierarchy. On the orientation-based texture segmentation data of Ben-Shahar and Zucker (2004) the model correlates 0.95 and 0.91 with the data at Delta-theta-within of 5 and 10 degrees, and 0.77 at 15 degrees, where it is at chance. On Brodatz mosaics surface attention raises pixel classification from about 75 percent to 95 to 98 percent. On two Berkeley images the grouping gives plausible object boundaries, a qualitative comparison only.",
+ "named_models": [
+  "dARTEX",
+  "ARTEX",
+  "distributed ART (dART)",
+  "Default ARTMAP",
+  "Boundary Contour System",
+  "3D LAMINART"
+ ],
+ "mechanisms": [
+  {
+   "name": "shunting on-center off-surround LGN with corticogeniculate boundary gain",
+   "what_it_does": "ON and OFF channels at three scales; boundary feedback f_ij enhances input at boundaries and suppresses a neighbourhood. LGN cells are unoriented.",
+   "page": 28
+  },
+  {
+   "name": "layer 4 polarity-sensitive simple cells",
+   "what_it_does": "Opposite-polarity oriented elongated kernels sample ON and OFF LGN channels at 24 orientations and three scales, with Weber-law normalisation.",
+   "page": 28
+  },
+  {
+   "name": "layer 6 attentional gain",
+   "what_it_does": "Simple-cell activity gain-modulated by the spatial attentional shroud through a signal function, with an off-surround that inhibits unattended positions near the attended form.",
+   "page": 29
+  },
+  {
+   "name": "layer 6 to layer 4 expectation and distributed ART match",
+   "what_it_does": "Layer 4 activity is limited by the top-down expectation, so the match averages matched ON and OFF activity and removes image noise before boundary processing.",
+   "page": 29
+  },
+  {
+   "name": "complex cells",
+   "what_it_does": "Pairs of opposite-polarity matched simple cells combine into 12 polarity-insensitive orientations per scale.",
+   "page": 29
+  },
+  {
+   "name": "V2 spatial and orientational competition with end-cut",
+   "what_it_does": "Isotropic spatial competition over similar orientations, then orthogonal orientations inhibit each other; the second stage produces end-cuts at bar ends.",
+   "page": 30
+  },
+  {
+   "name": "bipole grouping with two-against-one normalisation",
+   "what_it_does": "Long-range monosynaptic horizontal excitation along a Gaussian half-kernel, with disynaptic inhibition through left and right interneuron pools that inhibit each other, giving inward completion without outward spreading. Bipoles of different orientation compete.",
+   "page": 31
+  },
+  {
+   "name": "boundary attention to LGN",
+   "what_it_does": "Bipole activity summed over orientations and scales feeds back modulatorily to the LGN via V1; it amplifies grouped features without creating new ones.",
+   "page": 32
+  },
+  {
+   "name": "boundary-gated filling-in in V4",
+   "what_it_does": "Diffusion over eight neighbours with permeability set by boundaries, driven by LGN ON activity and by spatial attention.",
+   "page": 32
+  },
+  {
+   "name": "PPC spatial attention shroud",
+   "what_it_does": "Competitive field over filled-in surface activity with a volitional spotlight; the winning surface returns a form-fitting shroud to V4 and to V1 layer 6.",
+   "page": 32
+  },
+  {
+   "name": "complement-coded dART input and expectation",
+   "what_it_does": "144-dimensional complement-coded vector of pooled layer 6 ON and OFF activity; category expectations are read out to layer 4 matching.",
+   "page": 33
+  },
+  {
+   "name": "salience measure",
+   "what_it_does": "Boundary contrast measure S = mu(E_Lower - E_Upper)/(v + E_Lower + E_Upper + F) + 50, used as the model output for the OBTS stimuli.",
+   "page": 15
+  },
+  {
+   "name": "default ARTMAP training and distributed test",
+   "what_it_does": "Supervised winner-take-all learning with fast learning (beta = 1) and match tracking; testing reads a distributed code (p = 5) and predicts the class by weighted vote.",
+   "page": 34
+  }
+ ],
+ "equations": {
+  "numbered_count": 55,
+  "state_variables": [
+   "LGN ON and OFF activity x",
+   "layer 4 simple-cell activity p",
+   "layer 6 simple-cell activity a",
+   "V2 spatial competition activity u",
+   "V2 orientational competition activity v",
+   "bipole activity z",
+   "interneuron activity g",
+   "boundary attention signal f",
+   "filled-in surface activity h",
+   "PPC shroud r",
+   "dART match m and category weights w"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 61,
+  "not_printed": [
+   "A, B and C of the membrane equation A.2",
+   "index R of the orientation kernel A.39",
+   "right bipole half-kernel of A.23 (its form is not printed)",
+   "pooling centres q_Lower and q_Upper of A.38",
+   "magnitude of the volitional spotlight I_pq (A.33)",
+   "category pool size N of A.35",
+   "fixed integration step size",
+   "solver tolerance and initial state of the integrated stages",
+   "meaning of the constant 98 in A.38"
+  ],
+  "table_page": 19
+ },
+ "integration": {
+  "method": "Matlab 6.5; bipole, filling-in and surface-attention stages integrated with adaptive second- and third-order Runge-Kutta (ode23); other stages solved at equilibrium in order of activation; equilibrium when sum-of-squares activity changes by no more than 0.25 percent over three successive steps",
+  "step": null,
+  "stated_on_page": 27
+ },
+ "simulations": [
+  {
+   "name": "OBTS orientation-based texture segmentation",
+   "figure": "Figs. 2, 3, 8 (pp. 4, 5, 20)",
+   "shows": "Model salience against Ben-Shahar and Zucker (2004) data across Delta-theta-within 5 to 30 degrees; correlations 0.95, 0.91 and 0.77 at 5, 10 and 15 degrees; parallel-versus-T differences.",
+   "inputs_printed": true
+  },
+  {
+   "name": "boundary attention and grouping controls",
+   "figure": "Fig. 6 (p. 17)",
+   "shows": "Removing LGN boundary attention removes the rise of the delta-k_T = max salience at high Delta-theta-between; removing bipole grouping removes the increase for delta-k_T = max and delta-k_N = max; equal orientation weights keep the crossover only with grouping on.",
+   "inputs_printed": true
+  },
+  {
+   "name": "feedforward and shroud formation",
+   "figure": "Fig. 4 (p. 9)",
+   "shows": "V2 and bipole outputs with and without boundary attention, LGN activity, filling-in and the shroud at two spotlight positions.",
+   "inputs_printed": true
+  },
+  {
+   "name": "noise rejection by dART matching",
+   "figure": "Fig. 5 (p. 13)",
+   "shows": "A trained dART network removes Gaussian orientational noise and the bipole stage groups the figure boundary. Qualitative only.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Brodatz texture classification",
+   "figure": "Table 2 and Fig. 9 (p. 21)",
+   "shows": "Pixel classification of Brodatz mosaics; about 95.1 to 98.6 percent with surface attention in training and test, 74.1 to 81.5 percent without attention in the training column; 9-texture average 75.5 percent without attention against 69.1 percent reported by Randen and Husoy (1999).",
+   "inputs_printed": true
+  },
+  {
+   "name": "natural-image object boundaries",
+   "figure": "Fig. 10 (p. 24)",
+   "shows": "dARTEX boundary output and per-scale bipole maps on two Berkeley images against human segmentation and the 2MM edge detector; qualitative, no score.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Orientation-based texture segmentation: configuration asymmetries and salience crossovers between parallel and T configurations, which vanish at Delta-theta-within of 20 degrees",
+   "source_cited": "Ben-Shahar and Zucker (2004)"
+  },
+  {
+   "finding": "Texture boundary modulation of V1 responses",
+   "source_cited": "Lee et al. (1998); Nothdurft et al. (2000)"
+  },
+  {
+   "finding": "Human texture discrimination survives blurred or spaced boundaries, and abutted mean-orientation differences are discriminated better than separated ones",
+   "source_cited": "Gurnsey and Laundry (1992); Wolfson and Landy (1998)"
+  },
+  {
+   "finding": "Bars parallel to a boundary give stronger segregation than oblique bars; salience tracks the ratio of angular discontinuity to orientation gradient",
+   "source_cited": "Nothdurft (1992)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "right bipole half-kernel of A.23 is not printed; the mirror form is an assumption",
+   "constant 98 in the normalisation of A.38 is unexplained",
+   "A.12 uses alpha_p where A.10 uses alpha_a (both printed as 0.25)",
+   "orientation index R of A.39 has no numeric value",
+   "category pool size N of A.35 has no value, so the dART expectation is incomplete",
+   "volitional spotlight amplitude I_pq has no value",
+   "printed irregularities in B.8 (L1 norm added to a weight vector) and B.11 (repeated index)",
+   "no fixed step size or solver tolerance is printed"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a decision on the right bipole half-kernel, since the paper gives only the left one",
+   "a value for the category pool size N and for the spotlight amplitude I_pq",
+   "the origin of the constant 98 in A.38",
+   "a numeric value or rule for the orientation index R",
+   "the ARTEX (Grossberg and Williamson 1999) and 3D LAMINART (Raizada and Grossberg 2001, 2003) pieces the model is built from, for any part not reprinted here"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg and Mingolla (1985a, 1985b)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1984)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Williamson (1999), ARTEX",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter (1997); Carpenter, Milenova and Noeske (1998); Carpenter (2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter (2003), Default ARTMAP",
+   "relation": "uses"
+  },
+  {
+   "work": "Gove, Grossberg and Mingolla (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gove, Grossberg and Mingolla (1995); Grossberg and Raizada (2000); Ross, Grossberg and Mingolla (2000)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Ross, Grossberg and Mingolla (2000); Grossberg and Swaminathan (2004)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Raizada (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg (2001, 2003); Grossberg and Raizada (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973, 1980)",
+   "relation": "uses"
+  },
+  {
+   "work": "Tyler and Kontsevich (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Wolfson and Landy (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ben-Shahar and Zucker (2004)",
+   "relation": "compares"
+  },
+  {
+   "work": "Thielscher and Neumann (2003)",
+   "relation": "compares"
+  },
+  {
+   "work": "Randen and Husoy (1999)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Ross, Grossberg and Mingolla (2000)",
+  "Grossberg and Swaminathan (2004)",
+  "Gove, Grossberg and Mingolla (1995)",
+  "Grossberg and Raizada (2000)"
+ ],
+ "key_claims": [
+  {
+   "claim": "dARTEX reproduces the orientation-based texture segmentation data without explicit curvature operators; its emergent asymmetries come from center-surround competition, bipole grouping and boundary feedback to the LGN",
+   "page": 20
+  },
+  {
+   "claim": "Surface attention raises Brodatz pixel classification to 95 to 98 percent, against about 75 percent when trained without attention",
+   "page": 21
+  },
+  {
+   "claim": "Surface attention is a key reason for the Brodatz classification gain because it stops features mixing across texture boundaries during training",
+   "page": 22
+  },
+  {
+   "claim": "Boundary grouping gives sensible object boundaries on two Berkeley natural images, compared with a second-moment edge detector",
+   "page": 24
+  }
+ ],
+ "limits_stated": [
+  "The salience measure overestimates delta-k_N = max accuracies at small Delta-theta-between and underestimates human performance, for two stated reasons: no spatial scale selection, and pooling kernels centred off the co-aligned bars (pp. 16-18, 20).",
+  "It underestimates delta-k_T = max accuracies at Delta-theta-between = 5 degrees (p. 18).",
+  "The horizontal weighting of boundaries faces a chicken-and-egg problem; the paper hypothesises that task-specific object attention supplies it (p. 26).",
+  "At Delta-theta-within = 15 degrees the model is at chance (correlation 0.77); the paper attributes human variation there to decision bias and leaves its sources for future work (p. 18).",
+  "Junction effects and angle cells are named as possible contributors, and the V2-to-V1 modulatory loop is not implemented (pp. 18-19).",
+  "Sensitivity to orientation gradient has two stated causes: at high gradients the V2 contrast stage stops suppressing interior activity, and the boundary contrast measure is low where grouped texture boundaries coincide with single-bar boundaries (p. 26).",
+  "The model has no figure-ground segregation and no domain knowledge; stimuli are 2D (p. 23)."
+ ],
+ "open_points": [
+  "Constant 98 in A.38: the note records its meaning as undetermined; the value is printed as 98 (p. 33).",
+  "A.12 decay symbol alpha_p against A.10 alpha_a; both 0.25 as printed (p. 29).",
+  "Right bipole half-kernel of A.23 is not printed; mirror form inferred (p. 31).",
+  "Orientation index R of A.39 has no number; category pool N and spotlight amplitude I_pq have no value; A, B, C of A.2 are not given (pp. 27, 32-34).",
+  "Printed irregularities recorded as printed, not corrected: A.6, A.12, A.17, A.23, A.26, A.31, A.33, A.34, B.8, B.11 (pp. 28-35).",
+  "Fig. 4 caption and Appendix (p. 27) disagree on which panels precede feedback.",
+  "Fig. 9 caption gives 40 test images for the improvement maps; the text gives 45 (pp. 21-22).",
+  "Table 1 parameters were tuned for data fit on Delta-theta-within 5, 15 and 25 degrees, judged on 10, 20 and 30 (p. 18).",
+  "Brodatz abstract range (74.1 to 75.5 percent without attention) differs from the Table 2 training column (74.1 to 81.5 percent); the note keeps the Table 2 values (p. 1).",
+  "printed_count is the count of distinct symbols in the note's Parameters section; the note gives no count of its own.",
+  "Reference list has spliced entries (Bovik et al. 1990; Malik and Perona 1990; others) and repeated entries; checked against page images per the note."
+ ],
+ "lamina": [
+  "kernel: shunting on-center off-surround with the LGN boundary gain (A.4 to A.5), and the shunting membrane form (A.1 to A.2) that the other stages instantiate",
+  "pathway: simple-cell terms with attentional gain and off-surround (A.6, A.10 to A.12), bipole excitation and interneuron inhibition (A.21 to A.29), filling-in permeability (A.31 to A.32), and the orientational competition terms (A.18 to A.20)",
+  "layer: layer 6 attentional gain and layer 4 simple cells (A.6, A.10), layer 2/3 bipole and complex cells (A.14, A.21), and V2 competition at layers 6 and 4 (A.15, A.18)",
+  "cartword: none; this paper has no cARTWORD assembly",
+  "listparse: none",
+  "kg14: none",
+  "laminart: the paper builds on 3D LAMINART and its layer 6 to 4 expectation; the V1 and V2 stages are the closest match to the kit's layer assemblies",
+  "lightness: partly, the retina and LGN ON and OFF shunting stage (A.4) is a front end of the same kind; no lightness solver is used",
+  "fillingin: boundary-gated diffusion in V4 with permeability (A.31 to A.32), driven by LGN ON activity and spatial attention",
+  "match: distributed ART match of layer 4 to expectation (A.13), complement-coded input (A.34), and the choice-by-difference and match-tracking steps of the dART classifier (B.5 to B.7, B.11)",
+  "learning: default ARTMAP supervised learning with fast learning beta = 1 (B.8) and match tracking (B.7); the instar and outstar laws are not restated in this paper"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Printed irregularities",
+   "Index quality",
+   "Parameters (unprinted constants and fitted values)",
+   "Port assessment (missing or ambiguous items a-i)"
+  ]
+ },
+ "verdict_note": "Kind stays model: the paper prints its own dARTEX equations in Appendix A and B (A.1 to A.40, B.1 to B.13). Verdict stays partly: the right bipole half-kernel of A.23 (p. 31), the category pool size N of A.35 (p. 33) and the spotlight amplitude I_pq of A.33 (p. 32) have no printed value, and every reported simulation needs at least one of them (the bipole stage for the OBTS and grouping runs, the dART expectation for the Brodatz runs, the spotlight for the attention runs)."
+}

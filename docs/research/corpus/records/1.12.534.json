@@ -1,0 +1,267 @@
+{
+ "tumbler": "1.12.534",
+ "title": "Going in circles is the way forward: the role of recurrence in visual inference",
+ "authors": [
+  "Van Bergen, R. S.",
+  "Kriegeskorte, N."
+ ],
+ "year": 2020,
+ "venue": "arXiv:2003.12128v3 [q-bio.NC], 16 Nov 2020 (preprint; no journal venue printed)",
+ "kind": "review",
+ "family": [
+  "attention-and-search",
+  "deep-learning-or-transformer",
+  "laminar-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "recurrence",
+  "unrolling",
+  "two-sweep",
+  "kalman-filter",
+  "iterative-inference",
+  "predictive-coding",
+  "divisive-normalization",
+  "hgru",
+  "capsule-nets",
+  "bptt",
+  "speed-accuracy-tradeoff",
+  "active-vision"
+ ],
+ "summary": "A review article arguing that recurrence should be central to visual inference, not an add-on to feedforward networks. The authors treat any finite-time recurrent network as unrollable into a feedforward one, list five benefits of recurrence with published support for each, and separate superficial uses (normalization, attention) from profound ones (iterative inference, dynamical prediction, active vision). They critique backpropagation through time as the training method and speculate that training should target dynamics or converged states. The paper has no model, simulation or data set of its own; its one quantitative figure is adapted from Spoerer et al. (2020), a speed-accuracy comparison of a confidence-threshold recurrent network with feedforward networks.",
+ "named_models": [
+  "hGRU",
+  "RCN",
+  "Capsule Nets",
+  "ResNet",
+  "DenseNet",
+  "Spoerer et al. (2020) recurrent network"
+ ],
+ "mechanisms": [
+  {
+   "name": "Two-sweep scheme",
+   "what_it_does": "A feedback sweep followed by a feedforward sweep; the order is not necessarily fixed.",
+   "page": "6 to 7"
+  },
+  {
+   "name": "Kalman filter as temporal transition kernel",
+   "what_it_does": "A fixed temporal transition kernel for temporal integration; a sequence-to-sequence RNN is named as a more general form.",
+   "page": "6 to 7"
+  },
+  {
+   "name": "Iterative inference",
+   "what_it_does": "The same network functions applied successively to an internal pattern of activity.",
+   "page": "6"
+  },
+  {
+   "name": "Confidence-threshold stopping",
+   "what_it_does": "Computation ends when the entropy of the class posterior reaches a threshold; the threshold is adjustable and no value is given.",
+   "page": "4 to 5"
+  },
+  {
+   "name": "Predictive coding",
+   "what_it_does": "Top-down generative prediction with error signals; named as a normative principle, unlike max-pooling.",
+   "page": "8, 9, 10, 13"
+  },
+  {
+   "name": "Divisive normalization",
+   "what_it_does": "Lateral competition through normalization, cited as a superficial use of recurrence.",
+   "page": "1, 8"
+  },
+  {
+   "name": "Max-pooling and local response normalization",
+   "what_it_does": "Serve a purpose similar to lateral competition but are carried out once, not over iterations.",
+   "page": "8 to 9"
+  },
+  {
+   "name": "Horizontal gated recurrent units (hGRU)",
+   "what_it_does": "Local association rules through lateral connections, used for contour integration.",
+   "page": "9"
+  },
+  {
+   "name": "Recurrent routing in Capsule Nets",
+   "what_it_does": "Routing with recurrence, said to explain crowding and uncrowding.",
+   "page": "12"
+  },
+  {
+   "name": "Attention and expectation as top-down gain",
+   "what_it_does": "Feedback connections that integrate priors and priorities; cited as existing effects.",
+   "page": "4 to 5"
+  },
+  {
+   "name": "Analysis-by-synthesis (generative inference)",
+   "what_it_does": "Top-down generative inference, claimed more robust to adversarial perturbation and closer to human judgments on controversial stimuli.",
+   "page": "9 to 10"
+  },
+  {
+   "name": "Active vision as outer recurrent loop",
+   "what_it_does": "Eye and head movements form an outer recurrent loop.",
+   "page": "11"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x (image)",
+   "z (latent causes)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "confidence threshold of the Spoerer et al. (2020) network",
+   "number of time steps for the models discussed (only the illustrative value 3 in Fig. 1c)",
+   "layer sizes of the models discussed",
+   "recurrent weight values beyond the zero-weight construction in Fig. 2a",
+   "integration step size"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": "p. 3: continuous-time dynamics are simulated in discrete steps; no method or step size named"
+ },
+ "simulations": [
+  {
+   "name": "Speed-accuracy comparison adapted from Spoerer et al. (2020)",
+   "figure": "Fig. 3, p. 5",
+   "shows": "Classification accuracy (top-1) against floating-point operations for a recurrent network run to several confidence thresholds and for three feedforward networks; axes 0.64 to 0.70 accuracy and 0 to 1.5 x 10^11 FLOPs; entropy colour bar 0 to 4 nats.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Recurrent cortical connectivity and recurrent temporal signatures in the primate visual system",
+   "source_cited": "refs 1 to 15 (p. 1)"
+  },
+  {
+   "finding": "Speed-accuracy trade-off in recognition at matched cost",
+   "source_cited": "Spoerer et al. (2020), Fig. 3"
+  },
+  {
+   "finding": "Effects of top-down attention and expectation on visual processing",
+   "source_cited": "reviews cited, p. 4 to 5"
+  },
+  {
+   "finding": "Perceptual temporal biases in human judgments, consistent with a Kalman-like filter",
+   "source_cited": null
+  },
+  {
+   "finding": "Contour integration and local association rules",
+   "source_cited": "Linsley et al. (2018); George et al. (2017), p. 9"
+  },
+  {
+   "finding": "Crowding and uncrowding, with uncrowding possibly due to flankers being explained away",
+   "source_cited": "Capsule Nets with recurrent routing, p. 12 (Sabour et al.)"
+  },
+  {
+   "finding": "Occlusion robustness and its impairment by backward masking, in humans and in an RNN",
+   "source_cited": "Spoerer et al. (2017); Tang et al. (2018), p. 12"
+  },
+  {
+   "finding": "Macaque IT responses to challenge images that need longer processing",
+   "source_cited": "Kar et al. (2019), p. 11 to 12"
+  },
+  {
+   "finding": "Human MEG recurrence result",
+   "source_cited": "Kietzmann et al., p. 11 to 12"
+  },
+  {
+   "finding": "Robustness to adversarial perturbation and to controversial stimuli; texture against shape bias",
+   "source_cited": "refs 96 to 98, p. 9 to 10"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "A review with no model equations for any recurrent model beyond the inline factorization on p. 10",
+   "No parameter values, layer sizes or numerical kernel coefficients",
+   "No complete signed connectivity matrix",
+   "The confidence-threshold RNN is described only through Spoerer et al. (2020)"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Implementation and parameters of the Spoerer et al. (2020) confidence-threshold RNN",
+   "The Kalman-filter formulation and transition kernel from Kalman (1960)",
+   "Model equations for hGRU (Linsley et al., 2018) and RCN (George et al., 2017)",
+   "Capsule Net routing equations (Sabour et al., 2017, 2018)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Spoerer et al. (2020)",
+   "relation": "uses"
+  },
+  {
+   "work": "Liao and Poggio (2016)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Kalman (1960)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Werbos (1990)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Spoerer et al. (2020)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Any finite-time recurrent network can be unrolled into a feedforward network, so feedforward networks are a special case of recurrent ones.",
+   "page": "2 to 3"
+  },
+  {
+   "claim": "Recurrent algorithms give computational depth limited by time rather than by the number of parameters.",
+   "page": "4"
+  },
+  {
+   "claim": "Recurrence can trade speed for accuracy at matched computational cost.",
+   "page": "5"
+  },
+  {
+   "claim": "Feedback is required for attention and expectation.",
+   "page": "4 to 5"
+  },
+  {
+   "claim": "Generative inference is more robust to adversarial perturbation and aligns better with human judgments on controversial stimuli.",
+   "page": "9 to 10"
+  },
+  {
+   "claim": "Vision models will eventually converge to recurrent solutions.",
+   "page": "13"
+  }
+ ],
+ "limits_stated": [
+  "Backpropagation through time optimizes only the output at the chosen time steps and does not favour stable dynamics.",
+  "A successful recurrent architecture can always be unrolled into a deep feedforward network with many more learnable connections, so a realistic recurrent model may map onto an unrealistic feedforward one.",
+  "Generative inference networks in visual FNN models are rare and are rather simple networks on easy classification problems, not yet competitive on harder benchmarks.",
+  "The paper calls for matched-complexity comparisons of RNN and FNN implementations on the same task, which it does not perform."
+ ],
+ "open_points": [
+  "No journal venue, volume or page range is printed; the paper is an arXiv preprint.",
+  "The dataset, network sizes and threshold values of the Spoerer et al. (2020) model are not named in this paper.",
+  "The paper states that a recurrent architecture can always be unrolled; the role of Liao and Poggio's equivalence in that claim is not formalized.",
+  "The reference list (pp. 14 to 18) is damaged in the extraction; several entries are duplicated or spliced, and the bibliography pages were not viewed.",
+  "Ref 70 prints Journal of Clinical Microbiology; the cited work is Cho et al. (2014), a conference paper, so the printed journal is wrong.",
+  "The abstract's list of five benefits is spliced in the extraction; the p. 1 page prints the abstract clean."
+ ],
+ "lamina": [
+  "kernel: divisive normalization and lateral competition are named in prose only, with no kernel form to check against.",
+  "pathway: lateral and feedback connections appear as recurrent terms and attention as top-down gain, with no term form given.",
+  "layer: the three-area hierarchy of Fig. 1 with lateral and feedback connections; no layer roles or layer 6, 4, 2/3 assignments.",
+  "cartword, listparse, kg14, laminart, lightness, fillingin, match, learning: none; the paper does not describe ART search, reset, masking fields or learning laws."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Parameters (second transcription; no values to compare)"
+  ]
+ },
+ "verdict_note": "Re-decided: the paper is a review article that prints no model equations to build (pp. 1 to 13 viewed); its only equations are the two inline factorizations of p(x, z) on p. 10, which are not a model, so kind stays review and the verdict stays not-a-model."
+}

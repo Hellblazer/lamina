@@ -1,0 +1,394 @@
+{
+ "tumbler": "1.12.399",
+ "title": "The adaptive self-organization of serial order in behavior: Speech, language, and motor control",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 1987,
+ "venue": "Pattern Recognition by Humans and Machines: Speech Perception, Vol. 1 (book chapter 6, 'Self-organization of Serial Order in Behavior'; publisher not stated)",
+ "kind": "model",
+ "family": [
+  "learning-laws",
+  "list-chunking-masking-field",
+  "motor-control",
+  "sequence-working-memory",
+  "shunting-network-theory",
+  "speech-and-language",
+  "timing"
+ ],
+ "tags": [
+  "outstar",
+  "instar",
+  "avalanche",
+  "ltm-invariance",
+  "masking-field",
+  "self-similarity",
+  "quenching-threshold",
+  "gated-dipole",
+  "order-reversal",
+  "rhythm-generator",
+  "embedding-field",
+  "adaptive-resonance"
+ ],
+ "summary": "Grossberg's book chapter derives serial-order behavior (speech, language, skilled motor control, planned action) from embedding-field equations for short-term memory (STM) and long-term memory (LTM) traces. It has no experiments of its own. It rejects Estes's learned inhibitory chains as unstable under real-time learning, and the letter-word and spreading-activation accounts as insufficient. Its constructions are outstar and instar learning, avalanches with nonspecific arousal, an LTM invariance principle that fixes STM order, shunting competition with a quenching threshold, and a self-similar masking field that parses lists into chunks. It claims these explain serial learning, primacy and recency, limited capacity, word-length and word-superiority effects, categorical perception and four rhythm types. It prints no general parameter values and no integrator, so the model cannot be integrated as printed.",
+ "named_models": [
+  "embedding field",
+  "outstar",
+  "instar",
+  "avalanche",
+  "context-modulated avalanche",
+  "adaptive filter",
+  "adaptive resonance theory",
+  "gated dipole",
+  "masking field",
+  "LTM invariance principle",
+  "quenching threshold competition"
+ ],
+ "mechanisms": [
+  {
+   "name": "Outstar learning and factorization",
+   "what_it_does": "A sampling node's LTM ratios move monotonically toward a spatial pattern whatever the oscillation of the inputs; the input energy sets the rate and the pattern sets what is learned.",
+   "page": "19-21"
+  },
+  {
+   "name": "Avalanche",
+   "what_it_does": "A sampling pulse excites a serial chain of outstar bouquets, each encoding one spatial slice of an input movie, replayed in order.",
+   "page": "24-27"
+  },
+  {
+   "name": "Nonspecific arousal as velocity command",
+   "what_it_does": "A nonspecific arousal node gates which avalanche nodes can fire, so varying arousal varies performance speed.",
+   "page": "26-28"
+  },
+  {
+   "name": "Reaction-time rule",
+   "what_it_does": "Shunted activation of the next node by the performance signal and a shunting arousal term, with a reaction time to threshold that is infinite when V = 0.",
+   "page": "29"
+  },
+  {
+   "name": "Hierarchical chunking and plan nodes",
+   "what_it_does": "Plan nodes are chunked bottom-up from item sequences and then learn top-down which items activated them; the sampling sets and their order are learned, not innate.",
+   "page": "30-33"
+  },
+  {
+   "name": "Output-contingent self-inhibition",
+   "what_it_does": "Each item node is inhibited by its own output, preventing perseveration in the read-out of an ordered STM pattern.",
+   "page": "36"
+  },
+  {
+   "name": "Shunting competition with quenching threshold",
+   "what_it_does": "Shunting on-center off-surround competition normalizes total STM activity, gives limited capacity without a buffer, and sets a quenching threshold that sharpens or diffuses the code.",
+   "page": "42-48"
+  },
+  {
+   "name": "Signal functions and noise quenching",
+   "what_it_does": "Linear and slower-than-linear signal functions amplify noise; faster-than-linear and sigmoid ones quench it.",
+   "page": "44-45"
+  },
+  {
+   "name": "Adaptive filter and winner-take-all coding",
+   "what_it_does": "LTM traces are dot-product weights in a filter, and a winner-take-all or sigmoid competitive rule gives field F(2) its code.",
+   "page": "51-53"
+  },
+  {
+   "name": "Expectancy and STM reset by mismatch",
+   "what_it_does": "A top-down expectancy is matched against input; mismatch triggers an arousal pulse that resets STM. Named in words, with the match and reset equations not printed.",
+   "page": "56-60"
+  },
+  {
+   "name": "Gated dipole with habituating transmitter",
+   "what_it_does": "On and off transmitter gates habituate, so an offset input gives an antagonistic rebound; the transmitter equations are in the appendix.",
+   "page": "61-62, 97-98"
+  },
+  {
+   "name": "LTM invariance principle",
+   "what_it_does": "An LTM invariance fixes the STM order pattern of each new item, giving primacy for short sublists and a bow for long lists, with the transient memory span and bowed STM patterns following.",
+   "page": "72-77"
+  },
+  {
+   "name": "Self-similar masking field",
+   "what_it_does": "A field grown from random Poisson pathways, with subfields of increasing parameters, masks shorter sublists so that lists are parsed into chunks; gives word-length and word-superiority effects.",
+   "page": "80-90"
+  },
+  {
+   "name": "Sound-to-motor map for imitation",
+   "what_it_does": "A learned chain from the sound field to the motor field lets a novel sound be synthesized from familiar motor commands.",
+   "page": "69-71"
+  },
+  {
+   "name": "Rhythm generators from four arousal sources",
+   "what_it_does": "Four rhythm types arise from a gated dipole with arousal feedback, an on-center off-surround generator with a Hopf bifurcation, a rehearsal wave, and an arousal-to-intensity imitative generator; the last is built in a cited work not in this text.",
+   "page": "93-96"
+  }
+ ],
+ "equations": {
+  "numbered_count": 55,
+  "state_variables": [
+   "x_i (STM trace)",
+   "z_ij (LTM trace)",
+   "theta_i (pattern weights)",
+   "Z (transmitter state, appendix A10 to A12)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 5,
+  "not_printed": [
+   "A",
+   "A_i",
+   "B",
+   "C",
+   "D",
+   "E",
+   "b_ki",
+   "c_ki",
+   "c_ik",
+   "Gamma",
+   "tau",
+   "sigma",
+   "epsilon",
+   "lambda",
+   "p",
+   "xi",
+   "U",
+   "V",
+   "a",
+   "b",
+   "n",
+   "F",
+   "G",
+   "H",
+   "J",
+   "K",
+   "L",
+   "M (only the inequality M >= mu_1 is printed)",
+   "N",
+   "P (appendix)",
+   "Q",
+   "R",
+   "h",
+   "F_i",
+   "x^(1)",
+   "mu_i",
+   "lambda_i",
+   "masking coefficients D_|J|, F, G, H, C and p_ji"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Serial learning: primacy, recency, and a bowed, skewed cumulative error curve",
+   "source_cited": "Osgood 1953; Grossberg and Pepe 1970, 1971"
+  },
+  {
+   "finding": "Immediate memory span (about 7) and transient memory span (about 4)",
+   "source_cited": "Miller 1956"
+  },
+  {
+   "finding": "Intensity-time tradeoff (Bloch's law) in STM",
+   "source_cited": "Repp 1979"
+  },
+  {
+   "finding": "Word-length effect and word superiority",
+   "source_cited": "Samuel et al. 1982, 1983; Johnston and McClelland 1974; Matthei 1983"
+  },
+  {
+   "finding": "Categorical perception and boundary shifts; anchoring and selective adaptation in vowel series",
+   "source_cited": "Hary and Massaro 1982; Pastore 1981; Studdert-Kennedy 1980; Sawusch and Nusbaum 1979; Sawusch et al. 1980"
+  },
+  {
+   "finding": "Trading relation between fricative noise and silence duration (gray chips or great ships)",
+   "source_cited": "Repp et al. 1978"
+  },
+  {
+   "finding": "Priming direction depends on prime validity; longer reaction times after an unrelated prime",
+   "source_cited": "Myers and Lorch 1980; Fisher and Craik 1980"
+  },
+  {
+   "finding": "Rate and backward effects on recall order; STM bow at uniform fast rate",
+   "source_cited": "Miller and Liberman 1979; Schwab et al. 1981; Grossberg 1978a; Reeves and Sperling 1986"
+  },
+  {
+   "finding": "Medial temporal amnesia and flat affect from lesions",
+   "source_cited": "Butters and Squire 1983"
+  },
+  {
+   "finding": "Rhythm reaction times in rapid speech and typewriting",
+   "source_cited": "Sternberg et al. 1978, 1980"
+  },
+  {
+   "finding": "Motor synergies with fixed relative contraction rates run at different rates",
+   "source_cited": "Kelso, Southard and Goodman 1979; Soechting and Laquaniti 1981"
+  },
+  {
+   "finding": "Goal paradox in maze learning",
+   "source_cited": "Grossberg 1978e"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "No general numeric value is printed for any named constant; only P_ij = 1, phi_0 = 1, M >= mu_1, and TMS about 4 and IMS about 7 as a typical choice are given.",
+   "No numerical method, integrator or step size is printed on any page.",
+   "No closed form for h (Equations 8 and 41).",
+   "No match test, reset signal or orienting-subsystem gain equation; matching and reset are described in words only.",
+   "Functional forms of the masking-field coefficients and connection weights p_ji are not printed (Equation 59).",
+   "Signal functions must be chosen: the four closed forms in Figure 6.13 have unvalued constants a, b, n, and Equation 10 requires an S-shaped f with f(0) = 0.",
+   "Rhythm generators and the sound-to-motor map are described in words, with no equation beyond the Equation 44 chain.",
+   "Appendix transmitter constants F, G, H, K, L, M, N, P, Q and R are unvalued."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Match and reset equations, and the orienting-subsystem gain, from Carpenter and Grossberg 1986a, b",
+   "Masking-field parameters and simulation protocol from Cohen and Grossberg 1986a, b",
+   "Imitative-rhythm rhythm-generator construction from Grossberg 1985",
+   "Detail of the theory of human memory from Grossberg 1978e",
+   "Mismatch mechanism from Grossberg 1980c, Appendix C",
+   "Choice of signal functions and random pathway construction, which the text does not settle"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1964",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1967, 1968a, 1969b, 1972c, 1974",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1969g; Grossberg 1970a, b",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Pepe 1970, 1971",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1973",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a, b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978e",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Cohen and Grossberg 1986a, b",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Estes 1972",
+   "relation": "compares"
+  },
+  {
+   "work": "Raaijmakers and Shiffrin 1981",
+   "relation": "compares"
+  },
+  {
+   "work": "Anderson, Silverstein, Ritz and Jones 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "McClelland and Rumelhart 1981; Rumelhart and McClelland 1982",
+   "relation": "compares"
+  },
+  {
+   "work": "Sutton and Barto 1981",
+   "relation": "corrects"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1978e (theory of human memory; growth and masking detail)",
+  "Grossberg 1985 (imitative rhythm generator)",
+  "Carpenter and Grossberg 1986a, b (match and reset)",
+  "Cohen and Grossberg 1986a, b (masking-field growth rules and parameters)",
+  "Grossberg 1980c, Appendix C (mismatch mechanism)"
+ ],
+ "key_claims": [
+  {
+   "claim": "A small set of principles (adaptive resonance, avalanche with context modulation, LTM invariance, self-similar masking field) explains serial learning, chunking and rhythm without a homunculus or serial buffer.",
+   "page": 97
+  },
+  {
+   "claim": "The Estes chain of learned inhibitory connections is unstable under real-time learning.",
+   "page": "3-4"
+  },
+  {
+   "claim": "The outstar learns a spatial pattern monotonically despite oscillating inputs, so its learned pattern is separated from the fluctuating input energy.",
+   "page": 20
+  },
+  {
+   "claim": "The LTM invariance principle gives the STM pattern its order without recoding LTM, producing primacy for short sublists and an STM bow for long lists.",
+   "page": "74-76"
+  },
+  {
+   "claim": "The masking field parses a list into the sublist grouping that best survives mutual masking, giving the word-length and word-superiority effects.",
+   "page": "80-90"
+  },
+  {
+   "claim": "Four rhythm types are sorted by their arousal sources.",
+   "page": "93-96"
+  }
+ ],
+ "limits_stated": [
+  "The summary of temporal coding is incomplete, and motor-command chunking is not yet built (Section XLVI).",
+  "Motor-command chunking needs analogous machinery that the chapter does not give (Section XLVI).",
+  "The rhythm generators are described in words only, and the imitative-rhythm construction is deferred to Grossberg 1985 (Section XLVII).",
+  "The masking-field connection rules are given as predictions about development (Section XLII).",
+  "The simulations of Cohen and Grossberg 1986a, b are said to demonstrate the masking-field properties, but are not reported in this text (Section XLIII).",
+  "The mismatch and match notions are only named in Section XXV, with the mechanism deferred to Grossberg 1980c and Carpenter and Grossberg 1986a, b (p. 58).",
+  "The gated dipole's transmitter equations are not in the main text; the appendix gives them (p. 61; A8 to A12).",
+  "The quantitative sharpness of the map is deferred to Grossberg 1978e (Section XXX).",
+  "The silence and speaking-rate effects need to be studied further in numerical simulations (Section XLV).",
+  "Several other predictions in Grossberg 1978e are not yet tested (Section XXXVIII)."
+ ],
+ "open_points": [
+  "Equation 18 and Equation 20 are one weight; p. 21 prints it without an exponent and p. 26 with exponent -1. The chapter does not say which it uses.",
+  "Equation numbers 15, 16, 35 and 43 are not printed on any of pp. 1 to 99.",
+  "The learned map on p. 69 is untagged; the text on p. 70 calls it Equation 44.",
+  "Whether Figure 6.13 is simulated or analytic is not stated.",
+  "Whether the cited Cohen and Grossberg masking-field simulations reproduce this chapter's figures is not checked; they are not reported here.",
+  "The match and reset, the function h, the orienting-subsystem gain, the masking coefficients and all general constant values are not printed.",
+  "The appendix tag (A6) has a scan ghost over its left edge at 170 dpi; its superscripts are read as printed.",
+  "The book's year and publisher are not on p. 1. The year 1987 is the catalog value and is not confirmed by the text.",
+  "Section XLV cites Equations 54 and 56 for symbols (T_j, gain A_j, Phi_k) that are not defined on pp. 91 to 92."
+ ],
+ "lamina": {
+  "kernel": "Shunting on-center off-surround competition with quenching threshold (Equations 29 to 34), and the signal functions f and g of Equations 9, 10 and Figure 6.13.",
+  "pathway": "STM and LTM equations (6, 7), inhibitory signal (13), threshold and sigmoid performance signals (9, 10), outstar and instar laws (14 to 20, 36 to 41), gated dipole transmitter (A8 to A12).",
+  "layer": "none: the chapter assigns no cortical layers; the F(3) and F(4) fields are not layer assignments.",
+  "cartword": "none: no cARTWORD-specific material.",
+  "listparse": "Masking-field list parsing by sequence masking, self-similar growth and Poisson pathway contacts (Equations 57 to 59; Section XXXVIII to XLIV).",
+  "kg14": "The self-similar masking field F(4) is the nearest analogue to the KG14 chunk field; the chapter gives no parameters or protocol for it.",
+  "laminart": "none.",
+  "lightness": "none.",
+  "fillingin": "none.",
+  "match": "ART expectancy match and STM reset are described in words only (Sections XXIV to XXVI); no match or reset equation is printed.",
+  "learning": "Outstar factorization, instar chunking, LTM invariance (Equations 46, 47) and the gated LTM laws (Equations 37, 40)."
+ },
+ "note_quality": {
+  "verification_verdict": "The note has no single verdict line. It records Audit A (36 pages re-viewed, 10 changes), Audit B (3 corrections, 0 equation doubts), an equation reconciliation (1 row changed), a Codex reconciliation (11 rows corrected) and a merge repair check (0 material errors).",
+  "sections_flagged_uncertain": [
+   "Uncertain: Equation 18 and 20 exponent",
+   "Uncertain: Equations 15, 16, 35, 43 absent",
+   "Uncertain: learned map on p. 69 labelled Equation 44",
+   "Uncertain: Figure 6.13 simulated or analytic",
+   "Uncertain: masking-field simulations not reported",
+   "Uncertain: symbols h, match and reset, masking coefficients, constant values",
+   "Uncertain: appendix A6 superscripts",
+   "Uncertain: book year and publisher",
+   "Uncertain: Section XLV symbols from Equations 54 and 56",
+   "Absence claims rest on pages 1 to 99; audit A re-viewed 36 of them"
+  ]
+ },
+ "verdict_note": "The chapter prints its own embedding-field equations (6, 7, 9, 10, 22 to 23, 29 to 33, 47 to 56, A1 to A12), so kind stays model; but it reports no simulations of its own, and no general constant value or numerical method is printed on any page (Parameters section; p. 45 leaves a, b, n unvalued, p. 88 leaves the masking coefficients unprinted), so verdict stays partly."
+}

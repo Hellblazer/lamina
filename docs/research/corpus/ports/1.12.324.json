@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.324",
+  "headline": "The continuity-illusion simulations (tone-silence-tone, tone-noise-tone and ramp), Figures 15 to 21, show a tone resuming through noise but not across silence.",
+  "headline_page": "16-17",
+  "one_line": "ARTSTREAM is a qualitative neural model of auditory stream segregation; its continuity simulations keep a tone through noise but not silence.",
+  "equations_complete": true,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 2,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 8,
+  "items": [
+    {
+      "item": "phi, the phase factor in the gammatone impulse response, eq (2)",
+      "class": "constant",
+      "page": "12",
+      "status": "named_source_not_held",
+      "source": "1.12.413 (Cohen, Grossberg, Wyse 1995) and de Boer and de Jongh (1978), both named for the gammatone; de Boer and de Jongh is not in titles.tsv",
+      "where": "1.12.413 shows no phase term: its gammatone eq (1) is a frequency response only (p. 2)"
+    },
+    {
+      "item": "sigma_F, the width in the definition of E_fg, eq (12); the right-hand side uses sigma_E = 4",
+      "class": "constant",
+      "page": "13",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "Delay Delta f in the pre-emphasis y(t) = x(t) - A x(t - Delta f), eq (1); the text gives only Delta t = 0.125 ms, as the sampling interval",
+      "class": "constant",
+      "page": "12",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "Pitch index range (number of pitch units) used in eqs (8), (19) and (21)",
+      "class": "constant",
+      "page": "13-14",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "Stimulus levels, given only as 'appropriate signal levels'",
+      "class": "input",
+      "page": "16",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "Continuity stimuli: frequencies, durations, noise-band timing and the ramp shape (Figure 11 panels a to i); the figures give only approximate time axes",
+      "class": "input",
+      "page": "14-17",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "H_pq neighbourhood: eq (21) gives 1 when |p - q| > sigma_H, while the text says 1 within a neighbourhood; the paper does not settle which",
+      "class": "function-or-kernel",
+      "page": "14",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none"
+    },
+    {
+      "item": "Integration method and step for the differential equations (7), (17) and (18); Delta t = 0.125 ms is printed only as the input sampling interval",
+      "class": "numerical-procedure",
+      "page": "12, 14",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none; 1.12.413 uses an algebraic equilibrium and states no integrator (p. 3), so it does not supply one"
+    },
+    {
+      "item": "Run length and stopping rule for each simulation",
+      "class": "numerical-procedure",
+      "page": "15-17",
+      "status": "no_source",
+      "source": "none named",
+      "where": "none; only the figure time axes show the run"
+    }
+  ]
+}

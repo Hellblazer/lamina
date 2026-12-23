@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.12.261",
+  "headline": "Section 4 DC motor load-inertia detection: dFasArt separates the two operating states from ten power-spectrum energies of the closed-loop error, clean and with N(0, 0.1) noise (Figs. 9 to 15)",
+  "headline_page": "6 to 7",
+  "equations_complete": false,
+  "state_variables": 7,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 10,
+  "quantitative_target": true,
+  "one_line": "dFasArt, a dynamic fuzzy ART variant, separates two operating states of a simulated DC motor from spectral energies across a load-inertia step.",
+  "items": [
+    {
+      "item": "epsilon, the small constant in the sigma and RESET normalisations (Eqs. 9 and 10)",
+      "class": "constant",
+      "page": "2 to 3",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 3 gives only epsilon > 0; no value printed on any page"
+    },
+    {
+      "item": "sigma*, the scale in sigma = sigma* |2c_j| + epsilon (Eq. 9)",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": "Section 4 gives sigma = 5e-4 directly; no sigma* value and no statement of how sigma relates to Eq. 9"
+    },
+    {
+      "item": "B_W, the gain on the weight W in the dynamic weight law (Eq. 13)",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": "not printed for Section 4 on any page; Section 3.3 gives A_W = B_W = A_V = B_V = 0.9 for a different experiment (p. 4), and the paper names no source for Section 4"
+    },
+    {
+      "item": "B_V, the gain on the weight V in the dynamic weight law (Eq. 13)",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": "not printed for Section 4 on any page; Section 3.3 value 0.9 (p. 4) is for a different experiment"
+    },
+    {
+      "item": "Which decay constant the symbol A (value 0.01 for the weight learning in Section 4) denotes, A_W or A_V",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 7 gives 'A = 0.01 and beta = 0.01' with the symbol unsubscripted; the paper does not say which of A_W and A_V it is"
+    },
+    {
+      "item": "Membership function eta_ji of the input (Eqs. 1 and 11)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "named_source_not_held",
+      "source": "named, not held: Cano, Dimitriadis, Araujo and Coronado (1996), FasArt; the paper says its activity equation derives from FasArt's (Section 3)",
+      "where": "Fig. 1 (p. 2) gives a unit-height triangle peaked at c_ji and zero at w_ji - sigma and v_ji + sigma; no closed formula is printed"
+    },
+    {
+      "item": "Network rule when every unit is reset by the vigilance test (no unit passes Eq. 4)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 2 says a reset unit is inhibited and a new winner elected; the paper does not say what happens when all units are reset"
+    },
+    {
+      "item": "Scaling of the ten spectral energies before they enter dFasArt as the input vector",
+      "class": "input",
+      "page": "6 to 7",
+      "status": "named_source_not_held",
+      "source": "named, not held: Bendat and Piersol (2000), cited for the power spectrum method; the note does not attribute the scaling to it",
+      "where": "p. 7 gives the 1 s window, 1000 Hz sampling, ten frequencies in [0, f_c]; the scaling is not written out"
+    },
+    {
+      "item": "Whether the Gaussian noise N(0, 0.1) on the error has variance 0.1 or standard deviation 0.1",
+      "class": "input",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": "Section 4 states N(0, 0.1) without saying which parameter 0.1 is"
+    },
+    {
+      "item": "Initial values of the unit activity T_j and the RESET level R_J",
+      "class": "initial-condition",
+      "page": "3",
+      "status": "no_source",
+      "source": "",
+      "where": "no initial value of T_j or R_J is printed on any page; Fig. 3(c) and Fig. 5(c) starting values are read from the figures only"
+    },
+    {
+      "item": "Integration method and step size for the differential equations (Eqs. 11 to 13)",
+      "class": "numerical-procedure",
+      "page": "3",
+      "status": "no_source",
+      "source": "",
+      "where": "not printed on any page; p. 3 says Eq. 12 may be taken as algebraic when RESET is much faster, with no ratio given"
+    },
+    {
+      "item": "Run length and stopping rule of the motor simulation",
+      "class": "numerical-procedure",
+      "page": "6 to 7",
+      "status": "no_source",
+      "source": "",
+      "where": "the inertia step is at t = 100 (p. 6) and Fig. 11 follows the energies over time, but the note records no total run length or stopping rule"
+    }
+  ]
+}

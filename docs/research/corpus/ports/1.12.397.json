@@ -1,0 +1,30 @@
+{
+  "tumbler": "1.12.397",
+  "headline": "The headline run is the developmental self-organisation of V1 layer 2/3A (Figure 8d, PDF 25; text PDF 23-27), in which zero-initialised horizontal weights become colinear and angle-tuned cells over about 6000 presentations of six hand-made inputs; the paper gives no quantitative measure for it.",
+  "headline_page": "PDF 25, Figure 8 (text PDF 23-27)",
+  "equations_complete": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 5,
+  "missing_total": 10,
+  "named_source_not_held": 3,
+  "no_source": 7,
+  "resolved_by_held": 0,
+  "one_line": "3D LAMINART model of V1 and V2 circuits; the developmental run shows horizontal connections self-organising into colinear and angle cells in 6000 presentations.",
+  "quantitative_target": false,
+  "state_variables": 6,
+  "items": [
+    {"item": "Six hand-made input stimuli: no absolute magnitudes or numerical input arrays (line length in Figure 8c is relative only)", "class": "input", "page": 25, "status": "no_source", "source": "", "where": ""},
+    {"item": "N, the number of cells in the long-range sum of Eq 4 (defined as the total number of cells, no value)", "class": "constant", "page": 58, "status": "no_source", "source": "", "where": ""},
+    {"item": "Intended sign(x) for x < 0 and exponent form of the colinear kernel (Eqs 18 and 19); sigma_q or sigma_p in the y term is unsettled", "class": "function-or-kernel", "page": 66, "status": "no_source", "source": "", "where": ""},
+    {"item": "Right-side sector bounds as printed (7pi/4 < theta < pi/4) read as wrapping across the axis; no wrap operator is printed (Eq 10)", "class": "function-or-kernel", "page": 61, "status": "no_source", "source": "", "where": ""},
+    {"item": "Intended form of the (1 - n) term on the N^P inhibition of V1 angle cells (Eq 25); other cell equations carry 1 plus the cell variable", "class": "function-or-kernel", "page": 68, "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration step: adaptive Runge-Kutta 4,5 with no fixed step size, and the step of the Euler learning laws", "class": "numerical-procedure", "page": 57, "status": "named_source_not_held", "source": "Matlab adaptive RK4,5 (named PDF 57); not in the collection", "where": "1.12.304 (Grossberg and Williamson 2001, held) also states its RK4 step is not stated"},
+    {"item": "Adaptive integrator error tolerances and initial step", "class": "numerical-procedure", "page": 57, "status": "named_source_not_held", "source": "Matlab adaptive RK4,5 (named PDF 57); not in the collection", "where": ""},
+    {"item": "Grid size and number of simulated positions (Figure 8a shows five positions as a schematic only)", "class": "numerical-procedure", "page": 25, "status": "no_source", "source": "", "where": ""},
+    {"item": "Random draw of one input per iteration, with its generator and seed", "class": "numerical-procedure", "page": 26, "status": "no_source", "source": "", "where": ""},
+    {"item": "Stopping rule and steps per presentation; the run is given only as about 6000 presentations to convergence", "class": "numerical-procedure", "page": 27, "status": "named_source_not_held", "source": "Grossberg and Williamson (2001), 1.12.304, named for development of horizontal connections (Relations, PDF 7-17)", "where": "1.12.304 PDF 22 gives a 0.002 equilibrium rule for its own training, a different protocol from this run"}
+  ]
+}

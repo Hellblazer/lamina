@@ -1,0 +1,93 @@
+{
+  "tumbler": "1.12.513",
+  "title": "Layer and rhythm specificity for predictive routing",
+  "authors": ["Bastos, A. M.", "Lundqvist, M.", "Waite, A. S.", "Kopell, N.", "Miller, E. K."],
+  "year": 2020,
+  "venue": "bioRxiv",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper's central argument is a proposed Predictive Routing mechanism that prints no model equations (Figure 8 caption, page 13; the only formula is the inline spectral identity on page 20), so the rubric's theory-no-equations applies over experimental-data, and the port verdict stays not-a-model because no model equations are printed.",
+  "family": ["neuroscience-data", "spiking-and-oscillation"],
+  "tags": ["predictive-routing", "alpha-beta", "gamma", "superficial-deep-layers", "violation-trials", "granger-causality", "coherence", "stimulus-specific-adaptation", "theta", "area-7a-high-beta", "macaque", "delayed-match-to-sample"],
+  "summary": "Recordings from two macaques (71 sessions, five areas: V4, LIP, 7A, FEF, PFC) during a delayed match-to-sample task with predictable and unpredictable sample blocks. Unpredictable samples evoked more spiking and superficial-layer gamma, and predictable samples evoked more alpha/beta power and coherence, especially in feedback connections and in deep-layer PFC before the sample. The authors argue for a rhythm-based account, Predictive Routing, in which deep-layer alpha/beta inhibits superficial gamma and spiking in the pathway carrying the predicted stimulus. The paper builds no circuit model and reports no simulations; its circuit is a schematic (Figure 8D).",
+  "named_models": ["Predictive Routing", "Spratling 2008 predictive coding model (Model A)", "Rao and Ballard 1999 predictive coding model (Model B)", "Friston et al. 2010 and Bastos et al. 2012 model (Model C)"],
+  "mechanisms": [
+    {"name": "Predictive Routing", "what_it_does": "Alpha/beta gating of gamma and spiking in the sensory column whose preferred stimulus is predicted; without a prediction, the column responds with more gamma and spiking and sends a feedforward output the authors call a prediction error.", "page": 13},
+    {"name": "Deep-layer alpha/beta inhibition of superficial gamma", "what_it_does": "Feedback alpha/beta from higher areas, recorded in deep layers, inhibits gamma and spiking in superficial layers of the matching sensory pathway. The sign is given only functionally, as inhibition.", "page": 13},
+    {"name": "Violation trials", "what_it_does": "The first 10 trials of an unpredictable block following a predictable block, treated as a special case of unpredictability.", "page": 7},
+    {"name": "Theta as a carrier of feedforward interactions", "what_it_does": "Theta is cited as the carrier of feedforward interactions; theta effects were found in V4 and FEF.", "page": 15},
+    {"name": "Stimulus-specific adaptation", "what_it_does": "Cited as a possible partial explanation of the spiking effect; the authors say it does not explain its laminar specificity.", "page": 15},
+    {"name": "Layer assignment by depth", "what_it_does": "Superficial is the top 1.2 mm of cortex and deep is 1.2 to 2.4 mm, by depth from the pial surface rather than current source density.", "page": 19},
+    {"name": "Bipolar derivation", "what_it_does": "Contacts 400 um apart, giving next-nearest neighbours for 200 um probes and next-next-nearest for 100 um probes.", "page": 20},
+    {"name": "Granger causality (spectral, non-parametric)", "what_it_does": "Feedforward and feedback directed influence between areas, computed over 1 to 100 Hz from the spectral identity H(omega) Sigma H(omega)* = S(omega).", "page": 20}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["every model rate, gain, connection weight and time constant (the paper contains no model)", "coupling coefficient and temporal kernel for the alpha/beta to gamma inhibition", "numerical integration method and step size"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Unpredictable samples evoke more spiking and superficial-layer gamma (and theta in V4 and FEF) than predictable samples.", "source_cited": "the authors' own recordings (Figures 2 and 3, pages 4 to 6)"},
+    {"finding": "Predictable samples evoke more alpha/beta power and coherence, especially in feedback connections and in deep-layer PFC before the sample.", "source_cited": "the authors' own recordings (Figures 3, 5, 6 and 7, pages 6, 9, 10 and 11)"},
+    {"finding": "The gamma and spiking effects are strongest for the sensory site's preferred stimulus and appear only in superficial layers.", "source_cited": "the authors' own recordings (Figure 4, pages 7 and 8; page 16)"},
+    {"finding": "Area 7A alone shows a high-beta increase to unpredicted samples and to violation trials.", "source_cited": "the authors' own recordings (page 7)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["The paper gives no circuit equations; its only printed formula is the inline spectral identity on page 20.", "No unit model, connection weights, time constants or signed coupling coefficient for the alpha/beta to gamma inhibition.", "No simulation of the circuit; Figure 8D is a schematic.", "The analysis pipeline has unresolved points: the MUA resampling rate (page 19) and the coherence network size (pages 8 and 9)."],
+    "what_a_port_needs_from_elsewhere": ["Numerical values for the alpha/beta to gamma inhibition, unit dynamics and connection strengths, from a model paper that implements Predictive Routing or its predecessors."]
+  },
+  "builds_on": [
+    {"work": "Arnal and Giraud 2012", "relation": "extends"},
+    {"work": "Bastos et al. 2012", "relation": "extends"},
+    {"work": "Bastos et al. 2018", "relation": "extends"},
+    {"work": "Spratling et al. 2008", "relation": "compares"},
+    {"work": "Rao and Ballard 1999", "relation": "compares"},
+    {"work": "Friston et al. 2010", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Predictive coding may be implemented by rhythmic interactions in which lower-frequency deep-layer rhythms signal predictions and inhibit superficial-layer gamma and spiking in the sensory pathways that match those predictions.", "page": 16},
+    {"claim": "Predictability effects should be stimulus- and pathway-specific: greater for the preferred sample and weak or absent for the non-preferred one.", "page": 8},
+    {"claim": "The gamma and spiking selectivity appears only in superficial layers.", "page": 16},
+    {"claim": "Predictive information about the forthcoming sample is present in all areas, with PFC carrying the most, which supports models in which predictions are generated mainly by higher areas.", "page": 15}
+  ],
+  "limits_stated": [
+    "The layer assignment uses depth from the pial surface, which the authors call the most robust metric with minimal assumptions, rather than CSD (page 19).",
+    "Granger causality is interpreted with the bipolar and common-reference caveats the authors cite (page 20).",
+    "The effect size of the behavioural predictability effect is small (page 4).",
+    "The mechanism of the gamma and spiking effects is left to future work; the next step is to compare inter-areal synchronisation with the neuronal code in each area (page 16).",
+    "Alpha and beta are lumped together because both are negatively correlated with spiking (page 14).",
+    "Area 7A's beta behaviour is described as unique, and parietal beta models are cited as a possible account (page 14)."
+  ],
+  "open_points": [
+    "Session count: the Figure 1B caption says 65 sessions; the Results, the Figure 1D label and page 19 say 71; the Methods (page 18) call 65 the three-object subset. The paper does not say the Figure 1B sessions are that subset.",
+    "Task name: called a delayed match to sample task in the Results (page 3) and a visual search task with a search array in the Methods (page 17); the paper uses both names for one design.",
+    "High-beta range differs: 20 to 27 Hz (page 5), 22 to 28 Hz (page 7) and 22 to 28 Hz in the abstract (page 1).",
+    "Gamma is given as 40 to 100 Hz in the Introduction and 40 to 90 Hz in the Results. The Results say gamma was higher to unpredictable samples in all areas (page 5), but the Discussion says area 7A was an exception (page 15).",
+    "Coherence network size: the Results (page 8) give 15 possible connections; the Figure 5 caption gives N = 25 area pairs including within-area connections.",
+    "Layer mapping: the Results (page 4) call the groups layers 2/3 and 5/6; the Methods (page 19) give a 1.2 mm cut that maps roughly onto layers 1 to 4 and 5 to 6. The paper does not resolve this.",
+    "MUA resampling is printed as \"1,000 kHz\" (page 19); read as 1 kHz, which is an inference.",
+    "Supplemental Figures 1 to 6 are cited but not in the extracted text, so pre-sample power, MUA-gamma correlations and the full Granger modulation per area pair cannot be checked from the text.",
+    "The 7A beta sign is called functionally excitatory in the Discussion (page 14), and the text does not say how that sign was tested."
+  ],
+  "lamina": [
+    {"area": "layer", "how": "The superficial and deep split (layers 2/3 and 5/6 in the Results; a 1.2 mm depth cut in the Methods) is the paper's laminar observable, with the layer-mapping question unresolved."},
+    {"area": "pathway", "how": "Alpha/beta gating of gamma and spiking in feedforward and feedback pathways is an empirical target for pathway terms; the paper gives no term, sign-signed coefficient or kernel."},
+    {"area": "kernel", "how": "none"},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "fillingin", "how": "none"},
+    {"area": "match", "how": "none"},
+    {"area": "learning", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict word is recorded. Audit A, Audit B, the equation reconciliation and the Codex reconciliation each corrected the note, and the page views were checked against the page images.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters (the MUA 1,000 kHz value is an inference)", "Port assessment (pipeline points unresolved)"]
+  }
+}

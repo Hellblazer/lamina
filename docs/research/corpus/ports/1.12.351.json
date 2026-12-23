@@ -1,0 +1,244 @@
+{
+ "tumbler": "1.12.351",
+ "headline": "ARTSCAN simulation of cued intra-object versus inter-object reaction-time shifts against Brown and Denny (2007), with the 369 and 376 ms data (Fig. 20).",
+ "headline_page": "15",
+ "equations_complete": false,
+ "missing_total": 28,
+ "missing_constants": 14,
+ "missing_functions_or_kernels": 3,
+ "missing_initial_conditions": 2,
+ "missing_inputs": 3,
+ "missing_numerical_procedure": 2,
+ "state_variables": 6,
+ "resolved_by_held": 8,
+ "named_source_not_held": 18,
+ "no_source": 2,
+ "quantitative_target": true,
+ "one_line": "Review of ART attention and resonance models; its headline ARTSCAN simulation addresses Brown and Denny's cued-shift reaction-time ordering.",
+ "items": [
+  {
+   "item": "Eq. 1 coefficient A_i (decay)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value under this symbol in the review. 1.12.392 p. 42 eq (3) leaves the generic leak (gamma_leak) unvalued; its specialised cells use other symbols."
+  },
+  {
+   "item": "Eq. 1 coefficient B_i (excitatory gain bound)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value in the review or in 1.12.392; the generic excitatory reversal (E_excit) is unvalued on 1.12.392 p. 42."
+  },
+  {
+   "item": "Eq. 1 coefficient C_i (inhibitory gain bound, prose only)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "Appears only in the review's prose (p. 6). 1.12.392 p. 42 gives C_X = -E_inhib, unvalued."
+  },
+  {
+   "item": "Eq. 1 coefficient D_ji (connection weight)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value under this symbol in the review or in 1.12.392."
+  },
+  {
+   "item": "Eq. 1 coefficient E_i (inhibitory gain)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value in the review; 1.12.392 p. 42 leaves E_inhib unvalued."
+  },
+  {
+   "item": "Eq. 1 coefficient F_i (inhibitory offset)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value in the review or in 1.12.392 under this symbol."
+  },
+  {
+   "item": "Eq. 1 coefficient G_ji (off-surround connection weight)",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "No value in the review or in 1.12.392 under this symbol."
+  },
+  {
+   "item": "MTM transmitter release-rate constant H",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "Named source not held. 1.12.392 prints gate rates in the same role (K_A = 7e-9, K_E = 1e-8, 70 on pp. 49 and 51), but not under H, and the note does not say which gate is the review's H."
+  },
+  {
+   "item": "MTM constant K",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "Named source not held. 1.12.392 eqs (32), (34), (42) carry the constant 2 in each gate's (2 - y) term, but under no symbol K."
+  },
+  {
+   "item": "MTM release constant L",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "Named source not held. 1.12.392 p. 49 eq (32) depletion 3e6 (eq (34) 1e7; eq (42) 5000) plays the L role for three gates; the note does not say which applies."
+  },
+  {
+   "item": "LTM learning rate M_k",
+   "class": "constant",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "Named source not held. 1.12.392 p. 53 eqs (46)-(48) give instar rates 50, 50 and 24 in the same role; no symbol M_k and no choice among them."
+  },
+  {
+   "item": "Vigilance rho (baseline)",
+   "class": "constant",
+   "page": "24",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 50 eq (38): rho_base = 0.85 for the object view layer. The review gives no value and describes its baseline only as the lowest level giving predictive success, so this is the ARTSCAN value, not the review's."
+  },
+  {
+   "item": "Match-tracking increment",
+   "class": "constant",
+   "page": "24-25",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 50 eq (38): epsilon = 0.0001 in the vigilance rule. The note flags the Psi term of this equation as unreconciled."
+  },
+  {
+   "item": "Reaction-time threshold (stopping criterion)",
+   "class": "constant",
+   "page": "15",
+   "status": "named_source_not_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 pp. 31 and 33 define the RT criterion as a threshold on summed activity and give no numerical value; its dashed line in Fig. 13 is unvalued."
+  },
+  {
+   "item": "Initial top-down adaptive weights",
+   "class": "initial-condition",
+   "page": "21",
+   "status": "named_source_not_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "The review says only that they must be large and uniform. 1.12.392 gives no initial weight value on the pages checked; its instar rules (eqs 46-48, p. 53) carry none."
+  },
+  {
+   "item": "Initial state of the network",
+   "class": "initial-condition",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "The review prints no initial state. 1.12.392 prints none for its equations on the pages checked."
+  },
+  {
+   "item": "Signal function f_j",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 48 eq (28): f(a) = 4 / (1 + exp(-50a + 8)). Matched by name only; the review gives no form."
+  },
+  {
+   "item": "Signal function g_j",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969, 1973 (not held)",
+   "where": "1.12.392 prints only f (eq 28) and h (eq 27) as signal forms; no separate g form."
+  },
+  {
+   "item": "Signal function h_i (sampled LTM signal)",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 48 eq (27): h(a) = [a - 0.2]+. Matched by name only; the review gives no form."
+  },
+  {
+   "item": "External excitatory input I_i",
+   "class": "input",
+   "page": "6",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 33 gives the stimulus; pp. 42-44 give the retina-to-V1 input path. The note prints no value under the symbol I_i."
+  },
+  {
+   "item": "External inhibitory input J_i",
+   "class": "input",
+   "page": "6",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "As for I_i: the stimulus and input path in 1.12.392 pp. 33 and 42-44; no value under the symbol J_i."
+  },
+  {
+   "item": "Stimulus for the reaction-time trials",
+   "class": "input",
+   "page": "15",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 p. 33: 95 by 95 pixel display, two 57 by 16 pixel bars at border luminance 0.5, 2-pixel cue, 16 by 3 pixel target, 0.25 s cue-to-target interval."
+  },
+  {
+   "item": "Integration method and step",
+   "class": "numerical-procedure",
+   "page": "n/a",
+   "status": "no_source",
+   "source": "none named",
+   "where": "The review prints no method or step. 1.12.392 p. 48 solves its eq (25) at equilibrium and gives no integration scheme."
+  },
+  {
+   "item": "Run length",
+   "class": "numerical-procedure",
+   "page": "n/a",
+   "status": "no_source",
+   "source": "none named",
+   "where": "The review gives no run length. 1.12.392 p. 33 gives only the 0.25 s cue-to-target interval."
+  },
+  {
+   "item": "Uppercase factors Y and Z in Eq. 1 and Eq. 2",
+   "class": "equation",
+   "page": "5-6",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "The review does not define them separately. 1.12.392 uses other symbols for the gate traces."
+  },
+  {
+   "item": "Subscript order of Y in Eq. 1 (Y_ij or Y_ji)",
+   "class": "equation",
+   "page": "5-6",
+   "status": "named_source_not_held",
+   "source": "Grossberg 1968, 1969 (not held)",
+   "where": "The review prints both orders (p. 5 and p. 6). Neither held note settles it; 1.12.392 has no equation in this form."
+  },
+  {
+   "item": "ARTSCAN model equations and connection kernels",
+   "class": "equation",
+   "page": "15",
+   "status": "resolved_by_held",
+   "source": "Fazl, Grossberg and Mingolla (ARTSCAN), 1.12.392",
+   "where": "1.12.392 pp. 42-53, eqs (1)-(48), and Fig. 7 p. 19: every term, kernel and constant of the assembly is printed. Unprinted in that note: C_m, E_excit, E_inhib, eta and beta."
+  },
+  {
+   "item": "ART Matching Rule as a numerical rule",
+   "class": "equation",
+   "page": "18",
+   "status": "named_source_not_held",
+   "source": "Bhatt, Carpenter and Grossberg (dARTEX), 1.12.359 (held)",
+   "where": "The review cites dARTEX eq A5. In 1.12.359 A.5 is the equilibrium of A.4 (p. 28). The match equation is A.13 (p. 29), a distributed ART match with a 0.5 averaging coefficient, so the cited pointer does not resolve to the rule."
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "tumbler": "1.12.279",
+ "title": "Adaptive Resonance Theory-based Topological Clustering with a Divisive Hierarchical Structure Capable of Continual Learning",
+ "authors": [
+  "Masuyama",
+  "Amako",
+  "Yamada",
+  "Nojima",
+  "Ishibuchi"
+ ],
+ "year": 2022,
+ "venue": "IEEE Access (header logo on every page; no issue number or DOI printed, DOI line is a placeholder)",
+ "kind": "model",
+ "verdict_note": "Kind stays model and verdict stays partly: Eqs. 1 to 21 and Algorithms 1 and 2 are printed (pp. 3 to 6), but Gamma for the first bandwidth estimate, before N = lambda/2 points have arrived, is not stated (pp. 4 and 6) and every reported simulation needs it.",
+ "family": [
+  "art-unsupervised",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "caea",
+  "hcaea",
+  "art-vigilance",
+  "correntropy-induced-metric",
+  "kernel-density-bandwidth",
+  "divisive-hierarchy",
+  "continual-learning",
+  "edge-age",
+  "hfTCA",
+  "gh-exin",
+  "ghng",
+  "clustering-benchmarks"
+ ],
+ "summary": "The paper proposes CAEA, an ART-style clustering method whose prototype nodes are linked by aged edges. Similarity is the correntropy-induced metric with a Gaussian kernel, each new node gets its own kernel bandwidth from recent data, and the vigilance threshold is the mean minimum pairwise CIM over the first lambda/2 nodes, so it is not set by hand. HCAEA stacks CAEA models into a divisive tree. On five synthetic and nine real benchmarks, classification accuracy is used as a proxy for clustering quality. In the stationary setting GH-EXIN ranks first and HCAEA is not significantly different from it. In the class-sequential (non-stationary) setting HCAEA is significantly better than CAEA and stays comparable to GH-EXIN.",
+ "named_models": [
+  "CAEA",
+  "HCAEA",
+  "ART",
+  "HFTCA",
+  "GHNG",
+  "GH-EXIN",
+  "FTCA",
+  "Fuzzy ART",
+  "Bayes ART",
+  "GNG",
+  "SOINN",
+  "GHSOM"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART vigilance test with three cases",
+   "what_it_does": "Compares the two winners' CIM against V_threshold: case I makes a new node, case II moves the winner, case III moves the winner and its neighbours and links the two winners.",
+   "page": 5
+  },
+  {
+   "name": "Correntropy-induced metric",
+   "what_it_does": "Similarity between input and prototype, CIM = [1 - C-hat]^(1/2), with C-hat the mean Gaussian kernel over attributes.",
+   "page": 3
+  },
+  {
+   "name": "Kernel density bandwidth",
+   "what_it_does": "Gives each new node a bandwidth vector from the most recent lambda/2 points; the representative sigma is the median of that vector.",
+   "page": 4
+  },
+  {
+   "name": "Data-driven vigilance threshold",
+   "what_it_does": "V_threshold is the mean over the first lambda/2 nodes of the minimum pairwise CIM (Eq. 7).",
+   "page": 4
+  },
+  {
+   "name": "Edge age and deletion",
+   "what_it_does": "Edges from the first winner age by one each input and are removed when older than a_max; an edge between the two winners is reset to age 0.",
+   "page": 5
+  },
+  {
+   "name": "Winner and neighbour update",
+   "what_it_does": "Winner moves toward the input with step 1/M; neighbours move with step 1/(10 M_j); counters rise by one.",
+   "page": 5
+  },
+  {
+   "name": "Noise node removal",
+   "what_it_does": "Every lambda inputs, nodes with no edges are removed.",
+   "page": 5
+  },
+  {
+   "name": "Divisive hierarchy with data inheritance",
+   "what_it_does": "Each node's accumulated points form the training set of a child CAEA, built when the parent has K of at least 2 nodes.",
+   "page": 5
+  }
+ ],
+ "equations": {
+  "numbered_count": 21,
+  "state_variables": [
+   "prototype y_k",
+   "bandwidth sigma_k (Sigma)",
+   "counter M_k",
+   "edge age a_(k,j)",
+   "V_threshold",
+   "first and second winner indices k1, k2"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": null,
+  "not_printed": [
+   "source of the CAEA and HCAEA a_max value of 10",
+   "HFTCA age_max",
+   "how Gamma is taken before lambda/2 points have arrived"
+  ],
+  "table_page": 8
+ },
+ "integration": {
+  "method": "discrete per-input update (Algorithm 1); no differential integration",
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Stationary classification",
+   "figure": "Table 5, Fig. 1, Tables 6 and 7",
+   "shows": "HCAEA ranks second on average (2.564) behind GH-EXIN (2.179), not significantly different from GH-EXIN; CAEA 2.914, HFTCA and GHNG 3.671; HFTCA N/A on TOX171.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Non-stationary classification",
+   "figure": "Table 8, Fig. 2, Tables 9 and 10",
+   "shows": "HCAEA significantly better than CAEA; GH-EXIN 2.107, HCAEA 2.343, CAEA 3.243, HFTCA 3.493, GHNG 3.814 average ranks.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Parameter sensitivity",
+   "figure": "Fig. 3",
+   "shows": "Box plot of NMI over the stationary grid search; CAEA and HCAEA choose lambda from a narrow range. Data, not a model simulation.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Computational complexity",
+   "figure": "Table 11",
+   "shows": "Analytic big-O: CAEA O(nd(lambda+K)); HCAEA adds a sum over layers. Not a simulation.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Page 5 says the next layer is not trained once a layer has K = 2 nodes, while Algorithm 2 (page 6) recurses when K >= 2; the paper does not say which governs.",
+   "Eq. 17 placement conflict: page 5 applies the edge-age increment in cases II and III, Algorithm 1 applies it to every input after initialization, including case I.",
+   "Algorithm 1 omits the existing-edge reset of Eq. 21 and the counter increment of Eq. 19; the page 5 prose supplies both.",
+   "How Gamma is taken for the first bandwidth estimate, before N = lambda/2 points have arrived, is not printed.",
+   "No CAEA or HCAEA source code is referenced; the page 6 footnote names GHNG, GH-EXIN and HFTCA only."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Printed equations and Algorithms 1 and 2 on pages 4 to 6, with the gaps above resolved from page 5 prose",
+   "The correntropy-induced metric (Liu, Pokharel and Principe 2007) and kernel density estimator (Henderson and Parmeter 2012) for the bandwidth rule",
+   "Benchmark datasets of Table 2 for any comparison"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Yamada et al. 2020 (HFTCA)",
+   "relation": "extends"
+  },
+  {
+   "work": "Masuyama et al. 2019 (FTCA)",
+   "relation": "extends"
+  },
+  {
+   "work": "Palomo and Lopez-Rubio 2016 (GHNG)",
+   "relation": "extends"
+  },
+  {
+   "work": "Liu, Pokharel and Principe 2007 (CIM)",
+   "relation": "uses"
+  },
+  {
+   "work": "Henderson and Parmeter 2012 (kernel density estimator)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cirrincione et al. 2020 (GH-EXIN)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter, Grossberg and Rosen 1991 (Fuzzy ART)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "CAEA estimates its vigilance threshold and bandwidths from the data, without hand-setting a similarity threshold.",
+   "page": 13
+  },
+  {
+   "claim": "HCAEA builds a hierarchy and its depth without hand-setting, and has clustering performance comparable to GH-EXIN, GHNG and HFTCA on the tested data.",
+   "page": 14
+  },
+  {
+   "claim": "HCAEA is more stable than CAEA across stationary and non-stationary data; CAEA's performance differs significantly between the two settings.",
+   "page": 14
+  },
+  {
+   "claim": "HCAEA has a small number of parameters, while GHNG and GH-EXIN are parameter-heavy.",
+   "page": 14
+  }
+ ],
+ "limits_stated": [
+  "CAEA and HCAEA classify worse on datasets with many classes (COIL20, Isolet, OptDigits), because the threshold and bandwidth are estimated from few points; the authors say a large lambda could help.",
+  "HCAEA over-generates nodes on Iris and Pathbased; the authors say a deletion mechanism could fix this.",
+  "The non-stationary setting covers catastrophic forgetting only; concept drift is left for future work."
+ ],
+ "open_points": [
+  "Whether the next layer is trained at K = 2 (page 5) or at K >= 2 (Algorithm 2, page 6) is not settled by the paper.",
+  "Whether edge aging runs in cases II and III only (page 5) or on every input after initialization (Algorithm 1, page 6) is not settled.",
+  "The content of the first bandwidth estimate, before lambda/2 points, is not printed.",
+  "No integration step size is printed; the method is discrete.",
+  "Whether the printed model reproduces its own tables was not tested by the note."
+ ],
+ "lamina": [
+  "kernel: the Gaussian-kernel CIM is a similarity measure; it does not use the shunting rate or signal functions.",
+  "pathway: winner and neighbour updates (Eqs. 18 and 20) and edge aging (Eq. 17) are update rules of a different form from the lamina terms; no habituative gate or learning law of the instar or outstar type appears.",
+  "layer: none; the paper has no laminar layers 6, 4 or 2/3.",
+  "cartword: none.",
+  "listparse: none.",
+  "kg14: none.",
+  "laminart: none.",
+  "lightness: none.",
+  "fillingin: none.",
+  "match: the ART vigilance test with three cases (Eqs. 12 to 16) and reset-by-threshold is the closest bearing on lamina's ART search and reset.",
+  "learning: winner, neighbour and counter updates (Eqs. 18 to 20) and edge reset (Eq. 21) are learning-like updates on prototypes, not lamina's learning laws."
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. It records Audit A (page images checked for pages 1 to 15, six absence claims overturned), Audit B (98 sentences checked, 11 corrected), an equation reconciliation (33 rows, 0 different) and two Codex reconciliation passes, with corrections applied in each.",
+  "sections_flagged_uncertain": [
+   "Uncertain: recursion at K = 2 vs K >= 2",
+   "Uncertain: Eq. 17 placement (cases II and III vs every input)",
+   "Uncertain: Gamma for the first bandwidth window",
+   "Port assessment: Eqs. 8, 17, 18, 20, 21 were cannot-tell in the first Codex pass and cleared on page check"
+  ]
+ }
+}

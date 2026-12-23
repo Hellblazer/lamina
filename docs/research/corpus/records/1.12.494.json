@@ -1,0 +1,125 @@
+{
+  "verdict_note": "Figure 10 is the most completely specified run (R = 1/9, input I = 0.8 at nodes 31 and 34 for 250 ms, equations 3 to 14 and the parameters printed on PDF pp. 20 to 23), but its SOA grid, x-axis range, run length and the peak-based Delta t procedure are not printed (Figure 10 on PDF p. 20 has no axis labels; Delta t is defined in words on PDF p. 23).",
+  "tumbler": "1.12.494",
+  "title": "Cortical synchronization and perceptual framing",
+  "authors": ["Stephen Grossberg", "Alexander Grunewald"],
+  "year": 1996,
+  "venue": "Technical Report CAS/CNS-TR-94-025, Boston, MA: Boston University",
+  "kind": "model",
+  "family": ["spiking-and-oscillation", "boundary-surface-vision", "timing"],
+  "tags": [
+    "perceptual-framing",
+    "fast-slow-oscillator",
+    "bipole-cell",
+    "synchronization",
+    "temporal-order-judgment",
+    "spatial-pooling",
+    "stochastic-resonance",
+    "orientation-competition",
+    "shunting-membrane",
+    "sigmoid-signal"
+  ],
+  "summary": "Grossberg and Grunewald model a one-dimensional ring of 64 fast-slow oscillators coupled through bipole cells. The network resynchronizes cell activities that come from one retinal object after different processing speeds desynchronized them, which the authors call perceptual framing. Simulations are set against temporal order judgment curves (Hirsch and Sherrick 1961) and Essock's (1990) spatial pooling of threshold contrast. The model also predicts that minimum detection time falls as stimulus length grows, improves in noise, and keeps synchronizing when neighbouring orientation cells compete.",
+  "named_models": [
+    "Ellias-Grossberg fast-slow oscillator",
+    "Grossberg-Somers (1991) bipole network",
+    "Boundary Contour System"
+  ],
+  "mechanisms": [
+    {"name": "fast-slow oscillator", "what_it_does": "Each position has a fast shunting excitatory node x_i, inhibited by a slow additive node y_i that linearly time-averages x_i.", "page": 20},
+    {"name": "bipole cell", "what_it_does": "Algebraic cell z_i with a tripartite field: left and right neighbour sums plus own-position input, thresholded by Gamma so at least two subfields must be active to fire.", "page": 21},
+    {"name": "neighbour coupling through bipole cells", "what_it_does": "Neighbouring positions interact only through L_i and R_i, the means of f_a over the w = 6 nearest positions on each side.", "page": 21},
+    {"name": "framing as resynchronization", "what_it_does": "Cells driven by the same object synchronize from random phases when bipole feedback is present; without it they stay spread.", "page": 22},
+    {"name": "cross-orientation competition", "what_it_does": "Slow node of each oscillator inhibits the fast nodes of the same and the competing orientation through D_1 and D_2.", "page": 23},
+    {"name": "noise-improved synchronization", "what_it_does": "A uniform random input between 0 and 0.2 improves synchronization, a stochastic-resonance-like effect.", "page": 23}
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["x_i", "y_i", "z_i", "x_hi", "y_hi", "x_vi", "y_vi"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": ["D_1", "D_2"],
+    "table_page": 21
+  },
+  "integration": {
+    "method": "fixed-step Runge-Kutta",
+    "step": "H = 0.1 ms, with 1 model time unit = 1 ms",
+    "stated_on_page": 21
+  },
+  "simulations": [
+    {"name": "synchronization of a 64-node ring from random phases", "figure": "Figure 11", "shows": "Activities synchronize with feedback (bottom panel) and stay spread without it (top panel).", "inputs_printed": true},
+    {"name": "temporal order judgment", "figure": "Figures 4 and 5", "shows": "Model psychometric curve against Hirsch and Sherrick (1961), and internal time difference against SOA with and without bipole coupling.", "inputs_printed": false},
+    {"name": "spatial pooling of threshold contrast", "figure": "Figure 6", "shows": "Normalized threshold contrast falls with normalized size and meets Essock (1990) near 1 at the largest size.", "inputs_printed": false},
+    {"name": "minimal stimulus length against presentation time", "figure": "Figure 7", "shows": "Prediction that minimum presentation time for detection falls as stimulus length grows.", "inputs_printed": false},
+    {"name": "noise run", "figure": "Figure 8", "shows": "Internal time difference with and without uniform noise; synchronization improves with noise.", "inputs_printed": true},
+    {"name": "orientation competition", "figure": "Figures 9 and 10", "shows": "Framing traces with and without competition nearly coincide, at R = D_2/D_1 = 1/9.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Temporal order judgment psychometric curve, with threshold near 20 ms SOA for trained observers", "source_cited": "Hirsch and Sherrick (1961)"},
+    {"finding": "Threshold contrast falls with line length and asymptotes near 2.5 degrees", "source_cited": "Essock (1990)"},
+    {"finding": "Cortical synchronization across receptive fields and hemispheres, with period of about 15 ms", "source_cited": "Eckhorn et al. (1988); Gray and Singer (1989); Kreiter and Singer (1992); Engel et al. (1991)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Delta t for the TOJ runs is defined in words only (p. 23); no formula, tie rule, observation window or peak detection",
+      "SOA grid of Figure 4 is not printed, and the SOA range of the simulated curve is not stated",
+      "Size grid and positions for the spatial-pooling runs are not printed; rule for reaching the asymptote is not stated",
+      "Threshold search beyond 'lowest input that led to oscillations' is not stated",
+      "Exact Figure 11 trace needs realized random initial values, seed and Runge-Kutta order, none printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Realized random initial values and seed for Figure 11, or a statistical comparison in place of an exact trace"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Somers (1991)", "relation": "extends"},
+    {"work": "Grossberg and Somers (1991)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg and Somers (1992)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "von der Heydt, Peterhans and Baumgartner (1984)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Somers and Kopell (1993)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Ellias and Grossberg (1975)",
+    "Grossberg and Somers (1991)",
+    "Maunsell and Gibson (1992) and Zack (1973) for the peak-time spread sigma = 6 ms in equation (1)"
+  ],
+  "key_claims": [
+    {"claim": "The network resynchronizes cell activities from the same object after different processing speeds desynchronized them, which the authors call perceptual framing", "page": 23},
+    {"claim": "The model reproduces the Hirsch and Sherrick temporal order judgment curve", "page": 14},
+    {"claim": "The model reproduces Essock's decline in threshold contrast with stimulus length", "page": 17},
+    {"claim": "The model predicts that minimum detection time falls as stimulus length grows at brief presentation times", "page": 17},
+    {"claim": "Synchronization improves when uniform noise is added, a stochastic-resonance-like effect", "page": 18}
+  ],
+  "limits_stated": [
+    "No fit was attempted for very small stimulus sizes (Section 6)",
+    "The model is not calibrated in space, so spatial variables are normalized (Section 6)",
+    "The simulations are one-dimensional because bipole cells carry out oriented cooperation (Section 8)",
+    "Oscillations are not required for segmentation; oscillation is an extra degree of freedom (Section 2)",
+    "The first oscillation after an input onset is longer than later ones (Section 8)"
+  ],
+  "open_points": [
+    "Exact definition of Delta t in the TOJ runs, and which peak is used when two are near",
+    "Threshold search procedure beyond 'lowest input that led to oscillations', and the rule for reaching a size or contrast asymptote",
+    "Whether the horizontal-only grouping assumption (p. 23) holds for inputs other than those simulated",
+    "Whether a later journal version exists; the reference list has only the 1993 report and 1994 abstracts",
+    "Catalog year 1997 against printed dates May 1994, July 1995 and February 1996; the header uses 1996"
+  ],
+  "lamina": [
+    "kernel: shunting membrane equation (eq. 3) and the sigmoid signal functions f_a and f_b (eqs. 5, 7)",
+    "pathway: bipole threshold (eq. 6) and neighbour sums L_i, R_i (eqs. 8, 9); slow-to-fast inhibition as the gated term -D x f(y) in eqs. 3, 11",
+    "layer: the paper places bipole cells at V1, V2 or both (Section 9) and assigns no layer-by-layer roles"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment"]
+  }
+}

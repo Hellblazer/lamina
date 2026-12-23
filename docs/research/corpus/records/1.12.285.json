@@ -1,0 +1,131 @@
+{
+  "tumbler": "1.12.285",
+  "title": "Target Tracking, Navigation, and Decision-Making",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Oxford University Press, chapter 9 of Conscious Mind, Resonant Brain (from the PDF page 1 footer; the extracted text does not state the venue)",
+  "kind": "theory-no-equations",
+  "family": ["spatial-navigation", "motor-control"],
+  "tags": ["vistars", "stars", "3d-formotion", "heading", "smooth-pursuit", "efference-copy", "log-polar", "double-opponent", "aubert-fleischl", "filehne-illusion", "peak-shift", "art-matching"],
+  "summary": "The chapter explains how the visual system uses motion for two jobs, tracking a moving target and navigating through a scene, and summarizes the ViSTARS model with its predecessors STARS, the 1999 heading model and the Pack pursuit model. It proposes a division of labor: subtractive processing in the MT-/MSTv stream for tracking and additive processing in the MT+/MSTd stream for heading, with heading recovered by subtracting an efference copy from spiral flow. It reports that an MT tuning width of 38 degrees yields MSTd spiral tuning near 61 degrees, the value recorded in primate data. It describes predictive pursuit, steering with attractors and inverted-Gaussian obstacles, and ViSTARS heading accuracy on random-dot, OpenGL and driving video. The chapter prints no equations.",
+  "named_models": ["ViSTARS", "STARS", "3D FORMOTION", "heading model (Grossberg, Mingolla, and Pack 1999)", "pursuit model (Pack, Grossberg, and Mingolla 2001)", "saccade-pursuit model (Grossberg, Srihasam, and Bullock 2012)"],
+  "mechanisms": [
+    {"name": "log polar map from retina to V1", "what_it_does": "Maps retinal (x, y) to cortical (r, theta) so that radial, rotational and spiral flows become horizontal, vertical and diagonal cortical flows that MSTd cells can pool.", "page": "4 (Figure 9.7)"},
+    {"name": "additive summation in MT+ and MSTd", "what_it_does": "MT+ sums motion in its preferred direction over Gaussian receptive fields; MSTd sums MT+ inputs with log polar directional tuning over a larger region to estimate heading.", "page": "4-5"},
+    {"name": "efference copy subtraction", "what_it_does": "Subtracts the corollary discharge of eye movement from the MSTd estimate to give the heading prediction; in the pursuit channel it feeds back from the Pursuit stage to MSTv and MSTd.", "page": "3-4, 11"},
+    {"name": "subtractive on-center off-surround in MT- and MSTv", "what_it_does": "Separates a small moving object from its background in the tracking stream; MSTv integrates MT- inputs, weighted so that faster-preferring cells contribute more.", "page": "9 (Figure 9.15), 12"},
+    {"name": "double-opponent directional receptive fields", "what_it_does": "A cell tuned to one direction in its on-center is inhibited by off-surround cells of the same tuning and excited by the opposite direction in its off-surround.", "page": "9 (Figure 9.15)"},
+    {"name": "push-pull competition between opposite-direction pursuit channels", "what_it_does": "Leftward and rightward Pursuit, MSTv and MSTd stages compete through reciprocal inhibitory connections; the text says this suppresses at least the cortical portion of optokinetic nystagmus.", "page": "11 (Figure 9.18), 10-12"},
+    {"name": "ART matching feedback from MSTd templates to MT+", "what_it_does": "The winning MSTd heading template feeds back to MT+, where the ART Matching Rule selects consistent MT+ cells; this solves the aperture problem for heading.", "page": "4, 15"},
+    {"name": "habituative transmitter gates in transient cells", "what_it_does": "Change-sensitive cells use habituative gates to generate responses to leading and trailing boundaries in natural scenes (3D FORMOTION front end).", "page": "14 (Figures 9.23, 9.24)"},
+    {"name": "steering by peak shift with attractor goals and inverted-Gaussian obstacles", "what_it_does": "Three Gaussians for current heading, goal and obstacle are summed to give the steering signal; an obstacle is an inverted Gaussian, and the peak shift gives the attractor-repeller trajectories of Fajen and Warren (2003).", "page": "13-14"},
+    {"name": "retina-to-head-centered coordinate transform with gain fields", "what_it_does": "The text says coordinates are transformed from retinotopic to head-centered using eye-position and eye-velocity gain fields; the chapter does not summarize the details.", "page": null}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": ["Gaussian and log polar map parameters beyond sigma", "receptive-field widths other than the MT sigma", "values of the ViSTARS, STARS, pursuit and steering stages", "shunting or rate equation constants", "gain field form", "transient-cell and habituative-gate constants", "time constants", "step size and integration method"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "heading from a ground-plane scene with the MSTd population peak", "figure": "9.10 (p. 6)", "shows": "The peak of MSTd activation moves from expansion to spiral to circular motion as heading becomes more eccentric.", "inputs_printed": false},
+    {"name": "heading versus heading angle with real and simulated eye rotation", "figure": "9.11 (p. 6)", "shows": "Real eye movement gives accurate heading that improves with heading angle; simulated rotation gives poor heading that worsens. The text says efference copy is needed for real movements. Model percent-correct values are read from the figure only.", "inputs_printed": false},
+    {"name": "MT tuning width sweep", "figure": "9.14 (p. 8)", "shows": "At sigma 38 degrees, MSTd spiral tuning is near 61 degrees and heading sensitivity is not impaired; position invariance is plotted against sigma with a maximum near 38 degrees. The sweep is described in one sentence; the curves are image-only.", "inputs_printed": false},
+    {"name": "non-foveal optic-flow selectivity", "figure": null, "shows": "Model selectivity for optic flow centered away from the fovea matches MSTd observations, and its position-dependent responses fit the physiology quantitatively (text claim).", "inputs_printed": false},
+    {"name": "predictive smooth pursuit with background motion", "figure": "9.19 (p. 12)", "shows": "MSTv pursuit speed follows target retinal speed first, then background speed in reverse; without background objects, efference copy and reciprocal MST feedback keep the predictive pursuit signal active. The model also simulates cortical SPEM, MSTv and MSTd neurophysiology.", "inputs_printed": false},
+    {"name": "Aubert-Fleischl and Filehne effects, and suppression of the cortical portion of OKN", "figure": null, "shows": "Stated as emergent properties of the MSTv and MSTd model; the text names no figure for them.", "inputs_printed": false},
+    {"name": "steering toward a goal and around an obstacle with the STARS peak-shift model", "figure": "9.21 (p. 13) goal approach; 9.22 (p. 14) obstacle avoidance", "shows": "Reproduces the Fajen and Warren (2003) data: moving the nearer obstacle rightward makes trajectories veer further right, and moving it toward the goal makes the deflection come later. Steering direction is read from the figures.", "inputs_printed": false},
+    {"name": "ViSTARS heading on random-dot, OpenGL and car-driving video", "figure": "9.23, 9.24 (transient cells, pp. 14-15); 9.25 (MT global motion, p. 15); 9.26 (final heading field, p. 16)", "shows": "Heading error per Figure 9.26 as printed on the page: random dots mean +/-1.5 deg, worst +/-3.8 deg; random dots with rotation accurate for rotations below 1 deg/s; OpenGL and Yosemite benchmark +/-1.5 deg; driving video +/-3 deg. The text says all fall within the human range.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Humans need heading accurate within 1 to 3 degrees to navigate cluttered environments; 1 to 2 degrees achieved on random-dot displays", "source_cited": "Cutting et al., 1992; Warren and Hannon, 1988"},
+    {"finding": "Heading accuracy is maintained with simulated eye rotations up to 1 degree per second at translation near 2 m/s", "source_cited": "Banks et al., 1996; Royden, Banks, and Crowell, 1992; Royden, Crowell, and Banks, 1994; Warren and Hannon, 1990"},
+    {"finding": "At those speeds humans cannot distinguish translation alone from translation with simulated rotation", "source_cited": "Royden and Vaina, 2004"},
+    {"finding": "Simulated rotation makes the display almost indistinguishable from a curvilinear path, so heading is ambiguous", "source_cited": "Warren and Hannon, 1990"},
+    {"finding": "Real eye movement gives accurate heading; simulated rotation gives poor heading", "source_cited": "Warren and Hannon, 1990 (printed as Warren and Hanson on p. 6)"},
+    {"finding": "MSTd spiral tuning near 61 degrees; 57 MSTd cells sampled, mostly tuned to expansion or near-expansion", "source_cited": "Graziano, Andersen, and Snowden, 1994"},
+    {"finding": "Heading is a distributed population code in MSTd and hMT+, with the peak of tuning estimating heading", "source_cited": "Beardsley and Vaina, 2001; Page and Duffy, 1999"},
+    {"finding": "Double-opponent directional receptive fields in MT", "source_cited": "Born and Tootell, 1992"},
+    {"finding": "Aubert-Fleischl phenomenon and Filehne illusion arise as emergent properties of the model", "source_cited": "Aubert, 1886; Filehne, 1922"},
+    {"finding": "Pursuit signals from target position, target acceleration and remembered target velocity; efference copy maintains prediction", "source_cited": "Lisberger et al., 1987; Young et al., 1968; von Holst, 1954"},
+    {"finding": "MT lesions impair pursuit initiation for targets in one part of the visual field; MST lesions impair pursuit toward the lesioned hemisphere; MST microstimulation changes pursuit velocity", "source_cited": "Dursteler, Wurtz, and Newsome, 1987; Dursteler and Wurtz, 1988; Komatsu and Wurtz, 1989; Newsome, Wurtz, and Komatsu, 1988"},
+    {"finding": "Accurate pursuit for target motion above 30 degrees per second", "source_cited": "Lisberger, Morris, and Tychsen, 1987"},
+    {"finding": "Goal-approach and obstacle-avoidance trajectories in virtual reality, with attractor-repeller steering", "source_cited": "Fajen and Warren, 2003"},
+    {"finding": "Humans use both goal-position and heading strategies in steering", "source_cited": "Warren et al., 2001"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No numbered or displayed equations in the chapter on any of its 16 pages",
+      "No numerical values for kernels, weights or receptive-field widths other than the MT sigma of 38 degrees",
+      "No shunting or rate equations for any population",
+      "No form for the gain fields, the transient-cell or habituative-gate equations, or the ART matching equations",
+      "No time constants, step size or integration method",
+      "Simulation inputs are not given in quantitative form"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Equations and parameter values of ViSTARS (Browning, Grossberg, and Mingolla 2009a, 2009b)",
+      "Equations and parameter values of STARS (Elder, Grossberg, and Mingolla 2009)",
+      "Equations of the 3D FORMOTION model (Berzhanskaya, Grossberg, and Mingolla 2007)",
+      "Equations of the heading model (Grossberg, Mingolla, and Pack 1999)",
+      "Equations of the pursuit model (Pack, Grossberg, and Mingolla 2001)",
+      "Equations of the saccade-pursuit macrocircuit (Grossberg, Srihasam, and Bullock 2012; Srihasam, Bullock, and Grossberg 2009)",
+      "Learning simulation for heading templates (Cameron, Grossberg, and Guenther 1998)"
+    ]
+  },
+  "verdict_note": "The chapter prints no numbered or displayed model equations on any of its 16 pages (book pp. 337 to 352, PDF pages 1 to 16), so by the not-a-model rule the verdict is not-a-model; the only model constant it prints is the 38-degree MT tuning width (p. 7).",
+  "builds_on": [
+    {"work": "Browning, Grossberg and Mingolla 2009a, 2009b (ViSTARS)", "relation": "extends"},
+    {"work": "Elder, Grossberg and Mingolla 2009 (STARS)", "relation": "uses"},
+    {"work": "Berzhanskaya, Grossberg and Mingolla 2007 (3D FORMOTION)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Pack 1999 (heading model)", "relation": "extends"},
+    {"work": "Pack, Grossberg and Mingolla 2001 (pursuit model)", "relation": "uses"},
+    {"work": "Grossberg, Srihasam and Bullock 2012; Srihasam, Bullock and Grossberg 2009 (saccade-pursuit macrocircuit)", "relation": "uses"},
+    {"work": "Cameron, Grossberg and Guenther 1998 (learned heading templates)", "relation": "cites-for-equations"},
+    {"work": "Fajen and Warren 2003 (goal and obstacle data)", "relation": "compares"},
+    {"work": "Rushton et al. 1998; Wilkie and Wann 2003, 2006 (goal-position-only steering)", "relation": "compares"},
+    {"work": "Fajen and Warren 2003 mass-spring model", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Cameron, Grossberg and Guenther 1998 (the chapter cites it for how heading templates are learned, p. 15; the note records no other location for equations or parameter tables)"],
+  "key_claims": [
+    {"claim": "Tracking and navigation use complementary streams: subtractive processing in MT-/MSTv and additive processing in MT+/MSTd", "page": "1-2"},
+    {"claim": "Heading is computed by subtracting an efference copy from spiral flow, after a log polar map makes spiral flow a single cortical direction", "page": "3-4"},
+    {"claim": "An MT tuning width of 38 degrees yields MSTd spiral tuning of about 61 degrees, the value Graziano et al. recorded", "page": "7"},
+    {"claim": "Predictive smooth pursuit is maintained by background motion and efference copy, and opposite-direction competition suppresses at least the cortical portion of optokinetic nystagmus", "page": "10-12"},
+    {"claim": "Obstacles act as inverted Gaussians and goals as attractors in steering, reproducing the attractor-repeller data", "page": "13-14"},
+    {"claim": "ViSTARS heading accuracy on random-dot, OpenGL and car-driving video is within the human range", "page": "16 (Figure 9.26)"}
+  ],
+  "limits_stated": [
+    "The way the stream split develops and evolves is left for further work",
+    "The saccade-pursuit macrocircuit is outside the scope of this book",
+    "Some heading models use computations that are not neurobiologically plausible",
+    "The chapter does not summarize its quantitative details (no page given in the note)",
+    "The text leaves open how VIP interacts with subcortical regions such as the amygdala",
+    "The text leaves open whether the long-range motion filter between V1 and MT- can usefully be compared with the heading parameters"
+  ],
+  "open_points": [
+    "Venue, author name, year and book title are not in the extracted text; the note reads the author, year, book and publisher from the PDF page 1 footer",
+    "Heading accuracy values come from the Figure 9.26 page view; the note records them as printed",
+    "Figure 9.14 values are read from the figure and approximate: heading sensitivity axis 0 to 6, about 1.6 to 2.1 across the sweep, and the position-invariance peak near sigma 38 to 40 degrees",
+    "Figure 9.11 percent-correct values at heading angles 0.5, 1, 2 and 3 degrees are read from the figure and were not checked against the page image",
+    "The position-invariance measure is described only in words; no formula is printed",
+    "The Aubert-Fleischl and Filehne simulations have no figure number in the text",
+    "The 61-degree result is described as a surprising model prediction, but it is also presented as the value matching Graziano et al.",
+    "Spelling is inconsistent: Srihasan and Srihasam for the same author; Warren and Hannon versus Warren and Hanson for the 1990 paper",
+    "Page numbers come from the text's own cues and were not checked against the PDF text layer",
+    "The title names decision-making, but the chapter has no decision-making section"
+  ],
+  "lamina": [
+    "kernel: names subtractive on-center off-surround and additive summation over large fields, with no rate equation or constants printed",
+    "pathway: speed weighting of MT- to MSTv connections, excitatory pursuit connections, and Gaussian sum steering are named qualitatively; no terms or weights printed",
+    "match: ART Matching Rule feedback from MSTd heading templates to MT+ solves the heading aperture problem; no matching equations printed",
+    "learning: learned heading templates are cited to a 1998 simulation (Cameron et al.); no learning law is printed",
+    "fillingin: filling-in is named only by analogy to the form stream; no filling-in mechanism is described",
+    "none for layer, cartword, listparse, kg14, laminart and lightness: the chapter does not treat cortical layers or those circuits"
+  ],
+  "note_quality": {
+    "verification_verdict": "duplicated-text (the worst applicable grade, per the note's Index quality section; the note records two audits with corrections and no separate pass verdict)",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters (figure-read values)", "Simulations (Figure 9.14 and Figure 9.26 values)", "Equations (no location of equations identified in the text)"]
+  }
+}

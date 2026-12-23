@@ -1,0 +1,203 @@
+{
+  "tumbler": "1.12.291",
+  "title": "Comparing the online learning capabilities of Gaussian ARTMAP and Fuzzy ARTMAP for building energy management systems",
+  "authors": ["Mokhtar", "Joe Howe"],
+  "year": 2013,
+  "venue": "Expert Systems with Applications, vol. 40, issue 15, pp. 6007-6018",
+  "kind": "model-application",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "fuzzy-artmap",
+    "gaussian-artmap",
+    "fuzzy-art",
+    "minimax-rule",
+    "vigilance",
+    "match-tracking",
+    "supervisor",
+    "learn-signal",
+    "boiler-control",
+    "energy-management",
+    "category-proliferation",
+    "online-learning"
+  ],
+  "summary": "Mokhtar and Howe (2013) compare Gaussian ARTMAP with Fuzzy ARTMAP as online controllers for the boilers of one university building, using simulated runs driven by recorded outdoor temperatures from spring 2012. The paper reports that Gaussian ARTMAP gives clearer ON/OFF and setpoint decision regions, fewer new categories, fewer boiler switches (switching frequency 0.0130 against 0.1714 for Fuzzy ARTMAP at rho = 0.75) and a building temperature closer to the 23 degree setpoint. The evidence is qualitative: figures and one table, with no accuracy metric, no repeated runs and no variance measure.",
+  "named_models": ["Fuzzy ARTMAP", "Gaussian ARTMAP", "Fuzzy ART"],
+  "mechanisms": [
+    {
+      "name": "Fuzzy ART choice and vigilance match",
+      "what_it_does": "Recognition T_j = |I and w_j| / (alpha + |w_j|); a category resonates when |I and w_J| meets rho. The paper prints two forms of the match criterion that disagree (eq. 4).",
+      "page": 4
+    },
+    {
+      "name": "Fuzzy ART weight update",
+      "what_it_does": "Moves the chosen weight toward I and w_j with learning rate beta (eq. 1).",
+      "page": 4
+    },
+    {
+      "name": "Minimax learning rule",
+      "what_it_does": "Raises the ART a vigilance by the smallest amount that corrects a predictive error. Given in prose only, with no equation.",
+      "page": 5
+    },
+    {
+      "name": "Inter-ART map field and match tracking",
+      "what_it_does": "Links ART a and ART b categories and raises rho_a on a predictive mismatch. Described in prose only.",
+      "page": 5
+    },
+    {
+      "name": "Gaussian classifier category",
+      "what_it_does": "Each category keeps a mean vector, a per-dimension variance and a count; categories are combined by a discriminant with a log prior, and class predictions are summed (eqs. 7 to 13). The variance is diagonal.",
+      "page": 6
+    },
+    {
+      "name": "Supervisor with Learn signal",
+      "what_it_does": "Watches the ARTMAP inputs and outputs and sets Learn to 1 when the user instigates learning or the building leaves its band around the setpoint.",
+      "page": 7
+    },
+    {
+      "name": "Automatic setpoint learning",
+      "what_it_does": "Lowers the desired water temperature linearly while the building is too hot and raises it linearly while the building is too cold, until the building is approximately at the desired value. Slopes and tolerance are not stated.",
+      "page": 7
+    }
+  ],
+  "equations": {
+    "numbered_count": 13,
+    "state_variables": ["w_j", "x", "T_j", "n_j", "mu_j", "sigma^2_ji", "P(j)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 4,
+    "not_printed": [
+      "alpha (only alpha > 0 and the limit alpha -> 0 are printed)",
+      "beta (only the range [0,1] is printed)",
+      "gamma^2 (variance initialisation)",
+      "input dimension M",
+      "automatic-learning slopes for the setpoint",
+      "approximation tolerance for the setpoint stop rule",
+      "building simulation numerical method and step"
+    ],
+    "table_page": 12
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Online ON/OFF learning run, Gaussian and Fuzzy ARTMAP",
+      "figure": "Figures 3 and 4 (pp. 9 and 10)",
+      "shows": "Four switching categories and the ON/OFF decision boundaries, from outdoor data 5 March to 25 May 2012 with a 22 to 24 March gap removed.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Hot water setpoint learning (Function 2)",
+      "figure": "Figure 5 (p. 11)",
+      "shows": "Setpoint categories against outdoor and building temperature.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Desired and actual boiler water temperature",
+      "figure": "Figure 6 (p. 13)",
+      "shows": "Simulated desired and actual boiler water temperature for each network.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Average building temperature under each control strategy",
+      "figure": "Figure 7 (p. 14)",
+      "shows": "Simulated average building temperature for the full run and a zoomed period, against the 23 degree desired value.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Switching frequency sweep",
+      "figure": "Table 1 (p. 12)",
+      "shows": "Switching frequency for Fuzzy ARTMAP at rho = 0.25, 0.5, 0.75 and 0.9, and for Gaussian ARTMAP (0.0130).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Fuzzy ARTMAP category maps at rho = 0.9 and 0.5",
+      "figure": "Figures 8 and 9 (pp. 15 and 16)",
+      "shows": "ON/OFF categories (Figure 8) and setpoint categories (Figure 9) for Fuzzy ARTMAP.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "alpha, beta and gamma^2 have no numerical value on any page",
+      "input dimension M is not stated (about 21 components is an inference from the listed inputs)",
+      "no physical scale or range for the temperature inputs; complement coding normalises but gives no range",
+      "equation (9) does not say whether mu is the value before or after the update in (8)",
+      "how ART b encodes the setpoint and its output is not stated",
+      "the Learn-switch rules are worded differently in Sections 5.2 and 5.3",
+      "the building simulation model, which the Highlights name, has no printed equations or parameters",
+      "the denominator of the switching-frequency measure is not defined",
+      "the equation (4) match criterion has two forms in the paper and the paper does not say which governs"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for alpha, beta and gamma^2, which the paper does not print",
+      "a scale for the temperature inputs",
+      "the UCLan Westlakes Samuel Lindow Building heat simulation model, whose equations and parameters are not in the paper"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)", "relation": "uses"},
+    {"work": "Williamson (1996)", "relation": "uses"},
+    {"work": "Mokhtar and Liu (2011)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Gaussian ARTMAP gives clearer decision boundaries for the boiler ON/OFF switch and setpoint values that vary with demand.",
+      "page": "9 to 11"
+    },
+    {
+      "claim": "Gaussian ARTMAP creates fewer new categories and fewer ON/OFF changes than Fuzzy ARTMAP (switching frequency 0.0130 against 0.1714).",
+      "page": 12
+    },
+    {
+      "claim": "Gaussian ARTMAP holds the building temperature closer to the desired value than Fuzzy ARTMAP.",
+      "page": 14
+    },
+    {
+      "claim": "Fuzzy ARTMAP's extra switching comes from category proliferation, which lowering rho reduces only 'to an extent'.",
+      "page": 12
+    }
+  ],
+  "limits_stated": [
+    "No limits are stated in a separate section.",
+    "The case is one building's boiler subsystem."
+  ],
+  "open_points": [
+    "Table 1 gives 0.1714 for rho = 0.25, 0.50 and 0.75, and 0.1201 at rho = 0.90. The text says switching rises with rho, which the table at 0.90 contradicts. Whether the repeated values are a copying error is not settled.",
+    "Equation (4) prints (I and w_J)/I >= rho on the display and abs(I and w_J) >= rho in the prose, both on p. 4.",
+    "Equation (5) prints two cases with no middle case, and the reset line prints w_J = 1 (p. 4).",
+    "The values or source of alpha, beta and gamma^2 are not printed on any of the 18 pages.",
+    "Whether Gaussian ARTMAP uses a vigilance parameter is not stated.",
+    "Whether the 23, 80 and 2 degree settings were chosen by the authors or taken from the building is not stated.",
+    "The number of samples in the run and the number of learning episodes are not stated.",
+    "The building simulation model's equations, parameters and integration method are not printed.",
+    "Figure 7(a) desired curve reads about 20 to 21 degrees later in the run in the figure, against the 23 degrees in the text; the figure reading is approximate."
+  ],
+  "lamina": [
+    {
+      "area": "match",
+      "how": "The Fuzzy ART choice function and vigilance match (eqs. 2 and 4), with the minimax vigilance raise and match tracking, are the ART search and reset the paper runs; the match criterion is printed in two forms."
+    },
+    {
+      "area": "learning",
+      "how": "The Gaussian classifier count, mean and variance updates (eqs. 7 to 9) and the Supervisor's Learn signal govern supervised online learning; these are not instar or outstar laws."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A and Audit B, two Codex reconciliation passes (the second with one material note correction), and an equation reconciliation in which all 13 rows matched.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations (rows 4 and 5)",
+      "Parameters (alpha, beta, gamma^2)",
+      "Claims (Table 1 rho trend)",
+      "Simulations (Figure 7(a) desired curve)"
+    ]
+  },
+  "verdict_note": "Kind stays model-application: the paper applies the published Fuzzy ARTMAP and Gaussian ARTMAP to one building's boiler data without changing their equations (pp. 4 to 7); verdict stays partly: equations 1 to 13 are printed (pp. 4 to 6), but alpha, beta and gamma are not given a value on any of the 18 pages and the building simulation's method and step are not stated, so every reported simulation needs constants chosen from outside the paper."
+}

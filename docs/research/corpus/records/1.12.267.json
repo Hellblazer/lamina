@@ -1,0 +1,199 @@
+{
+  "tumbler": "1.12.267",
+  "title": "A neuromorphic model of spatial lookahead planning",
+  "authors": ["Richard Ivey", "Daniel Bullock", "Stephen Grossberg"],
+  "year": 2011,
+  "venue": "Neural Networks 24, 257-266",
+  "kind": "model",
+  "family": ["spatial-navigation", "shunting-network-theory"],
+  "tags": [
+    "cognitive-gradient-climbing",
+    "boundary-gated-diffusion",
+    "inhibition-of-return",
+    "shunting-competition",
+    "spatial-lookahead",
+    "traveling-peak",
+    "centroid-readout",
+    "winner-take-all",
+    "gradient-planning",
+    "obstacle-avoidance",
+    "eligibility-gating"
+  ],
+  "summary": "The paper models how a primate could build a complete multistep route from start to goal around obstacles before any movement starts. Three maps over one grid do the work: a boundary-gated diffusion from the goal (Map 1), an off-center on-surround map that primes the eligible next cells and inhibits the cell just used (Map 2), and a recurrent shunting competition whose winner is the best next step (Map 3). A transient inhibition-of-return projection from Map 3 to Map 2 lets the peak travel uphill along the gradient, and a thresholded centroid gives position. The paper reports approximately minimum-distance first-attempt routes in four further layouts and a complete trajectory for a concave obstacle. It fits no data set and simulates no attractor/repeller model.",
+  "named_models": ["cognitive gradient climbing (CGC) model"],
+  "mechanisms": [
+    {
+      "name": "Boundary-gated diffusion from the goal (Map 1)",
+      "what_it_does": "Spreads activity S from the goal cell over the grid; the permeability between neighbouring cells drops to E/(1+FB) across an obstacle boundary, so a gradient forms around obstacles.",
+      "page": 5
+    },
+    {
+      "name": "Goal-neighbour inhibition (H term)",
+      "what_it_does": "Inhibits the immediate neighbours of the goal (I_g-), which the text says sharpens the gradient at the goal and prevents saturation near it.",
+      "page": 5
+    },
+    {
+      "name": "Eligible-continuation map (Map 2)",
+      "what_it_does": "Holds L, primed by the start-cell drive and by a 5 by 5 excitatory Gaussian surround minus a single-cell inhibitory centre, both convolved with the Map 3 output.",
+      "page": 5
+    },
+    {
+      "name": "Competitive selection (Map 3)",
+      "what_it_does": "Recurrent shunting competition on C, driven by the product S times L, with self-excitation through g(x) = x^5 and lateral inhibition. With changing inputs it does not reach equilibrium, so a traveling peak forms.",
+      "page": 6
+    },
+    {
+      "name": "Transient inhibition of return from Map 3 to Map 2",
+      "what_it_does": "Off-center, on-surround projection that moves the competitive peak onward along the gradient; described by the paper as a novel form of transient inhibition of return.",
+      "page": 5
+    },
+    {
+      "name": "Thresholded centroid readout",
+      "what_it_does": "Output Psi = (20 [C - M]^+)^2 feeds Map 2; a weighted centroid of Psi gives the model's position at each time.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["S", "L", "C"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "grid size and cell scale for Tasks 1a to 1e",
+      "neighbourhood size of N_ij (four or eight)",
+      "initial conditions of S, L and C",
+      "obstacle and goal coordinates for Tasks 1a to 1e",
+      "whether the Table 1 values were fitted, hand-chosen or taken from earlier models",
+      "reason for the constant 20 in Eq. 12 (not in Table 1)",
+      "status of the companion article"
+    ],
+    "table_page": 5
+  },
+  "integration": {
+    "method": "Euler method",
+    "step": "0.005 ms",
+    "stated_on_page": 6
+  },
+  "simulations": [
+    {
+      "name": "Task 1a, canonical concave obstacle",
+      "figure": "Figs. 4, 6, 7, 8",
+      "shows": "Map 1, Map 2 and Map 3 activity snapshots and the centroid trajectory, complete by t = 200 ms.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Tasks 1b to 1e, generalisation layouts",
+      "figure": "Figs. 5, 9",
+      "shows": "Selected trajectories at goal acquisition (Fig. 5); Map 1 gradient at goal acquisition at t = 45, 800, 435 and 1300 ms (Fig. 9). The text says the trajectories are approximately minimum-distance and found on the first attempt.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Attractor/repeller displaced-obstacle comparison",
+      "figure": "Fig. 10",
+      "shows": "A thought experiment, not a simulation: the displaced section leaves a gap and the attractor/repeller repulsion is said to pick the longer route.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Gradient comparison on an obstacle-free grid",
+      "figure": "Fig. 11",
+      "shows": "Diagonal activity at t = 0.1, 1, 5 and 10 s for Glasius et al. (1996), Yang and Meng (2001) and the proposed model: saturation in Glasius et al., very small values in Yang and Meng, no saturation and quick convergence in the proposed model.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Multistep preparatory activity recorded before execution, which the paper says the Glasius et al. (1996) formulation is not consistent with (qualitative comparison, no data fitted)",
+      "source_cited": "Mushiake et al. 2006; Saito et al. 2005"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "grid size and cell scale for Tasks 1a to 1e are not stated",
+      "obstacle, start and goal layouts for Tasks 1a to 1e are only in the figure images",
+      "neighbourhood used in N_ij and the diffusion sum (four or eight) is not stated",
+      "how the obstacle-boundary indicator B is computed from an occupancy map is not stated",
+      "initial state of S, L and C is not stated",
+      "the start input of Eq. 7 has no stated release rule",
+      "the constant 20 in Eq. 12 is not in Table 1 and its value is not explained"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "grid size, cell scale and obstacle layouts for Tasks 1a to 1e, read from the figures or from the companion article if it exists",
+      "neighbourhood size, initial conditions and the B computation, which the paper does not print",
+      "figure-level results (Figs. 5, 8, 9, 11), read from the page images, to check a port's output"
+    ]
+  },
+  "builds_on": [
+    {"work": "Ivey, Bullock and Grossberg (2008)", "relation": "extends"},
+    {"work": "Grossberg (1973, 1980)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984); Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Fazl, Grossberg and Mingolla (2009)", "relation": "uses"},
+    {"work": "Grossberg (1978a, 1978b); Koch and Ullman (1985); Posner and Cohen (1984)", "relation": "uses"},
+    {"work": "Glasius, Komoda and Gielen (1996)", "relation": "compares"},
+    {"work": "Yang and Meng (2001)", "relation": "compares"},
+    {"work": "Fajen and Warren (2003); Eichhorn (2005); Elder, Grossberg and Mingolla (2009); Huang et al. (2006)", "relation": "compares"},
+    {"work": "Bullock, Grossberg and Guenther (1993); Bullock, Cisek and Grossberg (1998)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The model generates a complete preparatory multistep plan before any movement, as a dynamical system with no non-dynamical components.",
+      "page": 6
+    },
+    {
+      "claim": "The model finds approximately minimum-distance routes on the first attempt in Tasks 1b to 1e.",
+      "page": 6
+    },
+    {
+      "claim": "The model handles layouts where attractor/repeller models choose longer, undesirable routes (a thought experiment, not a simulation).",
+      "page": 8
+    },
+    {
+      "claim": "The formulation avoids the saturation of Glasius et al. (1996) and the very small activations of Yang and Meng (2001).",
+      "page": 9
+    },
+    {
+      "claim": "The results are robust to environment variation and to 5 percent changes in parameters.",
+      "page": 5
+    }
+  ],
+  "limits_stated": [
+    "The model covers lookahead planning in two dimensions only.",
+    "Complicated mazes (Crowe et al. 2005) likely invoke further strategies, such as hierarchical search, and are beyond the scope of this model.",
+    "Storage of the trajectory in working memory and its execution as eye or arm movements are outside this paper and deferred to a companion article.",
+    "Neurobiological data on the specific method for generating plans are sparse.",
+    "The PPC placement of Map 1 and the PPC-to-PFC storage step are interpretations, not an identified neural substrate."
+  ],
+  "open_points": [
+    "Grid size and cell scale for Tasks 1a to 1e.",
+    "Obstacle and goal layouts, which exist only in the figures.",
+    "Neighbourhood size for N_ij.",
+    "Initial conditions for S, L and C.",
+    "Whether the Table 1 values were fitted, hand-chosen or taken from earlier models; the text says only that E is consistent with Fazl et al. (2009).",
+    "The reason for the value 20 in Eq. 12.",
+    "Whether the companion article (Ivey, Bullock and Grossberg, in preparation) has been published.",
+    "Eq. 6 text calls J an input at the goal position, while Eq. 7 places it at the start cell; the note follows Eq. 7.",
+    "Eq. 10 prints the summand as g(C_ij) inside a sum over kl not equal to ij; the index suggests g(C_kl). The paper gives no corrected form.",
+    "Fig. 7 and Fig. 8 panel headers carry the wrong letters relative to their captions."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting competition on Map 3 and the signal function g(x) = x^5 (Eqs. 10 and 11), with the rectified output in Eq. 12."},
+    {"area": "pathway", "how": "Map 2 eligibility gating by the product S times L, the on-surround and off-centre kernels (Eqs. 6 to 9), the permeability term E/(1+FB) in Map 1, and the transient inhibition of return from Map 3 to Map 2."},
+    {"area": "fillingin", "how": "Map 1 is boundary-gated diffusion, a related form to surface filling-in; the paper says it serves spatial attention and gradient formation, not filling-in."},
+    {"area": "layer", "how": "none stated; the paper assigns no laminar layers to the maps."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "match", "how": "none"},
+    {"area": "learning", "how": "none; no learning law is part of the model."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit B doubts (Eq. 10 summand index)"]
+  },
+  "verdict_note": "Equations 1 to 14 and all Table 1 constants are printed (pp. 5 to 6), but the initial state of S, L and C and the neighbourhood size of N_ij (four or eight cells) are not stated for any simulation (pp. 5 to 6), so no reported simulation is fully printed and the verdict stays partly."
+}

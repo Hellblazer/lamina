@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.488",
+  "headline": "The flanker enhancement simulation, a central Gabor with two collinear flankers at 0 to 12 lambda, fits observer AM's threshold curve within two standard errors (Fig. 10).",
+  "headline_page": "PDF p. 13 (Fig. 10); Figs. 9 to 11 on pp. 12 to 14",
+  "one_line": "CINNIC, a 12-orientation hyper-kernel model of collinear contour integration; its flanker simulation reproduces one observer's enhancement curve within two standard errors.",
+  "equations_complete": false,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 6,
+  "missing_total": 15,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 14,
+  "items": [
+    {
+      "item": "Normaliser l_fe in Eqs. 2 and 3 (scales A and B into 0 to 1): no formula and no value",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Normaliser l_fs in Eq. 5: no formula and no value",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Sigmoid gain beta in Eq. 12: no value",
+      "class": "constant",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Grid extent m and n in Eqs. 6, 11a and 11b: no separate values; the 64 by 64 example in the text gives only the group block",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Gabor orientation filter bank (12 orientations feeding the pyramid): wavelength, size and phase not specified",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Gabor size of the flanker fit: 2.4, 3.5, 4 and 5.6 lambda all appear in text or figures; the size used for the fit is not stated",
+      "class": "input",
+      "page": 13,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Target amplitude at each flanker separation: the search result is not printed, and the hill-climbing start, step and momentum are not given",
+      "class": "input",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Human thresholds for observer AM at 0, 1, 2, 3, 4 and 12 lambda (fit target): given only as plotted data in Fig. 10",
+      "class": "input",
+      "page": 13,
+      "status": "named_source_not_held",
+      "source": "1.12.496 (Polat and Sagi 1993, Lateral Interactions Between Spatial Channels); the paper names Polat and Sagi (1993a,b) as the source of these thresholds",
+      "where": "The held note gives other observers' thresholds and the figures only (pp. 3 to 5) and has no flanker values for AM"
+    },
+    {
+      "item": "Initial recurrent state: starting values of v, V, f and g (g at t-1 in Eq. 11) are not stated",
+      "class": "initial-condition",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Time step in seconds or milliseconds: one iteration per time step, no size printed",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration scheme (Euler or other): not named",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Run length: iteration count per simulated stimulus; the Fig. 7 caption gives only several iterations",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stopping rule or convergence criterion: none stated",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Update order around Eqs. 8 and 11: Eq. 8 writes V at t, the text places it at t+1, and the intended timing is not stated",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Fitting procedure: the gradient-descent search over kernel parameters, and which appendix constants it set, are not given",
+      "class": "numerical-procedure",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

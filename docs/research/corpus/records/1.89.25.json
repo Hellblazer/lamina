@@ -1,0 +1,134 @@
+{
+  "tumbler": "1.89.25",
+  "title": "ART 2: Self-organization of stable category recognition codes for analog input patterns",
+  "authors": ["Carpenter", "Grossberg"],
+  "year": 1987,
+  "venue": "Applied Optics 26, no. 23, pp. 4919-4930 (1 December 1987)",
+  "kind": "model",
+  "family": ["art-unsupervised"],
+  "tags": [
+    "art-2",
+    "analog-input",
+    "orienting-subsystem",
+    "vigilance",
+    "gated-dipole-reset",
+    "2/3-rule",
+    "ltm-traces",
+    "fig-8-ablation",
+    "signal-function",
+    "f1-feedback",
+    "search-and-reset",
+    "stable-coding"
+  ],
+  "summary": "Carpenter and Grossberg introduce ART 2, an adaptive resonance architecture that learns stable recognition categories from analog as well as binary inputs. The paper gives the F1 short-term equations, the F2 choice and gated-dipole reset, the bottom-up and top-down long-term trace laws, the reset condition (eq. 21), and initial-value and parameter constraints (eqs. 26 to 29). Fifty analog inputs form 34 categories at the main vigilance setting and 20 at lower vigilance. Without the orienting subsystem, false groupings settle by the third presentation. Four-input ablations (Fig. 8) show that removing the internal F1 feedback b causes unstable coding. Setting a to 0 partly violates the weak 2/3 rule, with no instability reported.",
+  "named_models": ["ART 2", "ART 1"],
+  "mechanisms": [
+    {"name": "ART search with reset (orienting subsystem)", "what_it_does": "Compares the orienting vector r with vigilance rho and resets the active F2 node when the match falls below it, after which another F2 node is tested.", "page": 8},
+    {"name": "Top-down learned expectation", "what_it_does": "F2 to F1 traces z_ji form the expectation that is added to F1 matching (eq. 15) and learned under gating by g(y_j) (eq. 16).", "page": 8},
+    {"name": "Attentional gain control", "what_it_does": "Nonspecific gain control nuclei inhibit target nodes in proportion to the L2 norm of STM activity in their source fields.", "page": 6},
+    {"name": "Internal F1 feedback (b and a)", "what_it_does": "Feedback weight b from the middle level to the top level (eq. 7) and weight a from the top-level u_i to the bottom level (eq. 8) enhance salient features and suppress noise.", "page": 7},
+    {"name": "Weak 2/3 rule", "what_it_does": "A node stays active only with significant top-down input; with the internal feedback it is said to achieve stable learning.", "page": 9},
+    {"name": "Vigilance and self-scaling matching", "what_it_does": "Mismatch is measured by the orienting vector r (eq. 20) against rho (eq. 21).", "page": 8},
+    {"name": "F2 choice (contrast enhancement)", "what_it_does": "The F2 node with the largest bottom-up sum T_j is chosen (eqs. 12 and 13), contrast enhancement in the limit.", "page": 7},
+    {"name": "Gated dipole field reset", "what_it_does": "One way to reset F2 is an enduring inhibition of active F2 nodes through a gated dipole field driven by a nonspecific arousal wave. The paper says reset may be done in several ways.", "page": 7},
+    {"name": "F1 membrane equations", "what_it_does": "STM activity of F1 nodes follows a membrane equation of the form of eq. (1), with singular form V_i = J+_i / (A + D J-_i) (eq. 3) as epsilon goes to 0.", "page": 7},
+    {"name": "Normalization by nonspecific inhibitory interneurons", "what_it_does": "Normalizes p, v, w and their outputs (eqs. 5, 6, 9). The paper names a shunting on-center off-surround normalizer as an alternative with O(M squared) connections.", "page": 7},
+    {"name": "Nonlinear signal functions", "what_it_does": "Contrast enhancement, noise suppression and mismatch attenuation through f (eqs. 10 and 11); the simulations use the piecewise linear form (eq. 11).", "page": 7},
+    {"name": "Gated LTM learning", "what_it_does": "Bottom-up and top-down traces move toward p_i, gated by g(y_j) (eqs. 16 and 17); the paper does not call them instar or outstar.", "page": 8}
+  ],
+  "equations": {
+    "numbered_count": 29,
+    "state_variables": ["V_i", "w_i", "x_i", "v_i", "u_i", "p_i", "q_i", "y_j", "z_ij", "z_ji"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": ["epsilon", "A", "D", "N (upper index of F2 nodes)", "vigilance for Figs. 1, 3 and 11", "numerical components of input patterns A to D", "input patterns of Figs. 1, 3 and 11 (plots only)"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Fifty analog inputs, one presentation each", "figure": "Fig. 1", "shows": "Thirty-four stable categories; re-presenting the inputs leaves them unchanged. Vigilance not given.", "inputs_printed": false},
+    {"name": "Lower vigilance", "figure": "Fig. 3", "shows": "Twenty categories; categories 1 and 2, 14, 15 and 32, and 19 to 22 of Fig. 1 are joined.", "inputs_printed": false},
+    {"name": "Learning without orienting subsystem (vigilance zero)", "figure": "Fig. 4", "shows": "Six categories with a transitory false grouping after one presentation; a coarse stable structure by the third presentation.", "inputs_printed": false},
+    {"name": "Four inputs A, B, C, D in order ABCAD, repeated, with parameter variants", "figure": "Fig. 8", "shows": "(a) search on trials 1 to 5, four categories, direct access afterwards; (b) rho = 0, no search, A and D share a category; (c) b = 0, input A alternates between categories; (d) a = 0, slight reinstatement of unlisted features; (e) theta = 0, B and D share a category.", "inputs_printed": false},
+    {"name": "Preprocessed inputs of Fig. 3 with the Fig. 10 architecture", "figure": "Fig. 11", "shows": "Twenty-two categories, matching Fig. 3 except that categories 1 and 7 each split in two; Table I gives the mapping.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No numerical method, integrator, step size or software is stated on any page",
+      "epsilon, A and D in eq. (1) have no values, so the STM form cannot be integrated as printed",
+      "The number of F2 nodes N is not given",
+      "Vigilance values for Figs. 1, 3 and 11 are not printed",
+      "Input patterns A to D have no printed components, and the Fig. 1, 3 and 11 inputs are plots only",
+      "Composition of the excitatory and inhibitory inputs J+_i and J-_i at each F1 level is not printed",
+      "No dynamics of the gated dipole field are printed; F2 choice is given only as a characterization (eq. 14)",
+      "Signs of the Fig. 6 paths are not labelled on the figure"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A numerical method and step for the LTM laws",
+      "Values for epsilon, A, D and N, and the vigilance settings of Figs. 1, 3 and 11, from the ART 2 reference or the authors",
+      "Numerical components of the inputs A to D, to be chosen by the port",
+      "The gated dipole field dynamics, from Carpenter and Grossberg 1987 (Ref. 3) for the F2 category field"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1976", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1985", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Hodgkin and Huxley 1952", "relation": "uses"},
+    {"work": "Grossberg 1982", "relation": "compares"},
+    {"work": "Grossberg 1987", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg 1987 (Ref. 3), for the F2 category field, which the paper says is the same as in ART 1; the paper does not print its dynamics"
+  ],
+  "key_claims": [
+    {"claim": "ART 2 self-organizes stable recognition codes for arbitrary sequences of analog or binary inputs, with fast learning and no fixed input distribution", "page": 1},
+    {"claim": "Top-down expectations are necessary to self-stabilize learning; the orienting subsystem speeds self-stabilization but is not needed for it", "page": 6},
+    {"claim": "Removing the internal F1 feedback b produces unstable coding in the Fig. 8c sequence", "page": 10},
+    {"claim": "The weak 2/3 rule and the internal F1 feedback achieve stable learning", "page": 9},
+    {"claim": "Learning increases mismatch sensitivity under constraint (27), and the initial bottom-up traces must satisfy (28) and (29) so that a new category, not a recoding, is chosen", "page": 9}
+  ],
+  "limits_stated": [
+    "The parameter choice for specialized applications is open; the paper says it is the subject of ongoing research",
+    "The design variations of the F1 levels are still under research",
+    "Fig. 8 uses only four inputs; a larger class of similar sequences, including subset-superset sequences, can be unstable unless inputs are restricted or learning is slow",
+    "All simulations were run in fast learning conditions",
+    "Without the orienting subsystem, variable vigilance is lost and false groupings may occur during early trials"
+  ],
+  "open_points": [
+    "The paper does not say how the fifty analog inputs were generated",
+    "The paper does not say who chose each parameter value, and describes no fitting procedure",
+    "The Fig. 8 caption cites constraint (27) for z_ij(0) = 1 as half of the maximum 2; the arithmetic matches eq. (29) with M = 25 and d = 0.9, and eq. (27) bounds only c and d. The note says the text does not say which constraint is meant",
+    "Eq. (19) printed second equality holds only if z_Ji = z_iJ, as the page prints it; the note keeps the row as printed",
+    "The Fig. 8 presentation order is ABCAD as printed on page 10; the ABAD reading from the extraction was withdrawn",
+    "The vigilance values of Figs. 1, 3 and 11 are not printed on any page",
+    "epsilon, A, D and N are not valued on any page",
+    "Fig. 9 carries one minus sign on the path from u_i to q_i; the other Fig. 9 paths are unlabelled"
+  ],
+  "lamina": [
+    "kernel: the F1 membrane form (eq. 1), its singular form (eq. 3), and the piecewise linear and continuously differentiable signal functions (eqs. 10 and 11) bear on the shunting rate and the signal functions",
+    "pathway: the bottom-up and top-down trace laws (eqs. 16 to 19) bear on gated learning laws; the paper does not call them instar or outstar",
+    "layer: the F1 bottom, middle and top levels are described, but the paper does not map them to layers 6, 4 or 2/3",
+    "match: the orienting vector r (eq. 20), the reset condition (eq. 21) and the search trials of Fig. 8 bear on ART search and reset",
+    "learning: the initial-value and parameter constraints (eqs. 26 to 29) and the fast-learning simulations bear on the learning law",
+    "cartword, listparse, kg14, laminart, lightness, fillingin: none"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters (z_ij(0) bound cited to eq. 27 in the Fig. 8 caption)",
+      "Equation reconciliation (the order of the second transcription was not independent)",
+      "Audit B (Fig. 6 and Fig. 9 wiring and sign statements not re-read against the page image)"
+    ]
+  },
+  "verdict_note": "Equations for the model are printed (eqs. 1 to 29, pp. 7 to 9), but every reported simulation needs inputs or a numerical procedure that the paper does not print: the components of inputs A to D (Fig. 8, p. 10) and the input patterns of Figs. 1, 3 and 11 are not given, and no integration method or step is stated on any page."
+}

@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.12.516",
+  "headline": "Figure 6A, on-line sequence learning: a 2048-column, 32-cell HTM network's prediction accuracy climbs to the 50% maximum, against about 33% for a first-order network (PDF pp. 7-8).",
+  "headline_page": "7-8",
+  "one_line": "A sparse network of dendritic neurons that learns sequences online; its Figure 6A simulation reaches 50% prediction accuracy against 33% for a first-order network.",
+  "equations_complete": false,
+  "state_variables": 6,
+  "quantitative_target": true,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 2,
+  "missing_total": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 6,
+  "no_source": 6,
+  "items": [
+    {
+      "item": "p+ (permanence increment): printed only as typically less than 0.1 and tuned per data set; no value",
+      "class": "constant",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Methods p. 12 names the source code (numenta/nupic on GitHub) and S1 Text tables (p. 8); neither is held and the paper does not say they contain these values"
+    },
+    {
+      "item": "p- (permanence decrement): printed only as typically less than 0.1 and tuned per data set; no value",
+      "class": "constant",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "As for p+: Methods p. 12 names the source code and S1 Text tables, neither held; the text requires p+ > p- (p. 11)"
+    },
+    {
+      "item": "p-- (decay on cells that did not become active): printed only as a very small decay; no value",
+      "class": "constant",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Equation 7, p. 11; Methods p. 12 names the source code, not held; no value found in the extracted text"
+    },
+    {
+      "item": "theta (segment threshold) in the simulations: printed only as around 15",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Methods p. 12 gives around 15; the example value 10 (p. 3) and robustness minimum 12 (p. 8) are other settings; the exact simulation value is not printed"
+    },
+    {
+      "item": "Initial permanence values: printed only as chosen randomly; no distribution",
+      "class": "initial-condition",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "p. 11 gives no distribution; Methods p. 12 names the source code, not held"
+    },
+    {
+      "item": "Random subset of cells that forms each segment's initial potential synapses, and the mix of connected and unconnected initial permanences",
+      "class": "initial-condition",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Left as an omission in the Codex second-pass reconciliation (pp. 11 to 12); greedy creation sampling from active cells is printed on pp. 11 to 12. Methods p. 12 names the source code, not held"
+    },
+    {
+      "item": "Inhibitory process that selects the k = 40 winning columns each step: stated only as having already selected them, with no rule or equation",
+      "class": "function-or-kernel",
+      "page": 11,
+      "status": "no_source",
+      "source": "",
+      "where": "Methods p. 11 gives k = 40 and the process in prose only; the paper points to no source for the rule"
+    },
+    {
+      "item": "Fast inhibition that lets predicted cells win within a winning column, described as fast, probably single-spike inhibition",
+      "class": "function-or-kernel",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": "Testable prediction (5), p. 10; the competition is described in prose on pp. 2 and 5; no equation or parameter given"
+    },
+    {
+      "item": "Generator for the random elements of the Figure 6 input stream, beyond the 2% sparsity and the embedded sequences",
+      "class": "input",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 7 gives 2% sparsity (40 of 2048 columns) and mixed random elements; no generator is named"
+    },
+    {
+      "item": "Number of embedded sequences in the Figure 6 stream and how often each occurs",
+      "class": "input",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 7 gives XABCDE and YABCFG as examples and says the sequences change at element 3000; the number is not stated"
+    },
+    {
+      "item": "Number of trials and random seeds for the Figure 6 simulation",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "Neither the trial count nor a seed is printed on any content page; the paper points to no source for them"
+    },
+    {
+      "item": "Run length and stopping rule: printed are learning settling by about element 2500 and the change at element 3000; the 6A run length (about 7000 elements) is read from the figure",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "Simulation Results pp. 7 to 8 and Figure 6A on p. 8; no stopping rule printed; run length approximate from the figure"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.12.589",
+  "headline": "Figure 4a (PDF p. 26): one left-eye bar and two right-eye bars at Michelson contrast 0.43 are matched binocularly at near and far depths (Panum's limiting case), with no monocular activity.",
+  "headline_page": "PDF p. 26 (Figure 4a); Results text on PDF p. 10",
+  "one_line": "Binocular stereo model: matched simple cells and competing complex cells at seven disparity pools; its headline simulation qualitatively reproduces Panum's limiting case.",
+  "equations_complete": false,
+  "state_variables": 4,
+  "quantitative_target": false,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 5,
+  "missing_numerical_procedure": 3,
+  "missing_total": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 12,
+  "items": [
+    {
+      "item": "W_d: binocular matching weights of the left and right simple cells at disparity d, and their scale (Equation 3)",
+      "class": "constant",
+      "page": 14,
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed on pp. 14-16; the text gives only the ratio approximately 2 W_0 for monocular kernels (p. 15). Note Parameters and Port assessment."
+    },
+    {
+      "item": "W_0: scale of the monocular zero-disparity kernels, given only as approximately 2 W_0",
+      "class": "constant",
+      "page": 15,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 15 gives the ratio only; no value. Note Architecture and Parameters."
+    },
+    {
+      "item": "K_de: shift of the cross-disparity inhibition kernel as a function of d minus e (Equation 7)",
+      "class": "function-or-kernel",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 16 names K_de in Equation 7 with no function of d minus e. Note Parameters and Port assessment."
+    },
+    {
+      "item": "I: luminance scale of the input image",
+      "class": "input",
+      "page": 14,
+      "status": "no_source",
+      "source": null,
+      "where": "Named in the note's list of absent constants; no value or scale on pp. 14-16 or 20-21. Note Parameters."
+    },
+    {
+      "item": "L_BACK: background luminance of the stimuli",
+      "class": "input",
+      "page": 20,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 20 gives the Michelson formula C_M = (L_MAX - L_BACK)/(L_MAX + L_BACK) only; no value. Note Parameters."
+    },
+    {
+      "item": "L_MAX: bar luminance of the stimuli (Figure 4a bars at contrast 0.43)",
+      "class": "input",
+      "page": 20,
+      "status": "no_source",
+      "source": null,
+      "where": "pp. 20-21 give the contrast 0.43 and the formula, not a luminance. Note Parameters and Added items."
+    },
+    {
+      "item": "Spatial extent of the input image and the number of pixels",
+      "class": "input",
+      "page": 10,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 10 says each pool tiled the input images; no image size or pixel count is printed. Note Parameters."
+    },
+    {
+      "item": "Stimulus geometry for Figure 4a: bar positions, widths and separations in pixels, beyond the bar count and contrast given in the caption",
+      "class": "input",
+      "page": 26,
+      "status": "no_source",
+      "source": null,
+      "where": "Figure 4 caption (p. 20) gives one left-eye and two right-eye bars at 0.43; no pixel layout printed. The note's Port assessment says the captions give bar layout, and its later Codex reconciliation says stimulus geometry is not printed; the later section is followed here."
+    },
+    {
+      "item": "Summation index ranges p, q, l, r and e in Equations 3 and 6",
+      "class": "numerical-procedure",
+      "page": 15,
+      "status": "no_source",
+      "source": null,
+      "where": "Not stated on pp. 14-16. Note Parameters."
+    },
+    {
+      "item": "Initial complex-cell potential C at t = 0",
+      "class": "initial-condition",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": "No initial potential stated on p. 16 (Runge-Kutta sentence). Note Integration and Codex reconciliation."
+    },
+    {
+      "item": "Runge-Kutta integration step size",
+      "class": "numerical-procedure",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 16 names fourth-order Runge-Kutta, integrated until a steady state was reached; no step size. Note Integration."
+    },
+    {
+      "item": "Steady-state stopping criterion and run length for the Runge-Kutta integration",
+      "class": "numerical-procedure",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": "p. 16 gives 'until a steady state was reached' with no tolerance, test or run length. Note Integration."
+    }
+  ]
+}

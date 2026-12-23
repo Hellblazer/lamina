@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.502",
+  "headline": "Development of the horizontal projection range over 20,000 unstructured and then 30,000 structured training images, rising from about 0 to 4 hypercolumns (Figure 3).",
+  "headline_page": "Figure 3, PDF p. 6",
+  "equations_complete": true,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 6,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "state_variables": 13,
+  "quantitative_target": true,
+  "one_line": "Laminar V1 model whose horizontal and inhibitory connections grow by activity-dependent learning; headline simulation shows projection range rising from about 0 to 4 hypercolumns.",
+  "items": [
+    {
+      "item": "Integration time step for the fourth-order Runge-Kutta integration of the activation and developmental equations",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22; note Parameters/Numerical method: no step size on any content page; paper gives RK4 and the 0.002 equilibrium rule only"
+    },
+    {
+      "item": "Range of the uniform training noise (unstructured stage input)",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22; note Port assessment lists the range as an open choice"
+    },
+    {
+      "item": "Random seed and image order for the 20,000 unstructured and 30,000 structured training images",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22; note Port assessment lists seed and order as open choices"
+    },
+    {
+      "item": "Reset of activations between training images",
+      "class": "initial-condition",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22; note Port assessment lists the reset as an open choice"
+    },
+    {
+      "item": "Update schedule across the six developmental learning laws",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 22; note Port assessment lists the schedule as an open choice"
+    },
+    {
+      "item": "Width of the prespecified Gaussian off-surround kernel (Figure 14a)",
+      "class": "function-or-kernel",
+      "page": "19",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 19 (Fig. 14a), p. 20 (Gaussian off-surround of layer 4 interneurons, eqs 20-21); note gives no width"
+    }
+  ]
+}

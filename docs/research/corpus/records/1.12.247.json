@@ -1,0 +1,141 @@
+{
+  "tumbler": "1.12.247",
+  "verdict_note": "The printed Equation (1) is the hyperplane analysis of the learned weights, not the network's choice, match, reset or learning equations; those are absent from this paper and the reader is sent to Carpenter, Milenova and Noeske 1998 for them (p. 3).",
+  "title": "Brain Categorization: Learning, Attention, and Consciousness",
+  "authors": ["S. Grossberg", "G. A. Carpenter", "B. Ersoy"],
+  "year": 2005,
+  "venue": "Proceedings of the International Joint Conference on Neural Networks (IJCNN 2005), Montreal, July 31 to August 4, 2005, pp. 1609 to 1614 (IEEE)",
+  "kind": "model-application",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "distributed-artmap",
+    "self-supervised-learning",
+    "hyper-box",
+    "vigilance-control",
+    "5-4-category-structure",
+    "rule-plus-exceptions",
+    "predictive-power",
+    "amnesic-categorization",
+    "orienting-system",
+    "exemplar-vs-prototype",
+    "inferotemporal-cortex",
+    "critical-feature-pattern"
+  ],
+  "summary": "A short summary paper from the Boston University group that applies distributed ARTMAP with self-supervised learning to the 5-4 category structure of Smith and Minda (2000). The network is trained on nine labelled items and tested on all 32 presentations over 100 runs, with vigilance and learning rate tuned on a grid. Its mean score per item is set against thirty human data sets, and the fit is shown for one set in Figure 1. The learned categories are a few large hyper-boxes plus small boxes near the boundary, which the authors read as a rule-plus-exceptions representation. The hyperplane analysis of the learned weights tracks a predictive-power index. The paper also argues that a lesion of the ART orienting system removes vigilance control, which mimics low vigilance in amnesic categorization. That discussion reports no new simulation.",
+  "named_models": ["distributed ARTMAP", "ART", "exemplar model", "prototype model", "rule-plus-exceptions model"],
+  "mechanisms": [
+    {"name": "distributed ARTMAP", "what_it_does": "Supervised ART mapping with distributed coding; the network that the paper runs on the 5-4 structure", "page": 3},
+    {"name": "self-supervised learning", "what_it_does": "Each test exemplar can perturb memories learned in training, which the paper says explains test performance below 100 percent", "page": 5},
+    {"name": "hyper-box category representation", "what_it_does": "Learning creates hyper-boxes of adaptive weights that store the memories needed to categorize the training inputs", "page": 3},
+    {"name": "vigilance control", "what_it_does": "Dynamically set; helps determine how general a category becomes, based on its ability to predict the correct classification", "page": 4},
+    {"name": "unsupervised learning rate", "what_it_does": "Tuned together with vigilance over a grid of 40 values; the best pair gives the fit", "page": 3},
+    {"name": "rule-plus-exceptions representation", "what_it_does": "Bimodal box size distribution (mean 2.2 and 2.1 boxes per class), read by the authors as a few large boxes plus exceptions near the boundary", "page": 3},
+    {"name": "predictive-power index", "what_it_does": "Per-dimension proportion of correctly valued training items; compared with the normalized plane parameters of the learned weights", "page": 4},
+    {"name": "orienting system (hippocampal)", "what_it_does": "A lesion removes vigilance control, so the model behaves as if vigilance were very low", "page": 4},
+    {"name": "critical feature pattern", "what_it_does": "ART learning, as the paper states it, creates new categories autonomously and refines learned critical feature patterns", "page": 4}
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": ["x_j, the vector of learned weights of the 200 runs along dimension j", "a_1 to a_4, the plane parameters of the separating hyperplane (a_0 is the bias, not given)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": [
+      "baseline vigilance",
+      "ART choice parameter",
+      "ART signal function, if used",
+      "learning-law constants for box boundaries",
+      "distributed coding step constants",
+      "bias a_0 value",
+      "grid spacing for vigilance and learning rate",
+      "goodness-of-fit criterion",
+      "best vigilance and best learning rate values",
+      "plane-fitting procedure"
+    ],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {
+      "name": "distributed ARTMAP with self-supervision on the 5-4 structure, fit to mean human data",
+      "figure": "Figure 1 (p. 3)",
+      "shows": "Mean score per item (items 1 to 16) for the model against the average of 30 human data sets; the fit to one set of data is plotted, with the best fit to the mean and the average of the individual best fits",
+      "inputs_printed": true
+    },
+    {
+      "name": "box analysis of learned categories",
+      "figure": null,
+      "shows": "Mean hyper-box count per class (2.2 for Class A, 2.1 for Class B) with a bimodal size distribution",
+      "inputs_printed": null
+    },
+    {
+      "name": "hyperplane analysis of learned weights against predictive power",
+      "figure": null,
+      "shows": "Relative plane parameters track the normalized predictive-power indices; the paper reads the result as subjects using mainly dimensions 1 and 3",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {"finding": "Human categorization data on the 5-4 category structure (thirty data sets)", "source_cited": "Smith and Minda 2000"},
+    {"finding": "Amnesic categorization and recognition dissociations, which the paper says ART and exemplar accounts handle in parallel", "source_cited": "Knowlton and Squire 1993; Nosofsky and Zaki 1998; Zaki et al. 2003"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "The ART choice function, match and reset inequalities, and box learning law are not printed in this paper",
+      "The distributed-coding step is not printed",
+      "Baseline vigilance, choice parameter and signal function are not printed",
+      "Grid spacing and fit criterion for the tuned parameters are not printed",
+      "The procedure that finds the optimal separating plane is not given",
+      "The amnesic protocol is not shown"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Carpenter, Milenova and Noeske 1998: distributed ARTMAP equations and constants",
+      "Smith and Minda 2000: the 5-4 human data sets for the fit"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Milenova and Noeske 1998", "relation": "uses"},
+    {"work": "Smith and Minda 2000", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1993", "relation": "cites-for-equations"},
+    {"work": "Nosofsky 1984, 1987; Nosofsky, Kruschke and McKinley 1992; Palmeri, Nosofsky and McKinley 1994", "relation": "compares"},
+    {"work": "Nosofsky 2000; Nosofsky and Zaki 2002", "relation": "compares"},
+    {"work": "Medin and Schaffer 1978; Medin, Dewey and Murphy 1983; Medin and Smith 1981; Estes 1994", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter, Milenova and Noeske 1998"],
+  "key_claims": [
+    {"claim": "ART learns the categories it fits, in contrast to classical exemplar, prototype and hybrid rule-plus-exceptions models, which fit category data but do not learn categories incrementally", "page": 1},
+    {"claim": "The learned categories match the mean human data on the 5-4 structure, and the representation is rule-plus-exceptions", "page": 3},
+    {"claim": "A low sensitivity in exemplar models plays the role of low vigilance in ART", "page": 4},
+    {"claim": "A lesion of the ART orienting system, read as hippocampal, eliminates vigilance control, so the model behaves as if vigilance were very low", "page": 4},
+    {"claim": "The results clarify why small populations of inferotemporal cortex cells can categorize many objects", "page": 5}
+  ],
+  "limits_stated": [
+    "The claim that prototype models fit the 5-4 data well has been contested",
+    "The exemplar and ART accounts of amnesic data are described as parallel approaches that future research may link more closely"
+  ],
+  "open_points": [
+    "The fit quality in Figure 1 is read by eye from the page image; the y axis is unlabelled",
+    "The volume of the proceedings is not printed",
+    "Whether the cited amnesic simulations used the same parameters is not determined",
+    "The paper names no limitation of the network itself"
+  ],
+  "lamina": [
+    "match: the vigilance control and hyper-box match and reset of distributed ARTMAP bear on the ART search; the choice and reset rules are not printed here",
+    "learning: self-supervised learning and the box learning law bear on the learning laws; the law itself must come from Carpenter, Milenova and Noeske 1998",
+    "kernel: none",
+    "pathway: none",
+    "layer: none; the paper says the model is an ART network, not a laminar circuit",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (Figure 1 gap values; item 16 omitted from the gap list, Audit B)", "Codex reconciliation (grid spacing and fit criterion left as cannot-tell; 100 versus 200 runs)"]
+  }
+}

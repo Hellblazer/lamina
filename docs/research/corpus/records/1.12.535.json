@@ -1,0 +1,264 @@
+{
+  "tumbler": "1.12.535",
+  "title": "Dynamic Routing Between Capsules",
+  "authors": [
+    "Sara Sabour",
+    "Nicholas Frosst",
+    "Geoffrey E. Hinton"
+  ],
+  "year": 2017,
+  "venue": "NIPS 2017 (31st Conference on Neural Information Processing Systems); arXiv:1710.09829v2, 7 Nov 2017",
+  "kind": "model",
+  "family": [
+    "deep-learning-or-transformer"
+  ],
+  "tags": [
+    "capsnet",
+    "routing-by-agreement",
+    "squashing-nonlinearity",
+    "margin-loss",
+    "reconstruction-regularizer",
+    "explaining-away",
+    "multimnist",
+    "affnist",
+    "place-rate-coding",
+    "capsule-layer",
+    "none-of-the-above-category"
+  ],
+  "summary": "Sabour, Frosst and Hinton define CapsNet, a three-layer network (one convolution, one convolutional capsule layer, one fully connected capsule layer) whose units are vector-output capsules joined by routing-by-agreement: a softmax over logits, refined for a fixed number of iterations by scalar-product agreement between predictions and parent outputs. Trained on MNIST with a margin loss and a reconstruction regularizer, it reports 0.25% test error on MNIST, 79% accuracy on affNIST against 66% for a convolutional baseline, and 5.0% to 5.2% error on MultiMNIST overlapping digit pairs. It also reports 10.6% on CIFAR-10, 2.7% on smallNORB and 4.3% on SVHN. The authors argue that routing-by-agreement implements explaining away for highly overlapping objects.",
+  "named_models": [
+    "CapsNet",
+    "MultiMNIST CapsNet",
+    "Dynamic routing (routing-by-agreement)"
+  ],
+  "mechanisms": [
+    {
+      "name": "Squashing non-linearity",
+      "what_it_does": "Maps a capsule's total input s_j to an output v_j whose length is below 1, so length can be read as presence probability (eq. 1).",
+      "page": 2
+    },
+    {
+      "name": "Routing-by-agreement",
+      "what_it_does": "Sets coupling coefficients by a softmax over logits b_ij and, for r iterations, adds the scalar product of each prediction with the parent output to the logits (eq. 3 and Procedure 1).",
+      "page": 3
+    },
+    {
+      "name": "Margin loss",
+      "what_it_does": "Penalises the length of the digit-capsule output below m+ = 0.9 for the present class and above m- = 0.1 for absent classes, with down-weighting lambda = 0.5 (eq. 4).",
+      "page": 3
+    },
+    {
+      "name": "Reconstruction regularizer",
+      "what_it_does": "Decodes the correct digit capsule through three fully connected layers and adds the scaled squared error (scale 0.0005) to the margin loss.",
+      "page": 4
+    },
+    {
+      "name": "Convolutional capsule layers with weight sharing",
+      "what_it_does": "PrimaryCapsules are 32 channels of 8D capsules on a 6 x 6 grid whose capsules share weights; DigitCaps holds one 16D capsule per class with its own transformation matrix W_ij.",
+      "page": 3
+    },
+    {
+      "name": "None-of-the-above category",
+      "what_it_does": "Adds an orphan category to the routing softmax for CIFAR-10. The paper gives one sentence and no procedure.",
+      "page": 8
+    },
+    {
+      "name": "Place-coding versus rate-coding of position",
+      "what_it_does": "The argument that capsule dimensionality should rise up the hierarchy, from the shift from place-coding to rate-coding. Cited as a motivation rather than a mechanism of the network.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 4,
+    "state_variables": [
+      "v_j",
+      "s_j",
+      "b_ij",
+      "c_ij",
+      "uhat_j|i",
+      "a_ij"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": [
+      "MNIST Adam base step size",
+      "MNIST learning-rate decay period",
+      "MNIST batch size",
+      "Weight initialization",
+      "Margin-loss batch size",
+      "Total MNIST training epochs",
+      "Adam default values (stated only as TensorFlow defaults)"
+    ],
+    "table_page": 5
+  },
+  "integration": {
+    "method": "Adam optimizer with TensorFlow default parameters and exponentially decaying learning rate; feedforward network trained by gradient descent, so no numerical integration scheme applies",
+    "step": null,
+    "stated_on_page": "4"
+  },
+  "simulations": [
+    {
+      "name": "MNIST routing-iteration and reconstruction ablation",
+      "figure": "Table 1",
+      "shows": "Error rates over 3 trials for 1 or 3 routing iterations, with and without reconstruction: 0.25% best (3 iterations, reconstruction) against 0.39% baseline",
+      "inputs_printed": true
+    },
+    {
+      "name": "Reconstructions from the 16D digit capsule",
+      "figure": "Fig. 3",
+      "shows": "Reconstructions on MNIST test images, including a failure case confusing 5 and 3",
+      "inputs_printed": true
+    },
+    {
+      "name": "Dimension perturbation of the digit capsule",
+      "figure": "Fig. 4",
+      "shows": "One of 16 dimensions almost always encodes width; others encode skew, stroke thickness and localized parts",
+      "inputs_printed": true
+    },
+    {
+      "name": "Affine transfer from MNIST to affNIST",
+      "figure": null,
+      "shows": "CapsNet 79% against 66% for a convolutional net with max pooling and dropout; the CapsNet was under-trained and stopped early",
+      "inputs_printed": true
+    },
+    {
+      "name": "MultiMNIST segmentation by reconstruction",
+      "figure": "Fig. 5",
+      "shows": "Overlapping digit pairs segmented by reconstruction from the top two digit capsules; 5.0% (text) or 5.2% (Table 1) classification error against 8.1% baseline",
+      "inputs_printed": true
+    },
+    {
+      "name": "CIFAR-10 ensemble",
+      "figure": null,
+      "shows": "10.6% error for an ensemble of seven models on 24 x 24 patches with 64 primary capsule types",
+      "inputs_printed": true
+    },
+    {
+      "name": "smallNORB with MNIST architecture",
+      "figure": null,
+      "shows": "2.7% error on 32 x 32 crops of 48 x 48 resized images",
+      "inputs_printed": true
+    },
+    {
+      "name": "SVHN with a smaller network",
+      "figure": null,
+      "shows": "4.3% test error on the 73,257-image training split",
+      "inputs_printed": true
+    },
+    {
+      "name": "Routing-logit convergence and CIFAR-10 training loss",
+      "figure": "Figs. A.1 and A.2 (Appendix A)",
+      "shows": "Average routing-logit change settles near 500 MNIST epochs (0.007 at iteration two, 1e-5 at iteration five); three routing iterations reach lower CIFAR-10 training loss than one",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "MNIST Adam base step size, decay schedule and batch size are not printed",
+      "Weight initialization is not printed",
+      "Total MNIST training epochs are not stated; 500 epochs is only where the routing-logit change settles",
+      "The none-of-the-above routing category has no procedure"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Training settings for MNIST (learning rate, decay, batch size, initialization, epochs), which this paper does not supply"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Hinton et al. 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Hinton et al. 2011",
+      "relation": "extends"
+    },
+    {
+      "work": "Ba et al. 2014",
+      "relation": "compares"
+    },
+    {
+      "work": "Jaderberg et al. 2015",
+      "relation": "compares"
+    },
+    {
+      "work": "Wan et al. 2013",
+      "relation": "compares"
+    },
+    {
+      "work": "Zeiler and Fergus 2013",
+      "relation": "compares"
+    },
+    {
+      "work": "Chang and Chen 2015",
+      "relation": "compares"
+    },
+    {
+      "work": "Cireşan et al. 2011",
+      "relation": "compares"
+    },
+    {
+      "work": "Goodfellow et al. 2013",
+      "relation": "compares"
+    },
+    {
+      "work": "Greff et al. 2016",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Routing-by-agreement should be far more effective than the routing implemented by max-pooling",
+      "page": 2
+    },
+    {
+      "claim": "Dynamic routing is an effective way to implement explaining away for segmenting highly overlapping objects",
+      "page": 2
+    },
+    {
+      "claim": "The reconstruction regularizer boosts routing performance by enforcing the pose encoding in the capsule vector",
+      "page": 5
+    },
+    {
+      "claim": "Each DigitCaps capsule learns a more robust representation for each class than a traditional convolutional network, shown by 79% against 66% on affNIST",
+      "page": 6
+    },
+    {
+      "claim": "The distributed vector code is exponentially more efficient than a one-hot code for the same entity",
+      "page": 9
+    }
+  ],
+  "limits_stated": [
+    "The capsule system likes to account for everything in the image, which hurts on CIFAR-10 where backgrounds are too varied for a net of this size (section 7, p.8)",
+    "The one-instance-per-location representational assumption, motivated by crowding (section 8, p.9)",
+    "Research on capsules needs a lot more small insights before it can outperform developed technology (p.9)",
+    "More routing iterations increase capacity and tend to overfit (Appendix A, p.11)",
+    "Only one straightforward implementation of capsules is explored, not the whole space (section 2, p.2)",
+    "The affNIST CapsNet was under-trained and stopped early (section 5.2, p.6)"
+  ],
+  "open_points": [
+    "MultiMNIST classification error is 5.0% in section 6.2 and 5.2% in Table 1; the paper does not reconcile them",
+    "Parameter count is 8.2M in section 5 and 11.36M for the MultiMNIST CapsNet, which the text describes as differing from the MNIST model only in its decay period; unexplained",
+    "MNIST Adam learning rate, decay schedule, batch size and weight initialization are not determined by the text",
+    "The MultiMNIST baseline pooling type is not stated (2 x 2, stride 2)",
+    "The 0.25% comparison names no specific deeper network; the Fig. 1 caption cites Chang and Chen (2015)",
+    "Total MNIST epochs (about 1250) is read from the Fig. A.1 axis and is approximate",
+    "Figure contents were read from page images, not from extracted text"
+  ],
+  "lamina": [
+    "none: the paper is a feedforward capsule network trained by Adam; its squashing function (eq. 1) and routing softmax (eq. 3) share no term with the kernel, pathway, layer, match or learning modules of lamina"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Parameters"
+    ]
+  },
+  "verdict_note": "The Adam base step size, decay schedule and weight initialization are not printed on any page; the paper says only Adam with TensorFlow default parameters (p. 4), so every reported simulation needs optimizer constants from outside the paper."
+}

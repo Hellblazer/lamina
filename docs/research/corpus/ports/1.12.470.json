@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.470",
+  "headline": "Figure 5A synthetic-image simulation: line and circle segments come out roughly 2.5 times as salient as noise segments (PDF p. 14).",
+  "headline_page": "14",
+  "equations_complete": false,
+  "state_variables": 2,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 4,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 4,
+  "missing_total": 10,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 9,
+  "quantitative_target": true,
+  "one_line": "V1 circuit of excitatory-inhibitory segment pairs and colinear excitation; its synthetic image makes lines and circles roughly 2.5 times as salient as noise.",
+  "items": [
+    {
+      "item": "Integration method for the simulation",
+      "class": "numerical-procedure",
+      "page": "31-33",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Time step of the integration (alpha = 1 fixes only the time unit)",
+      "class": "numerical-procedure",
+      "page": "7, 31-33",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Grid geometry and size for the Figure 5A run (hexagonal or Manhattan not fixed for this run; number of grid points not stated)",
+      "class": "numerical-procedure",
+      "page": "6, 14",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Boundary handling at the image edges (periodic condition is printed only for the line in section 3.5)",
+      "class": "numerical-procedure",
+      "page": "18",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial state of the excitatory and inhibitory cells at input onset",
+      "class": "initial-condition",
+      "page": "14",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Background noise distribution (average temporal width and height 0.1 are printed; no distribution is given)",
+      "class": "input",
+      "page": "32",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Set S summed over in the normalization numerator of A.6 (only the denominator neighbourhood S_i is defined)",
+      "class": "function-or-kernel",
+      "page": "32",
+      "status": "named_source_not_held",
+      "source": "Heeger (1992), 1.12.556",
+      "where": "p. 3-4, eqs (4) and (5): divisive pool over all mechanisms, described in words as orientations and nearby spatial frequencies; no grid set S is given"
+    },
+    {
+      "item": "Third case of the inhibitory gain A.2 printed as 0 < L_y <= y, where L_y <= y is probably meant",
+      "class": "function-or-kernel",
+      "page": "31",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Sign rule for the angles theta1 and theta2 in the J and W kernels (given in words only)",
+      "class": "function-or-kernel",
+      "page": "33",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Signed fractional power in W, (beta/d)^1.5 and (Delta theta/(pi/4))^1.5, printed without absolute-value signs",
+      "class": "function-or-kernel",
+      "page": "33",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

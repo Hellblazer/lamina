@@ -1,0 +1,47 @@
+{
+  "tumbler": "1.12.273",
+  "headline": "Figure 6 (p. 8): predicted response profiles of one sample cell with tuning 30 + 20 cos(w - 0 deg) at the reference posture, under Cartesian spatial and joint angle coordinates, for counterclockwise and clockwise traversal of the elliptical path; mean firing 21 and 39 imp/s under joint angle.",
+  "headline_page": "p. 8 (caption and text p. 7-8)",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 0,
+  "printed_items": 13,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 0,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 2,
+  "quantitative_target": true,
+  "one_line": "The Figure 6 elliptical simulation can be rebuilt from printed kinematics and eq. (5), except the ellipse geometry, the two-thirds speed law and the sample cell synergy, none of which is printed. xi is not counted because it cancels in b1 times |w(t)|/|w_ref|; tau only shifts the time axis; the bin count is a sampling density of an algebraic rate. The abstract says three coordinate systems are simulated, but Figure 6 shows two (Cartesian and joint angle).",
+  "items": [
+    {
+      "item": "Ellipse geometry: centre and semi-axes of the traversed ellipse. Figure 5A draws it and the text gives the arclength (87 cm), but no centre or axis length is printed. The response depends on the path, so this is needed.",
+      "class": "input",
+      "page": "p. 7 (Figure 5A)",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Speed law of the elliptical traversal: velocity as a function of path curvature under the two-thirds power law. The text names the law and fixes the constant by the 87 cm in 1 s normalization, but prints no equation for its form (the exponent on curvature).",
+      "class": "function-or-kernel",
+      "page": "p. 7",
+      "status": "named_source_not_held",
+      "source": "Lacquaniti, Terzuolo and Viviani (1983), cited on p. 7 for the two-thirds law; no title match in pipeline/titles.tsv or pipeline/aliases.tsv, so not held",
+      "where": null
+    },
+    {
+      "item": "Normalized synergy (theta*, phi*) of the sample cell with spatial pd 0 degrees at the reference posture (30, 120) degrees. No synergy is printed. From A5 at the reference posture, the pd direction forces phi* = 0 and theta* < 0 up to scale, which makes the cell a pure shoulder synergy; this is a derivation the paper does not state, and the scale cancels in the response.",
+      "class": "input",
+      "page": "p. 7 (cell); p. 12 (A5)",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

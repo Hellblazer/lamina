@@ -1,0 +1,87 @@
+{
+  "tumbler": "1.12.283",
+  "title": "Advances in Adaptive Resonance Theory for Object Identification and Recognition in Image Processing",
+  "authors": ["Zangana, H. M.", "Mustafa, F. M.", "Omar, M."],
+  "year": 2025,
+  "venue": "Jurnal Ilmiah Computer Science (JICS) 3(2), 86-100",
+  "kind": "review",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": ["adaptive-resonance-theory", "vigilance", "stability-plasticity", "fuzzy-art", "cifar-10", "imagenet", "object-recognition", "intrusion-detection", "memristor-art", "confusion-matrix", "review-paper"],
+  "summary": "A review-style paper on applications of Adaptive Resonance Theory to object identification and recognition in image processing. It summarizes about two dozen cited ART works in a table and gives a generic ART training pipeline in prose. It reports the authors' ART results of 92% accuracy on CIFAR-10 and 89% on ImageNet, with precision 91%, recall 88% and F1 89.5%, and a confusion matrix on CIFAR-10. The paper gives no network, protocol, split, baseline or parameter value, so the headline numbers cannot be checked from the text.",
+  "named_models": ["Adaptive Resonance Theory (ART)", "ART-1", "ART-2", "Fuzzy ART", "ConvART", "iCVI-ARTMAP", "fusion ART", "FIART", "memristor-based ART", "ensemble semi-supervised ART", "fuzzy accurate-updating symmetric ART"],
+  "mechanisms": [
+    {"name": "vigilance criterion", "what_it_does": "Decides whether the best-matching prototype resonates with the input; if the criterion is met the prototype is updated, otherwise a new prototype is created.", "page": "p. 94"},
+    {"name": "prototype matching and creation", "what_it_does": "Compares an input with stored prototypes by a similarity measure (Euclidean distance named as an example) and creates a new prototype when no match passes vigilance.", "page": "p. 94"},
+    {"name": "resonance and learning", "what_it_does": "Updates the best-matching prototype when vigilance is met. The update rule is stated in words only.", "page": "p. 94"},
+    {"name": "stability-plasticity balance", "what_it_does": "The paper ties the balance between stable memory and adaptation to new inputs to the vigilance parameter.", "page": "p. 98"},
+    {"name": "fuzzy logic integration", "what_it_does": "Adds fuzzy logic to ART for role-based profiling (Brahma and Panigrahi 2021) and for continuous inputs (Fuzzy ART).", "page": null},
+    {"name": "memristor synapse emulation", "what_it_does": "Implements ART on a memristor-based neuromorphic substrate (Alam et al. 2020), reported in Figure 2 as lower power use.", "page": "p. 88"},
+    {"name": "episodic memory (fusion ART)", "what_it_does": "Uses fusion ART as an episodic memory for robot control (Leconte et al. 2014, as cited).", "page": null},
+    {"name": "cluster validity index with ART reset", "what_it_does": "iCVI-ARTMAP resets on an incremental cluster-validity measure (da Silva et al. 2022, as cited).", "page": null},
+    {"name": "backpropagation pretraining", "what_it_does": "A cited ART variant pretrained by backpropagation (Zhang et al. 2023, as cited).", "page": null}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["vigilance threshold", "learning rate", "distance metric", "network size", "training schedule", "number of epochs", "train-test split", "random seeds", "step size"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Result 1: object recognition accuracy", "figure": "Figure 4 (section 4.1, item 1)", "shows": "Accuracy of about 92 on CIFAR-10 and about 89 on ImageNet, matching the printed 92% and 89%.", "inputs_printed": false},
+    {"name": "Result 2: precision, recall, F1", "figure": "Figure 5 (section 4.1, item 2)", "shows": "Precision about 91, recall about 88, F1 about 89.5, matching the printed values.", "inputs_printed": false},
+    {"name": "Result 3: confusion matrix on CIFAR-10", "figure": "Figure 6 (section 4.1, item 3)", "shows": "Only non-diagonal 1s are cat predicted as dog and dog predicted as cat; the matrix is not a count over a test set as printed.", "inputs_printed": false},
+    {"name": "literature data charts", "figure": "Figures 1 to 3 (sections 2.1, 2.2, 2.4)", "shows": "Figure 1: ART versus unnamed Traditional NN on accuracy, precision and recall (ART precision about 0.95 against printed 91%). Figure 2: ART versus ART with memristor on power and speed, with no unit. Figure 3: traditional IDS versus ART-based IDS on detection and false positive rates. No source or protocol is given for any of them.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "ART is competitive with or better than traditional neural networks on noisy data and real-time learning.", "source_cited": null},
+    {"finding": "ART intrusion detection shows precision and recall as observed in the authors' experiments (section 4.2, item 3).", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["No numbered or displayed equations on any page", "No parameter value for any ART network", "No protocol, network size, split or code for the headline accuracy figures"],
+    "what_a_port_needs_from_elsewhere": ["The equations of ART from the cited theory sources (Carpenter and Grossberg 1998; Grossberg 2013, 2020)", "A protocol and network configuration for the reported accuracy figures, from a source other than this paper"]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1998)", "relation": "uses"},
+    {"work": "Grossberg (2013)", "relation": "uses"},
+    {"work": "Grossberg (2020)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter and Grossberg (1998)", "Grossberg (2013)", "Grossberg (2020)"],
+  "key_claims": [
+    {"claim": "The authors' ART network reaches 92% accuracy on CIFAR-10 and 89% on ImageNet.", "page": "p. 95"},
+    {"claim": "ART outperforms traditional neural networks in noisy and dynamic settings.", "page": "p. 86"},
+    {"claim": "ART adapts to new inputs without extensive retraining.", "page": "p. 98"},
+    {"claim": "Future work: deep feature extraction, dynamic adjustment of the vigilance parameter, and hybrids with CNNs and RNNs.", "page": "p. 98"}
+  ],
+  "limits_stated": [
+    "Difficulty separating visually similar object categories.",
+    "The stability-plasticity balance depends on the vigilance parameter, which the paper says needs tuning."
+  ],
+  "open_points": [
+    "Whether the 92%, 89%, 91%, 88% and 89.5% figures come from an experiment run by the authors; no protocol, network, baseline or split is given.",
+    "Whether the authors' network is an ART variant; section 3.2 names only candidates.",
+    "Figure 1 precision (about 0.95) and recall (about 0.90) bars differ from the printed 91% and 88%; the paper does not say why.",
+    "Source and baselines of Figures 1 to 3, including the unnamed Traditional NN and Traditional IDS.",
+    "Whether Euclidean distance as the match similarity is the paper's choice or a summary of a cited work.",
+    "The vigilance analysis listed as a contribution in the introduction has no printed analysis."
+  ],
+  "lamina": [
+    "kernel: none; the paper gives no shunting rate or signal function.",
+    "pathway: none; no term, gate or learning law is written out.",
+    "layer: none.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: bears on ART search and reset in prose only (vigilance criterion, prototype matching, creation of a new prototype on failure), section 3.3, p. 94.",
+    "learning: bears on the prototype update in words only (section 3.3); no learning law is given."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "No equation is printed on any page (all 15 PDF pages viewed, Equations section and Audit A; the matching rule at p. 94 is in words only), so the iff rule gives not-a-model, and the theory's equations are only cited to Carpenter and Grossberg (1998) and Grossberg (2013, 2020)."
+}

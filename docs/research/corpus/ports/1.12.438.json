@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.438",
+  "headline": "The da Vinci stereopsis display of Figure 5 (PDF p. 16): thick bar near, thin bar far in the V4 surface row.",
+  "headline_page": "16",
+  "one_line": "Spiking 3D LAMINART model of stereopsis and surface perception; its headline da Vinci simulation shows a thick bar near and a thin bar far.",
+  "equations_complete": true,
+  "state_variables": 14,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 6,
+  "quantitative_target": false,
+  "items": [
+    {
+      "item": "Reversal potentials E_leak, E_excit, E_inhib of the integrate-and-fire membrane",
+      "class": "constant",
+      "page": "34",
+      "status": "named_source_not_held",
+      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Membrane capacitance constant tau of eq. (1)",
+      "class": "constant",
+      "page": "34",
+      "status": "named_source_not_held",
+      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Leak conductance g_leak (A in eqs. 3 and 4)",
+      "class": "constant",
+      "page": "34",
+      "status": "named_source_not_held",
+      "source": "Hodgkin 1964, named for the shunting membrane equations; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Which membrane form (scaled eq. 3 or additive eq. 4) each cell type uses; the paper says 'in some cases' and names none",
+      "class": "equation",
+      "page": "34",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Filling-in and V4 diffusion constant epsilon (given only as << 1) in eqs. 31, 32, 44",
+      "class": "constant",
+      "page": "41, 43",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Normalising constants N+ and N- of the oriented kernels in eqs. 12 and 13",
+      "class": "constant",
+      "page": "36",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Figure 5 stimulus: bar positions, widths and luminance levels of the da Vinci display (shown only as an image)",
+      "class": "input",
+      "page": "16",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial state of all state variables, including the habituating gate Psi of eq. 36",
+      "class": "initial-condition",
+      "page": "not stated (pp. 15 to 43)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Numerical integration scheme beyond a discrete step of 0.001 in Matlab",
+      "class": "numerical-procedure",
+      "page": "15",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

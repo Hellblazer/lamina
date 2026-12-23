@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.441",
+  "headline": "Subplate learns orientation and ocular dominance maps, and layer 4 copies them: 80% of layer 4 cells share the subplate peak orientation and LGN-to-layer 4 fields correlate 96% with LGN-to-subplate fields (Figure 4, PDF 19; numbers PDF 20).",
+  "headline_page": "PDF 19",
+  "one_line": "Grossberg and Seitz's V1 development model: subplate learns orientation and ocular dominance maps that layer 4 then copies, with 80% orientation match.",
+  "equations_complete": true,
+  "quantitative_target": true,
+  "state_variables": 8,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 8,
+  "items": [
+    {
+      "item": "Threshold applied to the normal random numbers that drive the retina (value not printed; the paper gives only the resulting 5 to 10% active cells)",
+      "class": "constant",
+      "page": "PDF 42",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Mean and standard deviation of the normal distribution generating the retinal input",
+      "class": "input",
+      "page": "PDF 42 to 43",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Form of the ipsilateral eye's random initial receptive fields in the binocular stage",
+      "class": "initial-condition",
+      "page": "PDF 12, 18",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Distribution of the spatially limited white noise giving initial LGN-to-subplate weights",
+      "class": "initial-condition",
+      "page": "PDF 17, 46",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Distribution of the random initial LGN-to-layer 4 weights (the paper says zero or random, and does not give the random form)",
+      "class": "initial-condition",
+      "page": "PDF 19 to 20, 47",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Equilibrium rule for the retinal activity computed at steady state (solver and tolerance)",
+      "class": "numerical-procedure",
+      "page": "PDF 15, 42",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Fixed time step, and the time-scale ratio of the Euler-integrated weight learning (the paper prints no fixed step size)",
+      "class": "numerical-procedure",
+      "page": "PDF 15, 42",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stopping rule for each stage (\"until the weights converge\") and the run length within the printed range of 20,000 to 100,000 iterations",
+      "class": "numerical-procedure",
+      "page": "PDF 15, 30",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Weight-conservation step in eqs 11 and 15 (the printed rules do not hold total weight constant; the paper says they conserve it, and attributes the limit to Elliott and Shadbolt 1999 as a similar model)",
+      "class": "function-or-kernel",
+      "page": "PDF 46",
+      "status": "named_source_not_held",
+      "source": "Elliott and Shadbolt (1999), named in the text; no title match in titles.tsv or aliases.tsv. Purves (1988), also named, has no match either.",
+      "where": "Note PDF 46 (Conservation and trophic limit); the note's Parameters section records the same gap"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+ "tumbler": "1.12.511",
+ "title": "Texture Segregation Causes Early Figure Enhancement and Later Ground Suppression in Areas V1 and V4 of Visual Cortex",
+ "authors": [
+  "Poort, J.",
+  "Self, M. W.",
+  "van Vugt, B.",
+  "Malkki, H.",
+  "Roelfsema, P. R."
+ ],
+ "year": 2016,
+ "venue": "Cerebral Cortex",
+ "kind": "experimental-data",
+ "family": [
+  "boundary-surface-vision",
+  "laminar-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "figure-ground-modulation",
+  "figure-enhancement",
+  "ground-suppression",
+  "texture-segregation",
+  "region-filling",
+  "laminar-feedback",
+  "csd",
+  "mua",
+  "som-vip-interneurons",
+  "v1",
+  "v4",
+  "monkey-electrophysiology"
+ ],
+ "summary": "Reports multiunit activity in V1 (102 sites in Experiment 1, 408 laminar sites in Experiment 2) and V4 (36 sites) of monkeys during a texture-segregation figure-detection task, with laminar current source density in V1. Figure enhancement comes first (82 ms in V1, 57 ms in V4, first epoch) and ground suppression later (137 ms and 133 ms). Both effects are strongest in superficial and deep layers, and CSD sinks tie figure enhancement to layers 1, 2 and 5, which the authors read as feedback from V2, with V4 and area TEO as likely sources of suppression. The two effects are uncorrelated across neurons in V1 and in V4's first epoch. The paper is not a model and reports no simulation.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "figure enhancement (FUM)",
+   "what_it_does": "Raises the response to a figure in the receptive field relative to a uniform texture, attributed to excitatory top-down feedback to neurons tuned to the same orientation (hypothesis, not implemented).",
+   "page": "PDF p. 7; PDF p. 11"
+  },
+  {
+   "name": "ground suppression (UGM)",
+   "what_it_does": "Lowers the response to a background whose figure lies outside the receptive field, attributed to weaker feedback into layers 1, 2 and 5 of V1 with a decrease in synaptic drive; alternative reading of background sources in layers 1, 2 and 5 with a sink in layer 6 is named and not excluded.",
+   "page": "PDF p. 10"
+  },
+  {
+   "name": "boundary detection by local orientation-tuned inhibition",
+   "what_it_does": "Local inhibition between nearby neurons with the same orientation preference is weaker at figure boundaries, giving an early enhancement at the boundary (verbal scheme, attributed to Grossberg and Mingolla 1985 in the literature).",
+   "page": "PDF p. 11"
+  },
+  {
+   "name": "region filling",
+   "what_it_does": "Named as the third phase of texture segregation (figure enhancement); the paper gives no filling-in mechanism or equation.",
+   "page": "PDF p. 11"
+  },
+  {
+   "name": "SOM and VIP interneuron circuits",
+   "what_it_does": "Speculated roles: SOM interneurons in boundary detection and later in ground suppression, VIP disinhibition in region filling, drawn from mouse work and applied to this task as speculation.",
+   "page": "PDF p. 12"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 9,
+  "not_printed": [
+   "fitted constants d, c, mu, sigma and alpha of the latency fit f(t)",
+   "fitted constants a, mu and sigma of the Gaussian sink fit g(t)",
+   "conversion factor from A m^-3 to uA mm^-3 for CSD",
+   "bootstrap threshold for cluster significance of CSD t-maps"
+  ],
+  "table_page": "PDF p. 5"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": false
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Figure enhancement precedes ground suppression in V1 and V4 (about 50 ms apart in the first epoch; 82 and 137 ms in V1, 57 and 133 ms in V4).",
+   "source_cited": null
+  },
+  {
+   "finding": "Figure enhancement and ground suppression are strongest in superficial and deep layers of V1 and weakest in layer 4, with CSD sinks in layers 1, 2 and 5.",
+   "source_cited": null
+  },
+  {
+   "finding": "Figure enhancement and ground suppression are not correlated across neurons in V1 (both epochs) and in V4 in the first epoch, read as evidence that they are separate processes.",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The paper is electrophysiology with no circuit model or dynamical equation, so there is no circuit to port.",
+   "The fitted constants of the latency and sink fits are not reported.",
+   "The feedback strength, lateral connection kernels and mapping from MUA to firing rate are not given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A circuit model to target, from the laminar or boundary parts of the kit.",
+   "Feedback strength and lateral connection kernels, which the paper does not supply.",
+   "A mapping from MUA to firing rate.",
+   "The CSD unit conversion factor."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Poort et al. 2012",
+   "relation": "uses"
+  },
+  {
+   "work": "Self et al. 2012",
+   "relation": "uses"
+  },
+  {
+   "work": "Self et al. 2013",
+   "relation": "uses"
+  },
+  {
+   "work": "Roelfsema et al. 2003",
+   "relation": "uses"
+  },
+  {
+   "work": "Thompson et al. 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Motter 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Motter 2009",
+   "relation": "uses"
+  },
+  {
+   "work": "Chen et al. 2014",
+   "relation": "compares"
+  },
+  {
+   "work": "Gilad et al. 2013",
+   "relation": "compares"
+  },
+  {
+   "work": "Scholte et al. 2008",
+   "relation": "compares"
+  },
+  {
+   "work": "Likova and Tyler 2008",
+   "relation": "compares"
+  },
+  {
+   "work": "Strother et al. 2012",
+   "relation": "compares"
+  },
+  {
+   "work": "Landman et al. 2003",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Self et al. 2013 (laminar CSD method)",
+  "Roelfsema et al. 2003 (latency fit)",
+  "Thompson et al. 1996 (latency fit)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Figure enhancement and ground suppression both contribute to figure-ground modulation in V1 and V4 and are separate processes, shown by their timing difference and the lack of correlation across neurons.",
+   "page": "PDF p. 7-8"
+  },
+  {
+   "claim": "The laminar profiles of both processes, strongest in superficial and deep layers, are consistent with feedback from higher visual areas into layers 1, 2 and 5, in particular V2.",
+   "page": "PDF p. 10"
+  },
+  {
+   "claim": "A figure far from a neuron's receptive field suppresses that neuron's background response through reduced feedback.",
+   "page": null
+  },
+  {
+   "claim": "Boundary detection, region filling and ground suppression depend on SOM and VIP interneuron circuits at successive times; this is speculation.",
+   "page": "PDF p. 12"
+  }
+ ],
+ "limits_stated": [
+  "The causal chain is not fully known; V4 may act on V1 directly or through V2.",
+  "The higher areas producing ground suppression are not known, and the effect of horizontal connections is not measured.",
+  "The CSD laminar profiles are differences between conditions, so the opposite reading (background sources in layers 1, 2 and 5 with a sink in layer 6) is not excluded.",
+  "The distribution of attention was not explicitly tested; suppression may reflect attention shifting away from the ground, though it is present in the first epoch.",
+  "The recorded signal is MUA, which pools the spikes of several single units within about 150 micrometres of the electrode tip.",
+  "Covert eye-movement planning in the first epoch cannot be entirely ruled out."
+ ],
+ "open_points": [
+  "The meanings of c and d in f(t) are given only as the non-dissipating and dissipating component; the pairing is inferred from word order.",
+  "The f(t) equation is printed with one parenthesis unclosed, and the grouping of the two Gaussian terms is not settled by the page.",
+  "The gap between compartments (0.5 to 0.6 mm and -0.1 to 0 mm) is unassigned; whether those sites are excluded is not stated.",
+  "Multiple-comparison correction for the correlations is not stated; the second-epoch V4 correlation (r = -0.53, P < 0.01) fails when monkeys are analysed separately.",
+  "Whether MUA sites were pooled across monkeys before the Experiment 1 latency fits is not stated.",
+  "Figure 2 and Figure 3 values are approximate readings from the page images.",
+  "The bootstrap threshold for cluster significance is not stated."
+ ],
+ "lamina": [
+  {
+   "area": "layer",
+   "how": "Gives layer-resolved MUA and CSD targets: layer 4 as the feedforward target (earliest sinks), layers 1, 2 and 5 as feedback recipients, layer 6 as a source in the alternative reading."
+  },
+  {
+   "area": "fillingin",
+   "how": "Names a region-filling phase with a hypothesised top-down mechanism; no filling-in equation, so it is a target for a later filling-in model only."
+  },
+  {
+   "area": "kernel",
+   "how": "Fits latency and sink curves with a Gaussian and exponential form; gives no shunting rate or signal function."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations (f(t) parenthesis as printed)"
+  ]
+ },
+ "verdict_note": "The paper prints no model equations: its only displayed formulas are the CSD and latency-fit analysis formulas on PDF p. 5, and it reports no simulation, so kind stays experimental-data and the port verdict stays not-a-model."
+}

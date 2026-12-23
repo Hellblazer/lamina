@@ -1,0 +1,280 @@
+{
+ "tumbler": "1.12.489",
+ "title": "Network model of top-down influences on local gain and contextual interactions in visual cortex",
+ "authors": [
+  "Valentin Piëch",
+  "Wu Li",
+  "George N. Reeke",
+  "Charles D. Gilbert"
+ ],
+ "year": 2013,
+ "venue": "PNAS",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision"
+ ],
+ "tags": [
+  "feedback-gain",
+  "feedback-set-point",
+  "contour-integration",
+  "pop-out",
+  "e-i-node-pair",
+  "long-range-horizontal",
+  "phase-plane",
+  "divisive-inhibition",
+  "subtractive-inhibition",
+  "attentional-envelope"
+ ],
+ "summary": "The paper models V1 contour interactions as a grid of excitatory-inhibitory node pairs, one per orientation column, joined by long-range horizontal connections. A feedback gain scales local recurrence and inhibition together. When the feedback set point matches input strength, changing the gain leaves the bottom-up steady state unchanged, shown by phase-plane analysis of a two-node module. Simulations on a natural image and a collinear pop-out stimulus show contour integration, sharpening and noise suppression, and the model reproduces the onset response and contour-related facilitation of monkey V1 recordings. Of three node types, two gave stable behaviour.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "Two-node E-I module",
+   "what_it_does": "Excitatory node x with self-recurrence and inhibition from inhibitory node y, which x drives; threshold-linear responses with threshold 1 and slopes m_x = 1, m_y = 2.",
+   "page": 2
+  },
+  {
+   "name": "Feedback gain FB_gain",
+   "what_it_does": "Scales local self-recurrence (g_xx or J_xx) and inhibition (g_xy or J_xy) in the same proportion; with the set point matched, changing it leaves the bottom-up steady state unchanged.",
+   "page": 4
+  },
+  {
+   "name": "Feedback set point FB_set point",
+   "what_it_does": "Sets the ratio of recurrence to inhibition. Made linearly proportional to input i_e, with J_xy adjusted inversely to i_e by a mechanism the paper leaves unspecified.",
+   "page": 7
+  },
+  {
+   "name": "Long-range E-E kernel L_xx",
+   "what_it_does": "Gaussian distance falloff with cocircular geometry, strongest for collinear pairs.",
+   "page": 3
+  },
+  {
+   "name": "Long-range E-I kernel L_yx",
+   "what_it_does": "Gaussian distance falloff favouring side-by-side parallel flanking elements; runs from excitatory to inhibitory nodes.",
+   "page": 3
+  },
+  {
+   "name": "Top-down attentional envelope on FB_gain",
+   "what_it_does": "Gaussian envelope convolved with a nine-element vertical line; FB_gain is 1.0 in the background and about 3.0 at the contour centre.",
+   "page": 7
+  },
+  {
+   "name": "Conductance and current node forms",
+   "what_it_does": "Conductance-based node with subtractive inhibition (Eq. 1), current-based node with subtractive inhibition (Eq. 5), and current-based node with divisive inhibition (Eq. 7).",
+   "page": 2
+  }
+ ],
+ "equations": {
+  "numbered_count": 25,
+  "state_variables": [
+   "x (excitatory node)",
+   "y (inhibitory node)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 35,
+  "not_printed": [
+   "step size of the full-network integration",
+   "name of the integrator",
+   "k(g_e), the function in the conductance-form feedback relations",
+   "G_0e and G_0i, the background conductances",
+   "Delta g_e and Delta g_i, the lateral conductance terms",
+   "absolute values of J_xy and g_xy"
+  ],
+  "table_page": 4
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": 4
+ },
+ "simulations": [
+  {
+   "name": "Phase-plane analysis of the two-node conductance model",
+   "figure": "Fig. 2",
+   "shows": "Nullclines and trajectories at small and large FB_gain; steady states independent of FB_gain in the set-point-matched column; stability at large input.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Lena image through three configurations",
+   "figure": "Fig. 3",
+   "shows": "Weak inputs amplified and contours sharpened with a fixed set point (C); full input range kept with the set point matched (D); conductance-based model in E and F.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Collinear pop-out of a nine-bar contour",
+   "figure": "Fig. 4A to C",
+   "shows": "Time course of centre excitatory and inhibitory nodes for one, five and nine bars, compared with monkey recordings.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Robustness to additive noise on the Lena stimulus",
+   "figure": "Fig. 4D to F",
+   "shows": "Graceful degradation with noise sigma 0, 0.2 and 0.4; onset response less sensitive to noise than later response.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Onset response of superficial V1 excitatory and inhibitory responses to a contour in a random background",
+   "source_cited": "Li, Piëch and Gilbert 2006 (ref. 2), monkey recordings from 24 putative excitatory and 6 putative inhibitory neurons"
+  },
+  {
+   "finding": "Contour-related facilitation, which the recordings place as delayed by 100 to 150 ms",
+   "source_cited": "refs. 2 and 3"
+  },
+  {
+   "finding": "Task-dependent gain of the contour response",
+   "source_cited": "refs. 2 and 3 (perceptual learning text)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "k(g_e) is undefined on any page, so the conductance-form feedback relations cannot be implemented as printed",
+   "The integrator and step size of the full-network simulation are not printed",
+   "The set-point matching mechanism is described as unspecified",
+   "The stability analysis of the current-based models is in SI Text, which is not in this paper's text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A value and definition of k(g_e)",
+   "The full-network integrator and step size",
+   "An implementation of the set-point rule (FB_set point linear in i_e, J_xy inverse to i_e) to reproduce Fig. 3D",
+   "The SI Text stability analysis"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Shelley et al. (2002)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Nowak et al. (2003)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Stettler et al. (2002)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Freeman and Adelson (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Sigman et al. (2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carandini and Heeger (1994)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Heeger (1992)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Li, Piëch and Gilbert (2006)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gintautas et al. (2011)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ernst et al. (2004)",
+   "relation": "compares"
+  },
+  {
+   "work": "Grossberg and Mingolla (1985)",
+   "relation": "compares"
+  },
+  {
+   "work": "Li (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ullman (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "VanRullen et al. (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Yen and Finkel (1998)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Shelley et al. (2002), ref. 24: reversal potentials",
+  "Nowak et al. (2003), ref. 25: cell time constants",
+  "Stettler et al. (2002), ref. 12: measured density of horizontal connections",
+  "Freeman and Adelson (1991), ref. 21: steerable filters for the input"
+ ],
+ "key_claims": [
+  {
+   "claim": "With the set point matched to input strength, changing FB_gain changes long-range contextual interaction without changing the bottom-up steady state",
+   "page": 1
+  },
+  {
+   "claim": "The two-node module stays stable at large inputs",
+   "page": 1
+  },
+  {
+   "claim": "Stable network behaviour is achieved with the conductance-based model and the divisive current-based model",
+   "page": 1
+  },
+  {
+   "claim": "The model reproduces the onset response and the contour-related facilitation of V1 recordings, shown in Fig. 4B and C",
+   "page": 8
+  },
+  {
+   "claim": "The delay of 100 to 150 ms may result from the time the network takes to move between stable states; the authors say the model supports this idea",
+   "page": 9
+  }
+ ],
+ "limits_stated": [
+  "The set-point matching uses an unspecified mechanism; the authors suggest feedforward inhibition with divisive input as a plausible implementation",
+  "The current-based model with subtractive inhibition could not be made stable under conditions that permit adequate time-course agreement (p. 1, introductory text; SI Text)",
+  "The conductance model's effective connections are weaker above threshold than at threshold, where they were matched; the authors say the conductances could be raised and chose not to",
+  "The feedback that sets FB_gain is not orientation-selective; the authors call directly changing long-range connections with such feedback an unlikely solution",
+  "The model does not gate different connection sets for different tasks, or learn that set",
+  "The biophysical implementations of FB_gain (active dendritic currents; divisive inhibition from background input rates or on and off state proportions) are proposed and not simulated"
+ ],
+ "open_points": [
+  "k(g_e) is not defined on any page",
+  "The full-network integrator and step size are not printed on any page",
+  "SI Text is referenced throughout and is not part of this paper's text",
+  "The text gives the conductance scaling as division by 11/3, called a ratio; v_e/T_x is 14/3, and 11/3 equals v_e minus T_x",
+  "The Fig. 1 caption calls three hypercolumn distances the SD of the connection Gaussian; p. 3 calls it the 1/e decay distance, and d_sigma = 3/sqrt(2) on p. 4; these do not agree for the printed Gaussian",
+  "The page does not say which set point Fig. 4A uses; Fig. 4D uses the fixed set point of Fig. 3C",
+  "The input scale 0 to 2 is printed for the simulations; the page does not say it is the scale used for the Lena stimulus of Fig. 3",
+  "The J_yx direction is inconsistent across pp. 3-4 and 7 (recorded in the Codex reconciliation, left as written)",
+  "Background conductances G_0e and G_0i have no printed values"
+ ],
+ "lamina": {
+  "kernel": "The conductance-based node (Eq. 1) with reversal potentials and the divisive current-based node (Eq. 7) bear on the shunting rate and the signal functions; the threshold-linear responses (Eqs. 3, 4) are the signal functions.",
+  "pathway": "Subtractive and divisive inhibition terms, and the long-range E-E and E-I kernels (Eqs. 10, 11) with Gaussian falloff and orientation tuning.",
+  "layer": "The paper does not name layers 6, 4 or 2/3. The E-I node pair is modelled on superficial V1 recordings (p. 1, ref. 2).",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "The long-range E-E and E-I kernels over space and orientation (Eqs. 10, 11) bear on V1 horizontal connections. The paper does not name LAMINART.",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "none",
+  "learning": "none; the text has no learning equations"
+ },
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict line. Audit B found no equation or value doubts (0). The Codex second pass found 3 disagreeing rows, all corrected in the note (3 material corrections); the equation reconciliation found 0 differing rows.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters (values not printed)",
+   "Port assessment"
+  ]
+ },
+ "verdict_note": "Kept model and partly: the equations of the two-node module and the kernels are printed in full, but the integrator and step size of the full-network runs (Figs. 3 and 4) are not printed on any page, and the phase-plane trajectories of Fig. 2 are integrated with 'small time steps' and no step size (p. 4), so a numerical procedure needed for every reported simulation must come from outside the paper."
+}

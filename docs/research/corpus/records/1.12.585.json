@@ -1,0 +1,229 @@
+{
+  "tumbler": "1.12.585",
+  "title": "Neural dynamics of perceptual order and context effects for variable-rate speech syllables",
+  "authors": ["Boardman, I.", "Grossberg, S.", "Myers, C.", "Cohen, M."],
+  "year": 1999,
+  "venue": "Perception & Psychophysics, 61(8), 1477-1500",
+  "kind": "model",
+  "family": ["speech-and-language", "timing", "shunting-network-theory"],
+  "tags": [
+    "phonet",
+    "s-t-ratio",
+    "sustained-transient-channels",
+    "transient-to-sustained-gain",
+    "rate-invariance",
+    "context-effect",
+    "miller-liberman-1979",
+    "schwab-1981",
+    "null-model",
+    "extent-duration-product",
+    "shunting-on-center-off-surround",
+    "art-resonance"
+  ],
+  "summary": "The paper presents PHONET, a model of how the auditory system turns rate-varying consonant-vowel syllables into a rate-invariant percept. A transient channel of rate-sensitive, extent-inhibited cells gain-controls the integration rate of a sustained channel, and the ratio of the two working memories carries the context information. A Gaussian cumulative mapping turns the ratio into a response probability. Fitted separately and jointly to the Miller and Liberman (1979) duration data and the Schwab, Sawusch and Nusbaum (1981) rate, extent and duration ratings, the model explains over 98 percent of variance with one parameter set in the combined fit. It beats a linear-sum null model on the Miller and Liberman and combined data, and the paper rejects the extent-duration product criterion.",
+  "named_models": ["PHONET", "Null model (Equation 13)"],
+  "mechanisms": [
+    {
+      "name": "Transient working memory with on-center off-surround shunting inhibition",
+      "what_it_does": "Cells T_f are excited by the transient rate detectors and a tonic source and inhibited multiplicatively by a surround whose sum is proportional to sweep extent, so rate excites and extent inhibits.",
+      "page": 10
+    },
+    {
+      "name": "Sustained working memory with Heaviside-gated integration",
+      "what_it_does": "Sustained cells integrate stationary input only while it is present, at a rate g(T) set by the transient output.",
+      "page": 11
+    },
+    {
+      "name": "Transient-to-sustained cross-stream gain control",
+      "what_it_does": "The integration rate g(T) is a four-term linear function of rate and extent, so faster transitions boost the incoming vowel signal.",
+      "page": 9
+    },
+    {
+      "name": "Sustained-to-transient ratio S/T",
+      "what_it_does": "The ratio read out at vowel offset carries the context information and is treated as the invariant across speech rates.",
+      "page": 11
+    },
+    {
+      "name": "Psychometric mapping and decision stage",
+      "what_it_does": "A Gaussian cumulative function of the ratio, with a linear rescaling, gives the response probability; white noise is added and a guess probability enters the /ba/ response.",
+      "page": 10
+    },
+    {
+      "name": "Adaptive category learning and ART resonance",
+      "what_it_does": "Category nodes learn the working memory pattern by competitive learning; resonance is slower than bottom-up activation, which lets the following vowel affect the syllable percept.",
+      "page": 21
+    }
+  ],
+  "equations": {
+    "numbered_count": 21,
+    "state_variables": ["T_f (transient working memory)", "S_f (sustained working memory)", "g(T) (integration-rate gain)", "Gamma (S/T ratio)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": [
+      "epsilon (response-rate constant, stated only as small)",
+      "R_tonic",
+      "b, c and R_T individually (printed only as products and ratios)",
+      "frequency range F",
+      "h (active-detector inhibition signal function, given as k_e only)",
+      "Delta (relative detector bandwidth, 0 < Delta < 1, no fitted value)",
+      "null-model coefficients n1 to n7",
+      "variant coefficients theta1 to theta3",
+      "quadratic gain coefficients g5 and g6"
+    ],
+    "table_page": 16
+  },
+  "integration": {
+    "method": "Closed-form solution of Equations 3, 4 and 10; the paper names no numerical integrator. Fitting uses the Nelder simplex method (fmins in Matlab).",
+    "step": null,
+    "stated_on_page": 11
+  },
+  "simulations": [
+    {
+      "name": "Miller and Liberman (1979) fit, parameters fitted to that data alone",
+      "figure": "Figure 4 (p. 12)",
+      "shows": "Percent /ba/ responses against transition duration for five syllable durations; reported rho squared 0.992907, chi squared 82.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Schwab, Sawusch and Nusbaum (1981) fit, parameters fitted to that data alone",
+      "figure": "Figure 5 (p. 13)",
+      "shows": "Mean ratings against duration, extent and rate of the F2 transition; reported rho squared 0.9950725, chi squared 31.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Combined fit, one parameter set for both data sets",
+      "figure": "Figures 6 (p. 14) and 7 (p. 15)",
+      "shows": "Both data sets under shared parameters; reported rho squared 0.988409, slightly worse on both sets than the separate fits.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Null model (Equation 13) on the same data",
+      "figure": "Figures 8 (p. 18) and 9 (p. 19); Table 3 (p. 17)",
+      "shows": "Null rho squared 0.992345 (Schwab), 0.970182 (Miller and Liberman), 0.966151 (combined); PHONET better for Miller and Liberman (Z = 4.174) and combined data (Z = 2.96), not different for Schwab (Z = 0.65).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Transient-channel and gain-function variants",
+      "figure": "Tables A1 and A2 (p. 24); Equations 17 to 21 (pp. 17 to 19)",
+      "shows": "Twelve transient forms and eleven gain rows fitted to the combined data; the extent-duration product variant (Equation 21) reaches 85.65 percent with constant gain and 97.78 percent with the four-term gain, and is rejected.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Residual analysis",
+      "figure": null,
+      "shows": "Sign, runs and slope tests on residuals for each data set and the combined data; none rejects unbiased predictions.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Probability of a /ba/ response falls as the F2 transition lengthens, and the curve shifts with overall syllable duration (vowel duration effect).",
+      "source_cited": "Miller and Liberman (1979)"
+    },
+    {
+      "finding": "Ratings of /ba/ versus /wa/ depend on the duration, extent and rate of the F2 transition, and the product E x D criterion of 23000 Hz msec separates them in most judgments.",
+      "source_cited": "Schwab, Sawusch and Nusbaum (1981)"
+    },
+    {
+      "finding": "A ceiling on /ba/ probability and a floor on /wa/ probability in the Miller and Liberman data; the paper says this is consistent with an attentional mechanism.",
+      "source_cited": "Miller and Liberman (1979)"
+    },
+    {
+      "finding": "Sustained-channel saturation matches a roughly 300 msec temporal window for context effects; the paper says this is consistent, not a fit.",
+      "source_cited": "Newman and Sawusch (1996)"
+    },
+    {
+      "finding": "Within-category identification data are consistent with analogue working-memory values; the paper presents this as consistency, not as a new prediction.",
+      "source_cited": "Miller and Volaitis (1989); Volaitis and Miller (1992)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The value of epsilon in Equation 1 is not given (stated only as small), so the dynamic transient circuit cannot be rebuilt exactly.",
+      "No integration step or reset protocol is given; Equations 3 and 4 are solved in closed form and assume zero sustained activity at vowel onset.",
+      "The map from stimulus values to the 16 to 280 unit input scale is not given beyond the Schwab endpoints.",
+      "The leading minus sign of Equation 12 conflicts with a cumulative Gaussian, and the paper does not say which sign it used.",
+      "Equation 14 is printed without brackets; the bracketed reading is an inference.",
+      "Null-model and variant parameters are not reported.",
+      "The meaning of alpha1 differs between the two data sets, so each reading must be attached to its data set."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value for epsilon.",
+      "A numerical integration method for Equation 1 if the dynamic circuit is wanted rather than the equilibrium form.",
+      "The stimulus-to-unit input map for both data sets.",
+      "A sign convention for Equation 12 and the bracketing of Equation 14.",
+      "The printed Table 1 constants (given in the paper; b, c and R_T follow as ratios)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Cohen and Grossberg (1997)", "relation": "extends"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1991)", "relation": "uses"},
+    {"work": "Mendelson et al. (1993)", "relation": "uses"},
+    {"work": "Miller and Liberman (1979)", "relation": "compares"},
+    {"work": "Schwab, Sawusch and Nusbaum (1981)", "relation": "compares"},
+    {"work": "Van Wieringen and Plos (1995a, 1995b)", "relation": "compares"},
+    {"work": "Casseday, Ehrlich and Covey (1994)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1973)",
+    "Hodgkin and Huxley (1952)"
+  ],
+  "key_claims": [
+    {
+      "claim": "PHONET explains over 98 percent of the variance in two context-effect data sets with one parameter set.",
+      "page": 1
+    },
+    {
+      "claim": "The sustained-to-transient ratio carries the context information and stays invariant as speech rate changes, because transient-to-sustained gain control preserves the relative activities of the two working memories.",
+      "page": 8
+    },
+    {
+      "claim": "PHONET fits the Miller and Liberman and combined data significantly better than a null model that uses the same measured inputs.",
+      "page": 17
+    },
+    {
+      "claim": "The extent-duration product criterion of Schwab et al. is rejected as a model form, and the Schwab data alone are not extensive enough to warrant it.",
+      "page": 19
+    },
+    {
+      "claim": "Multiple working memories may exist within a single processing stream, here the transient and sustained auditory channels.",
+      "page": 3
+    }
+  ],
+  "limits_stated": [
+    "The data sets are averages across subjects.",
+    "The two experiments differ in stimuli (five formants versus three; F2 only versus F1 and F2) and in task (ratings versus two-alternative forced choice).",
+    "The model is restricted to the two data sets; other context effects are discussed qualitatively and not simulated.",
+    "The biological plausibility of the extent-over-rate transient form (Equation 19) is not immediately evident.",
+    "The Schwab et al. data alone are not extensive enough to warrant the extent-duration criterion.",
+    "The authors call for more experiments."
+  ],
+  "open_points": [
+    "The value of epsilon in Equation 1 is not given; the page says only small.",
+    "The working sign of Equation 12 is not stated; Equation 10 prints no leading sign, after the reconciliation.",
+    "The printed denominator of Equation 3 omits R_tonic when Equation 1 is solved as printed; the note records this as its own derivation and did not change the transcription.",
+    "The marks above b and R in the second display of Equation 10 are printed but their meaning is not stated.",
+    "The expansion point of Equation 7 is not stated on page 11.",
+    "The Miller and Liberman stimulus-duration count conflicts: four sets on p. 3, five curves in Figure 1B, five durations in Appendix B.",
+    "The value .9854 cited for Equation 18 appears in no table; the text names Equation 13 for the comparison.",
+    "Null-model and variant parameters are not printed.",
+    "The meaning of alpha1 for the two data sets is the authors' reading.",
+    "The numerical value a = 1.07e-6 for the Miller and Liberman fit is not commented on.",
+    "The Schwab chi-square test is not evaluated, and no outlier removal is reported for it."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround inhibition in the transient channel (Equation 1) and the signal functions h(R_g) = k_e and the saturating exponential in the S/T ratio (Equations 4 and 10)."},
+    {"area": "pathway", "how": "Heaviside-gated sustained integrator with a four-term gain g(T) (Equations 4 and 9); the transient-to-sustained gain is a cross-stream gated term."},
+    {"area": "match", "how": "The S/T ratio is treated as an ART-style category input; resonance is slower than bottom-up activation (p. 21), but the search and reset rules are not specified in the paper."},
+    {"area": "learning", "how": "Category nodes learn the working memory pattern by competitive adaptive filtering (p. 8, p. 21); no learning law is printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (Equation 3 denominator, Equation 10 marks, Equation 12 sign, Equation 14 grouping)"]
+  },
+  "verdict_note": "Equations 1 to 21 and the Table 1 constants are printed, but the map from stimulus values to the 16 to 280 unit input scale is not given beyond the Schwab endpoints (p. 24), so no reported simulation has every input printed, and the Equation 12 sign must also be chosen from outside the paper."
+}

@@ -1,0 +1,76 @@
+{
+ "tumbler": "1.12.314",
+ "headline": "CONFIGR completes road contours in the Monterey image at fine and coarse scales, with a multi-scale sum of figure pixels (Fig 1).",
+ "headline_page": "3",
+ "equations_complete": false,
+ "missing_total": 7,
+ "resolved_by_held": 0,
+ "named_source_not_held": 2,
+ "no_source": 5,
+ "one_line": "CONFIGR is a rule-based pixel-grid model for figure completion. Its headline run completes road contours in the Monterey image at fine and coarse scales.",
+ "quantitative_target": false,
+ "state_variables": 6,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 1,
+ "missing_initial_conditions": 0,
+ "missing_inputs": 2,
+ "missing_numerical_procedure": 3,
+ "items": [
+  {
+   "item": "Image-figure labels for road pixels in the Monterey image, produced by the ARTMAP-style recognizer",
+   "class": "input",
+   "page": "3",
+   "status": "named_source_not_held",
+   "source": "Parsons and Carpenter 2003 (not in titles.tsv or aliases.tsv)",
+   "where": "Relations: road pixel labeling in Fig 1 cites Parsons and Carpenter 2003 (Section 1, page 3)"
+  },
+  {
+   "item": "Monterey road image as numeric pixel data; the paper shows it only as Fig 1",
+   "class": "input",
+   "page": "3",
+   "status": "no_source",
+   "source": "none",
+   "where": "Phenomena and data: figure images are not in the extracted text"
+  },
+  {
+   "item": "Number and pixel sizes of the scales summed in the Monterey multi-scale figure",
+   "class": "constant",
+   "page": "3; 12",
+   "status": "no_source",
+   "source": "none",
+   "where": "Simulations: fine and coarse scales named, values not given"
+  },
+  {
+   "item": "Test that an empty lobe corner is image-ground, from the pixel within its defining perpendicular lobes",
+   "class": "function-or-kernel",
+   "page": "6",
+   "status": "no_source",
+   "source": "none",
+   "where": "Architecture and Port assessment: exact definition not printed"
+  },
+  {
+   "item": "Order in which equal-size empty rectangles fill, and the tie-breaker for overlapping ones",
+   "class": "numerical-procedure",
+   "page": "9; 18-19",
+   "status": "no_source",
+   "source": "none",
+   "where": "Port assessment: tie-breaker for Fig 31(b) not stated; pages 18-19 say the central outcome is the same either way"
+  },
+  {
+   "item": "Outer-loop termination across lobe iterations and rectangle sizes (run length)",
+   "class": "numerical-procedure",
+   "page": "9",
+   "status": "no_source",
+   "source": "none",
+   "where": "Port assessment: loops on page 9 give per-pass repetition only; outer termination left unresolved in Codex reconciliation, second pass"
+  },
+  {
+   "item": "Matlab and C++ reference code, which the paper says is available at a URL",
+   "class": "numerical-procedure",
+   "page": "not recorded in note",
+   "status": "named_source_not_held",
+   "source": "not held; not checked",
+   "where": "Port assessment: code not in extracted text"
+  }
+ ]
+}

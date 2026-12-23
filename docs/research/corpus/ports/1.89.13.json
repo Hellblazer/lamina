@@ -1,0 +1,44 @@
+{
+  "tumbler": "1.89.13",
+  "headline": "Experiment A, two intertwined noisy spirals: GART reaches 96.16 percent mean classification accuracy with 2517.4 categories at rho_a 0.6, gamma_a 0.03, epsilon_a 0 (Fig. 2 and Tables III and IV, 50-run averages).",
+  "headline_page": "PDF p. 4 (Fig. 2, Tables III and IV)",
+  "one_line": "GART is an online ART-GRNN learner; on two intertwined spirals it reaches 96.16 percent mean accuracy with 2517 categories.",
+  "equations_complete": false,
+  "state_variables": 6,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 2,
+  "items": [
+    {
+      "item": "Constant of proportionality in the exponential kernel exp(-(1/2) lambda(delta)) of the choice value (eq. 4 is printed as proportional to)",
+      "class": "constant",
+      "page": 2,
+      "status": "named_source_not_held",
+      "source": "Xu and Zhang 2004 [19], the source the paper gives for the exponential kernel; not in the collection",
+      "where": "1.89.13 note, Equations table row (4) and Parameters (constant not printed on any page); Relations (exponential kernel follows [19])"
+    },
+    {
+      "item": "Selection rule for rho_a, gamma_a and epsilon_a: whether the test set was used in choosing them (the paper says only minimum error over several trials)",
+      "class": "numerical-procedure",
+      "page": 4,
+      "status": "no_source",
+      "source": "none; the paper names no validation split and no source for the rule",
+      "where": "1.89.13 note, Parameters (p. 3-4) and Uncertain (test-set use, not printed on any page)"
+    },
+    {
+      "item": "Numerical method and step size: none printed; GART is a discrete one-pass update per sample, so an integrator is not needed",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": "none; the paper gives no numerical method",
+      "where": "1.89.13 note, Parameters (numerical method and step size not printed on any page; model is a one-pass update with no integration)"
+    }
+  ]
+}

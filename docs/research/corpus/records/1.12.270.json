@@ -1,0 +1,117 @@
+{
+  "tumbler": "1.12.270",
+  "verdict_note": "The paper prints no model equations on any of its 12 pages (note's Equations section, checked against the page images), so the port verdict is not-a-model; kind stays model-application because it applies existing ARTMAP to Landsat land cover data without changing its equations (p. 4).",
+  "title": "A Neural Network Method for Land Use Change Classification, with Application to the Nile River Delta",
+  "authors": ["Gail A. Carpenter", "Sucharita Gopal", "Byron M. Shock", "Curtis E. Woodcock"],
+  "year": null,
+  "venue": "BU/CNS Technical Report TR-2001-010",
+  "kind": "model-application",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": ["artmap", "land-use-change", "nile-delta", "committee-vote", "confidence-map", "two-step-sampling", "tasseled-cap", "ndvi", "cross-validation", "landsat-tm"],
+  "summary": "The paper applies ARTMAP supervised classifiers to land use change in the Nile River delta. It builds one multidate feature vector from ten Landsat TM images (1984 to 1993), using spectral, Tasseled Cap, NDVI, coordinate and zone features, and trains committees of ARTMAP networks on pixels drawn by a two-step sampling scheme. Four-fold cross-validation over 358 labeled sites gives a mean user's accuracy of 84.6% and a mean producer's accuracy of 86.4%. Two classes had too little training data, and urban was confused with reduced productivity. The classifier output values also give a per-pixel confidence map. The paper has no circuit, no numbered equations and no dynamics.",
+  "named_models": ["ARTMAP", "Fuzzy ARTMAP (cited in the reference list and for committee voting)"],
+  "mechanisms": [
+    {"name": "ARTMAP supervised classification", "what_it_does": "Trains a set of ARTMAP networks on multidate feature vectors to label land cover pixels; the variant is not stated.", "page": "p. 4"},
+    {"name": "Two-step pixel sampling", "what_it_does": "Each network is trained on pixels from a random site, then a random pixel within that site, so small sites are represented.", "page": "p. 4"},
+    {"name": "Committee voting", "what_it_does": "V networks vote with equal weight; the net vote for class k is the mean analog output over voters.", "page": "p. 5"},
+    {"name": "Site membership by averaging", "what_it_does": "A site takes the class with the largest mean output over its pixels.", "page": "p. 5"},
+    {"name": "Match tracking control", "what_it_does": "ARTMAP parameter (symbol not rendered in the table; conventionally epsilon), set to -.001 a priori.", "page": "p. 8"},
+    {"name": "Baseline vigilance", "what_it_does": "ARTMAP parameter (conventionally rho), chosen by cross-validation as 0.", "page": "p. 8"},
+    {"name": "Choice parameter", "what_it_does": "ARTMAP parameter (conventionally alpha), chosen by cross-validation as .0025, .001, .01 or .001 by partition.", "page": "p. 8"},
+    {"name": "Learning rate parameter", "what_it_does": "ARTMAP parameter (conventionally beta), set to 1.0 a priori.", "page": "p. 8"},
+    {"name": "CAM decision rule power", "what_it_does": "ARTMAP parameter p, set to 1.0 a priori; the text does not explain it.", "page": "p. 8"},
+    {"name": "Instance counting", "what_it_does": "An option that the cross-validation rejected; the text says it was never used.", "page": "p. 4"},
+    {"name": "Confidence measure sigma_k", "what_it_does": "Per-pixel confidence read from ARTMAP output values; named but no formula printed.", "page": "p. 5"},
+    {"name": "Tasseled Cap transform (BGW)", "what_it_does": "Reduces six spectral dimensions to brightness, greenness and wetness for nine of the ten dates.", "page": "p. 4"},
+    {"name": "NDVI features", "what_it_does": "One NDVI value per date, ten in all.", "page": "p. 4"},
+    {"name": "Geographic zone and pixel location", "what_it_does": "ZONE is four mutually exclusive indicators; COORDINATES are pixel x and y.", "page": "p. 4"}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": ["formula and value basis for sigma_k", "how the three a priori constants (learning rate, match tracking, CAM power) were set", "random seed"],
+    "table_page": "p. 8"
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Four-fold cross-validation", "figure": "Table 2 (p. 8)", "shows": "User's accuracy 89.9, 85.4, 84.3 and 79.1 by partition, mean 84.6; producer's accuracy 88.5, 86.9, 90.2 and 80.1, mean 86.4.", "inputs_printed": false},
+    {"name": "Composite user's accuracy", "figure": "Table 3 (p. 9)", "shows": "Per-class classified, field-assessed and correct site counts and user's accuracy over 358 sites; overall 84.6%.", "inputs_printed": false},
+    {"name": "Producer's accuracy, partition 1", "figure": "Table 4 (p. 10)", "shows": "Per-class producer's accuracy, site counts, and map and true class proportions; overall 88.45%.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper has no circuit or dynamics; it applies a classifier to land cover data.",
+      "The ARTMAP match and reset rules, learning law, category representation and CAM rule are not printed.",
+      "The ARTMAP variant is not stated on any page."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The cited ARTMAP papers for the match and reset rule, the learning law, the category representation and the CAM rule.",
+      "A definition of sigma_k, which the paper does not give."
+    ]
+  },
+  "builds_on": [
+    {"work": "Lenney et al. 1996", "relation": "uses"},
+    {"work": "Carpenter et al. 1997", "relation": "uses"},
+    {"work": "Carpenter et al. 1999", "relation": "uses"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "uses"},
+    {"work": "Gopal et al. 1999", "relation": "uses"},
+    {"work": "Christ 1985", "relation": "uses"},
+    {"work": "Jensen 2000", "relation": "uses"},
+    {"work": "Bishop 1995", "relation": "uses"},
+    {"work": "Abuelgasim et al. 1999", "relation": "compares"},
+    {"work": "Singh 1989", "relation": "compares"},
+    {"work": "Collins and Woodcock 1996", "relation": "compares"},
+    {"work": "Lambin and Strahler 1994", "relation": "compares"},
+    {"work": "Muchoney and Haack 1994", "relation": "compares"},
+    {"work": "Gopal and Woodcock 1996", "relation": "compares"},
+    {"work": "Dai and Khorram 1999", "relation": "compares"},
+    {"work": "Chan et al. 2001", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992 (Fuzzy ARTMAP)",
+    "Carpenter et al. 1997 and Carpenter et al. 1999 (ARTMAP papers cited as [16] and [15])"
+  ],
+  "key_claims": [
+    {"claim": "ARTMAP handles high-dimensional multidate inputs and produces a confidence map alongside each land use map.", "page": "p. 6"},
+    {"claim": "Virtually every function of the system could be performed by a single integrated software package, given only candidate feature vectors and ground truth training labels.", "page": "p. 6"},
+    {"claim": "The methods are useful for identifying known types of change and nonchange pixels.", "page": "p. 6"},
+    {"claim": "Four-fold cross-validation gives mean user's accuracy 84.6% and producer's accuracy 86.4%.", "page": "p. 8"}
+  ],
+  "limits_stated": [
+    "Urbanization and wetlands reclaimed had insufficient training data; the learners consistently failed to identify wetlands reclaimed sites when unseen in training.",
+    "Urban and reduced productivity are easily confused, with evidently similar spectral signatures.",
+    "Large areas in the southwest quadrant are incorrectly classified as urban, and the system is least certain there.",
+    "Each network optimizes user's accuracy and has no knowledge of class probabilities that would serve producer's accuracy.",
+    "The comparison with Lenney et al. is not like for like: they used a somewhat different assessment dataset and testing methodology.",
+    "Detecting new land cover classes is outside the study's scope."
+  ],
+  "open_points": [
+    "sigma_k has a name but no value or formula.",
+    "The paper does not say how the three a priori constants were set, and the meaning of CAM decision rule power is not explained.",
+    "The ARTMAP variant is not stated; the reference list includes Fuzzy ARTMAP but the body names only ARTMAP.",
+    "The year is not in the body text; the running header reads BU/CNS Technical Report TR-2001-010. The catalog year of 2013 is not supported by the pages.",
+    "The catalog author order differs from the paper's author line.",
+    "The paper says eight classes in the abstract and nine output classes in the Results; Tables 3 and 4 each print eight.",
+    "Table 2's mean user's accuracy of 84.6 is the printed value; the four partition values average 84.675.",
+    "The text cites the two Carpenter et al. 1999 works as [15] and [19] without a year suffix."
+  ],
+  "lamina": [
+    "kernel: none; the paper has no shunting rate or signal function.",
+    "pathway: none; no terms, habituative gates or learning laws are printed.",
+    "layer: none; the paper has no layers 6, 4 or 2/3.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none; the confidence map is derived from ARTMAP output values, not from filling-in.",
+    "match: bears only through ARTMAP parameters (match tracking, baseline vigilance; Table 1, p. 8); the match and reset rule is not printed.",
+    "learning: bears only through the learning rate parameter (beta, p. 8); the learning law is not printed."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equation or value doubts (Audit B)"]
+  }
+}

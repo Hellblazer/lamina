@@ -1,0 +1,137 @@
+{
+  "tumbler": "1.12.497",
+  "verdict_note": "Ten equations are printed (pp. 9 to 10 and 25 to 27), but the function f in eqs. (5) and (10) is never defined and no general learning rate alpha or per-list duration l is printed, so the reported simulations need values the paper does not print (p. 26).",
+  "title": "A Linguistically Constrained Model of Short-Term Memory for Nonwords",
+  "authors": ["Tom Hartley", "George Houghton"],
+  "year": 1996,
+  "venue": "Journal of Memory and Language 35, 1–31 (1996)",
+  "kind": "model",
+  "family": ["speech-and-language", "sequence-working-memory"],
+  "tags": [
+    "nonword-short-term-memory",
+    "competitive-queuing",
+    "syllable-template",
+    "sonority",
+    "onset-rhyme",
+    "temporary-hebbian-weights",
+    "decay-half-life",
+    "serial-recall",
+    "nonword-repetition",
+    "treiman-danis-1988",
+    "phonological-errors",
+    "developmental-decay"
+  ],
+  "summary": "The paper builds a connectionist short-term store for unfamiliar phonological forms. It represents syllable structure apart from phoneme content: syllable nodes learn in one trial, onset and rhyme nodes split each syllable, a five-slot sonority-ordered template is cycled by external input, and temporary Hebbian weights decay. Recall is by competitive queuing over syllable nodes. Simulations reproduce the length effect in nonword repetition and serial recall (nonword span about 3.2 syllables against about 3.5 in the literature), the CVC structure of errors, and the error distribution of Treiman and Danis (1988) (r squared 0.94 in the text). Halving the decay half-life from 5.0 s to 3.5 s makes repetition match 7-year-olds instead of 8-year-olds, and the paper argues faster decay could account for the error patterns of two patients and of five-year-olds. A permanent lexical extension is proposed but not implemented.",
+  "named_models": ["Hartley and Houghton connectionist nonword short-term memory model", "Burgess and Hitch competitive queuing model", "Dell speech production model"],
+  "mechanisms": [
+    {"name": "Competitive queuing", "what_it_does": "Recall selects the most active syllable node in turn, suppressing it after each output, with cyclic external input to the template.", "page": "p. 10"},
+    {"name": "Temporary Hebbian weights with exponential decay", "what_it_does": "Single-trial weight change delta w_ij = alpha a_i a_j - (1 - delta) w_ij; decay per timestep delta = 0.5^(d/h); no learning during recall.", "page": "pp. 9 to 10"},
+    {"name": "Sonority-based syllable template", "what_it_does": "Five template slots ordered by sonority, rising to the vowel in slot 3 and falling after it; most legal syllables are parsed in one clockwise cycle; the parse maximises rhyme phonemes.", "page": "pp. 8 to 9, 24"},
+    {"name": "Onset/rhyme division of syllables", "what_it_does": "Each syllable is a pair of onset and rhyme nodes, one of each pair active at a time, so that consonants before and after the vowel are represented separately.", "page": "p. 6"},
+    {"name": "Cyclic external input to the template", "what_it_does": "Epsilon drives the template cycle; it is set to offset weight decay so that net template input does not depend on stimulus duration.", "page": "pp. 10, 11, 26"},
+    {"name": "Sigmoidal activation with Gaussian noise", "what_it_does": "Node activation is a sigmoid of net input with noise; net input sums only non-negative activations.", "page": "p. 25"},
+    {"name": "Contextual and non-contextual substitution", "what_it_does": "Substitution errors arise from template slot membership and from the structure of neighbouring syllables; manner-of-articulation constraints follow from slot membership.", "page": null},
+    {"name": "Permanent lexical-phonological connections", "what_it_does": "Proposed extension in which rehearsal sets permanent weights for familiar words; not implemented.", "page": "p. 22"}
+  ],
+  "equations": {
+    "numbered_count": 10,
+    "state_variables": ["a_i, a_j (activations)", "w_ij (temporary weight)", "a_si (syllable unit activation in recall)", "I_i, I_k (net inputs)", "delta (decay factor)", "epsilon (external input)", "I_max", "r (window)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": ["general learning rate alpha (only alpha = 1 in the eq. 10 approximation)", "list duration l (no numeric value)", "fixed external input epsilon (only derived optima)", "function f in eqs. 5 and 10 (undefined)", "numerical timestep d (fixed by the timing rule, not printed as a number)", "Appendix 2 learning rate and optimizer", "noise seed"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": "Presentation steps are equal subdivisions of the 0.4 s syllable, one per phoneme (d = 0.4/m s, 0.133 s for a CVC); recall uses five steps of 0.08 s per syllable; serial-recall pauses are 0.6 s.",
+    "stated_on_page": "p. 27"
+  },
+  "simulations": [
+    {"name": "Nonword repetition", "figure": "Fig. 7 (p. 12); Table 8 (p. 20)", "shows": "Proportion of whole inputs recalled correctly for 2 to 4 syllable inputs, compared with children aged 4 to 8 (Gathercole, personal communication); 500 presentations per point.", "inputs_printed": null},
+    {"name": "Serial recall of CVC monosyllable lists", "figure": "Fig. 7 (p. 12)", "shows": "Proportion of lists and of items correct for 2 to 6 syllables; nonword span about 3.2 syllables by interpolation; 1500 list presentations.", "inputs_printed": null},
+    {"name": "Treiman and Danis (1988) simulation", "figure": "Tables 2 to 6 (pp. 13 to 15); Fig. 8a (p. 16)", "shows": "Error types and CV structure for 30 lists of six CVC nonwords: 46% errors in simulation against 57% in data; r squared 0.94 in text; no item-order errors.", "inputs_printed": true},
+    {"name": "Half-life reduction for repetition", "figure": "Table 7 (p. 19); Table 8 (p. 20)", "shows": "Simulated error distribution at half-life 3.5 s beside five-year-olds, RR and IGR (Table 7); correct proportions at 3.5 s and 5.0 s against children (Table 8).", "inputs_printed": null},
+    {"name": "Trained parser demonstration", "figure": "Table 9 and Fig. 11 (pp. 28 to 29)", "shows": "Activations of five template slots for the unlearned /slædiŋ/ after 50 presentations of 803 words; the text says it parses into /slæd/ and /iŋ/.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Nonword repetition declines with the number of syllables and improves with age; the model matches 8-year-olds at half-life 5.0 s and 7-year-olds at 3.5 s", "source_cited": "Gathercole, personal communication"},
+    {"finding": "Nonword span for one-syllable nonwords is about 3.5, against about 5.0 for one-syllable words; the model gives about 3.2 for serial recall", "source_cited": "Hulme, Maughan and Brown 1991"},
+    {"finding": "Errors in nonword recall are mostly single-phoneme substitutions and preserve CVC structure", "source_cited": "Treiman and Danis 1988"},
+    {"finding": "Error types and phonemic origin in CVC error responses, including the onset/rhyme asymmetry (smaller in the model than in the data)", "source_cited": "Treiman and Danis 1988; Treiman 1994 (developmental data, cited as in press in Tables 5 and 6)"},
+    {"finding": "Error types of patients IGR and RR and of five-year-old children", "source_cited": "Caramazza, Miceli and Villa 1986; Bisiacchi, Cipolotti and Denes 1989; Gathercole et al. (in press)"},
+    {"finding": "Manner-of-articulation constraint on substitutions", "source_cited": "Ellis 1980; Caramazza et al. 1986; Bisiacchi et al. 1989"},
+    {"finding": "Developmental increase in span with age, used for the argument that younger children have faster decay", "source_cited": "Chi 1976"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Function f in equations 5 and 10 is not defined on the pages",
+      "General learning rate alpha is not printed (0 during recall, 1 in the eq. 10 approximation)",
+      "List duration l has no numeric value per list",
+      "External input epsilon is not given as a fixed value, only derived optima",
+      "Appendix 2 learning rate and optimizer are not printed; no numerical weights are printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Definition and value of f",
+      "Value of alpha for the simulations",
+      "Per-stimulus list duration l",
+      "Fixed value of epsilon",
+      "Appendix 2 training settings"
+    ]
+  },
+  "builds_on": [
+    {"work": "Burgess and Hitch 1992", "relation": "extends"},
+    {"work": "Houghton 1990", "relation": "extends"},
+    {"work": "Dell 1986 and 1988", "relation": "uses"},
+    {"work": "Fudge 1969", "relation": "uses"},
+    {"work": "Treiman and Danis 1988", "relation": "compares"},
+    {"work": "Treiman 1994", "relation": "compares"},
+    {"work": "Dell, Juliano and Govindjee 1993", "relation": "compares"},
+    {"work": "Glasspool 1994", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The error structure of nonword recall (single-phoneme substitutions, CV-structure preservation, onset/rhyme recombination asymmetry) follows from the template, the number of phonemes at each slot, and the structure of neighbouring syllables.", "page": null},
+    {"claim": "Span and length effects follow from decay of temporary weights.", "page": null},
+    {"claim": "The developmental difference in span may be accounted for by faster decay in younger children, and a global increase in decay could account for the deficits of IGR and RR and the more frequent errors of younger children.", "page": "p. 18"},
+    {"claim": "For familiar words, which use permanent weights, the model predicts no extra phonological misordering but a general reduction in span.", "page": "p. 22"},
+    {"claim": "Insertions and deletions come mostly from interactions between target syllables and grow with list length and faster decay, so the share of addition and deletion errors falls as span rises with age.", "page": "p. 21"}
+  ],
+  "limits_stated": [
+    "The syllable sequencing mechanism is assumed to work perfectly, so the model makes no item-order errors, which the observed C_aV_aC_a errors were mostly.",
+    "No adult data are available for direct comparison in nonword repetition.",
+    "The onset/rhyme asymmetry is produced but is smaller than in the data.",
+    "The template is a simplification: no termination, no language-specific constraints, and the maximal onset rule is not captured.",
+    "The teaching signal for the Appendix 2 parser has an unclear source, as the authors say.",
+    "The lexical extension is outlined and not implemented."
+  ],
+  "open_points": [
+    "The function f in equations 5 and 10 is not defined, and the value of alpha is not printed.",
+    "Whether the subscript t in equation 8 is a typo for k.",
+    "Why epsilon_opt is 0.84 for the Treiman and Danis stimuli and 0.70 for the repetition stimuli, beyond the text's account of list duration.",
+    "The lateral connections of the Appendix 2 network (Figs. 10 and 11) are only partly readable; Fig. 11 gives no numbers.",
+    "Treiman and Danis error rate: p. 2 gives 42% correct (58% error), p. 13 gives 57% error; the note keeps the p. 13 figure.",
+    "Fig. 8 r squared for the Treiman and Danis comparison is 0.96 in the caption and 0.94 in the text.",
+    "Table 7 footnote names four-year-old children; the column header says five-year-olds.",
+    "Table 8 child columns are 4 to 8 years in the table and 4 to 9 years in the footnote."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eq. 3 (sigmoid of net input with Gaussian noise) and eq. 4 (net input summing only non-negative activations) are signal and rate functions of the same family as the kernel's signal functions."},
+    {"area": "pathway", "how": "Eq. 1 (temporary Hebbian weight change with decay) and eq. 2 (decay per timestep with half-life) are learning-law and decay terms; eqs. 6 to 9 give recall input terms and a cumulative decay factor."},
+    {"area": "layer", "how": "none; the paper has a template of five slots and phoneme nodes, not layers 6, 4 or 2/3."},
+    {"area": "cartword", "how": "none stated."},
+    {"area": "listparse", "how": "none stated."},
+    {"area": "kg14", "how": "none stated."},
+    {"area": "laminart", "how": "none stated."},
+    {"area": "lightness", "how": "none stated."},
+    {"area": "fillingin", "how": "none stated."},
+    {"area": "match", "how": "Competitive queuing with suppression of the most active output is a serial selection mechanism, not ART search and reset; the paper does not connect it to ART."},
+    {"area": "learning", "how": "Single-trial Hebbian temporary weights with decay, the same kind of law as the instar/outstar pathway, with alpha = 0 during recall."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict word is recorded. The note records Audit A (all 31 pages at 200 dpi), Audit B (sentence check), an equation reconciliation (10 of 10 rows matched) and two Codex reconciliation passes with material corrections applied.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

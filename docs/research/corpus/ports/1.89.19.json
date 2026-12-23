@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.89.19",
+  "headline": "Steady-state centre responses of four colour cell types (retinal, single opponent, double opponent I and II) to 16 red-green centre-surround squares, compared with physiology (Figure 2).",
+  "headline_page": "3",
+  "equations_complete": true,
+  "state_variables": 1,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "quantitative_target": false,
+  "one_line": "Dimensionless shunting model of four colour cell types; steady-state centre responses match physiology on 16 red-green squares, except two double opponent II cases.",
+  "items": [
+    {
+      "item": "B, passive decay rate in eq. (1)",
+      "class": "constant",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed on pp. 2 to 5; the paper assumes B small and eq. (2) drops it"
+    },
+    {
+      "item": "K, double opponent II gain",
+      "class": "constant",
+      "page": 4,
+      "status": "no_source",
+      "source": null,
+      "where": "No value printed; only the range between 1 and E/epsilon in words, endpoints unspecified"
+    },
+    {
+      "item": "[ ]+ rectification operator",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "no_source",
+      "source": null,
+      "where": "Notation used in Table 1 and described as rectified; no formula for [ ]+ given"
+    },
+    {
+      "item": "Input values for each of the 16 centre-surround squares",
+      "class": "input",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": "Figure 2 shows responses only; p. 4 text gives values for squares 1, 5, 7, 13 and 15 only; the protocol gives centre and surround red-green inputs without a per-square table"
+    },
+    {
+      "item": "Initial value of z for integrating eq. (1)",
+      "class": "initial-condition",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed; eq. (1) is dynamic and gives no starting activation"
+    },
+    {
+      "item": "Integration method and time step for eq. (1)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": "No integrator or time step named on any viewed page"
+    },
+    {
+      "item": "Equilibrium rule, stopping rule and run length (whether eq. (2) is evaluated directly)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": "Simulations compute steady-state activations z; the paper does not say how they are evaluated"
+    }
+  ]
+}

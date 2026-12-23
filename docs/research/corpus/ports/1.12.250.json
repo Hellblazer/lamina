@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.250",
+  "headline": "Fuzzy ARTMAP (MT- variant) trained on 0.5% of radar pulses, Section 3 protocol, Fig. 1a",
+  "headline_page": "PDF p. 2 (Section 3 protocol); Fig. 1a on PDF p. 3",
+  "one_line": "Fuzzy ARTMAP classifier of radar emitter pulses; trained on 0.5 percent of pulses, it reaches 91.4 percent accuracy versus 99.6 with full training.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_total": 6,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 3,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Choice parameter alpha (value; the choice formula is printed in Table 1)",
+      "class": "constant",
+      "page": "4",
+      "status": "named_source_not_held",
+      "source": "1.12.275 (Fuzzy ART, held): prints alpha > 0 and alpha approximately 0 in simulation captions; no value for this run",
+      "where": "1.12.275 p. 6 (alpha > 0), pp. 9 and 11 (alpha approximately 0 in captions)"
+    },
+    {
+      "item": "MT- vigilance decrement epsilon (value)",
+      "class": "constant",
+      "page": "2",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Markuzon 1998 (not held)",
+      "where": ""
+    },
+    {
+      "item": "MT- match-tracking step after an incorrect prediction (vigilance raise; given in words only, no formula)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Markuzon 1998 (not held); 1.12.254 (held, fuzzy ARTMAP 1992) also prints no rho_a update rule",
+      "where": "1.12.254 p. 3 (exact update rule not printed on any page)"
+    },
+    {
+      "item": "Rescaling of the raw RF, PW and PRI components to [0,1] (method not stated)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "Radar pulse data set itself (52,192 pulses from 34 modes of 15 radar types; described, not released)",
+      "class": "input",
+      "page": "2",
+      "status": "no_source",
+      "source": "none (field-trial data; direction-of-arrival data exist but are not used)",
+      "where": ""
+    },
+    {
+      "item": "Random draws: the 50% training split and the 0.5% training subset, with their seed; averages over 20 selections",
+      "class": "input",
+      "page": "2-3",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    }
+  ]
+}

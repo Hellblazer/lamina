@@ -1,0 +1,371 @@
+{
+ "tumbler": "1.12.290",
+ "title": "Adaptive Resonance Theory",
+ "authors": [
+  "Gail A. Carpenter",
+  "Stephen Grossberg"
+ ],
+ "year": 2014,
+ "venue": "Encyclopedia of Machine Learning and Data Mining (C. Sammut and G. Webb, eds.), Springer-Verlag",
+ "kind": "review",
+ "verdict_note": "The paper prints the F1 match rule x = min(A, sigma) and the reset test |x| < rho|A| in the Figure 1 caption (PDF p. 15), but not the dynamic-weight, F2 competition or learning-law equations, and sends the reader to Carpenter 1997 and 1994 for the distributed ART equations, so it is about a model whose equations are not all in this paper.",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "learning-laws",
+  "spatial-navigation"
+ ],
+ "tags": [
+  "distributed-art",
+  "art-matching-rule",
+  "vigilance",
+  "reset",
+  "complement-coding",
+  "dynamic-weights",
+  "dinstar-doutstar",
+  "biased-art",
+  "self-supervised-art",
+  "artscan",
+  "match-tracking",
+  "art-3"
+ ],
+ "summary": "An encyclopedia review by the ART authors of Adaptive Resonance Theory as a family of models for fast, stable learning and recognition. It sets out the design elements of ART (complement coding, the matching rule with vigilance, reset and search, and the dInstar and dOutstar laws), then reports three applications on the Boston Testbed remote sensing data: self-supervised ART, knowledge discovery and biased ART. It surveys laminar and complementary computing and the larger systems (ARTSCAN, ARTSCENE, FACADE, GridPlaceMap, CRIB) by their cited papers. The paper states that the Boston systems run with no free parameters and that distributed ART learns without catastrophic forgetting. It prints no numbered equations and no parameter table.",
+ "named_models": [
+  "ART",
+  "distributed ART (dART)",
+  "ARTMAP",
+  "Fuzzy ARTMAP",
+  "ART 3",
+  "Biased ART",
+  "Self-supervised ART",
+  "MT- (match tracking)",
+  "ARTSCAN",
+  "ARTSCAN Search",
+  "ARTSCENE",
+  "FACADE",
+  "3D FORMOTION",
+  "STARS",
+  "ViSTARS",
+  "GridPlaceMap",
+  "CRIB",
+  "VAM (Vector Associate Map)"
+ ],
+ "mechanisms": [
+  {
+   "name": "Complement coding",
+   "what_it_does": "Presents the input a in [0,1] as the concatenation of a and its complement 1 - a, read as analogous to ON and OFF cells.",
+   "page": "3, 15"
+  },
+  {
+   "name": "F1 match field",
+   "what_it_does": "Activity x is the component-wise minimum of the input A and the top-down signal sigma.",
+   "page": 15
+  },
+  {
+   "name": "Matching rule and reset",
+   "what_it_does": "Reset when |x| is below rho times |A|, which shuts off the active F2 code.",
+   "page": 15
+  },
+  {
+   "name": "Vigilance",
+   "what_it_does": "The parameter rho in [0,1] that sets the match criterion; baseline vigilance is set to zero in the Boston runs.",
+   "page": "4, 13, 15"
+  },
+  {
+   "name": "Dynamic weights",
+   "what_it_does": "On the F2 to F1 path the weight from node j to node i is the amount by which y_j exceeds the adaptive threshold tau_ji; sigma_i is the sum of these weights. A node below its threshold carries no weight and does not learn.",
+   "page": 3
+  },
+  {
+   "name": "dInstar and dOutstar learning",
+   "what_it_does": "Bottom-up F0 to F2 thresholds (tau_ij) follow dInstar; top-down F2 to F1 thresholds (tau_ji) follow dOutstar. The text states that the top-down pattern converges to the matched pattern x. No formula is printed.",
+   "page": "3, 15"
+  },
+  {
+   "name": "Persistence",
+   "what_it_does": "When |x| is at least rho|A|, the F2 activation pattern y persists until the next reset.",
+   "page": 15
+  },
+  {
+   "name": "Quasi-localist learning",
+   "what_it_does": "In dART many F2 nodes can be active, and most learning changes occur on paths to nodes with large y_j.",
+   "page": 3
+  },
+  {
+   "name": "Match tracking",
+   "what_it_does": "After a predictive error in ARTMAP, vigilance is raised; the MT- variant lets inconsistent labels be learned.",
+   "page": 4
+  },
+  {
+   "name": "Medium-term habituation (ART 3)",
+   "what_it_does": "Transmitter depletion in the F0 to F2 filter biases search away from recently reset F2 nodes.",
+   "page": 4
+  },
+  {
+   "name": "Featural biasing (biased ART)",
+   "what_it_does": "A second, top-down medium-term memory shifts attention away from previously active F1 feature nodes after reset.",
+   "page": 8
+  },
+  {
+   "name": "ARTSCAN macrocircuit",
+   "what_it_does": "What stream (ITa, ITp, Object Category) for object learning, Where stream (PPC, LIP) for spatial attention; a Volition Control signal enables the Object-Value Category to fire output.",
+   "page": "10, 17, 18"
+  },
+  {
+   "name": "Complementary Computing",
+   "what_it_does": "Pairs perceptual and cognitive streams (ART-like excitatory matching, match-based learning) with spatial and motor streams (VAM inhibitory matching, mismatch-based learning).",
+   "page": "9, 16"
+  },
+  {
+   "name": "GridPlaceMap",
+   "what_it_does": "Ring attractors for linear and angular path integration and a hierarchy of self-organizing maps that learn grid and place cells, with top-down hippocampus to entorhinal attention.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x",
+   "A",
+   "sigma",
+   "y",
+   "tau_ij",
+   "tau_ji"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 2,
+  "not_printed": [
+   "adaptive thresholds tau_ij and tau_ji (no values)",
+   "Boston Testbed vigilance value",
+   "distributed ART constants",
+   "biased ART constants",
+   "learning rates",
+   "reset timing",
+   "time step"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": false
+ },
+ "simulations": [
+  {
+   "name": "Application 1: self-supervised ART on the Boston Testbed",
+   "figure": null,
+   "shows": "Test accuracy on the held-out strip. Stage 2 learning improved accuracy in each of 500 simulations and improved on Stage 1 alone; no numbers are given in the text.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Application 2: ART knowledge discovery on Boston labels",
+   "figure": null,
+   "shows": "The class hierarchy and rules found from labels with some ocean, ice and river pixels relabelled. The text says each class is placed at its correct level and all correct rules are found.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Application 3: biased ART on the Boston Testbed",
+   "figure": null,
+   "shows": "Featural biasing after predictive error is said to improve supervised test performance; no numbers are given.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Where's Waldo (ARTSCAN Search)",
+   "figure": "Figure 3 (macrocircuit, no data)",
+   "shows": "A description of the model only; results are referred to the cited papers. The text gives no result of its own.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Grid-cell and place-cell development matching juvenile rat data, with hexagonal grid fields and disruption under simulated hippocampal inactivation",
+   "source_cited": "Grossberg and Pilly 2012, 2013, 2014"
+  },
+  {
+   "finding": "Autism-like symptoms from vigilance set too high",
+   "source_cited": null
+  },
+  {
+   "finding": "Insensitivity to social meaning from model amygdala underarousal, and defects of adaptively timed learning from cerebellum damage",
+   "source_cited": null
+  },
+  {
+   "finding": "Imitative behaviour and joint attention in infants (CRIB)",
+   "source_cited": "Grossberg and Vladusich 2010"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "No dynamic equations for dynamic weights, F2 competition, activity dynamics, learning rates or reset timing",
+   "No integration method, step size or numerical constants",
+   "Biased-ART, self-supervised and knowledge-discovery modifications described in words only",
+   "Distributed ART equations are in Carpenter 1997 and Carpenter 1994, which are not in this text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Carpenter 1997 (distributed ART, dInstar)",
+   "Carpenter 1994 (dOutstar)",
+   "Carpenter and Gaddam 2010 (biased ART constants)",
+   "Amis and Carpenter 2010 (self-supervised ART)",
+   "Dynamic constants and a time step supplied by the porter"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter 1997",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter 1994",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1990 (ART 3)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Rosen 1991 (Fuzzy ART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1992 (Fuzzy ARTMAP)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Markuzon 1998 (MT-)",
+   "relation": "uses"
+  },
+  {
+   "work": "Amis and Carpenter 2010 (self-supervised ARTMAP)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Gaddam 2010 (biased ART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Martens and Ogas 2005 (ART knowledge discovery)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 2000 and 2012 (Complementary and Laminar Computing)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Cao, Grossberg and Markowitz 2011; Chang, Grossberg and Cao 2014; Fazl, Grossberg and Mingolla 2009; Foley, Grossberg and Mingolla 2012 (ARTSCAN)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Pilly 2012, 2013, 2014 (GridPlaceMap)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Vladusich 2010 (CRIB)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Chandler and Grossberg 2012 (homeostatic plasticity)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Chapelle, Schölkopf and Zien 2006 (semi-supervised learning review)",
+   "relation": "compares"
+  },
+  {
+   "work": "Simone et al. 2002 (image fusion definition)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter 1997 (distributed ART, dInstar)",
+  "Carpenter 1994 (dOutstar)",
+  "Carpenter and Gaddam 2010 (biased ART)",
+  "Amis and Carpenter 2010 (self-supervised ART)",
+  "Cao, Grossberg and Markowitz 2011, Chang, Grossberg and Cao 2014, Fazl, Grossberg and Mingolla 2009, Foley, Grossberg and Mingolla 2012 (ARTSCAN)",
+  "Grossberg and Pilly 2012, 2013, 2014 (GridPlaceMap)"
+ ],
+ "key_claims": [
+  {
+   "claim": "ART gives fast, stable learning with distributed codes through dynamic weights and the dInstar and dOutstar laws, and distributed ART learns without catastrophic forgetting.",
+   "page": "3, 15"
+  },
+  {
+   "claim": "Matching on attended features supports stable learning, and complement coding lets a model encode consistently absent features as well as present ones.",
+   "page": "3, 4"
+  },
+  {
+   "claim": "Biased ART corrects over-emphasis on early features without repeated presentations.",
+   "page": 8
+  },
+  {
+   "claim": "Self-supervised ART gains from unlabelled data without degrading its supervised knowledge.",
+   "page": 6
+  },
+  {
+   "claim": "All conscious states are resonant states, though not all resonant states are conscious.",
+   "page": 13
+  },
+  {
+   "claim": "The three Boston applications run with no free parameters.",
+   "page": 2
+  }
+ ],
+ "limits_stated": [
+  "The scientific literature on mental disorders is too anecdotal for model construction.",
+  "More research is needed to fuse visual, path-integration and planning circuits into one navigation system.",
+  "Homeostatic plasticity, how a biological system finds its own operating parameters, is an open problem.",
+  "The error signal that gates biased ART could come from other sources, such as reinforcement learning; the text does not test that.",
+  "Semi-supervised learning review finds no model robust enough to be general purpose (a statement about other work)."
+ ],
+ "open_points": [
+  "The catalog record gives 'Data mining with ART' by Lydzba-Kopczynska and Szwabinski, 2021; the indexed text is this 2014 article by Carpenter and Grossberg and names neither. Whether the attached PDF is this article is unresolved.",
+  "Volume and pages of the 2014 entry are not in the text.",
+  "Contents of Figure 1 panels (a) to (d), Figure 2 and the full Figure 3 network: only captions are in the text layer.",
+  "Vigilance value in the Boston simulations: the text gives only baseline zero.",
+  "Whether the dynamic-weight definition on PDF page 3 is the full definition used in the cited dART papers.",
+  "Numeric accuracy results for self-supervised and biased ART: not in the text."
+ ],
+ "lamina": [
+  {
+   "bears_on": "kernel",
+   "how": "none; no shunting rate or signal function is printed. The F1 minimum rule is a match law."
+  },
+  {
+   "bears_on": "pathway",
+   "how": "dynamic weight defined in prose (amount by which y_j exceeds tau_ji), and dInstar and dOutstar named as learning laws with no formula."
+  },
+  {
+   "bears_on": "layer",
+   "how": "Laminar Computing is described qualitatively, with a distributed code at layer 6 and match and coding field stacks; no layer equations."
+  },
+  {
+   "bears_on": "match",
+   "how": "ART matching rule and reset: x = min(A, sigma), reset when |x| is below rho|A|, printed in the Figure 1 caption."
+  },
+  {
+   "bears_on": "learning",
+   "how": "Learning laws are named in words only; the Figure 1 caption gives the threshold statement without a formula."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Pages to view"
+  ]
+ }
+}

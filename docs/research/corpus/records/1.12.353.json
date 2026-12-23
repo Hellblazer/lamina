@@ -1,0 +1,143 @@
+{
+  "tumbler": "1.12.353",
+  "title": "Laminar Cortical Dynamics of 3D Surface Perception: Stratification, Transparency, and Neon Color Spreading",
+  "authors": ["Grossberg, S.", "Yazdanbakhsh, A."],
+  "year": 2005,
+  "venue": "Vision Research (in press as printed; volume and pages not stated in the extracted text)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": [
+    "3d-laminart",
+    "like-polarity-competition",
+    "transparency",
+    "neon-color-spreading",
+    "bipole-grouping",
+    "disparity-filter",
+    "obligate-binocular-cells",
+    "fido-filling-in",
+    "facade",
+    "surface-to-boundary-pruning",
+    "metelli-rules",
+    "dichoptic-contrast"
+  ],
+  "summary": "The paper extends the 3D LAMINART laminar model of V1, V2 and V4 to produce depth stratification in transparency, neon color spreading, and their bistable and non-transparent cases. Its central step is like-polarity competition among V1 layer 4 simple cells, fed by a layer 6 to 4 on-center off-surround, which weakens boundaries whose contrasts share polarity across a junction. V2 layer 2/3 bipole cells pool opposite polarities and both ocularities to choose which boundary gaps close. Boundary-gated FIDO filling-in at monocular and binocular stages, with surface-to-boundary feedback pruning the far copies, yields near and far surfaces. The results are qualitative simulations on two depth planes (Figures 12 to 18), with no quantitative comparison to human data.",
+  "named_models": ["3D LAMINART", "LAMINART", "FACADE", "FIDO"],
+  "mechanisms": [
+    {"name": "Shunting on-center off-surround (ON and OFF cells)", "what_it_does": "Eye-specific, contrast-sensitive LGN ON and OFF cells feed V1 after competition, X+ = [x+ - x-]+ and X- = [x- - x+]+.", "page": 25},
+    {"name": "Layer 6 to 4 on-center off-surround", "what_it_does": "Layer 6 input drives an interneuron population m that inhibits layer 4 through an elongated Gaussian kernel W; the interneurons self-normalise with W^- = 0.15 W.", "page": 26},
+    {"name": "Like-polarity competition in layer 4", "what_it_does": "Restricts inhibition to the same orientation and polarity index k, so boundaries sharing polarity across a junction are weakened.", "page": 26},
+    {"name": "Top-down attention to layer 6", "what_it_does": "Gaussian attentional input A to layer 6 picks one X-junction stem; attention is zero outside the bistable case.", "page": 26},
+    {"name": "Obligate binocular simple cells (layer 3B)", "what_it_does": "Vertical cells fire only when layer 4 cells of both eyes with the same polarity are active; eye-specific inhibitory cells q^L and q^R.", "page": 28},
+    {"name": "Opposite-polarity pooling in layer 2/3 complex cells", "what_it_does": "Pools opposite polarities of like orientation and competes across perpendicular orientations.", "page": 29},
+    {"name": "V2 layer 2/3 bipole grouping with orientational competition", "what_it_does": "Long-range half-Gaussian excitation, short-range disynaptic inhibition through interneurons S, and orientational competition chooses which boundary gaps form and close.", "page": 30},
+    {"name": "Disparity filter", "what_it_does": "Adds a depth-selective term over depth planes to vertical bipole cells (weights omega_1 = 0.4, omega_2 = 0.1).", "page": 31},
+    {"name": "Boundary-gated double-opponent filling-in (FIDO)", "what_it_does": "Monocular ON and OFF filling-in with boundary-gated diffusion; output R = [F+ - F-]+ per depth plane.", "page": 31},
+    {"name": "Surface-to-boundary feedback pruning", "what_it_does": "Filled-in activity drives a boundary pruning signal (on-center C and off-surround E Gaussian sums) that removes far boundary copies.", "page": 32},
+    {"name": "Binocular boundary enrichment and surface pruning", "what_it_does": "Enriched boundary xi sums nearer boundaries and gates the diffusion of the pruned binocular surface input; visible surface R(B) = [mu+ - mu-]+.", "page": 33}
+  ],
+  "equations": {
+    "numbered_count": 44,
+    "state_variables": ["membrane potential V", "LGN and ON/OFF cell activities x", "layer 6 activity x^(1)", "layer 4 activity y", "interneuron activity m", "layer 3B cells b and q", "layer 2/3 complex cells z", "V2 layer 4 y^(2)", "V2 layer 2/3 bipole cells z^(2)", "inhibitory interneurons s", "filled-in surface activity F", "boundary pruning signal p", "binocular surface activity phi and mu"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 35,
+    "not_printed": ["U_1", "L_1", "eta^- (eq 12)", "alpha_bf (eq 40)", "attention kernel width sigma (eq 7)", "neighbourhood radius N_ij (eqs 9, 36, 38)", "difference-of-shifted-Gaussians kernel D (A1)", "membrane coefficient C (eq 1)", "leak conductance gamma_Leak and E_Leak (eq 1)", "widths and gains of the retinal kernels C and S (A1)", "grid size and stimulus scale", "convergence criterion for the iterated filling-in (eq 31)"],
+    "table_page": "25-33"
+  },
+  "integration": {
+    "method": "forward Euler for membrane and surface equations (MATLAB), with filling-in iterated from zero initial values to equilibrium in a C++ MEX file",
+    "step": "0.05 ms",
+    "stated_on_page": 25
+  },
+  "simulations": [
+    {"name": "Unique transparency", "figure": "Figure 12 (input Figure 10)", "shows": "Far boundary has gaps before feedback; near-to-far pruning and collinear grouping close the far square; weaker contrast at lower right gives weaker far surface, so the far surface lies behind the near one.", "inputs_printed": false},
+    {"name": "Bistable transparency with top-down attention", "figure": "Figure 13 (input Figure 2b)", "shows": "Both X-junction stems weak; attention to layer 6 picks one stem and it wins depth assignment. Balanced contrasts give no gaps and may give a non-stratified percept.", "inputs_printed": false},
+    {"name": "Non-transparency", "figure": "Figure 14 (input Figure 2c)", "shows": "Double polarity reversal gives strong boundaries; all surfaces fill in at one depth and surface-to-boundary feedback prunes all far boundary copies. Attention cannot break either stem.", "inputs_printed": false},
+    {"name": "Neon color spreading", "figure": "Figure 15 (input Figure 3a)", "shows": "T-junction top weakens the top boundary; a middle illusory square forms at near depth and four corner squares fill in at far depth. Neon surface is weak because inducers are sparse, as the paper says matches perception.", "inputs_printed": false},
+    {"name": "Non-neon", "figure": "Figure 16 (input Figure 3b)", "shows": "Opposite polarities along the T-junction tops strengthen top boundaries, which block perpendicular grouping; surface on one depth plane.", "inputs_printed": false},
+    {"name": "Dichoptic neon", "figure": "Figure 17 (input Figure 4a)", "shows": "Whole contrasts in each eye generate end gaps; binocular long-range grouping bridges between the eyes.", "inputs_printed": false},
+    {"name": "Dichoptic non-neon", "figure": "Figure 18 (input Figure 4b)", "shows": "Split contrast bypasses polarity competition; perpendicular boundaries block the illusory square.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Unique, bistable and absent transparency from contrast relations at X-junctions (Figure 2a to 2c)", "source_cited": null},
+    {"finding": "Neon color spreading and its blockade at T-junctions (Figure 3a, 3b)", "source_cited": null},
+    {"finding": "Neon present when the contrast relation lies in one eye and absent when split across eyes", "source_cited": "Takeichi, Shimojo and Watanabe"},
+    {"finding": "Contrast-invariant boundary formation and the Kanizsa square (Figure 5a, 5b)", "source_cited": null},
+    {"finding": "Detection thresholds for a Gabor patch flanked by same-polarity patches, discussed as consistent with like-polarity competition (Section 7)", "source_cited": "Polat and Sagi 1993"},
+    {"finding": "Metelli rules for transparency, discussed in words only (Section 10.2)", "source_cited": "Metelli 1974"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "U_1 and L_1 (eqs 3, 4) have no printed value",
+      "eta^- (eq 12) and alpha_bf (eq 40) have no printed value",
+      "The width of the attention kernel sigma (eq 7) has no printed value",
+      "The neighbourhood radius N_ij (eqs 9, 36, 38) is not printed",
+      "The difference-of-shifted-Gaussians kernel D of A1 is named in prose only and not defined",
+      "The F( ) term in eq (19) is printed with no definition, and eq (20) does not carry it",
+      "The membrane coefficient C, leak conductance and E_Leak (eq 1) are not given values",
+      "Widths and gains of the retinal kernels C and S (A1) are not printed",
+      "The grid size, stimulus scale and stimulus contrast values are not stated",
+      "The convergence criterion for the iterated filling-in (eq 31) is not stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the unprinted constants listed above, which the paper does not supply",
+      "A definition of the D kernel and of the F( ) term in eq (19)",
+      "Stimulus geometry and sizes, which the figures show only as images",
+      "The iteration or convergence test for the filling-in equations"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1994, 1997", "relation": "uses"},
+    {"work": "Grossberg 1999, 2003", "relation": "extends"},
+    {"work": "Grossberg and Seitz 2003", "relation": "extends"},
+    {"work": "Grossberg and Howe 2003", "relation": "uses"},
+    {"work": "Cao and Grossberg 2004", "relation": "extends"},
+    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg 1999a", "relation": "uses"},
+    {"work": "Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Grossberg and Kelly 1999", "relation": "uses"},
+    {"work": "Kelly and Grossberg 2000", "relation": "uses"},
+    {"work": "Grossberg, Hwang and Mingolla 2002", "relation": "uses"},
+    {"work": "Raizada and Grossberg 2003", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Like-polarity competition in V1 layer 4, with the layer 6 to 4 balance, explains the transparency and neon data, including bistable transparency under attention and the monocular and dichoptic contrast cases.", "page": null},
+    {"claim": "Like-polarity competition supplemented by orientational competition explains the Metelli rules for transparency.", "page": null},
+    {"claim": "In the non-transparent case, surface-to-boundary feedback prunes all far boundary copies, so all surfaces fill in at one depth.", "page": 18},
+    {"claim": "Monocular polarity-specific competition among layer 4 simple cells before layer 3B is a prediction, though the paper says the test is still open.", "page": null}
+  ],
+  "limits_stated": [
+    "V3 and V3A are not in the model and are said not to be needed for the present data, though they may matter for looking, reaching and grasping (Section 10.1)",
+    "The function of V3A is controversial and differs between macaque and human (Section 10.1)",
+    "The simulations use two depth planes for simplicity",
+    "The neon surface is weak in the simulation, which the authors say matches perception",
+    "The layer 6 to 4 polarity specificity is not required by the three functions the authors list for that competition (Section 10.2)"
+  ],
+  "open_points": [
+    "Year of publication: the text gives a January 2004 submission and 'in press'; the year 2005 comes from the catalog, not the extracted text",
+    "Whether eq (20) is meant to carry the F( ) factor that eq (19) prints (p. 30); the paper does not say",
+    "Printed 'E_Inh = 0' on p. 25 where E_Leak = 0 is presumably meant; no E_Leak value is printed",
+    "Whether delta = 10 in eq (30) is the same parameter as delta = 10 in eqs (19) and (20)",
+    "Whether eq (27) omega_2 multiplies the whole sum; the page does not settle it",
+    "Whether all simulations use one parameter set; the text does not state it",
+    "The stimulus geometry, sizes, grid resolution and convergence criterion are not stated",
+    "The sign-convention and depth-ordering reading of e <= d in eq (43) follows the text's note that larger depth index means farther depth",
+    "Volume and page numbers are not in the extracted text"
+  ],
+  "lamina": [
+    {"module": "kernel", "how": "Shunting on-center off-surround in the ON and OFF cell equations (eqs 3 and 4) and the layer 4 and layer 2/3 shunting forms."},
+    {"module": "pathway", "how": "Like-polarity competition, opposite-polarity pooling, obligate binocular cells, bipole kernels, disparity filter and the boundary-gated FIDO diffusion terms."},
+    {"module": "layer", "how": "Layers 6, 4, 3B and 2/3 of V1 and layers 4 and 2/3 of V2, with the layer 6 to 4 on-center off-surround."},
+    {"module": "laminart", "how": "This is the 3D LAMINART extension of the V1 and V2 laminar circuit, so it bears on the laminart assembly with added depth planes and filling-in."},
+    {"module": "fillingin", "how": "Boundary-gated double-opponent FIDO filling-in at monocular and binocular stages, with surface-to-boundary pruning and enrichment (eqs 29 to 44)."},
+    {"module": "learning", "how": "The paper says the layer 6 to 4 balance and like-polarity kernels develop by learning (Grossberg and Williamson 2001). No learning law is printed and the model does not run learning."}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A and Audit B, an equation reconciliation (47 rows, 46 matched, 1 corrected to eq 34 ijd), and two Codex reconciliations with their corrections.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters"]
+  },
+  "verdict_note": "Verdict stays partly: the 44 numbered equations are printed, but U_1 and L_1 (eqs 3 and 4, p. 25) and eta^- (eq 12, p. 28) have no printed value, the D kernel of A1 is undefined (p. 26), and the stimulus inputs are not printed for any of the seven simulations (Figures 12 to 18, pp. 17 to 23)."
+}

@@ -1,0 +1,151 @@
+{
+  "tumbler": "1.12.286",
+  "title": "Adaptive pattern classification and universal recoding: II. Feedback, expectation, olfaction, illusions",
+  "authors": ["Stephen Grossberg"],
+  "year": 1976,
+  "venue": "Biol. Cybernetics 23, 187-202 (1976)",
+  "kind": "model",
+  "family": ["art-unsupervised", "shunting-network-theory"],
+  "tags": [
+    "adaptive-resonance",
+    "expectation",
+    "quenching-threshold",
+    "search-by-qt-reduction",
+    "universal-recoding",
+    "opaque-stm",
+    "presynaptic-shunt",
+    "transmitter-dipole",
+    "dipole-rebound",
+    "olfactory-analogy",
+    "negative-afterimage",
+    "feedback-v1-v2"
+  ],
+  "summary": "Part II of a two-part analysis of adaptive pattern classification. It stabilizes a V1-V2 code with reciprocal trainable pathways: a match sustains resonance, and a mismatch suppresses it and resets short-term memory. A learned expectation compares the coded pattern with the test pattern. A mismatch releases nonspecific arousal, which lowers the quenching threshold and drives a search for an uncommitted population. A transmitter that gates arousal and accumulates and depletes gives a dipole rebound, offered as a formal analog of spatial frequency adaptation and negative afterimages. The main formal result is an analytic finite universal recoding construction that needs many V2 populations. The paper reports no simulations and fits no data.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "adaptive resonance between V1 and V2", "what_it_does": "Reciprocal trainable V1-V2 pathways: a match between the two patterns sustains reverberation; a mismatch suppresses it and resets STM, so the code is context dependent.", "page": 1},
+    {"name": "V2-to-V1 feedback learning", "what_it_does": "Feedback weights y_ji learn by eq 11, gated by V2 STM; learning stops when no V2 STM activity occurs.", "page": 4},
+    {"name": "V1-to-V2 signal", "what_it_does": "Trainable signal S_j = sum_k x_1k z_kj (eq 12) into V2.", "page": 4},
+    {"name": "expectation from V3", "what_it_does": "V3 sends trainable expectation signals to V2 excitatory interneurons (eqs 14-17); the coded pattern is compared with the test pattern.", "page": 5},
+    {"name": "expectation gating of arousal, three forms", "what_it_does": "Additive model with a final common path E3 that fires only when the test pattern is close to the expected pattern; postsynaptic shunt; presynaptic shunt in which plastic weights gate the signal (eq 18).", "page": 8},
+    {"name": "high-band filter", "what_it_does": "Filter on each E2-to-E3 pathway of the additive model passes a signal only when the excitatory weight is close to its inhibitory weight.", "page": 8},
+    {"name": "opaque STM items", "what_it_does": "Items held without rehearsal are reset by a new item, as with a telephone number; the example given for opaque STM.", "page": 8},
+    {"name": "nonspecific arousal and search by quenching-threshold reduction", "what_it_does": "A mismatch releases nonspecific arousal, which lowers the quenching threshold until an uninhibited population exceeds it; the search seeks an uncommitted population.", "page": 11},
+    {"name": "universal recoding (sparse construction)", "what_it_does": "Fixed-weight V2 equations (eqs 19-21) give a finite recoding when V2 has enough populations; the V2-to-V3 threshold is 0.", "page": 10},
+    {"name": "transmitter accumulation and depletion with dipole rebound", "what_it_does": "Slowly varying transmitter in the v3-to-v2 pathways gates nonspecific arousal to on-cell and off-cell dipoles; when a persistent input turns off, the relative dipole activities reverse (rebound).", "page": 12},
+    {"name": "critical period in a resonating network", "what_it_does": "A critical period exists while the STM code is established and ends when learned V2-to-V1 feedback prevents recoding.", "page": 2}
+  ],
+  "equations": {
+    "numbered_count": 21,
+    "state_variables": [
+      "x_1i (V1 STM)",
+      "x_2j (V2 STM)",
+      "x_3k (V3 STM, Table 1 and Section 5)",
+      "z_kj (V1-to-V2 trainable)",
+      "y_ji (V2-to-V1 feedback trainable)",
+      "Table 1 dipole variables x_1 to x_6, z_1, z_2"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": [
+      "A", "A^(1)", "A^(2)", "B", "B^(1)", "B^(2)", "C", "D", "D^(1)", "D^(2)",
+      "C_ki", "E_ki", "C^(1)_ki", "E^(1)_ki", "C^(2)_kj", "E^(2)_kj",
+      "p", "K", "eps", "alpha", "beta", "gamma", "delta", "zeta", "eta", "kappa", "sigma", "tau"
+    ],
+    "table_page": 12
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Olfactory bulb and prepyriform cortex analogy: granule cells as recurrent inhibition, the lateral olfactory tract as the V1-to-V2 signals", "source_cited": "Freeman (1972), Figure 4; Freeman (1974); Emery and Freeman (1969)"},
+    {"finding": "Conditioned reinforcers and contingent negative variation; the V2-to-V1 signals are idealized as CNV", "source_cited": "Cohen (1969); Walter (1964); Irwin et al. (1966); Cant and Bickford (1967); McAdam et al. (1966); Low et al. (1966); McAdam (1969)"},
+    {"finding": "Negative afterimage latency is shorter and extinction faster as secondary field luminance rises", "source_cited": "Juhasz (1920)"},
+    {"finding": "Turning on a secondary field during a positive afterimage in darkness can produce a rapid transition to a negative afterimage", "source_cited": "Helmholtz (1866, 1924); Brown (1965)"},
+    {"finding": "A more intense primary stimulus lengthens the afterimage; a 4 to 8 second primary stimulus can extend a negative afterimage to about 8 minutes, which the paper reads as implicating a slowly varying process", "source_cited": "Brown (1965); Helmholtz (1866, 1924)"},
+    {"finding": "Spatial frequency adaptation to gratings, which the rebound is related to", "source_cited": "Wilson (1975)"},
+    {"finding": "Visual illusions (hysteresis, line neutralization, tilt aftereffect, angle expansion) as analogs of the model", "source_cited": "Levine and Grossberg (1976)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Constants A, B, C, D, alpha, beta, gamma, delta, zeta, eta, kappa, sigma, tau and eps have no values on any page",
+      "Signal functions f, f_1, f_2 and h_3 have no form; h and h_1 are given only by the example [w^p]^+ with p > 0, with no value for p",
+      "Kernels C_ki, E_ki and their Section 5 versions have no form",
+      "The transmitter equations depend on delays tau and sigma; no integration scheme or step size is stated",
+      "The additive and postsynaptic expectation models are verbal only; only the presynaptic shunt (eq 18) has an equation",
+      "Eq 19 uses B in its last term where eqs 10 and 13 use D, as printed; eq 20 as printed lacks a factor of 2 relative to (19)",
+      "Table 1 row 8: the sign before eta x_6 is obscured on the page"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numeric values for the constants, the signal functions and the kernels, which the note says this paper does not supply",
+      "An integration scheme and step size for the delayed transmitter equations",
+      "The Part I model (Grossberg 1976a) for the V1 equation (I1) and the code it develops, which this paper continues"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1976a), Part I (reference list gives 1976b, Biol. Cybernetics 23, 121-134)", "relation": "extends"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "uses"},
+    {"work": "Grossberg and Levine (1975)", "relation": "uses"},
+    {"work": "Grossberg (1971, 1972a, 1972b, 1972c)", "relation": "uses"},
+    {"work": "Grossberg (1975a)", "relation": "uses"},
+    {"work": "Grossberg (1974)", "relation": "uses"},
+    {"work": "Levine and Grossberg (1976)", "relation": "compares"},
+    {"work": "Wilson (1975)", "relation": "compares"},
+    {"work": "Grossberg (1975b)", "relation": "compares"},
+    {"work": "Kilmer and Olinski (1974)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1976a), Part I, for the V1 equation (I1), which this paper develops for simplicity"
+  ],
+  "key_claims": [
+    {"claim": "Adaptive resonance stabilizes the code against arbitrarily many patterns; a match between V1 and V2 sustains resonance and a mismatch suppresses it.", "page": 1},
+    {"claim": "The expectation mechanism gives a context-dependent code: unique classification by the pattern of activity across detectors is possible without any feature detector uniquely characterizing a pattern.", "page": 1},
+    {"claim": "A biochemically defined critical period is neither necessary to stabilize the code nor sufficient for useful coding.", "page": 1},
+    {"claim": "A finite universal recoding is achieved when V2 has enough populations.", "page": 10},
+    {"claim": "Expected search duration is shorter when more cortical populations exist, and the asymptotic search cycle length k* is inversely related to the number of populations needed for a prescribed discrimination.", "page": 11},
+    {"claim": "The dipole rebound gives formal analogs of spatial frequency adaptation and negative afterimages in space and color.", "page": 12}
+  ],
+  "limits_stated": [
+    "The physical substrates of the formal rules 'will require a much deeper understanding' (Section 8)",
+    "The Section 7 universal recoding is simple but inefficient, and fails if K is fixed and k is too large",
+    "The transmitter account requires experiments to choose between cholinergic and adrenergic accounts (Section 9)",
+    "Order-preserving limit cycles in an unlumped system with large inhibitory gain are the authors' conjecture; the text does not test them (p. 6)"
+  ],
+  "open_points": [
+    "The S_j^(3) expectation equation is printed as (7) on p. 6, duplicating the V1 feedback label (7) on p. 3; the note takes it as eq 17, which the page does not print",
+    "Eq 20 as printed (2BS/(A+S) form missing a factor of 2 relative to eq 19) is kept as printed; the note records the discrepancy",
+    "Table 1 row 8: the sign before eta x_6 is obscured on p. 12 and is not settled by the page",
+    "The literal summation index of the unlabelled feedback sum (p. 4) is not settled; the note reads it as j",
+    "The Section 5 order-preserving limit cycle claim is conjectured and untested",
+    "Grossberg (1973) and Grossberg (1975b) are cited in the text but absent from the reference list",
+    "No numerical method or step size is stated on any of the 16 pages; no constant has a printed numeric value, apart from two constants set to zero (equilibrium potentials on p. 3, V2-to-V3 threshold on p. 10)",
+    "The paper names no single model; the mechanisms list uses the authors' own named mechanisms"
+  ],
+  "lamina": [
+    "kernel: the V1 and V2 equations (eqs 1, 7, 10, 13, 19) are shunting on-center off-surround forms, x' = -A x + (B - x) I - (x + D) ..., with constants and kernels unvalued on the page",
+    "pathway: feedback learning rule eq 11 (y' = {-y + [x_1]+} x_2) and the V1-to-V2 trainable signal eq 12; the expectation comparator in the presynaptic shunt (eq 18)",
+    "match: ART search and reset: a mismatch resets STM and releases arousal that lowers the quenching threshold to drive search (Sections 6 to 8; eq 21 sampling condition)",
+    "learning: eq 11 learning gated by V2 STM and the V3-to-V2 expectation signals (eqs 14 to 17) are trainable pathways",
+    "layer: none; V1 and V2 are regions (Section 3 suggests neocortex and hippocampus), not layers 6, 4 or 2/3"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equations: label (7) on p. 6 for the expectation signal, which is taken as eq 17 (p. 6)",
+      "Equations: eq 20 factor of 2 (p. 10); eq 19 last term B vs D (p. 10)",
+      "Table 1 row 8 sign before eta x_6 (p. 12)",
+      "Unlabelled feedback sum summation index (p. 4)",
+      "Port assessment rows resting on the unresolved Table 1 row 8 sign and the summation index",
+      "Section 5 limit-cycle conjecture (p. 6); untested",
+      "Parameters: no printed values for any model constant; integration scheme absent"
+    ]
+  },
+  "verdict_note": "The paper prints its own model's equations (eqs 1 to 21 and the Table 1 transmitter equations, pp. 3 to 12) but reports no simulation, so no simulation has every constant and procedure printed, and constants A to eps, the kernels and the signal functions have no values (p. 12 and pp. 3 to 10), which keeps the verdict at partly rather than yes."
+}

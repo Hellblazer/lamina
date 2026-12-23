@@ -1,0 +1,133 @@
+{
+  "tumbler": "1.12.563",
+  "title": "Scale-space and edge detection using anisotropic diffusion",
+  "authors": ["Perona, P.", "Malik, J."],
+  "year": 1990,
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 12, no. 7, July 1990, pp. 629-639",
+  "verdict_note": "The paper prints its own model in full (eqs. 3 to 10, pp. 2 to 5), but K, which every anisotropic simulation needs (Figs. 9 to 14, pp. 5 to 7), is printed nowhere and is set by hand or by the 90% histogram rule (pp. 5 to 6), so the verdict is partly.",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "anisotropic-diffusion",
+    "conduction-coefficient",
+    "edge-stopping",
+    "maximum-principle",
+    "causality",
+    "scale-space",
+    "edge-detection",
+    "backward-diffusion",
+    "resistive-network",
+    "flux-function",
+    "canny-comparison",
+    "energy-gradient-descent"
+  ],
+  "summary": "Perona and Malik redefine scale-space as nonlinear anisotropic diffusion, I_t = div(c grad I), where the conduction coefficient c = g(|grad I|) falls as the brightness gradient grows, so smoothing stops at edges. A maximum principle is used to argue that causality is kept. For a chosen class of decreasing g the flux sharpens edges. A four-neighbour discrete scheme obeys a discrete maximum principle for lambda in [0, 1/4] and c in [0, 1]. On the Canaletto view the diffused edges stay sharp across coarse scales, keep junctions and shape, and need little thinning or linking compared with Canny's detector. The paper reports no perceptual data and prints no parameter values used in its figures.",
+  "named_models": ["anisotropic diffusion", "Gaussian scale-space (linear diffusion, comparison)"],
+  "mechanisms": [
+    {"name": "anisotropic (nonlinear) diffusion", "what_it_does": "Replaces the constant diffusion coefficient of the heat equation with a conduction coefficient c, giving I_t = div(c grad I).", "page": 2},
+    {"name": "gradient-dependent conduction (edge stopping)", "what_it_does": "Sets c = g(|grad I|), a nonnegative, monotonically decreasing function with g(0) = 1, so smoothing is suppressed at large gradients.", "page": 3},
+    {"name": "flux function phi and its slope", "what_it_does": "The 1-D flux phi(I_x) = g(I_x) I_x sharpens edges where phi' < 0 (forward diffusion in regions with negative flux slope); the authors call the phi' < 0 regions backward diffusion.", "page": 4},
+    {"name": "maximum principle and causality", "what_it_does": "Shows that the scale space creates no new maxima at coarse scales; the appendix proves the bound for adiabatic boundaries.", "page": "9-10"},
+    {"name": "discrete four-neighbour update with discrete maximum principle", "what_it_does": "Updates each node from its four nearest neighbours with half-lattice conduction coefficients, and satisfies I_m <= I^(t+1) <= I_M for lambda in [0, 1/4] and c in [0, 1].", "page": "4-5"},
+    {"name": "resistive network implementation", "what_it_does": "Describes an analog VLSI network in which linear resistors give isotropic diffusion and resistors with the I-V characteristic of Fig. 6 give anisotropic diffusion.", "page": 5},
+    {"name": "gradient descent on an energy function", "what_it_does": "Writes the steepest descent of an energy U of Markov-type variables z as a diffusion dz_i/dt = A sum c(z_j - z_i)(z_j - z_i).", "page": "8-9"}
+  ],
+  "equations": {
+    "numbered_count": 23,
+    "state_variables": ["I (brightness)", "c (conduction coefficient)", "E (edge estimate, grad I)", "phi (flux)", "U (energy)", "z (energy variables)", "f (maximum-principle function)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["lambda (printed only as the range 0 <= lambda <= 1/4; no value used in any figure)", "K (contrast scale of g; set by hand or by the 90% histogram rule; no value in any figure)", "alpha (example flux; stated only as alpha > 0)", "C (example flux; no value)", "A (speed factor in eq. 18; not needed by the discrete scheme)", "iteration count for Fig. 9 and Fig. 11"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "forward-in-time four-nearest-neighbour update (the form of eq. 7; the word explicit is not printed); Fig. 3 uses a discrete 8-nearest-neighbour isotropic scheme for comparison; adiabatic (zero-flux) boundaries",
+    "step": "one iteration of eq. 7 is one discrete time step, with lambda in the stable range; no physical time unit is given",
+    "stated_on_page": 4
+  },
+  "simulations": [
+    {"name": "Canaletto view: anisotropic diffusion against the original", "figure": "Fig. 9", "shows": "Panel (b) is the anisotropic diffusion of the original (a); panel (c) is not captioned. The text gives the Gaussian-like conduction function but not the K used.", "inputs_printed": false},
+    {"name": "Edges of anisotropic diffusion against Canny's Gaussian smoothing", "figure": "Fig. 10", "shows": "Edges from the anisotropic result (a) and from Canny (b); judged by eye.", "inputs_printed": false},
+    {"name": "One image line through the scale space", "figure": "Fig. 11", "shows": "Edges stay sharp until they vanish, on line 400 of 480 above the gondola; the 1-D profile is data.", "inputs_printed": false},
+    {"name": "Anisotropic scale space against Canny at comparable scales", "figure": "Fig. 12", "shows": "Original (a), anisotropic diffusion at 10, 20 and 80 iterations (b), its edges (c), and Canny edges at kernel variances 1, 2 and 4 pixels (d); Lorentzian-like g.", "inputs_printed": false},
+    {"name": "Three-dimensional brightness before and after diffusion", "figure": "Fig. 13", "shows": "3-D plot of the Fig. 12(a) and (b) brightness.", "inputs_printed": false},
+    {"name": "Coarse-scale sequence", "figure": "Fig. 14", "shows": "Original and coarser images at 20, 60, 120, 160, 220, 280, 320 and 400 iterations; no panel labels.", "inputs_printed": false},
+    {"name": "Canny with linear convolution", "figure": "Fig. 15", "shows": "Canny edges at kernel variances 1/2 to 16 pixels; junctions disappear with scale.", "inputs_printed": true},
+    {"name": "Thresholded gradient edges, without and with thinning and linking", "figure": "Fig. 16 and Fig. 17", "shows": "Fig. 16 has no thinning or linking; Fig. 17 applies Canny's thinning and linking stage to the diffused edges.", "inputs_printed": false},
+    {"name": "Isotropic linear diffusion (Gaussian blurring)", "figure": "Fig. 3", "shows": "Blurring of the treetop boundary into the sky after 0, 2, 4, 8, 16 and 32 iterations of a discrete 8-neighbour scheme; g = 1.", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The paper is a computer-vision algorithm with no neural architecture, no shunting, competitive or lateral-inhibition terms, and no neural populations.",
+      "K is not printed for any figure; it is set by hand at a fixed value or by the 90% histogram rule, and the page does not say which image state the histogram uses.",
+      "alpha and C in the example flux are not printed; the Lorentzian-like g of Figs. 12 to 14 has the example's form with alpha = 1 and C = 1 only by inference from g(0) = 1, which the paper does not state.",
+      "lambda is printed as a range only, and no figure states the value used.",
+      "The gradient approximation of eq. 10 is the simplest choice; the less crude forms the text mentions are not given.",
+      "The analog network of Fig. 8 has no component values in this paper."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value of K, chosen by hand or by the 90% histogram rule.",
+      "Values of alpha and C if the example flux is used.",
+      "The component values of the analog network, from ref. [19], which the note records as a separate paper not in this extraction."
+    ]
+  },
+  "builds_on": [
+    {"work": "Witkin (1983)", "relation": "extends"},
+    {"work": "Koenderink (1984)", "relation": "corrects"},
+    {"work": "Hummel (1986, and 1987)", "relation": "cites-for-equations"},
+    {"work": "Nirenberg (1953)", "relation": "uses"},
+    {"work": "John (1982)", "relation": "uses"},
+    {"work": "Canny (1986)", "relation": "compares"},
+    {"work": "Geman and Geman (1984)", "relation": "compares"},
+    {"work": "Marroquin (1985)", "relation": "compares"},
+    {"work": "Blake and Zisserman (1987)", "relation": "compares"},
+    {"work": "Mumford and Shah (1989)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "ref. [19] (not named in the note; a separate paper) for the component values of the analog resistive network of Fig. 8",
+    "Canny's noise estimator, ref. [4], used for the 90% histogram rule that sets K"
+  ],
+  "key_claims": [
+    {"claim": "Anisotropic diffusion keeps the causality criterion: no new maxima appear at coarse scales, by the maximum principle, when the boundary is adiabatic.", "page": "9-10"},
+    {"claim": "The gradient, the simplest edge estimate, gives excellent results, and the example conduction g(I_x) = C/(1+(I_x/K)^(1+alpha)) sharpens edges.", "page": "3-4"},
+    {"claim": "The scheme makes thinning and linking almost unnecessary, especially at coarse scales.", "page": "7-8"},
+    {"claim": "The diffused edges preserve junctions and shape, judged by eye against Canny's detector.", "page": "6-8"},
+    {"claim": "Locally adaptive smoothing avoids the multiple-scale, multiple-orientation filters of Canny's detector and, being nonlinear, is in principle not subject to the localization and detectability tradeoff of linear filters.", "page": 7}
+  ],
+  "limits_stated": [
+    "Where the noise gradient exceeds the edge gradient and the noise level varies across the image, a global K and the local gradient do not give a correct multiscale segmentation; K should be local, with local contrast and noise estimates (conclusion, p. 9).",
+    "On sequential machines the method costs more than convolution, because it generates a continuum of scales.",
+    "The authors state that causality does not hold in general when c varies in space and scale; it holds for c depending on t alone."
+  ],
+  "open_points": [
+    "lambda used in any figure is not printed; the range 0 <= lambda <= 1/4 is the only value stated.",
+    "K used in any figure is not printed; the paper says it is fixed by hand or set by the 90% histogram rule, and does not say which image state the histogram is taken from.",
+    "alpha and C in the example flux are not printed; the Lorentzian-like g of Figs. 12 to 14 is read as alpha = 1 and C = 1 by the note's inference.",
+    "Iteration counts for Fig. 9 and Fig. 11 are not printed.",
+    "Fig. 8 network component values are not in this paper; ref. [19] is not in the extraction.",
+    "The exact Hessian glyph in eq. 22 could not be settled at 170 dpi; the note's Codex pass left it as cannot tell.",
+    "Fig. 14 panel labels were not re-viewed in the second Codex pass; the caption gives the order.",
+    "The note's classification of the paper as outside the Grossberg school is the note's judgment, not a claim of the paper."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Not directly. The paper's nonlinearity is the conduction function g, and the note records no shunting rate."},
+    {"area": "pathway", "how": "The conduction coefficient c = g(|grad I|) and the flux phi(I_x) = g(I_x) I_x are gradient-gated flux terms; the note records no learning-law or habituative terms."},
+    {"area": "layer", "how": "none stated"},
+    {"area": "cartword", "how": "none stated"},
+    {"area": "listparse", "how": "none stated"},
+    {"area": "kg14", "how": "none stated"},
+    {"area": "laminart", "how": "none stated; the paper is contrasted with Canny's detector and does not model V1 or V2"},
+    {"area": "lightness", "how": "none stated"},
+    {"area": "fillingin", "how": "none stated; the paper's smoothing stops at gradients but the note records no filling-in stage"},
+    {"area": "match", "how": "none stated"},
+    {"area": "learning", "how": "none stated"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters", "Codex reconciliation, second pass (cannot-tell rows)"]
+  }
+}

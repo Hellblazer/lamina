@@ -1,0 +1,98 @@
+{
+  "tumbler": "1.12.260",
+  "title": "Face Recognition using Gabor features and Adaptive resonance theory (ART)",
+  "authors": ["R.G. Dabhade"],
+  "year": 2019,
+  "venue": "International Journal of Technical Innovation in Modern Engineering & Science (IJTIMES), Volume 5, Issue 06, June 2019, pp. 97-104",
+  "kind": "model-application",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": ["artmap", "fuzzy-art", "gabor-filters", "face-recognition", "match-tracking", "map-field", "complement-coding", "vigilance", "orl", "yaleb", "ifd", "ar-occlusion"],
+  "summary": "An application study of face recognition. Each image passes through a 40-filter Gabor bank (5 frequencies, 8 orientations), and the magnitude and phase responses form input vectors for a fuzzy ARTMAP classifier with two ART modules joined by a map field. Across four face databases (ORL, YaleB, IFD, AR), the paper's bar charts show Gab+ARTMAP above ARTMAP alone at small training-set sizes. The paper prints no operating values for the vigilance, choice or learning parameters, no value of n, and no training or test counts, so the results cannot be reproduced from the text.",
+  "named_models": ["ARTMAP", "fuzzy ARTMAP", "ART1", "ART2", "Gab+ARTMAP", "Gabor filter bank"],
+  "mechanisms": [
+    {"name": "Gabor filter bank", "what_it_does": "Convolves the grey image with 40 complex Gabor filters (5 frequencies, 8 orientations) and forms the even part, odd part, magnitude and phase of each response.", "page": "1-2"},
+    {"name": "Complement coding", "what_it_does": "Forms A = (a, 1-a) from the input vector a, so |A| = n and the F1a layer has M_a = 2n nodes.", "page": "5"},
+    {"name": "Choice function", "what_it_does": "Scores each F2a category by |A AND w_j^a| / (alpha_a + w_j^a).", "page": "5"},
+    {"name": "Vigilance test", "what_it_does": "Accepts a category when |A AND w_j^a| / |A| is at least rho_a.", "page": "5"},
+    {"name": "Search and inhibition", "what_it_does": "Inhibits a category that fails the test and searches the remaining F2a nodes.", "page": "5"},
+    {"name": "Map field", "what_it_does": "Links F2a categories to ARTb output classes; X^ab = y^b AND w_j^ab is tested against map-field vigilance rho_ab. The links are many-to-one.", "page": "5"},
+    {"name": "Match tracking", "what_it_does": "Raises rho_a by an unspecified minimum amount when the map-field test fails, then searches again.", "page": "5"},
+    {"name": "ARTa weight update", "what_it_does": "Updates the category weights by a learning rate beta_a toward A AND w_j^a(old) (Eq. 4.5).", "page": "5"},
+    {"name": "Category hyper-rectangles", "what_it_does": "Describes the categories the classifier forms; the paper names them without an equation.", "page": null},
+    {"name": "Stability-plasticity trade-off", "what_it_does": "Cited as the reason for using ARTMAP, which the paper says learns incrementally without forgetting earlier data.", "page": "1"}
+  ],
+  "equations": {
+    "numbered_count": 10,
+    "state_variables": ["w_j^a (ARTa category weights)", "y^b (ARTb output vector)", "X^ab (map-field output)", "E_{m,n} (Gabor even part)", "O_{m,n} (Gabor odd part)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": ["n (input dimension)", "L (number of classes)", "alpha_a (choice)", "beta_a (learning rate)", "rho_a (ARTa vigilance)", "rho_ab (map-field vigilance, interval [0,1] only)", "sigma (envelope width, relation sigma ~ pi/omega only)", "match-tracking increase", "training and test image counts", "feature-vector dimension"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Experiment 1: ORL database", "figure": "Figure 5.1 (p. 6)", "shows": "Accuracy against 1 to 9 training images, ARTMAP vs Gab+ARTMAP. Bar heights read as approximate: about 78 vs 87 at 3 images and 75 vs 86 at 4 images. Stated gain of 9 to 10 percent; read gap about 9 to 11 points.", "inputs_printed": false},
+    {"name": "Experiment 2: YaleB database", "figure": "Figure 5.2 (p. 6)", "shows": "Accuracy against 1 to 9 training images, ARTMAP vs Gab+ARTMAP. Read gaps are about 21 points at 1 image and about 8 at 6 images, which do not match the stated 12 to 21 percent for 2 to 6 images.", "inputs_printed": false},
+    {"name": "Experiment 3: IFD database", "figure": "Figure 5.3 (p. 7)", "shows": "Accuracy against 1 to 9 training images, ARTMAP vs Gab+ARTMAP. Read gaps are about 21 points at 1 image and about 11 at 2, against the stated 10 to 11 percent.", "inputs_printed": false},
+    {"name": "Experiment 4: AR database, partly occluded faces", "figure": "Figure 5.4 (p. 7)", "shows": "Accuracy against 1 to 12 training images, ARTMAP vs Gab+ARTMAP. Read gaps are about 22 points at 3 and 4 images, against the stated figure of around 21.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Gabor features raise classification accuracy over ARTMAP alone at small training-set sizes on ORL, YaleB, IFD and AR.", "source_cited": "none; the paper's own Figures 5.1 to 5.4"},
+    {"finding": "Recognition holds under partial occlusion (AR database, with a read gain of about 22 points at 3 and 4 training images).", "source_cited": "none; the paper's own Figure 5.4"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Eq. 4.3 prints the winner condition as k = k and does not show the winner index K that the running text names.",
+      "Section IV cites Eqs. (6.5.1), (6.5.2) and (6.5.4), which the paper does not contain.",
+      "The Gabor output that forms the classifier input, its scaling to [0,1], and the value of n are not stated.",
+      "The values of alpha_a, beta_a, rho_a and rho_ab are not printed, and neither is the rule for raising rho_a.",
+      "The ARTb module is unsettled: Section 3.3 uses ART2, and Section IV calls the classifier fuzzy ARTMAP with a class-index vector.",
+      "Training and test image counts, the split procedure, the feature dimension, the averaging over runs, and the baseline ARTMAP's input are not stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for alpha_a, beta_a, rho_a, rho_ab and n, which the paper does not print and does not source.",
+      "The ARTb choice and the learning equations for ARTb and the map field, which the paper does not print."
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "uses"},
+    {"work": "Kasar, Bhattacharyya and Kim (2016)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Gabor features with ARTMAP beat ARTMAP alone, by about 9 to 10 percent on ORL, 12 to 21 percent on YaleB, 10 to 11 percent on IFD and up to about 21 percent on AR with occlusion.", "page": "7"},
+    {"claim": "The method handles variation in expression, pose, illumination and partial occlusion.", "page": "1"},
+    {"claim": "ARTMAP learns incrementally without forgetting earlier data, which overcomes the training-time dilemma.", "page": "1"},
+    {"claim": "Gabor filter characteristics can be equivalent to those of the human visual system and suit texture representation.", "page": "1"},
+    {"claim": "Performance comparable with computationally intensive evolutionary methods could be achieved in much less time.", "page": "1"}
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "The winner condition of Eq. 4.3 is printed as k = k and does not show the winner index K.",
+    "Which Gabor output forms the classifier input, and the value of n, are not printed.",
+    "No vigilance, choice or learning value is printed on any page.",
+    "Whether the classifier is fuzzy ARTMAP or ARTMAP with ART2 as ARTb is not settled.",
+    "The baseline ARTMAP's input is not printed.",
+    "Accuracy values are bar heights read from the figures and are approximate.",
+    "The evolutionary-method comparison in the abstract has no counterpart in the body or on any page.",
+    "Eq. 2.1 prints a stray prime after the squared term, and Eq. 4.5 prints beta_a twice in its second term; both are recorded as printed.",
+    "Figure 1 is cited for the orienting subsystem but does not appear in the paper."
+  ],
+  "lamina": [
+    "match: the choice function, vigilance test, search and inhibition, map-field test and match tracking are the ART search and reset the paper describes (p. 5).",
+    "learning: Eq. 4.5 is the ARTa weight update with learning rate beta_a (p. 5); the ARTb and map-field learning equations are not printed.",
+    "none for kernel, pathway, layer, cartword, listparse, kg14, laminart, lightness and fillingin: the paper has no shunting kernel, no circuit layers, and its Gabor front end is a fixed filter bank."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters (the sentence on values labelled as fitted or chosen, flagged in Audit B as unclear)", "Port assessment"]
+  },
+  "verdict_note": "Eqs. 2.1 to 2.5 and 4.1 to 4.5 are printed (pp. 1, 2, 5), but alpha_a, beta_a, rho_a, rho_ab, n and the Gabor output that feeds the classifier are not printed on any page (pp. 4, 5), so every reported simulation (Figs. 5.1 to 5.4, pp. 6 to 7) needs constants chosen from outside the paper."
+}

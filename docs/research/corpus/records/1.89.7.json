@@ -1,0 +1,249 @@
+{
+ "tumbler": "1.89.7",
+ "title": "Fuzzy ARTMAP With Input Relevances",
+ "authors": [
+  "Razvan Andonie",
+  "Lucian Sasu"
+ ],
+ "year": 2006,
+ "venue": "IEEE Transactions on Neural Networks, vol. 17, no. 4, July 2006, pp. 929-941",
+ "kind": "model",
+ "family": [
+  "artmap-supervised",
+  "learning-laws"
+ ],
+ "tags": [
+  "fuzzy-artmap",
+  "famr",
+  "input-relevance",
+  "mapfield",
+  "probart",
+  "stochastic-approximation",
+  "match-tracking",
+  "lil-bound",
+  "posterior-probability",
+  "noisy-data"
+ ],
+ "summary": "Andonie and Sasu extend Fuzzy ARTMAP (FAM) with a relevance factor q_t for each training pair. The Mapfield weights that estimate conditional probabilities are updated as relevance-weighted running averages (eq 37) in place of FAM's one-hot update. The paper proves that, without match tracking, these weights converge to P(k|j) in mean square under relevances bounded below and almost surely under relevances in a bounded interval, and it gives a law-of-the-iterated-logarithm rate bound (eq 26). On a two-Gaussian task and a circle-in-the-square benchmark, FAMR gives slightly better Brier scores and recognition rates than FAM. On noisy function mapping, its RMSE is lower than PROBART's when the training sources carry different relevances.",
+ "named_models": [
+  "Fuzzy ARTMAP (FAM)",
+  "FAMR",
+  "PROBART",
+  "PFAM"
+ ],
+ "mechanisms": [
+  {
+   "name": "Relevance-weighted Mapfield update",
+   "what_it_does": "Updates the Mapfield weight of the winning ART_a node and outcome by q_t/Q_J running share, and decays the other outcome weights (eq 37).",
+   "page": 6
+  },
+  {
+   "name": "Relevance-weighted running-average estimator",
+   "what_it_does": "Estimates P(a_i) as a weighted running average of indicator outcomes with weights q_s, in recursive form with A_t = q_t/Q_t (eqs 15, 16).",
+   "page": 4
+  },
+  {
+   "name": "Choice function, winner selection and vigilance",
+   "what_it_does": "Ranks ART_a categories by fuzzy choice, selects the winner, and tests resonance against rho_a (eqs 1 to 3).",
+   "page": 3
+  },
+  {
+   "name": "Match tracking",
+   "what_it_does": "Raises the ART_a vigilance by delta when the Mapfield test fails, then searches again (eq 9).",
+   "page": 3
+  },
+  {
+   "name": "Modified Mapfield vigilance test",
+   "what_it_does": "Tests N_b w_JK against rho_ab, because the Mapfield weights start at 1/N_b in FAMR (eq 38).",
+   "page": 6
+  },
+  {
+   "name": "Dynamic allocation of a new outcome",
+   "what_it_does": "Reallocates the Mapfield weights when a new ART_b outcome appears, with weight q_0/((n+1) Q_t) for the new outcome (eq 36).",
+   "page": 6
+  },
+  {
+   "name": "Complement coding",
+   "what_it_does": "Codes the input as (a, 1-a) so that the ART_a layers have size 2n.",
+   "page": 2
+  },
+  {
+   "name": "Fuzzy AND and L1 norm",
+   "what_it_does": "Fuzzy AND (componentwise min) and the L1 norm are specified for the choice, vigilance and Mapfield operations.",
+   "page": 3
+  }
+ ],
+ "equations": {
+  "numbered_count": 45,
+  "state_variables": [
+   "Mapfield weights w_jk^ab",
+   "ART_a weights w_j^a",
+   "relevance totals Q_J",
+   "relevance-weighted estimate w_t(a_i)",
+   "category counts N_a and N_b"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 10,
+  "not_printed": [
+   "delta (match tracking increment)",
+   "alpha_a (choice parameter)",
+   "q_0 for the classification runs",
+   "numerical integration method and step size",
+   "random seeds and winner tie-breaking rule",
+   "rho_bar_a (baseline vigilance)",
+   "training vigilance and learning rate for the circle runs",
+   "size of the independent test set TE in the function tests"
+  ],
+  "table_page": 8
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Posterior estimation for two overlapping 2-D Gaussians",
+   "figure": "Fig. 2 and Table I (page 8)",
+   "shows": "Brier score and category count for FAM and FAMR over vigilance and learning-rate scans",
+   "inputs_printed": true
+  },
+  {
+   "name": "Circle in the square, clean",
+   "figure": "Fig. 3 and Table II (pages 8 and 9)",
+   "shows": "Recognition rate and category count for FAM and FAMR at 1000, 10 000 and 100 000 training patterns",
+   "inputs_printed": true
+  },
+  {
+   "name": "Circle in the square with three noisy sources",
+   "figure": "Table III (page 9)",
+   "shows": "Paired Brier scores with equal relevances (1, 1, 1) and with (100, 10, 1), and a mix with the noise-free source",
+   "inputs_printed": true
+  },
+  {
+   "name": "Noisy function mapping f(x) from two sources",
+   "figure": "Fig. 4 and Tables IV to IX (pages 9 to 11)",
+   "shows": "RMSE on two noise-free test sets for FAM, PROBART and FAMR across five training-set cases and two rho_b settings",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "alpha_a (eq 1) has no printed value on any page",
+   "q_0 for the classification runs is not printed",
+   "the relevance assignment for S1 and S2 conflicts between the text (S1 q=10) and the Table VI and IX captions (S1 q=1)",
+   "the middle branch of eq 37 prints without a condition; read as j = J, k = K from Step 4",
+   "class proportions and sample size of the Gaussian runs are not stated",
+   "the distribution of function inputs is not stated beyond i.i.d. in the domain",
+   "the rule for Gaussian draws outside the unit square is not stated",
+   "random seeds and winner tie-breaking are not stated"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a chosen value for alpha_a",
+   "a chosen value for q_0 in the classification runs",
+   "a resolution of the S1/S2 relevance assignment",
+   "seeds and a tie-breaking rule"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Marriott and Harrison (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lim and Harrison (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Verzi et al. (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Andonie, Sasu and Beiu (2003)",
+   "relation": "extends"
+  },
+  {
+   "work": "Taghi et al. (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Andonie (1990)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wasan (1969)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter et al. (1992), for the FAM circle recognition figures in Table II (a result value, not an equation)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Without match tracking, the FAMR Mapfield weights converge to P(k|j) in mean square when relevances are bounded below by a > 0 and q_0 is finite.",
+   "page": 7
+  },
+  {
+   "claim": "With relevances in a bounded interval [a, b] and q_0 in [0, b], the weights converge to P(k|j) almost surely and in mean square, with the LIL rate bound of eq 26.",
+   "page": 7
+  },
+  {
+   "claim": "FAMR gives slightly better Brier scores than FAM on the two-Gaussian benchmark, and slightly higher circle recognition rates.",
+   "page": 8
+  },
+  {
+   "claim": "Using all sources with relevances matched to their noise was better than the cleanest source alone for small training sets.",
+   "page": 12
+  },
+  {
+   "claim": "FAMR's RMSE on the function task is 66.09 to 72.88 percent of PROBART's.",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "Choosing an optimal training subset with fixed relevances is an open problem.",
+  "Assigning relevances optimally is an open problem, including whether they should adapt through AdaBoost.",
+  "Whether samples near the decision boundary should get higher relevance is open; the cited work [49] reports that boundary examples do not necessarily improve classification.",
+  "The paper says it is difficult to say anything about probability approximation with match tracking, because the weights may not estimate P(k|j) well on the data already processed.",
+  "Initial values q_0 and the initial probabilities influence results for small training sets.",
+  "A constant relevance with q_0 = 0 makes FAMR equal to PROBART."
+ ],
+ "open_points": [
+  "The middle branch of eq 37 has no printed condition (page 6).",
+  "The relevance assignment for S1 and S2 conflicts between Section VII.B (S1 q=10) and the Table VI and IX captions (S1 q=1), pages 10 and 11. The note reports both and does not choose.",
+  "Table I puts 0.75 under the rho_ab column, while the text names it as rho_a for the Carpenter et al. (1995) comparison (page 8).",
+  "alpha_a, delta and q_0 for the classification runs are not printed on any page.",
+  "The S2S1 row gives 0.0106 / 0.0161 = 65.8 percent, below the claimed 66.09 lower bound; the note does not resolve this (page 11).",
+  "The score u(q, p) = 1 - (q - p)^2 is called the Brier score by the paper; whether it matches the standard Brier score is not checked."
+ ],
+ "lamina": [
+  "match: ART_a choice, vigilance and match tracking (eqs 1 to 3, 9) are the ART search and reset of the paper; FAMR changes the Mapfield vigilance test (eq 38), not the ART_a search.",
+  "learning: the relevance-weighted running-average estimator (eqs 15, 16) and the Mapfield update (eq 37) are incremental learning rules that take one pattern and its relevance at a time.",
+  "pathway: the Mapfield prediction (eq 5) is a fuzzy-AND combination of output and weights; no shunting, gated or habituative term appears.",
+  "kernel: none; the paper has no shunting rate or signal function.",
+  "cartword, listparse, kg14, laminart, lightness, fillingin, layer: none; the paper is an ART-line supervised learner with no Grossberg laminar circuit."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ },
+ "verdict_note": "The choice parameter alpha_a of eq (1), used in the ART_a choice step of every FAM run, has no printed value on any page (eq 1 on page 3; the note's Parameters section confirms all 13 pages were viewed), so every reported simulation needs a value chosen from outside the paper."
+}

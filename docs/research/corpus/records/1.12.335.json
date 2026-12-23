@@ -1,0 +1,187 @@
+{
+  "tumbler": "1.12.335",
+  "title": "Neural Dynamics of Word Recognition and Recall: Attentional Priming, Learning, and Resonance",
+  "authors": ["Grossberg, S.", "Stone, G."],
+  "year": 1986,
+  "venue": "Psychological Review, 93(1), 46-74",
+  "kind": "other",
+  "verdict_note": "The stage equations for the choice, contrast enhancement, masking field and template matching are never printed, and the paper sends the reader to Grossberg (1978a), Cohen and Grossberg (in press) and Carpenter and Grossberg (1985) for them (PDF pp. 6 and 7), so the port verdict is no; the kind is other because only partial ART equations are printed (Eqs 1, 2 and 4 on pp. 9 and 10, plus the Mandler critique on pp. 23 and 24), which fits neither model nor theory-no-equations.",
+  "family": ["art-unsupervised", "list-chunking-masking-field", "sequence-working-memory", "speech-and-language"],
+  "tags": [
+    "adaptive-resonance",
+    "masking-field",
+    "list-item-error-trade-off",
+    "word-frequency-reversal",
+    "attentional-priming",
+    "two-thirds-rule",
+    "quenching-threshold",
+    "lexical-decision",
+    "ltm-learning-law",
+    "mandler-familiarity"
+  ],
+  "summary": "The paper uses adaptive resonance theory to account for word recognition, lexical decision, word frequency effects on recognition and recall, and verbal list learning. Recognition is a resonant match between a bottom-up adaptive filter and a top-down learned template, so no serial search is needed. Attentional priming and attentional gain control are separated, and the 2/3 Rule is stated. A macrocircuit with a list-level masking field is given. The lexical decision analysis of Schvaneveldt and McDonald (1981) is qualitative and rests on a list-item error trade-off. The frequency reversal between recognition and recall is explained by LTM retuning, STM activation and contextual associations. The paper also shows that Mandler's familiarity model fails formally at the limits of its definitions. It reports no new data or simulations.",
+  "named_models": [
+    "adaptive resonance theory (ART)",
+    "masking field",
+    "macrocircuit of Figure 5",
+    "Mandler (1980) familiarity model, as critiqued and revised with lambda",
+    "Underwood and Freund (1970) situational frequency model, as reviewed"
+  ],
+  "mechanisms": [
+    {"name": "adaptive filter", "what_it_does": "Bottom-up gating of STM pattern X by LTM traces z_kj, summed into the next stage input T.", "page": 7},
+    {"name": "top-down learned template", "what_it_does": "Top-down signal read through traces Z_jk forms template V, matched against bottom-up input; approximate matches enhance and serious mismatches suppress.", "page": 8},
+    {"name": "LTM learning law", "what_it_does": "Trace z_kj changes at rate alpha times x_j times (-z_kj + beta S_kj); beta set to 1 for exposition.", "page": 9},
+    {"name": "attentional priming and gain control", "what_it_does": "Priming is a top-down expectancy that cannot release a pattern alone; gain control is a nonspecific arousal signal that lowers the quenching threshold of the stage.", "page": 11},
+    {"name": "2/3 Rule", "what_it_does": "Needed for matching of bottom-up and top-down signals; first noticed in Grossberg (1975).", "page": 11},
+    {"name": "quenching threshold", "what_it_does": "Large in the absence of input and lowered by nonspecific arousal; no value printed.", "page": 12},
+    {"name": "masking field over list representations", "what_it_does": "Gives longer sublists, up to a maximal length, a prewired competitive STM advantage over shorter sublists; recurrent lateral inhibition between list representations.", "page": 15},
+    {"name": "list-item error trade-off", "what_it_does": "A word target activating a list representation gives faster, stronger item matching; a nonword target gives faster, stronger mismatch and suppression. Used to analyse the lexical decision data.", "page": 17},
+    {"name": "temporal order in STM and output gate", "what_it_does": "Item and list STM hold temporal order; recall is driven by a nonspecific rehearsal wave that opens an output gate, and each item inhibits itself to release the next.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 20,
+    "state_variables": [
+      "z_kj LTM trace from node k to node j",
+      "x_j STM activity at node j",
+      "S_kj signal from node k",
+      "T_j total input to node v_j",
+      "V_k top-down template component",
+      "U_jk top-down signal",
+      "Z_jk top-down LTM trace",
+      "Mandler familiarities F, f, F0, f0, F1, f1, F2 and increment d"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": [
+      "alpha, the learning rate in Equation 1",
+      "lambda, the positive constant in Equations 16, 17 and 20",
+      "d, the increment per study in Equation 8",
+      "quenching threshold QT",
+      "a_j^(k)(t), the frequency weight in Summation 21 (described, not valued)",
+      "the energy or scaling parameter of pattern and energy",
+      "sizes of the summation limits n and m",
+      "stage kernels, masking-field and template-matching terms, macrocircuit weights"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Lexical decision error rates and reaction times for related, neutral and unrelated primes, with word and nonword targets, masked and unmasked", "source_cited": "Schvaneveldt and McDonald (1981)"},
+    {"finding": "Equal error rates for word targets after related, neutral and unrelated primes (gap-detection control)", "source_cited": "Schvaneveldt and McDonald (1981)"},
+    {"finding": "Word frequency reversal between recognition and recall", "source_cited": "Underwood and Freund (1970); Mandler et al. (1982); Glanzer and Bowles (1976)"},
+    {"finding": "Longer words give greater word superiority", "source_cited": "Samuel et al. (1982, 1983)"},
+    {"finding": "Bowed and skewed serial position curves", "source_cited": "Grossberg (1969d, 1982c); Grossberg and Pepe (1971)"},
+    {"finding": "Free recall primacy and recency gradients", "source_cited": "Grossberg (1978b)"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Stage equations for choice, contrast enhancement, masking field and template matching are described in words and never written as differential equations",
+      "alpha, the quenching threshold, lambda and d are not valued",
+      "No integration method, step size or numerical scheme is printed",
+      "Macrocircuit connections have direction but no signs, kernels, thresholds or weights",
+      "The lexical decision analysis is qualitative and gives relative values only"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Interaction kernel and recurrent lateral inhibition strength between list representations (sign given on p. 18)",
+      "Threshold and step size for the masking field",
+      "Predecessor equations: Grossberg (1978a), Cohen and Grossberg (in press), Carpenter and Grossberg (1985)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1978a)", "relation": "extends"},
+    {"work": "Grossberg (1976a)", "relation": "uses"},
+    {"work": "Grossberg (1976b)", "relation": "uses"},
+    {"work": "Grossberg (1982c)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg (1980)", "relation": "uses"},
+    {"work": "Grossberg (1969a to 1970b)", "relation": "uses"},
+    {"work": "Grossberg and Pepe (1971)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1985)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1986)", "relation": "uses"},
+    {"work": "Grossberg (1975)", "relation": "uses"},
+    {"work": "Grossberg (1984, 1985)", "relation": "uses"},
+    {"work": "Grossberg (1982a)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (in press)", "relation": "uses"},
+    {"work": "Grossberg and Stone (1985)", "relation": "uses"},
+    {"work": "Mandler (1980)", "relation": "corrects"},
+    {"work": "Mandler et al. (1982)", "relation": "compares"},
+    {"work": "Underwood and Freund (1970)", "relation": "compares"},
+    {"work": "Schvaneveldt and McDonald (1981)", "relation": "compares"},
+    {"work": "Morton (1969)", "relation": "compares"},
+    {"work": "Becker and Killion (1977)", "relation": "compares"},
+    {"work": "Becker (1976)", "relation": "compares"},
+    {"work": "Posner and Snyder (1975a, 1975b)", "relation": "compares"},
+    {"work": "Neely (1977)", "relation": "compares"},
+    {"work": "Coltheart et al. (1977)", "relation": "compares"},
+    {"work": "McClelland and Rumelhart (1981)", "relation": "compares"},
+    {"work": "Rumelhart and McClelland (1982)", "relation": "compares"},
+    {"work": "Rumelhart and Zipser (1985)", "relation": "compares"},
+    {"work": "Anderson et al. (1977)", "relation": "compares"},
+    {"work": "Murdock (1983, 1985)", "relation": "compares"},
+    {"work": "Pike (1984)", "relation": "compares"},
+    {"work": "Eich (1985)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1978a), for the macro and micro theories",
+    "Grossberg (1969a, 1976a), for the learning law of Equation 1",
+    "Cohen and Grossberg (in press), for the masking field",
+    "Carpenter and Grossberg (1985), for the choice and matching properties"
+  ],
+  "key_claims": [
+    {"claim": "Recognition is a resonant equilibration between a bottom-up adaptive filter and a top-down learned template, so no serial search is needed.", "page": null},
+    {"claim": "The list-item error trade-off explains the pattern of error rates and reaction times in the Schvaneveldt and McDonald (1981) lexical decision data. The analysis is qualitative.", "page": 17},
+    {"claim": "The word frequency reversal between recognition and recall follows from greater LTM retuning by L words than H words, greater STM activation by H words, and contextual associations formed during study.", "page": 25},
+    {"claim": "The Mandler (1980) model fails at the limit properties 12 to 15, and its revised form with lambda has trouble with repeated presentations.", "page": 24},
+    {"claim": "Attentional priming (top-down expectancy) is distinct from attentional gain control (nonspecific arousal), and the 2/3 Rule is needed for matching.", "page": 11},
+    {"claim": "A masking field gives longer sublists a prewired competitive STM advantage up to a maximal length.", "page": 15}
+  ],
+  "limits_stated": [
+    "The lexical decision analysis is qualitative; the paper says it gives relative values of compared data points, not absolute values.",
+    "The paper reports no new data or simulations; its tests are on published data.",
+    "The Underwood and Freund model does not explain how a new H word, as an implicit associational response of a studied H word, turns its situational frequency value into a test decision.",
+    "The revised Mandler form with lambda has trouble with repeated presentations; the author says the second-round recurrence has no physical sense.",
+    "The paper does not explain why the temporal order mechanisms sometimes fail to encode veridical order; it defers this to Grossberg (1982a, 1985).",
+    "Some learned interactions, such as study of lists of L words, are not needed for the main comparisons but might explain variation across experiments."
+  ],
+  "open_points": [
+    "Form of Equation 3: a bare sum over k of z_kj with no left-hand side or constraint on the page; the text uses it for a repatterning claim.",
+    "Figure 6 panel (a) values are read by eye from the page and are approximate.",
+    "Figure 7 values are read by eye and are approximate.",
+    "Values of lambda and d are not given; the paper does not say whether the Mandler revision holds for any positive lambda.",
+    "The 12 ms in the reaction-time difference (36 plus or minus 12 ms, p < .01, page 19) is not said to measure anything in particular.",
+    "Equation label (17) for the first f_1 display on page 24 is partly illegible; the label is inferred from display order.",
+    "Kernels, thresholds and step sizes of the masking field, choice and template matching are not printed on any page.",
+    "Metadata: the catalog author is Gregory O. Stone; the title page prints Gregory Stone with no middle initial."
+  ],
+  "lamina": {
+    "kernel": "Relevant only through the shunting-style cooperative-competitive stages, which the paper describes in words; no kernel is printed, so none is taken from it.",
+    "pathway": "Equation 2 input sum through LTM traces and the top-down sum of Equation 4 bear on the pathway terms; the quenching threshold and attentional gain are named but not valued.",
+    "layer": "none; the paper does not map stages to layers 6, 4 or 2/3.",
+    "cartword": "none",
+    "listparse": "The masking field over list representations, with sublist grouping and the list-item error trade-off (pages 15 and 17), bears on list parsing.",
+    "kg14": "The list-level masking field and item and list representations with temporal order bear on the chunk field and word recognition analysed for KG14.",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "Template match with enhancement of approximate matches and suppression of mismatches (page 8) bears on ART search; no reset rule is printed.",
+    "learning": "Equation 1 learning law with alpha and beta = 1, the sums of Equations 2 and 3, and the frequency-weighted LTM average of Summation 21 (page 25).",
+    "none": null
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain: form of Equation 3",
+      "Uncertain: Figure 6 point values",
+      "Uncertain: kernels and thresholds of the masking field, choice and template matching",
+      "Uncertain: values of lambda and d in Section 14"
+    ]
+  }
+}

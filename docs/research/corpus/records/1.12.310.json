@@ -1,0 +1,162 @@
+{
+  "tumbler": "1.12.310",
+  "title": "Space, Time, and Learning in the Hippocampus: How Fine Spatial and Temporal Scales Are Expanded into Population Codes for Behavioral Control",
+  "authors": ["Gorchetchnikov, A.", "Grossberg, S."],
+  "year": 2006,
+  "venue": "CAS/CNS Tech Report CAS/CNS-TR-06-005, Boston University (dated November 7, 2006; catalog year 2007)",
+  "kind": "model",
+  "verdict_note": "Equations (1) to (10) and Tables A1 and A2 are printed (pp. 16 to 20), but no integrator or time step is printed on pp. 1 to 23, the EC grid-burst input waveform and phase are not printed (pp. 9, 15), and 24 of the 25 prewired weights are not printed (p. 9), so every reported simulation needs choices from outside the paper.",
+  "family": ["spatial-navigation", "spiking-and-oscillation", "learning-laws"],
+  "tags": [
+    "spectral-spacing",
+    "grid-cells",
+    "dentate-gyrus",
+    "place-fields",
+    "least-common-multiple",
+    "path-integration",
+    "pts-map",
+    "gated-learning",
+    "spike-timing",
+    "quadratic-integrate-and-fire",
+    "now-print",
+    "multi-peaked-fields"
+  ],
+  "summary": "The paper proposes a spectral spacing model in which entorhinal grid-cell inputs with several periods (40 to 70 cm) combine in dentate gyrus granule cells, so that the least common multiple of the periods sets the span of unique codes. Simulations of 25-cell DG populations with prewired weights show place fields for two scale pairs: 10 of 25 cells at 40/50 cm and all 25 at 44/52 cm. A learned version with two 125-cell slices recovers 21 of the 25 prewired fields, and a second slice shifted by 30 cm covers much of the space the first leaves uncovered. The conductance equations and the gated learning law are printed. The spike-timing time bounds are not settled, and the grid input and the CA3 stage are not modeled.",
+  "named_models": [
+    "spectral spacing model",
+    "spectral timing model (Grossberg and Merrill)",
+    "Position-Threshold-Slope (PTS) map",
+    "KInNeSS"
+  ],
+  "mechanisms": [
+    {"name": "Spectral spacing by least common multiple", "what_it_does": "Sums periodic grid inputs a_1 x_1(t) + ... + a_n x_n(t) in DG granule cells; the combined period is the LCM of the component periods, and that span is the maximal unique code within one slice.", "page": "7"},
+    {"name": "Maximal expansion and field count", "what_it_does": "Three scales of five cells give 5^3 = 125 place fields; the span claims are 2 m, 5.72 m, 6 m, 21 m and 42 m for the listed scale sets.", "page": "7-8"},
+    {"name": "Conductance synapse shape", "what_it_does": "Equation (4) gives the AMPA and GABA-A conductance as a difference of exponentials with time since the presynaptic spike reset to zero; equation (5) normalizes its peak to 1.", "page": "17"},
+    {"name": "Two-compartment granule cell", "what_it_does": "Soma and dendrite coupled by a diffusion term (equations 2 and 3); excitation from EC on the dendrite, inhibition from a basket cell on the soma.", "page": "16"},
+    {"name": "Basket-cell feedback inhibition", "what_it_does": "Interneuron driven by granule output through a constant excitatory weight w_exc = 3 and inhibiting granule cells with weight w_inh = 1 (equation 10).", "page": "18"},
+    {"name": "Quadratic integrate-and-fire spiking", "what_it_does": "Spike current s(V^2 - V V^theta) (equation 9) added to the somatic potential.", "page": "18"},
+    {"name": "Postsynaptically gated learning law", "what_it_does": "Weights change at rate lambda f_G(V^S) times a term with spike-timing f_N and baseline w0, with gate f_G(V) = V^2 (equations 6 and 7); this is the learning rule used in simulation 3.", "page": "17"},
+    {"name": "Spike-timing function", "what_it_does": "Piecewise function f_N of spike time s and threshold, with D = (w-breve - w0)/(w-hat - w-breve); its time bounds are unsettled as printed (equation 8).", "page": "18"},
+    {"name": "Now Print signal", "what_it_does": "Theta-bound, likely cholinergic and GABAergic septal input that tunes a subset of spatial phases in DG; no equation or parameter is given.", "page": "7"},
+    {"name": "Position-Threshold-Slope map and path integration", "what_it_does": "Scalar input drives cells with rising thresholds and slopes, with on-center off-surround sharpening, giving a periodic grid output with a path-integration reset; the account explains grid periodicity.", "page": "13-14"},
+    {"name": "Place-to-grid top-down feedback", "what_it_does": "Place activity feeds back to grid cells as top-down matching; proposed to let visual landmark information modulate grid and place activity, left as future work.", "page": "15"},
+    {"name": "Information per spike measure", "what_it_does": "Spatial information sum_i p_i R_i log_2 R_i over 5 cm bins, used for the comparison with DG data.", "page": "8"}
+  ],
+  "equations": {
+    "numbered_count": 10,
+    "state_variables": ["V^S (soma potential)", "V^D (dendrite potential)", "V_q (interneuron potential)", "w_ji (projection weight)", "g^E_ji (AMPA conductance from EC cell j)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 34,
+    "not_printed": [
+      "axonal delays built into the time reset of equation (4)",
+      "spike reset and initial potentials",
+      "the p and D scaling values in equations (4) and (8)",
+      "the quantitative form of the Now Print signal",
+      "prewired EC-to-DG weights for 24 of 25 cells (Table 1a shows one cell)",
+      "the EC grid-burst waveform and phase",
+      "numerical integrator and time step"
+    ],
+    "table_page": "19-20"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Simulation 1, prewired, scales 40 and 50 cm", "figure": "Figure 3a and 3b", "shows": "10 of 25 granule cells develop place fields; fields cover about half the 6 m track; mean rate 0.43 Hz for cells with fields and 0.2 Hz for others.", "inputs_printed": false},
+    {"name": "Simulation 2, prewired, scales 44 and 52 cm", "figure": "Figure 3c and 3d", "shows": "All 25 cells develop place fields over about half the space; mean rate 0.335 Hz; five fields have two peaks.", "inputs_printed": false},
+    {"name": "Simulation 3, learned, two 125-cell DG slices", "figure": "Figure 3e and 3f", "shows": "21 of 25 prewired fields reappear; seven fields gain second peaks; spatial information 4.04 bits per spike; second slice shifted 30 cm covers much of the uncovered space.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Grid-cell spatial scale increases from 40 cm dorsal to 70 cm ventral along the entorhinal axis", "source_cited": "Hafting et al. (2005)"},
+    {"finding": "Place-field size gradient", "source_cited": "Kjelstrup et al. (2006)"},
+    {"finding": "Context-dependent remapping of DG representations", "source_cited": "Doboli, Minai and Best (2000)"},
+    {"finding": "Spatial learning disrupted by blocking mGluR", "source_cited": "Balshun et al. (1999), spelled as printed"},
+    {"finding": "Less precise CA1 place fields after DG-CA3 lesion", "source_cited": "Brun et al. (2002)"},
+    {"finding": "Place-field realignment on variable-length tracks", "source_cited": "Redish et al. (2000)"},
+    {"finding": "Disruption of spatial representation by proprioceptive manipulation", "source_cited": "Calton et al. (2003)"},
+    {"finding": "Number-size effect in the parietal number map", "source_cited": "Dehaene (1997); Grossberg and Repin (2003)"},
+    {"finding": "DG place-field diameter, fields per cell and information per spike, with multi-peaked fields (the model is compared, not fitted)", "source_cited": "Jung and McNaughton (1993)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Axonal delays in the time reset of equation (4) have no values (p. 16).",
+      "Spike reset and initial conditions are not given (pp. 16-18).",
+      "Equation (8) time bounds are unsettled: both printed intervals are empty read literally, and the intended ordering is not settled (p. 18).",
+      "The EC grid input is not modeled as equations; firing profile, phase and theta-bound timing are not given.",
+      "The CA3 stage and the Now Print signal have no equations.",
+      "The learning-phase protocol (30 cm displacement of the second slice, stopping test) is described in prose only.",
+      "Prewired weights for 24 of 25 cells must be inferred from the description.",
+      "The numerical integrator and step are not stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Cell model of Gorchetchnikov and Hasselmo (2005), cited as the source of the cell model and implemented in KInNeSS",
+      "Quadratic integrate-and-fire reduction of Hodgkin and Huxley, derived in Ermentrout and Kopell (1986)",
+      "Values or form of the axonal delays and the grid-burst input generator, which the paper does not supply"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Merrill (1992, 1996)", "relation": "extends"},
+    {"work": "Grossberg and Schmajuk (1989)", "relation": "extends"},
+    {"work": "Hafting et al. (2005)", "relation": "uses"},
+    {"work": "Fuhs and Touretzky (2006)", "relation": "compares"},
+    {"work": "Jung and McNaughton (1993)", "relation": "compares"},
+    {"work": "Grossberg and Kuperstein (1989)", "relation": "uses"},
+    {"work": "Grossberg and Repin (2003)", "relation": "uses"},
+    {"work": "Grossberg (1974)", "relation": "uses"},
+    {"work": "Grossberg, Hwang and Mingolla (2002)", "relation": "uses"},
+    {"work": "Gorchetchnikov, Versace and Hasselmo (2005)", "relation": "uses"},
+    {"work": "Gorchetchnikov and Hasselmo (2005)", "relation": "cites-for-equations"},
+    {"work": "Ermentrout and Kopell (1986)", "relation": "cites-for-equations"},
+    {"work": "Raizada and Grossberg (2003)", "relation": "uses"},
+    {"work": "Grossberg (1980)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg (1976, 1978)", "relation": "uses"},
+    {"work": "Doboli, Minai and Best (2000)", "relation": "extends"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Gorchetchnikov and Hasselmo (2005), for the cell model",
+    "Ermentrout and Kopell (1986), for the derivation of the quadratic integrate-and-fire reduction"
+  ],
+  "key_claims": [
+    {"claim": "The maximal spatial span of the DG code equals the least common multiple of the grid periods; two scales of 40 and 50 cm give 2 m, and four scales of 40, 50, 60 and 70 cm give at most 42 m.", "page": "7"},
+    {"claim": "A learned DG slice with the 44/52 cm scale pair reproduces 21 of the 25 prewired place fields.", "page": "10"},
+    {"claim": "Two DG slices with complementary phases cover the whole track in the Discussion, while the simulated gaps are the fields that did not emerge.", "page": "11-12"},
+    {"claim": "The simulated network yields fields that are smaller and fewer per cell than the DG data, with higher information per spike (4.04 against 2.36 bits), attributed to the simpler network.", "page": "12"},
+    {"claim": "The position-threshold-slope account explains grid-cell periodicity as a path-integration reset.", "page": "13-14"}
+  ],
+  "limits_stated": [
+    "The simulated network is simpler than real DG, so fields are smaller and fewer per cell and information per spike is higher (p. 12).",
+    "The simulations are one-dimensional with constant speed and one direction; the paper replaces the last two assumptions with a path-integration input (pp. 3-4).",
+    "The two-dimensional case is treated as a separate step and would likely reduce information per spike (p. 13).",
+    "The next steps are more than two scales, more DG slices and a CA3 population; the CA3 argument is not simulated.",
+    "A single slice covers only about half the spatial space.",
+    "Landmark feedback and the spatial cue-driven process are future work (p. 15)."
+  ],
+  "open_points": [
+    "Whether a journal version exists and what it says (not determinable from this text).",
+    "Phase or firing function of the grid-cell input in the simulations (not given).",
+    "Time ordering of the spike-timing function (8): the printed intervals are empty read literally.",
+    "Quantitative form of the Now Print signal (not given).",
+    "Whether the prewired weights for the other 24 cells follow the one shown in Table 1a.",
+    "Date: text says November 7, 2006; catalog year is 2007.",
+    "Figure 3 panel detail beyond the rasters read from the page."
+  ],
+  "lamina": {
+    "pathway": "Conductance-shaped synapses (equations 4 and 5), the AMPA and GABA-A terms in the compartment and interneuron potentials, and the spike-timing term f_N (equation 8) fall under pathway terms and gates.",
+    "learning": "The postsynaptically gated learning law (equations 6 and 7) with baseline w0 and bounds w-hat and w-breve is a learning law of the kind in cortical.learning; the spike-timing term is unsettled as printed.",
+    "kernel": "Equations (1), (2) and (10) are conductance-weighted (E - V) current terms; the note does not relate them to the shunting rate."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equations: time bounds of equation (8), both printed intervals empty read literally",
+      "Uncertain section: journal version, Now Print form, prewired weights for 24 cells, catalog year, Figure 3 detail",
+      "Index quality: citation year mismatches (Hasselmo et al., Mittelstaedt, Gibbon, Rumelhart and Zipser, Berger et al., Fiala et al.) and missing reference entries (Kjelstrup 2006, Balshun 1999)"
+    ]
+  }
+}

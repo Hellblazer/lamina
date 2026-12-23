@@ -1,0 +1,288 @@
+{
+ "tumbler": "1.89.23",
+ "title": "Distributed learning, recognition, and prediction by ART and ARTMAP neural networks",
+ "authors": [
+  "Gail A. Carpenter"
+ ],
+ "year": 1997,
+ "venue": "Neural Networks, 10(8), 1473-1494",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "learning-laws"
+ ],
+ "tags": [
+  "dart",
+  "dartmap",
+  "distributed-art",
+  "fuzzy-art",
+  "adaptive-threshold",
+  "dynamic-weight",
+  "distributed-outstar",
+  "distributed-instar",
+  "choice-by-difference",
+  "weber-law",
+  "cam-rule",
+  "medium-term-depletion"
+ ],
+ "summary": "The paper introduces distributed ART (dART) and its supervised form dARTMAP, in which the coding field F2 may activate many nodes at once. Each path carries a rectified dynamic weight [y_j - tau]^+ whose adaptive threshold grows by distributed instar or outstar laws. The paper derives these laws, bounds the total learned change per input, and works two numerical examples with M = N = 2 and N = 3. It states that with winner-take-all coding dART is computationally equivalent to fuzzy ART, and dARTMAP to fuzzy ARTMAP. It claims stable learning without catastrophic forgetting and a qualitative resemblance to the redistribution of efficacy reported by Markram and Tsodyks. It reports no simulations against data and no benchmark results.",
+ "named_models": [
+  "dART",
+  "dARTMAP",
+  "fuzzy ART",
+  "fuzzy ARTMAP",
+  "ART 1",
+  "ARTMAP",
+  "ART-EMAP",
+  "ARTMAP-IC"
+ ],
+ "mechanisms": [
+  {
+   "name": "dynamic weight with adaptive threshold",
+   "what_it_does": "Path weight is the rectified difference [y_j - tau]^+ between coding activity and a threshold that is the long-term memory unit.",
+   "page": "5"
+  },
+  {
+   "name": "phasic and tonic signal split",
+   "what_it_does": "The F0 to F2 signal for node j is T_j = g_j(S_j, Theta_j), with S_j input-dependent and Theta_j input-independent.",
+   "page": "5"
+  },
+  {
+   "name": "choice-by-difference and Weber law signal rules",
+   "what_it_does": "Two example forms of g_j: S_j + (1 - alpha) Theta_j, and S_j / (alpha + M y_j - Theta_j).",
+   "page": "5-6"
+  },
+  {
+   "name": "CAM rule with power law and Q-max",
+   "what_it_does": "Shunting on-center off-surround competition approximated by y_j = f(T_j(1)) normalized over a set of nodes, with f(xi) = xi^p; Q = 1 gives choice.",
+   "page": "7"
+  },
+  {
+   "name": "reset sets y_j to 1",
+   "what_it_does": "At reset all y_j are set to 1 momentarily, so the next code depends on the signals T_j(1).",
+   "page": "7, 14"
+  },
+  {
+   "name": "match, reset and search with vigilance",
+   "what_it_does": "Top-down signal matched to input through a vigilance criterion; mismatch triggers reset and search.",
+   "page": "8"
+  },
+  {
+   "name": "medium-term depletion",
+   "what_it_does": "Depletion Delta_ij and delta_ij makes sites refractory during search and recovers on the learning time scale, giving parallel distributed search.",
+   "page": "8, 14"
+  },
+  {
+   "name": "distributed outstar",
+   "what_it_does": "Top-down threshold tau_ji grows by [y_j - tau_ji]^+ (sigma_i - x_i); total change per input is bounded.",
+   "page": "9-10"
+  },
+  {
+   "name": "distributed instar",
+   "what_it_does": "Bottom-up threshold tau_ij rises toward (y_j - I_i) max tau_old; the adaptive threshold carries long-term memory.",
+   "page": "11"
+  }
+ ],
+ "equations": {
+  "numbered_count": 85,
+  "state_variables": [
+   "tau_ij",
+   "tau_ji",
+   "w_ij",
+   "w_ji",
+   "y_j",
+   "x_i",
+   "sigma_i",
+   "S_j",
+   "Theta_j",
+   "T_j",
+   "Delta_ij",
+   "delta_ij"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "baseline vigilance",
+   "supervised vigilance rho_a",
+   "input presentation duration",
+   "time step Delta t",
+   "distribution of random initial thresholds eta_ij",
+   "rate of the exponential phi(t)",
+   "solver, step size and tolerance",
+   "vigilance in the search example",
+   "top-down thresholds of the Section 7.1 example",
+   "third-node bottom-up thresholds of the Section 7.2 example"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "time-discretized algorithm of Section 5 with exact piecewise-linear outstar and instar solutions (39) and (53)",
+  "step": null,
+  "stated_on_page": "13-14"
+ },
+ "simulations": [
+  {
+   "name": "Section 7.1 worked example",
+   "figure": "Figure 7 a-d; Table 1",
+   "shows": "Steady-state code y for alpha from 0.01 to 0.99 and p = 1, 2, 5, and threshold change during learning, computed from stated inputs; not data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Section 7.2 worked example",
+   "figure": "Figure 8; Table 2",
+   "shows": "Code ranges for three nodes after depletion at reset, as a function of T_3(1); calculation, not data.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Redistribution of efficacy at layer-5 neocortical synapses, where a potentiated single-pulse response becomes depression at higher test frequencies; the paper says dART behavior closely resembles it qualitatively and fits no data",
+   "source_cited": "Markram and Tsodyks (1996)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "distribution of the random initial thresholds eta_ij is not printed",
+   "rate of phi(t) is not given",
+   "time step Delta t, solver and tolerance are not printed for continuous input",
+   "vigilance in the Section 7.2 search example is not stated",
+   "dARTMAP map field and classification output are described in words only, with no equation"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "rate of phi(t) from Carpenter (1994b)",
+   "choice-by-difference function from Carpenter and Gjaja (1994)",
+   "a chosen Delta t, since the paper leaves it to the port"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg (1987)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. (1991b)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. (1991a)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter (1994a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Gjaja (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1968, 1970)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1972)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1976b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Zadeh (1965)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter (1994b)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Carpenter and Ross (1993, 1995); Rubin (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter and Markuzon (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Grossberg (1972, 1976b); Malsburg (1973)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter (1994b), for the rate of phi(t)",
+  "Carpenter and Gjaja (1994), for the choice-by-difference function",
+  "Carpenter and Grossberg (1987), for the Weber law choice function",
+  "Grossberg (1976b), for the approximation of on-center off-surround competition by the CAM rule"
+ ],
+ "key_claims": [
+  {
+   "claim": "dART allows arbitrary distributed codes during learning and performance while keeping stable recognition and prediction, so it retains fast learning without catastrophic forgetting",
+   "page": "10-11"
+  },
+  {
+   "claim": "The distributed outstar and instar bound the total learned change one input can impose, which preserves dynamic range",
+   "page": "10-11"
+  },
+  {
+   "claim": "With winner-take-all coding dART is computationally equivalent to fuzzy ART, and dARTMAP to fuzzy ARTMAP",
+   "page": "2-3"
+  },
+  {
+   "claim": "The adaptive threshold gives a redistribution of efficacy like that reported by Markram and Tsodyks, with a rising threshold potentiating small test inputs and depressing large ones",
+   "page": "2"
+  },
+  {
+   "claim": "Learning contrast-enhances the F2 code",
+   "page": "13, 18"
+  },
+  {
+   "claim": "Search with refractory sites explores several codes before resonance",
+   "page": "9"
+  }
+ ],
+ "limits_stated": [
+  "The dART family has many variations, and the paper develops one network",
+  "The CAM rule is not fixed in dART, so applications need comparative studies to choose it",
+  "Classification with dARTMAP needs a number of design choices, where fuzzy ARTMAP needs few",
+  "No quantitative test against data is reported in the paper",
+  "Ongoing research seeks to characterize how distributed learning combines speed, performance, generalization and compression"
+ ],
+ "open_points": [
+  "The vigilance used in the search example is not stated on any page",
+  "The distribution of the random starting thresholds eta_ij is not printed",
+  "The rate of phi(t) is not given; the paper cites Carpenter (1994b)",
+  "No value of Delta t, and no solver, step size or tolerance, is printed for continuous input",
+  "The dARTMAP map field and classification output have no printed equation",
+  "The benchmark studies cited in Section 8 for dARTMAP accuracy and compression are not reported in this paper",
+  "Reference-list year mismatch: Tse and Wang is cited as 1994 on page 2 and listed as 1996 on page 21"
+ ],
+ "lamina": {
+  "kernel": "The CAM rule approximates on-center off-surround shunting competition, and the signal functions (choice-by-difference, Weber law) are kernel-level forms",
+  "pathway": "Dynamic weight [y_j - tau]^+, phasic and tonic terms, and medium-term depletion are pathway terms; the outstar and instar laws are pathway learning laws",
+  "layer": "none",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "none",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "Match, reset and search with vigilance, and search by depletion of refractory sites, are the ART search and reset of the match module",
+  "learning": "The distributed outstar (eq. 36, 39) and instar (eq. 48, 53, 55) laws with exact solutions bear on the learning record and learning laws"
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Audit B equation or value doubts (equation 41 and step 9 subscript; both resolved in the Codex reconciliation)"
+  ]
+ },
+ "verdict_note": "Headline simulation is not fully specified on the page; one smaller worked example or closed-form curve is. The Table 1 columns for p = 1, 2 and 5 before learning (PDF p. 18) are fully printed: eq. (85) on PDF p. 17 gives T_j(1) from the printed input a = (0.7, 0.8) with complement coding, the initial thresholds, and the printed d and |R_j(1)| values, the CAM rule of eqs. (26) and (27) on p. 7 runs over Lambda = {1, 2}, and printed eq. (20) on p. 7 would give T_1(1) = 1.6 instead of the table's 3.20, so the port takes the tonic term from eq. (13) and step (6) instead."
+}

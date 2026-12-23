@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.395",
+  "headline": "Outcome-specific devaluation of the Pavlovian CS (Fig. 11 right, PDF 23): CS1 paired with sated US1 against CS2 paired with unsated US2, with ORB and AMYG traces lower for the devalued CS.",
+  "headline_page": "23",
+  "one_line": "MOTIVATOR models cortical, limbic and basal ganglia value. Its outcome-specific devaluation run shows a sated outcome lowering CS responses in ORB and AMYG.",
+  "equations_complete": false,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 5,
+  "state_variables": 21,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Learned RHIN weights W^IR and W^GR in Eq. 18: values and learning rule (paper says learning of these weights is not treated)",
+      "class": "constant",
+      "page": "57 to 58",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1991), named as the mechanism that could be used; no matching work in titles.tsv or aliases.tsv",
+      "where": ""
+    },
+    {
+      "item": "Fixed taste-to-drive weights W^GH in Eq. 16 (described as one-to-one; no values printed)",
+      "class": "constant",
+      "page": "57",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Rate constant of Eq. 22 (PPTN after-hyperpolarization P2)",
+      "class": "constant",
+      "page": "59",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Input level of the unsated US2 (drive and satiety) in the outcome-specific run; the Fig. 11 key gives values for US1 only",
+      "class": "input",
+      "page": "24, 35 to 36",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of conditioning trials before the devaluation step, and the weight state it leaves (paper gives only that CS learning is fully trained after about 40 trials)",
+      "class": "initial-condition",
+      "page": "31, 35",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Trial duration and number of trials for the Fig. 11 right runs (run length and stopping rule not stated)",
+      "class": "numerical-procedure",
+      "page": "23, 35 to 36",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

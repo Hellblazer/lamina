@@ -1,0 +1,191 @@
+{
+  "tumbler": "1.12.333",
+  "title": "Conscious Seeing and Invariant Recognition",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Oxford University Press, book chapter 6 in Conscious MIND Resonant BRAIN",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "art-unsupervised", "attention-and-search", "laminar-vision"],
+  "tags": [
+    "surface-shroud-resonance",
+    "feature-category-resonance",
+    "artscan",
+    "partscan",
+    "dartscan",
+    "3d-artscan",
+    "category-reset",
+    "gain-fields",
+    "predictive-remapping",
+    "crowding",
+    "change-blindness",
+    "motion-induced-blindness"
+  ],
+  "summary": "The chapter summarises a family of ARTSCAN models of how the visual cortex sees and recognises objects. Its central proposal is that conscious seeing of a surface is a resonance between V4 surface representations and an attentional shroud in posterior parietal cortex. A category reset signal, gated by that shroud, lets invariant object categories be learned while the eyes scan a scene, and gain fields keep the shroud stable across saccades. The same mechanisms are applied qualitatively to visual neglect, crowding, visual search, change blindness and motion-induced blindness, and to published simulations of pARTSCAN, dARTSCAN and 3D ARTSCAN. The chapter prints no equations or parameter values, so its explanations are qualitative and rest on the cited articles.",
+  "named_models": [
+    "ARTSCAN",
+    "Fazl-type 2D ARTSCAN",
+    "ARTSCAN Search",
+    "3D ARTSCAN Search",
+    "pARTSCAN",
+    "dARTSCAN",
+    "LAMINART",
+    "FACADE",
+    "3D LAMINART",
+    "Spatial Object Search (SOS)",
+    "ART"
+  ],
+  "mechanisms": [
+    {"name": "surface-shroud resonance", "what_it_does": "Bottom-up excitation from V4 surfaces to a PPC spatial attention layer, long-range inhibition among PPC attention cells, and top-down excitation back to V4; the text calls it a recurrent shunting on-center off-surround network that contrast-enhances the largest activity and approximately normalizes the total.", "page": "PDF p. 3-4"},
+    {"name": "feature-category resonance", "what_it_does": "View-specific categories in ITp feed a view-invariant category in ITa; an ART Matching Rule uses top-down expectations that become driving when basal ganglia volition weakens inhibition in the expectation's on-center.", "page": null},
+    {"name": "category reset", "what_it_does": "A PPC reset population receives inhibition from shroud cells and inhibits ITa; spatial attention inhibits reset, so a persistent shroud protects the invariant category, and a shroud collapse on attention shift lets the reset burst reset the active category.", "page": "PDF p. 18"},
+    {"name": "target selection and attention pointers", "what_it_does": "A Salient Features stage takes high-curvature positions of surface contours; a Target Position competition picks the largest and self-inhibits, generating successive saccade targets while attention stays on one object.", "page": "PDF p. 18-19"},
+    {"name": "gain fields and predictive remapping", "what_it_does": "Target-position signals update gain fields that re-express the shroud in head-centered coordinates before a saccade completes; binocular boundaries get the same treatment in V2.", "page": "PDF p. 21, 27-28"},
+    {"name": "view category integrator", "what_it_does": "In pARTSCAN a persistent IT stage sits between view categories and the object category and is reset with the invariant category, not with the view category.", "page": "PDF p. 23"},
+    {"name": "top-down shroud route", "what_it_does": "A top-down spotlight of attention raises the contrast of part of a surface, triggering filling-in of the whole region, which then closes the V4 to PPC loop.", "page": null},
+    {"name": "transient-driven attention and change blindness", "what_it_does": "Transient ON and OFF cells respond to each alternation and automatically attract spatial attention, spreading it thinly so only the most persistent properties resonate; volitional focus forms a strong surface-shroud resonance at the changed region.", "page": null},
+    {"name": "gated dipole rebound in motion-induced blindness", "what_it_does": "Transient detectors keep the moving grid's boundaries strong, so they inhibit the dot boundaries; opponent color competition in a gated dipole field can suppress a dot's surface color where it crosses the grid.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "rate and shunting equation constants",
+      "connection weights and kernels",
+      "layer or field sizes",
+      "time constants",
+      "vigilance values in the Zoccolan and Akrami simulations",
+      "receptive field sizes in the dARTSCAN crowding simulation",
+      "numerical method and step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Roelfsema et al. curve tracing (LAMINART)", "figure": "Figures 6.5 and 6.6", "shows": "Attention flows along a real boundary contour; the attended curve shows enhanced activity relative to the unattended one; the illusory-contour version was predicted and later verified (Wanning et al. 2011).", "inputs_printed": false},
+    {"name": "Where's Waldo ARTSCAN Search", "figure": "Figure 6.4", "shows": "A named target position is found by What-to-Where interaction.", "inputs_printed": false},
+    {"name": "pARTSCAN swap simulation", "figure": "Figure 6.20", "shows": "With persistent view integrators and no reset burst during the swap, the model learns merged features within one invariant category.", "inputs_printed": false},
+    {"name": "pARTSCAN multi-scale ART (Zoccolan et al. 2007)", "figure": "Figures 6.21", "shows": "Selectivity and tolerance trade-off on natural images, with greater positional tolerance accompanying lower object selectivity.", "inputs_printed": false},
+    {"name": "Akrami et al. 2009 morph simulation", "figure": "Figures 6.22 and 6.23", "shows": "A high-vigilance simulation matched to a morph discrimination task (dinosaur-to-Buddha morphs).", "inputs_printed": false},
+    {"name": "dARTSCAN crowding", "figure": "Figure 6.11", "shows": "Shrouds merge or stay separate as target and flankers move to larger eccentricities, with and without cortical magnification; the figure is a schematic of the simulated outcome.", "inputs_printed": false},
+    {"name": "dARTSCAN attention shifts and useful field of view (Foley et al. 2012)", "figure": null, "shows": "Shorter reaction times for within-object than between-object shifts, individual differences in two-object cueing, and individual differences in peripheral detection in useful-field-of-view tasks.", "inputs_printed": false},
+    {"name": "Spatial Object Search visual search", "figure": null, "shows": "Classical and recent visual search data (text only; no run specified).", "inputs_printed": false},
+    {"name": "Francis, Grossberg and Mingolla 1994 visual persistence", "figure": null, "shows": "Visual persistence data limited by an inhibitory rebound through gated dipoles; no numerical outcome given.", "inputs_printed": false},
+    {"name": "3D LAMINART stereograms (Fang and Grossberg 2009)", "figure": "Figure 6.24", "shows": "Sparse stereograms and stereograms with partially occluded objects yield continuous depth surfaces and object features.", "inputs_printed": false},
+    {"name": "3D ARTSCAN predictive updating of binocular boundaries", "figure": null, "shows": "Simulated on Caltech 101 natural images and matched to human reaction-time data (text only).", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Visual neglect, including head-centered shroud with retinotopic qualia, competition across parietal cortex, and grouping that restores awareness", "source_cited": "Kooistra and Heilman 1989; Posner et al. 1984; Mattingley, Davis and Driver 1997"},
+    {"finding": "Visual agnosia with preserved reaching (patient DF)", "source_cited": "Goodale and Milner 1992"},
+    {"finding": "Sustained-attention deficits after right IPL lesions", "source_cited": "Rueckert and Grafman 1998; Robertson et al. 1997"},
+    {"finding": "Crowding and cortical magnification", "source_cited": "Koch and Tsuchiya 2007; Bouma; Levi; Toet; Foley, Grossberg and Mingolla 2012"},
+    {"finding": "Visual search, L among T and red-vertical-bar conjunction search", "source_cited": "Grossberg, Mingolla and Ross 1994"},
+    {"finding": "Change blindness and inattentional blindness", "source_cited": "Rensink, O'Regan and Clark 1997; Simons and Rensink 2005; Simons and Chabris 1999; Simons and Levin 1998"},
+    {"finding": "Motion-induced blindness, including the dumbbell case", "source_cited": "Grindley and Townsend 1965; Bonneh, Cooperman and Sagi 2001; Wallis and Arnold 2009; Mitroff and Scholl 2005"},
+    {"finding": "Curve tracing by attention in monkeys", "source_cited": "Roelfsema, Lamme and Spekreijse 1998"},
+    {"finding": "Attention spread into illusory contours", "source_cited": "Wanning, Stanisor and Roelfsema 2011"},
+    {"finding": "Perceptual brightness increase under spatial attention", "source_cited": "Carrasco et al. 2000; Reynolds and Desimone 2003"},
+    {"finding": "Rapid event-related MRI signal for a shift of attention in medial superior parietal lobule, read as a data match for the category-reset burst (a data match, not a simulation)", "source_cited": "Chiu and Yantis 2009"},
+    {"finding": "Persistent IT cell activity", "source_cited": "Fuster and Jervey 1981; Miyashita and Chang 1988; Tomita et al. 1999"},
+    {"finding": "IT target-swapping data", "source_cited": "Li and DiCarlo 2008, 2010"},
+    {"finding": "IT selectivity and tolerance trade-off", "source_cited": "Zoccolan et al. 2007"},
+    {"finding": "IT responses to image morphs", "source_cited": "Akrami et al. 2009"},
+    {"finding": "Stereogram fusion", "source_cited": "Fang and Grossberg 2009"},
+    {"finding": "Spatiotopic tuning under attention", "source_cited": "Burr and Morrone 2011"},
+    {"finding": "Attention pointers", "source_cited": "Theeuwes, Mathot and Kingstone 2010; Cavanagh et al. 2010"},
+    {"finding": "Basal ganglia gating of imagery", "source_cited": "Grahn, Parkinson and Owen 2009"},
+    {"finding": "Imagery and perception both activate V1 in PET; rTMS over V1 interferes with both", "source_cited": "Kosslyn et al. 1999"},
+    {"finding": "Head and eye coupling during free scanning and invariant category extraction in infants", "source_cited": "Yoshida and Smith 2008; Smith et al. 2015; Franchak et al. 2011"},
+    {"finding": "Joint attention and its breakdown in autism", "source_cited": "Grossberg and Vladusich 2010; Grossberg and Seidman 2006"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The chapter prints no equations, weights, kernels, sizes, time constants or numerical method for any named model.",
+      "Vigilance values used in the Zoccolan and Akrami simulations are not given numerically.",
+      "Parameters of the dARTSCAN and pARTSCAN simulations are not in the text.",
+      "The chapter is a summary; the model statements are qualitative and rest on the cited articles."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fazl, Grossberg and Mingolla 2009 (2D ARTSCAN equations)",
+      "Foley, Grossberg and Mingolla 2012 (dARTSCAN)",
+      "Cao, Grossberg and Markowitz 2011 (pARTSCAN)",
+      "Chang, Grossberg and Cao 2014 (3D ARTSCAN Search)",
+      "Grossberg, Srinivasan and Yazdanbakhsh 2014 (3D ARTSCAN)",
+      "Fang and Grossberg 2009 (3D LAMINART stereograms)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 2007a, 2009b", "relation": "extends"},
+    {"work": "Fazl, Grossberg and Mingolla 2009", "relation": "uses"},
+    {"work": "Cao, Grossberg and Markowitz 2011", "relation": "extends"},
+    {"work": "Foley, Grossberg and Mingolla 2012", "relation": "extends"},
+    {"work": "Chang, Grossberg and Cao 2014", "relation": "uses"},
+    {"work": "Grossberg, Srinivasan and Yazdanbakhsh 2014", "relation": "extends"},
+    {"work": "Grossberg 1994, 1997 (FACADE and 3D LAMINART)", "relation": "uses"},
+    {"work": "Fang and Grossberg 2009", "relation": "uses"},
+    {"work": "Grossberg and Raizada 2000 (LAMINART)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross 1994 (Spatial Object Search)", "relation": "uses"},
+    {"work": "Grossberg, Markowitz and Cao 2011", "relation": "uses"},
+    {"work": "Francis, Grossberg and Mingolla 1994", "relation": "uses"},
+    {"work": "Koch and Tsuchiya 2007", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Fazl, Grossberg and Mingolla 2009",
+    "Foley, Grossberg and Mingolla 2012",
+    "Cao, Grossberg and Markowitz 2011",
+    "Chang, Grossberg and Cao 2014",
+    "Grossberg, Srinivasan and Yazdanbakhsh 2014",
+    "Fang and Grossberg 2009"
+  ],
+  "key_claims": [
+    {"claim": "Conscious seeing of a surface is a surface-shroud resonance between V4 and posterior parietal cortex; the chapter's central prediction.", "page": "PDF p. 3-4"},
+    {"claim": "Invariant object categories are learned during free scanning because the shroud blocks category reset.", "page": "PDF p. 18"},
+    {"claim": "Neglect, crowding, visual search, change blindness and motion-induced blindness are explained by the same resonances.", "page": null},
+    {"claim": "Imagery can be resonant because volitional basal ganglia signals weaken inhibition in the expectation's on-center, so target cells fire to resonance.", "page": "PDF p. 16"},
+    {"claim": "The Chiu and Yantis fMRI-type signal matches the predicted category-reset burst.", "page": "PDF p. 18"}
+  ],
+  "limits_stated": [
+    "Manassi and Herzog results show crowding changes with grouping and added flankers, so surface-shroud resonance is only part of the explanation of crowding (PDF p. 12).",
+    "The minimal ARTSCAN Search circuit does not accumulate evidence over sequences of objects and positions; that belongs to working memory (Chapter 12) and to affective and prefrontal circuits (Chapters 13 and 14) (PDF p. 30).",
+    "A full account of value-guided search needs reinforcement learning and motivated attention (Chapter 13) and prefrontal storage of goals (Chapter 14) (PDF p. 30).",
+    "The internal complexity of the shroud in parietal cortex is not discussed further in this book (PDF p. 15).",
+    "Vigilance was not measured in the Zoccolan experiment (PDF p. 24)."
+  ],
+  "open_points": [
+    "The text names the model dARTMAP on PDF pages 11 and 13 where the Figure 6.8 caption says dARTSCAN; the note reads these as dARTSCAN.",
+    "Vigilance values and receptive field sizes for the dARTSCAN and pARTSCAN simulations are not in the text.",
+    "Whether the Chiu and Yantis result is a data match or a confirmed prediction is the author's wording; the text says the data support the prediction.",
+    "The Zoccolan vigilance statement is on PDF p. 24 in the text, and Audit B records that the parameters section still cites PDF p. 25 for it; left unchanged in the note.",
+    "The morph timing (320 ms presentation, 700 to 1100 ms delay) is on PDF pages 24 and 25; the parameters section cites page 25 only; left unchanged in the note.",
+    "The Burr and Morrone and Theeuwes passages are cited as support; the original data were not read.",
+    "Spatial impenetrability and the habituative transmitter gate are not checked against a viewed page; gated dipoles in change blindness (PDF p. 16) were not viewed.",
+    "The Figure 6.11 OBJECT SHROUDS MERGE label is in the figure image and was not checked."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround contrast enhancement and approximate normalization of the surface-shroud resonance (PDF p. 3-4), stated in words without equations."},
+    {"area": "pathway", "how": "Gated dipole rebound in motion-induced blindness and change blindness (Figure 4.47 as cited) and a habituative transmitter gate named in the mechanisms list."},
+    {"area": "layer", "how": "Complementary consistency between V2 interstripe boundaries and thin-stripe surfaces, and layer 2/3 bipole grouping in the Roelfsema LAMINART simulation (PDF p. 8-9)."},
+    {"area": "laminart", "how": "LAMINART curve-tracing simulation (Figures 6.5 and 6.6) and FACADE and 3D LAMINART stereogram percepts (Figure 6.24)."},
+    {"area": "fillingin", "how": "Boundary-gated surface contours and a top-down spotlight that triggers filling-in of a whole surface region (Figure 6.7)."},
+    {"area": "match", "how": "ART Matching Rule with top-down expectations and category reset of the active invariant category when the shroud collapses (PDF p. 18)."},
+    {"area": "learning", "how": "Invariant categories are learned during free scanning while the shroud blocks reset; no learning law or equation is printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Parameters (vigilance and morph page citations, Audit B doubts)",
+      "Codex reconciliation, second pass (spatial impenetrability, habituative transmitter gate, change-blindness gated dipoles not verified on pages)"
+    ]
+  },
+  "verdict_note": "This chapter prints no equations in any of its 30 pages (note, Equations section, all pages viewed), so it is theory without equations and not a buildable model, and the verdict is not-a-model."
+}

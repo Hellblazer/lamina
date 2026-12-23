@@ -1,0 +1,144 @@
+{
+  "tumbler": "1.12.354",
+  "verdict_note": "The paper prints equations 1 to 23 (pp. 21 to 26), but the W+, W-, H and H^V2 kernel cell values appear only as colour-bar figures (pp. 28 to 29) and no integrator, time step or run length is stated on any page (pp. 21 to 27), so every simulation needs choices from outside the paper.",
+  "title": "Context-Sensitive Binding by the Laminar Circuits of V1 and V2: A Unified Model of Perceptual Grouping, Attention, and Orientation Contrast",
+  "authors": ["Rajeev D. S. Raizada", "Stephen Grossberg"],
+  "year": 2001,
+  "venue": "Visual Cognition (forthcoming; Technical Report CAS/CNS TR-2000-008)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "folded-feedback",
+    "layer-6-4-off-surround",
+    "layer-2-3-bipole",
+    "attention-gaussian",
+    "contrast-crossover",
+    "orientation-contrast",
+    "illusory-contour",
+    "preattentive-attentive-interface",
+    "sigmoid-inhibition",
+    "doog-filter",
+    "v1-v2-laminar",
+    "shunting"
+  ],
+  "summary": "The paper builds a laminar model of V1 and V2 with LGN input to show that one set of layer circuits can carry perceptual grouping, top-down attention and orientation contrast together. Attention and grouping signals enter layer 6, pass through an on-center off-surround to layer 4 as a balance of excitation and inhibition that is only modulatory, and reach layer 2/3 bipole grouping through a subthreshold path. Five simulations reproduce contrast-dependent collinear flanker effects, attention's larger effect on low-contrast targets, orientation contrast surround suppression, and attention spreading along real and illusory contours. The authors state that the simulations cover only the interblob boundary stream.",
+  "named_models": ["V1/V2 laminar model"],
+  "mechanisms": [
+    {"name": "folded feedback", "what_it_does": "Attentional and grouping signals enter layer 6, pass through the layer 6 to 4 on-center off-surround, and reach layer 4 as a modulatory balance of excitation and inhibition.", "page": 12},
+    {"name": "layer 2/3 bipole grouping", "what_it_does": "Collinear long-range excitation with thresholded input forms groupings in layer 2/3; the threshold is Gamma = 0.2.", "page": 14},
+    {"name": "direct layer 1 attention onto layer 2/3", "what_it_does": "A second attentional input reaches layer 2/3 pyramidal cells and interneurons through layer 1 apical dendrites, balanced so that it does not create suprathreshold activity by itself.", "page": 16},
+    {"name": "sigmoid layer 6 to 4 inhibition", "what_it_does": "Signal f(x) = mu x^n / (nu^n + x^n) drives layer 4 inhibition, approximating the net effect of interneuron gain, synaptic depression and facilitation.", "page": 24},
+    {"name": "shunting on-center off-surround", "what_it_does": "Layer 4 spiny stellate and layer 2/3 pyramidal dynamics are shunting equations; the paper attributes the larger low-contrast attention effect to shunting inhibition and saturation.", "page": 25},
+    {"name": "threshold signal F", "what_it_does": "F(z, Gamma) = max(z - Gamma, 0) gates feedback and grouping output.", "page": 23},
+    {"name": "DOOG simple cell filter", "what_it_does": "Even-symmetric elongated filters with opposite-polarity inputs pooled, rectified as S = gamma [R + L - abs(R - L)]+.", "page": 23},
+    {"name": "self-organized inhibitory kernels", "what_it_does": "Layer 2/3 short-range inhibition through single-pixel kernels T+ and T-, giving iso-orientation inhibition stronger than cross-orientation inhibition.", "page": 27},
+    {"name": "LGN gain control by layer 6", "what_it_does": "ON and OFF LGN cells are gain-controlled by layer 6 on-center off-surround feedback.", "page": 22},
+    {"name": "attentional Gaussian", "what_it_does": "A Gaussian attention field with standard deviation 1.5 enters layer 6 of V1 and V2, zero in non-attentional simulations.", "page": 26}
+  ],
+  "equations": {
+    "numbered_count": 23,
+    "state_variables": ["u+_ij", "u-_ij", "v+_ij", "v-_ij", "x_ijk", "y_ijk", "m_ijk", "z_ijk", "s_ijk", "x^V2", "y^V2"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 34,
+    "not_printed": [
+      "W+ kernel cell values",
+      "W- kernel cell values",
+      "H (V1) kernel cell values",
+      "H^V2 kernel cell values",
+      "attention Gaussian grid spacing",
+      "integrator, time step and run length"
+    ],
+    "table_page": "21 to 27"
+  },
+  "integration": {
+    "method": "Equilibrium solution stated for the retinal equations (1, 2), layer 6 (14, solved to 15) and layer 4 spiny stellates (17, solved to 18); no method stated for the other dynamics",
+    "step": null,
+    "stated_on_page": "21, 24, 25"
+  },
+  "simulations": [
+    {"name": "contrast-dependent collinear crossover", "figure": "Figure 1 (Section 3.4)", "shows": "Flankers facilitate the layer 2/3 target response at low contrast and suppress it at high contrast.", "inputs_printed": true},
+    {"name": "attention and target contrast", "figure": "Figure 2 (Section 3.1)", "shows": "Attention lowers the network threshold more for low-contrast gratings; the model's no-attention and attention curves are compared with De Weerd et al. (1999) macaque data.", "inputs_printed": true},
+    {"name": "orientation contrast", "figure": "Figure 3 (Section 3.2)", "shows": "An iso-orientation texture suppresses the V1 layer 2/3 bar response more than a cross-orientation texture, compared with Knierim and Van Essen (1992).", "inputs_printed": true},
+    {"name": "attention flow along a real contour", "figure": "Figure 4 (Section 3.3)", "shows": "Attention spreads along a line beyond the Gaussian and decays with distance; a small dip near the left end is attributed to layer 6 to 4 off-surround inhibition.", "inputs_printed": true},
+    {"name": "attention flow along an illusory contour", "figure": "Figure 5 (Section 3.3)", "shows": "Above-threshold segments form across gaps in a dotted line and attention flows along them.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Collinear flanker effect switches from facilitation at low contrast to inhibition at high contrast", "source_cited": "Kapadia et al. 1998; Polat et al. 1998"},
+    {"finding": "Attention has a larger facilitatory effect on low-contrast targets", "source_cited": "De Weerd et al. 1999"},
+    {"finding": "Iso-orientation surround suppresses a bar response more than a cross-orientation surround", "source_cited": "Knierim and Van Essen 1992"},
+    {"finding": "Attention spreads along a traced real contour", "source_cited": "Roelfsema et al. 1998; Roelfsema and Spekreijse 1999"},
+    {"finding": "Attention spreads across unstimulated space along an illusory contour where preattentive grouping exists", "source_cited": "Moore et al. 1998"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "W+, W-, H and H^V2 kernel cell values are printed only as figures with approximate colour-bar ranges; no support radii or normalization",
+      "No time integrator, step size or run length is stated; the paper gives equilibrium only for Equations 1, 2, 14 and 17",
+      "Layer 1 feedback routes into layer 6 are listed in Table 1 without any numerical rule",
+      "Attention Gaussian grid spacing is not printed",
+      "Text gives W- as a little stronger than W+, but the colour bars read W- up to 4 against 0.6 for W+"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Cell values for the W+ and W- kernels from the developmental procedure of Grossberg and Williamson (2000); the paper gives no scaling coefficients",
+      "Cell values for the H and H^V2 kernels",
+      "A decision on the time integrator and step for the LGN, layer 4 interneuron, layer 2/3 and V2 equations"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "uses"},
+    {"work": "Grossberg (1999a)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "extends"},
+    {"work": "Grossberg and Williamson (2000)", "relation": "cites-for-parameters"},
+    {"work": "Ito and Gilbert (1999)", "relation": "compares"},
+    {"work": "Neumann and Sepp (1999)", "relation": "compares"},
+    {"work": "Lumer, Edelman and Tononi (1997)", "relation": "compares"},
+    {"work": "Finkel and Edelman (1989)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Williamson (2000), for the self-organized W+, W-, H and H^V2 kernel values"],
+  "key_claims": [
+    {"claim": "Feedback enters layer 2/3 only through a balanced path that stays subthreshold, so attention can raise grouped activity without creating groupings from nothing", "page": 12},
+    {"claim": "Attention effects are larger at low contrast because of shunting inhibition and neural saturation", "page": 5},
+    {"claim": "Orientation contrast follows from layer 6 to 4 iso-orientation inhibition being stronger than cross-orientation inhibition", "page": 6},
+    {"claim": "Contrast crossover follows from the layer 6 to 4 sigmoid inhibition taking over at high contrast", "page": 17},
+    {"claim": "Attention spreads across unstimulated space along an illusory contour only where a preattentive illusory grouping already exists", "page": 10},
+    {"claim": "Very high-order constraints can modulate low-order detectors through layer 6 without fully activating their groupings in layer 2/3", "page": 19}
+  ],
+  "limits_stated": [
+    "The simulations cover only the interblob boundary stream; blob-stream surface filling-in and brightness are not simulated",
+    "The model does not handle transient or moving stimuli that attract attention",
+    "The model concentrates on spatial rather than temporal aspects of binding",
+    "Boundary groupings are predicted to be amodal",
+    "The Ito and Gilbert (1999) monkey results conflict with each other and are not simulated",
+    "Layer 1 feedback to layer 6 is stated as not explicitly implemented in the layer 5 to 6 step"
+  ],
+  "open_points": [
+    "The numerical method, time step and run length are not stated on any content page",
+    "W+, W-, H and H^V2 kernel cell values are shown only as figures, and the colour-bar readings are approximate",
+    "The layer 2/3 threshold Gamma = 0.2 is not labelled fitted or chosen",
+    "Equation (7) sums over p, q, k while G is written with i, j; G is defined by equation (3)",
+    "Equation (3) prints i in both terms of the exponent",
+    "The text says V2 equations are exactly the same as V1 (p. 26) and also gives V2 T+ as 0.625 times V1 T+ (p. 27)",
+    "The text says W- is a little stronger than W+ (p. 25); the printed colour bars give W- up to 4 and W+ up to 0.6",
+    "Layer 1 feedback routes in Table 1 have no numerical rule",
+    "The year 2001 is the catalog year; the text shows the 2000 submission and revision dates and no publication year"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround dynamics (Equations 17, 20, 21), threshold signal F (Equation 13), sigmoid signal (Equation 16) and DOOG simple-cell filter (Equations 10 to 12)."},
+    {"area": "pathway", "how": "Folded feedback from layer 6 to layer 4 as a modulatory balance, direct layer 1 attention onto layer 2/3, and polarity-pooled input (Equation 12)."},
+    {"area": "layer", "how": "Layers 6, 4 and 2/3 of V1 and V2 with their dynamics, plus the V2 layer 6 and layer 4 terms driven by V1 layer 2/3 (Equations 14 to 23)."},
+    {"area": "laminart", "how": "A V1 and V2 laminar circuit of layers 6, 4 and 2/3 with LGN input and layer 2/3 bipole grouping, the layer structure that the laminart assembly holds."},
+    {"area": "fillingin", "how": "Bears only as a stated limit: blob-stream surface filling-in is not simulated."},
+    {"area": "match", "how": "None stated; the paper has top-down attention and balanced feedback but no ART search or reset."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "learning", "how": "none; the self-organized kernels come from the cited developmental model, not from a learning law in this paper"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment", "Equations (row 7 index and row 3 exponent)"]
+  }
+}

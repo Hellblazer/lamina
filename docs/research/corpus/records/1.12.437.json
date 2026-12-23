@@ -1,0 +1,340 @@
+{
+  "tumbler": "1.12.437",
+  "title": "From stereogram to surface: How the brain sees the world in depth",
+  "authors": [
+    "Liang Fang",
+    "Stephen Grossberg"
+  ],
+  "year": null,
+  "venue": "Spatial Vision, special issue on Unresolved Questions in Stereopsis (to appear; no year printed)",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "laminar-vision"
+  ],
+  "tags": [
+    "3d-laminart",
+    "random-dot-stereogram",
+    "correspondence-problem",
+    "disparity-filter",
+    "bipole-grouping",
+    "boundary-gated-filling-in",
+    "surface-to-boundary-feedback",
+    "boundary-enrichment",
+    "surface-pruning",
+    "amodal-completion",
+    "line-of-sight-inhibition",
+    "obligate-binocular-cells"
+  ],
+  "summary": "Fang and Grossberg extend the 3D LAMINART model to explain how random-dot stereograms produce conscious surface percepts at different depths. A boundary stream computes oriented, depth-selective boundaries, and a disparity filter in V2 layer 2/3 removes most false binocular matches. A surface stream fills in lightness inside closed boundaries. Feedback between the two streams, including V1 blob-to-interblob and V2 thin-to-pale-stripe feedback, is said to solve both the boundary and the surface correspondence problems. Three stimuli are shown as qualitative figure simulations: dense and sparse dot stereograms, and partial occlusion. The paper reports no quantitative fit to psychophysical or single-cell data.",
+  "named_models": [
+    "3D LAMINART",
+    "LAMINART"
+  ],
+  "mechanisms": [
+    {
+      "name": "Disparity filter (line-of-sight inhibition across depths)",
+      "what_it_does": "Inhibits V2 layer 2/3 cells that share a line of sight at other depths, with Table 2 coefficients, and removes most false binocular matches.",
+      "page": "14, 31"
+    },
+    {
+      "name": "Bipole grouping in V2 pale stripes",
+      "what_it_does": "Long-range collinear excitation with one inhibitory interneuron per side; a bipole cell does not fire on one side alone, and can fire without direct V2 layer 4 input when both sides are strongly driven. Forms illusory boundaries across feature-free space.",
+      "page": "29, 30, 31"
+    },
+    {
+      "name": "Boundary-gated nearest-neighbor diffusion (filling-in)",
+      "what_it_does": "Fills in polarity-sensitive surface lightness inside closed or almost closed boundaries in V1 blobs, V2 thin stripes and V4.",
+      "page": "16, 22, 23, 27, 32, 33"
+    },
+    {
+      "name": "Surface-to-boundary feedback from V1 blobs to V1 layer 2/3",
+      "what_it_does": "Modulates V1 complex cells by the summed surface output over depth, removing depth-ambiguous horizontal boundaries.",
+      "page": "26, 27"
+    },
+    {
+      "name": "V1 blob-to-interblob feedback",
+      "what_it_does": "Carries the surface-to-boundary signal that suppresses spurious horizontal boundaries at depths where they are ambiguous; the paper calls it a new feature of the model.",
+      "page": "9, 20, 26"
+    },
+    {
+      "name": "Surface-to-boundary feedback from V2 thin stripes to V2 layer 4",
+      "what_it_does": "Enhances V2 layer 4 cells at the same depth and inhibits them at nearer depths and at the same positions.",
+      "page": "28"
+    },
+    {
+      "name": "V4 boundary enrichment and surface pruning",
+      "what_it_does": "Boundaries from V2 pale stripes enrich V4 binocular surfaces; surface input is pruned by nearer depths before V4 filling-in.",
+      "page": "32, 33"
+    },
+    {
+      "name": "Obligate binocular simple cells with interneuron normalization",
+      "what_it_does": "Binocular simple cells fire only when left and right inputs are approximately equal in magnitude; inhibitory interneurons normalize them.",
+      "page": "25, 26"
+    },
+    {
+      "name": "Double-opponent ON and OFF channels",
+      "what_it_does": "Retina/LGN and later stages compute ON and OFF outputs as rectified differences of shunting on-center off-surround cells.",
+      "page": "24"
+    },
+    {
+      "name": "Contrast-polarity pooling into complex cells",
+      "what_it_does": "V1 layer 2/3 complex cells pool both contrast polarities from simple cells, monocular and binocular.",
+      "page": "26"
+    },
+    {
+      "name": "Near-to-far inhibition and spatial competition",
+      "what_it_does": "Near-to-far inhibition in V2 layer 4 feedback (f3) and orientation and spatial competition through a Gaussian kernel among bipole cells.",
+      "page": "28, 31"
+    }
+  ],
+  "equations": {
+    "numbered_count": 56,
+    "state_variables": [
+      "membrane potential V (LGN and boundary cells)",
+      "ON and OFF filled-in surface activities z (V1 blobs, V2 thin stripes, V4)",
+      "double-opponent outputs X and Z",
+      "V1 layer 4 simple-cell outputs S and layer 3B potentials B",
+      "layer 3B inhibitory interneurons Q",
+      "V1 layer 2/3 complex-cell outputs C",
+      "V2 layer 4 outputs J",
+      "V2 layer 2/3 bipole cell potentials T",
+      "long-range inputs H and interneurons P",
+      "disparity filter outputs Omega"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 52,
+    "not_printed": [
+      "phi_z (filling-in diffusion rate; given only as << 1)",
+      "phi_p (interneuron rate constant; given only as << 1)",
+      "Euler step sizes (paper says results were checked with several step sizes, none given)",
+      "grid dimensions (only a maximum of 35,328,000 cells given)"
+    ],
+    "table_page": "Table 2 on p. 31 (line-of-sight coefficients M); Table 1 on p. 12 (physiology, not parameters); constants across Appendix pp. 21-33"
+  },
+  "integration": {
+    "method": "Euler's method for V2 layer 2/3 bipole cells and for the filling-in stages in V1 blobs, V2 thin stripes and V4; equilibrium for the rest; the filling-in is also iterated at steady state using Equation 8, which the paper does not reconcile with the Euler statement",
+    "step": null,
+    "stated_on_page": "21 (method); 23 (steady-state iteration of Eq. 8)"
+  },
+  "simulations": [
+    {
+      "name": "Dense random-dot stereogram",
+      "figure": "Figure 1 (p. 4); Results p. 18",
+      "shows": "Boundaries and V4 surfaces for two fused textured L-shaped bars; the upright L is perceived farther than the reversed L; blob-to-interblob feedback removes spurious horizontal boundaries (Fig. 1c with feedback blocked shows more of them).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Sparse random-dot stereogram",
+      "figure": "Figure 2 (p. 6); Results p. 18",
+      "shows": "Bipole grouping forms illusory boundaries of a square across feature-free space in V2 pale stripes; V4 shows the square's dots at fixation and a gray-centered frame at far depth.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Partial occlusion with amodal completion",
+      "figure": "Figure 3 (p. 7); Figure 8 (p. 17, Methods); Results p. 19",
+      "shows": "A vertical bar perceived nearer occludes part of a horizontal bar; large-scale V2 pale-stripe boundaries complete the horizontal bar at fixation, and V2 thin stripes give the amodal surface, while V4 gives the visible surface.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Contrast-polarity and contrast-magnitude constraints on binocular fusion",
+      "source_cited": "Smallman and McKee 1995"
+    },
+    {
+      "finding": "da Vinci stereopsis",
+      "source_cited": "Nakayama and Shimojo 1990"
+    },
+    {
+      "finding": "Dichoptic masking",
+      "source_cited": "none given with the claim (Discussion p. 20)"
+    },
+    {
+      "finding": "Stereopsis with opposite-contrast stimuli",
+      "source_cited": "Howe and Watanabe 2003"
+    },
+    {
+      "finding": "Contrast variation of the correspondence problem",
+      "source_cited": "Smallman and McKee 1995"
+    },
+    {
+      "finding": "Panum's limiting case",
+      "source_cited": "Gillam, Blackburn and Cook 1995; Panum 1858 (p. 14)"
+    },
+    {
+      "finding": "Horizontal versus vertical boundary difference, with monocular boundaries copied to all depths and then resolved",
+      "source_cited": "Yazdanbakhsh and Watanabe 2004 (pp. 15, 16)"
+    },
+    {
+      "finding": "False binocular matches occur in V1 but less readily in V2",
+      "source_cited": "Bakin, Nakayama and Gilbert 2000; Cumming and Parker 2000 (p. 14)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "phi_z has no numerical value, so the filling-in equation cannot be integrated in time as printed",
+      "Euler step sizes are not given",
+      "grid dimensions are not given beyond a 35,328,000-cell maximum",
+      "mu and nu are given only as the pair (1000, 10000) in text order; the paper does not assign each constant by name",
+      "Equation 8, read literally at equilibrium, gives z = X and removes the diffusion; the paper's intended form is not resolved on the page",
+      "Equations 35 and 36 sum over a range that includes the target cell as printed, where the prose describes source cells"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a value for phi_z and the Euler step size, or the authors' code or a later paper that states them",
+      "the grid dimensions used in the simulations",
+      "the assignment of mu and nu to diffusion rate and gating strength",
+      "the intended form of Equation 8, or the reconciliation of its iteration with the Euler method"
+    ]
+  },
+  "verdict_note": "Equation (4) filling-in needs phi_z, the Euler step size and the grid dimensions, none printed (pp. 21, 23), and every reported simulation (Figures 1 to 3) shows filled-in V4 or V2 surfaces, so no simulation is fully specified; the equations themselves are all printed (p. 21 to 33).",
+  "builds_on": [
+    {
+      "work": "Cao and Grossberg 2005",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Howe 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Raizada 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Todorović 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Hong 2006",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1980",
+      "relation": "uses"
+    },
+    {
+      "work": "McLoughlin and Grossberg 1998",
+      "relation": "uses"
+    },
+    {
+      "work": "Cohen and Grossberg 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla 1985",
+      "relation": "uses"
+    },
+    {
+      "work": "Fazl, Grossberg and Mingolla 2007",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grimson 1981",
+      "relation": "compares"
+    },
+    {
+      "work": "Marr and Poggio 1976",
+      "relation": "compares"
+    },
+    {
+      "work": "Julesz 1971",
+      "relation": "compares"
+    },
+    {
+      "work": "Dev 1975",
+      "relation": "compares"
+    },
+    {
+      "work": "Fleet, Wagner and Heeger 1996",
+      "relation": "compares"
+    },
+    {
+      "work": "Ohzawa, DeAngelis and Freeman 1990",
+      "relation": "compares"
+    },
+    {
+      "work": "Qian 1994",
+      "relation": "compares"
+    },
+    {
+      "work": "Sperling 1970",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Howe 2003 (the equilibrium theorem that justifies solving Equation 21 at equilibrium, p. 25)",
+    "Cao and Grossberg 2005 (cited for the disparity filter and fixation-plane bias, pp. 14, 21)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Boundaries and surfaces are complementary, and cortex achieves consistency between them by reciprocal feedback between the two streams",
+      "page": 20
+    },
+    {
+      "claim": "The model solves the boundary correspondence problem, with the V2 layer 2/3 disparity filter removing false matches, and the surface correspondence problem, with V1 blob-to-interblob feedback removing depth-ambiguous horizontal boundaries",
+      "page": 9
+    },
+    {
+      "claim": "The model explains Panum's limiting case through line-of-sight inhibition in V2",
+      "page": 14
+    },
+    {
+      "claim": "The dense-stereogram result clarifies data showing that false matches occur in V1 but less readily in V2",
+      "page": 14
+    },
+    {
+      "claim": "Bipole grouping in V2 pale stripes forms illusory boundaries across feature-free space, and the square of a sparse stereogram is seen",
+      "page": 18
+    }
+  ],
+  "limits_stated": [
+    "The model does not include V3, V3A and MT, which the authors say are not needed for the present data but may be needed for motion and eye-movement extensions (p. 20)",
+    "The results are shown as simulated figures; the paper makes no quantitative comparison with psychophysics or single-cell data (Claims section)",
+    "Two boundary scales, small and large, are simulated for simplicity (p. 19)"
+  ],
+  "open_points": [
+    "The publication year is not printed in the text; the catalog year 2009 is unverified against the paper",
+    "The assignment of mu and nu in Equations 6, 28 and 53 is not mapped by name",
+    "phi_z, phi_p, the Euler step sizes and the grid dimensions have no numerical value on any page",
+    "Equation 8 numerator sum carries the target cell, so the literal equilibrium reduces to z = X",
+    "Equations 35 and 36 sum over a range that includes the target cell as printed",
+    "Equation 51 prints superscript R in the neighbour term where the cell is binocular B; kept as printed, likely a typo",
+    "The eta_h symbol: the printed tuple on p. 30 gives eta_k, the equations give eta_h",
+    "Figure 1 caption describes a white square dotted with black, while the Results describe two L-shaped bars; Figure 1c caption says V1 while its panel says V2",
+    "Figure 2c near-depth thin-stripe panel is blank, while the text says the square is captured there",
+    "Figure 3 retinal input panels show dot fields only, with no horizontal bar, though the caption and text describe one",
+    "The relation between the Euler integration on p. 21 and the steady-state iteration of Equation 8 on p. 23 is not stated",
+    "Large-scale Gabor constants are printed twice, (0.01, 120, 48, 48) on p. 24 and (0.1, 30, 12, 12) on p. 25, each with its own context",
+    "Table 2 diagonal entries are dashes on the page; the text extraction shows other symbols there"
+  ],
+  "lamina": [
+    "kernel: The shunting membrane equations (1) to (3), the shunting on-center off-surround cells (13) to (17) and the Gaussian off-surround kernel (14) bear directly on the kernel.",
+    "pathway: The bipole long-range terms and interneurons (34) to (42), the disparity filter (43), the boundary-gated diffusion (6), (28), (47), (53) and the surface-to-boundary feedback terms (24), (31), (50) are pathway terms.",
+    "layer: The paper's stages map onto layers 4 (V2 layer 4 input, Eq. 32-33), 2/3 (complex cells, bipole cells, Eq. 24-25 and 34-44) and 3B (obligate binocular simple cells, Eq. 21-23). Layer 6 is not used.",
+    "fillingin: Boundary-gated nearest-neighbor diffusion and double-opponent surface outputs (Eq. 4-10, 26-31, 45-56) are a direct instance of the lightness and filling-in mechanism.",
+    "laminart: The model is a 3D LAMINART extension of the LAMINART family, with the same V1 and V2 layered circuit.",
+    "none: No cartword, listparse, kg14, lightness front-end, match (ART search and reset) or learning-law content is in the paper, so those areas are not borne on."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain (year, mu and nu, phi_z and phi_p, Euler step sizes, Eq. 51 R neighbour term)",
+      "Parameters (mu and nu; phi_z and phi_p; large Gabor kernel pages)",
+      "Equation reconciliation (Eq. 8, Eq. 25, Eq. 51, Eq. 52)",
+      "Simulations (Figure 1 and Figure 2 caption and text conflicts; Figure 3 input)",
+      "Index quality (duplicated extraction, Table 2 diagonal)"
+    ]
+  }
+}

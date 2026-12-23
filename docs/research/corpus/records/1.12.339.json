@@ -1,0 +1,160 @@
+{
+  "tumbler": "1.12.339",
+  "title": "Neural dynamics of perceptual grouping: Textures, boundaries, and emergent segmentations",
+  "authors": ["Grossberg, S.", "Mingolla, E."],
+  "year": 1985,
+  "venue": "Perception & Psychophysics, 38(2), 141-171",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "bc-system",
+    "fc-system",
+    "cc-loop",
+    "dipole-field",
+    "oriented-masks",
+    "oc-filter",
+    "end-cutting",
+    "neon-color-spreading",
+    "glass-patterns",
+    "cafe-wall-illusion",
+    "spatial-sharpening",
+    "or-system"
+  ],
+  "summary": "The paper defines the Boundary Contour (BC) System, a stage that completes boundaries from oriented contrast signals, and places it against a Feature Contour (FC) System whose filling-in is bounded by completed boundaries. An orientation stage (OC filter) feeds a competitive-cooperative (CC) loop made of two competitive stages, a dipole field, an oriented cooperative stage and spatial sharpening. The authors simulate arrays of line clusters (Figures 18 to 25), where vertical, horizontal and diagonal groupings emerge without diagonal input, and argue qualitatively that one mechanism explains Beck's textures, Glass patterns, the cafe wall illusion and neon color spreading. The equations A1 to A28 are printed in full, but no constant except beta = 0 has a value.",
+  "named_models": [
+    "BC System (Boundary Contour System)",
+    "FC System (Feature Contour System)",
+    "OR System (Object Recognition System)",
+    "OC filter",
+    "CC loop"
+  ],
+  "mechanisms": [
+    {"name": "Oriented masks (OC filter)", "what_it_does": "Half-field difference masks respond to orientation and amount of contrast; two successive layers discard direction of contrast in the pooled output (A1 to A3).", "page": 29},
+    {"name": "Competition I", "what_it_does": "Like-oriented cells at nearby positions inhibit one another with an on-center off-surround kernel (A4, A5).", "page": 29},
+    {"name": "Competition II (push-pull)", "what_it_does": "Orientations compete at each position in push-pull fashion, with rectified output and shunting normalization (A6 to A11).", "page": 30},
+    {"name": "Dipole field and spatial impenetrability", "what_it_does": "Hypothesized as the second competitive stage; on-cells and off-cells are tonically active, and off-cells inhibit like-oriented cooperative cells, which keeps horizontal end cuts from cooperating across a vertical line.", "page": 25},
+    {"name": "Oriented cooperative stage (statistical gate)", "what_it_does": "Each cell has two gated input branches with Gaussian distance kernels and cosine orientation terms, and fires only when both receive enough net excitation (A12 to A21).", "page": 30},
+    {"name": "Spatial sharpening feedback", "what_it_does": "Cooperative cells excite like-oriented cells at the same position and inhibit them at nearby positions, through an on-center off-surround kernel (A22 to A28).", "page": 31},
+    {"name": "CC loop", "what_it_does": "Feedback exchange between the second competitive stage (through the dipole field) and the cooperative stage; the paper suggests it settles the competition toward a stable grouping.", "page": 9},
+    {"name": "Perpendicular end cutting (orthogonal induction)", "what_it_does": "Competition I and II together give perpendicular end cuts at line ends; cooperation can override the strongest local end-cut orientation.", "page": 7},
+    {"name": "Boundary-feature tradeoff", "what_it_does": "The paper's stated principle for the range of phenomena it explains with the BC and FC systems; boundaries gain visibility by separating FC signals into domains with different featural contrasts.", "page": 27},
+    {"name": "FC filling-in bounded by boundaries", "what_it_does": "Featural filling-in spreads outward and unoriented until it meets a completed boundary or is attenuated; FC signals are sensitive to direction of contrast.", "page": 4},
+    {"name": "OR System top-down template matching", "what_it_does": "Completed BC signals project bottom-up to the OR System and a top-down template links back; described in words only, not formalized.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 28,
+    "state_variables": ["w", "x", "y", "z", "v"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["alpha", "B", "I", "A", "A_0", "W", "W_0", "C", "D", "E", "P", "R", "T", "H", "K", "L", "M"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Cluster-array simulations (Figures 18 to 25)", "figure": "Figures 18 to 25", "shows": "Equilibrium activities at Competition I, Competition II and the cooperative stage for arrays of Lines; vertical, horizontal and diagonal groupings, with groupings changing as spacing, collinearity and line placement change. Twelve orientations; a single cooperative bandwidth.", "inputs_printed": true},
+    {"name": "Line end orientation field and dipole response", "figure": "Figure 5a and 5b", "shows": "Orientation field of a vertical thin line (5a) and the dipole-field response with horizontal end cuts at the line ends (5b). Mask extent 16 by 8 units.", "inputs_printed": true},
+    {"name": "Cafe wall simulation", "figure": "Figure 28", "shows": "Macroscopic asymmetry in oriented-mask activation near the mortar, with diagonal orientations skewed toward the black regions at tile corners. The paper says the analysis is not based on a complete computer simulation.", "inputs_printed": null},
+    {"name": "Cooperative receptive field kernels", "figure": "Figure 32", "shows": "Out-field (source) and in-field (target) of one horizontal cell, plotted as kernel weights, not network activity; strong signals sent to cells 5 units away.", "inputs_printed": false},
+    {"name": "Kernel duality with more extreme parameters", "figure": "Figure 33", "shows": "Out-field spatially broad and narrowly tuned in orientation; in-field spatially narrow and broadly tuned. No parameter values given.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Beck's textural displays: segmentation by slope, primacy of slope, collinear linking of short lines, perpendicular subjective contours, middle-third effects", "source_cited": "Beck (1966a, 1966b, 1972, 1982, 1983), Sections 10 to 14"},
+    {"finding": "Textural segmentation with neon color spreading in the Beck gray-and-black square array", "source_cited": "Beck, Section 15; Redies and Spillmann (1981) for the Ehrenstein figure and red cross"},
+    {"finding": "Glass pattern perception and the detection of extended contours share mechanisms; contrast-reversed Glass displays give a spiral petal-like pattern", "source_cited": "Glass and Switkes (1976); Prazdny (1984)"},
+    {"finding": "Cafe wall illusion, including tile boundaries creeping across the mortar during luminance change", "source_cited": "Gregory and Heard (1979); McCourt (1983) for brightness induction"},
+    {"finding": "Square induced by end cuts, and circle induced by line ends", "source_cited": "Kennedy (1979) for the end-cut square; circle in Figure 7 uncited"},
+    {"finding": "Reverse-contrast Kanizsa square", "source_cited": null},
+    {"finding": "Featural filling-in over stabilized edges and the Land color experiments, used to motivate the BC and FC split", "source_cited": "Yarbus (1967); Land (1977)"},
+    {"finding": "Gestalt rules of collinearity, proximity and closure", "source_cited": null},
+    {"finding": "Hermann grid illusion may be partly determined by similar global factors", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Seventeen constants have no printed value (alpha, B, I, A, A_0, W, W_0, C, D, E, P, R, T, H, K, L, M); only beta = 0 is printed",
+      "No integration method, step size or convergence criterion is printed",
+      "Lattice size and kernel cutoffs (A_0, W_0) are not printed",
+      "Feedback destination is unsettled: Section 20F names Competition II, but A23 adds the feedback to Competition I (A4)",
+      "The A13 and A25 second input terms differ in bar and subscript, and the paper does not say whether the difference is intended",
+      "The OR System and FC System are not formalized in the equations"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the unprinted constants, which the paper does not supply",
+      "Integration method, step and convergence rule",
+      "Predecessor model Grossberg and Mingolla (1985a), of which this paper is a refinement (Appendix opening)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a)", "relation": "extends"},
+    {"work": "Grossberg (1980)", "relation": "uses"},
+    {"work": "Grossberg (1983a)", "relation": "uses"},
+    {"work": "Grossberg (1984a)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg and Levine (1975)", "relation": "uses"},
+    {"work": "Glass and Switkes (1976)", "relation": "extends"},
+    {"work": "Prazdny (1984)", "relation": "extends"},
+    {"work": "Beck, Prazdny and Rosenfeld (1983)", "relation": "compares"},
+    {"work": "Beck (1966a, 1966b, 1972, 1982, 1983)", "relation": "compares"},
+    {"work": "Geman and Geman (1984)", "relation": "compares"},
+    {"work": "Zucker (1985)", "relation": "compares"},
+    {"work": "Spitzer and Hochstein (1985)", "relation": "compares"},
+    {"work": "Gregory and Heard (1979)", "relation": "extends"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "A single BC System with the CC loop explains Beck's textural segmentation, Glass patterns, the cafe wall illusion, neon color spreading, perpendicular end cuts and the Gestalt rules of collinearity, proximity and closure", "page": 16},
+    {"claim": "Groupings emerge in cluster arrays with no diagonal input, on micro and macro scales, so the CC loop produces grouping orientations absent from the input", "page": 19},
+    {"claim": "The BC System needs no extra external parameters; its inputs are external boundary conditions and the CC loop regulates its own convergence", "page": 18},
+    {"claim": "Boundary completion is indifferent to direction of contrast, so a dark-light and a light-dark edge can bound one illusory contour, while FC signals are sensitive to direction of contrast", "page": 6},
+    {"claim": "Boundary completion takes place in area 18 or V2; the final color and form stages lie in V4", "page": 10},
+    {"claim": "The simulations establish the formal competence of the BC System as a perceptual grouping system", "page": 1}
+  ],
+  "limits_stated": [
+    "The simulations of Figures 18 to 25 use a single cooperative bandwidth; multiple scales are needed for three-dimensional form percepts (Section 16)",
+    "The simulations take oriented-mask output as input, not the image, because the primary aim was to study the CC loop (Section 16)",
+    "The OR System is not formalized in the equations (Sections 9 and 17)",
+    "The cafe wall analysis is not based on a complete computer simulation (Section 19)",
+    "The Glass pattern case has no simulation output; the theory is described as a quantitative implementation in words (Section 18)",
+    "The theory will be progressively refined (Section 15)",
+    "The anatomical interpretations were chosen by comparing theory with neural data (Section 9)"
+  ],
+  "open_points": [
+    "Whether the first stage carries direction of contrast: Sections 12 and 20A say each mask is direction-sensitive, while the Appendix says the pooled A1 sum is not; the note treats this as terminology",
+    "Whether cooperative feedback enters Competition II (Section 20F) or Competition I (A23); the paper does not settle it",
+    "Whether A13 and A25 differ intentionally in the second input term (bar over y and lowercase r in A13; no bar and capital R in A25)",
+    "The values of every constant except beta = 0, and the integration method, step size and convergence rule",
+    "Whether the Glass pattern and cafe wall cases were simulated: no Glass simulation output appears, and the cafe wall analysis is described as not based on a complete computer simulation"
+  ],
+  "lamina": [
+    "kernel: A4, A9 and A13 give shunting-form on-center off-surround and normalization terms, and A5 sets the signal function f(J) = BJ with beta = 0",
+    "pathway: A14 is a gate function, A18 and A19 are F and G kernels with Gaussian distance and cosine orientation terms, and A22 to A28 give the sharpening kernel W with its cutoff",
+    "layer: none stated; the paper places the stages in cortical areas 17, 18, V2 and V4 (Sections 7 and 9), not in layers 6, 4 or 2/3",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none stated; the paper's own circuit (Figure 30) is an earlier boundary-contour circuit, not LAMINART",
+    "lightness: none",
+    "fillingin: FC System filling-in spreads outward and unoriented until bounded by completed boundaries (Figures 2 to 4; Section 5)",
+    "match: OR System top-down template matching is described in words only (Section 9) and is not formalized",
+    "learning: none; the OR System template learning is cited to Carpenter and Grossberg (1985) and not specified"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. It records audit A (equations, values, figures, absences), audit B (sentence-level wording), and two Codex reconciliation passes. The note's own closing line reads Integrable: partly.",
+    "sections_flagged_uncertain": [
+      "Uncertain: direction of contrast in the first stage",
+      "Uncertain: whether the cooperative feedback enters Competition I or II",
+      "Uncertain: A13 versus A25 second input term",
+      "Uncertain: values of all constants except beta",
+      "Uncertain: Glass pattern and cafe wall simulation status",
+      "Index quality: extraction damage in A8, A9, A18, A19, A24, A26"
+    ]
+  },
+  "verdict_note": "The equations A1 to A28 are printed on pp. 29 to 31, but beta = 0 (p. 29) is the only constant with a printed value, and no integration method is stated (p. 17), so every simulation of Figures 18 to 25 needs constants chosen from outside the paper."
+}

@@ -1,0 +1,132 @@
+{
+  "tumbler": "1.12.300",
+  "headline": "Classification comparison of OART-extracted features with OSVM and AE (and the OART+Σ score) on the breast (160 plans) and prostate (434 plans) sets, Tables 2 and 3 (PDF pp. 13-14), with ROC curves in Figs 7 and 8 (p. 15).",
+  "headline_page": "13-14",
+  "equations_complete": false,
+  "state_variables": 6,
+  "missing_total": 14,
+  "resolved_by_held": 0,
+  "named_source_not_held": 6,
+  "no_source": 8,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 5,
+  "quantitative_target": true,
+  "one_line": "OART, an ART-based one-class feature extractor for radiotherapy plan QA; its headline comparison shows it improves OSVM and AE on breast and prostate sets.",
+  "items": [
+    {
+      "item": "Headline sigma value behind the reported AUCs (only the grid U and the subset U-tilde are printed; sigma is said to be untunable)",
+      "class": "constant",
+      "page": 12,
+      "status": "no_source",
+      "source": "none",
+      "where": "Paper points nowhere for the value; note Parameters and Audit A confirm it is not printed on any page"
+    },
+    {
+      "item": "OSVM Gaussian kernel width",
+      "class": "constant",
+      "page": 10,
+      "status": "named_source_not_held",
+      "source": "none held; the paper names the libsvm package",
+      "where": "Gaussian kernel stated on p. 10; width not printed. Paper also points to a MATLAB OART implementation on GitHub (p. 11), not in the collection"
+    },
+    {
+      "item": "libsvm solver settings for the OSVM (solver, tolerance, stopping)",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "named_source_not_held",
+      "source": "none held; libsvm package named by the paper",
+      "where": "Not printed on any page (note Port (d))"
+    },
+    {
+      "item": "AE layer sizes of the shallow and deep variants (selected 1600-unit bottleneck is not assigned to a layer)",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "none held; the paper cites Vincent et al. (2008) as the autoencoder reference [19]",
+      "where": "p. 12 gives 50 to 1600 units and the 1600-unit bottleneck; p. 9 Fig 4 prints unit labels 500, 250, 100, 100, 250, 500 for one structure only"
+    },
+    {
+      "item": "AE dropout rate",
+      "class": "constant",
+      "page": 12,
+      "status": "no_source",
+      "source": "none",
+      "where": "Dropout regularisation named on p. 12; rate not printed; no source pointed to"
+    },
+    {
+      "item": "AE optimiser",
+      "class": "numerical-procedure",
+      "page": 12,
+      "status": "no_source",
+      "source": "none",
+      "where": "Not printed on any page"
+    },
+    {
+      "item": "AE epoch count and training schedule",
+      "class": "numerical-procedure",
+      "page": 12,
+      "status": "no_source",
+      "source": "none",
+      "where": "Not printed on any page"
+    },
+    {
+      "item": "Dictionary size for the bag-of-words encoding of variable-length beam and control-point features",
+      "class": "constant",
+      "page": 6,
+      "status": "named_source_not_held",
+      "source": "none held; the paper cites Coates and Ng (2012)",
+      "where": "p. 6 names bag-of-words with dictionary learning; size not printed"
+    },
+    {
+      "item": "Dictionary clustering settings and encoder for the bag-of-words features",
+      "class": "numerical-procedure",
+      "page": 6,
+      "status": "named_source_not_held",
+      "source": "none held; Coates and Ng (2012) cited",
+      "where": "Not printed on any page; the 1,727 and 2,697 feature vectors cannot be rebuilt from the text"
+    },
+    {
+      "item": "Distributed dual vigilance rule (the unsupervised ART implementation the paper adopts), form not printed in this paper",
+      "class": "function-or-kernel",
+      "page": 6,
+      "status": "named_source_not_held",
+      "source": "none held; Brito da Silva et al. (2020) cited. Collection item 1.12.318 is a different 2020 paper (iCVI-ARTMAP) whose note does not give the dual vigilance form",
+      "where": "p. 6 names the rule; no equation for it in this paper"
+    },
+    {
+      "item": "Memory update for features whose switch is 0 in the current step (Eq 1 is printed without the switch factor)",
+      "class": "function-or-kernel",
+      "page": 7,
+      "status": "no_source",
+      "source": "none",
+      "where": "Eq (1) on p. 7 updates every component; text does not say whether inactive components change (note Port (a))"
+    },
+    {
+      "item": "Stop rule for a round with fewer than two shuffled epochs",
+      "class": "numerical-procedure",
+      "page": 11,
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 11 places the 0.1% count check before the end of the second epoch; behaviour for shorter rounds not stated"
+    },
+    {
+      "item": "Train/test partition of acceptable plans (random draw and seed; realised 119 and 345 training samples do not match the stated 80%)",
+      "class": "input",
+      "page": 6,
+      "status": "no_source",
+      "source": "none",
+      "where": "80/20 split stated on p. 6 (Section 2.2); counts 119 and 345 on p. 11 with no explanation"
+    },
+    {
+      "item": "Clinical plan data (160 breast and 434 prostate plans with their feature vectors); data not public",
+      "class": "input",
+      "page": 5,
+      "status": "no_source",
+      "source": "none",
+      "where": "Counts and features on p. 5 (Table 1); data availability statement gives no data source (note Port (f))"
+    }
+  ]
+}

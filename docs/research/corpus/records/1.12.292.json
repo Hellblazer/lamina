@@ -1,0 +1,157 @@
+{
+  "tumbler": "1.12.292",
+  "title": "Order of Search in Fuzzy ART and Fuzzy ARTMAP: Effect of the Choice Parameter",
+  "authors": ["Michael Georgiopoulos", "Hans Fernlund", "George Bebis", "Gregory L. Heileman"],
+  "year": 1996,
+  "venue": "Neural Networks 9(9), pp. 1541-1559, 1996",
+  "kind": "model",
+  "family": ["art-unsupervised", "artmap-supervised"],
+  "tags": [
+    "fuzzy-art",
+    "fuzzy-artmap",
+    "choice-parameter",
+    "order-of-search",
+    "hyperrectangle",
+    "uncommitted-node",
+    "vigilance-reset",
+    "fast-learning",
+    "subset-template",
+    "result-d",
+    "city-block-distance"
+  ],
+  "summary": "Analytic paper with proofs on the order in which Fuzzy ART chooses categories as the choice parameter alpha varies. Templates are hyperrectangles, and the distance from an input to a rectangle that does not contain it is city-block distance to the nearest boundary. Three theorems compare two committed nodes for inputs inside both, outside one, or outside both. Results A, B and C cover small, large and intermediate alpha. Under a vigilance condition (Result D), uncommitted nodes are not chosen after the first list presentation; the paper says this fails for Fuzzy ARTMAP. A clustering comparison on five UCI data sets (Table 1) sets a large-alpha, large-M_u variant against the original Fuzzy ART setting.",
+  "named_models": ["Fuzzy ART", "Fuzzy ARTMAP", "ART_a module", "ART_b module", "ART 1"],
+  "mechanisms": [
+    {"name": "Complement coding", "what_it_does": "Maps an M_a-dimensional input in [0,1] to a 2M_a-dimensional F1 vector (a, a^c).", "page": 2},
+    {"name": "Choice function", "what_it_does": "Bottom-up input T_j to each F2 node: size(I)/(alpha_a + M_u^a) for an uncommitted node, size(I meet w_j)/(alpha_a + size(w_j)) for a committed one; F2 is winner-take-all on T_j.", "page": 3},
+    {"name": "Vigilance match and reset", "what_it_does": "The chosen node is accepted when size(I meet w_J)/size(I) meets rho_a (eq 5, with the coding criterion of eq 13); otherwise a single reset node resets it and the search moves on.", "page": 4},
+    {"name": "Fast learning", "what_it_does": "Top-down template becomes I meet w_J and the bottom-up weights are rescaled (eqs 6 and 7); learning is fast only.", "page": 4},
+    {"name": "Hyperrectangle template", "what_it_does": "A committed template is a pair of corners (u_j, v_j) from the fuzzy meet and join of its coded inputs, read as a rectangle R_j.", "page": 5},
+    {"name": "Distance from a rectangle", "what_it_does": "For an input outside a rectangle, the city-block distance to the nearest boundary point (eq 16); the rectangle grows by that distance when the input is coded into it (eq 17).", "page": 7},
+    {"name": "Order-of-search regimes", "what_it_does": "Results A (small alpha), B (large alpha) and C (intermediate alpha) give which of two committed rectangles is chosen first, for an input inside both, or outside one or both; Theorems 1 to 3 supply the comparisons.", "page": 8},
+    {"name": "Subset template and uncommitted nodes", "what_it_does": "Condition (69) for a subset template to be chosen before an uncommitted node; Theorem 4 with eqs (68) to (70) gives the vigilance condition (Result D) under which uncommitted nodes are not chosen after the first list presentation.", "page": 13},
+    {"name": "Inter-ART map field (ARTMAP)", "what_it_does": "Map field F_ab linking the ART_a and ART_b modules; map failure raises ART_a vigilance. Described in words only, with no equations.", "page": 16}
+  ],
+  "equations": {
+    "numbered_count": 77,
+    "state_variables": [
+      "I (complement-coded input)",
+      "a (input in [0,1])",
+      "w_j (template)",
+      "u_j, v_j (template corners)",
+      "R_j (rectangle)",
+      "T_j (bottom-up choice value)",
+      "W_j (bottom-up weight)",
+      "alpha_a",
+      "rho_a",
+      "M_a",
+      "M_u^a"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 5,
+    "not_printed": [
+      "alpha_b",
+      "M_u^b",
+      "baseline ART_a vigilance rho-bar_a (named, no value)",
+      "constants of the first preprocessing stage (raw input to [0,1])"
+    ],
+    "table_page": 18
+  },
+  "integration": {
+    "method": "none; discrete competition and search, no integration",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Simulation 1: UCI clustering comparison",
+      "figure": "Table 1 (p. 18)",
+      "shows": "Average percent correct and F2 node counts (ten presentation orders) for the original Fuzzy ART setting (M_u = 2M_a, selected alpha) against a variant with very large M_u and large alpha, on heart, diabetes, wine, ionosphere and sonar.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Order-of-search illustrations",
+      "figure": "Figures 7 to 15 (p. 11 to 15)",
+      "shows": "Geometric regions, at M_a = 2, in which a given rectangle is chosen first for fixed alpha. Not simulations; no measured frequencies are printed.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Earlier ART 1 and ARTMAP learning properties, including an upper bound on the number of list presentations, which the paper says the choice order produced",
+      "source_cited": "Georgiopoulos et al. 1990, 1991, 1992, 1994; Huang et al. 1995; Moore 1989 (p. 19)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The first preprocessing stage is specified only by its output range [0,1]; its transform is not printed.",
+      "Eq (74) prints M_u^a in the ART_b uncommitted-node term where M_u^b would be expected; no value of M_u^b is given.",
+      "The inter-ART module (map field, its weights, links and raised vigilance on map failure) and match tracking are described in words with no equations.",
+      "alpha_b, M_u^b and the baseline vigilance have no printed values."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The raw-to-[0,1] preprocessing transform, which this paper does not print.",
+      "Equations for inter-ART match tracking and the map-failure vigilance raise, which this paper does not print (the note points to Carpenter et al. 1992 for the architecture).",
+      "ART_b parameter values, including the uncommitted-node parameter for ART_b."
+    ]
+  },
+  "verdict_note": "Partly, not yes: the Table 1 runs (p. 18) need the raw-to-[0,1] preprocessing transform, which no page prints; p. 2 gives only its output range.",
+  "builds_on": [
+    {"work": "Carpenter et al. 1991b", "relation": "uses"},
+    {"work": "Carpenter et al. 1992", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987b (ART 1)", "relation": "compares"},
+    {"work": "Huang et al. 1995", "relation": "compares"},
+    {"work": "Georgiopoulos et al. 1994", "relation": "compares"},
+    {"work": "Carpenter and Gjaja 1994", "relation": "compares"},
+    {"work": "Dubes and Jain 1976", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The order in which Fuzzy ART chooses categories is set by the geometry of the rectangles, the choice parameter alpha, and the distance of the input from rectangles that do not contain it, in three regimes for small, large and intermediate alpha (Results A to C).", "page": 8},
+    {"claim": "Under the vigilance condition of Theorem 4 (Result D), Results A to C describe all choices after the first list presentation of off-line training.", "page": 13},
+    {"claim": "For intermediate alpha, the frequency with which the smaller rectangle R_j1 is chosen first does not decrease as alpha increases (rules C2c and C3b).", "page": 12},
+    {"claim": "A variant with very large uncommitted-node and choice parameters compares favorably with the original Fuzzy ART on average clustering performance.", "page": 17},
+    {"claim": "The choice order in ART 1 and ARTMAP produced several earlier learning properties, one of them an upper bound on the number of list presentations.", "page": 19}
+  ],
+  "limits_stated": [
+    "The results hold only for fast learning.",
+    "Theorem 4 and Result D do not carry over to Fuzzy ARTMAP, because inter-ART resets can make the network choose uncommitted nodes after the first list presentation.",
+    "The large-alpha ARTMAP results are of no practical use; only the small and intermediate alpha results are practically significant for Fuzzy ARTMAP.",
+    "Results A to C ignore uncommitted nodes.",
+    "The effect of M_u^a and rho_a on the order is implicit and harder to investigate (Section 3).",
+    "With M_u^a = 2M_a, Result B concerns a variant of questionable value, because every committed template then equals a training pattern (Section 6)."
+  ],
+  "open_points": [
+    "Eq (53) prints a leading minus before size(R_j2), giving 0 < g(alpha_a) < -size(R_j2) - size(R_j1); this conflicts with the bound size(R_j2) - size(R_j1) in eqs (48) and (62). The paper does not settle which is intended.",
+    "Eq (74) prints M_u^a in the ART_b uncommitted-node term; whether this is a typo for M_u^b is not settled.",
+    "The first preprocessing transform, alpha_b, M_u^b and the baseline vigilance are not printed on any page.",
+    "No measured curve supports the choice-frequency statements of rules C2c and C3b; Figures 12 and 15 are geometric regions.",
+    "Match tracking in Fuzzy ARTMAP is described in words only; no equations are printed."
+  ],
+  "lamina": [
+    {"area": "match", "how": "The ART choice function, vigilance test, reset and search loop (eqs 4, 5, 13 and the uncommitted-node choice in eqs 68 to 70) are the ART search and reset that the match layer would implement."},
+    {"area": "learning", "how": "Fast learning of the top-down template and the bottom-up weights (eqs 6 and 7) is a learning law of the same kind as the instar and outstar laws in cortical.learning."},
+    {"area": "kernel", "how": "None directly; the choice function is a ratio of set sizes, not a shunting rate or signal function."},
+    {"area": "pathway", "how": "None directly; the bottom-up weights are scaled by alpha and the template is a fuzzy meet, not one of the listed pathway terms."},
+    {"area": "layer", "how": "None; the paper has one F2 category field and no layers 6, 4 or 2/3."},
+    {"area": "cartword", "how": "None."},
+    {"area": "listparse", "how": "None."},
+    {"area": "kg14", "how": "None."},
+    {"area": "laminart", "how": "None."},
+    {"area": "lightness", "how": "None."},
+    {"area": "fillingin", "how": "None."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equations: rows (53) and (74) open; (62) subscript corrected to alpha to infinity",
+      "Parameters: alpha_b, M_u^b, baseline vigilance and preprocessing constants not printed",
+      "Claims: frequency statements of rules C2c and C3b have no measured curve",
+      "Port assessment: ART_b and inter-ART match tracking have no equations",
+      "Equation reconciliation: 79 of 79 rows matched; Codex reconciliation: 2 material corrections"
+    ]
+  }
+}

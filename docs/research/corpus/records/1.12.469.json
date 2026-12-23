@@ -1,0 +1,345 @@
+{
+  "tumbler": "1.12.469",
+  "title": "Neural dynamics of 1-D and 2-D brightness perception: A unified model of classical and recent phenomena",
+  "authors": [
+    "Stephen Grossberg",
+    "Dejan Todorovic"
+  ],
+  "year": 1988,
+  "venue": "Perception & Psychophysics, 43, 241-277",
+  "kind": "model",
+  "family": [
+    "shunting-network-theory",
+    "boundary-surface-vision"
+  ],
+  "tags": [
+    "brightness",
+    "filling-in",
+    "boundary-contour",
+    "feature-contour",
+    "coce",
+    "ratio-principle",
+    "assimilation",
+    "shunting-on-center",
+    "syncytium-diffusion",
+    "mondrian",
+    "hermann-grid",
+    "kanizsa-minguzzi"
+  ],
+  "summary": "The paper gives a monocular, achromatic, static network for brightness with two parallel systems. A Boundary Contour system builds boundaries from concentric on-cells, oriented simple and complex cells and a threshold. A Feature Contour system fills in activity by diffusion within a syncytium, and boundary signals reduce the diffusion. The authors set one parameter set for 1-D simulations and one for 2-D simulations. They report qualitative matches to brightness constancy, simultaneous contrast, assimilation, the COCE, an impossible staircase, the Koffka-Benussi ring, the Kanizsa-Minguzzi display, Mondrians and the Hermann grid. No fit to psychophysical magnitudes is made.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "Level 2 shunting on-center off-surround field",
+      "what_it_does": "Concentric on-cells and off-cells with shunting equilibrium (A1 to A10); the rectified on-cell output X feeds Levels 3 and 6.",
+      "page": "34"
+    },
+    {
+      "name": "Level 3 oriented simple cells",
+      "what_it_does": "Twelve direction-of-contrast-sensitive hour-code units, each a difference of two shifted Gaussian kernels (A11 to A18), driven by the on-cell output.",
+      "page": "35"
+    },
+    {
+      "name": "Level 4 complex cells and threshold",
+      "what_it_does": "Sums each opposite-direction pair of Level 3 units (A19) and applies threshold L (A20), giving six orientation networks.",
+      "page": "35"
+    },
+    {
+      "name": "Level 5 boundary output",
+      "what_it_does": "Sums the thresholded Level 4 signals over orientations at each position (A21). The paper says this pooling may occur in convergent output pathways rather than at a separate cell level, and the simulations do not decide.",
+      "page": "35"
+    },
+    {
+      "name": "Level 6 boundary-gated filling-in",
+      "what_it_does": "Diffusion across a nearest-neighbour syncytium with coefficient P that falls as the boundary signals Z at the two neighbouring cells rise (A22 to A25). Level 6 is the brightness percept.",
+      "page": "35"
+    },
+    {
+      "name": "Sigmoid transform of the boundary signal",
+      "what_it_does": "Passes Z through 10 Z^5 (1 + Z^5)^-1 in the Figure 16a and 16b simulations. The sigmoid has only a minor effect on the filled-in pattern.",
+      "page": "35"
+    },
+    {
+      "name": "Extremity continuation rule",
+      "what_it_does": "Continues the luminance values outward at the ends of the stimulus so that the Level 2 convolutions cause no spurious edge effects. The page states it without restricting it to 1-D; no 2-D application is given.",
+      "page": "34"
+    }
+  ],
+  "equations": {
+    "numbered_count": 25,
+    "state_variables": [
+      "x_ij on-cell potential",
+      "off-cell potential",
+      "y_ijk Level 3 activity",
+      "Z BC signal",
+      "S_ij filled-in activity at Level 6"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": [
+      "time step",
+      "solver for the A25 simultaneous equations",
+      "mapping from figure luminance to the input range 1 to 9",
+      "cut-off of the sums over (p,q) in A2 and A3"
+    ],
+    "table_page": "35"
+  },
+  "integration": {
+    "method": "Levels 2 and 3 solved at equilibrium (A6, A12); Level 6 solved at equilibrium as simultaneous equations (A25)",
+    "step": null,
+    "stated_on_page": "34 and 35"
+  },
+  "simulations": [
+    {
+      "name": "Yin-yang square level trace",
+      "figure": "Figures 3 to 9",
+      "shows": "A 16 x 16 Z-shaped step traced through each level; Level 6 gives a nearly veridical filled-in profile with modest Mach-corner effects.",
+      "inputs_printed": false
+    },
+    {
+      "name": "1-D equally and unequally illuminated patches",
+      "figure": "Figure 10",
+      "shows": "Brightness constancy with a 1:3 ratio.",
+      "inputs_printed": false
+    },
+    {
+      "name": "1-D simultaneous brightness contrast, narrow and wide patches",
+      "figure": "Figure 11a, 11b",
+      "shows": "The filled-in levels follow one set of inequalities for narrow patches and the reverse for wide patches; the size effect of Yund and Armington is reproduced.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Shapley and Reid assimilation with nested test regions",
+      "figure": "Figure 13",
+      "shows": "The model predicts the left test region looks brighter in both panels.",
+      "inputs_printed": false
+    },
+    {
+      "name": "1-D COCE and nonillusory step",
+      "figure": "Figure 14",
+      "shows": "A small Level 6 difference between left and right portions in the COCE, and a small perceived difference.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Radial sawtooth bull's-eye",
+      "figure": "Figure 15",
+      "shows": "A bull's-eye in the output on a high-luminance surround (a) only. The paper expects the effect to change with surround luminance; Arend observed no strong surround effect.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Parameter sensitivity and luminance-step processing",
+      "figure": "Figures 16 and 17",
+      "shows": "Effects of the sigmoid and of eps on filling-in, and the maximum on-cell activity of luminance steps against log L1 for 2:1, 4:1 and 8:1 ratios.",
+      "inputs_printed": false
+    },
+    {
+      "name": "2-D COCE with and without a dark bounding region",
+      "figure": "Figures 18 and 19 (Plates 1 and 2)",
+      "shows": "A left-right brightness difference with a dark bounding region (Plate 1) and almost none at the mean luminance (Plate 2).",
+      "inputs_printed": false
+    },
+    {
+      "name": "Impossible staircase and its occluded versions",
+      "figure": "Figures 20 and 21 (Plate 3)",
+      "shows": "No stable pattern for the unoccluded display; a standard COCE for the occluded staircase; cyclic brightness relations when other parts are occluded.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Koffka-Benussi ring",
+      "figure": "Figure 22",
+      "shows": "An approximately uniform undivided annulus, and two homogeneous regions of different brightness when divided by a black line.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Kanizsa-Minguzzi rectangle",
+      "figure": "Figure 23",
+      "shows": "The small segment is predicted brighter than the large segment.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Shapley achromatic Mondrian under even and gradient illumination",
+      "figure": "Figures 24 and 25",
+      "shows": "The upper square is predicted brighter under both illuminations, which the paper calls contrast constancy.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Hermann grid",
+      "figure": "Figure 26",
+      "shows": "Intersections predicted darker than streets; emergent segmentation is not implemented.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Brightness constancy under unequal illumination (1:3 ratio)",
+      "source_cited": null
+    },
+    {
+      "finding": "Simultaneous brightness contrast depends on patch size (Yund and Armington size dependence)",
+      "source_cited": "Yund and Armington (1975)"
+    },
+    {
+      "finding": "Brightness of patches on positive ratios: the patch with the larger luminance ratio looks brighter",
+      "source_cited": "Arend, Buehler and Lockhead (1971)"
+    },
+    {
+      "finding": "Shapley and Reid assimilation with nested test regions",
+      "source_cited": "Shapley and Reid (1986)"
+    },
+    {
+      "finding": "Craik-O'Brien-Cornsweet effect with and without a bounding region",
+      "source_cited": "Todorovic (1983, 1987), from which Plates 1 to 3 are drawn"
+    },
+    {
+      "finding": "Achromatic Mondrian under even and gradient illumination",
+      "source_cited": "Shapley (1986)"
+    },
+    {
+      "finding": "Radial sawtooth bull's-eye on bright and dark surrounds",
+      "source_cited": "Arend and Goldstein (1987)"
+    },
+    {
+      "finding": "Ratio principle, including its violation in nested displays",
+      "source_cited": "Wallach (1948, 1976)"
+    },
+    {
+      "finding": "Impossible staircase and Koffka-Benussi ring",
+      "source_cited": null
+    },
+    {
+      "finding": "Hermann grid",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No time step or solver is named for the A25 simultaneous equations",
+      "The 1-D equations are not printed and must be derived from the 2-D forms",
+      "The mapping from figure luminance to the input range 1 to 9 is not given",
+      "The sums over (p,q) in A2 and A3 have no cut-off",
+      "The p. 34 extremity rule is not applied to a 2-D lattice"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A choice of solver for the A25 simultaneous equations",
+      "An input scaling from figure luminance to the 1 to 9 range",
+      "A 2-D application of the extremity continuation rule and a truncation for the A2 and A3 sums"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg (1987a, 1987b)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg (1983)",
+      "relation": "uses"
+    },
+    {
+      "work": "Cohen and Grossberg (1984)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla (1985b, 1987)",
+      "relation": "uses"
+    },
+    {
+      "work": "Todorovic (1983, 1987)",
+      "relation": "uses"
+    },
+    {
+      "work": "Land (1977, 1986) and Land and McCann (1971)",
+      "relation": "compares"
+    },
+    {
+      "work": "Ratliff and Sirovich (1978)",
+      "relation": "compares"
+    },
+    {
+      "work": "Cornsweet (1970)",
+      "relation": "compares"
+    },
+    {
+      "work": "Shapley (1986) and Shapley and Reid (1986)",
+      "relation": "compares"
+    },
+    {
+      "work": "Arend and Goldstein (1987)",
+      "relation": "compares"
+    },
+    {
+      "work": "Hamada (1984)",
+      "relation": "compares"
+    },
+    {
+      "work": "Growney and Neri (1986)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "One parameter set for the 1-D simulations and one for the 2-D simulations reproduce the classical and recent brightness phenomena listed in the paper, as qualitative matches.",
+      "page": "1"
+    },
+    {
+      "claim": "Filling-in within boundary compartments is needed for brightness contrast; the two patches in Figure 11b have the same centre on-cell activity but different filled-in levels.",
+      "page": "13"
+    },
+    {
+      "claim": "The outcome of the Shapley and Reid assimilation test depends on the total configuration of feature contour signals, not on the luminance ratio alone.",
+      "page": "15"
+    },
+    {
+      "claim": "The model predicts the size dependence of brightness contrast (Yund and Armington), which the ratio principle does not predict.",
+      "page": "13"
+    },
+    {
+      "claim": "The model predicts a contrast constancy under uneven illumination (Figure 12d), which the text says has not yet been studied.",
+      "page": "14"
+    }
+  ],
+  "limits_stated": [
+    "Monocular, achromatic, static and noise-free; chromatic and binocular processing are not treated",
+    "Multiple spatial scales are omitted, though the paper says they may be involved in classical assimilation",
+    "Emergent segmentation is not implemented, which the Hermann grid case needs",
+    "Motion-induced brightness and stabilised images are not treated",
+    "Not applied to natural noisy images",
+    "Brightness shaped by emergent segmentations (illusory triangles, neon colour spreading) is not implemented",
+    "Complete discounting of the illuminant need not hold for all images (Arend and Reeves, 1986)",
+    "The 1-D background is unequally bright, an artifact of the 1-D geometry",
+    "More parametric data are needed on the surround effect of the bull's-eye"
+  ],
+  "open_points": [
+    "Step size and solver for the A25 simultaneous equations",
+    "Mapping of figure luminances to the input range 1 to 9",
+    "2-D edge handling for the A2 and A3 sums, and the 2-D application of the extremity rule",
+    "Whether the Figure 15 simulations were run in 2-D; the traces shown are 1-D cross-sections",
+    "Figure 17 sampled luminance values are not tabulated; the log L1 axis ticks run from -15.0 to 6.0",
+    "The parameter values are chosen, not fitted, and no data source is given for them"
+  ],
+  "lamina": {
+    "kernel": "Yes. Level 2 shunting on-cell equations (A1 to A10) and the Level 6 diffusion term are shunting forms of the kind the kernel holds.",
+    "pathway": "Yes. The Level 6 diffusion coefficient gated by boundary signals (A22, A23) and the sigmoid transform of the boundary signal (p. 35) are gated pathway terms. The paper gives no learning law.",
+    "layer": "No direct mapping. The paper's Level 6 is a filling-in syncytium, and the note records no tie of its levels to cortical layers 6, 4 or 2/3.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "Partly by analogy. The oriented simple cell, complex cell and threshold boundary stages (Levels 3 to 5) form a boundary pathway of the same kind; the paper does not connect them to LAMINART.",
+    "lightness": "Partly. The paper treats brightness phenomena with on-cell shunting and filling-in; its equations are not the Hong and Grossberg lightness front end.",
+    "fillingin": "Yes. Boundary-gated diffusion within a syncytium at Level 6 (A22 to A25) is the filling-in mechanism the fillingin module names.",
+    "match": "none",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. Audit A changed no equations and no values. Audit B corrected 12 sentences and added 9. The two Codex reconciliation passes corrected 9 rows and then 5. Page views of pp. 1 to 32, 34 and 35 were made; p. 33 was skipped as references.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The equations A1 to A25 and the sigmoid are printed on pp. 34 and 35 with every constant, but the solver for the A25 simultaneous equations and the mapping from figure luminance to the input range 1 to 9 are not printed for any simulation (p. 35; p. 34), so a port must choose them."
+}

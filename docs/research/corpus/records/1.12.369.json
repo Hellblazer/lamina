@@ -1,0 +1,400 @@
+{
+ "tumbler": "1.12.369",
+ "title": "Neural dynamics of attentionally modulated Pavlovian conditioning: Conditioned reinforcement, inhibition, and opponent processing",
+ "authors": [
+  "Grossberg, S.",
+  "Schmajuk, N. A."
+ ],
+ "year": 1987,
+ "venue": "Psychobiology, 15(3), 195-240",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "learning-laws",
+  "reinforcement-cogem",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "read-circuit",
+  "gated-dipole",
+  "antagonistic-rebound",
+  "habituative-transmitter",
+  "opponent-extinction",
+  "conditioned-reinforcer",
+  "conditioned-inhibition",
+  "read-in-read-out",
+  "associative-averaging",
+  "adaptation-level",
+  "partial-reinforcement",
+  "slave-comparator"
+ ],
+ "summary": "The paper builds the READ circuit, a gated dipole with habituating transmitter gates, opponent channels and LTM traces, and simulates primary and secondary conditioning, inhibition, extinction and partial reinforcement (Figures 13 to 26). Part II joins it to ART expectation and reset and explains conditioned-inhibition data in words. The circuit yields sustained on-responses, antagonistic rebounds and opponent extinction of conditioned reinforcers. The authors call the simulations necessary but not sufficient: the circuit alone does not produce blocking or the partial-reward enhancement. No data set is fitted.",
+ "named_models": [
+  "READ I",
+  "READ II",
+  "READ III",
+  "gated dipole",
+  "Adaptive Resonance Theory (ART)"
+ ],
+ "mechanisms": [
+  {
+   "name": "Habituative transmitter gate",
+   "what_it_does": "Gates a signal as T = S y, where y habituates slowly under dy/dt = B(1-y) - CSy; gives overshoot and undershoot to fast changes in S",
+   "page": 6
+  },
+  {
+   "name": "Gated dipole with opponent on and off channels",
+   "what_it_does": "Two opponent channels, each gated by its own habituating transmitter, driven by phasic CS or US input and tonic arousal I",
+   "page": 6
+  },
+  {
+   "name": "Antagonistic rebound",
+   "what_it_does": "Off-channel transient response after the phasic input J shuts off",
+   "page": 6
+  },
+  {
+   "name": "Normalized opponent stage",
+   "what_it_does": "Shunting on-center off-surround stages x5 and x6 that compute a normalized opponent process; sgn(x5) = -sgn(x6) when E = F",
+   "page": 9
+  },
+  {
+   "name": "LTM read-out",
+   "what_it_does": "x7 and x8 take rectified normalized opponent input plus the sum of S_k times LTM traces z_k7 or z_k8",
+   "page": 9
+  },
+  {
+   "name": "LTM read-in learning law",
+   "what_it_does": "dz_k7/dt = S_k(-K z_k7 + L[x5]+) and the off analogue; presynaptic S_k correlated with postsynaptic [x5]+ or [x6]+",
+   "page": 9
+  },
+  {
+   "name": "Adaptation level and associative averaging",
+   "what_it_does": "I-hat is the minimum of two expressions and Delta is the on-off difference; under sum S_k = S they are associative averages",
+   "page": 11
+  },
+  {
+   "name": "Read-in and read-out dissociation at dendritic spines",
+   "what_it_does": "Proposed location of the associative mechanism so that read-in is driven by the normalized opponent output across all active traces while read-out is additive; no direct evidence cited",
+   "page": 12
+  },
+  {
+   "name": "READ II decoupling",
+   "what_it_does": "Separates normalization (F = 0) from opponent processing into two inhibitory stages; learning driven by [x5 - x6]+ and [x6 - x5]+",
+   "page": 13
+  },
+  {
+   "name": "READ III presynaptic gating",
+   "what_it_does": "All learned LTM changes mediated presynaptically by the correlation of two presynaptic signals; its learning equation is not printed",
+   "page": 14
+  },
+  {
+   "name": "Expectancy-mediated extinction",
+   "what_it_does": "A mismatch triggers a novelty arousal burst that elicits an off-channel rebound, whose conditioned-reinforcer learning competitively inhibits on-channel learning",
+   "page": 15
+  },
+  {
+   "name": "Opponent extinction",
+   "what_it_does": "Off-conditioning of the off-channel trace actively extinguishes an on-channel conditioned reinforcer; once the off-trace equals the on-trace both are extinguished",
+   "page": 37
+  },
+  {
+   "name": "Limited-capacity STM competition",
+   "what_it_does": "Competition among sensory representations for limited STM activity, constrained by equations 35, 52 and 53 but with no dynamic equation",
+   "page": 37
+  },
+  {
+   "name": "ART expectation, mismatch and reset",
+   "what_it_does": "An unexpected event causes a nonspecific arousal burst that resets STM so that the novel event is stored more strongly; described in words only",
+   "page": 38
+  },
+  {
+   "name": "S to D to S feedback with drive representations",
+   "what_it_does": "Sensory representations feed drive representations D_H, D_f and D_r that feed back to sensory representations; no equations are printed for D_f or D_r",
+   "page": 35
+  },
+  {
+   "name": "Slave and comparator explanations of inhibition",
+   "what_it_does": "Conditioned inhibition as a process slaved to excitation, and comparator results from context and CS LTM traces with the rebound property; given in words and in relations 49 to 54",
+   "page": 40
+  }
+ ],
+ "equations": {
+  "numbered_count": 53,
+  "state_variables": [
+   "x1",
+   "x2",
+   "x3",
+   "x4",
+   "x5",
+   "x6",
+   "x7",
+   "x8",
+   "y1",
+   "y2",
+   "z_k7",
+   "z_k8",
+   "S_k"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 11,
+  "not_printed": [
+   "g (transfer function of equations 6 to 9)",
+   "I (tonic arousal; inferable as 10 from figure minima)",
+   "J (US input; qualitative only)",
+   "S (total sensory activation of equation 35)",
+   "S_k magnitudes",
+   "drive level",
+   "saturation potentials V^p, V^+, V^- and conductances g^p, g^+, g^- of equation 18",
+   "initial state",
+   "integration method",
+   "step size",
+   "time units"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Primary excitation and extinction",
+   "figure": "Figure 13 (PDF 18)",
+   "shows": "CS1-ON grows to 35.8476 and stays near it in extinction; memory essentially perfect, forgetting from counter-conditioning of the off-trace",
+   "inputs_printed": false
+  },
+  {
+   "name": "Primary inhibition by backward pairing",
+   "figure": "Figures 14 (PDF 19) and 23 (PDF 29)",
+   "shows": "CS1-OFF grows to 55.0526 in Figure 14 and decays to about 70 percent on CS-alone trials; Figure 23 uses the Figure 22 parameters, CS1-OFF 44.2047",
+   "inputs_printed": false
+  },
+  {
+   "name": "Secondary excitation",
+   "figure": "Figure 15 (PDF 20)",
+   "shows": "CS1-ON 37.6792 and CS2-ON 33.3175 after ten trials each; CS1-ON keeps its strength while CS2-ON grows",
+   "inputs_printed": false
+  },
+  {
+   "name": "Secondary inhibition",
+   "figure": "Figure 16 (PDF 21)",
+   "shows": "CS2-OFF grows in the second block to 52.3160 against 42.3896 for CS1-ON",
+   "inputs_printed": false
+  },
+  {
+   "name": "Partial reinforcement",
+   "figure": "Figure 17 (PDF 23)",
+   "shows": "CS1-ON reaches 37.5684; acquisition slower than Figure 13; asymptote approaches continuous reward because passive extinction does not occur; the higher partial-reward asymptote seen in experiments does not appear",
+   "inputs_printed": false
+  },
+  {
+   "name": "Secondary paradigms at faster habituation",
+   "figure": "Figures 18 to 21 (PDF 24 to 27)",
+   "shows": "CS1-ON 27.7931 and CS2-ON 24.3153 (Fig 18); CS2-OFF 37.5487 (Fig 19); CS1-ON 19.5190 and CS2-ON 17.2377 (Fig 20); CS1-ON 17.0290 and CS2-OFF 22.2048 (Fig 21); qualitative properties kept",
+   "inputs_printed": false
+  },
+  {
+   "name": "Small-feedback set with passive extinction",
+   "figure": "Figures 22 to 26 (PDF 28 to 32)",
+   "shows": "CS1-ON 11.4859 (Fig 22); CS1-OFF 44.2047 (Fig 23); CS1-ON 11.4859 and CS2-ON 7.3398 (Fig 24); CS2-OFF 3.4226 (Fig 25); CS1-ON 7.4800 (Fig 26); inhibitory conditioning weaker than excitatory; partial reward has lower rate and asymptote than continuous reward",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Conditioned inhibition as a slave process to excitation",
+   "source_cited": "Lysle and Fowler 1985; Sections 20 and 29"
+  },
+  {
+   "finding": "Comparator data: contextual deflation and the non-effect of contextual inflation",
+   "source_cited": "Miller and Schachtman 1985; Sections 21, 30 and 31"
+  },
+  {
+   "finding": "Blocking paradigm and the retardation test",
+   "source_cited": "Kamin 1968, 1969 (blocking paradigm); Sections 19 and 20"
+  },
+  {
+   "finding": "US-alone presentations degrade CS responding before but not after conditioning",
+   "source_cited": "Holman 1976; Jenkins and Lambos 1983"
+  },
+  {
+   "finding": "Nonextinction of a conditioned inhibitor presented alone, and no excitatory value acquired by a neutral stimulus presented with the inhibitor",
+   "source_cited": "Baker 1974; Zimmer-Hart and Rescorla 1974; Section 28"
+  },
+  {
+   "finding": "Blocking, unblocking, overshadowing, latent inhibition, superconditioning, inverted U over interstimulus interval, anticipatory conditioned responses, partial reinforcement acquisition effect, learned helplessness and vicious-circle behavior",
+   "source_cited": "Grossberg 1975, 1982a (earlier explanations); Grossberg and Levine (in press) (blocking and inverted U simulations); the abstract says these are explained elsewhere by the same mechanisms"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The transfer function g of equations 6 to 9 has no formula on any page viewed",
+   "The input magnitudes J and S_k and the tonic arousal I are not printed",
+   "No integrator, step size or time unit is printed, and the CS-US intervals are not recoverable from Figure 12",
+   "Equation 30 uses L while equation 13 uses H (L = 20, H = .005); the paper does not resolve the conflict and equation 32 depends on it",
+   "Part II's ART matching, reset, orienting subsystem and drive representations D_f and D_r have no equations"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A formula for g and values for the input magnitudes J and S_k, from a source other than this paper",
+   "A numerical integrator, step and time unit, which a port must choose and which change the traces",
+   "Equations for the ART expectation, reset and orienting subsystem and for D_f and D_r before Part II can be built"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1969a, 1969c, 1970",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1971",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1972b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1969a (associative learning law)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a, 1976b, 1978, 1980; Carpenter and Grossberg 1987 (ART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973, 1980 (limited-capacity STM)",
+   "relation": "uses"
+  },
+  {
+   "work": "Adams 1967; Grossberg 1972b (interference theory)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kamin 1968, 1969 (blocking paradigm)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1982a, 1982b, 1984b, 1987a (component circuits)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine (in press)",
+   "relation": "extends"
+  },
+  {
+   "work": "Rescorla 1968",
+   "relation": "extends"
+  },
+  {
+   "work": "Rescorla and Wagner 1972; Sutton and Barto 1981; Pearce and Hall 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Solomon and Corbit 1974",
+   "relation": "compares"
+  },
+  {
+   "work": "Miller and Schachtman 1985",
+   "relation": "compares"
+  },
+  {
+   "work": "Hawkins, Abrams, Carew and Kandel 1983",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1972b (READ equations introduced; gated dipoles derived)",
+  "Grossberg 1975 (READ equations developed; read-in and read-out dissociation)",
+  "Grossberg 1969a (associative learning law of equations 14 and 15)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The READ circuit gives the qualitative properties of conditioned excitation and inhibition: rebound, adaptation-level shift, associative averaging and normalization",
+   "page": 6
+  },
+  {
+   "claim": "The circuit gives secondary-conditioning profiles and a partial-reward asymptote near continuous-reward levels without passive extinction",
+   "page": 20
+  },
+  {
+   "claim": "Conditioned inhibition is a slave process to excitation, and the comparator results follow from the context and CS LTM traces and the rebound property",
+   "page": 39
+  },
+  {
+   "claim": "Opponent extinction gives a real-time basis for active extinction of conditioned reinforcers",
+   "page": 37
+  },
+  {
+   "claim": "The extinction of a conditioned excitor and the nonextinction of a conditioned inhibitor may be explained by a single circuit",
+   "page": 4
+  }
+ ],
+ "limits_stated": [
+  "The READ circuit alone does not produce blocking or overshadowing; those need the attention mechanisms of Part II",
+  "The READ circuit alone does not produce the partial-reward enhancement seen in experiments",
+  "Passive extinction occurs in some parameter ranges and not others; the authors attribute the choice of range to evolutionary selection",
+  "The simulations are necessary but not sufficient to explain conditioning in vivo",
+  "Part II explanations are qualitative and are stated as such",
+  "The simulations omit the attention and expectancy mechanisms of Part II",
+  "The READ circuit alone does not explain one stimulus's extinction affecting another (Leyland 1977; Rashotte, Griffin and Sisk 1977)",
+  "The large-off-trace and memory-persistence relation is called too soon to make into a general prediction"
+ ],
+ "open_points": [
+  "The transfer function g has no formula on any page viewed",
+  "I is not printed; its value of 10 is inferred from the figure minima",
+  "J, S and the S_k magnitudes are not printed; J is qualitative (large when the shock is large)",
+  "The initial state, integration method, step size and time units are not printed",
+  "The CS-US interval and trial length are not recoverable from Figure 12",
+  "Figure 26 caption gives 10 partial-reinforcement trials, the text gives 20 for Figure 12e and Figure 17; the count is not settled",
+  "Equation 32 prints -Ax1 on the x2 line; the page does not say whether that is a typo, and the row keeps the printed form",
+  "Equation 30 uses L and equation 13 uses H; equation 32 does not follow from equation 13 as printed",
+  "Equation 37 is not printed; the numbering skips it",
+  "The case of the context subscript in equations 49 to 54 is not settled (small x as rendered)",
+  "Figure 30 caption names CS2 but its input rows are labelled CS1, CSx and no US",
+  "Captions of Figures 22 to 26 say slow habituation but cite the Figure 20 parameters; the printed parameters govern",
+  "Part II equations for ART reset, expectation, D_f and D_r are absent; relations 49 to 54 constrain only LTM traces and STM activities",
+  "The evolutionary-selection attribution is on PDF page 15; the role glosses of the parameters are the note's reading, not printed glosses",
+  "The PDF file name is the reference-list title of Grossberg and Levine (in press), not this paper's title"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Equations 10 and 11 and the general shunting form of equation 18 (C dV/dt = (V^p - V) g^p + ...), with E = F in READ I; the saturation potentials and conductances of equation 18 are not printed"
+  },
+  {
+   "area": "pathway",
+   "how": "Habituative transmitter gate (equations 1 to 3, 6 and 7), rectified outputs [w]+ (equations 12, 13, 16 and 17), and the LTM read-out terms (equations 12, 13, 41, 42, 47 and 48)"
+  },
+  {
+   "area": "match",
+   "how": "Part II's ART expectation, mismatch and reset are described in words only (Section 25, PDF 38), with no equation; the bearing is weak"
+  },
+  {
+   "area": "learning",
+   "how": "The LTM read-in law of equations 14, 15, 43 and 44, and the presynaptic-only law of READ III, whose learning equation is not printed"
+  },
+  {
+   "area": "layer, cartword, listparse, kg14, laminart, lightness, fillingin",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "none recorded as a verdict; the note gives quality class damaged-equations (indexed text only), with the printed equations clean on page view",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Parameters",
+   "Port assessment",
+   "Pages to view"
+  ]
+ },
+ "verdict_note": "The transfer function g of equations 6 to 9 has no formula on any page (PDF 7, 9), and the parameter set printed for Figures 13 to 26 omits g, the inputs J and S_k, the tonic arousal I and the integration method (PDF 18), so every reported simulation needs choices from outside the paper."
+}

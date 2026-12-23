@@ -1,0 +1,166 @@
+{
+  "tumbler": "1.12.527",
+  "title": "Binocular fusion and invariant category learning due to predictive remapping during scanning of a depthful scene with eye movements",
+  "authors": ["Stephen Grossberg", "Karthik Srinivasan", "Arash Yazdanbakhsh"],
+  "year": 2015,
+  "venue": "Frontiers in Psychology, Perception Science section, vol. 5, article 1457 (published online 14 January 2015)",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "laminar-vision", "attention-and-search"],
+  "tags": [
+    "3d-artscan",
+    "predictive-remapping",
+    "gain-fields",
+    "binocular-fusion",
+    "obligate-cells",
+    "surface-shroud-resonance",
+    "attentional-shroud",
+    "parietal-reset",
+    "habituative-transmitter",
+    "invariant-boundaries",
+    "boundary-gated-filling-in",
+    "surface-contour"
+  ],
+  "summary": "The paper extends the ARTSCAN family from 2D scenes to depthful scenes. Predictive gain fields, updated from corollary discharges of the next target before the eyes move, keep the invariant 3D boundaries and the attentional shroud in head-centred coordinates, while the binocular surface percept stays retinotopic. An attentional shroud fitted to a binocular surface gives the next saccade target, and a parietal reset gated by a habituative transmitter shifts attention when a shroud collapses. Simulations on rectangles, squares and Caltech 101 objects show the fused percept persisting across saccades. Within-object shifts give shorter simulated reaction times than between-object shifts, in the direction of the Brown and Denny (2007) data, but the simulated times are 300 ms short.",
+  "named_models": ["3D ARTSCAN", "ARTSCAN", "aFILM", "3D LAMINART", "FACADE", "ARTSCAN Search", "pARTSCAN", "dARTSCAN", "ARTSCENE", "ARTSCENE Search"],
+  "mechanisms": [
+    {"name": "Predictive gain fields", "what_it_does": "Gain fields updated from corollary discharges of the next target position convert retinotopic signals into invariant ones and back, keeping fused boundaries and the shroud stable across saccades.", "page": "6, 11"},
+    {"name": "Retinotopic and invariant monocular boundaries", "what_it_does": "Retinotopic monocular boundaries R are modulated by invariant monocular boundaries B through gain fields G^R; B is reset to R before any eye movement.", "page": "11, 27"},
+    {"name": "Obligate cells for binocular fusion", "what_it_does": "Left and right inhibitory interneurons in V1 layer 3B make the binocular boundary cells obligate, so fusion occurs only between edges of the same contrast polarity and similar contrast.", "page": "28"},
+    {"name": "Boundary-gated filling-in", "what_it_does": "Monocular surfaces fill in from double-opponent cells, gated by boundary permeabilities supplied through a gain field; the binocular percept S^b is the rectified sum of ON and OFF filling-in.", "page": "29"},
+    {"name": "Surface contour feedback", "what_it_does": "A contour map C derived from S^b feeds back to the invariant binocular boundaries through gain field G^C.", "page": "30"},
+    {"name": "Surface-shroud resonance", "what_it_does": "Spatial attention A is a recurrent on-centre off-surround fitted to the form of the binocular surface, with an interneuron layer and gain fields linking it to S^b.", "page": "10, 30, 31"},
+    {"name": "Habituative attentional transmitter", "what_it_does": "A transmitter gate y^A gates attention and is the basis for the movement gate in the salient-feature stage.", "page": "31"},
+    {"name": "Parietal reset", "what_it_does": "C_RESET fires when the summed attention collapses below a threshold; it is gated by a reset transmitter y^C and shifts attention to the next shroud.", "page": "31"},
+    {"name": "Salient features and target position", "what_it_does": "Salient features F with a movement habituative gate select the maximum as the next target position P.", "page": "31, 32"},
+    {"name": "Retinal adaptation and double-opponent cells", "what_it_does": "Photoreceptor and horizontal-cell gain control feed LGN on-centre off-surround ON and OFF cells, which form double-opponent cells, taken from aFILM.", "page": "25, 26"},
+    {"name": "Inhibition of return", "what_it_does": "Inhibition of return across saccades prevents perseveration; the attentional shroud collapses more slowly than individual saccade inhibition, so several saccades explore one surface.", "page": "35"}
+  ],
+  "equations": {
+    "numbered_count": 66,
+    "state_variables": [
+      "outer-segment potential phi and habituative gate z",
+      "inner-segment output Phi and horizontal-cell potential h",
+      "ON and OFF cell outputs x+, x-",
+      "double-opponent cells X+, X-",
+      "simple-cell response T and complex-cell response Z",
+      "retinotopic monocular boundary R",
+      "invariant monocular boundaries B (left and right, ON and OFF)",
+      "gain fields G^R, G^S, G^C, G^A",
+      "invariant binocular boundary B^b",
+      "obligate interneurons O^l, O^r",
+      "monocular surfaces S^l, S^r",
+      "binocular surface percept S^b",
+      "surface contour C",
+      "spatial attention A and attentional interneurons A^I",
+      "reset signal C_RESET and transmitters y^A, y^C, y^F",
+      "salient features F and target position P"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 74,
+    "not_printed": ["delta, the difference-of-offset-Gaussian offset in Eq (20); no value appears anywhere in the paper"],
+    "table_page": "25-32"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": "25"
+  },
+  "simulations": [
+    {"name": "Binocular fusion of homogeneous surfaces", "figure": "6, 7", "shows": "Two rectangles and four squares with a +3 degree far shift; the binocular percept stays fused in retinotopic coordinates while the shroud and surface-contour choices move across objects.", "inputs_printed": true},
+    {"name": "Binocular fusion of natural objects", "figure": "8, 9", "shows": "Caltech 101 objects (four in Figure 8, six in Figure 9) on noiseless grey backgrounds; fused surfaces persist across sequential shroud shifts.", "inputs_printed": true},
+    {"name": "Within-object saccades and between-object attention shifts", "figure": "10, 11, 12, 13", "shows": "Six saccades, three within the soccer ball and three within the cell phone; the parietal reset burst occurs only at shroud collapse; simulated reaction times 40 ms (within) and 75 ms (between).", "inputs_printed": true},
+    {"name": "Predictive remapping of fused invariant binocular boundaries", "figure": "14, 15", "shows": "Summed fused invariant boundary activity across all objects over saccades within the soccer ball; boundaries stay fused after each saccade.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Within-object shifts of attention give shorter reaction times than between-object shifts (341 ms against 369 ms in the data; simulated 40 and 75 ms, 300 ms short in total)", "source_cited": "Brown and Denny (2007)"},
+    {"finding": "A shift to a position with no object present (376 +/- 9 ms) takes about as long as a shift to another object (369 +/- 10 ms), so engaging attention is not the limiting step", "source_cited": "Brown and Denny (2007)"},
+    {"finding": "The eyes tend to stay within the same object", "source_cited": "Theeuwes et al. (2010)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The value of delta in Eq (20) is not printed anywhere in the paper.",
+      "No integration scheme, time step or initial values for the dynamic variables are given; some stages are solved at equilibrium and others by dynamics.",
+      "No learning rule for the gain-field weights; the weights are given by the kernels of Eqs 29 to 32 and called the end product of learning.",
+      "The term gain field is used for several different kernels, so each must be bound to its equation.",
+      "The sigma printed under CB in Eq (50) carries the value 1.2 that the note reads as the J^PB width; a port has to choose.",
+      "The paper does not state one parameter set across both the rectangle and the natural-object families.",
+      "The simulated reaction times depend on internal cue and target selection, which the paper does not say how to reproduce in a cue-driven run."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value for delta in Eq (20), from a source outside this paper.",
+      "A solver and time step, chosen by the port.",
+      "A learning rule for the gain-field weights, if the weights are to be learned rather than fixed (Pouget and Snyder 2000 is cited for the end-product view only)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1994, 1997); Grossberg and McLoughlin (1997); Grossberg and Kelly (1999); Kelly and Grossberg (2000); Grossberg et al. (2002, 2007, 2008); Grossberg and Swaminathan (2004); Cao and Grossberg (2005, 2012); Grossberg and Yazdanbakhsh (2005); Fang and Grossberg (2009)", "relation": "uses"},
+    {"work": "Hong and Grossberg (2004); Grossberg and Hong (2006)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (2007, 2009); Fazl et al. (2009)", "relation": "extends"},
+    {"work": "Cao et al. (2011)", "relation": "extends"},
+    {"work": "Foley et al. (2012)", "relation": "extends"},
+    {"work": "Chang et al. (2014)", "relation": "extends"},
+    {"work": "Raizada and Grossberg (2003)", "relation": "cites-for-equations"},
+    {"work": "Cao and Grossberg (2005, 2012)", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Howe (2003)", "relation": "cites-for-equations"},
+    {"work": "Pouget and Snyder (2000)", "relation": "cites-for-parameters"},
+    {"work": "Cohen and Grossberg (1984); Grossberg and Todorovic (1988)", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Hong (2006), for the retinal equations 1 to 8",
+    "Raizada and Grossberg (2003), for the simple-cell kernels of Eqs 17 to 20",
+    "Cao and Grossberg (2005, 2012), for the binocular stage",
+    "Grossberg and Howe (2003), for the obligate-cell theorem behind Eqs 34 and 35",
+    "Chang et al. (2014), for the parietal reset of Eqs 62 and 63",
+    "Cohen and Grossberg (1984) and Grossberg and Todorovic (1988), for filling-in"
+  ],
+  "key_claims": [
+    {"claim": "Predictive gain fields keep binocular fusion and the attentional shroud stable in head-centred coordinates across saccades, so the fused 3D percept persists.", "page": "6, 11"},
+    {"claim": "Within-object shifts give shorter simulated reaction times than between-object shifts, in the direction of the Brown and Denny (2007) data.", "page": "21"},
+    {"claim": "The parietal reset burst occurs only at shroud collapse, and the habituative transmitter gates it.", "page": "18, 19"},
+    {"claim": "The surface-shroud resonance keeps attention on one object while its views are learned.", "page": null},
+    {"claim": "Predictive remapping of binocular boundaries may operate as early as V1, and the surface-contour-to-target transformation is predicted to take place in V3A.", "page": null}
+  ],
+  "limits_stated": [
+    "The model does not process chromatic scenes, orientation-selective depth boundary completion, moving-form-in-depth, or log-polar magnification.",
+    "It does not learn or recognise invariant object categories in the simulations (Section 6.2).",
+    "It does not learn contextual expectations or model scene-level categories (Section 6.3).",
+    "The saccade generator and motor circuitry are not modelled; only target positions are computed.",
+    "Only one depth plane (+3 degrees) is shown, although the depth-plane set {+8, +3, 0, -3, -8} degrees is named and the text says the model extends to any finite number of planes.",
+    "The gain-field weights are given as the end product of learning, not as a learning rule.",
+    "The text says the 300 ms shortfall in simulated reaction times comes from internal cue and target selection."
+  ],
+  "open_points": [
+    "delta in Eq (20) is not printed anywhere.",
+    "No integration method, time step or numerical initial values are stated.",
+    "The bracketing of the final h(B^b_kl) term in Eq (26) is settled by the page image, not by the extracted text.",
+    "Eq (55) uses M^IA in the equation and Q^IA in the prose.",
+    "Eq (12) denominator uses (p^2 + q^2)/16 where the numerator uses offsets from (i, j); recorded as printed.",
+    "The sigma subscript in Eq (47) carries sigma_Lambda+ while the value beside it is sigma_Lambda- = 2; recorded as printed.",
+    "The Figure 5 caption cites Equation (67), which the paper does not have; the target-position signal is Equation (66).",
+    "The text cites Cao and Grossberg (submitted), which is not in the reference list.",
+    "The text does not say what a cue-driven run would give for the reaction times.",
+    "Simulated reaction times are read from figure bars as approximate (about 74 ms for between-object in Figure 13D; the text says 75 ms).",
+    "The predictive-remapping claim for V1 is stated as a suggestion, not a simulated result."
+  ],
+  "lamina": {
+    "kernel": "The paper does not name a shunting rate for its stages; it uses signal functions g (Eq 52), f (Eq 27) and threshold-linear h (Eq 23), and an on-centre off-surround attention kernel (Eqs 53, 54).",
+    "pathway": "Gain fields (Eqs 28 to 32, 42 to 44, 48 to 50, 56 to 60), habituative gates (Eqs 61, 63, 65) and obligate-cell interneurons (Eqs 34, 35) are the pathway terms the paper uses.",
+    "layer": "The obligate-cell stage sits in V1 layer 3B (Eqs 33 to 35), a layer the lamina layer set (6, 4, 2/3) does not name; the paper gives no layer 6, 4 or 2/3 equations.",
+    "laminart": "The paper unifies ARTSCAN with 3D LAMINART (Cao and Grossberg 2005, 2012; Fang and Grossberg 2009) and builds the binocular boundary stage on those papers.",
+    "lightness": "The retinal adaptation stage (Eqs 1 to 8) is taken from aFILM (Grossberg and Hong 2006), the front end the paper cites with Hong and Grossberg (2004); the paper states its own front end, not the lamina solver.",
+    "fillingin": "Monocular and binocular surfaces fill in gated by boundary permeabilities (Eqs 36 to 41), which is the boundary-gated filling-in form.",
+    "match": "The paper discusses an ART matching-rule attentional circuit (Section 6.4) and a parietal reset (Eq 62) that resets attention on shroud collapse; it does not model ART search or reset of a learned template.",
+    "learning": "The gain-field weights are taken as the end product of learning, with no learning rule given.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Equations (Eq 20 delta; Eq 26 bracketing)", "Page views (Audit A disagreements on pp. 14, 15 and 31 not changed in the note)"]
+  },
+  "verdict_note": "Equation (20) on p. 26 carries the offset delta, which no page of the paper prints a value for, and the integration scheme and time step are not stated (p. 25), so every reported simulation (Figs 6 to 15) needs values chosen from outside the paper; the model is otherwise fully printed (66 equations)."
+}

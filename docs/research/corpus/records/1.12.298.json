@@ -1,0 +1,201 @@
+{
+  "tumbler": "1.12.298",
+  "title": "Fast Synchronization of Perceptual Grouping in Laminar Visual Cortical Circuits",
+  "authors": ["Yazdanbakhsh, A.", "Grossberg, S."],
+  "year": 2004,
+  "venue": "Technical Report CAS/CNS TR 2004-005",
+  "kind": "model",
+  "verdict_note": "The six equations are printed (pp. 15-17), but the summation half-width M in eqs 2, 4 and 6 is printed nowhere, and eqs 2 and 4 sit in every layer-4 simulation (Figures 3 to 5), so the verdict is partly, not yes.",
+  "family": ["laminar-vision", "boundary-surface-vision", "spiking-and-oscillation"],
+  "tags": [
+    "laminart",
+    "synchronization",
+    "bipole-grouping",
+    "illusory-contours",
+    "layer-6-4-decision-circuit",
+    "axonal-delay",
+    "synaptic-delay",
+    "shunting",
+    "attention-feedback",
+    "half-gaussian-kernel",
+    "interneuron-inhibition",
+    "resynchronization"
+  ],
+  "summary": "The paper asks whether a LAMINART laminar circuit with layers 6, 4 and 2/3, interneurons, and synaptic and axonal delays can resynchronize cells that were desynchronized before grouping. It simulates a ring of 40 cells per layer with shunting equations integrated by forward Euler. The simulations show that layers 6 and 4 with their interneurons synchronize quickly without bipole connections. Adding layer 2/3 bipole cells completes boundaries across an occluded gap, reduces the phase standard deviation, and keeps the synchronized activity sensitive to LGN input amplitude. The paper describes no experiments of its own.",
+  "named_models": ["LAMINART", "Grossberg and Somers (1991) bipole synchrony model"],
+  "mechanisms": [
+    {
+      "name": "Layer 6 to layer 4 modulatory on-center off-surround decision circuit",
+      "what_it_does": "Layer 6 excites layer 4 through a modulatory on-center, balanced by indirect inhibition through layer 4 interneurons; the off-surround can be strongly suppressive. Attention reaches layer 6 and acts through this circuit.",
+      "page": 7
+    },
+    {
+      "name": "Layer 4 inhibitory interneurons with Gaussian lateral inhibition",
+      "what_it_does": "Interneurons receive layer 6 input with gain gamma = 0.6 and inhibit one another through a Gaussian kernel (sigma = 4) with an axonal delay of 2 ms per unit of offset. This inhibition drives the synchronization seen without bipole cells.",
+      "page": 15
+    },
+    {
+      "name": "Layer 2/3 bipole grouping cells with half-Gaussian horizontal kernels",
+      "what_it_does": "Grouping cells receive layer 4 input and excitation from left and right neighbours through half-Gaussian kernels (sigma = 6), shunted by left and right layer 2/3 interneurons that inhibit each other with a delay. The bipole property comes from the balance of horizontal excitation and interneuron inhibition.",
+      "page": 16
+    },
+    {
+      "name": "Synaptic and axonal delays",
+      "what_it_does": "Pathways carry a synaptic delay d_Sy = 1 ms and inhibitory and horizontal interactions carry an axonal delay d_Ax of 2 ms per unit of cortical offset.",
+      "page": 15
+    },
+    {
+      "name": "Layer 2/3 to layer 6 feedback and the 2/3-6-4-2/3 loop",
+      "what_it_does": "Layer 2/3 excites layer 6 with strength alpha. The paper treats feedback through the loop as modulatory and says it stabilizes development and learning.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 6,
+    "state_variables": ["X_i^(6)", "X_i^(4)", "X_i^(2/3)", "Y_i^(4)", "Y_i^(2/3,L)", "Y_i^(2/3,R)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 19,
+    "not_printed": ["M (summation half-width in eqs 2, 4 and 6)", "alpha for Figures 4, 5, 7 and 6c"],
+    "table_page": "15-17"
+  },
+  "integration": {
+    "method": "forward Euler",
+    "step": "dt = 0.0002 s",
+    "stated_on_page": "17"
+  },
+  "simulations": [
+    {
+      "name": "Earlier circuit with zero delay (Grossberg and Somers 1991)",
+      "figure": "Figure 1b and 1c (page 4)",
+      "shows": "Uncoupled cells stay out of phase (jitter near 8 ms); with alpha = 0.25 the cells lock within about one cycle.",
+      "inputs_printed": true
+    },
+    {
+      "name": "LAMINART synchronization without bipole cells",
+      "figure": "Figure 3 (page 10)",
+      "shows": "Layer 4 and layer 6 traces funnel together within a fraction of one oscillation period; phase jitter rises from about 1.5 to 3.3 ms over eight oscillations as drawn.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Layer 6 to layer 4 input alone",
+      "figure": "Figure 4 (page 11)",
+      "shows": "The layer 6 input modulates layer 4 but cannot fire it strongly; activity falls to a low plateau.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Recurrent layer 2/3 synchronization with no LGN input",
+      "figure": "Figure 5 (page 12)",
+      "shows": "With bipole cells present and no LGN input, desynchronized cells oscillate in synchrony with a period of about 230 ms.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Real and illusory contours, with and without bipole cells",
+      "figure": "Figure 6a, 6b, 6c (page 13)",
+      "shows": "With bipole cells, the input gap (cells 18 to 23) keeps oscillating in synchrony for illusory contours; without bipole cells those cells fade to zero within about 50 ms.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Oscillation amplitude against LGN input",
+      "figure": "Figure 7 (page 14)",
+      "shows": "Layer 2/3 oscillation amplitude rises with LGN input for real and illusory contours.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Largest illusory-contour gap in V2 is 4.4 degrees of visual angle, used to set the extent of the bipole kernel",
+      "source_cited": "von der Heydt, Peterhans and Baumgartner (1984)"
+    },
+    {
+      "finding": "Learning can occur without conscious attention if a pre-attentive grouping resonates, in particular synchronizes, long enough; the paper says the data are consistent with this",
+      "source_cited": "Seitz and Watanabe (2003)"
+    },
+    {
+      "finding": "Attention activates an entire object by propagating along its boundary representation through the layer 6 to layer 4 decision circuit",
+      "source_cited": "Grossberg and Raizada (2000); Roelfsema et al. (1998)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Summation half-width M in eqs 2, 4 and 6 is not printed on any page",
+      "Eq. 5 sum is printed as -B to +B (B = 1) while the appendix text gives a kernel extent of 9 cells each side; the pages do not reconcile them",
+      "Eq. 4 prints eta while the text gives eta+ = 0.15; the paper does not equate them",
+      "Figure 5 gives randomly set initial values with no range; Figure 3 gives 0.2 to 0.8 for all layer units",
+      "alpha is not printed for Figures 4, 5, 7 and 6c"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A decision on M and on the eq. 5 summation extent; the note identifies no source that fixes them",
+      "Delay buffers for d_Sy and d_Ax, which the delays scale with offset",
+      "The Grossberg and Somers (1991) delay-free circuit, which the paper uses as its contrast case and methodology"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "extends"},
+    {"work": "Raizada and Grossberg (2001, 2003)", "relation": "uses"},
+    {"work": "Grossberg and Somers (1991)", "relation": "uses"},
+    {"work": "Grossberg and Somers (1991)", "relation": "compares"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg (1976, 1980) and Carpenter and Grossberg (1991)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Kandel, Schwartz and Jessell (1985), for d_Sy",
+    "Bullier (2001), for the conduction velocity of 0.5 m/s",
+    "Schwartz (1977), for the cortical magnification factor",
+    "Horton (1984), for the hypercolumn width"
+  ],
+  "key_claims": [
+    {
+      "claim": "A laminar circuit with realistic axonal and synaptic delays synchronizes quickly even without bipole grouping, through layer 6 to layer 4 inhibitory interactions",
+      "page": 10
+    },
+    {
+      "claim": "Bipole cells complete boundaries across occlusions, decrease the absolute standard deviation of the oscillation phase, and stabilize the resynchronization",
+      "page": 13
+    },
+    {
+      "claim": "Bipole cells can synchronize with no bottom-up input, so synchrony is not just the fading of initial values under sustained input",
+      "page": 12
+    },
+    {
+      "claim": "The bipole circuit and the layer 6 to 4 decision circuit keep analog sensitivity to input amplitude while synchronizing",
+      "page": 14
+    }
+  ],
+  "limits_stated": [
+    "The paper describes no experiments of its own; its figures are simulation output or schematics",
+    "The model is a ring of 40 cells per layer, and the text describes no two-dimensional version",
+    "The largest illusory gap of 4.4 degrees, about 19 mm of V1, is treated as the maximum V2 interaction distance, which the authors say pushes the model to its limit",
+    "The paper reports no test of sensitivity to the balance of excitation and inhibition in layer 2/3",
+    "The question of how groupings are shut off is not settled; eqs 1 to 6 contain no habituative term",
+    "The authors say the no-bipole result cannot be taken for granted, since inhibition in other circuits can desynchronize"
+  ],
+  "open_points": [
+    "Value of M in the sums of eqs 2, 4 and 6; the pages do not print it",
+    "Whether the eq. 5 sum runs over -B to +B (one cell each side) or over the 9 cells each side the appendix text gives",
+    "Whether eta (eq. 4) and eta+ (text, 0.15) are the same parameter",
+    "Jitter in the text (about 1 ms, then about 2 ms) differs from the Figure 3 jitter panel as drawn (about 1.5 to 3.3 ms); figure values are reported as drawn and read approximately",
+    "Whether the paper was later published in a journal; the text gives only the technical report venue",
+    "The time step dt = 0.0002 s is not compared with the 1 ms synaptic delay",
+    "Citation mismatches: Roelfsema et al. is 1998 in the text and 1997 in the reference list; Hermann and Herrmann spelling"
+  ],
+  "lamina": [
+    "kernel: eqs 1 to 6 are shunting equations of the form (B - X) times excitation minus X times inhibition, with rectified inputs in eqs 5 and 6",
+    "pathway: delayed terms d_Sy and d_Ax in every pathway; half-Gaussian horizontal kernels; the gated layer 6 to layer 4 modulatory input; no habituative term",
+    "layer: layers 6, 4 and 2/3 are all modelled, with layer 4 interneurons and left and right layer 2/3 interneurons",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: the circuit is LAMINART (Raizada and Grossberg 2001, 2003) on a ring of 40 cells per layer",
+    "lightness: none",
+    "fillingin: none",
+    "match: the text names an ART matching and feedback loop as a shared mechanism; the equations have no match or reset term",
+    "learning: none in the equations; the text predicts learning under synchrony and cites Seitz and Watanabe (2003)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Parameters (M, eq. 5 extent, eta and eta+)", "Simulations (figure values read from figure, approximate)"]
+  }
+}

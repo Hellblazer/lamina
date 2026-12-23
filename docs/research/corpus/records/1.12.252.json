@@ -1,0 +1,139 @@
+{
+  "tumbler": "1.12.252",
+  "verdict_note": "The update rules and the pseudo-code are printed (PDF pp. 3 to 5), but normalisation to [0,1] has no formula (PDF p. 3) and the sample for the trend fit, 744 or 544 observations, is not stated (PDF p. 5), so Simulation 1 needs choices from outside the paper.",
+  "title": "Time series prediction using the adaptive resonance theory algorithm ART-2",
+  "authors": ["Gavrilov A V", "Alsova O K"],
+  "year": 2019,
+  "venue": "Journal of Physics: Conference Series 1333 (2019) 032004",
+  "kind": "model",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": [
+    "art-2",
+    "time-series-forecasting",
+    "dynamic-clustering",
+    "radius-threshold",
+    "running-mean-update",
+    "day-ahead-market",
+    "electricity-prices",
+    "trend-removal",
+    "polynomial-trend",
+    "periodicity-24h"
+  ],
+  "summary": "Gavrilov and Alsova adapt what they call the ART-2 algorithm into a one-step-ahead forecaster. Each length-L window of a series is assigned to the nearest cluster centre if that centre lies within radius R; otherwise a new centre is created. The winning centre and its stored predicted next value move by a running mean. They fit a fifth-degree polynomial trend to hourly January 2017 day-ahead electricity prices by Gauss-Newton and cluster the residual with L = 24. On the full series, test R^2 is 0.66 at R = 0.5 and 0.68 at R = 0.4; the trend alone gives 0.21. The paper claims that smaller R and longer L improve accuracy and that unequal sampling times can be handled. It reports one series and one split, and names an artificial-series test without results.",
+  "named_models": ["ART-2 (the paper's name for its radius-threshold clustering forecaster)"],
+  "mechanisms": [
+    {"name": "dynamic clustering", "what_it_does": "Assigns each window to its nearest centre or creates a new cluster; the idea is attributed to Grossberg (1976) and Carpenter and Grossberg (1991)", "page": 3},
+    {"name": "time-delay window vectors", "what_it_does": "Cuts the series into overlapping windows of length L, each a point in feature space", "page": 3},
+    {"name": "distance threshold (radius R)", "what_it_does": "Creates a new cluster when the Euclidean distance to the nearest centre exceeds R; the only threshold in the procedure", "page": 4},
+    {"name": "running-mean update of winning centre and weight", "what_it_does": "Moves the winning centre toward the new window with gain 1/(w_min(old)+1) and increments its weight (Eqs. 4 and 5)", "page": 4},
+    {"name": "stored predicted value per cluster", "what_it_does": "Each cluster holds a predicted next value, returned as the forecast when that cluster wins; its update is printed only in pseudo-code", "page": 4}
+  ],
+  "equations": {
+    "numbered_count": 7,
+    "state_variables": ["cluster centre C_k", "cluster weight w_k (count of absorbed windows)", "cluster predicted value VC_k", "window Y_m", "distance d", "trend F(t)", "residual E(t)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "normalisation constants (the paper says values go to [0,1] but gives no formula)",
+      "tie rule for equal distances",
+      "Gauss-Newton tolerance and iteration limit",
+      "sample used for the trend fit (744 or 544 observations)",
+      "selection rule for R",
+      "generating process, noise level and settings of the artificial periodic series",
+      "test-part protocol (whether clusters keep adapting)"
+    ],
+    "table_page": 6
+  },
+  "integration": {
+    "method": "Gauss-Newton fit for the trend; the clustering is one online pass over the windows, not a time-stepped integration",
+    "step": null,
+    "stated_on_page": 5
+  },
+  "simulations": [
+    {
+      "name": "Simulation 1, DAM electricity prices",
+      "figure": "Figure 1 (trend, p. 5); Figure 2 (model against data, R = 0.4, p. 6); Table 1 (p. 6)",
+      "shows": "MAE, SD of error and R^2 on training and test parts for R = 0.5 (51 clusters; R^2 0.87 and 0.66) and R = 0.4 (92 clusters; R^2 0.90 and 0.68), for the series including trend; trend R^2 0.21",
+      "inputs_printed": false
+    },
+    {
+      "name": "Simulation 2, artificial periodic series (Section 4)",
+      "figure": null,
+      "shows": "Named only; the paper says the algorithm was tested on such series and gives no result",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Hourly January 2017 day-ahead prices show a trend of complex shape plus periodic and random parts, with periodogram peaks at 24 and 12 hours; after the trend, clustering the residual explains 66 to 69 percent of variation on training and 45 to 47 percent on test",
+      "source_cited": "the authors' periodogram and Table 1 (PDF pp. 5 and 6); the 21 percent trend share is stated on p. 6"
+    },
+    {
+      "finding": "The large number of clusters is attributed to the residual having several periodicities besides 24 and 12 hours",
+      "source_cited": "the authors (PDF p. 6)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "the radius test is the only threshold; no F1 or F2 layers, vigilance, match, reset, search or complement coding, so nothing ART-specific to port",
+      "the predicted-value update is printed only in pseudo-code, and its denominator is not a running mean as printed",
+      "pseudo-code control flow as printed: the For i loop runs NC times per window and Jmin is unassigned on the first window",
+      "normalisation to [0,1] has no formula",
+      "the first stored prediction is the observed target itself (k_1 = y_{L+1}), with no Pred(1) assigned"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the published ART-2 circuit or the 1976 and 1991 Grossberg equations, which this paper does not reproduce",
+      "a normalisation formula",
+      "a settled reading of the pseudo-code for the predicted-value update and the NC increment"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1976)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1991)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Accuracy depends on L and R; smaller R gives more clusters and better accuracy", "page": 6},
+    {"claim": "Longer window length L improves accuracy at fixed R, and the best L is the period or a multiple of it", "page": 7},
+    {"claim": "The algorithm suits seasonal series with a clear period and series whose sequences repeat after a variable interval", "page": 7},
+    {"claim": "The algorithm can be used with measurements at unequal times, where classical forecasting is designed for equal intervals", "page": 7}
+  ],
+  "limits_stated": [
+    "the model has no compact parametric analytical form, which makes it hard to interpret",
+    "it needs a long observation period to learn",
+    "accuracy for the first values of the series is low because few clusters exist at the start",
+    "the cluster count is large because the residual has several periodicities besides 24 and 12 hours"
+  ],
+  "open_points": [
+    "whether the algorithm is an ART-2 in any sense beyond its name and the ideas it cites; the text does not settle it",
+    "the exact form of the predicted-value update, printed only in pseudo-code",
+    "the pseudo-code loop placement and the NC increment in the create branch",
+    "normalisation method, and whether Table 1 errors are in price or normalised units (no unit named)",
+    "whether test-part predictions use updated clusters",
+    "what x means in the Figure 1 polynomial (the text says only time, 0 to 700, for 744 points)",
+    "whether the trend was fitted on 744 or 544 observations",
+    "the 66, 45, 69 and 47 percent residual shares, which are the reported R^2 less the 21 percent trend share and are not decomposed in the paper",
+    "the artificial-series test is named but not reported",
+    "R = 0.5 versus 0.4 test differences rest on one split and no repeated runs"
+  ],
+  "lamina": [
+    "kernel: none; no shunting rate or signal function appears in the procedure",
+    "pathway: Eq. (4) gives a count-dependent running-mean gain 1/(w+1) as its only learning law; no habituative gate, instar or outstar term",
+    "layer: none; the paper has no layers 6, 4 or 2/3",
+    "match: the paper has a radius test (distance above R creates a cluster) in place of ART search, vigilance and reset; the only point of contact with lamina's match is the idea of dynamic clustering",
+    "learning: none; the paper's learning is the Eq. (4) and (5) updates, not a record or manifest concern",
+    "cartword, listparse, kg14, laminart, lightness, fillingin: none"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line. The note records Audit A (page-view corrections), Audit B (66 sentences checked, 11 corrected), a Codex reconciliation (1 disagree, 6 cannot tell, 10 unsupported statements) and a second Codex pass, which confirmed one note error, corrected in Port assessment (a) to the first window taking the NC = 0 branch with Jmin unassigned.",
+    "sections_flagged_uncertain": [
+      "Port assessment (a): pseudo-code control flow",
+      "Port assessment (b) and Equations: predicted-value update",
+      "Uncertain",
+      "Index quality: extraction losses in symbols and repeated text; first name of O K Alsova unverified"
+    ]
+  }
+}

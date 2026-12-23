@@ -1,0 +1,143 @@
+{
+  "tumbler": "1.12.574",
+  "title": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects",
+  "authors": ["Rajesh P. N. Rao", "Dana H. Ballard"],
+  "year": 1999,
+  "venue": "Nature Neuroscience 2(1)",
+  "kind": "model",
+  "family": ["laminar-vision", "learning-laws"],
+  "tags": [
+    "predictive-coding",
+    "error-units",
+    "endstopping",
+    "length-tuning",
+    "surround-suppression",
+    "sparse-prior",
+    "feedback-prediction",
+    "hebbian-basis-learning",
+    "natural-image-statistics",
+    "lateral-inhibition",
+    "texture-popout",
+    "contextual-modulation"
+  ],
+  "summary": "The paper proposes a hierarchical predictive-coding network in which feedback carries top-down predictions and feedforward error-detecting units carry residuals. Trained on natural image patches with a Gaussian or sparse prior, level-1 units learn simple-cell-like basis functions. Level-1 error units show length tuning and endstopping, and removing level-2 feedback removes endstopping in 82 percent of the endstopped model neurons. A nonlinear sparse version reproduces surround suppression, orientation-contrast enhancement, a texture pop-out response and temporal contextual modulation. The authors present the length-tuning curve as a parameter-free prediction from image statistics.",
+  "named_models": ["predictive estimator (PE) module", "hierarchical predictive-coding network"],
+  "mechanisms": [
+    {"name": "residual error-detecting units", "what_it_does": "Compute the difference between the current estimate r and its top-down prediction; they send their output upward. The authors posit layer 2/3 projecting neurons as the candidates.", "page": 2},
+    {"name": "top-down prediction through feedback", "what_it_does": "Feedback neurons with synaptic efficacies U convey the prediction f(Ur) to the level below.", "page": 2},
+    {"name": "sparse kurtotic prior", "what_it_does": "Prior g(r) = alpha sum log(1 + r_i^2) on the causes; used for the Fig. 6 network.", "page": 8},
+    {"name": "level-2 feedback drives endstopping", "what_it_does": "Removing feedback from level 2 removes endstopping in 82 percent of the endstopped level-1 model neurons.", "page": 6},
+    {"name": "recurrent lateral inhibition through U^T U", "what_it_does": "Gives an equivalent implementation of the linear response dynamics (Eq. 8); the authors say lateral connections may also contribute to some extra-classical effects.", "page": 8},
+    {"name": "Hebbian basis-vector learning", "what_it_does": "Updates U by a Hebbian rule with error term and weight decay lambda (Eq. 9), after responses converge.", "page": 8},
+    {"name": "on-centre and off-centre error populations", "what_it_does": "Offered as an analogy for facilitatory effects from separate positive and negative error neurons; not modelled.", "page": 4}
+  ],
+  "equations": {
+    "numbered_count": 9,
+    "state_variables": ["r (causes or response)", "r^td (top-down prediction)", "r^h (higher-level causes)", "U (basis matrix)", "I (image vector)", "x = Ur"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": [
+      "Fig. 6 network alpha",
+      "Fig. 6 network lambda",
+      "Fig. 6 network k1",
+      "Fig. 6 network k2",
+      "Fig. 6 network sigma",
+      "Fig. 6 network sigma_td",
+      "Gaussian window width on level-1 input",
+      "difference-of-Gaussians filter parameters",
+      "prewhitening procedure"
+    ],
+    "table_page": 8
+  },
+  "integration": {
+    "method": "continuous-time gradient descent on the response dynamics; numerical scheme not stated",
+    "step": null,
+    "stated_on_page": 8
+  },
+  "simulations": [
+    {"name": "natural-image basis learning, linear", "figure": "Fig. 2b and c", "shows": "Learned level-1 basis vectors, simple-cell-like", "inputs_printed": null},
+    {"name": "sparse training on ten natural images", "figure": "Fig. 2d", "shows": "Gabor-like receptive fields under the kurtotic prior", "inputs_printed": false},
+    {"name": "bar-length endstopping", "figure": "Fig. 3a to c", "shows": "Error-detector responses and length-tuning curves for even and odd symmetric units", "inputs_printed": true},
+    {"name": "natural-image autocorrelation", "figure": "Fig. 4", "shows": "Positive correlations along the dominant orientation out to about 50 pixels, with a white-noise control", "inputs_printed": true},
+    {"name": "length tuning with and without level-2 feedback", "figure": "Fig. 5a and b", "shows": "Length tuning curve and endstopping distribution over 32 model neurons; feedback removal eliminates endstopping in 28 of 28 endstopped neurons except 5, an 82 percent reduction", "inputs_printed": true},
+    {"name": "surround and texture network", "figure": "Fig. 6a to c", "shows": "Surround suppression (85.3 percent), orientation-contrast enhancement (19.1 percent), texture pop-out, and temporal contextual modulation (93.5 percent)", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Endstopping and length tuning of V1 layer 2/3 complex cells", "source_cited": "Bolz and Gilbert (1986, ref. 3)"},
+    {"finding": "Loss of endstopping after disabling top-down feedback, qualitatively similar to layer 6 inactivation", "source_cited": "Sandell and Schiller (1982, ref. 34), as the Fig. 5a caption gives it"},
+    {"finding": "Surround suppression by an iso-oriented grating in the surround", "source_cited": null},
+    {"finding": "Orientation-contrast enhancement", "source_cited": "Sillito et al. (1995, ref. 36)"},
+    {"finding": "Texture pop-out response", "source_cited": "Knierim and Van Essen (1992, ref. 35)"},
+    {"finding": "Temporal contextual modulation with random-texture stimuli", "source_cited": "Zipser, Lamme and Schiller (1996, ref. 33)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Fig. 6 network constants alpha, lambda, k1, k2, sigma and sigma_td are not printed on any page",
+      "Gaussian window width on the level-1 input is not printed",
+      "numerical integration scheme and step size are not printed",
+      "difference-of-Gaussians and prewhitening parameters are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for the Fig. 6 constants, from another source or chosen and marked as calibrated",
+      "an integration scheme and step size",
+      "a Gaussian window width and normalisation"
+    ]
+  },
+  "builds_on": [
+    {"work": "Rao and Ballard (1997)", "relation": "extends"},
+    {"work": "Olshausen and Field (1997)", "relation": "uses"},
+    {"work": "Mumford (1992)", "relation": "compares"},
+    {"work": "Pece (1992)", "relation": "compares"},
+    {"work": "Softky (1996)", "relation": "compares"},
+    {"work": "Dayan et al. (1995)", "relation": "compares"},
+    {"work": "Luettgen and Willsky (1995)", "relation": "compares"},
+    {"work": "Gilbert (1998)", "relation": "compares"},
+    {"work": "Lee and Seung (1997)", "relation": "compares"},
+    {"work": "Heeger, Simoncelli and Movshon (1996)", "relation": "compares"},
+    {"work": "Rao (in press)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Olshausen and Field (1997, ref. 26), for the basis-gain adaptation to equal variance stated on p. 9"
+  ],
+  "key_claims": [
+    {"claim": "Some extra-classical receptive-field effects can be an emergent property of an efficient hierarchical predictive encoding of natural images.", "page": "Discussion"},
+    {"claim": "Predictive feedback from level 2 is important for endstopping in the level-1 model neurons; removing it removes endstopping in 82 percent of the endstopped neurons.", "page": 6},
+    {"claim": "Layer 2/3 neurons that project upward are the likely error-detecting units.", "page": 2},
+    {"claim": "The length-tuning shape is a parameter-free prediction from image statistics rather than a fit to data.", "page": "Results"},
+    {"claim": "The same extra-classical effects arise under Gaussian and sparse priors.", "page": "Results and Discussion"},
+    {"claim": "Feedback from higher areas may mediate V1 layer 2/3 extra-classical effects, which often appear 80 to 100 ms after stimulus onset in alert monkeys.", "page": "Discussion"}
+  ],
+  "limits_stated": [
+    "The predictive model does not rule out that some contextual effects result from recurrent lateral inhibition (Discussion, p. 6).",
+    "Repetitive subtraction in Eq. 8 may produce a net effect similar to divisive normalization (ref. 41).",
+    "The time-varying extension is not used because the simulations use static images.",
+    "The details of the motion strategy are far from clear.",
+    "Whether the IT model accounts for face- and view-sensitive cells remains unclear.",
+    "Five neurons that kept some endstopping had receptive-field orientations not aligned with the test bar."
+  ],
+  "open_points": [
+    "Fig. 6 constants (alpha, lambda, k1, sigma, sigma_td) and k2 for the sparse network are not printed on any page.",
+    "Gaussian window width is not printed on any page.",
+    "Numerical integration scheme and step size are not printed on any page.",
+    "The Fig. 6 statements about the kurtotic prior's effect on level 2 are not separated in the text.",
+    "Figure panel content is not indexed; numerical claims are checked against the text, not the plots.",
+    "The parameter-free claim for the length-tuning curve is the authors' and is not tested against other statistics.",
+    "Simoncelli (1998) is cited as a symposium talk with no paper given.",
+    "The year and venue are from the page headers and footers; the extracted text drops them."
+  ],
+  "lamina": [
+    "kernel: the paper uses no shunting form; signal functions are linear or tanh (Eq. 7 and Eq. 8, pp. 8 and 9).",
+    "pathway: the residual error term and top-down prediction (Eq. 4 to 7) and the gradient response dynamics bear on pathway terms; no habituative or rate gates.",
+    "layer: layer 2/3 error-detecting units and layer 6 feedback (the V2-to-V1 layer 6 result the Fig. 5a caption cites).",
+    "learning: Hebbian basis-vector rule with decay (Eq. 9); not an instar or outstar law.",
+    "fillingin: the paper does not model filling-in; its surround effects are feedback-based."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The equations are printed in full (Eqs. 1 to 9, pp. 7 and 8) and the endstopping constants are stated (p. 8), but the numerical integration scheme and step size are not printed on any page, and the Fig. 6 constants, the Gaussian window width and the prewhitening filter are not printed either, so every simulation needs a procedure and some constants chosen from outside the paper (p. 8 and p. 9)."
+}

@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.507",
+  "headline": "The LAMINART variant with illusory-contour grouping and selection-signal segmentation matches the human vernier results in six of eleven categories (circles, Gestalts, lines, octagons, squares, hexagons), the paper's main support for grouping-based uncrowding.",
+  "headline_page": "15-16 (Fig 10 panels c and d, caption p. 16)",
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 5,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 10,
+  "resolved_by_held": 1,
+  "named_source_not_held": 6,
+  "no_source": 3,
+  "quantitative_target": true,
+  "one_line": "A LAMINART variant with illusory-contour grouping and selection-signal segmentation; its template-matching output matches human vernier data for six of eleven categories.",
+  "items": [
+    {
+      "item": "Standard deviation of the selection-signal placement (the paper says only 'a constant standard deviation')",
+      "class": "constant",
+      "page": "13",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not in collection (no 2005 illusory-contour entry in titles.tsv; 1.12.387 is a 2004/2005 stereopsis report); Francis, Manassi & Herzog (2017), 1.12.576",
+      "where": "1.12.576 gives a placement SD of 10 (its p. 9) for its own simulations, with units not stated; that is a different simulation's constant, so the note does not show the value for this variant"
+    },
+    {
+      "item": "Rule for the selection-signal centre: tuned per condition to give the least crowding, with no stated procedure",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "the paper names no source for the tuning; 1.12.576 uses a pilot-run centre plus noise, a different rule, so it is not a source for this one"
+    },
+    {
+      "item": "Monotone transform from template-match output to the threshold-like measure",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "the paper gives only 'a monotone transform to a threshold-like measure' and names no source for it; 1.12.576 gives no transform"
+    },
+    {
+      "item": "Template-matching readout (sum of two templates, E_right form)",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "resolved_by_held",
+      "source": "Francis, Manassi & Herzog (2017), 1.12.576",
+      "where": "1.12.576 Equation 1, p. 5: E_right = (V_right - V_left)/(100 + V_right + V_left), with the two-template sums. The Doerig note ties the readout to template matching but does not name Francis for it, so this match rests on the shared template family; the monotone transform is a separate item"
+    },
+    {
+      "item": "Bipole pooling kernel: spatial extent and orientation tuning of the pooling along the preferred orientation",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
+      "where": "1.12.576 p. 4 describes bipole pooling and Fig 2 signs, but its note lists the spatial kernel of the grouping circuit as not printed on any page"
+    },
+    {
+      "item": "Illusory-contour linking and selection-signal spread along connected contours (form of the linking and spread rule, including spread extent between neighbours)",
+      "class": "function-or-kernel",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
+      "where": "1.12.576 names the boundary-gated selection spread, but its note lists the spatial extent of selection spread between neighbours as missing"
+    },
+    {
+      "item": "Layer dynamics for the LAMINART circuit (layers 6, 4 and 2/3 of V2, and the three segmentation layers), as equations",
+      "class": "equation",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
+      "where": "1.12.576 prints no dynamic equations (its only displayed equation is the template Equation 1); its note says neuron, synapse and pooling dynamics are in words and figures only"
+    },
+    {
+      "item": "Connection weights and kernel shapes for the LAMINART circuit",
+      "class": "constant",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
+      "where": "1.12.576 gives its 38 synapse types without numerical weights and says none were fitted; its note lists the weights as not recoverable from the text"
+    },
+    {
+      "item": "Numerical procedure: integration scheme, time step, trial duration and stopping rule for the LAMINART simulations (the paper gives 20 trials per stimulus, each with a new selection-signal location, and no step or duration)",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Cao & Grossberg (2005), not held; Francis et al. (2017), 1.12.576",
+      "where": "1.12.576 uses NEST integrate-and-fire neurons, and its note says the NEST time step and neuron parameters are not printed on any page"
+    },
+    {
+      "item": "Stimulus geometry for the 40 stimuli: sizes, spacings and the square array extent for each category",
+      "class": "input",
+      "page": "6",
+      "status": "no_source",
+      "source": "none",
+      "where": "Fig 4 (p. 6) is an image of the 11 categories; the note records no numerical sizes or spacings in the text or page views, and the paper points to no source for them"
+    }
+  ]
+}

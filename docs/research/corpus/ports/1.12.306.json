@@ -1,0 +1,31 @@
+{
+  "tumbler": "1.12.306",
+  "headline": "Articulation simulation (Fig. 9B, PDF p. 8): the anchored lightness of 2, 5 and 10 Mondrian patches, set against Gilchrist et al. 1999 data (Fig. 9A), steepens as patches are added.",
+  "headline_page": "8",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "Hong and Grossberg's model maps a luminance image to anchored lightness through four stages, and every equation and constant of the articulation run is printed; what a builder cannot get from the paper is the Mondrian patch layouts and reflectances and the integration and stopping procedure of the dynamic runs.",
+  "equations_complete": true,
+  "state_variables": 8,
+  "printed_items": 78,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 5,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 8,
+  "quantitative_target": true,
+  "items": [
+    {"item": "Layout and size of the 2, 5 and 10 patch Mondrian insets on the 200 by 200 grid", "class": "input", "page": 8, "status": "no_source", "source": null, "where": "Gilchrist et al. 1999 (1.12.567) is held, and its note records only darkest-square values read by eye (p. 13) with no layout. The Fig. 9B insets (p. 8) are thumbnail pictures with no patch dimensions in grid units."},
+    {"item": "Reflectance or target luminance of each patch in the 2, 5 and 10 insets (the text prints only the darkest, about -1.5 log target luminance)", "class": "input", "page": 8, "status": "no_source", "source": null, "where": "Gilchrist et al. 1999 (1.12.567) is held; its note gives the darkest-square values for Fig. 9 read by eye, not per-patch reflectances."},
+    {"item": "Initial values of the dynamic states (z, s, h, X, A, psi) for the articulation run", "class": "initial-condition", "page": 8, "status": "no_source", "source": null, "where": null},
+    {"item": "Integration method for the dynamic equations (A6, A9, A19, A20)", "class": "numerical-procedure", "page": 17, "status": "no_source", "source": null, "where": "Not printed on any page; page 18 says only that the A27 to A31 shortcut skips hundreds of integration steps."},
+    {"item": "Time step of the integration", "class": "numerical-procedure", "page": 17, "status": "no_source", "source": null, "where": "Not printed on any page."},
+    {"item": "Stopping rule for the anchoring steady state", "class": "numerical-procedure", "page": 18, "status": "no_source", "source": null, "where": "Not printed on any page. Appendix C gives a 95 percent stopping rule for the diffusion test only."},
+    {"item": "Which anchoring form produces the Fig. 9 curves: dynamic A19 or the steady-state shortcut A27 to A31", "class": "numerical-procedure", "page": 18, "status": "no_source", "source": null, "where": "Both forms are printed; the text does not say which one the figures use."},
+    {"item": "Stopping rule or iteration count for the 2D stage-1 (A6) and stage-2 (A9) runs on the 200 by 200 grid (the 10,000 and 100 counts in Section 4.1 belong to the diffusion test)", "class": "numerical-procedure", "page": 12, "status": "no_source", "source": null, "where": "Appendix C says the count was measured but prints none; no count for the Fig. 9 runs."}
+  ]
+}

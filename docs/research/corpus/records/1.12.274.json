@@ -1,0 +1,289 @@
+{
+  "tumbler": "1.12.274",
+  "title": "FIART: Adaptive resonance model of feature integration, proto-objects formation and coherence theory of visual attention",
+  "authors": [
+    "Ales Mishchenko"
+  ],
+  "year": 2017,
+  "venue": "Biologically Inspired Cognitive Architectures",
+  "kind": "model",
+  "family": [
+    "art-unsupervised",
+    "attention-and-search"
+  ],
+  "tags": [
+    "fiart",
+    "art1",
+    "artmap-map-field",
+    "team-takes-all",
+    "proto-object",
+    "feature-integration-theory",
+    "coherence-theory",
+    "object-prediction",
+    "fourier-feature-filter",
+    "zebra-sequence",
+    "vigilance",
+    "attention-stabilization"
+  ],
+  "summary": "Mishchenko (2017) proposes FIART, a multifeature extension of ART1 that models Treisman's feature integration theory and Rensink's coherence theory of proto-objects. Fourier-stripe feature maps (FIART1) feed one ART1 module per feature pair (FIART2), and mutual-excitation associations (FIART3) let one neuron per module win as a team. On seven Flickr zebra photographs, the full model cuts attention-focus change from 48% to 3% over the sequence, while a single ART1 module stays between 66% and 115%. Coarser features lower recognition by 10 to 14%. The comparisons with human data are qualitative, and the paper gives no theorems on the network's functioning.",
+  "named_models": [
+    "FIART",
+    "FIART1",
+    "FIART2",
+    "FIART3",
+    "ART1",
+    "ARTMAP map field"
+  ],
+  "mechanisms": [
+    {
+      "name": "FIART1 feature-presence maps",
+      "what_it_does": "Fixed non-overlapping receptive fields take scalar products with complex Fourier basis functions; an activation threshold makes each product a binary presence value, giving one map per (lambda, phi) feature.",
+      "page": 4
+    },
+    {
+      "name": "FIART2 ART1 modules with all-to-all recognition links",
+      "what_it_does": "One ART1 module per feature pair (lambda, phi), with comparison layer F1, recognition layer F2, gain modules G1 and G2 and a reset module rho; recognition layers are linked all-to-all as in the ARTMAP map field.",
+      "page": 5
+    },
+    {
+      "name": "FIART3 mutual-excitation associations",
+      "what_it_does": "Association strength A_ij between recognition neurons of different modules adds an energy term delta E_i to each neuron's own energy before the winner is chosen.",
+      "page": 5
+    },
+    {
+      "name": "Team-takes-all winner",
+      "what_it_does": "The winner is the argmax of E + delta E, so the winning set is one neuron per module; mutual suppression then deactivates the rest of each module.",
+      "page": 6
+    },
+    {
+      "name": "Feature-prominence threshold",
+      "what_it_does": "Decides whether a newly presented pattern changes the memorized pattern or is ignored; a low threshold makes each image a novel object, a high one leads to recognition of memorized objects.",
+      "page": 6
+    },
+    {
+      "name": "Object prediction",
+      "what_it_does": "A memorized pattern is re-activated by over-activation from another module.",
+      "page": 6
+    },
+    {
+      "name": "ART1 vigilance match and reset",
+      "what_it_does": "The reset test compares the overlap I cap Y with the vigilance rho; the 2/3 rule gives top-down activation of F1 by the memorized pattern Y.",
+      "page": 12
+    },
+    {
+      "name": "ART1 Hebbian update",
+      "what_it_does": "After a match, or when the search reaches an empty neuron, the best-matching pattern weights are set to I cap Y.",
+      "page": 12
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "W_up(i,j)",
+      "W_down(i,j)",
+      "E(i; lambda, phi)",
+      "delta E_i",
+      "A_ij",
+      "I_j",
+      "P(j)",
+      "Y",
+      "L",
+      "N_pixels"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": [
+      "Delta X and Delta Y (receptive-field size)",
+      "phi step",
+      "vigilance rho",
+      "A_ij constant and closed form",
+      "feature activation thresholds",
+      "feature-prominence threshold",
+      "N_pixels for the zebra images",
+      "value of L used in the zebra runs"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Fourier features and first memorization",
+      "figure": "Figures 2 and 3, pp. 4 to 5",
+      "shows": "Real parts of the Fourier basis for 3 <= lambda <= 7 and 0 <= phi <= 169 degrees; feature-presence maps and memorized patterns after three zebra images.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Zebra sequence with and without stabilization",
+      "figure": "Figures 3 to 5",
+      "shows": "Seven zebra photographs presented in turn; attention-focus change falls from 48% to 3% for the full FIART and stays between 66% and 115% for a single ART1 module; proto-object difference falls from 11% to 6%. Reconstruction from 44 main features is about the same as from all 80.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Proto-object evolution with stabilization",
+      "figure": "Figure 4, p. 7",
+      "shows": "Memorized zebra proto-object after each image, without the association stage (a) and with stabilization (c); six (lambda, phi) features stay fixed from the second image.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Coarser features",
+      "figure": null,
+      "shows": "Decrease in correct recognition of 10 to 14% with 80 then 56 features, over 20 to 50 zebra images; text only, no table or figure.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Processing time",
+      "figure": null,
+      "shows": "FIART1 plus FIART2 takes 110 to 150% of FIART1 alone; no hardware or benchmark setup is described.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Feature integration into proto-objects and objects",
+      "source_cited": "Treisman and Gelade (1980); Rensink (2000a, 2000b)"
+    },
+    {
+      "finding": "Recognition loss with coarser features, compared with human loss at 30 and 50 degrees from the fovea (12% and 18%)",
+      "source_cited": "Boucart et al. (2010)"
+    },
+    {
+      "finding": "Object detection before categorization, a qualitative match only",
+      "source_cited": "Mack, Gauthier, Sadr and Palmeri (2008)"
+    },
+    {
+      "finding": "Typicality of category representatives",
+      "source_cited": "Iordan et al. (2016)"
+    },
+    {
+      "finding": "Prediction of a missing feature from a recognized neighbor",
+      "source_cited": "Kimchi, Yeshurun and Cohen-Savransky (2007)"
+    },
+    {
+      "finding": "Feature-based and object-based processing time ratio of 110 to 150%",
+      "source_cited": "Johnson and Olshausen (2003b)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "A_ij has no closed form or value, so delta E cannot be computed from the text",
+      "FIART1 receptive-field size and phi step are not printed",
+      "Vigilance rho, activation thresholds and feature-prominence threshold have no values",
+      "The test for enough suppression of the reset module is not quantified",
+      "The FIART layers are a discrete algorithm, not a shunting or rate circuit"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A closed form and distance scale for A_ij",
+      "Receptive-field size and phi step for FIART1",
+      "Vigilance and threshold values",
+      "A reset-suppression criterion",
+      "The ART1 equations, which the paper prints in Appendix A and which are complete enough to rebuild"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Carpenter and Grossberg (1987a)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Reynolds (1991)",
+      "relation": "extends"
+    },
+    {
+      "work": "Carpenter and Grossberg (1987b)",
+      "relation": "compares"
+    },
+    {
+      "work": "Carpenter and Grossberg (1990)",
+      "relation": "compares"
+    },
+    {
+      "work": "Carpenter, Grossberg and Rosen (1991)",
+      "relation": "compares"
+    },
+    {
+      "work": "Koch and Ullman (1985)",
+      "relation": "compares"
+    },
+    {
+      "work": "Itti, Koch and Niebur (1998)",
+      "relation": "compares"
+    },
+    {
+      "work": "Lowe (1999)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg (1987a), cited for the ART1 details"
+  ],
+  "key_claims": [
+    {
+      "claim": "FIART is the first multifeature ART1-based architecture inspired by coherence theory and proto-objects.",
+      "page": 2
+    },
+    {
+      "claim": "A proto-object is formed by a group of similar, continuously changing feature patterns and is stabilized into an object by the association layer.",
+      "page": 7
+    },
+    {
+      "claim": "The full FIART reduces attention-focus change over the zebra sequence from 48% to 3%, where a single ART1 module does not converge (66% to 115%).",
+      "page": 8
+    },
+    {
+      "claim": "Coarser feature discretization gives a recognition loss comparable to moving a stimulus away from the fovea.",
+      "page": 9
+    },
+    {
+      "claim": "The model is biologically plausible, citing FIT, CT and the retina-like FIART1 layer.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "The verification uses one feature type (intensity via Fourier stripes) and one object type (zebras).",
+    "The FIART1 layer is a simplification (non-overlapping receptive fields, Fourier basis, binary thresholds) chosen for speed.",
+    "No theorems prove the functioning of the network; they are listed as future work.",
+    "Structural relations between objects are not modelled.",
+    "Vigilance tuning is not developed.",
+    "The comparison with psychological data is qualitative; the paper runs no human experiment."
+  ],
+  "open_points": [
+    "The closed form of A_ij is not stated in the text; it is described only in words.",
+    "The phi step, receptive-field size, vigilance rho, feature activation threshold and feature-prominence threshold are not printed.",
+    "The value of L used in the zebra runs is not printed; the paper gives only L > 1, usually L = 2.",
+    "N_pixels has no value for the zebra images.",
+    "The Figure 5 panels carry no printed percentages; the reported values come from the body text on pages 8 and 9.",
+    "The grid axes in Figures 2a and 3 are 5 lambda rows by 16 phi columns, the reverse of the text's 16 lambda by 5 phi; the totals of 80 and 56 agree.",
+    "The zebra photographs are said to show zebras at about the same place; the paper does not say they show one individual.",
+    "The note records 12 unlabelled display rows; the paper prints no equation labels."
+  ],
+  "lamina": [
+    "kernel: none; the paper has no shunting rate or signal function, and its neurons are discrete winner-take-all units.",
+    "pathway: none; no habituative gates, masking or rate gates.",
+    "layer: none; the 2/3 rule with gain modules G1 and G2 is named, but the paper has no layer 6, 4 or 2/3 cortical model.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: the ART1 vigilance match and reset test (overlap I cap Y against rho) and the winner rule bear on the ART search and reset.",
+    "learning: the ART1 bottom-up and top-down weight rules and the Hebbian update to I cap Y bear on the learning laws; the association learning for A_ij is not given."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line; the note records Audit A, Audit B, an equation reconciliation and two Codex reconciliation passes, each with corrections applied.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters",
+      "Port assessment",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The equations for FIART1 to FIART3 and ART1 are printed (pp. 4 to 6 and 12), but the association strength A_ij has no closed form or value (p. 5) and the vigilance rho has no value (p. 11), and every zebra simulation needs both, so the port is partly."
+}

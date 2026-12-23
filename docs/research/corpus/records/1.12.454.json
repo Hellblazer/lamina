@@ -1,0 +1,171 @@
+{
+  "tumbler": "1.12.454",
+  "title": "Laminar cortical dynamics of cognitive and motor working memory, sequence learning and performance: Toward a unified theory of how the cerebral cortex works",
+  "authors": ["Stephen Grossberg", "Lance R. Pearson"],
+  "year": 2008,
+  "venue": "Technical Report CAS/CNS TR-08-002, Boston University (no journal named)",
+  "kind": "model",
+  "verdict_note": "Partly: the integration step is never printed (RK4 is named on PDF page 97 with no step), every simulation integrates the ODEs, and the serial recall case also has conflicting b (.2 in Table 3, PDF page 58; .7 in eq. 3, PDF page 98) and noise values (variance .015 on PDF page 53; SD .015 on PDF page 97; variance .23 on PDF page 58), so no simulation has all its inputs printed.",
+  "family": ["sequence-working-memory", "list-chunking-masking-field", "motor-control", "timing"],
+  "tags": [
+    "list-parse",
+    "masking-field",
+    "list-chunks",
+    "cognitive-working-memory",
+    "motor-working-memory",
+    "vite",
+    "rehearsal-timing",
+    "primacy-gradient",
+    "bowed-gradient",
+    "serial-recall",
+    "free-recall",
+    "self-normalization"
+  ],
+  "summary": "The paper presents LIST PARSE, a laminar model of prefrontal and motor working memory. Recurrent layer 6 and 4 cells store an activity gradient over items, and layer 2/3 masking-field list chunks group the items through instar learning and send expectations back through outstar learning. A motor field selects a plan by winner-take-all and performs it through a VITE trajectory generator. With one parameter set per species, the authors simulate human serial and free recall and monkey sequential copying, and attribute the difference between the two recall tasks to rehearsal and selection strategy. The conjunctive coding extension is not simulated.",
+  "named_models": ["LIST PARSE", "VITE", "STORE", "SpaN", "LAMINART"],
+  "mechanisms": [
+    {"name": "Cognitive working memory in layers 4 and 6", "what_it_does": "Layer 4 cells form a shunting on-center off-surround network over item inputs; layer 6 cells are leaky integrators with no competition, so early items integrate longer and a primacy gradient results.", "page": 41},
+    {"name": "Volitional gain F", "what_it_does": "Cognitive volition V_c reduces the volitional gain F, inhibited through layer 4 interneurons; small, medium and strong V_c give few items, early recency with reduced span, or many items with primacy.", "page": 41},
+    {"name": "List chunk masking field in layer 2/3", "what_it_does": "Self-similar recurrent on-center off-surround network whose cells code list lengths; bottom-up inputs are filtered by instar weights normalised by 20/(10+J), and larger chunks inhibit smaller ones more than the reverse.", "page": 42},
+    {"name": "Instar learning of bottom-up list chunk weights", "what_it_does": "Each list chunk learns its layer 4 input weights with an instar rule gated by the learning signal f2(C_j).", "page": 44},
+    {"name": "Outstar top-down expectation", "what_it_does": "Each list chunk sends a top-down outstar expectation to layer 6, gated by f2(C_j), which stabilises learning and reads out the stored order in fluent recall.", "page": 44},
+    {"name": "Layer 6 to motor read-out gated by GO", "what_it_does": "The motor plan field receives the layer 6 pattern through a thresholded signal, gated by one minus f4(G), so the volitional GO signal closes the read-out.", "page": 47},
+    {"name": "Motor plan selection field", "what_it_does": "Winner-take-all selection of one motor plan among competing plans, read out while the rehearsal signal R is above zero, with a selection threshold of 0.5; feedback from the selected plan inhibits that plan in the motor field to prevent perseveration.", "page": 49},
+    {"name": "VITE trajectory generator", "what_it_does": "The target position is driven by the selected plan; a difference vector tracks the rectified target minus present position, and the present position integrates the gated outflow.", "page": 49},
+    {"name": "Variable-rate rehearsal timing", "what_it_does": "Fast and slow velocity estimators time-average the outflow; their difference drives the rehearsal signal, which opens the read-out gate near the end of a movement so the next plan is selected in advance.", "page": 50},
+    {"name": "Output-contingent inhibition and rehearsal wave", "what_it_does": "The rehearsal wave is a non-specific volitional signal; inhibition of return is output-contingent self-inhibition of the most active item.", "page": 16},
+    {"name": "Free-recall rehearsal selection rule", "what_it_does": "At each potential rehearsal time, parallel increments drawn uniformly on [0, .2] are added to each item's activity until one exceeds the 0.5 threshold; the item presented in the current interval is excluded.", "page": 59},
+    {"name": "Attention pulse E_k", "what_it_does": "A pulse of magnitude .4 acting two steps before selection, used in monkey copying only, standing in for eye-movement feedback that is not modelled.", "page": 61}
+  ],
+  "equations": {
+    "numbered_count": 21,
+    "state_variables": ["X_i", "Y_i", "C_j", "W_ij", "M_ji", "F_i", "Q_i", "S_i", "T_i", "D_i", "P_i", "G", "A", "B", "R"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 64,
+    "not_printed": ["membrane capacitance C_m", "gamma_leak", "gamma_excit", "gamma_inhib", "integration step size", "expected rehearsal values of the first free-recall gate in Table 3"],
+    "table_page": 58
+  },
+  "integration": {
+    "method": "fourth-order Runge-Kutta, implemented in C++",
+    "step": null,
+    "stated_on_page": 97
+  },
+  "simulations": [
+    {"name": "Auditory immediate serial recall (Cowan et al. 1999)", "figure": "Figure 6a (data in 6b and 6c)", "shows": "proportion correct by serial position for lists of 3 to 8 items at 500 ms IOI", "inputs_printed": true},
+    {"name": "Visual serial recall (Henson et al. 1996)", "figure": "Figure 7", "shows": "percent of recalls at each recall position for items presented at each position; this is the parameter-fitting set for b, e, F and noise", "inputs_printed": true},
+    {"name": "List length effects (Crannell and Parrish 1957; Baddeley and Hitch 1975)", "figure": "Figure 8a", "shows": "whole-list correct recall as a function of list length, 4 to 10 as drawn", "inputs_printed": true},
+    {"name": "Delayed serial recall (Murdock 1961)", "figure": "Figure 8c (data in 8b)", "shows": "whole-list recall for three-item lists after unrehearsed filled delays", "inputs_printed": true},
+    {"name": "Immediate free recall (Tan and Ward 2000, Experiment 1 fast condition)", "figure": "Figures 9a to 9f", "shows": "average activation by item, rehearsed items per set, and recall probability by presented position, last rehearsal set, functional order and positions moved", "inputs_printed": true},
+    {"name": "Delayed and continuous-distracter free recall", "figure": "Figure 9g", "shows": "recall by presented position with a 12.5 s post-list distracter and with distracters between items; predictions with no data curve", "inputs_printed": true},
+    {"name": "Primacy and bowed gradients", "figure": "Figure 12a to 12c", "shows": "layer 4 and layer 6 activity for six items, and for a 20-item list", "inputs_printed": true},
+    {"name": "List chunk activations", "figure": "Figure 13", "shows": "activation of chunks connected to prefixes of a six-item list, demonstrating priming, sequence selectivity and long-list potency", "inputs_printed": true},
+    {"name": "Motor working memory trace", "figure": "Figure 15a to 15c", "shows": "time course of S, F, Q, G, T, D, P, R, B minus A, B, A and V for six items; no data overlay", "inputs_printed": true},
+    {"name": "Monkey sequential copying (Averbeck et al. 2002)", "figure": "Figure 10b (data in 10a)", "shows": "time course of motor plan strength for three, four and five item sequences against recorded population code", "inputs_printed": true},
+    {"name": "Movement kinematics (Averbeck et al. 2002 as printed)", "figure": "Figure 16a and 16b", "shows": "internal velocity and deceleration against monkey velocity and acceleration for a triangle; the match is qualitative", "inputs_printed": true},
+    {"name": "Temporal grouping (Ryan 1969, in words only)", "figure": "Figure 17a", "shows": "percent correct by serial position for six items with a 200 ms pause between items three and four", "inputs_printed": true},
+    {"name": "IOI prediction", "figure": "Figure 17b", "shows": "six items at IOI 5 and IOI 10 with no rehearsal; a prediction, not compared with data", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Bowed serial position curves in immediate serial recall at span and super-span lengths", "source_cited": "Cowan et al. 1999; Henson et al. 1996"},
+    {"finding": "Error-type distributions, with the displaced item about three times as likely as others to be recalled in the next position", "source_cited": "Henson et al. 1996; Klein, Addis and Kahana 2005; Drewnowski 1980; Watkins and Watkins 1980"},
+    {"finding": "Proportion of whole lists recalled falls with list length", "source_cited": "Crannell and Parrish 1957; Baddeley and Hitch 1975"},
+    {"finding": "Whole-list recall of three-item lists falls over unrehearsed filled delays to a chance-level plateau", "source_cited": "Murdock 1961"},
+    {"finding": "Serial position curves for immediate free recall with overt rehearsal", "source_cited": "Tan and Ward 2000"},
+    {"finding": "Immediate free recall curve is rounder with a longer recency gradient than serial recall", "source_cited": "Klein, Addis and Kahana 2005; Rundus 1971; Tan and Ward 2000"},
+    {"finding": "Post-list and continuous distracters reduce recency, the continuous distracter partly restoring it", "source_cited": "Bjork and Whitten 1974; Davelaar et al. 2005; Tan and Ward 2000; Tzeng 1973"},
+    {"finding": "Temporal grouping by a pause between items three and four", "source_cited": "Ryan 1969"},
+    {"finding": "Population representation of planned movement segments during monkey sequential copying", "source_cited": "Averbeck et al. 2002"},
+    {"finding": "Parallel planning in lateral prefrontal cortex, with over-representation of the final item during preparation", "source_cited": "Mushiake et al. 2006"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Human b is 0.7 in eq. 3 and A.3 but 0.2 in Table 3; the figures' value is not stated",
+      "Monkey b is 2.3 in A.3 but 2 in Section 5.11 and the text ties 2 to Figure 10b",
+      "Three conflicting noise values: variance .015 (p. 53), standard deviation .015 (p. 97), variance .23 (Table 3, p. 58)",
+      "Integration step size is not stated on any page",
+      "Expected rehearsal values in the first free-recall gate of Table 3 are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Original Henson et al. 1996, Tan and Ward 2000 and Averbeck et al. 2002 data, which the paper shows only as figure curves",
+      "The Figure 9b rehearsal-count re-analysis of Tan and Ward data, which the paper presents without printed values"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1978a, 1978b", "relation": "uses"},
+    {"work": "Bradski, Carpenter and Grossberg 1992, 1994", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1986, 1987", "relation": "uses"},
+    {"work": "Grossberg and Myers 2000", "relation": "uses"},
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1968, 1980", "relation": "cites-for-equations"},
+    {"work": "Carpenter and Grossberg 1991, 1993", "relation": "uses"},
+    {"work": "Bullock and Grossberg 1988a, 1991", "relation": "uses"},
+    {"work": "Cisek, Grossberg and Bullock 1998", "relation": "uses"},
+    {"work": "Grossberg and Repin 2003", "relation": "uses"},
+    {"work": "Grossberg and Kuperstein 1986, 1989", "relation": "uses"},
+    {"work": "Raizada and Grossberg 2003", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1985", "relation": "uses"},
+    {"work": "Henson et al. 1996", "relation": "cites-for-parameters"},
+    {"work": "Tan and Ward 2000", "relation": "cites-for-parameters"},
+    {"work": "Averbeck et al. 2002", "relation": "cites-for-parameters"},
+    {"work": "Davelaar et al. 2005", "relation": "compares"},
+    {"work": "Page and Norris 1998", "relation": "compares"},
+    {"work": "Botvinick and Plaut 2006a, 2006b", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter and Grossberg 1987 (instar gate, A.5)", "Grossberg 1968 and 1980 (outstar law, A.5; Grossberg 1968 is not in the reference list)"],
+  "key_claims": [
+    {"claim": "One laminar circuit with one parameter set per species explains human immediate serial recall and immediate free recall, and the two tasks differ in rehearsal and selection strategy", "page": 57},
+    {"claim": "Bowed activation gradients are emergent consequences of the normalization rule and the LTM invariance principle, not assumptions, and the bowed gradient of long lists is said to explain recency in free recall", "page": 17},
+    {"claim": "The model is the only one to quantitatively simulate both human cognitive data and monkey neurophysiological data about working memory storage and sequential performance", "page": 77},
+    {"claim": "Working memory storage is controlled by volition and is plausibly a basal ganglia function", "page": 42},
+    {"claim": "The model gives the first neural explanation, of which the authors are aware, of the temporal distinctiveness ratio rule of Tan and Ward (2000)", "page": 71}
+  ],
+  "limits_stated": [
+    "Long-term memory and short-term memory interactions, and the learned weights from list chunks, are left out of the simulations",
+    "Inter-chunk associations are not included, so lag-recency effects are not simulated",
+    "The IFR recall order is not explained, only which items are recalled",
+    "A transient sensory store is not modelled",
+    "Several Davelaar et al. (2005) dissociations are not explained",
+    "Similarity effects have not been quantitatively simulated, and word length effects are not simulated",
+    "Motor plan learning is not modelled",
+    "The time-to-contact question is left undecided",
+    "Some predictions go beyond known neurophysiology",
+    "Section 6 conjunctive coding is qualitative only and is not simulated",
+    "The ordinal models do not yet simulate the Ranschburg effect, which LIST PARSE does not simulate either",
+    "The model does not presume to explain all the experimental effects",
+    "Order errors are modelled as noise added once at one time point, for computational reasons",
+    "Item errors are a tiny fraction of span-list errors"
+  ],
+  "open_points": [
+    "Year: submitted April 2006 per the header, copyright 2008 and report number TR-08-002; the record uses 2008 and the text does not settle it",
+    "Venue: only the report number and Boston University are given",
+    "Human b: 0.7 (eq. 3, p. 98) or 0.2 (Table 3, p. 58); the value used for Figures 6 to 9 is not stated",
+    "Monkey b: 2.3 (A.3, p. 98) or 2 (Section 5.11, p. 62); 2.3 is not tied to a figure",
+    "Noise: variance .015 (p. 53), standard deviation .015 (p. 97) or variance .23 (Table 3); not settled by the text",
+    "Murdock plateau: text says about 20 percent after about 9 s (p. 57); the page reading of Figure 8c is about 18 to 19 percent near 8 s and 17 to 18 percent from 9 to 10 s; the note records this as an approximate reading from the figure",
+    "Figure 9e MSE reads 0.018767 on the page; one earlier pass recorded 0.0168, and the page value is taken as correct",
+    "Averbeck year for Figure 16a: 2003a in Section 4.4.3 and the caption, 2002 in Section 5.12; both reported as printed",
+    "Whether the Cowan et al. (1999) auditory simulation includes covert rehearsal in the two-second interval is not settled",
+    "Free-recall rehearsal gate: expected rehearsal values in Table 3 are not printed; the Figure 7b cross-reference probably means Figure 9b",
+    "Layer label of Y: Figure 2 labels layer-6 cells as 5/6, while Section 4.1.2 and the Appendix say layer 6",
+    "Integration step size and membrane capacitance C_m are not given",
+    "Whether layer 2/3 feedback is active in simulations with a learned chunk: A.3 sets it to zero for novel sequences, and the text does not say about learned chunks",
+    "Figure 16 caption writes model acceleration as A minus B; the text writes B minus A; the note keeps B minus A"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eq. 1 membrane form, the shunting rate in eq. 2 and 5 (X_i, C_j), and the signal functions f1, f2, f3, f4 (Hill-type, eqs. 4, 7, 10, 11) and the thresholded f5 (eq. 12)."},
+    {"area": "pathway", "how": "Gated and feedback terms (b[X_i]+, the top-down sum over f1(C_j) M_ji, the one-minus-f4(G) read-out gate), self-inhibition 100[S_i minus .5]+ and output-contingent inhibition of return."},
+    {"area": "layer", "how": "Layer 4 (X_i) and layer 6 (Y_i) cognitive working memory with the 4-to-6 and 6-to-4 loop, and the layer 2/3 list chunk field (C_j); layer 5 interneurons are omitted."},
+    {"area": "listparse", "how": "The paper is the LIST PARSE model itself: eqs. 2 to 21 cover cognitive working memory, list chunks, motor plan selection, VITE and variable-rate rehearsal, with the Table 3 protocol."},
+    {"area": "laminart", "how": "Only a stated homology claim: prefrontal laminar circuits are proposed as variants of the V1 circuits of LAMINART (Section 4.1.7 and 4.1.8), with no shared equations."},
+    {"area": "match", "how": "Top-down expectations from list chunks to layer 6 (eq. 3, 8; Section 2.4) are the expectation side of ART matching; the paper models no reset and no match-reset cycle."},
+    {"area": "learning", "how": "Instar learning law for bottom-up chunk weights (eq. 6) and outstar learning law for top-down expectations (eq. 8)."}
+  ],
+  "note_quality": {
+    "verification_verdict": "Merge repair check (independent pass over PDF 1 to 103): material errors 0; one parameter page citation corrected (12.5 s distracter on p. 31); Parameter 62 figure number (Figure 6 or 7 for the Henson fit) left as a question.",
+    "sections_flagged_uncertain": ["Uncertain", "Pages to view", "Index quality"]
+  }
+}

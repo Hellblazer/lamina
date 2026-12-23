@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.89.12",
+  "headline": "Experiment 2 learning curves: test accuracy of the Bayesian ARTMAP, Gaussian ARTMAP and fuzzy ARTMAP on a one-dimensional two-class mixture from 100 to 2000 training patterns, against the Bayes bound (Fig. 7, PDF page 11; Table II).",
+  "headline_page": "11",
+  "one_line": "Bayesian ARTMAP, a Gaussian-category fuzzy ARTMAP variant; its learning curves reach 82.3% against an 82.6% Bayes bound on a synthetic two-class mixture.",
+  "equations_complete": true,
+  "state_variables": 4,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 5,
+  "items": [
+    {
+      "item": "Match-tracking decrement delta in eq. (13); the paper prints only the constraint 0 < delta << S_J",
+      "class": "constant",
+      "page": "4",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Exponent of the Experiment 1 class density: printed as 2 sigma_ij with no square while the normalising term carries sigma_ij squared, so the page does not settle whether sigma is a standard deviation or a variance",
+      "class": "function-or-kernel",
+      "page": "8",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Prior of a newly created category (mean set to the input, covariance to Sigma_init); no page prints the prior of a new category",
+      "class": "initial-condition",
+      "page": "4",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Whether the Gaussian ARTMAP initial parameter gamma is a standard deviation or a variance (page 8 says initial standard deviation, page 9 says initial variance)",
+      "class": "initial-condition",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Williamson (1996), Gaussian ARTMAP; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Tie-breaking rule between categories with equal maximum a posteriori score (eq. 7)",
+      "class": "numerical-procedure",
+      "page": "3",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stopping rule for the fuzzy ARTMAP trained to completion; the paper names the comparator but the note records no definition of completion",
+      "class": "numerical-procedure",
+      "page": "8",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

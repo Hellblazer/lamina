@@ -1,0 +1,342 @@
+{
+  "tumbler": "1.12.361",
+  "title": "A neural model of 3D shape-from-texture: Multiple-scale filtering, boundary grouping, and surface filling-in",
+  "authors": [
+    "Grossberg, S.",
+    "Kuhlmann, L.",
+    "Mingolla, E."
+  ],
+  "year": 2007,
+  "venue": "Vision Research",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "laminar-vision"
+  ],
+  "tags": [
+    "lightshaft",
+    "shape-from-texture",
+    "multiple-scale-filtering",
+    "bipole-grouping",
+    "depth-competition",
+    "fido-filling-in",
+    "scale-to-depth-map",
+    "constant-compression",
+    "ellipsoid-depth",
+    "facade",
+    "3d-laminart",
+    "texture-conditions"
+  ],
+  "summary": "The paper presents LIGHTSHAFT, a neural model of how V1, V2 and V4 turn a monocular textured image into a multiple-depth surface lightness percept. Multiple-scale ON and OFF LGN channels feed simple and complex cells, then spatial and orientation competition, bipole grouping across six depths, depth competition and boundary-gated ON and OFF filling-in. A scale-to-depth map and a depth-to-scale map link scale to depth. The main test simulates 25 Todd and Akerstrom (1987) ellipsoid images across five texture conditions (HP, LP, CCE, CCS, RO). The depth ordering matches the judged data qualitatively, with flat percepts for CCS and RO. The paper also gives depth maps for an elliptical cylinder, a slanted plane and a golf-ball photo.",
+  "named_models": [
+    "LIGHTSHAFT",
+    "FACADE",
+    "3D LAMINART",
+    "FIDO"
+  ],
+  "mechanisms": [
+    {
+      "name": "LGN ON-center OFF-surround and OFF-center ON-surround shunting units with push-pull rectified outputs",
+      "what_it_does": "Six scales of ON and OFF channels; half-wave rectified difference of the two outputs. The centre width is fixed in the prose and Table 1, but Eq. A.7 lets it vary with scale; the paper does not reconcile the two.",
+      "page": "27-28"
+    },
+    {
+      "name": "Odd and even simple cells (DOOG and DOG)",
+      "what_it_does": "Sixteen orientations and six scales; contrast-polarity sensitive filters with ON and OFF subregions receiving the matching LGN channel.",
+      "page": "28-29"
+    },
+    {
+      "name": "Complex-cell pooling of opposite-polarity simple cells",
+      "what_it_does": "Pools odd and even simple cells at each position, orientation and scale, then applies a threshold (lambda = 0 in A.25; gamma = 0.01 in the text).",
+      "page": "29"
+    },
+    {
+      "name": "Spatial competition",
+      "what_it_does": "Multiple-scale shunting network on complex cells with radially symmetric centre-surround kernels; also receives top-down bipole feedback through W_ds.",
+      "page": "29-30"
+    },
+    {
+      "name": "Orientation competition",
+      "what_it_does": "Shunting centre-surround network across the 16 orientations, the same at all scales.",
+      "page": "30"
+    },
+    {
+      "name": "Bipole grouping with two cross-inhibiting interneurons",
+      "what_it_does": "One bipole population per depth (six depths) with left and right lobes; the orientation output reaches the bipoles through the scale-to-depth map; output is thresholded.",
+      "page": "30-32"
+    },
+    {
+      "name": "Scale-to-depth and depth-to-scale maps (triangular, diagonal, conservation of synaptic sites)",
+      "what_it_does": "Connect orientation competition to bipoles and bipoles back to spatial competition. The paper names W_ds and W_sd inconsistently.",
+      "page": "29-30, 35"
+    },
+    {
+      "name": "Depth competition",
+      "what_it_does": "Shunting competition across six depths at each position; the depth map is the activation-weighted mean depth.",
+      "page": "11, 33"
+    },
+    {
+      "name": "Boundary-gated ON and OFF filling-in (FIDO)",
+      "what_it_does": "Diffusion on a 4-neighbour grid with coefficient gated by the depth-competition output G; LGN input summed over scale and projected to each depth.",
+      "page": "33"
+    },
+    {
+      "name": "ON minus OFF surface representation",
+      "what_it_does": "The 3D surface is the ON filling-in result minus the OFF result at each depth.",
+      "page": "33"
+    }
+  ],
+  "equations": {
+    "numbered_count": 69,
+    "state_variables": [
+      "v (membrane potential, A.1)",
+      "a+ and a- (ON and OFF cell activities, A.3, A.5)",
+      "l (spatial competition, A.29)",
+      "e (orientation competition, A.34)",
+      "f (bipole, A.40)",
+      "g (depth competition, A.55)",
+      "h+ and h- (ON and OFF FIDO fields, A.59)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 56,
+    "not_printed": [
+      "FIDO diffusion time step",
+      "FIDO integration scheme",
+      "relaxation tolerance",
+      "boundary treatment at the image edge"
+    ],
+    "table_page": "34"
+  },
+  "integration": {
+    "method": "Equilibrium form of the shunting equations, relaxed over the feedback loop (20 relaxation steps at 41 by 41); the FIDO diffusion scheme is not stated",
+    "step": null,
+    "stated_on_page": "9, 25"
+  },
+  "simulations": [
+    {
+      "name": "Todd and Akerstrom ellipsoids, 25 images (five conditions, depths 1 to 5), triangular case",
+      "figure": "Fig. 1 (p. 3), Fig. 2b to 2d (p. 4)",
+      "shows": "Depth maps for HP, LP, CCE, CCS and RO; model standard deviation of depth against judged depth",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 5 HP walkthrough",
+      "figure": "Figs. 7 to 9 (pp. 13, 14, 16)",
+      "shows": "LGN ON and OFF, complex-cell, spatial, orientation, bipole and depth-competition responses; ON and OFF filling-in and the 3D surface",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 1 HP (weak grouping)",
+      "figure": "Fig. 10 (p. 17)",
+      "shows": "Bipole response is dim at far depths; depth competition shows diffuse blobs",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 5 LP",
+      "figure": "Fig. 11 (p. 17)",
+      "shows": "Complex-cell needle plots without rings; depth competition with rings at depths 2 to 5",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 5 CCE",
+      "figure": "Fig. 12 (p. 19)",
+      "shows": "Complex, bipole, depth competition and surface; ring groupings in bipole responses",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 5 CCS",
+      "figure": "Fig. 13 (p. 20)",
+      "shows": "Near-black bipole responses at most depths; flat surface at far depths",
+      "inputs_printed": true
+    },
+    {
+      "name": "Number 5 RO",
+      "figure": "Fig. 14 (p. 21)",
+      "shows": "Weak bipole responses; depth competition dominated by the nearest depth; mostly flat surface",
+      "inputs_printed": true
+    },
+    {
+      "name": "Elliptical cylinder, slanted plane (55 degrees at centre) and golf-ball photo, three map cases",
+      "figure": "Fig. 15 (p. 22)",
+      "shows": "Depth maps; the golf-ball map favours near depths",
+      "inputs_printed": true
+    },
+    {
+      "name": "Complex-cell activation across scale, number 5 HP",
+      "figure": "Fig. 17 (p. 33)",
+      "shows": "Maximum curve peaks at scales 4 and 5; average stays near 0 to 0.06; used to justify the omega_d weights",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Judged depth for prolate ellipsoids rises with depicted depth in the HP and LP conditions, with CCE lying above HP at depth 1 and below it at depth 5, and CCS and RO staying near flat",
+      "source_cited": "Todd and Akerstrom (1987)"
+    },
+    {
+      "finding": "Constant-compression stimuli with elongated elements (CCE) give depth, while constant-compression square elements (CCS) and random-orientation elements (RO) give flat percepts",
+      "source_cited": "Todd and Akerstrom (1987)"
+    },
+    {
+      "finding": "Constant-compression foreshortening account, which the Todd and Akerstrom results contradict",
+      "source_cited": "Cutting and Millard (1984)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "FIDO diffusion time step is not stated",
+      "FIDO integration scheme and solver are not stated",
+      "Relaxation tolerance is not printed; the stopping rule is given in words only (repeated until equilibrium is reached)",
+      "Boundary treatment at the image edge is not stated",
+      "Exact sub-sampling and resizing indexing beyond nearest-neighbour is not stated",
+      "W_ds and W_sd are named inconsistently across Table 1, Appendix C and Eqs. A.28 and A.39",
+      "Eq. A.7 lets the centre width vary with scale while Table 1 prints one value; the paper does not reconcile them"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "FIDO diffusion step size and solver",
+      "Relaxation tolerance and initialization of the feedback loop",
+      "Confirmation of which map matrix is scale-to-depth and which is depth-to-scale"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1987a, 1987b, 1994, 1997; Grossberg and Mingolla 1987; Kelly and Grossberg 2000 (FACADE)",
+      "relation": "extends"
+    },
+    {
+      "work": "Cao and Grossberg 2005; Grossberg and Howe 2003; Grossberg and Swaminathan 2004; Grossberg and Yazdanbakhsh 2005 (3D LAMINART)",
+      "relation": "extends"
+    },
+    {
+      "work": "Gove et al. 1995 (bipole and orientation-competition formulations)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Raizada and Grossberg 2001 (bipole formulation)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg and Mingolla 1985b, 1987 (orientation-competition equations, A.5)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg et al. 1995 (LGN and spatial-competition formulation)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg and McLoughlin 1997 (complex-cell pooling)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg and Todorovic 1988 (filling-in diffusion)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg 1994 (size-disparity and size-depth correlations)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Hong 2006; Hong and Grossberg 2004 (long-range interactions as alternatives to diffusion)",
+      "relation": "compares"
+    },
+    {
+      "work": "Sakai and Finkel 1995",
+      "relation": "compares"
+    },
+    {
+      "work": "Cutting and Millard 1984",
+      "relation": "compares"
+    },
+    {
+      "work": "Stevens 1981",
+      "relation": "compares"
+    },
+    {
+      "work": "Todd and Akerstrom 1987 (judged depth data)",
+      "relation": "uses"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Gove et al. (1995)",
+    "Raizada and Grossberg (2001)",
+    "Grossberg and Mingolla (1985b, 1987)",
+    "Grossberg et al. (1995)",
+    "Grossberg and McLoughlin (1997)",
+    "Grossberg and Todorovic (1988)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Multiple-scale boundary webs whose bipole cells group within depth, together with depth competition and boundary-gated filling-in, explain the Todd and Akerstrom data for all five conditions",
+      "page": null
+    },
+    {
+      "claim": "CCE gives depth despite constant compression because its elongated elements are aligned and vary in size; CCS and RO give flat percepts because their elements do not group",
+      "page": "PDF 22"
+    },
+    {
+      "claim": "The model gives a more complete account than Sakai and Finkel (1995), who simulated only the LP case and variations on CCS, RO and constant-area cases",
+      "page": null
+    },
+    {
+      "claim": "The depth code combines spatial and rate coding in interacting boundary and surface representations",
+      "page": null
+    },
+    {
+      "claim": "Size-depth and size-disparity correlations are the basis of the scale-to-depth map",
+      "page": null
+    },
+    {
+      "claim": "Boundary signals are amodal along the V1 interblob to V2 pale stripe to V4 stream; surface brightness runs along the V1 blob to V2 thin stripe to V4 stream",
+      "page": "PDF 23"
+    }
+  ],
+  "limits_stated": [
+    "No binocular input",
+    "No explicit texture segmentation; depth maps are computed only inside the occluding contour",
+    "Sub-sampling to 41 by 41 without a pyramid",
+    "Standard deviation is the depth metric, chosen for robustness to local noise",
+    "Results are sensitive to illumination, thresholding, competition, spatial filter structure and the discrete depth representation",
+    "Spatial filters are isotropic; bipole filters are anisotropic",
+    "Built for fronto-parallel views; assumes the line of sight is perpendicular to the image plane",
+    "Not yet integrated into a full FACADE theory with 3D figure-ground separation",
+    "Kernel statistics are asserted heuristically and assumed to be derived through learning and development",
+    "No explicit assumption of homogeneity or isotropy of textured surfaces",
+    "Anisotropic textures and other viewing conditions are left for further work; the slanted plane is not classified as such a test"
+  ],
+  "open_points": [
+    "FIDO diffusion time step, integration scheme, relaxation tolerance and image-edge boundary treatment are not stated",
+    "Stopping rule is stated in words only (page 9)",
+    "W_ds and W_sd map names conflict across Table 1, Appendix C, A.28 and A.39",
+    "Eq. A.7 centre width varies with scale; Table 1 prints one value (phi_s = 1)",
+    "A.25 has no threshold term while the text sets lambda = 0 for it",
+    "Eq. A.2 sign: read literally, E_inhib = C gives (v - C) where the page prints (v + C)",
+    "Table 1 values in the text layer conflict with the page image; the note records the page-image values",
+    "Reference list has duplicated and garbled entries; one Grossberg and Williamson (2001) initial is unsettled",
+    "Figure content is taken from captions and page views, not from the indexed text"
+  ],
+  "lamina": [
+    "kernel: shunting ODEs (A.3, A.5, A.29, A.34, A.40, A.55) and push-pull rectified outputs (A.9, A.10) bear on the shunting rate and signal functions",
+    "pathway: bipole cross-inhibition, scale-to-depth and depth-to-scale maps (A.28, A.39, Appendices C to E) and the boundary-gated diffusion coefficient (A.60) bear on pathway terms",
+    "layer: the paper's stages are described as V1, V2 and V4 with no layer 6, 4 or 2/3 roles stated; no direct bearing",
+    "laminart: the model extends 3D LAMINART ideas and uses LAMINART-style bipole grouping; bears on the laminart circuit",
+    "lightness: the surface is ON filling-in minus OFF filling-in (A.62), a surface lightness percept; bears on the lightness front end only at the output stage",
+    "fillingin: boundary-gated ON and OFF FIDO diffusion (A.58 to A.61) bears directly on the fillingin circuit",
+    "none: cartword, listparse, kg14, match and learning, since the paper has no bearing on these (learning laws are only mentioned as an assumption)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Architecture, stage 1 (centre width in A.7 versus Table 1)",
+      "Architecture, stage 4 and Connections (W_ds and W_sd names)",
+      "Parameters (Table 1 page layer versus extracted table)",
+      "Numerical method (relaxation iterations, stopping rule, FIDO step)",
+      "Port assessment, gaps 3 and 4",
+      "Uncertain 2, 8, 9 and 10",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The paper prints its own LIGHTSHAFT equations (A.1 to A.62, C.1, D.1 to D.4, E.1, Eq. (1)), but every reported simulation runs the cooperative feedback loop, and its initial state and update ordering are not printed (loop stopping rule given only in words, p. 9; '20 relaxation steps' at 41 by 41, p. 25), so a constant needed for every simulation must be chosen from outside."
+}

@@ -1,0 +1,117 @@
+{
+  "tumbler": "1.12.479",
+  "title": "Model Cortical Association Fields Account for the Time Course and Dependence on Target Complexity of Human Contour Perception",
+  "authors": ["V. Gintautas", "M. I. Ham", "B. Kunsberg", "S. Barr", "S. P. Brumby", "C. Rasmussen", "J. S. George", "I. Nemenman", "L. M. A. Bettencourt", "G. T. Kenyon"],
+  "year": 2011,
+  "venue": null,
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": ["cortical-association-fields", "contour-perception", "odd-kernel", "bowtie-kernel", "speed-of-sight", "radial-frequency", "2afc", "iterated-lateral-gating", "co-occurrence-statistics", "piecewise-linear-threshold", "sigmoid-fit", "v1-lateral-connections"],
+  "summary": "The paper models contour detection in V1 as a lateral-interaction network on oriented filters, with lateral kernels (ODD kernels) learned from co-occurrence statistics of target and distractor images. Lateral support multiplicatively gates the filter outputs over up to four iterations. The model is compared with the authors' own speed-of-sight 2AFC experiment, with stimulus onset asynchrony from 20 to 200 ms and target complexity K = 2 to 8. For K up to 4 the model ROC curves match human curves in shape, and the fitted rates give about 37.5 ms per lateral iteration. The model falls behind humans for K of 6 and 8. A simpler Bowtie kernel gives lower performance.",
+  "named_models": ["ODD kernel model (this paper's lateral network)", "Bowtie kernel model"],
+  "mechanisms": [
+    {"name": "Oriented filter bank", "what_it_does": "Eight orientations over 0 to pi, each a 7 x 7 elliptical Gaussian excitatory subunit flanked by two inhibitory subunits offset by plus and minus 1.4 pixels (Eqs. 3 and 4).", "page": 16},
+    {"name": "Piecewise-linear threshold and saturation", "what_it_does": "Transfer g is zero below 0.5, linear between 0.5 and 1.0, and saturates at 1.0 (Eq. 7).", "page": 16},
+    {"name": "Co-occurrence-based ODD kernel", "what_it_does": "Difference between summed co-occurrence counts over 40,000 target images and 40,000 distractor images, scaled to a total strength of 325 (Eqs. 8 and 9).", "page": 17},
+    {"name": "Multiplicative lateral gating", "what_it_does": "Each filter output is multiplied by lateral support from convolving the previous output with the ODD kernel, cutoff radius 32 pixels, iterated k times (Eq. 10). The paper calls this a gate, not an additive drive.", "page": 17},
+    {"name": "Total-activation readout", "what_it_does": "The image with the larger summed filter activity after k iterations is labelled the target.", "page": 17},
+    {"name": "Bowtie kernel", "what_it_does": "Alternative fixed lateral kernel with fan-out opening angle pi/6 and orientation difference up to plus or minus pi/6, compared at lower performance.", "page": 10}
+  ],
+  "equations": {
+    "numbered_count": 10,
+    "state_variables": ["s (filter input)", "z (filter response)", "z0 (initial response)", "W (retina-to-filter weight)", "G (ODD kernel)", "k (iteration index)", "F_inf", "t", "lambda"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 35,
+    "not_printed": ["amplitude A of Eq. 3", "A0 (polar radius offset of Eq. 2)", "W+ and W- (ODD normalizations)", "lambda_H values for K = 4 and 6", "gap-interval symbol G in the amoeba generator", "pixel-to-degree scale in the Methods"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Discrete linear convolution applied k times with rounding to the nearest integer grid; the iteration count stands in for time",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Human 2AFC speed-of-sight SOA experiment", "figure": "Figures 5, 6, 7 (left)", "shows": "Human AUC against SOA (20 to 200 ms, 100 ms mask) for K = 2 to 8, fitted with Eq. 1 to give time constants of 29.8 to 90.6 ms", "inputs_printed": true},
+    {"name": "Model iteration experiment", "figure": "Figures 4, 6 (bottom), 7 (right)", "shows": "Model AUC against iteration k = 0 to 4 on 1,000 target and 1,000 distractor test images, with total-activity histograms; fitted rate 1.26 per iteration", "inputs_printed": true},
+    {"name": "Kernel strength sweep", "figure": "Figure 8", "shows": "AUC against k for ODD strengths 300, 325, 400 and Bowtie strengths 75, 125, 175 at K = 4", "inputs_printed": true},
+    {"name": "Qualitative lateral filtering", "figure": "Figure 3", "shows": "Filter activity of an amoeba image (K = 4) and a DoG-filtered natural image at k = 0 to 4; images only, no numbers", "inputs_printed": true},
+    {"name": "Kernel construction", "figure": "Figure 2", "shows": "Co-occurrence sums and ODD kernel from 40,000 target and 40,000 distractor images", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Human speed-of-sight accuracy rises with SOA, with a time constant that grows from 29.8 to 90.6 ms as K increases from 2 to 8", "source_cited": "the paper's own human experiment (Methods, p. 15)"},
+    {"finding": "Human and model ROC curves match in shape for low to moderate complexity (K up to 4)", "source_cited": "the paper's own human experiment (pp. 7, 13)"},
+    {"finding": "Human performance at 20 ms SOA is indistinguishable from chance for the simplest targets (K = 2)", "source_cited": "the paper's own human experiment (pp. 7, 12)"},
+    {"finding": "Lateral processing time of about 37.5 ms per iteration is consistent with lateral conduction delays", "source_cited": "Bringuier et al. (1999), cited as consistent with the estimate (p. 9)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Amplitude A (Eq. 3) and normalizations W+ and W- (Eq. 9) are not printed on any page; the paper gives only totals of 20.0, -40.0 and 325",
+      "Eq. 3 prints positive exponents with no minus sign, so the filter bank is not reproducible as printed; the flank-rotation convention is not stated",
+      "Eq. 2 has no polar-angle term on its right side, so the amoeba generator cannot be reproduced literally",
+      "The gap-interval definition uses an undefined symbol G (p. 14)",
+      "The origin element's role in the sum of Eq. 8 is not shown",
+      "The fitting procedure for lambda in Eq. 1 is not stated",
+      "Eq. 10 orientation indexing is ambiguous"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numeric values of A, W+ and W-, or the MATLAB and Octave source the paper cites at a SourceForge address (pp. 15, 17), which the note did not inspect",
+      "lambda_H values for K = 4 and 6, to be read from Figure 7",
+      "A chosen value for the time-scale check, since pp. 9 and 13 give 37.5 and 37.6 ms"
+    ]
+  },
+  "builds_on": [
+    {"work": "Geisler and Perry (2009)", "relation": "uses"},
+    {"work": "Wilkinson, Wilson and Habak (1998)", "relation": "uses"},
+    {"work": "Ben-Shahar and Zucker (2004)", "relation": "compares"},
+    {"work": "Bringuier et al. (1999)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Cortical association fields in early visual areas can account for important temporal and task-dependent aspects of contour-perception psychometric curves", "page": null},
+    {"claim": "For low to moderate complexity (K up to 4) model ROC curves match human ROC curves", "page": 13},
+    {"claim": "The comparison suggests that each lateral iteration takes at least 37.5 ms", "page": 9},
+    {"claim": "Kernel strength is robust over 300 to 400", "page": 9},
+    {"claim": "The paper is the first network-level model to account for both spatial and temporal aspects of contour perception in the same task", "page": null}
+  ],
+  "limits_stated": [
+    "The model does not represent retinocortical dynamics, so the 0-iteration point is equated to the 20 ms human point by assumption (p. 8)",
+    "The model lags human performance for K of 6 and 8 (pp. 8, 12); extrastriate contributions, separate channels for high radial frequencies, and one kernel for all K are offered as possible causes",
+    "The classifier, total activation, is called crude by the authors (p. 13)",
+    "The multiplicative form is chosen for simplicity; an additive term did not fundamentally affect the conclusions, and illusory contours are not modelled (p. 13)",
+    "The kernels are learned from labelled training images; the paper calls the scheme semi-supervised (p. 11) and supervised (p. 12), and does not model how such kernels develop (p. 13)",
+    "Only a subset of horizontal connections is included (p. 11)",
+    "Clutter fades in the model but persists perceptually (p. 13)",
+    "The 20 ms chance point depends on the optimized mask (p. 12); target and clutter segment density was not precisely equilibrated (p. 12)",
+    "Stimuli omit texture, colour, motion and stereopsis cues (p. 13)",
+    "Performance appears to saturate after about k = 4 iterations; a different implementation might keep improving (p. 13)"
+  ],
+  "open_points": [
+    "The direction of lambda_H: the text says it increased from 0.034 to 0.011, but those values decrease while the times 29.8 and 90.6 ms increase",
+    "The per-iteration lateral time is 37.5 ms in the Results (p. 9) and 37.6 ms in the Discussion (p. 13); the printed ratio 1.26 / 0.034 gives 37.06",
+    "Number of human subjects: 5 in Methods (p. 15), four in the Figure 6 caption (p. 9); which subjects enter each average is not settled",
+    "Values of A, W+ and W- are not printed on any page",
+    "The rotation convention for the offset subunits (whether f turns with theta) is not stated",
+    "Total luminance (Results) and total activation (Model section) are presumed the same quantity; the text does not say so",
+    "Lambda_H values for K = 4 and 6 are not printed",
+    "The fitting method for Eq. 1 is not stated",
+    "The role of the origin element in Eq. 8, and whether the Bowtie run uses the same kernel, are not stated",
+    "Whether the 0-iteration point equals 20 ms SOA for all K needs the figure to confirm",
+    "The pixel-to-degree scale: 0.025 degrees per pixel (p. 4) implies about 0.027 from the 7 degree image (p. 15)",
+    "Venue and year: the catalog year matches the arXiv stamp arXiv:1102.0566v2 (20 Jul 2011); the page header reads February 28, 2022, which looks like a compile date; no venue is stated on any page"
+  ],
+  "lamina": [
+    "kernel: the threshold-and-saturation transfer g (Eq. 7) is a piecewise-linear signal function; the paper has no shunting rate",
+    "pathway: the multiplicative lateral gate (Eq. 10) with a learned kernel is a candidate for a lateral term; the kernel is learned from image statistics and has no closed form",
+    "layer: none stated; the paper has one filter stage and a lateral gate, with no layers 6, 4 or 2/3",
+    "learning: kernels come from supervised co-occurrence counts, not instar or outstar laws; development is not modelled",
+    "none for cartword, listparse, kg14, laminart, lightness, fillingin and match"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment (gaps)", "Index quality", "Equations (Eq. 2 and Eq. 3 as printed)"]
+  },
+  "verdict_note": "Kind stays model: the paper states its own ODD-kernel model in Eqs. 1 to 10 (pp. 8, 16 to 17) and runs its own 2AFC simulations. Verdict stays partly: the amplitude A, the normalizations W+ and W- and the offset A0 are printed on no page (pp. 16 to 17), so the filter bank and kernel behind every reported simulation take values from outside the paper."
+}

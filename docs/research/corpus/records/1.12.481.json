@@ -1,0 +1,132 @@
+{
+  "tumbler": "1.12.481",
+  "verdict_note": "The paper proposes mechanisms (layer 6 to 4 folded feedback as the shared grouping and attention circuit) and prints no displayed or numbered equations on pp. 1 to 11, so kind is theory-no-equations and the not-a-model verdict holds under the rubric's if-and-only-if rule.",
+  "title": "Linking the laminar circuits of visual cortex to visual perception: Development, grouping, and attention",
+  "authors": ["Stephen Grossberg"],
+  "year": 2001,
+  "venue": "Neuroscience and Biobehavioral Reviews 25 (2001) 513-526",
+  "kind": "theory-no-equations",
+  "family": ["laminar-vision", "boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "laminart",
+    "folded-feedback",
+    "layer-6-4-on-center",
+    "bipole-grouping",
+    "art-matching-rule",
+    "attention-preattention-interface",
+    "illusory-contours",
+    "corticogeniculate-feedback",
+    "collinear-facilitation",
+    "texture-surround-suppression"
+  ],
+  "summary": "A review of the LAMINART model of laminar circuits in V1 and V2. It proposes that layer 6 to layer 4 folded feedback is one circuit carrying perceptual grouping, attention, development and learning. Grouping can form at positions with no bottom-up input, and the ART Matching Rule, realized by this circuit, lets grouping act as its own attentional prime so development can stabilize before attentional feedback matures. No new data are presented. Four earlier simulations are reproduced with their source data: attention protecting a target from distractors, contrast-dependent collinear facilitation and suppression, attention spreading along a traced curve, and orientation contrast surround suppression. The paper lists predictions and limits, and it gives no equations or parameter values.",
+  "named_models": ["LAMINART", "ART"],
+  "mechanisms": [
+    {"name": "folded feedback", "what_it_does": "Active layer 2/3 cells send excitatory feedback to layer 6, say via layer 5; layer 6 activates the layer 6 to 4 on-center off-surround, which reactivates layer 2/3. The loop selects winning groupings and binds layers 2/3, 4 and 6 into functional columns.", "page": 6},
+    {"name": "layer 6 to 4 on-center off-surround", "what_it_does": "Narrow excitatory on-center and broader inhibitory off-surround through interneurons. It preserves and normalizes the analog sensitivity of layer 4 and acts on layer 4 as a modulatory, subthreshold signal.", "page": null},
+    {"name": "bipole grouping property", "what_it_does": "Monosynaptic long-range excitation between pyramidal cells on apical dendrites, with disynaptic inhibition through smooth stellate cells. Collinear, opposite-sided inducers summate to net excitation; a single inducer cancels itself.", "page": null},
+    {"name": "ART Matching Rule", "what_it_does": "Four cases of bottom-up activation, top-down modulation, match and mismatch. The review says grouping satisfies the rule at every grouping position because grouping is its own top-down expectation.", "page": null},
+    {"name": "corticogeniculate feedback", "what_it_does": "Top-down feedback from layer 6 to LGN with the same on-center off-surround form. It pools over all cortical orientations and is delivered equally to ON and OFF cells.", "page": 6},
+    {"name": "V2 to V1 attentional feedback", "what_it_does": "V2 layer 6 reaches V1 layer 6 directly, and through layer 1 apical dendrites that activate layer 5, which activates layer 6. V2 layer 6 can also modulate V1 layer 2/3.", "page": 6}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["all model parameter values", "numerical method", "step size"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Attention protects target from distractor competition", "figure": "Figure 5", "shows": "Target alone elicits strong activity; a nearby distractor reduces it; spatial attention to the target restores activity to the target-alone level. Reproduced after Reynolds, Chelazzi and Desimone 1999; the cortical area is not named on pp. 1 to 11.", "inputs_printed": false},
+    {"name": "Contrast-dependent collinear facilitation and suppression", "figure": "Figure 6", "shows": "Flankers facilitate weak targets and suppress strong ones; flankers alone leave response at baseline. Reproduced after Polat et al. 1998 (cat V1).", "inputs_printed": true},
+    {"name": "Attention spreading along a traced curve", "figure": "Figure 7", "shows": "Enhancement starts about 200 ms after the initial burst and later for distal segments. Panel c is a model simulation reproduced from Grossberg and Raizada [48]. Reproduced after Roelfsema et al. 1998.", "inputs_printed": true},
+    {"name": "Orientation contrast and texture surround suppression", "figure": "Figure 8", "shows": "Both texture surrounds suppress the response relative to an isolated-bar control; the orthogonal surround suppresses less. Panel e is reproduced from Raizada and Grossberg [79]. Reproduced after Knierim and Van Essen 1992.", "inputs_printed": false},
+    {"name": "Layer 6 to 4 developmental simulation (Grossberg and Williamson [51])", "figure": null, "shows": "An approximate excitation-inhibition balance is needed for stable development of interlaminar layer 6-to-4 connections. Cited only; no figure in this text.", "inputs_printed": null},
+    {"name": "Section 9 developmental and perceptual simulations (ref [44] and earlier model)", "figure": null, "shows": "Ref [44]: certain input patterns make illusory contours in V1 and V2; more widely separated inducers make them in V2 but not V1. Earlier model also simulated cat and ferret development, tree shrew projection and macaque point-spread, and illusory-contour strength and density. Cited only; no figures.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Attention protects a target from distractor competition", "source_cited": "Reynolds, Chelazzi and Desimone 1999"},
+    {"finding": "Flankers facilitate weak targets and suppress strong ones (collinear facilitation and suppression)", "source_cited": "Polat et al. 1998"},
+    {"finding": "Attention spreads along a traced curve in V1, starting about 200 ms after the initial burst", "source_cited": "Roelfsema et al. 1998"},
+    {"finding": "Orientation contrast and texture surround suppression", "source_cited": "Knierim and Van Essen 1992"},
+    {"finding": "Cat striate projection range and ferret orientation bias as functions of age; illusory-contour strength vs support ratio and density", "source_cited": "refs [28], [85], [87], [61] as cited in Section 9"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper gives no numbered or displayed equations.",
+      "No model parameter value is printed on any page, and no numerical method or step size is stated.",
+      "Connectivity is given in words and in Figures 2 to 4 only, with no kernel forms."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Equations and parameter values for the LAMINART circuit, which the text does not print.",
+      "The source of the Figure 5 to 8 simulations: Grossberg and Raizada 2000 and Raizada and Grossberg 2001 (bibliography names).",
+      "The developmental study: Grossberg and Williamson 2001. The text does not say whether it holds the model parameters."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1999", "relation": "uses"},
+    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1991", "relation": "uses"},
+    {"work": "Neumann and Sepp 1999", "relation": "compares"},
+    {"work": "Finkel and Edelman 1989", "relation": "compares"},
+    {"work": "Williams and Jacobs 1997", "relation": "compares"},
+    {"work": "Heitger et al. 1998", "relation": "compares"},
+    {"work": "Li 1998", "relation": "compares"},
+    {"work": "Yen and Finkel 1998", "relation": "compares"},
+    {"work": "Rao and Ballard 1999", "relation": "compares"},
+    {"work": "Harth et al. 1987", "relation": "compares"},
+    {"work": "Mumford 1992", "relation": "compares"},
+    {"work": "Olshausen et al. 1993", "relation": "compares"},
+    {"work": "Tsotsos et al. 1995", "relation": "compares"},
+    {"work": "Usher and Niebur 1996", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Raizada 2000", "Grossberg and Williamson 2001", "Raizada and Grossberg 2001"],
+  "key_claims": [
+    {"claim": "Top-down attention is modulatory because excitatory and inhibitory signals within the layer 6 to 4 on-center are approximately balanced, so attention alone cannot make a cell fire.", "page": null},
+    {"claim": "Grouping and attention share the folded feedback path, so grouping can prime itself during development, and the ART Matching Rule is satisfied at every grouping position.", "page": null},
+    {"claim": "Model simulations show that an approximate balance of excitation and inhibition is needed to stabilize the growth of developing horizontal connections.", "page": null},
+    {"claim": "Illusory contours do work that facilitation cannot: they close incomplete boundaries, guide surface reconstruction, complete boundaries over blind-spot and vein gaps, and help recognize partly occluded objects.", "page": null},
+    {"claim": "Widely spaced collinear inducers should produce illusory-contour activity in V2 layer 2/3 but not V1 layer 2/3, with feedback that activates V1 layer 6 but not layer 4.", "page": 10}
+  ],
+  "limits_stated": [
+    "Only the interblob boundary stream is discussed; surface brightness and color (blob stream) are not treated.",
+    "Boundary groupings within the interblob stream are predicted, without surface featural information, to be invisible or amodal.",
+    "Figure-ground relations between multiple objects and depth are not yet modeled (Section 9).",
+    "Transient and moving stimuli that attract attention (the dorsal where stream) are not modeled.",
+    "Context-dependent persistence can interfere with synchrony.",
+    "Synchronous activation of an object by attention is not necessary in all cases (Fig. 7)."
+  ],
+  "open_points": [
+    "The journal name, volume and pages come from page images, not the extracted text.",
+    "The author names and years for refs 89 and 90 are in the bibliography, which was not viewed as images.",
+    "The year of Luck et al. [64] is recorded as 1997 in the note, but the text reads 199? and the year is not legible in the extracted text.",
+    "Figure 6 values (contrast 6 to 40%, noise 0.17 +/- 0.11, flanks alone 0.01 +/- 0.02) were not re-checked against page images after Audit A.",
+    "Whether the developmental model parameters are set in the earlier papers is not stated.",
+    "Whether high-order priming through layer 6 weakens with the number of regions crossed is an open experimental question.",
+    "Section 9 developmental simulations are cited only and are not shown on pp. 1 to 11."
+  ],
+  "lamina": {
+    "layer": "Folded feedback runs from layer 2/3 through layer 5 to layer 6, and layer 6 drives the layer 6 to 4 on-center off-surround that reactivates layer 2/3 (pp. 6, 7).",
+    "pathway": "The layer 6 to 4 on-center off-surround is modulatory and subthreshold, and its excitation and inhibition are said to balance; corticogeniculate feedback has the same on-center off-surround form.",
+    "laminart": "The paper is a review of the LAMINART model of V1 and V2 layers 6, 4 and 2/3, with its connectivity and design principles, but gives no equations or parameters.",
+    "match": "The ART Matching Rule, with its four cases of bottom-up activation, top-down modulation, match and mismatch, is realized by the folded feedback circuit and is satisfied at every grouping position."
+  },
+  "note_quality": {
+    "verification_verdict": "No single verdict word is recorded. Audit A (12 values checked, 1 corrected, figure details added), Audit B (11 corrections, 8 additions, 2 doubts left unchanged) and a Codex reconciliation (5 disagreements, all note-wrong, 6 material corrections) are recorded in the note.",
+    "sections_flagged_uncertain": [
+      "Uncertain (journal name source, refs 89 and 90, Figure 5 to 8 numbers, Section 9 simulations)",
+      "Doubts: Luck et al. year",
+      "Doubts: Parameters and Figure 6 values"
+    ]
+  }
+}

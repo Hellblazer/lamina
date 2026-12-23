@@ -1,0 +1,238 @@
+{
+ "tumbler": "1.12.251",
+ "verdict_note": "The equations are printed (1 to 12, PDF pages 2 to 3), but the mapfield vigilance rho^ab that equation (5) needs is printed on no page (PDF pages 2 to 4), and the two-stack run also needs the unprinted temporary vigilance increase and separate beta^ab and beta^ba, so the port takes constants from outside the paper.",
+ "title": "Bidirectional ARTMAP: An Artificial Mirror Neuron System",
+ "authors": [
+  "Martin V. Butz",
+  "Sylvian Ray"
+ ],
+ "year": null,
+ "venue": null,
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "motor-control"
+ ],
+ "tags": [
+  "bidirectional-artmap",
+  "mapfield",
+  "fuzzy-art",
+  "fuzzy-artmap",
+  "mirror-neurons",
+  "blocks-world",
+  "complement-coding",
+  "self-supervised",
+  "action-effect",
+  "match-tracking"
+ ],
+ "summary": "The paper proposes bidirectional ARTMAP (BiARTMAP), built from fuzzy ART and fuzzy ARTMAP, as a first model of a mirror-neuron system. A second mapfield lets a category in either ART module predict the category in the other, and learning is self-supervised: the agent executes random actions and the sensory change and action code are presented to the two modules. In a two-stack, three-block blocks world, the weight and mapfield matrices predict action and effect categories correctly in both directions. In a ten-stack, ten-block run averaged over 100 experiments, the system learns the relations very fast, but perfect performance is not reached. The paper gives no comparison with other models and no human or animal data. It also sketches a situational ART module and a coupling to vector associative maps as extensions, neither simulated.",
+ "named_models": [
+  "BiARTMAP",
+  "fuzzy ART",
+  "fuzzy ARTMAP",
+  "ART",
+  "ARTMAP",
+  "adaptive resonance associative map"
+ ],
+ "mechanisms": [
+  {
+   "name": "Fuzzy ART choice and match",
+   "what_it_does": "Computes category activity T_j(I) by fuzzy AND, selects the maximum activity node, and tests vigilance |I AND w_J| / |I| >= rho; a rejected category's activity is reset to 0.",
+   "page": 2
+  },
+  {
+   "name": "Fuzzy ART weight update",
+   "what_it_does": "Updates the active category weight as w_J(new) = beta times (I AND w_J(old)) plus the remainder, with fast learning beta = 1 for uncommitted nodes.",
+   "page": 2
+  },
+  {
+   "name": "Mapfield vector and resonance",
+   "what_it_does": "Forms the mapfield vector x^ab from the active nodes of both modules and tests |x^ab| / |y^b| >= rho^ab; a mapfield mismatch starts match tracking in the other module.",
+   "page": 2
+  },
+  {
+   "name": "Bidirectional mapfield updates",
+   "what_it_does": "Updates w^ab with fuzzy AND (ART^a to ART^b direction) and w^ba with fuzzy OR when the ART^b input arrives first; the update directions are reversed when the ART^a input arrives first.",
+   "page": 3
+  },
+  {
+   "name": "Bidirectional prediction",
+   "what_it_does": "Predicts the active category in one module as argmax over mapfield weights, and predicts the input layer of the other module as a fuzzy AND over mapfield weights combined with category weights.",
+   "page": 3
+  },
+  {
+   "name": "Complement coding of sensory change",
+   "what_it_does": "Complement-codes the change between successive states to M^a = 2(sb+1) inputs for ART^a; the no-change input is the all-0.5 vector.",
+   "page": 4
+  }
+ ],
+ "equations": {
+  "numbered_count": 12,
+  "state_variables": [
+   "T_j(I)",
+   "J",
+   "K",
+   "w_j",
+   "w^ab",
+   "w^ba",
+   "x^ab",
+   "y^b",
+   "F1^b'",
+   "rho",
+   "rho^ab",
+   "beta",
+   "beta^ab",
+   "beta^ba",
+   "alpha"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 4,
+  "not_printed": [
+   "rho^ab",
+   "rho^ba",
+   "size of the temporary vigilance increase in ART^a after a mapfield mismatch",
+   "beta^ab",
+   "beta^ba",
+   "ten-stack alpha, beta and vigilances",
+   "seed and stopping rule for runs"
+  ],
+  "table_page": 4
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Two-stack, three-block blocks world",
+   "figure": "Figure 3 and Table I (PDF page 4)",
+   "shows": "Weight and mapfield matrices predict action and effect categories correctly in both directions; the predicted outcome set for action g1 matches the maximal fuzzy subset.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Ten-stack, ten-block blocks world, averaged over 100 experiments",
+   "figure": "Figure 4 (PDF page 5)",
+   "shows": "Category prediction reaches about 0.9 by about 200 explore steps and about 1.0 by about 800 in panel (a); panel (b) reaches about 0.9 by about 200 steps. Values are read from the figure and approximate. The paper says the relations are learned very fast, with no step count, and perfect performance is not reached because of rare events.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Mirror neurons: the same neurons are active when an action is executed and when a similar action is observed (the mirror property, which the model is proposed to reproduce)",
+   "source_cited": "Rizzolatti et al. (1996); Gallese and Goldman (1998); Arbib (2002); Gallese (2001)"
+  },
+  {
+   "finding": "Latent learning and anticipatory behavioral control, linked to the model in Section IV as related theories and not tested",
+   "source_cited": "Tolman (1932); Hoffmann (1993); Butz and Hoffmann (in press)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The mapfield vigilances rho^ab and rho^ba are not printed on any page, and equation (5) needs rho^ab.",
+   "The size of the temporary vigilance increase in ART^a after a mapfield mismatch is not printed.",
+   "beta^ab and beta^ba are not given separate values.",
+   "The ten-stack run has no stated alpha, beta or vigilances beyond s and b.",
+   "The reverse mapfield has no stated initialization.",
+   "The seed and the stopping rule for a run are not printed."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for rho^ab, rho^ba, the vigilance increase, beta^ab and beta^ba, which the paper does not print",
+   "Parameters for the ten-stack run, which a port would have to guess",
+   "A seed and stopping rule for the random action selection",
+   "The worked two-stack example in Table I, which a port can check against"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter, Grossberg and Rosen (1991)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds (1991)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1976)",
+   "relation": "uses"
+  },
+  {
+   "work": "Butz (2002)",
+   "relation": "uses"
+  },
+  {
+   "work": "Tan (1995)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "BiARTMAP associates executed actions with their sensory consequences, so that the same neurons are active when an action is executed and when a similar sensory change is perceived (the mirror property).",
+   "page": null
+  },
+  {
+   "claim": "The system is self-supervised and learns the action-effect relations very fast, though no step count is given.",
+   "page": 4
+  },
+  {
+   "claim": "In the two-stack, three-block run the system gives complete and accurate mirroring for the small case.",
+   "page": 4
+  },
+  {
+   "claim": "The system learns an accurate representation of the environment efficiently.",
+   "page": null
+  },
+  {
+   "claim": "Adding a situational ART module (ART^c) would distinguish action-effect relations that depend on context; the paper suggests this and does not simulate it.",
+   "page": 6
+  }
+ ],
+ "limits_stated": [
+  "The model does not consider environmental context.",
+  "It cannot distinguish sources of change or intentions.",
+  "It cannot yet tell its own actions from another agent's actions.",
+  "Perceptual change may differ between executing and observing an action, and the other agent's perspective is not yet understood.",
+  "The category count in ART^a grows large.",
+  "Perfect prediction is not reached, because of rare events such as many blocks on one stack.",
+  "Input types beyond the blocks world are not shown; any classification or associative pattern should be learnable, but that is not demonstrated."
+ ],
+ "open_points": [
+  "The year and venue are not printed on any page; the catalog's 2004 is unverified.",
+  "The mapfield vigilances, the vigilance increase, beta^ab and beta^ba are not printed.",
+  "The ten-stack run's alpha, beta and vigilances are not printed.",
+  "Equation (11) uses index M^b where equation (10) uses N^b, as printed; the page does not reconcile them further.",
+  "The action code 000111 has six digits, while the stated length 1 + ceil(log2 s) gives two bits for s = 2; the paper does not reconcile the two.",
+  "Whether complement coding applies to the action code is not printed; Figure 2's caption requires complement coding or constant norm for both inputs, and Section III applies it to ART^a only.",
+  "The Figure 4 curve values are read from the figure and are approximate."
+ ],
+ "lamina": {
+  "kernel": "none",
+  "pathway": "The fuzzy AND and OR mapfield updates (equations 6 to 9) and the fuzzy AND in the prediction rule (equations 11 and 12) are pathway-level terms; the paper's learning laws are these updates.",
+  "layer": "none",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "none",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "Fuzzy ART choice, vigilance test and reset (equations 1 to 4), and mapfield resonance with match tracking in the other module (equation 5 and the match-tracking rule).",
+  "learning": "The bidirectional mapfield learning rule with fuzzy AND and OR updates, chosen by which input arrives first (equations 6 to 9)."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Parameters",
+   "Simulations",
+   "Uncertain"
+  ]
+ }
+}

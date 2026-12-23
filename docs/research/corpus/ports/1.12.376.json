@@ -1,0 +1,28 @@
+{
+  "tumbler": "1.12.376",
+  "headline": "Fig 8.19 (G-wave grid): apparent motion from two Gaussian-filtered flashes over flash separation L and kernel width K, with motion only where L < 2K.",
+  "headline_page": "15",
+  "equations_complete": true,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 4,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 4,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "state_variables": 1,
+  "quantitative_target": true,
+  "one_line": "A book-chapter model of motion perception, whose headline G-wave simulation (Fig 8.19) shows apparent motion only when flash separation L is below 2K.",
+  "items": [
+    {"item": "A (decay rate of the flash ODEs)", "class": "constant", "page": "14", "status": "named_source_not_held", "source": "Grossberg (1977), cited in the Fig 8.18 header; not in the collection", "where": ""},
+    {"item": "I (onset of the second flash)", "class": "input", "page": "14", "status": "named_source_not_held", "source": "Grossberg (1977), cited in the Fig 8.18 header; not in the collection", "where": ""},
+    {"item": "T (flash duration)", "class": "input", "page": "14", "status": "named_source_not_held", "source": "Grossberg (1977), cited in the Fig 8.18 header; not in the collection", "where": ""},
+    {"item": "Pulse amplitudes J_0 and J_L (the pulse form is printed; no amplitude is)", "class": "input", "page": "14", "status": "named_source_not_held", "source": "Grossberg (1977), cited in the Fig 8.18 header; not in the collection", "where": ""},
+    {"item": "Initial conditions x_0(0) and x_L(0)", "class": "initial-condition", "page": "14", "status": "no_source", "source": "", "where": ""},
+    {"item": "Spatial lattice of positions w (spacing and range) on which G(w,t) is maximised", "class": "input", "page": "14", "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration method and time step for the flash ODEs", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "", "where": "none printed on any of the 48 pages"},
+    {"item": "Run length and stopping rule for the simulation", "class": "numerical-procedure", "page": "14", "status": "no_source", "source": "", "where": "none printed on any of the 48 pages"}
+  ]
+}

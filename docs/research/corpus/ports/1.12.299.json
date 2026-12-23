@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.299",
+  "headline": "S-TREE2 clustering of eight 2-D isotropic Gaussian components, reaching SSE 6.5 against 8.6 for TSVQ (Fig. 11).",
+  "headline_page": "PDF p. 10 (Fig. 11); growth sequence in Fig. 10, pp. 8-9",
+  "equations_complete": false,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 5,
+  "state_variables": 8,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 4,
+  "missing_numerical_procedure": 0,
+  "quantitative_target": true,
+  "one_line": "S-TREE2 builds an online binary tree of cluster weights; its headline run on eight 2-D Gaussian clouds reaches SSE 6.5 against TSVQ's 8.6.",
+  "items": [
+    {
+      "item": "Centres of the eight 2-D isotropic Gaussian components",
+      "class": "input",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Spread (standard deviation) of the isotropic Gaussian components",
+      "class": "input",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Random seed and sampling method for the 400 samples per component",
+      "class": "input",
+      "page": 7,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Presentation order of the 3200 training inputs for the clustering run",
+      "class": "input",
+      "page": 7,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Type I pruning child-link update when the grandparent of the pruned node is not the root's parent (step 4.4.5 prints only Z = 0)",
+      "class": "equation",
+      "page": 20,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

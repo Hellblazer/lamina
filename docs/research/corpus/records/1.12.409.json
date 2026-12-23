@@ -1,0 +1,364 @@
+{
+ "tumbler": "1.12.409",
+ "title": "Metabotropic Glutamate Receptor Activation in Cerebellar Purkinje Cells as Substrate for Adaptive Timing of the Classically Conditioned Eye-Blink Response",
+ "authors": [
+  "Fiala, J. C.",
+  "Grossberg, S.",
+  "Bullock, D."
+ ],
+ "year": 1996,
+ "venue": "The Journal of Neuroscience 16(11):3760-3774",
+ "kind": "model",
+ "verdict_note": "Headline simulation is not fully specified on the page; one smaller worked example or closed-form curve is. Fig 5B (PDF p. 6) plots eq 17 (PDF p. 5), and that equation with its 2.6 exponent, 11 mV offset, 22.5 mV scale and the legend's calcium levels of 2, 1, 0.5 and 0.316 uM is all printed, so this curve is buildable with nothing chosen from outside; the time-course runs of Figs 7 to 14 need rate constants that Table 1 (PDF p. 8) does not print.",
+ "family": [
+  "timing",
+  "motor-control"
+ ],
+ "tags": [
+  "mglur1",
+  "purkinje-cell",
+  "adaptive-timing",
+  "eyeblink-conditioning",
+  "ip3-receptor",
+  "calcium-dynamics",
+  "spectral-timing-model",
+  "climbing-fiber-cgmp",
+  "population-potential",
+  "interpositus",
+  "ca-activated-k-conductance",
+  "latency-spectrum"
+ ],
+ "summary": "The paper proposes that the adaptive timing of the rabbit nictitating membrane conditioned eye blink is produced inside each cerebellar Purkinje cell by the slow mGluR1 second-messenger cascade. It gives ODEs for receptor binding, G-protein, PLC, IP3 and IP3 receptor calcium release, calcium pumps and exchanger, a calcium-dependent potassium conductance, and a cGMP-driven rule that changes that conductance. Varying receptor number across pathways gives a latency spectrum, and summing 60 pathways gives a learned hyperpolarizing pause timed to the interstimulus interval. The model reproduces the inverted-U CR strength curve, a double-peaked response after alternating intervals, and extinction. Most rate constants are not printed on the pages.",
+ "named_models": [
+  "biochemically derived variant of the spectral timing model"
+ ],
+ "mechanisms": [
+  {
+   "name": "mGluR1 to G-protein to PLC cascade",
+   "what_it_does": "Parallel-fiber glutamate binds mGluR1 (B, with inactivated state A); B activates G-protein G (eq 3), which drives PLC, giving IP3 and DAG (eqs 4, 6).",
+   "page": 4
+  },
+  {
+   "name": "PKC activation",
+   "what_it_does": "DAG and calcium activate PKC (C), eq 7.",
+   "page": 4
+  },
+  {
+   "name": "IP3 receptor calcium release",
+   "what_it_does": "IP3 binds the IP3 receptor channel with six states and two calcium sites, one stimulating and one inhibiting, giving biphasic calcium dependence (eqs 8 to 11, Hill n = 1.65).",
+   "page": 4
+  },
+  {
+   "name": "Calcium pump and Na/Ca exchanger",
+   "what_it_does": "Cytosolic calcium loses to a Ca ATPase pump (eq 12) and a Na/Ca exchanger (eqs 13, 14); the exchanger gives a depolarizing term in eq 18.",
+   "page": 5
+  },
+  {
+   "name": "Calcium- and voltage-dependent K conductance",
+   "what_it_does": "g_K(Ca, V) (eq 17, fit line eq 16) hyperpolarizes the membrane potential with reversal -85 mV, around baseline Vb = -50 mV (eq 18).",
+   "page": 5
+  },
+  {
+   "name": "Climbing-fiber cGMP signal",
+   "what_it_does": "Dual-exponential cGMP signal starting at the US onset s (eq 19).",
+   "page": 7
+  },
+  {
+   "name": "Calcineurin level",
+   "what_it_does": "N is driven by cytosolic calcium with Hill 3 (eq 20, untagged in print).",
+   "page": 7
+  },
+  {
+   "name": "Learned change in peak K conductance",
+   "what_it_does": "gbar changes by phosphorylation driven by PKC C and cGMP, undone by calcineurin (eq 21, untagged in print).",
+   "page": 7
+  },
+  {
+   "name": "Learning chain of Figure 6",
+   "what_it_does": "Stated in words only: climbing-fiber depolarization, NO, cGMP, PKG, G-substrate, PP-1 acting on AMPA receptors and the K channel. No rates given; the model uses eqs 19 to 21 in its place.",
+   "page": 6
+  },
+  {
+   "name": "Population sum",
+   "what_it_does": "Potential P(t) = alpha times the sum of (V_i - Vb) plus Vb over 10 to 60 pathways (eq 22).",
+   "page": 10
+  }
+ ],
+ "equations": {
+  "numbered_count": 22,
+  "state_variables": [
+   "B",
+   "A",
+   "G",
+   "I",
+   "D",
+   "C",
+   "R_o",
+   "R_i",
+   "Ca_cyt",
+   "Ca_ER",
+   "V",
+   "gbar",
+   "N",
+   "P"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 30,
+  "not_printed": [
+   "k1 to k6",
+   "k7 to k9",
+   "k10",
+   "k11",
+   "absolute k12 and k14",
+   "k16 to k21",
+   "I_max",
+   "D_max",
+   "G_max",
+   "C_max",
+   "tau1",
+   "tau2",
+   "exchanger and pump capacities",
+   "resting ion concentrations for the exchanger",
+   "ER free calcium",
+   "temperature T",
+   "Faraday and gas constants F and R",
+   "IP3 association and dissociation rates k+ and k-"
+  ],
+  "table_page": 8
+ },
+ "integration": {
+  "method": "fourth-order Runge-Kutta",
+  "step": "0.0005 to 0.002 s",
+  "stated_on_page": "8"
+ },
+ "simulations": [
+  {
+   "name": "mGluR calcium response and membrane potential",
+   "figure": "Fig 7A to 7C",
+   "shows": "Calcium rise from ER release; depolarization without gbar (7B); hyperpolarizing pause with gbar = 100 (7C).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Latency spectrum, maintained input",
+   "figure": "Fig 8",
+   "shows": "Calcium spike time per pathway over about 4 s, with 15 B_max values.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Latency spectrum, 50 msec input",
+   "figure": "Fig 9",
+   "shows": "Spectrum spanning about 2 s; threshold B_max 2.585.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Population response to agonist pulse",
+   "figure": "Fig 10B",
+   "shows": "Slow rise to a peak at 300 to 700 msec and decay over seconds, compared with reprinted Batchelor and Garthwaite data in Fig 10A.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Learning across 30 pairings",
+   "figure": "Fig 11",
+   "shows": "Population potential going from depolarizing to a timed hyperpolarization; ISI 500 msec, 600 msec CS and 100 msec US.",
+   "inputs_printed": true
+  },
+  {
+   "name": "ISI dependence",
+   "figure": "Fig 13",
+   "shows": "Hyperpolarization depth normalized to the 250 msec asymptote, compared with Steinmetz (1990a); peak at 250 msec.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Alternating ISIs",
+   "figure": "Fig 14",
+   "shows": "Double-peaked population response after 350 and 1000 msec ISIs over 30 pairings, then extinction over the first 10 CS-only trials.",
+   "inputs_printed": true
+  },
+  {
+   "name": "IP3 receptor open probability",
+   "figure": "Fig 4",
+   "shows": "Model curve against Bezprozvanny et al. (1991) bilayer data at 2 micromolar IP3, normalized to a maximum of 15 percent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Potassium channel voltage and calcium dependence",
+   "figure": "Fig 5B",
+   "shows": "Eq 17 against voltage at 2, 1, 0.5 and 0.316 micromolar calcium, beside Fagni et al. (1991) data in Fig 5A.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Model setup for populations",
+   "figure": null,
+   "shows": "10 to 60 sites sharing equations, differing in B_max over 0.1 to 500 (text p. 9); the text gives the 0.1 to 4 s range on p. 7.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Inverted-U CR strength against ISI, peak near 250 msec",
+   "source_cited": "Steinmetz (1990a)"
+  },
+  {
+   "finding": "Double-peaked CR after mixed-ISI training",
+   "source_cited": "Millenson et al. (1977); Hoehler and Leonard (1976)"
+  },
+  {
+   "finding": "Purkinje cell pauses during eye-blink conditioning",
+   "source_cited": "Berthier and Moore (1986); Thompson (1990)"
+  },
+  {
+   "finding": "Slow mGluR-mediated EPSP-like responses in Purkinje population recordings",
+   "source_cited": "Batchelor and Garthwaite (1993)"
+  },
+  {
+   "finding": "Interpositus CR-related activity preceding the NMR by 50 msec or more (compared qualitatively)",
+   "source_cited": "Steinmetz (1990b); Thompson and Krupa (1994)"
+  },
+  {
+   "finding": "Voltage and calcium dependence of mGluR-activated Ca-dependent K channels",
+   "source_cited": "Fagni et al. (1991)"
+  },
+  {
+   "finding": "IP3 receptor open probability",
+   "source_cited": "Bezprozvanny et al. (1991)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Rate constants k1 to k11 and k16 to k21 are not printed; absolute k12 and k14 are missing (only ratios printed).",
+   "Scale constants I_max, D_max, G_max, C_max and the exchanger and pump capacities are not printed.",
+   "Time constants tau1 and tau2 of eq 19 are not given as numbers.",
+   "Eqs 20 and 21 carry no printed tags, so their numbering depends on citations and order.",
+   "No reversal or capacity given for the Na/Ca exchanger current.",
+   "The US onset s is the protocol's CS-US interval, not a single constant.",
+   "Eq 5 prints 20.0 in the denominator where the text's K_d = 20 micromolar with Hill 2 would need 400; the intended form is not settled on the page."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for the missing rate and scale constants, which the paper says would have to be guessed or fit.",
+   "The paper states results are not particularly sensitive to any single value, so a fitted set would be needed to reproduce the figures."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg and Schmajuk (1989)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Merrill (1992)",
+   "relation": "extends"
+  },
+  {
+   "work": "Bullock et al. (1994)",
+   "relation": "extends"
+  },
+  {
+   "work": "Thomsen et al. (1993)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Meissner et al. (1986)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Nishizuka (1988)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Bezprozvanny et al. (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fagni et al. (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "De Schutter and Bower (1994a)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Batchelor and Garthwaite (1993)",
+   "relation": "compares"
+  },
+  {
+   "work": "Steinmetz (1990a)",
+   "relation": "compares"
+  },
+  {
+   "work": "Steinmetz (1990b)",
+   "relation": "compares"
+  },
+  {
+   "work": "Linden et al. (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Kasono and Hirano (1994)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Fagni et al. (1991): data for eq 16 fit line and eq 17 K open probability",
+  "De Schutter and Bower (1994a): K conductance taken from cultured granule cells because Purkinje data were not available",
+  "Bezprozvanny et al. (1991): IP3R parameters fit (Table 1 and Fig 4)",
+  "Thomsen et al. (1993): glutamate Kd 0.296 micromolar, Hill 1",
+  "Meissner et al. (1986): IP3R Hill coefficient n = 1.65",
+  "Nishizuka (1988): PKC K_D about 6 micromolar (Table 1)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The Purkinje mGluR1 cascade can maintain a CS trace for a temporally remote US and delay CR onset, without a delay line in cerebellar cortex.",
+   "page": 2
+  },
+  {
+   "claim": "The model reproduces the ISI dependence of CR strength (inverted U), the double-peaked response after alternating ISIs, and extinction after CS-alone trials.",
+   "page": 11
+  },
+  {
+   "claim": "The learned response depends on temporal conjunction of CS-activated mGluR signals and US-activated cGMP, and CS alone reverses learning by dephosphorylation.",
+   "page": null
+  },
+  {
+   "claim": "Aiba et al. (1994) reported diminished but extant eye-blink conditioning in mGluR1 mutant mice, with timing that seems correct, so mGluR5 may partly replace mGluR1.",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "The AMPA receptor LTD is left out of the simulations.",
+  "The calcium-dependent K conductance is taken from cultured granule cells because Purkinje data were not available.",
+  "The interaction between mGluR and AMPA receptors is left open.",
+  "Homology or convergent evolution of the photoreceptor parallel is unresolved.",
+  "The cytoplasm is treated as one well-mixed compartment and diffusion delays of 10 to 20 msec are ignored; three calcium compartments are named.",
+  "Interpositus learning is not modeled, though the authors say their result is compatible with an additional interpositus learning site.",
+  "Results are not particularly sensitive to any single parameter value (p. 8).",
+  "Learning rate was accelerated relative to experiments to shorten simulation time (pp. 10, 12)."
+ ],
+ "open_points": [
+  "Eq 5 denominator: printed as 20.0 with no visible exponent; a Hill-2 term with K_d 20 micromolar would need 400.",
+  "Pump half-activation: the text gives affinity 0.2 micromolar, but eq 12 as printed gives sqrt(0.2) = 0.447 micromolar.",
+  "Figure 11 pairings: the text says 36, the caption says 30.",
+  "Figure 14: the caption gives CS2 as 1100 msec; no test ISI or US2 onset is stated.",
+  "Eqs 20 and 21 are untagged on p. 7; numbering comes from citations ('Equation 21' on pp. 7 and 12).",
+  "Table 1 value placement: the 12 sits beside k22 on the page, not k21, and k21 is blank.",
+  "Fig 13 and Fig 14 curve values were read by eye and are approximate.",
+  "Whether the model is compared with the exact reprinted traces of Figs 2 and 12, or with summary values, is not stated.",
+  "The 4 s delay-conditioning and 2 s trace-conditioning limits rest on the authors' citations; the underlying data are not given."
+ ],
+ "lamina": [
+  "kernel: the paper uses Hill-type calcium and IP3 terms (eqs 5, 8, 11, 12, 17) and exponential signal functions; it does not use the shunting rate.",
+  "pathway: the cascade is a chain of mass-action and Hill terms; eq 19 is a dual-exponential signal and eq 21 a phosphorylation rule with a gate-like product of PKC and cGMP.",
+  "learning: eq 21 changes one peak conductance gbar, with calcineurin (eq 20) as its undo term; the paper does not name instar or outstar laws."
+ ],
+ "note_quality": {
+  "verification_verdict": "The note states no single verdict. It records Audit A (all 22 equation rows checked, none corrected), Audit B (23 wording corrections), an equation reconciliation (22 rows matched, none different) and a Codex reconciliation (6 disagreeing rows, all found note-wrong and corrected, 10 cannot-tell rows confirmed).",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations (eq 5 denominator; eqs 20 and 21 untagged)",
+   "Parameters (Table 1 value cells blank)",
+   "Page views (Figs 13 and 14 read by eye)",
+   "Pages to view (p. 4, 7, 8, 10, 11)"
+  ]
+ }
+}

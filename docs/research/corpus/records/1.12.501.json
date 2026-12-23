@@ -1,0 +1,119 @@
+{
+  "tumbler": "1.12.501",
+  "title": "How does the brain rapidly learn and reorganize view-invariant and position-invariant object representations in the inferotemporal cortex?",
+  "authors": ["Cao", "Grossberg", "Markowitz"],
+  "year": 2011,
+  "venue": "Neural Networks 24 (2011) 1050-1061",
+  "kind": "model",
+  "family": ["art-unsupervised", "learning-laws", "attention-and-search"],
+  "tags": ["partscan", "artscan", "attentional-shroud", "view-integrator", "outstar-learning", "fuzzy-art", "target-swap", "ambiguous-views", "position-invariance", "view-invariance", "persistent-activity", "vigilance"],
+  "summary": "Cao, Grossberg and Markowitz extend the ARTSCAN model of view-invariant object learning to position invariance, giving pARTSCAN. Two additions do the work: view category integrators with persistent activity, reset only when the attentional shroud collapses, and a normalized object competition with outstar learning from the integrators. The model is run on the target-swap experiment of Li and DiCarlo (2008). Selectivity at the swap position reverses at about 600 swaps, while the non-swap position shows little or no change; the paper reports that the model reproduces this. It also predicts that a swap fools the shroud reset, and it proposes fMRI and TMS tests. A theorem shows that a view shared by several object categories has learned weights summing to at most one. The outstar rate alpha = 0.0046 is the one value the paper calls fitted to data.",
+  "named_models": ["pARTSCAN", "ARTSCAN", "fuzzy ART", "HMAX", "3D LAMNART (as printed)"],
+  "mechanisms": [
+    {"name": "ON and OFF contrast normalization", "what_it_does": "Shunting on-center off-surround contrast normalization with Gaussian kernels (sigma_c = 0.3, sigma_s = 2), rectified ON and OFF outputs, eqs 1 to 6.", "page": 8},
+    {"name": "Log-polar cortical magnification", "what_it_does": "Maps retinal coordinates to cortical coordinates, M = 7 log(Z + 0.3), eq 7; the constants have no cited source.", "page": 8},
+    {"name": "Object boundary and complement coding", "what_it_does": "Adds log-polar ON and OFF outputs into an object boundary, passes it through a sigmoid g, and complement-codes it, eqs 8 to 10.", "page": 8},
+    {"name": "Fuzzy ART view categories", "what_it_does": "Each view category takes the complement-coded boundary and resonates when the L1-normalized fuzzy AND meets vigilance; fast learning with beta = 1, eqs 11 to 16.", "page": 9},
+    {"name": "Vigilance and orienting system", "what_it_does": "An orienting system compares the boundary with the top-down expectation and resets the active view category when the match falls below rho = 0.99.", "page": 9},
+    {"name": "View category integrator", "what_it_does": "A leaky integrator that keeps its activity after the view category neuron shuts off, reset by R only when the shroud collapses; discrete update eq 19 with tau = 1 foveal and 0.5 extrafoveal.", "page": 9},
+    {"name": "Attentional shroud and reset", "what_it_does": "Sets the reset R to 0 while the shroud is on (eq 18); the shroud stays on through each exposure and turns off at its end, and does not shut off during a swap. The shroud dynamics are not simulated.", "page": 9},
+    {"name": "Normalizing object category competition", "what_it_does": "Object input is the lambda-weighted sum of integrator outputs; activity is normalized across object categories (eqs 20 and 21).", "page": 9},
+    {"name": "Outstar view-to-object learning", "what_it_does": "Learns the integrator-to-object weights toward a thresholded signal of the normalized object activity, eqs 22 to 24, with a signal function of thresholds 0.1 and 0.9 (eq 23).", "page": 9},
+    {"name": "Ambiguous view learning", "what_it_does": "Theorem on the appendix: a view's summed learned weights over object categories stays at most 1, so unambiguous views learn stronger associations than ambiguous views.", "page": 10},
+    {"name": "Biased competition", "what_it_does": "Cited as the competition among view categories in the view category learning circuit.", "page": 4}
+  ],
+  "equations": {
+    "numbered_count": 24,
+    "state_variables": ["U_i (integrator activity)", "V_j (view category activity)", "W_j^BV (view category weights)", "O_j (normalized object category activity)", "W^UO_ij (integrator-to-object outstar weights)", "R (reset)", "X+ and X- (ON and OFF cell outputs)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": ["R* (value of the reset in eq 18)", "continuous outstar rate a in eq 22", "normalizing constant N^v of the Gaussian kernels", "numerical time step", "spatial grid size", "kernel extent"],
+    "table_page": "8-9"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": 9
+  },
+  "simulations": [
+    {"name": "Target swap", "figure": "Figure 1B, p. 3", "shows": "Model selectivity of the object category neuron for P and N at the swap position against swap exposures; the selectivity reverses at about 600 swaps.", "inputs_printed": true},
+    {"name": "Normalized selectivity change", "figure": "Figure 1C, p. 3", "shows": "Model normalized change in P minus N, with C = 8.3, set beside the Li and DiCarlo (2008) experimental change.", "inputs_printed": true},
+    {"name": "Learned weights after swaps", "figure": "Figure 6B, p. 7", "shows": "Integrator-to-object weights after 1000 swaps: altered at the swap positions, unchanged at the fovea and the non-swap position.", "inputs_printed": true},
+    {"name": "Non-swap control", "figure": "Text, p. 7 (no panel)", "shows": "1000 normal exposures at the non-swap position produce no visible change in either selectivity.", "inputs_printed": true},
+    {"name": "Learning-rate sweep", "figure": "Figure 7, p. 10", "shows": "Reversal at about 450 swaps for alpha = 0.006 and about 700 swaps for alpha = 0.004.", "inputs_printed": true},
+    {"name": "Learned structure before swaps", "figure": "Figure 5A and B, p. 6", "shows": "After 10,000 normal exposures, two object categories, each associated with three learned view categories through integrators.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Selectivity at the swap position reverses with repeated swaps, while the non-swap position shows little or no change", "source_cited": "Li and DiCarlo (2008)"},
+    {"finding": "Extra-foveal views are not transferred to the fovea, so position-specific information has to be learned", "source_cited": "Li and DiCarlo data (Discussion, p. 7)"},
+    {"finding": "Swapping targets of different sizes yields learned mixtures of object views at different sizes; the paper claims the same mechanisms explain this, but shows no simulation", "source_cited": "Li and DiCarlo (2010)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["The spatial grid and kernel extent for the retina and log-polar maps are not printed, so the modeller must choose them.", "The value of the normalizing constant N^v is not given.", "The continuous outstar rate a in eq 22 is not printed; only the discrete alpha = 0.0046 is."],
+    "what_a_port_needs_from_elsewhere": ["Shroud dynamics, which the paper replaces with an on-off signal (full dynamics in Fazl, Grossberg and Mingolla 2009).", "A numerical time step if the continuous dynamics are ported; the discrete algorithm needs none.", "A 3D boundary stage if natural images are to be modelled, as the paper itself notes (LAMINART-type extension, Cao and Grossberg 2005; Fang and Grossberg 2009)."]
+  },
+  "builds_on": [
+    {"work": "Fazl, Grossberg and Mingolla (2009)", "relation": "extends"},
+    {"work": "Grossberg (2009)", "relation": "uses"},
+    {"work": "Fazl, Grossberg and Mingolla (2009)", "relation": "cites-for-equations"},
+    {"work": "Carpenter and Grossberg (1987, 1991, 1993)", "relation": "uses"},
+    {"work": "Grossberg (1980)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen (1991)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)", "relation": "uses"},
+    {"work": "Grossberg (1968, 1980)", "relation": "uses"},
+    {"work": "Grossberg (1973); Grossberg and Todorovic (1988); Werblin (1971)", "relation": "uses"},
+    {"work": "Schwartz (1980)", "relation": "uses"},
+    {"work": "Bhatt, Carpenter and Grossberg (2007)", "relation": "uses"},
+    {"work": "Grossberg and Versace (2008)", "relation": "uses"},
+    {"work": "Tyler and Kontsevich (1995)", "relation": "uses"},
+    {"work": "Li and DiCarlo (2008)", "relation": "compares"},
+    {"work": "Chiu and Yantis (2009)", "relation": "compares"},
+    {"work": "Riesenhuber and Poggio (1999); Serre et al. (2007)", "relation": "compares"},
+    {"work": "Cao and Grossberg (2005); Fang and Grossberg (2009); Grossberg and Yazdanbakhsh (2005)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Fazl, Grossberg and Mingolla (2009)"],
+  "key_claims": [
+    {"claim": "The model quantitatively simulates the Li and DiCarlo (2008) swapping data, with selectivity reversal at about 600 swaps.", "page": 2},
+    {"claim": "The swap fools the shroud reset, so more than one object can learn to activate the same invariant object category.", "page": 2},
+    {"claim": "View integrator neurons and competitive outstar learning are predicted to contribute to position-invariant learning; a model without them may have difficulty explaining the swap data under unsupervised incremental real-time learning.", "page": 7},
+    {"claim": "The swap results show a failure of both position-invariant and view-invariant category learning.", "page": 7},
+    {"claim": "When a view belongs to more than one object category, its learned weights sum to at most 1, so distinguishable views learn stronger associations than ambiguous views.", "page": 10}
+  ],
+  "limits_stated": [
+    "The shroud is reset at the appropriate times and is not simulated from its dynamics.",
+    "The integrator is the simplest persistent-activity model; the authors say a shunting version would not change the swap result.",
+    "The simulated boundary processing is simple; no 3D boundary processing is needed for these data, though natural images may need one.",
+    "The paper states no limit on position or size range."
+  ],
+  "open_points": [
+    "The value of the reset R* in eq 18 is not printed; the algorithm never evaluates it.",
+    "The time step and the spatial grid are not printed on any page.",
+    "The boundary stage is described as V2 in one passage and as V1 complex cells in the Methods.",
+    "Whether the 3D LAMNART extension is used in any simulation; the text says it is not needed for the data simulated.",
+    "The value of N^v is not given. Its stated condition N^v sum G = 1 places N^v twice, so the kernel as written sums to 1/N^v, not 1.",
+    "The size-swap result attributed to Li and DiCarlo (2010) is not simulated.",
+    "The Spitzer, Desimone and Moran (1998) entry is printed as Science 240, 338-340; the external journal record was not checked.",
+    "The symbol alpha is used for integrator decay in eq 17 and for the learning rate in eq 24; the decay is set to 0 during each exposure."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround normalization in the ON and OFF contrast stage (eqs 3 to 6) and the normalized object competition (eqs 20 and 21)."},
+    {"area": "pathway", "how": "Leaky integrator with reset (eqs 17 to 19) and the outstar learning law with a thresholded signal function (eqs 22 to 24)."},
+    {"area": "layer", "how": "Not bearing: the paper names cortical areas V1, V2 and IT, not layers 6, 4 and 2/3."},
+    {"area": "match", "how": "Fuzzy ART ART search with vigilance rho = 0.99, resonance and reset of the active view category (eqs 11 to 13 and the orienting system)."},
+    {"area": "learning", "how": "Fuzzy ART fast learning (eqs 14 to 16) and the ambiguous view learning theorem on summed outstar weights (appendix)."},
+    {"area": "laminart", "how": "Only by reference: the paper names a 3D LAMNART extension it does not use for the simulated data."},
+    {"area": "cartword", "how": "none"},
+    {"area": "listparse", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "lightness", "how": "none"},
+    {"area": "fillingin", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Architecture"]
+  },
+  "verdict_note": "The simulations run the printed exposure algorithm with alpha = 0.0046 and vigilance 0.99 (pp. 9-10), but the spatial grid, the kernel extent and the value of the Gaussian normalizing constant N^v are not printed on any page (pp. 8-9), so every reported simulation needs values chosen from outside the paper."
+}

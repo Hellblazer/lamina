@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.331",
+  "headline": "Joint-angle coordinates make most simulated cells curved-trajectory selective on the Hocherman and Wise (1991) protocol, while Cartesian and shoulder-centred coordinates give mostly straight-selective cells (Figure 3, PDF p. 11).",
+  "headline_page": "11",
+  "one_line": "Ajemian, Bullock and Grossberg's kinematic model of single motor-cortex cells under three coordinate hypotheses; its headline simulation shows joint-angle coordinates reproduce curved-trajectory selectivity.",
+  "equations_complete": false,
+  "missing_total": 6,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "state_variables": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 6,
+  "items": [
+    {
+      "item": "Response envelope G(i) as an equation: the Gaussian form, its standard deviation 1/sqrt(20) s and centre 250 ms are given in words, but no equation for G(i) is printed",
+      "class": "function-or-kernel",
+      "page": "9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Sampling of the response envelope G(i) within each 25 ms bin",
+      "class": "numerical-procedure",
+      "page": "9",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Mapping of the speed profile and time bins onto positions along the template path (how each bin's hand direction is obtained)",
+      "class": "numerical-procedure",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Corrected inverse shoulder angle theta (A3): as printed, the inverse cosine argument exceeds 1 whenever k2 is nonzero, so no real shoulder angle results",
+      "class": "equation",
+      "page": "21",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Allowable joint-angle ranges for the shoulder and elbow",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Joint angles (shoulder and elbow) at the movement origin (1.2, 9.2) cm; the origin is printed in Cartesian form only and the angles would follow from (A3) and (A4)",
+      "class": "initial-condition",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "tumbler": "1.12.395",
+  "title": "Dopaminergic and Non-Dopaminergic Value Systems in Conditioning and Outcome-Specific Revaluation (MOTIVATOR)",
+  "authors": ["Mark R. Dranias", "Stephen Grossberg", "Daniel Bullock"],
+  "year": 2007,
+  "venue": "Technical Report CAS/CNS TR-2007-020",
+  "kind": "model",
+  "family": ["reinforcement-cogem", "learning-laws", "attention-and-search"],
+  "tags": [
+    "motivator",
+    "cogem",
+    "telos",
+    "value-circuit",
+    "gated-dipole",
+    "adaptive-timing",
+    "dopamine-dip",
+    "arousal-burst",
+    "svd-fss",
+    "outcome-specific-devaluation",
+    "perseveration",
+    "extinction"
+  ],
+  "summary": "The paper presents MOTIVATOR, a real-time dynamical model of cognitive-emotional interaction. Sensory cortex (ITA, RHIN, ORB, MORB) interacts with an evaluative loop of lateral hypothalamus, amygdala and basal ganglia, and dopamine comes from an adaptively timed striosomal inhibition of SNc/VTA. The model is run on a US free-reward task with devaluation and food-specific satiety, a Pavlovian CS task with extinction and outcome-specific devaluation, and a simultaneous visual discrimination task with extinction, reversal, alternation and satiety (SVD-FSS). The authors report that simulated cell types, blood pressure and saccade latencies match published data in a qualitative sense, that CS devaluation is automatic and outcome-specific, and that satiety alone shifts cue preference in SVD-FSS. Most figure traces are image-only in the text, so the claimed matches are not checked from the extraction.",
+  "named_models": ["MOTIVATOR", "CogEM", "TELOS"],
+  "mechanisms": [
+    {"name": "Shunting on-center off-surround", "what_it_does": "Bounded shunting STM with excitatory on-center and inhibitory off-surround, forms the ITA, ORB, AMYG, LH and RHIN activity equations.", "page": "PDF 52"},
+    {"name": "Habituative transmitter gate", "what_it_does": "MTM transmitter G accumulates and habituates with activity; used for LH drive and GUS taste gates.", "page": "PDF 52, 62"},
+    {"name": "Gated dipole opponent processing", "what_it_does": "Feedforward ON and OFF channels with habituating gates and an opponent output stage; a DA dip is assumed to add an arousal increment that rebounds the OFF channel.", "page": "PDF 18 to 19"},
+    {"name": "Recurrent dipole CS-offset rebound", "what_it_does": "Recurrence in LH dipoles lets habituating transmitter adapt to CS input so that a CS offset rebounds.", "page": "PDF 19"},
+    {"name": "Adaptive timing (SD cells)", "what_it_does": "CS-cued, timed inhibition of SNc/VTA from SD cells using a Ca2+ mGluR process and spectral timing; suppresses US dopamine after learning.", "page": "PDF 17 to 18, 60 to 61"},
+    {"name": "Dopamine burst and dip channels", "what_it_does": "Rectified differences of dopamine S1 from baseline S2 give bursts N1 and dips N2, which gate AMYG and ORB learning channels.", "page": "PDF 61 to 62"},
+    {"name": "Dopamine-gated outstar and instar learning", "what_it_does": "Learning laws whose rates are modulated by dopamine bursts and dips; AMYG to LH_out learning is not dopamine-modulated.", "page": "PDF 53, 63 to 65"},
+    {"name": "AMYG recurrent winner-take-all", "what_it_does": "Recurrent excitation f and inhibition g inside AMYG give a choice that keeps analog sensitivity.", "page": "PDF 55 to 56"},
+    {"name": "Taste-drive value circuit", "what_it_does": "LH_gus multiplies LH_in drive by taste; AMYG sums the outputs as US value; top-down AMYG to LH pathways are multiplied by drive.", "page": "PDF 14 to 15"},
+    {"name": "Segregated US and CS streams", "what_it_does": "RHIN to MORB carries US value and ITA to ORB carries CS value, with feedback enhancement to the feeding sensory stage.", "page": "PDF 19 to 20"},
+    {"name": "Arousal burst", "what_it_does": "A cortical dopamine dip triggers a 16-fold LH arousal burst that resets AMYG and LH activity.", "page": "PDF 34, 54"},
+    {"name": "Race-to-threshold saccade rule", "what_it_does": "FEF cumulative counters F_j with noise and arousal race to a threshold; one saccade per trial.", "page": "PDF 65 to 66"}
+  ],
+  "equations": {
+    "numbered_count": 46,
+    "state_variables": ["V (membrane)", "A_ri (AMYG US value)", "I_j (ITA)", "O^L_ji (ORB)", "O^M_ti (MORB)", "R_t (RHIN)", "H^I_si, H^G_si, H^O_si (LH_in, LH_gus, LH_out)", "V_ri (VS)", "P1, P2 (PPTN/LDT)", "B_jg, G_jg, Y_jg (SD and Ca2+ store)", "S1, S2 (SNc/VTA)", "N1, N2, D1, D2 (dopamine channels)", "Y_si, X_m (MTM gates)", "W (LTM weights)", "Z_jg (adaptive timing)", "B (blood pressure)", "F_j (FEF counter)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": [
+      "learning rate epsilon of the general LTM rules (Eqs. 6 to 9)",
+      "generic A and B of Eqs. 8 and 9",
+      "E_inhibit (neuron-specific)",
+      "C_m and g_leak in Eq. 1",
+      "rate of Eq. 22",
+      "learned RHIN weights W^IR and W^GR",
+      "fixed taste-to-drive weights W^GH (described as one-to-one, no values)",
+      "Eq. 43 (cited for adaptive timing weights, not printed)",
+      "Eq. 47 (saccade threshold rule cited in Figs. 17 and 18, not printed)"
+    ],
+    "table_page": "PDF 51 to 67"
+  },
+  "integration": {
+    "method": "MATLAB fourth-order Runge-Kutta; each trial integrated separately",
+    "step": "0.00033",
+    "stated_on_page": "PDF 51"
+  },
+  "simulations": [
+    {"name": "US task with devaluation and food-specific satiety", "figure": "Figs. 12, 13", "shows": "Blood pressure, cortical dopamine, MORB and AMYG responses at US onset; responses fall with devaluation and are smaller for the sated food", "inputs_printed": true},
+    {"name": "CS task: learning, extinction, satiety and outcome-specific devaluation", "figure": "Figs. 11, 14, 15, 16", "shows": "AMYG-ORB and ITA-AMYG LTM growth and decay, blood pressure, extinction dopamine dip and arousal burst, CS devaluation by satiety and by outcome", "inputs_printed": true},
+    {"name": "SVD task: learning, extinction, reversal, alternation", "figure": "Figs. 17, 18, 19, 20", "shows": "Saccade target following CS1+, dopamine responses, ORB LTM, extinction choice falling to chance, reversal and alternation perseveration", "inputs_printed": true},
+    {"name": "SVD-FSS: cue preference after US1 satiety", "figure": "Fig. 21", "shows": "ORB CS1 activity falls and CS2 rises after satiety; cortical dopamine falls from about 2 to about 1; no neural or blood pressure data", "inputs_printed": true},
+    {"name": "Cell types, blood pressure and saccade latency", "figure": "Figs. 3 to 6, 9", "shows": "Simulated blood pressure from 120 baseline, saccade latency by reward size, cell-type responses in ITA, ORB, MORB, AMYG, LH and BG, LH opposite cells across extinction trials", "inputs_printed": null},
+    {"name": "Input timing schematic", "figure": "Fig. 10", "shows": "Schematic input sequences for the US, CS and SVD tasks; no simulated data", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Blood pressure responses to CS and US", "source_cited": "Nakamura et al. 1992; Braesicke et al. 2005"},
+    {"finding": "Saccadic reaction time as a function of reward size", "source_cited": "Roesch and Olson 2003"},
+    {"finding": "Discharge of ITA, ORB, MORB, AMYG, LH output and LH gustatory cell types", "source_cited": "Jagadeesh et al. 2001; Yonemori et al. 2000; Tremblay and Schultz 2000; Muramoto et al. 1993; Ono et al. 1986a; Nakamura et al. 1987; Torii et al. 1998"},
+    {"finding": "LH opposite-cell responses across extinction trials", "source_cited": "Ono et al. 1986a; Nakamura and Ono 1986"},
+    {"finding": "Automatic, outcome-specific revaluation of CS", "source_cited": "Corbit and Balleine 2003, 2005"},
+    {"finding": "Cue preference shift after satiety in SVD-FSS", "source_cited": "Malkova et al. 1997"},
+    {"finding": "Relearning savings after extinction", "source_cited": "Rescorla 2001"},
+    {"finding": "Discrete-time Rescorla-Wagner-like learning", "source_cited": "Wagner et al. 1980"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "SVD-FSS reward schedule is printed three ways (PDF 25, 41, 44) and cannot be settled from the paper",
+      "SVD-FSS satiety values differ between text (drive 2.2) and Fig. 21 caption (GUS 0.4, drive 2)",
+      "FSS habituation for US1 is 0.4 in text (PDF 20) and 0.43 in Fig. 13 caption (PDF 28)",
+      "Eq. 16 driving coefficient is 5 on the equation and 4 in the text; Eq. 18 driving coefficient 0.4 vs 0.5 and its GUS term lacks X_m in the equation; Eq. 19 off-surround 6 vs 4",
+      "Eqs. 30 and 31 threshold 0.02 in equations and 0.0175 in text",
+      "Eq. 22 has no printed rate constant; Eq. 44 (B) rate is implied, not printed",
+      "Eq. 43 and Eq. 47 cited but not printed on PDF 51 to 67"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for E_inhibit and the fixed taste-to-drive weights W^GH",
+      "a rule for the learned RHIN weights W^IR and W^GR, which the paper leaves untreated and points to Carpenter and Grossberg 1991 for mechanisms",
+      "a choice between conflicting SVD-FSS protocols and satiety values",
+      "the unprinted general LTM learning rate epsilon and generic A and B of Eqs. 8 and 9"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1971 to 2000 (CogEM)", "relation": "extends"},
+    {"work": "Brown, Bullock and Grossberg 1999, 2004 (TELOS)", "relation": "extends"},
+    {"work": "Grossberg and Merrill 1992", "relation": "uses"},
+    {"work": "Fiala et al. 1996", "relation": "uses"},
+    {"work": "Gove, Mingolla and Grossberg 1995", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Grossberg 1968, 1976", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1972b", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Schmajuk 1987", "relation": "uses"},
+    {"work": "Dayan 2001", "relation": "compares"},
+    {"work": "Niv et al. 2005", "relation": "compares"},
+    {"work": "Deco and Rolls 2005", "relation": "compares"},
+    {"work": "Frank and Claus 2006", "relation": "compares"},
+    {"work": "Conover and Shizgal 1994", "relation": "compares"},
+    {"work": "Reynolds and Berridge 2002", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Simulated cell types, blood pressure changes and saccade reaction times match published data in the qualitative sense the authors claim", "page": "PDF 45 to 46"},
+    {"claim": "CS devaluation is automatic and outcome-specific, and US devaluation is food-specific", "page": "PDF 27, 35 to 36"},
+    {"claim": "Perseveration after reversal is past CS-US learning that persists until dopamine-dip-gated decay erodes it", "page": "PDF 46"},
+    {"claim": "Selective satiation alone shifts cue preference in SVD-FSS, without added reinforcement learning", "page": "PDF 44"},
+    {"claim": "Extinction in both tasks rests on AMYG and LH activity falling on omission, dopamine dips gating weight decay, and an arousal burst resetting AMYG-LH activity", "page": "PDF 33 to 34, 38 to 39"},
+    {"claim": "The model produces Rescorla-Wagner-like behavior plus overshadowing and interval effects that the authors say Rescorla-Wagner cannot produce", "page": "PDF 46"}
+  ],
+  "limits_stated": [
+    "The SVD-FSS task has no neural or blood pressure data",
+    "Recordings of specific LH cells during learning and extinction would be desirable",
+    "The pathway from cortical dopamine dips to arousal bursts is not modeled in detail",
+    "Learning of the RHIN weights W^IR and W^GR is not treated in this paper",
+    "The model reverses in 10 to 15 trials, where one-trial reversal is over-predicted by Deco and Rolls (as the authors put it)",
+    "The DA dip producing a fast arousal increment is an assumption, not an observed fact",
+    "Comparisons to data are qualitative; the paper states no fit statistics and says the same parameters allowed the model to fit neural activity"
+  ],
+  "open_points": [
+    "Fig. 11 caption makes CS1 with sated US1 the dashed trace; Sec. 2.5.6 names US2 as the devalued outcome. The note follows the caption.",
+    "Arousal burst trigger: dip falls below 0.2 (Sec. 4.2.4, PDF 54) or surpasses a threshold (Sec. 2.5.4, PDF 34)",
+    "SVD-FSS reward schedule: both choices always rewarded (PDF 25), all extinction (PDF 41), or first five rewarded (PDF 44)",
+    "SVD-FSS satiety values: text (PDF 44) against Fig. 21 caption",
+    "FSS habituation 0.4 (PDF 20) against 0.43 (PDF 28)",
+    "Fig. 11a endpoints: text gives hunger 2 and satiety 3 (PDF 22); key gives hunger 3 and satiety 2 (PDF 24); plot matches key",
+    "CS task says nine phases but describes eight; the ninth is not in the extracted text",
+    "Eq. 43 cited for Z on PDF 31 and 33 is not printed on PDF 51 to 67; text cites Eq. 46 for Z on PDF 61 while Z is printed as Eq. 44",
+    "Fig. 18 caption names the distractor CS3-; text and Fig. 17 caption name CS2-",
+    "Fig. 10c saccade labels 1350 and 1450 ms are not assigned to trial types",
+    "Whether the cell-type and blood pressure simulations match published traces was not judged, because the figures are image-only in the text layer",
+    "E_inhibit value and learned RHIN weights W^IR and W^GR are not given",
+    "Pages 68 to 79 are unresolved in the page-view record; they carry no equations, parameters or figures"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting STM forms (Eqs. 2, 4, 10 to 12, 16 to 19) and the additive forms (Eqs. 3, 15) are the kernel shunting rate and signal functions; the note gives all coefficients."},
+    {"area": "pathway", "how": "Habituative gates Y and X_m (Eqs. 34, 35), attentive and AMYG recurrent signal functions f and g (Eqs. 13, 14), and gated dipole opponent processing (Sec. 2.1.3) are pathway terms."},
+    {"area": "learning", "how": "Dopamine-gated outstar and instar laws (Eqs. 8, 9, 36 to 42) and the adaptive timing weights Z (Eq. 44) are learning laws; AMYG to LH_out learning is stated not to be dopamine-gated."},
+    {"area": "match", "how": "The AMYG recurrent winner-take-all (Eqs. 13, 14) gives a choice among value categories, but the paper has no ART search or reset, so this bears on match only loosely."},
+    {"area": "layer", "how": "none: the note records no layer 6, 4 or 2/3 split for ITA, RHIN, ORB or MORB."},
+    {"area": "cartword, listparse, kg14, laminart, lightness, fillingin", "how": "none: the paper does not address these circuits."}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. It records Audit A (PDF 51 to 67 image-checked at 200 dpi), Audit B (text audit), a Merge check, and two Codex reconciliation passes, which corrected Eq. 10 and Eq. 46 and several prose points.",
+    "sections_flagged_uncertain": ["Uncertain", "Page views (PDF 68 to 79 unresolved)", "Parameters (conflicting values for Eqs. 16, 18, 19, 30, 31 and FSS and SVD-FSS protocols)", "Index quality"]
+  },
+  "verdict_note": "Kind stays model: the paper prints its own MOTIVATOR equations (Eqs. 1 to 46, PDF 51 to 66). Verdict stays partly because the learned RHIN weights W^IR and W^GR, which Eq. 18 needs in every simulation that runs RHIN, are not given and the paper says they are not treated (PDF 57 to 58)."
+}

@@ -1,0 +1,289 @@
+{
+ "tumbler": "1.12.589",
+ "title": "Cortical computation of stereo disparity",
+ "authors": [
+  "N. P. McLoughlin",
+  "S. Grossberg"
+ ],
+ "year": 1996,
+ "venue": "Technical Report CAS/CNS-TR-96-022, Boston University Center for Adaptive Systems (revised February 1997)",
+ "kind": "model",
+ "family": [
+  "boundary-surface-vision",
+  "laminar-vision"
+ ],
+ "tags": [
+  "binocular-stereo",
+  "disparity",
+  "panum-limiting-case",
+  "dichoptic-masking",
+  "da-vinci-stereopsis",
+  "opposite-polarity-inhibition",
+  "complex-cell-competition",
+  "monocular-cells",
+  "allelotropic-inhibition",
+  "even-odd-simple-cells"
+ ],
+ "summary": "The paper gives a neural model of binocular stereo disparity. Left and right simple cells, with even and odd symmetries and two contrast polarities, are matched at seven binocular disparity pools plus two monocular pools. Opposite-polarity pairs cancel at the matching stage, and complex cells compete through a shifted-Gaussian inhibition kernel with threshold-linear feedback. The simulations of Figures 4 to 6 reproduce qualitatively Panum's limiting and not-so-limiting cases, the contrast dependence of fusion, and dichoptic masking. The da Vinci account and the Harris and Parker polarity data are claimed but not simulated, and the filling-in stage is described only.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "ON and OFF cells",
+   "what_it_does": "Steady-state membrane cells with center and surround kernels, bounded by reversal potentials U and B, half-wave rectified; stand for lateral geniculate cell types.",
+   "page": 14
+  },
+  {
+   "name": "even and odd simple cells",
+   "what_it_does": "Sine and cosine weighted kernels with a Gaussian envelope, built from ON and OFF outputs for each eye and polarity; only vertical cells studied.",
+   "page": 15
+  },
+  {
+   "name": "opposite-polarity inhibition at the matching stage",
+   "what_it_does": "Left and right simple cells with the same symmetry and polarity are combined with weights W_d; Equation 3 forms the polarity difference within each symmetry and sums two absolute values.",
+   "page": 14
+  },
+  {
+   "name": "monocular complex cells",
+   "what_it_does": "One per eye at zero disparity, described by zero-disparity kernels that set the other eye's weights to zero and scale the rest to approximately 2W_0; they compete with binocular cells.",
+   "page": 15
+  },
+  {
+   "name": "complex cell competition",
+   "what_it_does": "Threshold-linear feedback between complex cells at seven binocular disparity pools and two monocular pools (Equation 6).",
+   "page": 15
+  },
+  {
+   "name": "cross-disparity inhibition with shift",
+   "what_it_does": "Inhibition between different disparities is a Gaussian whose shift depends on d minus e, so a fused match lies approximately halfway between its half-images (Equation 7).",
+   "page": 16
+  },
+  {
+   "name": "within-disparity inhibition",
+   "what_it_does": "Difference of two Gaussians at the same disparity, said to sharpen the spatial response.",
+   "page": 16
+  },
+  {
+   "name": "line-of-sight competition",
+   "what_it_does": "Competition runs only between cells that code the same input along a line of sight, suppressing false matches.",
+   "page": 9
+  },
+  {
+   "name": "filling-in stage",
+   "what_it_does": "Monocular and binocular outputs are pooled into boundary contours and then a filling-in stage; described in words only, with no equations or simulation.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 7,
+  "state_variables": [
+   "X, ON and OFF cell responses",
+   "E, even and odd simple cell responses",
+   "M, complex cell input",
+   "C, complex cell potential"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 18,
+  "not_printed": [
+   "W_d",
+   "W_0 (only the ratio approximately 2W_0 for monocular kernels)",
+   "K_de (shift as a function of d minus e)",
+   "input luminance scale I",
+   "background luminance L_BACK",
+   "bar luminance L_MAX",
+   "summation ranges p, q, l, r, e",
+   "Runge-Kutta step size",
+   "steady-state criterion",
+   "initial complex cell potential"
+  ],
+  "table_page": 16
+ },
+ "integration": {
+  "method": "fourth-order Runge-Kutta, integrated until a steady state was reached",
+  "step": null,
+  "stated_on_page": 16
+ },
+ "simulations": [
+  {
+   "name": "Panum's limiting and not-so-limiting cases",
+   "figure": "Figure 4 (a, b)",
+   "shows": "Disparity surfaces at seven pools with monocular maps. All bars matched binocularly at near and far depths in 4a; far disparity encodes all four bars and the near match is suppressed in 4b. Qualitative only; the maps carry no numeric scale.",
+   "inputs_printed": false
+  },
+  {
+   "name": "contrast of the added bar",
+   "figure": "Figure 5 (a to d)",
+   "shows": "Added bar at contrasts 0.10, 0.36, 0.47 and 0.73 against 0.43 matching bars: a much lower bar is carried by monocular cells (5a); similar contrasts fuse uniquely (5b, 5c); a much higher bar captures the monocular cells and frees the lower bars to fuse (5d).",
+   "inputs_printed": false
+  },
+  {
+   "name": "dichoptic masking",
+   "figure": "Figure 6 (a to c)",
+   "shows": "Masking, unmasking, then masking again as a low contrast right-eye probe is paired with a high contrast left-eye bar, a second high contrast right-eye bar, and a second low contrast right-eye bar. The surface percept is not simulated.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Panum's limiting case: two bars in one eye fused with one bar in the other, both matches perceived at near and far depths",
+   "source_cited": "McKee et al. (1995)"
+  },
+  {
+   "finding": "Panum's not-so-limiting case: second bar added to the single eye",
+   "source_cited": "McKee et al. (1995)"
+  },
+  {
+   "finding": "Contrast dependence of fusion: much lower and much higher contrast bars behave differently from similar-contrast bars; fusion only over a limited contrast range",
+   "source_cited": "Smallman and McKee (1995)"
+  },
+  {
+   "finding": "Dichoptic masking of a low contrast probe by a high contrast bar in the other eye, and unmasking by a second high contrast bar",
+   "source_cited": "McKee et al. (1994); Legge (1979)"
+  },
+  {
+   "finding": "Polarity data: the output stage without separate ON and OFF binocular cells accounts for the data (claimed; no simulation of these stimuli shown)",
+   "source_cited": "Harris and Parker (1995)"
+  },
+  {
+   "finding": "False matches (non-unique and spurious binocular matches) are suppressed",
+   "source_cited": "Julesz (1971)"
+  },
+  {
+   "finding": "da Vinci stereopsis: a monocularly viewed region takes the depth of a neighboring binocularly viewed region (claimed in the Conclusion; not simulated)",
+   "source_cited": "Grossberg (1994); Grossberg and McLoughlin (1995); McLoughlin and Grossberg (1994)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "K_de, the shift as a function of d minus e, is named but not given",
+   "Binocular matching weights W_d and their scale are not given; the monocular scale is only approximately 2W_0",
+   "Summation ranges p, q, l, r and e are not stated",
+   "Input luminance scale and background luminance are not given, so the Michelson contrasts cannot be turned into inputs without a guess",
+   "Runge-Kutta step size and steady-state criterion are not stated",
+   "Filling-in and surface stages are not given, so the Figure 6 surface percept cannot be reproduced"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for K_de, W_d, the input luminance scale, L_BACK and the summation ranges",
+   "Integration step size and steady-state criterion",
+   "Equations for the filling-in or surface stage"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1994)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and McLoughlin (1995)",
+   "relation": "extends"
+  },
+  {
+   "work": "McLoughlin and Grossberg (1994)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Hubel and Wiesel (1962)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pollen and Ronner (1981)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ohzawa, DeAngelis and Freeman (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Tyler (1983)",
+   "relation": "compares"
+  },
+  {
+   "work": "Julesz (1971)",
+   "relation": "compares"
+  },
+  {
+   "work": "Marr and Poggio (1976)",
+   "relation": "compares"
+  },
+  {
+   "work": "Sperling (1970)",
+   "relation": "compares"
+  },
+  {
+   "work": "Nelson (1975)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gove, Grossberg and Mingolla (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Schiller (1992)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The single model covers non-unique matches, the contrast dependence of fusion, and dichoptic masking, a range the authors say no earlier model covers.",
+   "page": 10
+  },
+  {
+   "claim": "Pooling even and odd simple cells removes spurious binocular matches that would otherwise give incorrect depth estimates.",
+   "page": 9
+  },
+  {
+   "claim": "The output stage, without separate ON and OFF binocular cells, accounts for the Harris and Parker (1995) polarity data.",
+   "page": 8
+  },
+  {
+   "claim": "A monocularly viewed region takes the depth of a neighboring binocularly viewed region, which explains da Vinci stereopsis (not simulated).",
+   "page": 13
+  },
+  {
+   "claim": "A fused binocular match is perceived approximately halfway between its two half-images.",
+   "page": 25
+  }
+ ],
+ "limits_stated": [
+  "Figure 6 shows only the initial stages of a more complete model of three-dimensional surface representation.",
+  "The filling-in stage that turns boundaries into surfaces is described but not simulated.",
+  "Only vertically oriented cells were investigated.",
+  "The paper does not say whether any parameter was fitted to the psychophysical data."
+ ],
+ "open_points": [
+  "Whether the disparity maps in Figures 4 to 6 match the model quantitatively; the maps have no numeric scale.",
+  "Whether the model as printed reproduces the Harris and Parker polarity data; the text claims it does and no simulation is shown.",
+  "Values of K_de, W_d, the input luminance scale, L_BACK, the summation ranges, the Runge-Kutta step size and steady-state criterion, and the initial complex cell potential are not given.",
+  "Whether any parameter was fitted or taken from data."
+ ],
+ "lamina": [
+  {
+   "item": "kernel",
+   "how": "ON and OFF cells (Equations 1 and 2) use steady-state center-surround kernels bounded by reversal potentials U and B; simple cell kernels (Equations 4 and 5) are sine and cosine weights under a Gaussian envelope."
+  },
+  {
+   "item": "pathway",
+   "how": "Complex cell membrane equation (Equation 6) with threshold-linear feedback, and the cross- and within-disparity inhibition kernel (Equation 7), are pathway-type terms."
+  },
+  {
+   "item": "match",
+   "how": "Binocular matching of left and right simple cells with opposite-polarity cancellation and competition among disparity pools is a matching-and-competition stage; the paper does not name ART."
+  },
+  {
+   "item": "fillingin",
+   "how": "The filling-in stage is described in words only, with no equations or simulation; the paper bears on it as an unbuilt downstream stage."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Simulations (monocular map readings from page views)",
+   "Port assessment (missing constants)"
+  ]
+ },
+ "verdict_note": "Equations 1 to 7 and most constants are printed (pp. 14 to 16), but the binocular weights W_d, the shift K_de, the input scale, the summation ranges and the Runge-Kutta step size that every Figure 4 to 6 simulation needs are not printed, so the verdict stays partly."
+}

@@ -1,0 +1,33 @@
+{
+  "tumbler": "1.89.14",
+  "headline": "Table 2 (PDF p. 8), the RMSE and MAE benchmark comparison of BAR against MLP, RBF and FAMR on four regression data sets, averaged over ten random permutations; the universal-approximation theorem that the abstract leads with has no simulation.",
+  "headline_page": "8",
+  "one_line": "Bayesian ARTMAP for regression: Gaussian ART categories with a posterior-average output. Table 2 shows it comparable with MLP, RBF and FAMR on four benchmarks.",
+  "equations_complete": true,
+  "state_variables": 4,
+  "quantitative_target": true,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 1,
+  "missing_total": 13,
+  "resolved_by_held": 1,
+  "named_source_not_held": 5,
+  "no_source": 7,
+  "items": [
+    {"item": "lambda, the small positive constant in the category covariance initialisation (eqs 8 and 10)", "class": "constant", "page": 4, "status": "no_source", "source": "", "where": "Not printed on any page viewed (pp. 1 to 13); the paper names no source for it."},
+    {"item": "chosen S_MAX^a value for each dataset (CPU, BH, WBC, CC)", "class": "constant", "page": 8, "status": "no_source", "source": "", "where": "Pages 7 and 8 print only the search grids; the chosen values are not printed on any page."},
+    {"item": "chosen S_MAX^b value for each dataset (CPU, BH, WBC, CC)", "class": "constant", "page": 8, "status": "no_source", "source": "", "where": "Pages 7 and 8 print only the search grids; the chosen values are not printed on any page."},
+    {"item": "amount of the S_MAX decrease applied when match tracking fails (Step 4), the rule that lowers the winner's bound", "class": "function-or-kernel", "page": 5, "status": "no_source", "source": "", "where": "Page 5 describes the lowering in prose only; no decrement is printed and no source is named."},
+    {"item": "output dimension m for each dataset", "class": "constant", "page": 4, "status": "no_source", "source": "", "where": "Table 1 (p. 7) lists input attributes and instances only; m is not given for any dataset."},
+    {"item": "benchmark data sets CPU, Boston Housing, Wisconsin Breast Cancer, Communities and Crime, from Frank and Asuncion (2010)", "class": "input", "page": 7, "status": "named_source_not_held", "source": "", "where": "Named source; not in titles.tsv or aliases.tsv, so not held."},
+    {"item": "filtered versions of the data sets (features and instances removed), which the paper says come from a separate source", "class": "input", "page": 7, "status": "named_source_not_held", "source": "", "where": "Footnote 2 (p. 7) points to a separate source that the note does not identify; nothing for it is held."},
+    {"item": "procedure for the trial-and-error search over the MLP, RBF, FAMR and BAR grids: search order, tie-breaking and stopping rule, beyond ten-fold cross-validation minimising RMSE", "class": "numerical-procedure", "page": 7, "status": "no_source", "source": "", "where": "Page 7 names the method only; no search order, tie rule or stopping rule is printed, and no source is named."},
+    {"item": "chosen MLP, RBF and FAMR settings for each dataset (hidden neurons, learning rate, momentum, centroid count, rho_a, rho_b, rho_ab)", "class": "constant", "page": 7, "status": "no_source", "source": "", "where": "Grids are printed (p. 7); the selected values are not printed on any page viewed."},
+    {"item": "MLP and RBF implementations used for the comparison", "class": "function-or-kernel", "page": 7, "status": "named_source_not_held", "source": "", "where": "Page 7 names WEKA and its Experimenter framework; WEKA is not held."},
+    {"item": "FAMR learning and prediction equations: Mapfield update, relevance-weighted estimator, FAMR vigilance test", "class": "equation", "page": 7, "status": "resolved_by_held", "source": "1.89.7", "where": "Andonie and Sasu (2006) note: eqs 15 and 16 on p. 4, eq 38 on p. 6, FAMR Mapfield algorithm on pp. 6 to 7, all printed clean."},
+    {"item": "FAMR input relevance values for each dataset", "class": "input", "page": 7, "status": "named_source_not_held", "source": "1.89.7", "where": "The held note says FAMR relevances are user-defined and gives no values for these data sets; the BAR paper prints none."},
+    {"item": "FAMR choice parameter alpha_a (eq 1 of Andonie and Sasu 2006)", "class": "constant", "page": 7, "status": "named_source_not_held", "source": "1.89.7", "where": "Held note 1.89.7 p. 3 records that alpha_a has no printed value on any page."}
+  ]
+}

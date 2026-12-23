@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.12.527",
+  "headline": "Figure 6 on PDF p. 12: two 300 by 400 pixel rectangles at a +3 degree shift, where the fused binocular surface stays fused across saccades while the attentional shroud moves between them.",
+  "headline_page": "PDF p. 12 (Figure 6; Section 4.1)",
+  "one_line": "3D ARTSCAN model of binocular boundaries, surfaces and attention; its two-rectangle run keeps the fused percept stable across saccades while attention shifts.",
+  "equations_complete": true,
+  "state_variables": 26,
+  "quantitative_target": false,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 2,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 7,
+  "items": [
+    {
+      "item": "delta, the offset of the difference-of-offset-Gaussian simple-cell kernel in Eq (20); it appears only as a symbol, with no value anywhere in the paper",
+      "class": "constant",
+      "page": 26,
+      "status": "named_source_not_held",
+      "source": "Raizada and Grossberg 2003 (the paper's citation for simple cells)",
+      "where": "Held notes 1.12.500, 1.12.528 and 1.12.461 (the 2001 review under the 2003 citation) print no kernel. 1.12.456 (Raizada and Grossberg 2000, Visual Cognition) prints delta = sigma2/2 in its Eq (10), but that is a different work."
+    },
+    {
+      "item": "sigma of the J^PB gain kernel in Eq (50); the paper prints 1.2 under the CB subscript and gives no other value",
+      "class": "constant",
+      "page": 30,
+      "status": "no_source",
+      "source": "",
+      "where": "Reading 1.2 as the J^PB width is an inference from the print; a port has to choose."
+    },
+    {
+      "item": "Normalising denominator of the off-surround kernel in Eq (12): printed as exp(-(p^2+q^2)/16), while the numerator uses (p-i)^2+(q-j)^2",
+      "class": "function-or-kernel",
+      "page": 26,
+      "status": "no_source",
+      "source": "",
+      "where": "Print slip recorded on the p. 26 image and kept as printed; a port must choose the intended form."
+    },
+    {
+      "item": "Luminance values of the two rectangles and of the background; only the input range [0, 1] is given",
+      "class": "input",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 6 panel A shows the layout only; Section 4.1 gives sizes (300 by 400 pixels) and the +3 degree far shift."
+    },
+    {
+      "item": "Placement of the two rectangles in the 3000 by 3000 pixel field; only the bound of 5 degrees either side of fixation is given",
+      "class": "input",
+      "page": 16,
+      "status": "no_source",
+      "source": "",
+      "where": "Section 4 opening (p. 16) gives the field, grid and the 5 and 10 degree bounds, not object positions."
+    },
+    {
+      "item": "Starting values of the dynamic variables (gain fields, shroud, reset and transmitter gates, surfaces, contours); the paper gives no numerical initial values",
+      "class": "initial-condition",
+      "page": 16,
+      "status": "no_source",
+      "source": "",
+      "where": "Only the initial fixation (central, p. 16) and the initial invariant boundaries B = R (Eqs 24, 25, p. 27) are stated."
+    },
+    {
+      "item": "Integration method and time step for the dynamic equations; Eqs 1 to 3, 9 to 12 and 33 to 35 are stated to be solved at equilibrium, the rest dynamically",
+      "class": "numerical-procedure",
+      "page": 25,
+      "status": "no_source",
+      "source": "",
+      "where": "No integration method or step appears on any viewed page (pp. 1 to 37)."
+    },
+    {
+      "item": "Run length and stopping rule for the Figure 6 saccade sequence; Figures 6 and 7 carry no simulated time axis",
+      "class": "numerical-procedure",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": "Time axes appear only in Figures 11, 12 and 14, so the Figure 6 duration is not stated."
+    }
+  ]
+}

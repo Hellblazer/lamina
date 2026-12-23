@@ -1,0 +1,61 @@
+{
+  "tumbler": "1.12.563",
+  "title": "Scale-space and edge detection using anisotropic diffusion",
+  "headline": "Anisotropic diffusion of the Canaletto 'View in Venice' image with the Gaussian-like conduction function (Fig. 9, PDF p. 6) keeps edges sharp across scale and is judged by eye against the original.",
+  "headline_page": "6",
+  "equations_complete": true,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 3,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "state_variables": 1,
+  "quantitative_target": false,
+  "one_line": "Anisotropic diffusion of one brightness field with a gradient-dependent conduction coefficient; the Canaletto run keeps edges sharp across scale, judged by eye.",
+  "items": [
+    {
+      "item": "K, the contrast scale of the conduction function g in the Fig. 9 run",
+      "class": "constant",
+      "page": "5",
+      "status": "named_source_not_held",
+      "source": "Canny (1986), ref. [4], for the noise estimator behind the 90% histogram rule; not in the collection",
+      "where": null
+    },
+    {
+      "item": "lambda, the time step in eq. (7), as used for Fig. 9",
+      "class": "constant",
+      "page": "4",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Input image: the Canaletto 'View in Venice' image (I0)",
+      "class": "input",
+      "page": "6",
+      "status": "named_source_not_held",
+      "source": "ref. [3], named in the Fig. 9 and Fig. 11 captions; not identified in the note and not in the collection",
+      "where": null
+    },
+    {
+      "item": "Iteration count (run length) for the Fig. 9 result",
+      "class": "numerical-procedure",
+      "page": "6",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stopping rule for the iteration in the Fig. 9 run",
+      "class": "numerical-procedure",
+      "page": "6",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

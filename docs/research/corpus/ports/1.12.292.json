@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.292",
+  "headline": "Table 1 clustering comparison: Fuzzy ART with very large alpha and M_u^a against the original setting (M_u^a = 2M_a) on five UCI data sets, average percent correct and F2 node counts over ten presentation orders.",
+  "headline_page": "Table 1, PDF p. 18",
+  "one_line": "Fuzzy ART choice-order analysis, with one clustering comparison: a very-large-alpha variant against the original on five UCI sets, which the authors say compares favorably.",
+  "equations_complete": false,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_total": 5,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "M_u^a value for the variant (only 'very large' is printed; the paper refers to Carpenter and Gjaja 1994 for the variant)",
+      "class": "constant",
+      "page": "17",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Gjaja 1994 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "F2 node capacity N_a (indexed j = 1 to N_a, no value given)",
+      "class": "constant",
+      "page": "2",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "First preprocessing stage F0: transform from raw input to [0,1] (only the output range is printed)",
+      "class": "function-or-kernel",
+      "page": "2",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "Input patterns: the training lists of the five UCI data sets (heart, diabetes, wine, ionosphere, sonar); sizes and M_a are printed, values are not",
+      "class": "input",
+      "page": "17",
+      "status": "named_source_not_held",
+      "source": "Murphy and Ada 1994, UCI repository (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Pattern presentation orders: how the ten orders are generated (seed or random procedure) is not stated",
+      "class": "input",
+      "page": "18",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    }
+  ]
+}

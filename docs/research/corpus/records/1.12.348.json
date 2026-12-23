@@ -1,0 +1,374 @@
+{
+ "verdict_note": "The paper prints the cell, channel, synapse and learning equations (Eqs. 1 to 33, pp. 26 to 31), but no simulation can be built without C_M (membrane capacitance, p. 26), the maximal synaptic and AHP conductances, the learning-rate and weight constants, and the integrator and step size (none stated, p. 31), so partly holds for every simulation.",
+ "tumbler": "1.12.348",
+ "title": "Spikes, synchrony, and attentive learning by laminar thalamocortical circuits",
+ "authors": [
+  "Stephen Grossberg",
+  "Massimiliano Versace"
+ ],
+ "year": 2008,
+ "venue": "Brain Res.",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "laminar-vision",
+  "learning-laws",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "smart",
+  "adaptive-resonance",
+  "gamma-beta-match-mismatch",
+  "gated-stdp",
+  "nonspecific-thalamus",
+  "trn-off-surround",
+  "layer-5-apical-burst",
+  "ach-vigilance",
+  "ahp",
+  "mismatch-negativity",
+  "habituative-transmitter-gate",
+  "gap-junction-synchrony"
+ ],
+ "summary": "Grossberg and Versace present SMART, a spiking multi-compartment model of two linked thalamocortical loops (LGN, V1, nonspecific thalamus and TRN; then pulvinar and V2). A bottom-up and top-down match gives gamma-band resonance that enables gated STDP. A mismatch triggers a reset burst from nonspecific thalamus that produces slower beta activity, in which STDP is disabled. The simulations cover orientation learning, top-down priming, TRN-mediated matching in LGN, mismatch negativity, layer 5 apical bursts, habituative gates, ACh and spike adaptation, cross-modal TRN competition, and spectra, cross-correlations and LFP set against published recordings. The paper proposes that ACh may regulate vigilance and that the model unifies spikes, STDP, laminar circuits and oscillations. Several constants are unprinted and the integration method is not stated.",
+ "named_models": [
+  "SMART",
+  "LAMINART",
+  "ART"
+ ],
+ "mechanisms": [
+  {
+   "name": "Gated STDP (post-synaptic, presynaptic and dual AND gating)",
+   "what_it_does": "Gates the spike-timing-dependent weight change during gamma oscillations so that the winning layer 4 cells learn the LGN pattern.",
+   "page": 11
+  },
+  {
+   "name": "Top-down modulatory on-center and TRN off-surround matching",
+   "what_it_does": "Layer 6II feedback to LGN gives tonic linear relay firing on match and burst firing on mismatch, with the TRN providing the matching surround.",
+   "page": 12
+  },
+  {
+   "name": "Nonspecific thalamic arousal burst and layer 5 reset loop",
+   "what_it_does": "A novelty-sensitive burst from nonspecific thalamus to layer 1 and layer 5 apical dendrites carries the mismatch reset through layer 5 to 6I to 4.",
+   "page": 15
+  },
+  {
+   "name": "Layer 5 apical dendritic spiking",
+   "what_it_does": "Regenerative dendritic potentials in layer 5 pyramidal cells produce somatic bursts when layer 2/3 input arrives with the nonspecific input.",
+   "page": 16
+  },
+  {
+   "name": "Habituative transmitter gate",
+   "what_it_does": "Layer 6I to 4 transmitter depletion and recovery (Eq. 7) favours inhibited cells after a reset, giving predictive search.",
+   "page": 17
+  },
+  {
+   "name": "Cholinergic gating of the AHP",
+   "what_it_does": "ACh closes the afterhyperpolarization gate in layer 5 cells, reducing spike-frequency adaptation.",
+   "page": 18
+  },
+  {
+   "name": "TRN-mediated cross-modal competition",
+   "what_it_does": "Stimulating one nonspecific nucleus gives a TRN-mediated IPSP in another, interrupting its tonic firing.",
+   "page": 19
+  },
+  {
+   "name": "Gamma and beta oscillation signatures of match and reset",
+   "what_it_does": "Match gives a gamma peak; mismatch gives a lower-frequency peak from low-frequency synchronized layer 5 spikes.",
+   "page": 20
+  },
+  {
+   "name": "TRN gap-junction synchrony",
+   "what_it_does": "Gap junctions link the TRN populations of the two thalamocortical sectors and synchronize them during bottom-up input.",
+   "page": 4
+  }
+ ],
+ "equations": {
+  "numbered_count": 33,
+  "state_variables": [
+   "V (compartment membrane potential)",
+   "m, h, n (channel gates)",
+   "z (neurotransmitter level)",
+   "w_jk (plastic weight)",
+   "g (AHP conductance)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 14,
+  "not_printed": [
+   "C_M (membrane capacitance; unit printed, no value)",
+   "N_i and N_leak (channel densities; symbols only)",
+   "gbar_jk (synaptic maximal conductance)",
+   "gbar_AHP (AHP maximal conductance)",
+   "mu and sigma of Eq. 29",
+   "Delta x (Eq. 33)",
+   "lambda (learning rate)",
+   "w-min, w-max and w0 (weight bounds and baseline)",
+   "Delta t in Eq. 8",
+   "initial values of gates, transmitter levels and weights",
+   "g_l of Eq. 32",
+   "chemical reversal potentials E_i",
+   "synaptic rise and fall times (Supplementary Table 4)",
+   "axonal delays other than the 10 ms of Fig. 16 (Supplementary Table 4)",
+   "TRN gap-junction strength",
+   "f_N(V_k) in Eq. 5 (undefined in the text)"
+  ],
+  "table_page": 27
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": false
+ },
+ "simulations": [
+  {
+   "name": "Orientation learning, LGN to layer 4 under five gating rules",
+   "figure": "Fig. 6a, 6b",
+   "shows": "STDP weight change against spike-time difference; learned LGN to layer 4 weight band for a horizontal bar",
+   "inputs_printed": true
+  },
+  {
+   "name": "Top-down learning, corticothalamic synapses",
+   "figure": "Fig. 6c",
+   "shows": "Layer 6II to LGN weights take the shape of the learned bar",
+   "inputs_printed": true
+  },
+  {
+   "name": "Corticocortical priming",
+   "figure": "Fig. 6d, 9a, 9b",
+   "shows": "Dual-AND gating of V2 layer 6II to V1 layer 1 weights; subthreshold layer 4 priming",
+   "inputs_printed": true
+  },
+  {
+   "name": "Matching and mismatch in LGN and nonspecific nucleus",
+   "figure": "Fig. 7a to c; Fig. 8",
+   "shows": "Match and mismatch firing traces (labelled 40 Hz and 70 Hz); T-type burst versus tonic relay firing by holding potential",
+   "inputs_printed": true
+  },
+  {
+   "name": "Mismatch negativity",
+   "figure": "Fig. 9c, 9d",
+   "shows": "Nonspecific population rate over 300 ms epochs compared with Kraus et al. (1994); synchronized layer 5 firing with one second of feedback",
+   "inputs_printed": true
+  },
+  {
+   "name": "Layer 5 apical dendritic spiking",
+   "figure": "Fig. 10a to c",
+   "shows": "Somatic spike stream and burst of an isolated layer 5 cell compared with Larkum et al. (1999) and Williams and Stuart (1999)",
+   "inputs_printed": true
+  },
+  {
+   "name": "Reset and habituative search",
+   "figure": "Fig. 10d, 10e; Fig. 11",
+   "shows": "Transmitter depletion and recovery in layer 6I to 4 synapses for four epsilon and tau settings; reset favouring inhibited layer 4 cells",
+   "inputs_printed": true
+  },
+  {
+   "name": "ACh and spike-frequency adaptation",
+   "figure": "Fig. 12a, 12b",
+   "shows": "Adapting firing against sustained firing with a 100 ms cholinergic input, compared with Saar et al. (2001)",
+   "inputs_printed": true
+  },
+  {
+   "name": "Cross-modal competition between nonspecific nuclei",
+   "figure": "Fig. 13a to e",
+   "shows": "TRN-mediated IPSP and interruption of tonic firing; tonic rate of 187 Hz under constant stimulation (caption value)",
+   "inputs_printed": true
+  },
+  {
+   "name": "Gamma and beta power spectra, match and mismatch",
+   "figure": "Fig. 14a to d",
+   "shows": "Power spectra with gamma peak on match and lower-frequency peak on mismatch; band-limited traces",
+   "inputs_printed": true
+  },
+  {
+   "name": "Short-range gamma synchrony between layer 4 cells",
+   "figure": "Fig. 15",
+   "shows": "Cross-correlation of two nearby layer 4 cells during a learned stimulus, compared with Friedman-Hill et al. (2000)",
+   "inputs_printed": true
+  },
+  {
+   "name": "Long-range LFP synchrony between two thalamocortical loops",
+   "figure": "Fig. 16",
+   "shows": "LFP cross-correlations in five bands, compared with Von Stein et al. (2000)",
+   "inputs_printed": true
+  },
+  {
+   "name": "AHP spike dependence in a layer 5 cell",
+   "figure": "Fig. 19",
+   "shows": "Membrane trace after one and two spikes; AHP recovery by about 500 ms; firing rate against clamp input with and without AHP",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Tonic relay firing on match and burst firing on mismatch in LGN",
+   "source_cited": "Sherman and Guillery (2002)"
+  },
+  {
+   "finding": "Learned top-down priming and orientation sensitivity from layer 6 and layer 5 inputs",
+   "source_cited": "Jones (2002); Sillito et al. (1994); Murphy et al. (1999); Stratford et al. (1996)"
+  },
+  {
+   "finding": "Mismatch negativity, with the nonspecific rather than specific thalamus involved",
+   "source_cited": "Kraus et al. (1994); the second component attributed to Karmos et al. (1986)"
+  },
+  {
+   "finding": "Regenerative apical dendritic potentials in layer 5 driving bursts",
+   "source_cited": "Larkum et al. (1999); Williams and Stuart (1999)"
+  },
+  {
+   "finding": "Cholinergic reduction of spike-frequency adaptation",
+   "source_cited": "Saar et al. (2001)"
+  },
+  {
+   "finding": "Cross-modal competition between nonspecific nuclei through the TRN",
+   "source_cited": "Crabtree and Isaac (2002)"
+  },
+  {
+   "finding": "Gamma and beta spectral and laminar differences between match and reset",
+   "source_cited": "Buffalo et al. (2004); read as consistent with the model, not a fit"
+  },
+  {
+   "finding": "Short-range gamma synchrony between V1 cells",
+   "source_cited": "Friedman-Hill et al. (2000)"
+  },
+  {
+   "finding": "Long-range low-frequency LFP synchrony between cortical areas 17 and 7",
+   "source_cited": "Von Stein et al. (2000)"
+  },
+  {
+   "finding": "Hippocampal novelty responses as a possible recipient of the thalamic mismatch signal (discussion only, not simulated)",
+   "source_cited": "Rosburg et al. (2007); Kumaran and Maguire (2007a, b)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "C_M, N_leak, gbar_AHP and gbar_jk have no printed value",
+   "f_N(V_k) in Eq. 5 is undefined",
+   "Gating forms in Section 4.3 do not match the presynaptic gating the text invokes for Fig. 6c",
+   "Table 3 gives g_Ca = 10 for relay, matrix and TRN dendrites while the text gives 250 for all neurons with Ca currents",
+   "Synaptic rise and fall times and axonal delays are in Supplementary Table 4, outside the extraction",
+   "No integrator or time step is stated",
+   "TRN gap-junction strength has no printed value in the text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Supplementary Table 4 online (synaptic time constants, axonal delays, electrical synapse properties)",
+   "Membrane capacitance and channel densities",
+   "Connection weights and maximal synaptic conductances",
+   "Learning rate and weight bounds and baseline",
+   "Numerical integrator and step size"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1980; Carpenter and Grossberg 1987, 1991, 1993; Carpenter et al. 1991, 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1999a, 2003; Raizada and Grossberg 2003 (LAMINART)",
+   "relation": "extends"
+  },
+  {
+   "work": "Gorchetchnikov et al. 2005a, b (gated STDP rule)",
+   "relation": "uses"
+  },
+  {
+   "work": "Versace et al. 2007 (KInNeSS simulator)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hodgkin and Huxley 1952; Traub and Miles 2001",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Destexhe 2000 (T-current)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Bazhenov et al. 1998; Lumer et al. 1997; Destexhe et al. 1999; Siegel et al. 2000",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Hodgkin and Huxley 1952",
+  "Traub and Miles 2001",
+  "Destexhe 2000"
+ ],
+ "key_claims": [
+  {
+   "claim": "A bottom-up and top-down match gives gamma-band synchrony that enables STDP, and a mismatch gives beta-band activity in which STDP is disabled.",
+   "page": 1
+  },
+  {
+   "claim": "The model links single-cell spiking and STDP, laminar circuits, aggregate recordings and inter-areal oscillations in one framework.",
+   "page": 1
+  },
+  {
+   "claim": "Layer 5 bursts driven by the nonspecific thalamus produce the reset (Section 2.6 and 2.5).",
+   "page": 15
+  },
+  {
+   "claim": "The nonspecific thalamus is the early source of the mismatch negativity (Section 2.5).",
+   "page": 15
+  },
+  {
+   "claim": "Gamma and beta reset signatures are consistent with Buffalo et al. (2004), as a prediction and not a fit (Section 2.10).",
+   "page": 23
+  },
+  {
+   "claim": "ACh may regulate vigilance through layer 5 excitability (predicted in the discussion).",
+   "page": 24
+  }
+ ],
+ "limits_stated": [
+  "The hippocampal role is left open and needs study across species and timing.",
+  "The gamma and beta layer difference may reflect temporal averaging.",
+  "The subcortical and hippocampal role is a hypothesis.",
+  "Several cell parameters were chosen to obtain functional properties, not measured.",
+  "The ACh simulations cover only fast cholinergic dynamics, not longer-lasting effects of ACh on target populations (p. 30).",
+  "The paper describes itself as a computational framework that allows testing and further development."
+ ],
+ "open_points": [
+  "Frequency band definitions differ across the introduction (beta 4 to 20 Hz), Section 2.10 (12 to 30 Hz), the Fig. 14 caption (8 to 20 Hz) and Section 4.10 (8 to 10 Hz for alpha and beta).",
+  "Agreement of the simulated curves with data is the authors' claim and was not measured in the note.",
+  "Supplementary Table 4 is outside the extraction and the pages viewed.",
+  "The corticothalamic learning gate: Fig. 6c and Section 2.2 call it presynaptic, Section 4.3 assigns dual-AND gating to layer 6II to specific thalamus.",
+  "Section 4.4 gives epsilon less than 1, but Fig. 11 panels c and d use epsilon = 1.",
+  "The threshold of Eq. 6 and the 30 mV spike detector of Eq. 8 are not identified as one threshold.",
+  "The Fig. 11 caption gives 70 Hz for panel d, but the drawn trace is slow, like panel c.",
+  "The coefficient .032 in Eq. 15 differs from the .32 in the Traub and Miles (2001) form the paper cites; not resolvable from the paper."
+ ],
+ "lamina": [
+  {
+   "area": "pathway",
+   "how": "Gated learning law (Eq. 5) with gating function (Eq. 6) and the habituative transmitter gate (Eq. 7) are the terms the paper uses for learning and depletion."
+  },
+  {
+   "area": "layer",
+   "how": "Layer 6I modulatory on-center and driving off-surround onto layer 4, layer 5 reset loop 5 to 6I to 4, and layer 6II top-down feedback to LGN and TRN."
+  },
+  {
+   "area": "match",
+   "how": "ART match, reset, search and vigilance realized in laminar circuits, with vigilance tied to ACh excitability of layer 5 and reset by the nonspecific burst (Table 1, Figs. 10d, 10e, 11)."
+  },
+  {
+   "area": "learning",
+   "how": "Gamma-gated STDP enables orientation learning in layer 4 and top-down weight learning in corticothalamic and corticocortical synapses (Figs. 6a to d)."
+  },
+  {
+   "area": "laminart",
+   "how": "SMART is presented as going beyond LAMINART (Raizada and Grossberg 2003) by adding spiking, higher-order and nonspecific thalamus and ACh."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Parameters (frequency bands, g_Ca conflict, unprinted constants)"
+  ]
+ }
+}

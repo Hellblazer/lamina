@@ -1,0 +1,55 @@
+{
+  "tumbler": "1.12.495",
+  "headline": "Experiment 4 (Figure 10): open and closed 24-element contours in 2025-element arrays. Threshold ratios of about 0.9 (open) and 0.6 (closed) at 75% correct show closed chains synchronize at wider spacing, which is the closure pop-out. Headline matches the current result.",
+  "headline_page": "PDF p. 12 (Figure 10 and text, journal pp. 730-731); Experiment 4 methods PDF p. 22; parameter table PDF p. 22; 75% threshold PDF p. 23",
+  "one_line": "Oriented-cell network with co-axial facilitation and phase-synchronized oscillators; its headline run shows closed contours tolerate wider element spacing than open ones.",
+  "equations_complete": false,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "Gaussian kernel G(x, sigma) in the Experiment 3 and 4 facilitation integrand (G(psi - phi(theta,i,j), sigma_psi)) and in the distance weight D and orientation weight B: the page gives only 'half-width at half-height' in words, no formula",
+      "class": "function-or-kernel",
+      "page": 20,
+      "status": "no_source",
+      "source": "1.12.492 (Field, Hayes and Hess 1993) is held, but its note says the association field has no printed equation and the form is not shown",
+      "where": "1.12.492 note, Equations section: no field equation; shape qualitative (pp. 13, 15)"
+    },
+    {
+      "item": "Extent or truncation of the neighbourhood N over which the facilitation sum runs (the page writes (i,j) in N with no radius)",
+      "class": "constant",
+      "page": 20,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Index set of the phase-averaging sum Theta_i(t) = sum over j of Theta_j(t-1), divided by n: coupling is 'strong, reciprocal, facilitated' with a separation below tau, but 'strong' is not quantified",
+      "class": "function-or-kernel",
+      "page": 22,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Numerical procedure: no integration scheme or update order for the discrete phase recurrence and grid sums (synchronous or sequential update not stated); the facilitation-normalisation cycle is repeated 'until the network stabilizes' with no stopping rule (printed run lengths: t_max = 100 for oscillators)",
+      "class": "numerical-procedure",
+      "page": 22,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 22
+}

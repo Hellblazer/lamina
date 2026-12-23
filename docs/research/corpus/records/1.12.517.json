@@ -1,0 +1,126 @@
+{
+  "tumbler": "1.12.517",
+  "title": "Recurrence is required to capture the representational dynamics of the human visual system",
+  "authors": ["Kietzmann TC", "Spoerer CJ", "Sörensen L", "Cichy RM", "Hauk O", "Kriegeskorte N"],
+  "year": 2019,
+  "venue": null,
+  "kind": "model",
+  "family": ["deep-learning-or-transformer", "neuroscience-data"],
+  "tags": ["recurrence", "representational-dynamics", "rda", "rdm-movie", "granger-on-rdm", "drdl", "blt-network", "ramping-feedforward", "virtual-cooling", "meg", "ventral-stream", "animacy-cascade"],
+  "summary": "The paper asks whether rapid processing along the human ventral stream is feedforward or recurrent. It measures how the representational geometry of 92 object images changes over 600 ms of MEG viewing in V1-3, V4t/LO and IT/PHC, fitting each RDM movie with a nonnegative linear model of low-level and categorical predictors, and it estimates Granger influence between adjacent regions. It then trains ramping feedforward and bottom-up, lateral and top-down (BLT) convolutional networks with a dynamic representational distance objective. BLT reproduces the average distance trajectories better (correlations 0.95, 0.93 and 0.97, against 0.83, 0.59 and 0.47 for the ramping models), predicts frame-wise MEG and fMRI RDMs better, and classifies better (73.9% against about 64%). Cooling lateral and top-down connections lowers classification and the dynamics fit. The authors conclude that recurrent message passing is required.",
+  "named_models": ["BLT network", "ramping B models (BK9, BK11)", "AlexNet", "VGG16"],
+  "mechanisms": [
+    {"name": "Representational similarity analysis and RDM movies", "what_it_does": "Correlation-distance RDMs over 92 images per participant, ROI and time point (1 minus Pearson, per time point).", "page": 4},
+    {"name": "Unique-variance GLM decomposition", "what_it_does": "Nonnegative least squares over standardised categorical and low-level predictors; unique variance as full minus reduced model. Described in words only.", "page": 16},
+    {"name": "Granger influence on RDMs", "what_it_does": "GC = ln(U_reduced / U_full), with the source predictor window at t-120 to t-20 ms, tested in both directions for each adjacent pair.", "page": 17},
+    {"name": "Ramping self-connection", "what_it_does": "A nonnegative self-connection omega_n per layer, shared across the layer; omega = 0 gives the conventional feedforward model.", "page": 21},
+    {"name": "Lateral and top-down recurrent convolution (BLT)", "what_it_does": "Within-layer lateral convolution W^l and top-down convolution W^t from the next layer, added to the bottom-up input inside a rectifier; top-down output is nearest-neighbour upsampled.", "page": 21},
+    {"name": "Recurrent readout", "what_it_does": "Readout self-connection omega_cat in B models; fully connected lateral readout weights W^l_cat in BLT.", "page": 22},
+    {"name": "Representational distance learning (dRDL)", "what_it_does": "Trains layers 2, 4 and 6 to match the time-resolved category RDMs of V1-3, V4t/LO and IT/PHC, with a 10 ms delay between regions.", "page": 22},
+    {"name": "Virtual cooling by dropout", "what_it_does": "Dropout applied independently to lateral and top-down convolution outputs at several keep probabilities, with the mean activity corrected.", "page": 24}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["H_{tau,n} layer activity at step tau", "h_cat,tau readout activity"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": ["batch size M", "dropout keep probability for each cooling condition", "initial values of weights, self-connections and readout weights", "weight-normalisation scale", "size of the fully connected top-down readout", "number of time steps T used in the losses", "magnitudes of brightness, saturation and contrast jitter", "GLM control predictor count (10 in text, 11 categorical in Supplemental Figure 1 caption)"],
+    "table_page": 35
+  },
+  "integration": {
+    "method": "Discrete time: one step per convolution, with a rectifier; training by Adam (learning rate 10^-3, beta_1 0.9, beta_2 0.999, epsilon-hat 10^-1). No ODE solver is stated.",
+    "step": "One DNN step per convolution. Supplemental Figure 5 frame labels read as about 5 ms per DNN step (figure read, approximate, p. 30). The paper does not state the step in ms in the text.",
+    "stated_on_page": 20
+  },
+  "simulations": [
+    {"name": "MEG RDA and GLM decomposition", "figure": "Figure 1C", "shows": "Unique variance over time for GIST, face and animacy predictors, with the reverse animacy cascade in IT/PHC and V4t/LO.", "inputs_printed": true},
+    {"name": "Granger analysis on RDMs", "figure": "Figure 2", "shows": "Granger influence between adjacent ROIs in both directions against a 50 ms pre-stimulus baseline.", "inputs_printed": true},
+    {"name": "dRDL training of ramping feedforward and BLT networks", "figure": "Figure 3B and 3C", "shows": "Training objective and held-out average distance trajectory correlations (BLT 0.95, 0.93, 0.97; ramping 0.83, 0.59, 0.47), Hittner test p < 0.0001.", "inputs_printed": true},
+    {"name": "Frame-by-frame RDM correlation and fMRI prediction", "figure": "Figure 3D", "shows": "BLT advantage over ramping models for MEG frames (Wilcoxon p < 0.005) and fMRI RDMs of the same participants (p < 0.001, p < 0.05, p < 0.001).", "inputs_printed": true},
+    {"name": "Classification", "figure": null, "shows": "Top-1 accuracy of about 64% for ramping models and 73.9% for BLT.", "inputs_printed": null},
+    {"name": "Virtual cooling of lateral and top-down outputs", "figure": "Figure 4", "shows": "Classification accuracy and frame-by-frame dynamics fit under dropout; strong effects of cooling top-down input into the V1-3 layer, with later layers more robust.", "inputs_printed": false},
+    {"name": "Off-the-shelf AlexNet and VGG16 comparison", "figure": "Supplemental Figure 7", "shows": "Single selected layer per ROI, bootstrap of 1000 repetitions; the paper says the off-the-shelf predictions are not time-varying and the recurrent models outperform them.", "inputs_printed": true},
+    {"name": "Noise ceiling", "figure": "Supplemental Figure 3", "shows": "Upper and lower noise-ceiling bounds per ROI and time point, and fraction of explainable variance.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "GIST effect in V1-3 from about 40 ms, peaking near 100 ms, persisting; later onset in IT/PHC", "source_cited": "Figure 1C, the paper's own MEG analysis of the Cichy, Pantazis and Oliva 2014 data set"},
+    {"finding": "Face category effect peaking at about 130 ms in all areas", "source_cited": "Figure 1C, the paper's own MEG analysis"},
+    {"finding": "Animacy division in IT/PHC (onset about 140 ms, peak about 160 ms), return to non-significance at about 200 ms, and reappearance in V4t/LO (onset about 220 ms, peak about 260 ms)", "source_cited": "Figure 1C, the paper's own MEG analysis"},
+    {"finding": "Granger influence from V4t/LO to V1-3 (peak just past 110 ms) and from IT/PHC to V4t/LO (peaks near 140 and 260 ms), in addition to the feedforward direction", "source_cited": "Figure 2, the paper's own MEG Granger analysis"},
+    {"finding": "BLT predicts frame-by-frame MEG RDMs and the same participants' fMRI RDMs better than ramping feedforward models", "source_cited": "Figure 3D, the paper's own comparison against held-out MEG and fMRI data"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Discrete-time rectifier network, not a shunting rate; lamina's ODE-fidelity rules do not map onto it directly",
+      "Batch size M not printed on any page",
+      "Dropout keep probabilities for each cooling condition not printed",
+      "Initialisation of weights, self-connections and readout not printed",
+      "Weight-normalisation scale not stated",
+      "Training run cannot be reproduced without guessing batch size and initialisation"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The RDL61 training image set (141,000 images, 61 categories), which is not in the text",
+      "The MEG RDM movies used as training targets; the text does not say whether raw Cichy et al. 2014 data or processed target RDMs are needed",
+      "Batch size, keep probabilities and initial values, which the paper does not print"
+    ]
+  },
+  "builds_on": [
+    {"work": "Spoerer, McClure and Kriegeskorte 2017", "relation": "extends"},
+    {"work": "McClure and Kriegeskorte 2016", "relation": "uses"},
+    {"work": "Cichy, Pantazis and Oliva 2014", "relation": "uses"},
+    {"work": "Carlson, Tovar, Alink and Kriegeskorte 2013", "relation": "uses"},
+    {"work": "Kriegeskorte, Mur and Bandettini 2008", "relation": "uses"},
+    {"work": "Goddard, Carlson, Dermody and Woolgar 2016", "relation": "uses"},
+    {"work": "Dhamala, Rangarajan and Ding 2008", "relation": "cites-for-equations"},
+    {"work": "Nili et al. 2014", "relation": "uses"},
+    {"work": "Maris and Oostenveld 2007", "relation": "uses"},
+    {"work": "Hittner, May and Silver 2003", "relation": "uses"},
+    {"work": "Oliva et al. 2008", "relation": "uses"},
+    {"work": "Glasser et al. 2016", "relation": "uses"},
+    {"work": "Krizhevsky, Sutskever and Hinton 2012 (AlexNet)", "relation": "compares"},
+    {"work": "Simonyan and Zisserman 2015 (VGG16)", "relation": "compares"},
+    {"work": "Kar et al. 2019", "relation": "compares"},
+    {"work": "Rajaei et al. 2019", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Spoerer, McClure and Kriegeskorte 2017 (BLT layer)", "McClure and Kriegeskorte 2016 (representational distance learning)", "Dhamala, Rangarajan and Ding 2008 (Granger measure)"],
+  "key_claims": [
+    {"claim": "Recurrent message passing is required to account for the human ventral stream dynamics", "page": 12},
+    {"claim": "The staggered emergence of GIST, face and animacy distinctions and the reverse animacy cascade appear difficult to reconcile with a feedforward-only model", "page": 5},
+    {"claim": "BLT networks reproduce the average representational distance trajectories of all three regions better than ramping feedforward networks", "page": 10},
+    {"claim": "Bidirectional Granger influence appears difficult to reconcile with confounding input from a third lower-level region", "page": 7},
+    {"claim": "Lateral and top-down connections in lower layers have larger effects on classification, and cooling top-down input into the V1-3 layer has strong effects", "page": 12}
+  ],
+  "limits_stated": [
+    "Two-fold cross-validation was chosen because of training time",
+    "The networks are trained on 141,000 novel images, not on the 92 experimental stimuli used for testing",
+    "The RDL objective operates on category-level RDMs, not on individual stimuli",
+    "The Granger model has no common-input term",
+    "The recurrent and feedforward models are only approximately parameter matched",
+    "The ramping feedforward models are a conservative control because pure feedforward DNNs are a special case of them",
+    "The off-the-shelf AlexNet and VGG16 RDM predictions are not time-varying"
+  ],
+  "open_points": [
+    "Number of GLM control predictors: the text gives 10 and names seven clusters; the Supplemental Figure 1 caption gives 11 categorical predictors plus Gist, real-world size and a constant. Which set was used is not settled.",
+    "FDR threshold for Granger: p < 0.05 in Methods, q < 0.05 in the Figure 2 caption",
+    "Whether the 64% and 73.9% classification figures use the 92 experimental stimuli or a separate held-out set; the text does not name it",
+    "Batch size, cooling keep probabilities and initial values of self-connection and readout weights are not printed",
+    "The RDL training horizon is 300 ms, but the ROI windows on p. 22 end at 300, 310 and 320 ms; the paper does not explain the difference",
+    "Figure values (Figure 4 axis, Figure 3 bars, Supplemental Figure 5 time labels) are approximate reads from figures",
+    "Venue is not in the indexed text; the running header says published in PNAS, and the record leaves venue null"
+  ],
+  "lamina": [
+    "kernel: weak; the paper uses a rectifier [.]_+ as its signal function, not a shunting rate",
+    "pathway: the lateral and top-down convolutions and the ramping self-connection are linear terms inside a rectifier; the paper has no habituative gates or rate gates",
+    "layer: a six-layer convolutional network with layers 2, 4 and 6 mapped to V1-3, V4t/LO and IT/PHC; not the laminar layers 6, 4 and 2/3",
+    "learning: trained by a dRDL error and a categorisation loss with Adam; no instar or outstar law",
+    "none: cartword, listparse, kg14, laminart, lightness, fillingin and match; the paper does not describe these, and does not describe ART search or reset"
+  ],
+  "verdict_note": "Kind stays model and the verdict stays partly: the BLT, ramping, readout, RDL, categorisation and overall-loss equations are printed on pp. 20 to 23, but no simulation has all its inputs printed, since the GLM control predictor count is unsettled (10 in the text, 11 in the Supplemental Figure 1 caption, p. 16), the source estimate's loose-constraint value is not printed (p. 15), and the batch size and initial values needed for the dRDL training are not printed (pp. 19 and 22).",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Index quality", "Port assessment"]
+  }
+}

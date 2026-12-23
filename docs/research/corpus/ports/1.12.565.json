@@ -1,0 +1,47 @@
+{
+ "tumbler": "1.12.565",
+ "headline": "Figure 24 (PDF 68; described on PDF 67): the Section 7 edge ODE for g = e^y and nu_inf = 0, drawn as a computed curve with space-like and time-like arcs. It is the only computed output in the paper; its main claims are proofs.",
+ "headline_page": "PDF 68 (Figure 24; described on PDF 67)",
+ "has_simulation": true,
+ "page_checked": true,
+ "one_line": "Mumford-Shah edge segmentation paper whose one computed result is the Section 7 ODE solution in Figure 24. The ODE is printed on PDF 67 and is buildable, but the start state and the integration settings are not printed. The paper's claim that all solutions coincide up to translation fails when the printed ODE is integrated from different start headings (curve widths differ), so the start state is needed.",
+ "equations_complete": true,
+ "state_variables": 3,
+ "quantitative_target": true,
+ "printed_items": 4,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 0,
+ "missing_inputs": 0,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "missing_total": 3,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 3,
+ "items": [
+  {
+   "item": "Start state (x0, y0, theta0) of the Figure 24 trajectory. The text (PDF 67) says all solutions for g = e^y are identical up to translation, but integrating the printed ODE from theta0 = 0.3, 0.8, 1.2, 2.0, 2.8, 3.1, 4.0, 5.0 gave curves of different x-width (0.32, 0.31, 0.18, 0.20, 0.32, 0.32, 0.38, 0.38), so the claim does not hold for the printed ODE and the start heading is needed",
+   "class": "initial-condition",
+   "page": 67,
+   "status": "no_source",
+   "source": "none",
+   "where": "none"
+  },
+  {
+   "item": "Integration method, step size and tolerance for the Figure 24 curve; the paper says the figure is computer-generated but names no solver, step or tolerance",
+   "class": "numerical-procedure",
+   "page": 68,
+   "status": "no_source",
+   "source": "none",
+   "where": "none"
+  },
+  {
+   "item": "Run length and stopping rule (how far the curve is integrated before it is drawn); the figure shows only a bounded frame, with no stated extent",
+   "class": "numerical-procedure",
+   "page": 68,
+   "status": "no_source",
+   "source": "none",
+   "where": "none"
+  }
+ ]
+}

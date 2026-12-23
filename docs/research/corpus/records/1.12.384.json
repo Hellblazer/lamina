@@ -1,0 +1,379 @@
+{
+  "tumbler": "1.12.384",
+  "title": "Laminar cortical dynamics of visual form and motion interactions during coherent object motion perception",
+  "authors": [
+    "J. Berzhanskaya",
+    "S. Grossberg",
+    "E. Mingolla"
+  ],
+  "year": 2007,
+  "venue": null,
+  "kind": "model",
+  "family": [
+    "laminar-vision",
+    "boundary-surface-vision"
+  ],
+  "tags": [
+    "3d-formotion",
+    "aperture-problem",
+    "terminators",
+    "v2-to-mt-selection",
+    "mt-to-v1-feedback",
+    "mt-mst-grouping",
+    "chopsticks-illusion",
+    "lorenceau-alais-shapes",
+    "gelatinous-ellipses",
+    "habituation",
+    "bipole-grouping",
+    "anisotropic-filters"
+  ],
+  "summary": "The paper presents 3D FORMOTION, a laminar model of how form (V1, V2) and motion (V1, MT, MST) streams interact so that partly occluded motion fragments group into one object's motion or separate in depth. It combines V2-to-MT boundary selection, MT-to-V1 feedback, feature tracking along contours and an MT-MST grouping loop. Three psychophysical data sets are simulated: Lorenceau and Alais shapes behind apertures, the chopsticks illusion with visible and invisible occluders, and rotating ellipses. The simulated outputs are shown as figures, and the comparisons with data are qualitative. Depth assignment in the form stream is done by simulation code once a T-junction is detected. Lesion runs show which connections each result depends on.",
+  "named_models": [
+    "3D FORMOTION",
+    "FACADE",
+    "Boundary Contour System"
+  ],
+  "mechanisms": [
+    {
+      "name": "habituative transmitter gate",
+      "what_it_does": "Weakens signals from static inputs, so static occluders give weaker motion and moving terminators give strong signals.",
+      "page": "PDF 38"
+    },
+    {
+      "name": "opponent direction inhibition with null-direction veto",
+      "what_it_does": "Directional interneurons and transient cells inhibit the null direction, giving direction selectivity over a range of speeds.",
+      "page": "PDF 38 to 39"
+    },
+    {
+      "name": "short-range anisotropic filter",
+      "what_it_does": "Elongated filter along the preferred direction, with a scale-specific threshold; strengthens feature-tracking signals at unoccluded line ends and corners.",
+      "page": "PDF 39 to 40"
+    },
+    {
+      "name": "spatial competition with anisotropic excitation and isotropic inhibition",
+      "what_it_does": "Same-direction competition at one scale, with opponent inhibition and endstopping; proposed for V1 layer 4B.",
+      "page": "PDF 40"
+    },
+    {
+      "name": "V2-to-MT formotion selection",
+      "what_it_does": "Modulatory on-centre off-surround from V2 boundaries gates V1 motion signals at the depth of each boundary.",
+      "page": "PDF 41"
+    },
+    {
+      "name": "MT long-range anisotropic filter with squaring",
+      "what_it_does": "Long-range integration of motion across occluders in MT layer 2/3; squaring gives winner-take-all over direction.",
+      "page": "PDF 42"
+    },
+    {
+      "name": "MST grouping and direction competition",
+      "what_it_does": "Sums MT direction signals convergently, picks a winning direction per depth, and feeds back to MT so grouping propagates over cycles.",
+      "page": "PDF 42 to 43"
+    },
+    {
+      "name": "attention spot",
+      "what_it_does": "Biases MT and MST toward one chopstick end; used only in the invisible-occluder chopsticks run.",
+      "page": "PDF 43"
+    },
+    {
+      "name": "MT-to-V1 feedback",
+      "what_it_does": "Sums motion signals at a given depth into V1 complex cells, scale- and depth-specific but neither orientation- nor direction-specific; can start figure-ground separation.",
+      "page": "PDF 44"
+    },
+    {
+      "name": "cross-orientation competition, hypercomplex endstopping and bipole grouping",
+      "what_it_does": "Form-stream boundary completion over gaps from collinear flanks; a T-junction is resolved by an orientation dominance ratio.",
+      "page": "PDF 45 to 47"
+    }
+  ],
+  "equations": {
+    "numbered_count": 43,
+    "state_variables": [
+      "x",
+      "z",
+      "b",
+      "c",
+      "e",
+      "f",
+      "h",
+      "n",
+      "y",
+      "q",
+      "m",
+      "N",
+      "T",
+      "M",
+      "O",
+      "S",
+      "G",
+      "H",
+      "alpha"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": [
+      "C_m (A2)",
+      "g_leak (A2, A3)",
+      "k_v2 (A28)",
+      "T (A43)",
+      "integration step size",
+      "range S in the sum over s < S (A21)",
+      "stimulus geometry for Figures 10 to 19 (rotation radius, speed, frame interval)",
+      "satellite stimulus parameters for Figure 16"
+    ],
+    "table_page": "PDF 49 to 51"
+  },
+  "integration": {
+    "method": "Fourth-order Runge-Kutta with a fixed step; simple cells (A23 to A26) computed at equilibrium; layers are 60 by 60",
+    "step": null,
+    "stated_on_page": "PDF 37"
+  },
+  "simulations": [
+    {
+      "name": "Lorenceau-Alais diamond, visible occluders",
+      "figure": "Figure 10",
+      "shows": "MT output in four quadrants of the trajectory, consistent with circular motion",
+      "inputs_printed": false
+    },
+    {
+      "name": "Lorenceau-Alais arrow, invisible occluders",
+      "figure": "Figure 11",
+      "shows": "MT output in four frames for translational motion of two shapes",
+      "inputs_printed": false
+    },
+    {
+      "name": "Chopsticks, invisible occluders",
+      "figure": "Figure 12",
+      "shows": "Opposite-moving MT output in D1 (rightward) and D2 (leftward); two bars separate in depth",
+      "inputs_printed": false
+    },
+    {
+      "name": "Chopsticks bipole output with and without motion bias",
+      "figure": "Figure 13",
+      "shows": "Scale-1 bipole boundary output before and after motion bias",
+      "inputs_printed": false
+    },
+    {
+      "name": "Chopsticks, visible occluders",
+      "figure": "Figure 14",
+      "shows": "Weak motion in D1 and coherent vertical motion in D2",
+      "inputs_printed": false
+    },
+    {
+      "name": "Gelatinous ellipses, thick and thin",
+      "figure": "Figure 15",
+      "shows": "Thin ellipse gives tangential motion (rigid percept); thick ellipse gives motion perpendicular to the boundary (non-rigid percept)",
+      "inputs_printed": false
+    },
+    {
+      "name": "Ellipses with satellites",
+      "figure": "Figure 16",
+      "shows": "MT output for satellites moving circularly (thick ellipse) or in and out (thin ellipse); the depth-dependent capture is not simulated",
+      "inputs_printed": false
+    },
+    {
+      "name": "Lesion: no MT-to-V1 feedback",
+      "figure": "Figure 17",
+      "shows": "Neither chopstick boundary wins the near depth, so the chopsticks do not separate in depth",
+      "inputs_printed": null
+    },
+    {
+      "name": "Lesion: no MST feedback",
+      "figure": "Figure 18",
+      "shows": "Multiple spurious directions in D2",
+      "inputs_printed": null
+    },
+    {
+      "name": "Lesion: no V2-to-MT selection",
+      "figure": "Figure 19",
+      "shows": "Unwanted motion in D1",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Lorenceau-Alais shape differences: the diamond gives more correct responses than the cross or arrow, and visible occluders are easier than invisible ones",
+      "source_cited": "Lorenceau and Alais (2001)"
+    },
+    {
+      "finding": "Chopsticks illusion: visible occluders give one vertical X motion; invisible occluders give two horizontal bars moving in opposite directions",
+      "source_cited": "Anstis (1990)"
+    },
+    {
+      "finding": "Rigid or non-rigid percept of rotating ellipses",
+      "source_cited": "Weiss and Adelson (2000)"
+    },
+    {
+      "finding": "Intrinsic and extrinsic terminators are weighted differently in a barberpole display",
+      "source_cited": "Lidén and Mingolla (1998); Duncan, Albright and Stoner (2000)"
+    },
+    {
+      "finding": "Suppression of motion along visible occluders and weaker responses in the middle of a grating than at its edges (described as consistent, not simulated)",
+      "source_cited": "Pack, Gartland and Born (2004)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "T, the threshold in A43, is not printed on any page",
+      "k_v2, the gain in A28, is not printed on any page",
+      "integration step size is not printed",
+      "short-range filter sigmas are reversed between the text and Table A1 at both scales",
+      "J and L kernel sigma_x and sigma_y are reversed between the text and Table A1",
+      "A40 prints D_2 while the text gives D = 0.2",
+      "the bracket glyph in A23, A24, A29, A39 and A40 is read as a rectifier only as a working assumption",
+      "form-stream depth assignment is algorithmic (code once a T-junction is detected), not dynamics",
+      "stimulus geometry for Figures 10 to 19 and satellite parameters for Figure 16 are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "full FACADE depth-separation stages (Kelly and Grossberg 2000; Grossberg and Yazdanbakhsh 2005), which this paper does not print",
+      "values for T, k_v2 and the integration step from another source or a fitting procedure",
+      "resolution of the text-versus-table sigma conflicts"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Baloch and Grossberg (1997)",
+      "relation": "uses"
+    },
+    {
+      "work": "Chey, Grossberg and Mingolla (1997)",
+      "relation": "uses"
+    },
+    {
+      "work": "Chey, Grossberg and Mingolla (1998)",
+      "relation": "uses"
+    },
+    {
+      "work": "Francis and Grossberg (1996)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg, Mingolla and Viswanathan (2001)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1994, 1997); Kelly and Grossberg (2000); Grossberg and Yazdanbakhsh (2005); FACADE boundary theory",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Rudd (1989, 1992)",
+      "relation": "uses"
+    },
+    {
+      "work": "Raizada and Grossberg (2003)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Kelly (2000)",
+      "relation": "cites-for-parameters"
+    },
+    {
+      "work": "Lorenceau and Alais (2001)",
+      "relation": "compares"
+    },
+    {
+      "work": "Lidén and Pack (1999)",
+      "relation": "compares"
+    },
+    {
+      "work": "Weiss and Adelson (2000)",
+      "relation": "compares"
+    },
+    {
+      "work": "Wilson, Ferrera and Yo (1992)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The model explains the Lorenceau-Alais differences without a veto process, using anisotropic receptive fields that integrate motion across apertures.",
+      "page": "PDF 28 to 35"
+    },
+    {
+      "claim": "Invisible occluders make the two chopsticks separate in depth, one moving right in D1 and one moving left in D2; visible occluders give one coherent vertical motion.",
+      "page": "PDF 21 to 25"
+    },
+    {
+      "claim": "The rigid or non-rigid percept of an ellipse follows from the spatial distribution of grouped motion directions.",
+      "page": "PDF 25 to 27"
+    },
+    {
+      "claim": "Motion can start figure-ground separation when form cues are absent, through MT-to-V1 feedback.",
+      "page": "PDF 12"
+    },
+    {
+      "claim": "Feature-tracking signals propagate through the large kernel P, so one direction wins at each point, and squaring in the long-range filter gives winner-take-all dynamics.",
+      "page": "PDF 42"
+    },
+    {
+      "claim": "Intrinsic and extrinsic terminators can already be told apart in the V1 input stage, established in part by habituation of transient cells to static boundaries.",
+      "page": "PDF 4 to 5"
+    }
+  ],
+  "limits_stated": [
+    "The model is lumped: no multi-compartment neurons and no single-cell rate fits.",
+    "Full FACADE depth separation, filling-in and binocular inputs are not simulated.",
+    "The choice of boundary completion over the crossing gap is made by a motion bias the paper does not derive.",
+    "Depth separation of boundaries is assigned by simulation code once a T-junction is detected.",
+    "The long-range kernel at motion Level 5 uses one scale; the short-range filters use two. A fuller model with more scales is left as a further step.",
+    "ON and OFF channels do not interact.",
+    "Motion-to-form projections affecting boundary position are left to a follow-up.",
+    "Direct experiments testing the V2-to-MT and MST-to-MT selections remain to be done, and the suppression of motion in the near depth remains to be shown.",
+    "The feedforward versus feedback distinction in V1 cannot be settled from Pack et al. (2004).",
+    "Parameters were not chosen from single-cell firing data; no fitting procedure is described.",
+    "The depth-dependent satellite captures are not simulated."
+  ],
+  "open_points": [
+    "T in A43 is not printed on any page.",
+    "k_v2 in A28 is not printed on any page.",
+    "Integration step size is not printed on any page.",
+    "Short-range filter sigmas and the J and L kernel sigmas conflict between the text and Table A1.",
+    "The text gives K3 = 20 after A8, and Table A1 gives K4 = 20; the note uses 20.",
+    "A40 prints D_2 while the text gives D = 0.2; the symbol the simulation used is not stated.",
+    "The bracket glyph in A23, A24, A29, A39 and A40 is a floor-shaped glyph with no superscript plus; the rectifier reading is a working assumption.",
+    "Whether the index s < S in A21 refers to a scale sum defined elsewhere.",
+    "Figure 16: the text says the depth-dependent captures are not simulated, but the figure prints MT output for the satellite displays.",
+    "Stimulus geometry (rotation radius, speed, frame interval) for Figures 10 to 19 is not printed.",
+    "No venue is printed; the year 2007 is the catalog value, consistent with the January 2007 revision.",
+    "The reference list was read from the text layer and not checked against originals."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "Shunting on-centre off-surround and divisive normalisation (A2, A3, A11, A28, A30); signal functions and rectifier brackets (A40, A23, A29, A39)."
+    },
+    {
+      "area": "pathway",
+      "how": "Habituative transmitter gate (A6); anisotropic short- and long-range kernels (A9, A10, A12, A18); opponent direction inhibition (A7, A8, A20); V2-to-MT modulatory selection (A14, A15); MT-to-V1 feedback (A29)."
+    },
+    {
+      "area": "layer",
+      "how": "Proposed laminar placements: V1 layer 4C and 4B for transient cells and spatial competition (A4 to A8, A11); MT layer 4 for V2-gated selection (A14); MT layer 2/3 for long-range filter and MST feedback (A16 to A18); V1 layer 2/3 for MT feedback through apical dendrites. Layer 6 is not used; MSTv is a separate level."
+    },
+    {
+      "area": "laminart",
+      "how": "The form stream is a reduced Boundary Contour System with hypercomplex, orientation-competition and bipole stages (A30 to A42); the paper does not name LAMINART."
+    },
+    {
+      "area": "match",
+      "how": "The paper says its V2-to-MT, MST-to-MT and MT-to-V1 selections are modulatory on-centre off-surround networks following ART, and attention priming (A22) biases the modulated stages; no ART search or reset is modelled."
+    },
+    {
+      "area": "cartword, listparse, kg14, lightness, fillingin, learning",
+      "how": "none"
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line. The note records Audit A and Audit B, two Codex reconciliation passes, an equation reconciliation (5 bracket rows differed and were corrected), and a merge repair check (36 of 43 statements correct, 7 wrong, all page citations and corrected).",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations (Brackets)",
+      "Parameters (text and Table A1 conflicts)",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The paper prints 43 equations (A1 to A43) for its own 3D FORMOTION model, but the fixed integration step is not printed on any page (the numerical method is on PDF 37), and every reported simulation depends on it, so no simulation is fully printed and the verdict is partly rather than yes."
+}

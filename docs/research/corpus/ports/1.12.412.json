@@ -1,0 +1,63 @@
+{
+  "tumbler": "1.12.412",
+  "headline": "Fig 1 A to C (p. 3): the trained dopamine model's burst to reward in the naive run (A), the burst moved to the CS after training (B), and the transient dip when reward is omitted (C).",
+  "headline_page": "p. 3",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "missing_total": 5,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "printed_items": 70,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 5,
+  "state_variables": 11,
+  "quantitative_target": true,
+  "one_line": "Dopamine-cell model with a fast excitatory pathway and a learned, adaptively timed striosomal inhibition; the headline is Fig 1 A to C, the naive burst, the burst moved to the CS after training, and the omission dip. Equations and Table 2 are printed; initial values, the training schedule, the ODE step control, the noise sampling and the between-trial state handling are not.",
+  "items": [
+    {
+      "item": "Initial values of the state variables S, W_iS, P, U_P, D, Dbar, x_ij, G_ij, Y_ij, Z_ij and V; Table 1 (p. 16) names them without values",
+      "class": "initial-condition",
+      "page": "13-18",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Training schedule for the trained conditions of Fig 1B and 1C (and Fig 2): the number of learning trials and the rule that ends training ('as training neared completion', p. 10); the text gives only 'a series of simulated learning trials' (p. 16)",
+      "class": "input",
+      "page": "10, 16",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Adaptive step-size control and error tolerance for the fourth-order Runge-Kutta solver (p. 16 says only 'adaptive step size')",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Gaussian noise sampling method and random seed for the epsilon term of the integrate-and-fire model (eq 14 gives the variance sigma_noise^2 only)",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Whether the ODE state carries over between the 10 s trials or resets at each trial start; the text states the trial length and timing but not the reset rule",
+      "class": "numerical-procedure",
+      "page": "16",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

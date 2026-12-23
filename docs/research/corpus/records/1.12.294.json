@@ -1,0 +1,107 @@
+{
+  "tumbler": "1.12.294",
+  "title": "Self-Organizing Memory Based on Adaptive Resonance Theory for Vision and Language Navigation",
+  "authors": ["Wu", "Hu", "Xu", "Qin", "Yin"],
+  "year": 2023,
+  "venue": "Mathematics 2023, 11, 4192",
+  "kind": "model-application",
+  "family": ["art-unsupervised", "spatial-navigation", "machine-learning-application"],
+  "tags": ["smart", "fusion-art", "em-art", "sm-art", "topological-memory", "vigilance", "vision-and-language-navigation", "vln-ce", "landmark-extraction", "clip", "gpt-3", "dd-ppo"],
+  "summary": "Wu et al. (2023) present SMART, a memory for vision-and-language navigation in continuous space built from fusion ART networks. EM-ART groups exploration observations into episodes, and SM-ART links the episodes into a directed topological graph. At navigation time GPT-3 extracts landmark phrases from the instruction, CLIP matches them to graph nodes, and DD-PPO follows the waypoints; no pretrained navigation component is trained on VLN data. On VLN-CE val-unseen the system reaches SR 31 and SPL 27, against SR 23 and SPL 19 for the CMTP baseline, and SR 32 on test. The authors report that vigilance 0.98 gave the best success rate in their sweep. The paper is an engineering application of ART, not a laminar circuit model.",
+  "named_models": ["SMART", "EM-ART", "SM-ART", "Fusion ART", "GPT-3", "CLIP", "DD-PPO", "CMTP", "Seq2Seq", "CMA", "Waypoint Model", "LAW", "SASRA"],
+  "mechanisms": [
+    {"name": "Fusion ART choice function", "what_it_does": "Scores each F2 node by a gamma-weighted fuzzy-AND overlap of the inputs with its weights, divided by alpha plus the weight norm.", "page": 6},
+    {"name": "Template match and vigilance reset", "what_it_does": "The winning node resonates when its normalised fuzzy-AND match is at least vigilance rho in every channel; otherwise search continues.", "page": 6},
+    {"name": "Template learning", "what_it_does": "On resonance the winning weights move toward the fuzzy AND of input and old weights at learning rate beta.", "page": 6},
+    {"name": "Winner-take-all category competition", "what_it_does": "Sets the selected F2 node to 1 and all others to 0.", "page": 6},
+    {"name": "EM-ART F2 decay and F3 episode recall", "what_it_does": "F2 activations decay over time so a graded pattern encodes event order; F3 learns one episode node per trajectory and reads back a whole episode from a partial cue. Described in words only.", "page": 7},
+    {"name": "SM-ART one-hot and one-cold edge coding", "what_it_does": "Encodes source event, target event and normalised distance as three input channels, so that the fuzzy AND of edges keeps the smaller distance.", "page": 8},
+    {"name": "Node-landmark matching", "what_it_does": "Scores graph nodes against CLIP text embeddings of the landmarks and takes the highest-probability node. The probability is named but not given by a formula.", "page": 10}
+  ],
+  "equations": {
+    "numbered_count": 5,
+    "state_variables": ["T_j (choice value)", "x^k (input activity)", "w_j^k (weight vector)", "m_J^k (template match)", "h_ij (normalised edge distance)", "S_i (semantic fragment)", "ESR (extraction success rate)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["alpha (only the constraint alpha >= 0 is printed)", "SM-ART vigilance", "SM-ART choice parameter", "CLIP embedding dimension", "training and inference hyperparameter values", "planner parameters", "numerical method and step size"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": false},
+  "simulations": [
+    {"name": "Graph construction with two input patterns", "figure": "Table 1 (p. 13); Figures 6 and 7 (pp. 12-13)", "shows": "Nodes, edges per scene, average edge length and edges per node for the panoramic and partial-view patterns and for two earlier graphs (MP3D, Hong2022). The panoramic pattern was chosen for the sparser graph.", "inputs_printed": true},
+    {"name": "Vigilance sweep", "figure": "Figure 8 (p. 14)", "shows": "Event-node count and success rate against vigilance rho from 0.7 to 1.0. Success is reported to peak at 0.98. Values read from the figure are approximate.", "inputs_printed": true},
+    {"name": "Landmark extraction comparison", "figure": "Table 2 (p. 15)", "shows": "ESR for six language models or methods on 50 annotated instruction-landmark pairs; GPT-3 scores highest at 0.837.", "inputs_printed": true},
+    {"name": "VLN-CE navigation evaluation", "figure": "Table 3 (p. 15)", "shows": "TL, NE, nDTW, OSR, SR and SPL for SMART and the baselines on val-unseen, and OSR, SR and SPL on test.", "inputs_printed": true},
+    {"name": "Qualitative navigation episode", "figure": "Figure 9 (p. 16)", "shows": "One instruction followed to the target, with extracted landmarks, the matched node, planned waypoints and the travelled path. The text gives no quantitative reading.", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "EM-ART F2 decay rule and gradient encoding of event order are described in words only (p. 7)",
+      "F3 episode learning law is described in words only (p. 7)",
+      "EM-ART and SM-ART learning equations are not printed",
+      "SM-ART vigilance and choice values are not printed",
+      "Node-landmark probability P(v_i | l_j) and its similarity function are named but not defined by a formula (p. 10)",
+      "The planner that turns matched nodes into a path is named but not described (p. 11)",
+      "The alpha value is not printed (p. 6)",
+      "The CLIP embedding dimension is not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The EM-ART and SM-ART learning equations, from the architecture papers or the authors' code",
+      "The planning algorithm and node-landmark similarity function, from the authors' code",
+      "Pretrained GPT-3, CLIP and DD-PPO, used by the paper without retraining"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
+    {"work": "Wang, Tan and Teow (2016)", "relation": "uses"},
+    {"work": "Tan, Carpenter and Grossberg (2007)", "relation": "uses"},
+    {"work": "Tan, Subagdja, Wang and Meng (2019)", "relation": "uses"},
+    {"work": "Wang, Subagdja, Tan and Starzyk (2012), EM-ART", "relation": "uses"},
+    {"work": "Hu, Subagdja, Tan and Yin (2021), SM-ART", "relation": "uses"},
+    {"work": "Brown et al. (2020), GPT-3", "relation": "uses"},
+    {"work": "Radford et al. (2021), CLIP", "relation": "uses"},
+    {"work": "Wijmans et al. (2019), DD-PPO", "relation": "uses"},
+    {"work": "Krantz et al. (2020), VLN-CE and Seq2Seq and CMA", "relation": "compares"},
+    {"work": "Chen et al. (2021), CMTP", "relation": "compares"},
+    {"work": "Krantz et al. (2021), Waypoint Model", "relation": "compares"},
+    {"work": "Raychaudhuri et al. (2021), LAW", "relation": "compares"},
+    {"work": "Irshad et al. (2021), SASRA", "relation": "compares"},
+    {"work": "Hong et al. (2022)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "SMART builds a topological memory from exploration trajectories with no annotated training data, and no pretrained navigation component is trained on VLN data.", "page": 15},
+    {"claim": "On VLN-CE val-unseen, SMART reaches SR 31 and SPL 27, against SR 23 and SPL 19 for CMTP, and on test reaches SR 32.", "page": 15},
+    {"claim": "Vigilance 0.98 gave the best success rate in the authors' sweep, and too few or too many event nodes both lower success.", "page": 14},
+    {"claim": "The panoramic input pattern gives a sparser graph than the partial-view pattern.", "page": 13},
+    {"claim": "GPT-3 gives the best landmark extraction score among the compared models, with ESR 0.837 on 50 annotated pairs.", "page": 15}
+  ],
+  "limits_stated": [
+    "The framework fails when an instruction has no salient landmark (Section 5.4, p. 16).",
+    "Landmarks that fill a small part of the panoramic image may affect matching performance (p. 16).",
+    "Several similar objects in one house make it hard to tell which one a landmark refers to (p. 16).",
+    "Improving the pretrained models is named as the most direct way to raise the success rate (p. 16)."
+  ],
+  "open_points": [
+    "The page 14 success-rate sentence is printed as \"0.9-0.1\" and its peak wording is inconsistent; Figure 8 places the peak at 0.98, and the note reads the phrase as meaning above 0.98.",
+    "The planner in Section 3.3.2 is named only as a planning algorithm, and P(v_i | l_j) has no formula.",
+    "The shortcut-discovery and cognitive-explanation claims have no measurement in the text beyond the qualitative Figure 9.",
+    "CMTP has no test-set numbers in Table 3, and the text compares with CMTP only on val-unseen.",
+    "The meanings of TL, NE, nDTW and OSR are not defined in the text beyond their names."
+  ],
+  "lamina": [
+    "match: fusion ART choice (1) and vigilance match (2) with fuzzy AND are the ART search and reset that the match package implements.",
+    "learning: template learning (3) with learning rate beta is an ART template law; the EM-ART and SM-ART learning laws are not printed.",
+    "kernel: none; the paper prints no shunting rate or signal function.",
+    "pathway, layer, cartword, listparse, kg14, laminart, lightness, fillingin: none; the paper has no laminar layers, masking fields or working-memory circuit."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The EM-ART and SM-ART learning equations are not printed, the F2 decay and F3 episode law are given in words only (p. 7), and the paper sends the reader to its architecture papers for them, so the equations needed to build SMART are not in this paper; the fusion ART equations (1) to (3) alone do not build it (p. 6)."
+}

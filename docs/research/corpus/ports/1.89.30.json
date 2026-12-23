@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.89.30",
+  "headline": "TD-FALCON learns the 16 by 16 minefield task with immediate reward, with success above 90 percent after about 1000 trials (Fig. 2, PDF p. 9).",
+  "headline_page": "9",
+  "equations_complete": false,
+  "missing_total": 7,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 4,
+  "state_variables": 8,
+  "quantitative_target": true,
+  "one_line": "TD-FALCON, a fuzzy ART network storing Q-values in its reward field, reaches 90 percent success in 1000 trials on a 16 by 16 minefield.",
+  "items": [
+    {
+      "item": "Match-tracking vigilance increment: the amount the sensory vigilance is raised above the current match (only 'slightly larger than' is given)",
+      "class": "numerical-procedure",
+      "page": "5",
+      "status": "named_source_not_held",
+      "source": "1.12.315 (Carpenter, Grossberg & Reynolds 1991, ARTMAP), named for match tracking",
+      "where": "Held note gives no numeric increment (ARTMAP PDF pp. 13, 18, 23)"
+    },
+    {
+      "item": "Fuzzy AND operator used in the choice, match and learning equations",
+      "class": "function-or-kernel",
+      "page": "4",
+      "status": "resolved_by_held",
+      "source": "1.12.275 (Carpenter, Grossberg & Rosen 1991, Fuzzy ART), named for fuzzy ART operations",
+      "where": "1.12.275 note, eq (3), PDF p. 6: componentwise minimum"
+    },
+    {
+      "item": "Target-bearing encoding (eight values over the forward view)",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "Paper points to no source; scheme not given on any page"
+    },
+    {
+      "item": "Sonar geometry beyond five sensors over 180 degrees (sensor angles, range and obstacle detection)",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "Paper points to no source; only s_i = 1/d_i is printed"
+    },
+    {
+      "item": "Mine placement rule within a trial configuration (randomly generated, placement rule not given)",
+      "class": "input",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Gordan & Subramanian 1997 (named as the similar underwater minefield domain; not in collection)",
+      "where": "Paper gives no placement rule and does not attribute one to Gordan & Subramanian"
+    },
+    {
+      "item": "Tie-breaking rule when two F2 choice values are equal",
+      "class": "numerical-procedure",
+      "page": "4",
+      "status": "no_source",
+      "source": "",
+      "where": "Paper points to no source; held note states the rule is not given"
+    },
+    {
+      "item": "Units or scale of the remaining distance rd in the immediate utility 1/(1 + rd)",
+      "class": "constant",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "Paper defines rd only as the remaining distance; no units or scale"
+    }
+  ]
+}

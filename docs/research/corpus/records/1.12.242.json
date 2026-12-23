@@ -1,0 +1,121 @@
+{
+  "tumbler": "1.12.242",
+  "title": "Combining distributed and localist computations in real-time neural networks",
+  "authors": ["Gail A. Carpenter"],
+  "year": 1999,
+  "venue": "Behavioral and Brain Sciences (commentary on Page's target article); technical report CAS/CNS TR-99-028, November 1999",
+  "kind": "theory-no-equations",
+  "verdict_note": "The commentary proposes dART mechanisms (dynamic weight, distributed instar rule, localist top level) only in prose and prints no model equation, the two inline expressions on pp. 3 and 4 being constraints, so the kind is theory-no-equations and the port verdict stays not-a-model.",
+  "family": ["art-unsupervised", "learning-laws"],
+  "tags": [
+    "dart",
+    "localist-vs-distributed",
+    "instar-rule",
+    "dynamic-weight",
+    "uncommitted-node-learning",
+    "exemplar-memory",
+    "vigilance",
+    "threshold",
+    "catastrophic-interference",
+    "winner-take-all",
+    "localist-manifesto"
+  ],
+  "summary": "Carpenter's commentary on Mike Page's localist manifesto argues that a localist top level in a hierarchy of more than two levels could inherit the drawbacks of distributed networks, such as interference and slow learning. It names the limits of Page's learning module, which is defined only for binary inputs and learns only at uncommitted nodes, so each category is one exemplar. The author's distributed ART (dART) family, described in words only, is offered as a way to get fast and slow learning, distributed and localist codes, and no catastrophic forgetting. No model is simulated and no data are reported.",
+  "named_models": ["dART (distributed ART)", "Page's localist learning module", "ART"],
+  "mechanisms": [
+    {
+      "name": "dynamic weight (dART)",
+      "what_it_does": "Replaces the path weight with a value that is a joint function of the current coding-node activation and long-term memory (LTM).",
+      "page": 2
+    },
+    {
+      "name": "distributed instar rule",
+      "what_it_does": "Generalises the instar rule to distributed codes; with it, dynamic weights bound the sum of all LTM changes, even with fast learning. Named, not written out.",
+      "page": null
+    },
+    {
+      "name": "localist top level with distributed lower levels",
+      "what_it_does": "Level n stays localist (winner-take-all) while the code may spread over levels 1 to n-1.",
+      "page": null
+    },
+    {
+      "name": "uncommitted-node learning module (Page)",
+      "what_it_does": "An uncommitted node encodes the current input when a threshold decision is met; learning happens only there, so each category is one exemplar. Defined in words only.",
+      "page": 3
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["a_j (activation of target L2 node j)", "a (input pattern)", "|a| (norm of a)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["threshold (theta) for Page's uncommitted-node decision", "vigilance (rho) of ART"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "Commentary prints no circuit; dART is described in words only.",
+      "The distributed instar rule and the dART dynamic weight are named but not written out.",
+      "Page's learning module is given in words, with one inline identity (p. 4) and no displayed equation.",
+      "No layer sizes, connection signs or kernels are given."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The dART equations from Carpenter 1996, Carpenter 1997 and Carpenter, Milenova & Noeske 1998.",
+      "The original instar equation (equation 10, section 4.4), which belongs to Page's target article and is not reproduced here."
+    ]
+  },
+  "builds_on": [
+    {"work": "Page (target article; year not stated in the extracted text)", "relation": "compares"},
+    {"work": "Carpenter 1996", "relation": "extends"},
+    {"work": "Carpenter 1997", "relation": "extends"},
+    {"work": "Carpenter, Milenova & Noeske 1998", "relation": "extends"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter 1996 (dART)",
+    "Carpenter 1997 (dART)",
+    "Carpenter, Milenova & Noeske 1998 (dART)",
+    "Page (target article), equation (10), section 4.4 (instar rule; attribution presumed, not stated in the text)"
+  ],
+  "key_claims": [
+    {"claim": "The dART network permits fast and slow learning, distributed and localist codes, and learning without catastrophic forgetting.", "page": 2},
+    {"claim": "With the distributed instar rule, dynamic weights bound the sum of all LTM changes, even with fast learning.", "page": null},
+    {"claim": "Page's hierarchical definition implies that a localist system with more than two levels could inherit the drawbacks as well as the benefits of distributed networks.", "page": null},
+    {"claim": "Page's learning module is a valuable tool for unifying and clarifying diverse formalisms, but a fuller computational development is needed for a stand-alone network.", "page": null},
+    {"claim": "A more fully specified localist model could permit learning at committed nodes, creating prototype as well as exemplar memories while still resisting catastrophic interference.", "page": null}
+  ],
+  "limits_stated": [
+    "Page's learning module is skeletal by design.",
+    "It is defined only for binary inputs; its identity a.a = |a| = ||a||^2 holds only when a is binary.",
+    "It has no learning at committed nodes, so each category is a single exemplar.",
+    "Its continuous-activation extension is not a straightforward substitution.",
+    "A fuller computational development is needed before a stand-alone network can be claimed."
+  ],
+  "open_points": [
+    "The print year and volume of the Behavioral and Brain Sciences commentary are not printed on any page. The catalog year 2000 does not match the November 1999 date of the technical report.",
+    "The exact form of the dART dynamic weight and distributed instar rule is not in the extracted text.",
+    "Equation (10) for the instar rule is presumably Page's; the text does not say so.",
+    "The threshold and vigilance glyphs print as empty boxes on the page image (PDF p. 3); their identity as theta and rho rests on the text layer and the surrounding words.",
+    "Whether the reference list is complete cannot be settled from the extracted text; the page image shows each entry once, so the splices are extraction damage."
+  ],
+  "lamina": [
+    "match: the commentary compares Page's threshold decision with ART vigilance matching, somewhat analogously, and names the low-vigilance remapping passage; no ART search or reset mechanism is written out.",
+    "learning: the distributed instar rule and the dART dynamic weight, which bound LTM change under fast learning; both are named but not specified, so they cannot be ported from this paper.",
+    "pathway: the dynamic weight as a joint function of coding-node activation and LTM is the nearest pathway term; its form is not given.",
+    "kernel: none; the only printed expressions are a_j > 0 and a.a = |a| = ||a||^2, which are constraints, not shunting or signal functions.",
+    "layer, cartword, listparse, kg14, laminart, lightness, fillingin: none."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Its Codex reconciliation checked 10 rows, found 1 disagreement (S3, note wrong) and 3 material corrections, and Audit A overturned 0 absence claims.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

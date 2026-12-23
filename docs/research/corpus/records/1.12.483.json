@@ -1,0 +1,284 @@
+{
+  "tumbler": "1.12.483",
+  "title": "Neural dynamics of surface perception: Boundary webs, illuminants, and shape-from-shading",
+  "authors": ["Stephen Grossberg", "Ennio Mingolla"],
+  "year": 1987,
+  "venue": "Computer Vision, Graphics, and Image Processing 37, 116-165 (1987)",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "boundary-web",
+    "oc-filter",
+    "cc-loop",
+    "bipole-cells",
+    "dipole-field",
+    "filling-in",
+    "end-cutting",
+    "shape-from-shading",
+    "multiple-scales",
+    "texture-gradient",
+    "highlights-gloss",
+    "boundary-contour-feature-contour"
+  ],
+  "summary": "Grossberg and Mingolla extend boundary contour and feature contour theory from boundaries and brightness to surface perception, with shape-from-shading as the main case. A multiple-scale network of oriented-contrast masks, two competitive stages, a dipole field, bipole cooperation and feedback generates a boundary web from a smooth luminance gradient, with no illuminant estimate. The authors claim the web nests across spatial scales, completes across gaps such as retinal veins, and that filled-in brightness carries relative depth. Simulations are qualitative equilibrium pictures on shaded and textured ellipsoids. The appendix gives the single-scale boundary equations (A1 to A25), but the paper prints almost no parameter values, so the model cannot be rebuilt without guessing them.",
+  "named_models": [
+    "Boundary contour system (BCS) and feature contour system (FCS)",
+    "OC filter (oriented contrast masks)",
+    "CC loop (cooperative-competitive feedback loop)"
+  ],
+  "mechanisms": [
+    {
+      "name": "Oriented masks (OC filter)",
+      "what_it_does": "Sums preprocessed input over left and right halves of an elongated receptive field; output tracks orientation and amount of contrast but not its direction.",
+      "page": "PDF p. 43 (A1 to A3); Fig. 4 PDF p. 9"
+    },
+    {
+      "name": "First competition, on-centre off-surround within orientation",
+      "what_it_does": "Mask outputs with one orientation excite like-oriented cells at the same position and inhibit them at nearby positions; a tonic input keeps potentials active.",
+      "page": "PDF p. 43 (A4)"
+    },
+    {
+      "name": "Second competition, shunting opponent process across orientations (push-pull)",
+      "what_it_does": "Each potential excites nearby orientations and inhibits orientations with a narrower kernel; strong activations inhibit weak ones near a line end, which disinhibits horizontal activity there (end cutting).",
+      "page": "PDF p. 44 (A5 to A8); Fig. 5 PDF p. 9; Section 7 PDF p. 10"
+    },
+    {
+      "name": "Dipole field",
+      "what_it_does": "Each second-competition potential has an on-cell and an off-cell; the off-cell at the perpendicular orientation is set equal to the on-cell potential (the paper's simplest hypothesis, an identity rather than a dynamic equation).",
+      "page": "PDF p. 44 (A9)"
+    },
+    {
+      "name": "Bipole cooperative cells (statistical and gate)",
+      "what_it_does": "Each cell has two oppositely signed branches, each a distance- and orientation-weighted cross-correlation of on minus off signals; the cell fires only when both branches are positive, through a slower-than-linear gate and a threshold-linear output.",
+      "page": "PDF pp. 44 to 45 (A10 to A18); Fig. 9 PDF p. 15"
+    },
+    {
+      "name": "Feedback to the first competition (CC loop)",
+      "what_it_does": "Active cooperative cells drive a shunting on-centre off-surround within their orientation; the feedback target v enters the first competitive equation, enhancing favoured groupings and suppressing nearby same-orientation positions.",
+      "page": "PDF pp. 46 to 47 (A19, A20, A23, A25); Section 9 PDF pp. 13 to 15"
+    },
+    {
+      "name": "Boundary web",
+      "what_it_does": "Dense mesh of boundary contour activation within the CC loop, forming when the loop equilibrates; traps brightness over large regions in the FC system.",
+      "page": "PDF pp. 20 to 23 (Section 13, Figs. 13 to 18)"
+    },
+    {
+      "name": "Working memory by feedback",
+      "what_it_does": "Once a boundary structure emerges, feedback holds it in short-term memory, hysteretic and coherent, until the next perceptual cycle resets it.",
+      "page": "PDF p. 15 to 16 (Section 10)"
+    },
+    {
+      "name": "Filling-in syncytium (FCS)",
+      "what_it_does": "Spreads featural activity across compartments until boundary contour signals stop it; described in words only, with no equations given.",
+      "page": "PDF p. 16 (Fig. 10, Section 5 and Section 10)"
+    },
+    {
+      "name": "Multiple spatial scales",
+      "what_it_does": "A set of such networks, each with its own mask size and cooperative bandwidth; each scale feeds its own FC syncytium, and only scales with a boundary signal give a visible percept.",
+      "page": "PDF pp. 24 to 26 (Sections 14 to 16)"
+    },
+    {
+      "name": "Nesting of boundary webs across scales",
+      "what_it_does": "Webs at different mask sizes nest inside the ellipsoid outline; larger cooperative bandwidths with larger masks give dense bands with no change in kind.",
+      "page": "PDF pp. 30 to 34 (Section 21, Figs. 21 to 26)"
+    },
+    {
+      "name": "Coherent completion across an occluded band",
+      "what_it_does": "Closed-loop cooperative feedback completes the boundary web across a gap of five lattice columns, where the open loop does not.",
+      "page": "PDF pp. 34 to 35 (Section 22, Figs. 27 to 29)"
+    }
+  ],
+  "equations": {
+    "numbered_count": 25,
+    "state_variables": ["w (first competition potential)", "y (second competition potential)", "ybar (dipole off-cell potential)", "z (cooperative cell)", "v (feedback target potential)", "J (mask output)", "U, V (half-sums)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 4,
+    "not_printed": ["alpha", "I", "B", "C", "mu", "D", "E", "nu", "A", "A0", "W", "W0", "H", "K", "L", "M", "P", "R", "T"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "End cutting at a vertical line end",
+      "figure": "Fig. 5 (PDF p. 9)",
+      "shows": "Horizontal activations appear at a line end where the first competitive stage gives small, orientationally ambiguous inputs.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Textural grouping on twelve-orientation line arrays",
+      "figure": "Fig. 12 (PDF p. 18)",
+      "shows": "Emergent vertical lines with horizontal end cuts; selective completion of horizontal line ends; graded and diagonal groupings in the equilibria.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Boundary web on a shiny ellipsoid",
+      "figure": "Figs. 13 to 18 (PDF pp. 21 to 23)",
+      "shows": "Sparse mask segments trace the ellipsoid edges; the second and cooperative stages form a C-shaped band along the outline, open at the upper right.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Nesting of boundary webs at smaller and larger mask scales",
+      "figure": "Figs. 21 to 26 (PDF pp. 31 to 33)",
+      "shows": "Dense bands of boundary web inside the ellipsoid outline at each scale; bands follow isophotes; longer cooperative range gives dense bands with no change in kind.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Coherent completion across an occluded band",
+      "figure": "Figs. 27 to 29 (PDF pp. 34 to 35)",
+      "shows": "Open loop leaves a gap in the second competitive stage; closed loop completes the web across the gap, nearly as the full field does.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Shape from perspective texture gradients",
+      "figure": "Figs. 34 to 36 (PDF pp. 40 to 41), applied to Figs. 30 and 32 to 33",
+      "shows": "Irregular orientation activity from the texture mask; cooperative bands strongest at the periphery of the figure.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Textural segmentation with emergent features and perpendicular grouping in Beck's U-segment displays",
+      "source_cited": "Beck, Prazdny and Rosenfeld (ref 11); Beck (refs 2, 3, 5, 7, 8); Figs. 11 and 12, Section 11"
+    },
+    {
+      "finding": "Glossiness from highlights and the vase image",
+      "source_cited": "Beck and Prazdny (1981, ref 9); Section 23 (no figure of the data)"
+    },
+    {
+      "finding": "Highlights enhance perceived curvature of cylinders",
+      "source_cited": "Todd and Mingolla (1983, ref 78)"
+    },
+    {
+      "finding": "Weak or no correlation between errors in judging illuminant direction and errors in judging surface orientation; highlights do not affect ellipsoid orientation judgments; reconstructed ellipsoids are more symmetric than displayed ones",
+      "source_cited": "Mingolla and Todd (1986, ref 64); Section 4"
+    },
+    {
+      "finding": "Depth from elongated texture elements, with little depth from constant-compression texture",
+      "source_cited": "Todd and Akerstrom (in press, ref 77); Figs. 30 to 33, Section 24"
+    },
+    {
+      "finding": "Brightness and depth interaction",
+      "source_cited": "Kaufman, Bacon and Barroso (1973); Egusa (1983); Dosher, Sperling and Wurst (in press); Schwartz and Sperling (1983); Fig. 20, Section 19"
+    },
+    {
+      "finding": "Corridor illusion and Julesz stereograms",
+      "source_cited": "Kaufman (1974, ref 48); Julesz (ref 44); Fig. 19, Section 15 and Section 17"
+    },
+    {
+      "finding": "Perceived colour and brightness based on scenic edges; formerly bounded regions take on colour when edges are stabilized",
+      "source_cited": "Land (1977, ref 56); Krauskopf (1963, ref 54); Yarbus (1967, ref 82); Section 5"
+    },
+    {
+      "finding": "Transparency and neon colour spreading",
+      "source_cited": "Metelli (1974); Meyer and Senecal (1983); Section 20"
+    },
+    {
+      "finding": "Gibson's surface gradients and surface properties",
+      "source_cited": "Gibson (refs 22, 24, 69); Section 1, no figure"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Every constant except beta = 0 is unprinted: alpha, I, B, C, mu, D, E, nu, A, A0, W, W0, H, K, L, M, P, R, T",
+      "The signal function f is proportional to J in the runs, but its nonlinearity is not given",
+      "The gate g (A11) and output h (A12) have no parameter values",
+      "A22 prints y_pqR without the overbar that A10 uses; the reading is not settled",
+      "The repeated A8 (PDF p. 47) prints a prime on E that the first A8 does not; its meaning is undefined",
+      "B in A21 is used without a definition on pp. 43 to 47",
+      "No lattice size or number of positions for the simulations; orientation labels k, r, m have no angle mapping",
+      "No time step, integration method or numerical scheme stated",
+      "The appendix gives equations for the BCS of one scale only"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for every unprinted constant, which a rebuild must guess and mark as guesses",
+      "A reading for A22 and for the repeated A8",
+      "Equations for FC filling-in (described in words in Section 5) and for the object recognition system (ORS)",
+      "A lattice size, orientation count and integration scheme",
+      "Grossberg and Mingolla (1985, ref 37), which the appendix says this BCS further develops; the note does not say whether it gives the values"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985)", "relation": "extends"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1986, ref 38)", "relation": "uses"},
+    {"work": "Grossberg (1983, ref 34)", "relation": "uses"},
+    {"work": "Grossberg (in press, ref 35)", "relation": "uses"},
+    {"work": "Beck (refs 2, 3, 5, 7, 8) and Beck, Prazdny and Rosenfeld (ref 11)", "relation": "compares"},
+    {"work": "Beck and Prazdny (1981)", "relation": "compares"},
+    {"work": "Mingolla and Todd (1986)", "relation": "compares"},
+    {"work": "Todd and Mingolla (1983)", "relation": "compares"},
+    {"work": "Todd and Akerstrom (in press)", "relation": "compares"},
+    {"work": "Todd (1985)", "relation": "compares"},
+    {"work": "Horn (1975, 1977, 1981); Ikeuchi and Horn (1981); Woodham (1981); Pentland (1982)", "relation": "compares"},
+    {"work": "Koenderink and van Doorn (1979, 1980, 1982)", "relation": "compares"},
+    {"work": "Marr and Nishihara (1978); Marr and Poggio (1979)", "relation": "compares"},
+    {"work": "Fourier theory (refs 32, 33)", "relation": "compares"},
+    {"work": "Land (1977); Krauskopf (1963); Yarbus (1967)", "relation": "compares"},
+    {"work": "Kaufman, Bacon and Barroso (1973); Kaufman (1974); Egusa (1983); Dosher, Sperling and Wurst (in press); Schwartz and Sperling (1983)", "relation": "compares"},
+    {"work": "Metelli (1974); Meyer and Senecal (1983)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Shape and appearance are determined together, not in separate modules; independent modules are fundamentally flawed",
+      "page": "PDF pp. 3 to 5 (Section 3)"
+    },
+    {
+      "claim": "The CC loop produces dense oriented activity from smooth luminance gradients with no change in equations or parameters",
+      "page": "PDF p. 19 (end of Section 11)"
+    },
+    {
+      "claim": "Nesting of boundary webs across spatial scales is a key source of 3D shape from monocular luminance gradients",
+      "page": "PDF pp. 30 to 34 (Section 21)"
+    },
+    {
+      "claim": "A boundary web breaks through a highlight only when an intensity gradient is present; a highlight on a uniform grey vase gives no web and no glossiness",
+      "page": "PDF pp. 36 to 37 (Section 23)"
+    },
+    {
+      "claim": "Elongated elements along the local surface orientation look deep, while constant compression gives little depth",
+      "page": "PDF pp. 39 to 40 (Section 24)"
+    },
+    {
+      "claim": "The 2 1/2-D sketch hypothesis is invalid",
+      "page": "PDF p. 28 (Section 18)"
+    }
+  ],
+  "limits_stated": [
+    "Non-colinear bipole receptive fields that could respond to corners are described but not analysed",
+    "Stereo and binocular matters are outside the main goal and treated in other work",
+    "Filling-in dynamics across scales are analysed elsewhere (Grossberg, in press, ref 35); the full binocular theory is not developed here",
+    "The appendix equations hold up to parameter choices",
+    "The exact form of the intensity gradient is said not to be important",
+    "The one quantitative comparison with subject data is Todd and Akerstrom's measure, whose 0.985 figure is theirs, not the model's output; the paper gives no other quantitative fit to psychophysical data",
+    "The simulation results are qualitative pictures of equilibria"
+  ],
+  "open_points": [
+    "The overbar on y_pqR in A22 is absent, where A10 prints ybar_pqr; whether it is meant cannot be determined",
+    "The prime on E in the repeated A8 (PDF p. 47) is printed; its meaning is not defined and the first A8 has no prime",
+    "The meaning of B in A21 cannot be determined from the pages",
+    "Section 9 places the feedback at the orientation-competition stage, which Section 7 calls the second competition; the text does not reconcile this with A20",
+    "The printed kernels in A7 do not show the maximal inhibition near the perpendicular orientation that the text reports (PDF p. 44)",
+    "Fig. 14 is computed from a Gaussian-blurred Fig. 13 with no blur width; Fig. 13 has no stated size or intensity range",
+    "The claim that filling-in dynamics across scales are analysed in ref 35 cannot be checked, since ref 35 is not in the document",
+    "The numerical method, time step and integration scheme are not stated"
+  ],
+  "lamina": {
+    "kernel": "A4, A5, A10 and A11 are shunting and gated forms with a slower-than-linear gate g(s) and a threshold-linear output h; the signal function f is proportional to J in the runs, with its nonlinearity unstated.",
+    "pathway": "The dipole (A9), the oppositely signed bipole kernels F and G (A15, A16), the circular kernels A and W (A24, A25) and the feedback term v in A20 bear on the pathway terms and gates; the bipole gate is a statistical AND.",
+    "fillingin": "FC syncytium filling-in, confined by boundary contour signals and spread across spatial scales (Sections 5, 16, 17, 19), is described in words only and bears on the boundary-gated filling-in.",
+    "layer": "The paper's BCS stages are not mapped to layers 6, 4 or 2/3 in the note."
+  },
+  "note_quality": {
+    "verification_verdict": "No single verdict recorded. Passes: all 50 PDF pages viewed as images; Audit A and Audit B; equation reconciliation (25 of 25 matched, 2 restatement rows only in the note); merge check; two Codex reconciliation passes with corrections.",
+    "sections_flagged_uncertain": ["Uncertain", "Equations (A22 overbar, repeated A8 prime, B in A21)", "Parameters", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "The appendix prints the BCS equations A1 to A25 for one scale (PDF pp. 43 to 47), but every constant except beta = 0 is unprinted (pp. 43 to 47), so each reported simulation needs values chosen from outside the paper, giving partly."
+}

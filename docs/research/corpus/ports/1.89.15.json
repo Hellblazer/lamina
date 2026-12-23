@@ -1,0 +1,148 @@
+{
+  "tumbler": "1.89.15",
+  "headline": "Table 1 reports five-fold cross-validated MSE for TopoART-R, nu-SVR, CasCor and Fuzzy ARTMAP on five UCI regression sets, with TopoART-R lowest on Forest Fires and both Wine sets.",
+  "headline_page": "PDF p. 9 (Table 1)",
+  "equations_complete": false,
+  "missing_total": 16,
+  "resolved_by_held": 1,
+  "named_source_not_held": 4,
+  "no_source": 11,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 6,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "one_line": "TopoART-R is a two-module ART network that learns regression on-line; its Table 1 shows the lowest five-set UCI cross-validated error on three sets.",
+  "items": [
+    {
+      "item": "rho_a for the UCI runs (rho_b follows from eq 11)",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Only the Fig. 1 value 0.92 is printed (p. 3). The UCI value is not given; the paper says only that parameters were set by grid search (p. 9, footnote 3)."
+    },
+    {
+      "item": "beta_sbm for the UCI runs (the TopoART-R learning coefficient)",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Only the Fig. 1 value 0.3 is printed (p. 3). No UCI learning rate is given."
+    },
+    {
+      "item": "phi, the node counter threshold, for the UCI runs",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Only the Fig. 1 value 5 is printed (p. 3). The UCI value is not given."
+    },
+    {
+      "item": "tau, the node removal period, for the UCI runs",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Only the Fig. 1 value 200 is printed (p. 3). The UCI value is not given."
+    },
+    {
+      "item": "alpha, the choice-function constant of eq 6 (must be positive)",
+      "class": "constant",
+      "page": 5,
+      "status": "no_source",
+      "source": null,
+      "where": "No value on any page (p. 5; the p. 3 panel omits it). Held TopoART 2010 (1.12.269) prints alpha = 0.001 for its own runs, but this paper does not point to that work for alpha, so it is not counted as resolved."
+    },
+    {
+      "item": "beta and beta_ab, the Fuzzy ART learning rates for the comparison runs",
+      "class": "constant",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Named in footnote 3 on p. 9 with no values. They belong to Fuzzy ART, not TopoART-R."
+    },
+    {
+      "item": "Second-best node selection rule (which node is second best, and the ranking used)",
+      "class": "function-or-kernel",
+      "page": 5,
+      "status": "resolved_by_held",
+      "source": "Tscherepanow 2010, TopoART (1.12.269)",
+      "where": "The paper says TopoART's principal mechanisms were directly adopted (Section 4). TopoART 2010 defines the second-best neuron as the second highest activation that passes its match test, with no restriction (eq 10 on p. 5 per its note). Its own open question about whether node candidates are included carries over and is not settled."
+    },
+    {
+      "item": "Output denormalisation and outputs outside [0, 1] after prediction",
+      "class": "function-or-kernel",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": "Inputs are normalised to [0, 1] (p. 8). Nothing says how predictions are mapped back to data units or what happens to values outside [0, 1]."
+    },
+    {
+      "item": "Empty-neighbourhood case of eq 18 (N empty, so the 1/(1 - z) weighted mean has a zero denominator)",
+      "class": "function-or-kernel",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": "Eq 19 defines N as nodes at or above mu + 1.28 sigma, capped at 10 (p. 8). The empty case is not stated."
+    },
+    {
+      "item": "RBF kernel form and the nu-SVR solver used for the batch baseline",
+      "class": "function-or-kernel",
+      "page": 9,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": "The paper names LIBSVM 3.1 (p. 8) and cites Scholkopf et al. 2000 for nu-SVR (Section 5). Neither is held, and no kernel form is printed."
+    },
+    {
+      "item": "CasCor network: its growth and training rules, and the output activation options (logistic, arctan, tanh)",
+      "class": "function-or-kernel",
+      "page": 9,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": "The paper cites Fahlman and Lebiere 1989 (Relations). That work is not held. The p. 2 citation '[8,7]' may be a printing error, which the text does not settle."
+    },
+    {
+      "item": "Fuzzy ARTMAP comparator form: map field and prediction from the centre of the ART b category attached to the best map-field node",
+      "class": "function-or-kernel",
+      "page": 9,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": "Section 5 gives Fuzzy ARTMAP no citation. The paper's ARTMAP reference is Carpenter, Grossberg and Reynolds 1991 (ref. 2, held as 1.12.315), which is not the fuzzy variant. Fuzzy ARTMAP 1992 is held as 1.89.35, whose map-field eqs 34 to 39 are printed, but this paper does not cite it, so the link is not made here."
+    },
+    {
+      "item": "UCI data sets: Concrete Compressive Strength (Yeh 1998), Concrete Slump Test (Yeh 2007), Forest Fires (Cortez and Morais 2007), Wine Quality red and white (Cortez et al. 2009)",
+      "class": "input",
+      "page": 8,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": "None of the four cited sources is in the collection. Preprocessing is printed: normalisation to [0, 1] (p. 8), dropped Forest Fires attributes (footnote 2, p. 8), 103 slump samples (p. 9)."
+    },
+    {
+      "item": "Grid-search ranges, optimal values and whether the search was nested in cross-validation, for every tuned method (nu, C, gamma; CasCor learning rate and activation; Fuzzy ART rho, beta, beta_ab; TopoART rho_a, phi, beta_sbm)",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Only 'determined by means of grid search' is printed (p. 9, footnote 3). Ranges, optima and nesting are not stated, so Table 1 cannot be reproduced."
+    },
+    {
+      "item": "Presentation count and convergence criterion for the on-line learners",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "The text says the training sets were presented 'until their weights converged' (p. 9). No criterion or count is given."
+    },
+    {
+      "item": "Presentation order of training samples for the on-line learners",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": "Not stated on any page of the paper."
+    }
+  ]
+}

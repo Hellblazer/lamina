@@ -1,0 +1,127 @@
+{
+  "tumbler": "1.12.340",
+  "title": "A Neural Model of Smooth Pursuit Control and Motion Perception by Cortical Area MST",
+  "authors": ["Pack", "Grossberg", "Mingolla"],
+  "year": 2000,
+  "venue": "Journal of Cognitive Neuroscience, in press (technical report CAS/CNS-TR-99-023)",
+  "kind": "model",
+  "family": ["motor-control", "shunting-network-theory"],
+  "tags": ["smooth-pursuit", "mstv", "mstd", "aubert-fleischl", "filehne-illusion", "optokinetic-nystagmus", "microstimulation", "direction-reversal", "efference-copy", "opponent-channels", "mt-plus-minus", "log-velocity"],
+  "summary": "Builds a two-level MT and MST circuit that drives smooth pursuit eye movements. Opponent MSTv cells, fed by MT cells with inhibitory surrounds, drive pursuit, and eye velocity returns as efference copy. Four simulations show the Aubert-Fleischl and Filehne analogues, pursuit slowing over texture, the three microstimulation effects of Komatsu and Wurtz (1989), and the size and speed reversal of MST eye-movement cell direction selectivity. The size reversal is reproduced only qualitatively. Suppression of the cortical part of optokinetic nystagmus is proposed and not simulated.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "Opponent MSTv channels with cross-channel mutual inhibition", "what_it_does": "MSTv cells 3 and 4 drive pursuit left and right (eq. 1); shunted terms -J x3 x4 and -F x1 x2 inhibit across channels.", "page": 21},
+    {"name": "Efference copy of eye velocity", "what_it_does": "The pursuit speed p enters eqs. 10 and 11 with opposite sign for each channel, so background motion is nulled and target velocity is held.", "page": 24},
+    {"name": "MT+ and MT- centre-surround cells", "what_it_does": "Difference-of-Gaussians speed and position tuning: MT+ output is centre plus surround (eq. 8), MT- output is centre minus surround (eq. 9).", "page": 23},
+    {"name": "Background integration in MSTd", "what_it_does": "MSTd cells 1 and 2 integrate MT+ outputs over the visual field and respond to coherent background motion.", "page": 24},
+    {"name": "Log-velocity encoding by speed-preference weights", "what_it_does": "MSTv cells weight MT- outputs by each cell's speed preference, so MSTv responds linearly to log target velocity.", "page": 25},
+    {"name": "Shunting membrane dynamics", "what_it_does": "Each cell has a passive decay -x and a shunt (1 - x) that keeps output below a normalized maximum of 1.", "page": 24},
+    {"name": "Microstimulation as additive input", "what_it_does": "A stimulus I3(t) or I4(t) enters the MSTv equations as an added input during 400 < t < 800.", "page": 25}
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["x1", "x2", "x3", "x4", "p"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": ["r (object size)", "MT cell position sampling seed or grid"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "fourth-order Runge-Kutta, in C on UNIX",
+    "step": "1 msec per time step; motion vectors every 0.5 degrees",
+    "stated_on_page": 26
+  },
+  "simulations": [
+    {"name": "Pursuit against a textured background", "figure": "Figure 4", "shows": "Pursuit speed falls below target speed, with the gap growing as target speed rises; the model does not follow the background.", "inputs_printed": false},
+    {"name": "Perceptual and pursuit dynamics", "figure": "Figures 5, 6, 7", "shows": "Aubert-Fleischl analogue in cell 4 output in the dark, which vanishes over texture; Filehne analogue as residual cell 3 output over texture; pursuit slower over texture.", "inputs_printed": true},
+    {"name": "Electrical stimulation in MST", "figure": "Figures 8, 9, 10", "shows": "Contraversive slowing, ipsiversive speeding, and slowing in vertical pursuit, as in Komatsu and Wurtz (1989).", "inputs_printed": null},
+    {"name": "Neurophysiology of size and speed reversal", "figure": "Figure 11", "shows": "Reversal of direction selectivity with stimulus size and speed, reproduced qualitatively against a real MST cell.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Aubert-Fleischl phenomenon: target speed underestimated during pursuit over a blank background", "source_cited": null},
+    {"finding": "Filehne illusion: perceived background motion opposite to pursuit when a textured background is present", "source_cited": null},
+    {"finding": "Pursuit slowing over a textured background", "source_cited": null},
+    {"finding": "Perceived target speed rising with the texture", "source_cited": null},
+    {"finding": "Contraversive slowing, ipsiversive speeding and vertical slowing under MSTv microstimulation", "source_cited": "Komatsu and Wurtz (1989)"},
+    {"finding": "Reversal of direction selectivity in MST eye-movement cells with stimulus size and speed", "source_cited": "Komatsu and Wurtz (1988)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The object size r has no printed value; the general stimulus uses 5 by 5 degrees and Simulation 3 uses 10 degrees.",
+      "The MT cell positions are drawn from exp(-P d^2) with no printed grid, seed or sampling procedure.",
+      "The defaults of C, F, J and M carry no stated provenance (p. 26)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A chosen MT cell position sampling, with a random seed or a fixed placement.",
+      "A value for r, taken per simulation.",
+      "A check of the eq. (5) size law against the page's 70 percent eccentricity claim, which this note did not test."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1973)", "relation": "cites-for-equations"},
+    {"work": "Hodgkin (1964)", "relation": "cites-for-equations"},
+    {"work": "Chey, Grossberg and Mingolla (1997, 1998)", "relation": "uses"},
+    {"work": "Grossberg and Rudd (1992)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Pack (1999)", "relation": "extends"},
+    {"work": "Rodman and Albright (1987)", "relation": "cites-for-parameters"},
+    {"work": "Maunsell and Van Essen (1983b)", "relation": "cites-for-parameters"},
+    {"work": "Tanaka et al. (1993)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1973)",
+    "Hodgkin (1964)",
+    "Rodman and Albright (1987)",
+    "Maunsell and Van Essen (1983b)",
+    "Tanaka et al. (1993)",
+    "Ferrera and Lisberger (1997)"
+  ],
+  "key_claims": [
+    {"claim": "The Aubert-Fleischl and Filehne analogues emerge from the interactions of the MSTd and MSTv cells.", "page": 8},
+    {"claim": "The circuit accounts for pursuit slowing over texture and for the three microstimulation effects.", "page": 12},
+    {"claim": "The size and speed reversal of MST eye-movement cells is reproduced qualitatively.", "page": 16},
+    {"claim": "Competition between the channels would appear to be sufficient to suppress at least the cortical part of optokinetic nystagmus; no such simulation is shown.", "page": null}
+  ],
+  "limits_stated": [
+    "The model has no target acceleration or position signal; eq. (1) uses velocity only.",
+    "The model is one-dimensional; the vertical case reuses the circuit with redefined directions.",
+    "The dynamics are first order and do not capture pursuit at short time scales.",
+    "The time mapping of one step to 1 msec is not matched to millisecond pursuit dynamics (p. 26).",
+    "The switch S is not examined.",
+    "The origin of the efference copy is an open question.",
+    "The subcortical stages (DLPN, nucleus of the optic tract) are not simulated."
+  ],
+  "open_points": [
+    "The value of the object size r is not printed.",
+    "The MT cell position grid and sampling seed are not printed.",
+    "The defaults of C, F, J and M were not justified in the text; whether they were chosen, fitted or taken from data is not stated.",
+    "The printed size law in eq. (5) was not tested against the 70 percent eccentricity claim.",
+    "Whether the Figure 8 and Figure 9 stimulation values come from the same model run is not settled.",
+    "Figure 9 states no stimulation level, and Figure 11 varies parameters rather than stimulus level."
+  ],
+  "lamina": [
+    "kernel: eqs. 10 and 11 are the shunting rate with a (1 - x) excitatory factor and a -x decay.",
+    "pathway: MT centre-surround terms (eqs. 6 to 9) and the speed-weighted sum (eq. 11) are pathway terms; microstimulation enters as an additive input (eqs. 12 and 13).",
+    "layer: none; MSTd and MSTv are not laminar layers.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: none.",
+    "learning: none; no learning law is used."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Whether the printed size law in eq. (5) gives the stated 70 percent of eccentricity",
+      "The value of r and the grid on which the MT cells sit",
+      "Whether the defaults of C, F, J and M were chosen, fitted, or taken from data",
+      "Whether the Figure 8 and Figure 9 stimulation values are the same model run"
+    ]
+  },
+  "verdict_note": "Every reported simulation needs the 200 MT cell positions, which the paper draws from exp(-P d^2) with no grid, seed or sampling procedure printed (p. 24), and the object size r is never given a value (p. 22), so the port must supply both (verdict unchanged: partly)."
+}

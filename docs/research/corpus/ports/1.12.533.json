@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.533",
+  "headline": "Next-frame prediction on rotating rendered faces (Figure 2 and Table 1): PredNet L0 scores MSE 0.0152 and SSIM 0.937 on the test set, against 0.0180 and 0.907 for the CNN-LSTM control.",
+  "headline_page": "5",
+  "one_line": "PredNet is a convolutional predictive-coding network that predicts the next video frame; on rotating faces it beats a CNN-LSTM control (MSE 0.0152 vs 0.0180).",
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_total": 9,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Saturation value p_max of the layer-0 SatLU output",
+      "class": "constant",
+      "page": "3 (definition), 4 (Algorithm 1 step 11)",
+      "status": "no_source",
+      "source": "",
+      "where": "Paper says p_max is set to the maximum pixel value; no value is printed on any page (all 18 viewed)."
+    },
+    {
+      "item": "Faces model learning rate and any schedule (Adam step size and decay)",
+      "class": "constant",
+      "page": "4",
+      "status": "no_source",
+      "source": "",
+      "where": "Page 4 names Adam for the faces model with no rate or schedule. The Adam defaults and halving schedule are printed only for the KITTI model (page 7)."
+    },
+    {
+      "item": "Batch size and epoch count (training run length)",
+      "class": "numerical-procedure",
+      "page": "4",
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed on any page (all 18 viewed)."
+    },
+    {
+      "item": "Internal gate equations of the convolutional LSTM representation units",
+      "class": "function-or-kernel",
+      "page": "3",
+      "status": "named_source_not_held",
+      "source": "Shi et al. (2015), cited by the paper; not in the collection",
+      "where": "Page 3 names the ConvLSTM operator only. Shi et al. (2015) has no entry in titles.tsv or aliases.tsv."
+    },
+    {
+      "item": "Convolution padding",
+      "class": "constant",
+      "page": "all 18 pages (not stated)",
+      "status": "no_source",
+      "source": "",
+      "where": "Not stated on any page; the paper points to no source for it."
+    },
+    {
+      "item": "Bias terms in the convolutions and the ConvLSTM",
+      "class": "constant",
+      "page": "all 18 pages (not stated)",
+      "status": "no_source",
+      "source": "",
+      "where": "Not stated on any page; the paper points to no source for it."
+    },
+    {
+      "item": "Weight initialisation",
+      "class": "initial-condition",
+      "page": "all 18 pages (not stated)",
+      "status": "no_source",
+      "source": "",
+      "where": "Not stated on any page. The zero initialisation of R and E in Algorithm 1 (page 4) is printed and is not this item."
+    },
+    {
+      "item": "Generation of the rotating rendered-face training sequences (rotation velocity ranges and face identities)",
+      "class": "input",
+      "page": "4 (data), 10 to 12 (reference list)",
+      "status": "named_source_not_held",
+      "source": "FaceGen, named only in the reference list; not in the collection",
+      "where": "The note records FaceGen as a reference-list entry only and does not tie it to the stimulus in the text. The sequence rotation ranges are not printed for the prediction data."
+    },
+    {
+      "item": "Form of the layer-above target for layers above 0 (Algorithm 1 step 16 versus eq. (1))",
+      "class": "function-or-kernel",
+      "page": "3 (eq. 1), 4 (Algorithm 1 step 16)",
+      "status": "no_source",
+      "source": "",
+      "where": "Step 16 is MaxPool(Conv(E)) with no ReLU; eq. (1) includes the ReLU. The paper does not say which governs (note, Uncertain section)."
+    }
+  ]
+}

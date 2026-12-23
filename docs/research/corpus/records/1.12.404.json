@@ -1,0 +1,373 @@
+{
+ "tumbler": "1.12.404",
+ "verdict_note": "The equations for lisTELOS are all printed (pp. 35 to 52), but every reported simulation needs an integration step size that the paper never prints (the Runge-Kutta scheme is stated on p. 35), and the microstimulation site i0 is not assigned (p. 45), so the port verdict stays partly.",
+ "title": "A Neural Model of Sequential Movement Planning and Control of Eye Movements: Item-Order-Rank Working Memory and Saccade Selection by the Supplementary Eye Fields",
+ "authors": [
+  "Matthew R. Silver",
+  "Stephen Grossberg",
+  "Daniel Bullock",
+  "Mark H. Histed",
+  "Earl K. Miller"
+ ],
+ "year": 2011,
+ "venue": "Neural Networks (in press)",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "list-chunking-masking-field",
+  "motor-control",
+  "sequence-working-memory"
+ ],
+ "tags": [
+  "lisTELOS",
+  "item-order-rank",
+  "position-rank-conjunction",
+  "primacy-gradient",
+  "sef-winner-take-all",
+  "habituative-gate",
+  "bg-gating",
+  "saccade-selection",
+  "serial-recall-repeat",
+  "microstimulation-order",
+  "gap-effect",
+  "craniotopic-wm"
+ ],
+ "summary": "The paper presents lisTELOS, a model of how spatial working memory stores a sequence of cued positions, including positions repeated at different ranks, and how the supplementary eye field selects the next saccade from that store. Position-rank conjunctions held in a prefrontal primacy gradient feed a winner-take-all competition in SEF. The winner is deleted from working memory and passed through FEF plan and output layers to the superior colliculus, with three basal ganglia loops gating the flow. Simulations cover four oculomotor benchmark tasks (latencies 137, 64, 137 and 256 ms), immediate serial recall with a repeated position, and the order, convergence and latency effects of SEF microstimulation in Histed and Miller (2006) and Yang et al. (2008). The authors say the model reconciles the two microstimulation latency findings. Rank-cell data are cited but not simulated directly.",
+ "named_models": [
+  "lisTELOS",
+  "Item-and-Order working memory",
+  "Item-Order-Rank working memory",
+  "LIST PARSE",
+  "TELOS"
+ ],
+ "mechanisms": [
+  {
+   "name": "Position-rank conjunction working memory",
+   "what_it_does": "PFC cells M_ir are indexed by craniotopic position i and rank r, so one item can be stored at two list positions; interneurons build a primacy gradient.",
+   "page": 39
+  },
+  {
+   "name": "Rank counting cells",
+   "what_it_does": "SPL counting cells code the ordinal rank of the current cue; they advance algorithmically, one active cell at a time.",
+   "page": 7
+  },
+  {
+   "name": "Transient onset cells in parietal area 7a",
+   "what_it_does": "P^Y gives a transient onset response that drives WM instatement, so overlapping cues do not enter WM with the same rank.",
+   "page": 37
+  },
+  {
+   "name": "SEF winner-take-all with habituative gates",
+   "what_it_does": "S^X and S^Y form a recurrent on-center linked by ascending and descending habituative gates, with an off-surround interneuron S^I; habituation gives an autonomous shut-off.",
+   "page": 42
+  },
+  {
+   "name": "Deletion of the selected item from WM",
+   "what_it_does": "The term 1000[S^Y - 0.5]+ in Equation 12 removes the SEF-selected item from working memory.",
+   "page": 39
+  },
+  {
+   "name": "Multiplicative noise on WM self-excitation",
+   "what_it_does": "Self-excitatory feedback in WM is scaled by noise with mean 1 and standard deviation 1, redrawn each time step; the text says this is needed for the Histed and Miller ordering results.",
+   "page": 41
+  },
+  {
+   "name": "Craniotopic and retinotopic gain-field maps",
+   "what_it_does": "W^R and W^C convert between retinotopic (PPC, FEF, SC) and craniotopic (PFC WM, SEF) frames.",
+   "page": 36
+  },
+  {
+   "name": "FEF plan and output layers",
+   "what_it_does": "The plan layer holds one plan at a time, fed by SEF output; output cells pass activity to SC only when the thalamic gate T is open.",
+   "page": 45
+  },
+  {
+   "name": "Three basal ganglia gating loops",
+   "what_it_does": "The WM loop gates rehearsal gate R, the FEF loop gates thalamic gate T, and the collicular loop gates SC; each has direct and indirect MSPN pathways, GPe and SNr, based on TELOS.",
+   "page": 48
+  },
+  {
+   "name": "Collicular threshold for saccade production",
+   "what_it_does": "SC activity is checked against the saccade threshold theta = 0.3 at each time step; the winning position is mapped to craniotopic coordinates.",
+   "page": 46
+  },
+  {
+   "name": "Gaussian microstimulation kernel",
+   "what_it_does": "Equation 26 adds a zeta_i input centred on a stimulation site i0 with amplitude 0.4 and sigma 3 to SEF.",
+   "page": 44
+  }
+ ],
+ "equations": {
+  "numbered_count": 48,
+  "state_variables": [
+   "x_i",
+   "P^X",
+   "P^I",
+   "P^Y",
+   "P^L",
+   "M_ir",
+   "M^Q",
+   "S^X",
+   "S^Y",
+   "S^I",
+   "S^O",
+   "Z^A",
+   "Z^D",
+   "F^P",
+   "F^I",
+   "F^O",
+   "F^X",
+   "C",
+   "M^D",
+   "M^I",
+   "M^G",
+   "M^N",
+   "R",
+   "B^D",
+   "B^I",
+   "B^G",
+   "B^N",
+   "T",
+   "G^D",
+   "G^I",
+   "G^G",
+   "G^N"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": null,
+  "not_printed": [
+   "A and B of Equation 1",
+   "integration step size",
+   "initial state of the free populations",
+   "noise seed and sampling method",
+   "number of trials or simulation runs per condition"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "Fourth-order Runge-Kutta, ODEs solved in MATLAB",
+  "step": null,
+  "stated_on_page": 35
+ },
+ "simulations": [
+  {
+   "name": "Basic oculomotor tasks (saccade gap 0, gap 500, overlap, delayed/memory-guided)",
+   "figure": "Figures 5 to 9",
+   "shows": "Saccade latencies 137, 64, 137 and 256 ms; cell traces for each task (model traces only).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Immediate serial recall with repeated position",
+   "figure": "Figures 10 and 11",
+   "shows": "WM gradient, SEF selection, FEF and SC responses for the sequence A-B-A-C.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Histed and Miller (2006) order effect",
+   "figure": "Figures 12 and 13",
+   "shows": "Fraction of first saccades to the more ipsilateral target as a function of SOA; microstimulation curves shift left of control.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Convergence of saccade trajectories",
+   "figure": "Figure 14",
+   "shows": "Trajectory bias toward the farthest target from the stimulation site being least affected.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Histed and Miller (2006) latency",
+   "figure": "Figure 15",
+   "shows": "Latency distributions, control and microstimulation sharing a mode near 280 to 290 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Yang, Heinen and Missal (2008) latency",
+   "figure": "Figure 16",
+   "shows": "Latency increases at two sites and a decrease at one; direction only, no numbers.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Cell-type firing profiles",
+   "figure": "Figure 17",
+   "shows": "Model traces for PPC onset and movement, SEF rank-direction, FEF presaccadic and postsaccadic, SNr pause, SC burst and fixation cells.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Latencies and gap effect for the four benchmark oculomotor tasks",
+   "source_cited": "Hikosaka, Sakamoto and Usui (1989)"
+  },
+  {
+   "finding": "Order effect of SEF microstimulation on the first saccade to one of two adjacent targets",
+   "source_cited": "Histed and Miller (2006)"
+  },
+  {
+   "finding": "Convergence of saccade trajectories under SEF microstimulation",
+   "source_cited": "Histed and Miller (2006)"
+  },
+  {
+   "finding": "No change in saccade latency under SEF microstimulation",
+   "source_cited": "Histed and Miller (2006)"
+  },
+  {
+   "finding": "Latency increases and decrease under SEF microstimulation timed early or late in the gap task",
+   "source_cited": "Yang, Heinen and Missal (2008)"
+  },
+  {
+   "finding": "Firing profiles of PPC, SEF, FEF, SNr and SC cell types",
+   "source_cited": "Bisley et al. (2004); Colby et al. (1996); Isoda and Tanji (2002); Schall (1991); Bruce and Goldberg (1985); Hikosaka and Wurtz (1989); Munoz and Wurtz (1993, 1995)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Integration step size is not stated.",
+   "Initial state of the free populations is not stated.",
+   "Stimulation-site values i0 for Equation 26 are not assigned.",
+   "Index conflicts in Equations 5, 24, 27 and 39 (sums print i or lack j or k).",
+   "Equation 8 passive term is printed +0.2 P^Y, while the text calls it decay; its inhibitory term is printed with (P^I)^2, where the text says (P^X)^2.",
+   "Equation 43 is printed active below 0.3, while the prose on p. 51 says the gate opens above it.",
+   "Equation 44 prints f10(F^O_i) locally, while the prose sums over all FEF output cells.",
+   "Number of trials or simulation runs per figure is not stated.",
+   "Counting-cell reset rule is not stated (open on p. 53).",
+   "Latency values in the Yang et al. comparison are given only as a direction."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Integration step size and initial conditions of free populations, from the authors or their code.",
+   "Neural counting-cell version, from Grossberg and Repin (2003), which the paper cites but does not give.",
+   "TELOS basal ganglia implementation details, from Brown, Bullock and Grossberg (2004).",
+   "Noise seed and sampling convention for the feedback noise.",
+   "Resolution of the index and sign conflicts from the authors, or a decision by the porter."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1978a)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1978b)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Pearson (2008)",
+   "relation": "extends"
+  },
+  {
+   "work": "Brown, Bullock and Grossberg (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Repin (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1968, 1972)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1970)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Hodgkin (1964)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Houghton (1990)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gaudiano and Grossberg (1991)",
+   "relation": "compares"
+  },
+  {
+   "work": "Farrell and Lewandowsky (2004)",
+   "relation": "compares"
+  },
+  {
+   "work": "Bisley, Krishna and Goldberg (2004)",
+   "relation": "cites-for-parameters"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Brown, Bullock and Grossberg (2004), for the basal ganglia implementation of the three loops",
+  "Grossberg and Repin (2003), for the neural numerosity counting cells, which the paper does not give",
+  "Grossberg (1973) and Hodgkin (1964), for the shunting equations"
+ ],
+ "key_claims": [
+  {
+   "claim": "PFC working memory can store repeated items at arbitrary ranks within an Item-and-Order working memory, using rank information quantitatively.",
+   "page": 4
+  },
+  {
+   "claim": "SEF selects saccade plans from that working memory, and the basal ganglia release a saccade only when a frontal-parietal resonance develops.",
+   "page": 4
+  },
+  {
+   "claim": "The model reproduces the four benchmark oculomotor tasks with latencies consistent with the literature, including the gap effect and slower memory-guided saccades.",
+   "page": 15
+  },
+  {
+   "claim": "Craniotopic SEF is sufficient to support the model's operation and data simulations despite conflicting findings on its frame.",
+   "page": 15
+  }
+ ],
+ "limits_stated": [
+  "The model does not explicitly reproduce SEF rank cells; the SEF population is taken to contain a continuum of rank and direction cells.",
+  "The SEF coordinate frame is contested, and craniotopic PFC is adopted because it fits SEF, not because it is established.",
+  "The coordinate frame of PFC spatial working memory is not settled by the data.",
+  "The SC-to-FEF feedback omits a thalamic relay, for simplicity.",
+  "The counting-cell population is updated algorithmically rather than by an equation.",
+  "The mu gate is described as a learned competency and a simple representation of a neural control mechanism.",
+  "The text describes no learning mechanism; learning-related changes in SEF and PFC are raised as open questions.",
+  "The indirect pathway of the FEF loop is held constant in all simulations.",
+  "A unified theory of working memory and action systems remains to be built."
+ ],
+ "open_points": [
+  "Integration step size and number of simulation trials per figure are not stated.",
+  "The task setting of mu for each simulation is not stated; the text gives mu = 1 for WM tasks and 0 otherwise.",
+  "Actual latency values in the Yang et al. comparison are not stated.",
+  "The summation index in Equations 5 and 39 is printed as i; whether the intended sum is over j or k is open.",
+  "The Equation 9 coefficient on f3(P^L) is not printed explicitly and is read as 1.",
+  "The second table counted by the extraction script is not visible in the extracted text.",
+  "Publication status, volume and pages are not given; the text says in press.",
+  "Whether the Figure 17 model traces used the stated circuit or a separate protocol is not stated.",
+  "Constants A and B of Equation 1 are not given and are not used in any model equation.",
+  "The printed count of constants was not made from the note; the parameter table is in the note, not in a count field.",
+  "Reference-list and cross-reference errors in the paper, for example the Equation 18 and 22 gate citation and the Equation 31 gate citation."
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Equation 1 is the shunting membrane equation, and Equations 7, 10, 11, 17, 21, 25 and 45 define the signal functions f1 to f10 with thresholds and half-saturation constants."
+  },
+  {
+   "area": "pathway",
+   "how": "Habituative gates Z^A and Z^D (Equations 19 and 23) gate SEF synapses; the off-surround terms, the rehearsal gate R and the basal ganglia direct and indirect pathways are gated terms."
+  },
+  {
+   "area": "listparse",
+   "how": "The paper builds on LIST PARSE rank coding and extends it to an Item-Order-Rank working memory with basal ganglia gating of selection."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Port assessment (index ambiguities and missing values)",
+   "Page views (pages 53 to 63 on the text layer only)"
+  ]
+ }
+}

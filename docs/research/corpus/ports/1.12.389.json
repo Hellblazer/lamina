@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.389",
+  "headline": "Fit of ARTWORD single-word response probabilities to the 44 silence-noise stimuli of Repp et al. (1978), Figure 15 (PDF 43) and Section 7.3",
+  "headline_page": "PDF 43",
+  "equations_complete": true,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 4,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "state_variables": 4,
+  "one_line": "ARTWORD is a resonant word-grouping model whose fitted single-word responses to 44 silence-noise stimuli explain 91 percent of variance.",
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "theta_1 to theta_8, the eight decision parameters of Equations (7) and (8)",
+      "class": "constant",
+      "page": "PDF 42",
+      "status": "no_source",
+      "source": "",
+      "where": "Fitted by maximum log likelihood to 88 response probabilities with a Nelder-Mead simplex. The values are printed on no page, and the paper names no source for them (note Parameters 34)."
+    },
+    {
+      "item": "Section 7 item-to-chunk weights for GRAY and GREAT (tau_1j, tau_2j) and chunk inhibition psi_12 and psi_21",
+      "class": "constant",
+      "page": "PDF 64",
+      "status": "no_source",
+      "source": "",
+      "where": "The note's Section 7 parameters (Parameters 25 to 28) give weights and psi for CHIP and SHIP only, and record no GRAY or GREAT value for Section 7. The page needs a check of PDF 64 before a port."
+    },
+    {
+      "item": "Initial activities of the item nodes w_i and chunk nodes u_j before the list starts",
+      "class": "initial-condition",
+      "page": "PDF 60 to 64",
+      "status": "no_source",
+      "source": "",
+      "where": "The Port assessment says no initial state is printed for the dynamical variables. The transmitter resting value of 1 (PDF 62) is printed but is not stated as an initial value."
+    },
+    {
+      "item": "Order and onset times of the items within each silence and noise stimulus",
+      "class": "input",
+      "page": "PDF 40",
+      "status": "no_source",
+      "source": "",
+      "where": "Item durations (62 ms, and Equations A6 to A8 for /t/, /tʃ/ and /ʃ/), the silence range 0 to 100 ms and the noise range 62 to 182 ms are printed. The note records no onset schedule placing them in the list."
+    },
+    {
+      "item": "Nelder-Mead starting simplex and convergence tolerance",
+      "class": "numerical-procedure",
+      "page": "PDF 42",
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Press et al. (1988) is named for the simplex method. It is not in the collection (not in titles.tsv). The only stopping rule the note records is 500 iterations."
+    },
+    {
+      "item": "Runge-Kutta step size and tolerance",
+      "class": "numerical-procedure",
+      "page": "PDF 29",
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Second-order Runge-Kutta with adaptive step in MATLAB 5.2 is printed (PDF 29). The step size and tolerance are not. MATLAB 5.2 is named and is not in the collection."
+    },
+    {
+      "item": "Orienting system and mismatch reset, with the vigilance threshold",
+      "class": "function-or-kernel",
+      "page": "PDF 14, 16",
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "Described in Section 3 with no equation and no vigilance value. The paper cites Carpenter and Grossberg (1991) for ART matching and reset, and that work is not in titles.tsv."
+    }
+  ]
+}

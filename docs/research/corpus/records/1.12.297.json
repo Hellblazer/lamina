@@ -1,0 +1,225 @@
+{
+ "tumbler": "1.12.297",
+ "verdict_note": "The paper states its mechanisms in words (unitization, masking field, LTM Invariance and Sequence Masking Principles) and prints no numbered or displayed model equations, no parameter values and no simulations (note, Equations and Simulations sections, all pages 1 to 21 viewed), so kind stays theory-no-equations and the port verdict stays not-a-model.",
+ "title": "Unitization, automaticity, temporal order, and word recognition",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 1984,
+ "venue": "Cognition and Brain Theory, 7(3&4), 263-283",
+ "kind": "theory-no-equations",
+ "family": [
+  "attention-and-search",
+  "list-chunking-masking-field",
+  "sequence-working-memory"
+ ],
+ "tags": [
+  "unitization",
+  "masking-field",
+  "word-length-effect",
+  "word-superiority",
+  "ltm-invariance-principle",
+  "sequence-masking-principle",
+  "stm-temporal-order",
+  "automatic-processing",
+  "adaptive-filter",
+  "serial-buffer-critique"
+ ],
+ "summary": "A discursive theoretical article that uses the unitization process and a masking field to explain the word length effect in word superiority experiments. Familiar items are grouped into sublist chunks at a higher STM level, and those sublist representations compete through the masking field. The paper argues that automatic activation and limited-capacity processing are not a valid dichotomy, since a unitized representation looks automatic only after a limited-capacity competition has suppressed its rivals. It also summarizes how the same architecture gives short-term temporal order without a serial buffer, and states a Sequence Masking Principle. It contains no equations, parameter values or simulations, so its predictions are qualitative.",
+ "named_models": [
+  "masking field module"
+ ],
+ "mechanisms": [
+  {
+   "name": "unitization of familiar items into sublist chunks",
+   "what_it_does": "Groups familiar items into sublist representations at a higher STM level, so an unfamiliar list made of familiar items can be unitized.",
+   "page": "3-4"
+  },
+  {
+   "name": "masking field with masking subfields",
+   "what_it_does": "Competitive-cooperative field in which sublist representations compete. Subfields with broader spatial frequencies and more coding sites can mask narrower ones. The paper gives no parameter values.",
+   "page": "18"
+  },
+  {
+   "name": "Sequence Masking Principle",
+   "what_it_does": "Links broader filtered regions of the item field to masking subfields with larger parameters.",
+   "page": "18-19"
+  },
+  {
+   "name": "LTM Invariance Principle",
+   "what_it_does": "Gives STM temporal order information from LTM invariance without a serial buffer.",
+   "page": "15-16"
+  },
+  {
+   "name": "reaction-time read-out of STM temporal order with self-inhibitory reset",
+   "what_it_does": "Reads out the largest STM activities first, with a self-inhibitory reset rule.",
+   "page": "16"
+  },
+  {
+   "name": "mismatch suppression and match amplification",
+   "what_it_does": "Matching amplifies activity and mismatch suppresses it over the same nodes. The paper argues against Euclidean matching algorithms on this basis.",
+   "page": "14"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "masking parameters of the masking subfields"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Word length effect in word superiority: a letter embedded in a longer word is recognized better",
+   "source_cited": "Samuel, van Santen and Johnston 1982, 1983"
+  },
+  {
+   "finding": "Letters that are also words (A and I) are not better recognized than other letters, and separate letter and word levels would predict otherwise",
+   "source_cited": "Wheeler 1970"
+  },
+  {
+   "finding": "Word superiority does not occur in Chastain's paradigm, and the masking field is claimed to explain the contrast",
+   "source_cited": "Chastain 1982"
+  },
+  {
+   "finding": "Primacy gradient in short-term free recall, and the bowed serial position curve",
+   "source_cited": "Rundus 1971; Baddeley and Warrington 1970"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "no numbered or displayed model equations",
+   "no numeric parameter values or fitted constants",
+   "sign and kernel of the connections are not given in formula form",
+   "no simulations, protocol or integration method"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "masking-field equations from Grossberg 1978a",
+   "masking-field equations and full module from Grossberg 1984"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1978a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1980",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1984",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Levine and Grossberg 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "McClelland and Rumelhart 1981",
+   "relation": "compares"
+  },
+  {
+   "work": "Rumelhart and McClelland 1982",
+   "relation": "compares"
+  },
+  {
+   "work": "Schneider and Shiffrin 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Shiffrin and Schneider 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Hoffman, Nelson and Houck 1983",
+   "relation": "compares"
+  },
+  {
+   "work": "Atkinson and Shiffrin 1968, 1971",
+   "relation": "compares"
+  },
+  {
+   "work": "Raaijmakers and Shiffrin 1981",
+   "relation": "compares"
+  },
+  {
+   "work": "Reeves and Sperling 1984",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1978a",
+  "Grossberg 1984"
+ ],
+ "key_claims": [
+  {
+   "claim": "The word length effect follows from the unitization process: longer sublists send larger top-down signals through the masking field, so a letter in a longer word is recognized better.",
+   "page": "1-2"
+  },
+  {
+   "claim": "Controlled and automatic processing both rest on parallel mechanisms, with learning changing their balance.",
+   "page": "10"
+  },
+  {
+   "claim": "The Schneider and Shiffrin account has the brain alternate between serial and parallel processing while a list is unitized.",
+   "page": "9"
+  },
+  {
+   "claim": "Learned inter-level connections are all excitatory, because strong initial inhibition or excitation in letter-to-word learning produces non-starting or forced learning-and-forgetting cycles.",
+   "page": "7"
+  },
+  {
+   "claim": "STM temporal order information can be derived from LTM invariance without a serial buffer.",
+   "page": "16"
+  }
+ ],
+ "limits_stated": [
+  "The paper states that it avoided most of the technical considerations needed to characterize the dynamics of unitization.",
+  "The predictions about how the bowed serial position curve changes with arousal have not been tested.",
+  "The limited-capacity explanation of the absent primacy gradient in interference experiments has not yet been experimentally tested."
+ ],
+ "open_points": [
+  "The catalog year is 1991; the printed year on PDF page 1 is 1984, and the catalog record is the one that disagrees.",
+  "The Section 61 and Section 44 cross-references may not point to the same material as the cited 1978a and 1984 works.",
+  "The primacy-gradient explanation on page 17 is attributed in the text to Grossberg 1978b, Section 7, so it is not clear it is the paper's own result.",
+  "Whether mismatch reset is one named mechanism is not settled by page 14; page 5 was not checked for it.",
+  "The contents of Grossberg 1978a and 1984, which a port would need for the equations, are not in this text."
+ ],
+ "lamina": [
+  "pathway: the adaptive filter gates bottom-up signals by LTM traces, and only nodes active in STM can drive learning at their traces. The text gives no formula.",
+  "match: mismatch suppresses activity and triggers associative search, with match amplifying activity (page 14). This bears on ART search and reset as a design statement only.",
+  "listparse: sublist chunking and short-term temporal order without a serial buffer are the list-parsing problem this paper addresses.",
+  "learning: LTM invariance and the Sequence Masking Principle constrain learned inter-level connections, which are all excitatory, while intra-level connections are both excitatory and inhibitory."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ }
+}

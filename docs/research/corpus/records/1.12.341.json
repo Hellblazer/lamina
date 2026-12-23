@@ -1,0 +1,448 @@
+{
+ "tumbler": "1.12.341",
+ "title": "The Embodied Brain of SOVEREIGN2: From Space-Variant Conscious Percepts During Visual Search and Navigation to Learning Invariant Object Categories and Cognitive-Emotional Plans for Acquiring Valued Goals",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2019,
+ "venue": "Frontiers in Computational Neuroscience 13:36",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "list-chunking-masking-field",
+  "motor-control",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "spatial-navigation",
+  "timing"
+ ],
+ "tags": [
+  "sovereign2",
+  "fuzzy-art",
+  "3d-artscan",
+  "part",
+  "cogem",
+  "start",
+  "nstart",
+  "masking-field",
+  "gridplacemap",
+  "vite-vam-direct",
+  "item-order-rank",
+  "spectral-timing"
+ ],
+ "summary": "A review and roadmap by Grossberg that proposes to add a set of published neural circuits to the SOVEREIGN navigation and vision architecture, yielding SOVEREIGN2. The circuits cover invariant category learning (Fuzzy ART, 3D ARTSCAN Search), movement (VITE, VAM, DIRECT), pursuit (SAC-SPEM), cognitive-emotional learning and timing (CogEM, START, nSTART), prefrontal working memory (pART), list chunks (Masking Field, Item-Order-Rank), and grid and place cells (GridPlaceMap). The paper prints no new simulations or data and no numerical parameter values. Its claims are that ART resonance solves the stability-plasticity dilemma and that the What and Where streams are complementary. It reports only the earlier SOVEREIGN cross-maze route learning result and gives no quantitative results for SOVEREIGN2.",
+ "named_models": [
+  "SOVEREIGN",
+  "SOVEREIGN2",
+  "Fuzzy ART",
+  "Fuzzy ARTMAP",
+  "ART",
+  "3D ARTSCAN Search",
+  "ARTSCENE Search",
+  "VITE",
+  "VAM",
+  "DIRECT",
+  "SAC-SPEM",
+  "SPEM",
+  "CogEM",
+  "START",
+  "nSTART",
+  "pART",
+  "Masking Field",
+  "Item-Order-Rank working memory",
+  "GridPlaceMap",
+  "CRIB",
+  "iSTART"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART matching and orienting with resonant states",
+   "what_it_does": "Attentional matching (top-down on-center off-surround) and orienting system with mismatch reset solve the stability-plasticity dilemma; conscious states are resonant states.",
+   "page": "Section 6.11; Figure 9 (PDF p. 17)"
+  },
+  {
+   "name": "Surface-shroud resonance",
+   "what_it_does": "Binds views to one object during invariant learning; reset cells in SPL are inhibited while the shroud is active.",
+   "page": "Section 6.4; Figure 10 (PDF p. 19)"
+  },
+  {
+   "name": "Feature-category resonance and invariant ITa categories",
+   "what_it_does": "Links V1, V2 and V4 to ITp categories; ITa learns invariant categories through associations with ITp.",
+   "page": "Table 1a; Figure 7 (PDF p. 12)"
+  },
+  {
+   "name": "CogEM macrocircuit with gated dipoles and READ circuits",
+   "what_it_does": "Values sensory categories through amygdala and hypothalamus to OFC object-value categories; gated dipoles give antagonistic rebound and opponent processing; READ circuits allow extinction without weight saturation.",
+   "page": "Sections 6.5, 6.6; Figure 11A (PDF p. 20)"
+  },
+  {
+   "name": "START and nSTART adaptively timed signals",
+   "what_it_does": "A spectrum of adaptively timed cells gated by adaptive weights; in START the timed signals inhibit orienting system A through the amygdala drive representation D.",
+   "page": "Section 6.7; Figure 11B, 11C (PDF pp. 20 to 22)"
+  },
+  {
+   "name": "Masking Field over Item-Order-Rank working memory",
+   "what_it_does": "Stores item lists with cell sizes that scale with list length; item-list resonance joins the field to working memory to form list chunks.",
+   "page": "Sections 6.9, 6.10; Figure 13 (PDF p. 23)"
+  },
+  {
+   "name": "Gated multipole for choosing among list chunks",
+   "what_it_does": "Chooses among stored list chunks and gates visual and motor working-memory sequences.",
+   "page": "Figure 12 (PDF p. 21)"
+  },
+  {
+   "name": "VITE difference vector with VAM mismatch learning and GO signal",
+   "what_it_does": "Difference vector D = T - P with rectified form [D] = max(D, 0) drives commanded velocity [D]G; VAM calibrates difference vectors so that T = P gives D = 0.",
+   "page": "Section 5.1 to 5.3; Figure 8 (PDF p. 14); Section 5.3 (PDF p. 15)"
+  },
+  {
+   "name": "GridPlaceMap self-organizing hierarchy",
+   "what_it_does": "Stripe cells from vestibular velocity feed grid cells in MEC layer II and place cells in CA3; a ring attractor gives head direction; top-down place-to-stripe feedback stabilizes the maps.",
+   "page": "Section 8; Figure 14 (PDF p. 27)"
+  },
+  {
+   "name": "Boundary completion and surface filling-in",
+   "what_it_does": "Replaces the Render 3-D Scene and Figure-Ground Separation stages of the front end; fills in pixelated image within boundary compartments.",
+   "page": "Section 4.13; Figure 6 (PDF p. 12)"
+  },
+  {
+   "name": "Spectral timing",
+   "what_it_does": "Cells with differing response rates produce timed signals; the paper says the mGluR cascade account of Fiala et al. (1996) has been supported by later experiments.",
+   "page": "Section 6.7 (no PDF page given in note)"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "T",
+   "P",
+   "D",
+   "[D]",
+   "G"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "vigilance gain rho (named in Figure 9 caption, no value)",
+   "GO signal G (named, no value)",
+   "spectral-timing response rates (named, no value)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "SOVEREIGN cross-maze learning (Gnadt and Grossberg 2008)",
+   "figure": "Figures 2A to 2E (PDF p. 3)",
+   "shows": "An animat explores a virtual cross maze with a different cue at each corridor end and learns the efficient route to a rewarded goal; 2A and 2B are simulation output, 2D and 2E are overhead exploratory and learned paths.",
+   "inputs_printed": false
+  },
+  {
+   "name": "SAR boundary completion and filling-in (Mingolla et al. 1999)",
+   "figure": "Figure 6 (PDF p. 12)",
+   "shows": "Synthetic aperture radar image is normalized, boundaries computed, and the pixelated image filled in within boundary compartments.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ART comparative benchmarks",
+   "figure": null,
+   "shows": "Learning properties of ART were tested in comparative computer simulation benchmarks; the paper reports no scores (Section 4.8, PDF p. 10).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Visual search with ARTSCAN Search and ARTSCENE Search (Huang and Grossberg 2010; Chang et al. 2014)",
+   "figure": null,
+   "shows": "Cited as quantitatively simulating visual-search reaction-time data; not re-run in this paper (Section 7.1, PDF p. 24).",
+   "inputs_printed": null
+  },
+  {
+   "name": "GridPlaceMap learning of grid and place cells (Grossberg and Pilly 2014; Pilly and Grossberg 2012)",
+   "figure": "Figure 14 (PDF p. 27); Section 5.2 (PDF p. 15)",
+   "shows": "Learns grid and place cells from realistic rat navigational trajectories; reported explanations include juvenile-rat development, beta-power changes in first maze navigation, and effects of hippocampal, septal and acetylcholine inactivation. Summarized from earlier work, not re-run.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Route learning as a labeled graph of turn angles and distances, with human virtual-reality behavior",
+   "source_cited": "Warren et al. (2017)"
+  },
+  {
+   "finding": "Smooth pursuit with background-motion facilitation and coordination of saccades with pursuit",
+   "source_cited": "Pack et al. (2001); Grossberg et al. (2012)"
+  },
+  {
+   "finding": "Visual neglect (parietal lesion) and visual agnosia (inferotemporal lesion)",
+   "source_cited": null
+  },
+  {
+   "finding": "Boundary completion and surface filling-in with SAR imagery",
+   "source_cited": "Mingolla et al. (1999)"
+  },
+  {
+   "finding": "Blind-spot and retinal-vein occlusion effects on the retinal image",
+   "source_cited": null
+  },
+  {
+   "finding": "Processing negativity, N200 and P300 event-related potentials during ART search",
+   "source_cited": null
+  },
+  {
+   "finding": "Invariant category learning with view-to-object binding and where's-Waldo search",
+   "source_cited": "Fazl et al. (2009); Cao et al. (2011); Chang et al. (2014)"
+  },
+  {
+   "finding": "Conditioned reinforcement, incentive motivation, extinction and antagonistic rebound",
+   "source_cited": null
+  },
+  {
+   "finding": "Adaptively timed learning across gaps of hundreds of milliseconds, trace conditioning and delayed non-match to sample",
+   "source_cited": "Fiala et al. (1996) for the spectral timing mechanism"
+  },
+  {
+   "finding": "Beta-oscillation inverted-U when an animal first navigates a new maze",
+   "source_cited": "Berke et al. (2008)"
+  },
+  {
+   "finding": "Item-order-rank working memory and list chunks, with the Temporal Chunking Problem",
+   "source_cited": null
+  },
+  {
+   "finding": "Prefrontal selective filtering of targets in working memory, with VPA activating about 20 ms before FEF",
+   "source_cited": "Bichot et al. (2015); Suzuki and Gottlieb (2013)"
+  },
+  {
+   "finding": "Grid cells with hexagonal fields and place cells in rats",
+   "source_cited": "Hafting et al. (2005); Langston et al. (2010); Wills et al. (2010)"
+  },
+  {
+   "finding": "Joint attention, imitation, and autism and Fragile X timing deficits",
+   "source_cited": "Grossberg and Seidman (2006); Grossberg and Kishnan (2018)"
+  },
+  {
+   "finding": "Motor-equivalent reaching and tool use with clamped joints",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The paper is a review: it prints no numbered or displayed model equation beyond three inline relations",
+   "The paper prints no numerical value for any model constant and no integration method or step size",
+   "No simulation of SOVEREIGN2 is reported; the only simulated result is the earlier SOVEREIGN cross-maze run"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "VITE, VAM and DIRECT source papers (Bullock and Grossberg 1988; Gaudiano and Grossberg 1991, 1992; Bullock et al. 1993)",
+   "Fuzzy ART and Fuzzy ARTMAP source papers (Carpenter et al. 1991b, 1992)",
+   "CogEM, START and nSTART source papers (Dranias et al. 2008; Grossberg and Merrill 1992, 1996; Franklin and Grossberg 2017)",
+   "Masking Field source papers (Cohen and Grossberg 1986, 1987; Kazerounian and Grossberg 2014)",
+   "GridPlaceMap source papers (Grossberg and Pilly 2014; Pilly and Grossberg 2012)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Gnadt and Grossberg (2008)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. (1991b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Fazl et al. (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao et al. (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Chang et al. (2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (2018)",
+   "relation": "uses"
+  },
+  {
+   "work": "Dranias et al. (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Franklin and Grossberg (2017)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill (1992, 1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Vladusich (2010)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pack et al. (2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg (1988)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Gaudiano and Grossberg (1991, 1992)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Bullock et al. (1993)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Pilly (2014)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Kazerounian and Grossberg (2014)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1988)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hinton et al. (2012)",
+   "relation": "compares"
+  },
+  {
+   "work": "LeCun et al. (2015)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mnih et al. (2013)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mumford (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rao and Ballard (1999)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Bullock and Grossberg (1988) for VITE",
+  "Gaudiano and Grossberg (1991, 1992) for VAM",
+  "Bullock et al. (1993) for DIRECT",
+  "Carpenter et al. (1991b, 1992) for Fuzzy ART and Fuzzy ARTMAP",
+  "Cohen and Grossberg (1986, 1987) and Kazerounian and Grossberg (2014) for Masking Field",
+  "Dranias et al. (2008) for CogEM",
+  "Grossberg and Merrill (1992, 1996) and Franklin and Grossberg (2017) for START and nSTART",
+  "Grossberg and Pilly (2014) and Pilly and Grossberg (2012) for GridPlaceMap"
+ ],
+ "key_claims": [
+  {
+   "claim": "ART attentional matching and orienting systems, with resonant states, solve the stability-plasticity dilemma, and all conscious states are resonant states",
+   "page": "Section 6.11"
+  },
+  {
+   "claim": "The What and Where streams are complementary: What learns invariant categories without catastrophic forgetting, and Where adapts sensory-motor maps to changing bodily parameters",
+   "page": "Table 1b (PDF p. 4)"
+  },
+  {
+   "claim": "Learned route graphs and list chunks can be built autonomously",
+   "page": "Section 1.1"
+  },
+  {
+   "claim": "Deep learning and back propagation suffer catastrophic forgetting and lack top-down expectations",
+   "page": "Section 2"
+  },
+  {
+   "claim": "With appropriately implemented ART algorithms, a SOVEREIGN2 robot can continue to learn indefinitely for its entire lifespan",
+   "page": "Section 4.6"
+  }
+ ],
+ "limits_stated": [
+  "The SOVEREIGN2 program will require a sustained research program, and the article provides a roadmap (Section 1.2)",
+  "Invariant category learning that avoids SOVEREIGN's algorithmic tricks will require more sophisticated network interactions (Section 6.1)",
+  "NET must be computed without algorithmic short cuts (Section 8)",
+  "A model HIPPO and cerebellum can be joined to CogEM to learn timed behaviors, but no such model is built (Section 6.7)",
+  "Cerebellar dynamics are not simulated in nSTART (Figure 11B caption)"
+ ],
+ "open_points": [
+  "The vigilance gain rho is named in Figure 9 but no value is given",
+  "The expected-disconfirmation mechanism in Section 6.8 is described in prose only, with no equation",
+  "ARTSCENE Search is named on PDF pp. 24 and 25 but has no entry in the reference list",
+  "Where's Waldo is a search problem named on several pages; the models are ARTSCAN Search and ARTSCENE Search",
+  "No kernel function is printed on any figure; arrow signs appear only in captions (Figures 5 and 13)"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "No kernel function or coupling value is printed; the paper gives only arrow conventions from captions (Figures 5, 13). Bears on the shunting rate only through the cited models."
+  },
+  {
+   "area": "pathway",
+   "how": "Gated dipole with antagonistic rebound, READ circuit, and the habituative transmitter gate named in the Figure 11B key (Sections 6.5, 6.6)."
+  },
+  {
+   "area": "layer",
+   "how": "none stated: the paper names no laminar layers 6, 4 or 2/3."
+  },
+  {
+   "area": "cartword",
+   "how": "none stated."
+  },
+  {
+   "area": "listparse",
+   "how": "Item-Order-Rank working memory, Masking Field and list-chunk formation with item-list resonance (Sections 6.9, 6.10, Figure 13)."
+  },
+  {
+   "area": "kg14",
+   "how": "none stated; the masking field list-chunk circuit is named but no KG14 link is made in the note."
+  },
+  {
+   "area": "laminart",
+   "how": "none stated."
+  },
+  {
+   "area": "lightness",
+   "how": "none stated."
+  },
+  {
+   "area": "fillingin",
+   "how": "Boundary completion and surface filling-in replace the front-end stages (Section 4.13, Figure 6); the SAR filling-in simulation is shown but its parameters are not printed."
+  },
+  {
+   "area": "match",
+   "how": "ART matching rule as on-center off-surround, orienting system and mismatch reset, and the match-and-reset cycle of Figure 9 (Section 1.2 item 2, Section 4.4)."
+  },
+  {
+   "area": "learning",
+   "how": "VAM mismatch learning calibrates difference vectors D = T - P (Sections 5.1 to 5.3); instar and outstar are not named on any page, only 'adaptive filter' pathways."
+  }
+ ],
+ "verdict_note": "The abstract and Section 1.2 propose the SOVEREIGN2 mechanisms, and no page of the paper (PDF pp. 1 to 28 viewed) prints a numbered or displayed model equation, so the kind is theory-no-equations and the port verdict stays not-a-model.",
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ }
+}

@@ -1,0 +1,131 @@
+{
+  "tumbler": "1.12.284",
+  "title": "Linking Mind to Brain: The Mathematics of Biological Intelligence",
+  "authors": ["Stephen Grossberg"],
+  "year": null,
+  "venue": null,
+  "verdict_note": "This is an overview that prints no simulation and no circuit equations that can be built: its only numbered equations (eq. 3, p. 8) give a competitive class with a_i, b_i and c left as functions under weak conditions, and FACADE and LAMINART are described in words only (pp. 7, 15), so it is a review and not a model.",
+  "kind": "review",
+  "family": ["art-unsupervised", "laminar-vision", "boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "stream-complementarity",
+    "what-where",
+    "boundary-surface",
+    "facade",
+    "art-matching-rule",
+    "fuzzy-art",
+    "laminart",
+    "resonance",
+    "competitive-system",
+    "filling-in",
+    "vigilance",
+    "symmetry-breaking"
+  ],
+  "summary": "A short overview by Grossberg, written for mathematicians, arguing that brain models built from behavioral data are now quantitative high-dimensional nonlinear feedback systems over several scales. It summarizes three model families: the FACADE boundary and surface theory, in which boundaries and surfaces form in separate parallel streams and filling-in is boundary-gated diffusion; ART, in which top-down expectation matched against bottom-up input drives resonance, learning and reset; and LAMINART, in which the ART matching rule is placed in layers 6 and 4 of V1 with feedback from V2. It states a convergence theorem for competitive systems and a Fuzzy ART theorem bounding category size and monotone weight decrease. No simulations or data analyses are presented.",
+  "named_models": ["FACADE", "ART", "Fuzzy ART", "LAMINART"],
+  "mechanisms": [
+    {"name": "complementary parallel streams", "what_it_does": "Boundary and surface streams, and What and Where streams, each compute properties the other cannot; the computational unit is an ensemble of stages within and between streams.", "page": "4 to 5"},
+    {"name": "boundary completion", "what_it_does": "Mixed cooperative-competitive network from retina through LGN, V1 interblob and V2 interstripe; boundary output is contrast-insensitive after pooling at complex cells.", "page": "7"},
+    {"name": "boundary-gated filling-in", "what_it_does": "Surface filling-in as diffusion gated by boundary signals.", "page": "9"},
+    {"name": "competitive system", "what_it_does": "Class dx_i/dt = a_i(x_i)[b_i(x_i) - c(x)] in which every trajectory converges to one of possibly infinitely many equilibria under weak conditions on a_i, b_i and c.", "page": "8"},
+    {"name": "ART matching and resonance", "what_it_does": "Top-down expectation matched against bottom-up input; resonance drives learning and reset drives memory search.", "page": "10 to 13"},
+    {"name": "orienting system and vigilance", "what_it_does": "Orienting system r, with vigilance parameter r, triggers reset and memory search when the match is poor.", "page": "13 to 14"},
+    {"name": "LAMINART matching circuit", "what_it_does": "Excitatory vertical pathway from layer 6 of V2 to layer 6 of V1, then layer 6 of V1 to layer 4 of V1 as an on-center off-surround.", "page": "15"},
+    {"name": "layer 2/3 horizontal connections", "what_it_does": "Long-range horizontal connections in layer 2/3 carry boundary grouping.", "page": "15"}
+  ],
+  "equations": {
+    "numbered_count": 3,
+    "state_variables": ["x_i", "x = (x1, ..., xn)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["r (vigilance)", "M (Fuzzy ART size multiplier)", "a_i", "b_i", "c(x)"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Kanizsa square seen (Fig. 2A) and recognized but not seen (Fig. 2B)", "source_cited": null},
+    {"finding": "Gray disk boundary forming across contrast reversals (Fig. 2C)", "source_cited": null},
+    {"finding": "Illusory vertical contour recognized without being seen (Fig. 2D)", "source_cited": null},
+    {"finding": "Neon color spreading (Fig. 2E)", "source_cited": null},
+    {"finding": "Blind spot as one functional reason for the illusory square", "source_cited": null},
+    {"finding": "Catastrophic forgetting as useful for spatial and motor learning", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No kernel or rate equation is printed for any circuit.",
+      "a_i, b_i and c(x) in eq. (3) are specified only as satisfying weak conditions.",
+      "The LAMINART circuit is described in words only; Fig. 4 is an empty placeholder in this PDF copy.",
+      "No Fuzzy ART choice or learning equation is printed.",
+      "No parameter values are printed."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Functions a_i, b_i and c for eq. (3), from the works the paper cites",
+      "LAMINART cell equations (Grossberg 1999a; Grossberg and Raizada 2000)",
+      "Fuzzy ART choice and learning rules (Carpenter and Grossberg 1991)",
+      "FACADE boundary and filling-in equations (Grossberg 1994)",
+      "All parameter values"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1994", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1991", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1999a", "relation": "uses"},
+    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg 1999b", "relation": "uses"},
+    {"work": "Grossberg 1982", "relation": "cites-for-equations"},
+    {"work": "Smale 1976", "relation": "cites-for-equations"},
+    {"work": "Hirsch 1985", "relation": "cites-for-equations"},
+    {"work": "Carpenter 1997", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1982 (convergence of competitive systems, eq. 3)",
+    "Smale 1976 (embedding of eq. 1 in a competitive system)",
+    "Carpenter and Grossberg 1991 (ART learning theorems and the Fuzzy ART size bound)",
+    "Grossberg 1994 (FACADE)",
+    "Grossberg 1999a (LAMINART circuit)"
+  ],
+  "key_claims": [
+    {"claim": "Brain processing is organized in complementary parallel streams, and each stream computes properties the other cannot, so the computational unit is an ensemble of stages.", "page": "4 to 5"},
+    {"claim": "Boundaries are invisible and surfaces visible; boundaries form in the interblob-interstripe stream and surfaces in the blob-thin stripe stream.", "page": "5"},
+    {"claim": "The ART matching rule may be realized in laminar cortical circuits, with the matching circuit in V1 and V2 layers 6 and 4.", "page": "15"},
+    {"claim": "Fuzzy ART categories are hyperrectangles whose size is bounded by M(1 - r) and whose weights decrease monotonically, giving one-pass learning in the conservative limit.", "page": "14"},
+    {"claim": "All conscious states are resonant states.", "page": null}
+  ],
+  "limits_stated": [
+    "No global theorems exist for mixed cooperative-competitive systems.",
+    "The mathematics of boundary-gated anisotropic filling-in has hardly begun.",
+    "A large amount of mathematical work remains on optimal learning when input data are noisy, probabilistic or self-contradictory.",
+    "The origin of boundary and surface complementarity is open.",
+    "Work classifying the resonant states remains to be done.",
+    "The mathematical analysis of fast-synchronizing resonant networks has just begun."
+  ],
+  "open_points": [
+    "Venue, volume and pages are not stated in the extracted text.",
+    "The year is not stated in the text; the catalog gives 2000 and the note does not treat it as from the paper.",
+    "The Smale embedding dimension on p. 7 reads (n+1) or (n+l); the glyph is ambiguous at 300 dpi and the note keeps (n+1) unconfirmed.",
+    "M in the Fuzzy ART bound is not defined on the pages; r is named with no value.",
+    "Figures 1 to 4 are empty placeholder boxes in this PDF copy; captions are present.",
+    "The reference list is spliced in places; the note records Grossberg 1999b as Consciousness and Cognition 8, 1-44 from the paper's own citation."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eq. (3) is a competitive form with unspecified a_i, b_i and c; the paper prints no shunting rate or signal function."},
+    {"area": "pathway", "how": "Eq. (2) gives the sign condition for competitive interaction; no habituative gate or learning law is printed."},
+    {"area": "layer", "how": "LAMINART places the matching circuit in layer 6 of V2, layer 6 of V1 and layer 4 of V1 (p. 15), in words only."},
+    {"area": "fillingin", "how": "Surface filling-in is diffusion gated by boundary signals (p. 9); no equation is printed."},
+    {"area": "match", "how": "ART match and reset with vigilance and orienting system (pp. 10 to 14); the Fuzzy ART bound M(1 - r) is the only printed match-related expression."},
+    {"area": "learning", "how": "Fuzzy ART stable-learning theorem and one-pass learning claim (p. 14); no learning equation is printed."},
+    {"area": "laminart", "how": "LAMINART summary and the layer 6 to layer 4 matching claim (pp. 14 to 15)."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (Smale glyph on p. 7)", "Parameters (M and r undefined on the pages)", "Index quality"]
+  }
+}

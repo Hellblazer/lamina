@@ -1,0 +1,360 @@
+{
+ "tumbler": "1.12.321",
+ "title": "Neural network models of autonomous adaptive intelligence and artificial general intelligence: how our brains learn large language models and their meanings",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2025,
+ "venue": "Front. Syst. Neurosci. 19:1630151",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "deep-learning-or-transformer",
+  "list-chunking-masking-field",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "chatsome",
+  "art",
+  "artscene",
+  "artscene-search",
+  "item-order-rank",
+  "list-chunks",
+  "cogem",
+  "motivator",
+  "g-wave",
+  "attentional-blocking",
+  "backprop-critique",
+  "llm-critique"
+ ],
+ "summary": "A theory synthesis by Grossberg that proposes ChatSOME, an architecture assembled from published Grossberg-school models (ARTSCENE, ARTSCENE Search, item-order-rank working memory, map fields, CogEM and MOTIVATOR, the G-wave, attentional blocking) to learn sentences bound to scenes and emotions. It argues that ART avoids known problems of back propagation and LLMs, and offers ChatSOME as a blueprint for autonomous adaptive intelligence. Its claims are qualitative. The paper reports no new simulations and no implementation or test of ChatSOME as a whole; its one numerical result, a 16.15 percent error reduction for ARTSCENE, comes from earlier work.",
+ "named_models": [
+  "ChatSOME",
+  "ART",
+  "ARTMAP",
+  "Fuzzy ARTMAP",
+  "ARTSCENE",
+  "ARTSCENE Search",
+  "item-order-rank working memory",
+  "GridPlaceMap",
+  "CogEM",
+  "MOTIVATOR",
+  "pART",
+  "MODE",
+  "3D FORMOTION",
+  "G-wave",
+  "Affective Balance Theory"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART matching rule and resonance",
+   "what_it_does": "Feature patterns are matched against top-down learned expectations; a match triggers resonance that drives fast learning of adaptive weights. The text calls the matching rule modulatory on-center, off-surround.",
+   "page": 4
+  },
+  {
+   "name": "ARTSCENE Search contextual cueing",
+   "what_it_does": "Scene context guides visual search; the paper names the macrocircuit (Figure 6) and describes the contextual-cueing psychophysics in text.",
+   "page": 9
+  },
+  {
+   "name": "List chunks",
+   "what_it_does": "Each level of the working-memory hierarchy has nodes that are list chunks of the sequences stored at the level below (lyric example).",
+   "page": 5
+  },
+  {
+   "name": "Item-order-rank working memory with primacy gradient",
+   "what_it_does": "Stores item sequences with a primacy gradient, read out by a rehearsal wave or GO signal, with recurrent self-inhibition; the IOR version handles repeated items.",
+   "page": 18
+  },
+  {
+   "name": "Map fields as working memory",
+   "what_it_does": "A map field linking visual categories to word categories can also act as a working memory for linguistic sequences.",
+   "page": null
+  },
+  {
+   "name": "GridPlaceMap entorhinal-hippocampal ART spatial system",
+   "what_it_does": "Grid and place cells are learned as spatial categories in a hierarchy of self-organizing maps with top-down feedback.",
+   "page": 6
+  },
+  {
+   "name": "Dopamine-gated association of object and spatial contexts with working memories",
+   "what_it_does": "Learning from PRC to VLPFC and PHC to DLPFC is gated by a basal ganglia dopamine burst when a target is foveated.",
+   "page": 10
+  },
+  {
+   "name": "MOTIVATOR",
+   "what_it_does": "Basal ganglia model with the SNc unexpected-reward signal and a reward expectation filter; detects omission or delivery of rewards.",
+   "page": 12
+  },
+  {
+   "name": "CogEM positive feedback loop",
+   "what_it_does": "Positive feedback between an invariant object category and an active drive representation in amygdala and hypothalamus.",
+   "page": null
+  },
+  {
+   "name": "Attentional blocking and unblocking of articles",
+   "what_it_does": "Articles are blocked by a one-to-many mapping, so the primacy gradient can trigger learning of the noun's linguistic category; choice between a and the depends on familiarity. Verbal account only.",
+   "page": null
+  },
+  {
+   "name": "G-wave long-range apparent motion",
+   "what_it_does": "Joint attention through a long-range interaction R_i = sum over j of r_j G_ji, with a sharp-motion rule.",
+   "page": 14
+  },
+  {
+   "name": "MODE motion-direction decision",
+   "what_it_does": "Motion-direction decisions for saccades; the paper gives a stage diagram.",
+   "page": 15
+  },
+  {
+   "name": "3D FORMOTION",
+   "what_it_does": "Maps form into motion for tracking and explains figure-ground completion of a partially occluded leg.",
+   "page": 15
+  },
+  {
+   "name": "Shunting on-center off-surround normalization",
+   "what_it_does": "The Normalization Rule follows from recurrent shunting competition among working-memory cells, storing relative input sizes without saturating.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "R_i",
+   "r_j",
+   "G_ji",
+   "J_ik",
+   "x_ik",
+   "J_0k",
+   "J_Wk",
+   "x_0k",
+   "x_Wk",
+   "x_i^(R)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "all model parameters; none printed on pages 1 to 22"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ARTSCENE scene classification",
+   "figure": null,
+   "shows": "Reports a 16.15 percent reduction in classification error relative to alternative scene models; result from earlier work, not run here.",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCENE Search contextual cueing",
+   "figure": null,
+   "shows": "Quantitatively simulates contextual-cueing psychophysics, per earlier work; described in text.",
+   "inputs_printed": false
+  },
+  {
+   "name": "MOTIVATOR conditioning",
+   "figure": null,
+   "shows": "Simulates conditioning and learned performance and detects reward omission or delivery, per earlier work.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Reinforcement-learning data simulations 1987 to 1996",
+   "figure": null,
+   "shows": "Quantitative simulations of reinforcement-learning data cited to six articles, per earlier work.",
+   "inputs_printed": false
+  },
+  {
+   "name": "3D FORMOTION",
+   "figure": null,
+   "shows": "Simulates form-to-motion mapping for tracking and figure-ground completion of an occluded leg, per earlier work.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Item-and-order working memory free recall",
+   "figure": "Figure 13 caption",
+   "shows": "Caption says the model explains free-recall data in which list items are repeated in the order they come to mind; the figure itself is a schematic.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Gist and scene identity from a first glance, about 200 to 300 ms",
+   "source_cited": "Potter 1975; Oliva and Schyns 2000; Torralba et al. 2006"
+  },
+  {
+   "finding": "Contextual cueing of visual search, including spatial, object, positive and negative cueing",
+   "source_cited": "Brockmole et al. 2006; Chun and Jiang 1998; others"
+  },
+  {
+   "finding": "Where's Waldo search",
+   "source_cited": "Chang et al. 2014"
+  },
+  {
+   "finding": "Article learning by attentional blocking and unblocking",
+   "source_cited": "Kamin 1968, 1969"
+  },
+  {
+   "finding": "Prospect Theory preference data, including preference reversals",
+   "source_cited": "Kahneman and Tversky 1979; the paper says Affective Balance Theory (Grossberg and Gutowski 1987) explains them"
+  },
+  {
+   "finding": "Free-recall repetition of list items in order of recall",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "The paper is a review; it gives no numbered equations, no parameter values and no simulation protocols.",
+   "The text states no connection signs or kernels for ChatSOME stages; signs appear only for pART (Figure 8) and MOTIVATOR (Figure 9).",
+   "No implementation or test of the combined ChatSOME architecture on language data is given.",
+   "The article-learning and noun-verb stream accounts are verbal."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations and parameters of ART and ARTMAP (Grossberg 1976a,b, 1978a, 1980, 1987, 1988; Carpenter et al. 1991, 1992)",
+   "ARTSCENE and ARTSCENE Search equations (Grossberg and Huang 2009; Huang and Grossberg 2010)",
+   "Item-and-order and IOR working memory equations (Grossberg 1978a,b; Bradski et al. 1992, 1994; Silver et al. 2011)",
+   "GridPlaceMap equations (Grossberg and Pilly 2012, 2014)",
+   "CogEM and MOTIVATOR equations (Grossberg 1971 to 1975 and later)",
+   "MODE (Grossberg and Pilly 2008), 3D FORMOTION (Berzhanskaya et al. 2007), G-wave (Francis and Grossberg 1996; Grossberg and Rudd 1989, 1992)",
+   "Grossberg 2023 for the short-utterance model that ChatSOME extends"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 2023",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 2021b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 2018, 2019a,b, 2020, 2022",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a,b, 1978a, 1980, 1987, 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1991, 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Huang 2009",
+   "relation": "uses"
+  },
+  {
+   "work": "Huang and Grossberg 2010",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pilly 2008",
+   "relation": "uses"
+  },
+  {
+   "work": "Chang et al. 2014",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Gutowski 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Vaswani et al. 2017",
+   "relation": "compares"
+  },
+  {
+   "work": "Hopfield 1984",
+   "relation": "compares"
+  },
+  {
+   "work": "Srivastava et al. 2015",
+   "relation": "compares"
+  },
+  {
+   "work": "Kahneman and Tversky 1979",
+   "relation": "compares"
+  },
+  {
+   "work": "Sutton and Barto 1987, 1998",
+   "relation": "compares"
+  },
+  {
+   "work": "Petrov et al. 2025",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 2023",
+  "Grossberg and Huang 2009 (ARTSCENE)",
+  "Huang and Grossberg 2010 (ARTSCENE Search)",
+  "Grossberg and Pilly 2012, 2014 (GridPlaceMap)",
+  "Grossberg 1971 to 1975 and later (CogEM, MOTIVATOR)",
+  "Grossberg and Pilly 2008 (MODE)",
+  "Berzhanskaya et al. 2007 (3D FORMOTION)",
+  "Francis and Grossberg 1996; Grossberg and Rudd 1989, 1992 (G-wave)",
+  "Grossberg 1978a,b; Bradski et al. 1992, 1994; Silver et al. 2011 (item-and-order working memory)"
+ ],
+ "key_claims": [
+  {
+   "claim": "ChatSOME, assembled from published Grossberg-school models, offers a blueprint for autonomous adaptive intelligence as an alternative to large language models.",
+   "page": 1
+  },
+  {
+   "claim": "Bidirectional associative links between scenes, emotions and utterances can be learned and stably remembered, with ART self-stabilizing these memories.",
+   "page": null
+  },
+  {
+   "claim": "ARTSCENE reduces classification error relative to alternative scene models by 16.15 percent, as reported from earlier work.",
+   "page": 7
+  },
+  {
+   "claim": "Deep learning and LLMs are untrustworthy, and the 17 computational problems of back propagation are not faced by ART.",
+   "page": null
+  },
+  {
+   "claim": "The CogEM model predicts the Kahneman and Tversky data and explains preference reversals that Prospect Theory cannot.",
+   "page": 13
+  }
+ ],
+ "limits_stated": [
+  "The paper does not give an implementation or a test of the combined ChatSOME architecture on language data.",
+  "The paper does not claim ChatSOME is a working large-scale system.",
+  "The concluding section says many scientists will need many years to model all the utterances and their meanings."
+ ],
+ "open_points": [
+  "Connection signs and kernels for the ChatSOME stages are not stated.",
+  "The 17 computational problems of back propagation are attributed to Grossberg (1988) but not listed in the text.",
+  "Priority claims about Hopfield (1984), Barto and Sutton, and Hinton are not checked in the note.",
+  "The article-learning account and the noun-verb stream account have no equations or parameters.",
+  "The figure images are placeholders; the Figure 13 caption is absent from the indexed Markdown and survives only in the page-text file.",
+  "The indexed text is heavily duplicated; the paper's page range is not given in the note."
+ ],
+ "lamina": {
+  "kernel": "The shunting on-center off-surround competition and the Normalization Rule are named; no rate equation or signal function is printed.",
+  "pathway": "Bidirectional associative learning, the LTM Invariance Principle and dopamine-gated association learning are named; no learning term is printed.",
+  "match": "The ART matching rule and resonance are described in words and contrasted with Transformer attention; no matching equation is printed.",
+  "learning": "The LTM Invariance Principle and the bidirectional associative learning claim bear on learning laws; no law is printed.",
+  "listparse": "Item-order-rank working memory with list chunks and repeated items (Figures 2 and 13) bears on list parsing; the design is verbal."
+ },
+ "note_quality": {
+  "verification_verdict": "The note has no single verdict line. Audit B, the equation reconciliation and the Codex reconciliation record corrections; the Codex corrections to the port assessment and the uncertain section were material.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ },
+ "verdict_note": "The paper proposes ChatSOME in words and sends the reader to earlier articles for each process's equations; the only printed expressions are the unparameterised G-wave fragments of Figure 10 (page 14), so the equations needed to build it are not in this paper."
+}

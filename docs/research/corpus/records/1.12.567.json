@@ -1,0 +1,123 @@
+{
+  "tumbler": "1.12.567",
+  "title": "An anchoring theory of lightness perception",
+  "authors": ["Gilchrist, A.", "Kossyfidis, C.", "Agostini, T.", "Li, X.", "Bonato, F.", "Cataliotti, J.", "Spehar, B.", "Annan, V.", "Economou, E."],
+  "year": 1999,
+  "venue": "Psychological Review, 106(4), 795-834",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": ["anchoring", "highest-luminance-rule", "area-rule", "ratio-principle", "local-global-compromise", "framework-belongingness", "scale-normalization", "simultaneous-contrast", "staircase-gelb", "illumination-dependent-constancy", "luminosity-threshold", "critical-test"],
+  "summary": "Gilchrist and colleagues propose an anchoring theory of lightness. Each target's perceived reflectance is set by its ratio to the highest luminance in each framework it belongs to, with an area rule when the darker region covers half or more of the field. Framework values are averaged with weights for local and global frameworks, and the compromise between them accounts for illumination-dependent and background-dependent errors. The model is checked against dome, staircase Gelb and critical-test data and against reanalyses of older induction work. In the critical test it predicts a spotlit gray paper looks white, where an intrinsic image model predicts middle gray. The authors say the model is incomplete.",
+  "named_models": ["anchoring theory of lightness", "intrinsic image models (Barrow and Tenenbaum 1978; Bergstrom 1977; Gilchrist 1979; Adelson and Pentland 1996) as contrasted approach"],
+  "mechanisms": [
+    {"name": "highest-luminance anchoring (ratio rule)", "what_it_does": "Target perceived reflectance is the target luminance over the framework's highest luminance, taken as white at 90% reflectance (Equation 1).", "page": 10},
+    {"name": "area rule", "what_it_does": "When the darker region has at least half the framework's area, its value is a linear blend from the Equation 1 value at 50% area to 90% at 100% area (Equation 2).", "page": 10},
+    {"name": "framework belongingness", "what_it_does": "Groups surfaces into frameworks by grouping factors (coplanarity, proximity, good continuation, common fate, similarity, edge sharpness, T-junctions); each target belongs to at least a global and one local framework. Not formalized.", "page": 11},
+    {"name": "local-global weighting", "what_it_does": "Predicted lightness is a weighted sum of framework-anchored values, weights W_l (local) and W minus 1 (global) (Equation 3); weights are said to be in proportion to framework strength, with no numeric rule.", "page": 11},
+    {"name": "scale normalization", "what_it_does": "Perceived lightness range tends to normalize on the 30:1 black-to-white luminance range; the effect is described as not large.", "page": 11},
+    {"name": "local-global compromise in errors", "what_it_does": "Illumination-dependent errors come from too much global anchoring; background-dependent (simultaneous contrast) errors from too much local anchoring. One staircase condition gives roughly 30% local and 70% global.", "page": 12},
+    {"name": "surround rule (rejected)", "what_it_does": "The paper rejects the surround rule in favour of the highest-luminance rule for the disk-annulus and disk-ganzfeld cases.", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 3,
+    "state_variables": ["PR (perceived reflectance)", "L_t (target luminance)", "L_h (highest luminance in framework)", "L_hl (highest luminance, local framework)", "L_hg (highest luminance, global framework)", "A_d (darker region percent of field area)", "W_l (local weight)", "W (weight total)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": ["numeric value of W_l", "numeric value of the global weight W minus 1", "framework-strength measure", "magnitude of scale normalization as a number"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "CRT simulation of disk-annulus and Mondrian stimuli (Arend and Goldstein 1987), described in the paper", "figure": null, "shows": "Lightness and brightness matches for disk-annulus and Mondrian patterns at bright and low illumination on a CRT; Mondrian had 32 patches, disk-annulus two. The paper's own model is not simulated.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Highest luminance is seen as white in domes with two gray halves", "source_cited": "Li and Gilchrist 1999 (Figure 3)"},
+    {"finding": "Area effects in split domes (Munsell 4.5 to 7.8)", "source_cited": "Li and Gilchrist 1999"},
+    {"finding": "Staircase Gelb effect: compression of five squares in a spotlight", "source_cited": "Cataliotti and Gilchrist 1995; Gilchrist and Cataliotti 1994"},
+    {"finding": "Incremental Gelb: black square lightness falls linearly with maximum luminance", "source_cited": "Cataliotti and Gilchrist 1995"},
+    {"finding": "Critical test: spotlit gray paper looks white, outside white paper looks white", "source_cited": "Arroyo, Annan and Gilchrist 1995; Annan et al. 1997"},
+    {"finding": "Simultaneous contrast error is largest for the target on black", "source_cited": "Annan, Economou and Gilchrist 1998"},
+    {"finding": "Heinemann induction curve with slope -1 and breakpoint", "source_cited": "Heinemann 1955"},
+    {"finding": "Area data for induction (Stevens luminance levels; Diamond induced brightness)", "source_cited": "Stevens 1967; Diamond 1955"},
+    {"finding": "Gelb effect varies with area", "source_cited": "Stewart 1959"},
+    {"finding": "Benary, White's and Wolff illusions, Adelson corrugated Mondrian, Wishart et al. folds", "source_cited": "Benary 1924; White; Wolff 1934; Adelson 1993; Wishart, Frisby and Buckley 1997"},
+    {"finding": "Constancy greater on higher-reflectance backgrounds", "source_cited": "Helson 1943; Leibowitz et al. 1955; Kozaki"},
+    {"finding": "Darker region lightens with depth separation", "source_cited": "Gogel and Mershon 1969"},
+    {"finding": "Luminosity threshold higher for ground than figure with equal retinal area", "source_cited": "Bonato and Cataliotti (in press)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Framework segmentation by belongingness is defined in words and listed grouping factors only",
+      "No numeric or functional form for framework strength, so the weights W_l and W minus 1 cannot be set",
+      "Equation 3 coefficients sum to W_l + W minus 1, which equals W only if W_l = 1; the paper does not resolve this",
+      "No combined equation for the area rule inside a multi-framework prediction; text says Equation 3 would need modification as in Equation 2",
+      "Transition of the lighter region to fluorence and self-luminosity above 50% area is not captured by the linear blend of Equation 2",
+      "No formula for the reflectance-to-Munsell conversion",
+      "Scaling rule not given as a formula",
+      "Role of perceived illumination not specified"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Reflectance-to-Munsell conversion from Judd 1966 (p. 849) or Wyszecki and Stiles 1967 (p. 478), cited in footnote 7",
+      "Framework segmentation rule and strength function, supplied by the modeller (the paper leaves them open)",
+      "Ross and Pessoa (in press), named in footnote 20 as a model that predicts specific Munsell values for some displays"
+    ]
+  },
+  "builds_on": [
+    {"work": "Katz 1911, 1935", "relation": "uses"},
+    {"work": "Koffka 1932, 1935", "relation": "uses"},
+    {"work": "Helson 1943, 1964", "relation": "uses"},
+    {"work": "Wallach 1948", "relation": "uses"},
+    {"work": "Gilchrist 1977, 1980, 1988", "relation": "uses"},
+    {"work": "Li and Gilchrist 1999", "relation": "uses"},
+    {"work": "Cataliotti and Gilchrist 1995", "relation": "uses"},
+    {"work": "Gilchrist and Cataliotti 1994", "relation": "uses"},
+    {"work": "Gilchrist and Bonato 1995", "relation": "compares"},
+    {"work": "Barrow and Tenenbaum 1978; Bergstrom 1977; Gilchrist 1979; Adelson and Pentland 1996", "relation": "compares"},
+    {"work": "Hurvich and Jameson 1966; Cornsweet 1970; Leibowitz 1965", "relation": "compares"},
+    {"work": "Ross and Pessoa (in press)", "relation": "compares"},
+    {"work": "Judd 1966; Wyszecki and Stiles 1967", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Judd 1966, p. 849 (reflectance-to-Munsell table, footnote 7)",
+    "Wyszecki and Stiles 1967, p. 478 (reflectance-to-Munsell formula, footnote 7)"
+  ],
+  "key_claims": [
+    {"claim": "One mechanism, local and global anchoring with a compromise between them, accounts for illumination-dependent and background-dependent lightness errors.", "page": 1},
+    {"claim": "The highest-luminance rule holds for decrements; the annulus appears white in decrements and in increments, and this points to spatial relations as well as luminance.", "page": 7},
+    {"claim": "When the darker region has at least half the area, its lightness rises toward white in proportion to area (area rule).", "page": 10},
+    {"claim": "Staircase Gelb compression reflects a roughly 30% local and 70% global compromise rather than scaling.", "page": 12},
+    {"claim": "In the critical test the spotlit gray paper looks completely white, as the anchoring model predicts and the intrinsic image model does not.", "page": 33},
+    {"claim": "Simultaneous contrast error is largest for the target on the black background (locus of error).", "page": 21}
+  ],
+  "limits_stated": [
+    "The model is undoubtedly wrong in some of its particulars and is still under construction.",
+    "The model does not specify the role of perceived illumination, which the authors call the biggest gap.",
+    "Framework strength and belongingness are not defined numerically; the authors say clarification is needed.",
+    "Junction effects (Y, psi, ratio-invariant X) are named but not formalized.",
+    "Edge classification is not part of the model, which does not carry out classified integration.",
+    "The area rule applies to two-region fields only; extension to more complex images remains to be studied.",
+    "The scale normalization effect is not large and its size is not given as a number (page 31)."
+  ],
+  "open_points": [
+    "Equation 3 coefficient sum (W_l + W minus 1 equals W only if W_l = 1) is not resolved by the paper.",
+    "No combined equation is printed for area effects inside multi-framework predictions.",
+    "No numeric rule for framework weights or strength.",
+    "No printed mapping from reflectance to Munsell value; the paper points to external tables.",
+    "Most data figures are images; plotted values in Figures 4, 9, 10, 14 are read by eye and approximate.",
+    "Figure 11 values (29 and 67 cd/m2) rest on the page 14 view only; they are not in the text.",
+    "Footnotes 7 and 20 are not in the extracted text and rest on page views.",
+    "Gilchrist 1988 classification-failure data are not in the corpus, so the paper's claim about that model was not checked."
+  ],
+  "lamina": [
+    "lightness: the anchoring rules (Equations 1 to 3) are an alternative to contrast-based lightness; they bear on the scaling and ratio assumptions of cortical.lightness, but the paper gives no circuit to compare with the Hong and Grossberg front end.",
+    "fillingin: the belongingness and grouping factors (coplanarity, T-junctions, edge sharpness) are named as the input to framework segmentation but are not formalized, so the paper supplies no filling-in rule."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equations (Equation 3 weight symbol W_l versus W_t reading)", "Parameters (Figure 11 values from page 14 only)", "Simulations and Port (footnote 7 and footnote 20 from page views)"]
+  },
+  "verdict_note": "No reported simulation is fully printed: the staircase Gelb and critical-test predictions need the Equation 3 weights W_l and W minus 1, which page 11 prints without values, and the dome comparisons need the reflectance-to-Munsell table that footnote 7 on page 10 sends the reader to, so the verdict stays partly."
+}

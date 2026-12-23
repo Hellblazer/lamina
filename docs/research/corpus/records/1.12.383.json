@@ -1,0 +1,132 @@
+{
+  "tumbler": "1.12.383",
+  "title": "A Neural Model of Surface Perception: Lightness, Anchoring, and Filling-In",
+  "authors": ["Grossberg, S.", "Hong, S."],
+  "year": null,
+  "venue": "Technical Report CAS/CNS TR-2003-16, Boston University (no journal; submitted October 2004, revised May 2005)",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": ["aFILM", "BHCAW", "anchoring", "gated-blurring", "filling-in", "horizontal-cell-gap-junction", "gain-control", "light-adaptation", "HLAW", "Gilchrist-anchoring-effects", "craik-o-brien-cornsweet", "double-brilliant-illusion"],
+  "summary": "The paper proposes the Anchored Filling-In Lightness Model (aFILM) to give absolute lightness, which relative-contrast models cannot supply. The retina has photoreceptor gain control and horizontal-cell gap-junction feedback. Multiple-scale shunting centre-surround stages separate contrast from a luminance channel. Simple and complex cells form boundaries, and surface lightness fills in along long-range connections that boundaries gate. A blurred-highest-contrast-as-white (BHCAW) rule anchors the result through a gain signal that unit H can inhibit. Simulations cover light adaptation, rival anchoring rules, the four Gilchrist et al. (1999) anchoring effects, illuminant discounting, simultaneous contrast, Mondrian constancy, the Craik-O'Brien-Cornsweet effect, the double brilliant illusion and noise suppression. The authors claim BHCAW matches the Gilchrist data quantitatively and that the gated filling-in runs at least 1000 times faster than nearest-neighbour diffusion.",
+  "named_models": ["aFILM", "BHCAW rule"],
+  "mechanisms": [
+    {"name": "Photoreceptor automatic gain control", "what_it_does": "Gain control z, driven by the input and its spatial average, shifts the sensitivity curve (light adaptation)", "page": "13-14, 33"},
+    {"name": "Horizontal-cell gap-junction gated feedback", "what_it_does": "Horizontal-cell syncytium with gap-junction permeability falling as inner-segment signal differences rise; HC output divisively rescales the inner-segment signal (spatial contrast adaptation)", "page": "14, 33-35"},
+    {"name": "Multiple-scale shunting ON and OFF centre-surround", "what_it_does": "Small and medium scale shunting on-centre off-surround and off-centre on-surround networks give rectified ON and OFF contrast outputs; the unfiltered retinal signal is the large-scale luminance channel", "page": "14-16, 35-37"},
+    {"name": "Push-pull simple cells and complex cells", "what_it_does": "Oriented elongated sub-field pairs on four orientations respond to a luminance imbalance of one polarity; complex cells add light-dark and dark-light simple-cell outputs and pass them through a power sigmoid", "page": "16-17, 37-39"},
+    {"name": "Complex-cell gating of horizontal connections", "what_it_does": "Each complex cell gates connections that cross its gating field, at the point of maximal gating found by a 10-point search along the crossing line", "page": "17, 39-40"},
+    {"name": "Boundary-gated long-range filling-in (Gated Blurring)", "what_it_does": "Filling-in activity updated by Gaussian-weighted neighbour sums, with conductance divided by the complex-cell gating; the text states it runs 1000 times faster than nearest-neighbour diffusion", "page": "17-18, 29-31, 39-41"},
+    {"name": "BHCAW anchoring with inhibitory unit H", "what_it_does": "Highest blurred filled-in value is set to white through a steep sigmoid; tonic gain Psi is inhibited by H; the simulations replace the smooth H equations with a step (A53)", "page": "20, 41-42"}
+  ],
+  "equations": {
+    "numbered_count": 55,
+    "state_variables": ["s (outer-segment potential)", "z (gain control)", "S (inner-segment output)", "h (horizontal-cell potential)", "H (horizontal-cell output in A4; suppressive signal in A47)", "x+ and x- (ON and OFF membrane potentials)", "F (filling-in activity)", "A (anchoring activity)", "Psi (tonic gain)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 49,
+    "not_printed": ["B_s (printed only as the symbol B_z/C_I)", "tau_H"],
+    "table_page": "31 (Table 2, front end and filling-in); 43 (Table 3, anchoring, connection ranges and kernel sums)"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": "No solver or time step on any page. Grid of 200 by 200 on p. 33; filling-in iteration counts on pp. 30 and 41; retinal and centre-surround stages evaluated at equilibrium (A3, A18, A19)."
+  },
+  "simulations": [
+    {"name": "Light adaptation", "figure": "Figure 1A-C (p. 5); Section 3.1 (p. 20)", "shows": "Sensitivity-shift curves over log input intensity; shift and saturation at low luminance; Weber law over a wide range of backgrounds", "inputs_printed": true},
+    {"name": "Spatial contrast adaptation", "figure": "Figure 1D-E (p. 5); Figure 18 (p. 27)", "shows": "Steady-state HC activities and retinal output; gated diffusion rescales output, free diffusion gives a halo, no diffusion compresses signals", "inputs_printed": null},
+    {"name": "Lightness rule predictions", "figure": "Figure 2 A-L (p. 6)", "shows": "Average-luminance rule fails on whiteboard; HLAW fails on bright light source; BHCAW gets both right", "inputs_printed": true},
+    {"name": "Articulation effect", "figure": "Figure 4 A-G (p. 8); Section 3.7 (p. 25)", "shows": "Model 4G against Gilchrist et al. (1999) data 4F, anchored lightness against log target luminance", "inputs_printed": true},
+    {"name": "Configuration effect", "figure": "Figure 5 A-F (p. 10); Section 3.7 (p. 25)", "shows": "Mondrian against staircase; model 5E-F against data 5C-D", "inputs_printed": true},
+    {"name": "Insulation effect", "figure": "Figure 6 A-E (p. 11); Section 3.7 (pp. 25-26)", "shows": "White against black surround; model 6E against data 6D", "inputs_printed": true},
+    {"name": "Area effect in a divided Ganzfeld", "figure": "Figure 7 (p. 11); Figure 12 (p. 19)", "shows": "Qualitative sketch of data (7B) and model (7C); two-field Ganzfeld BHCAW signal and anchored lightness along the midline", "inputs_printed": null},
+    {"name": "Illuminant discounting", "figure": "Figure 13 (p. 21); Section 3.2", "shows": "Anchored lightness discounts an illumination gradient, with a small bias toward the more lit patch", "inputs_printed": true},
+    {"name": "Simultaneous contrast", "figure": "Figure 14 (p. 21); Section 3.3", "shows": "Identical grey squares on dark and light backgrounds; the square on the dark background looks lighter", "inputs_printed": null},
+    {"name": "Contrast constancy in Mondrians", "figure": "Figure 15 (p. 22); Section 3.4", "shows": "Evenly and unevenly lit Mondrians; upper-left square looks lighter in both; small and medium scales override the large-scale gradient", "inputs_printed": null},
+    {"name": "Craik-O'Brien-Cornsweet effect", "figure": "Figure 16 (p. 23); Section 3.5", "shows": "Left half looks lighter after 10 iterations of non-diffusive filling-in; boundaries are needed", "inputs_printed": null},
+    {"name": "Double brilliant illusion", "figure": "Figure 17 A-E (p. 24); Section 3.6", "shows": "Diamond B more lightened than A through HC gap-junction gating; Figure 17E uses gated diffusion", "inputs_printed": null},
+    {"name": "Noise suppression on Lena image", "figure": "Figure 19 A-D (p. 30); Section 4.3 (p. 29)", "shows": "Gaussian noise at 10 dB SNR; panel C at the Table 2 gating value shows little suppression, panel D with epsilon = 20 shows it; boundaries stay coherent", "inputs_printed": true},
+    {"name": "Robustness of the spatial-contrast shift property", "figure": "Figure A1 A-D (p. 34); Appendix A text (p. 35)", "shows": "Only the full A4 and A5 give the smooth accelerate-then-decelerate shift; the other three variants fail", "inputs_printed": true},
+    {"name": "Sensitivity to B_s in articulation", "figure": "Figure A2 (p. 34); Appendix A text (p. 33)", "shows": "B_s at 1.2 times B_z/C_I shows a little compression; the articulation effect stays", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Shift property of light adaptation over a wide range of backgrounds (Weber law)", "source_cited": "Werblin (1971); Grossberg (1983)"},
+    {"finding": "Articulation effect in anchoring", "source_cited": "Gilchrist et al. (1999)"},
+    {"finding": "Configuration effect in anchoring", "source_cited": "Gilchrist et al. (1999)"},
+    {"finding": "Insulation effect in anchoring", "source_cited": "Gilchrist et al. (1999)"},
+    {"finding": "Area effect (qualitative sketch; the paper calls it a two-field Ganzfeld result)", "source_cited": "Gilchrist et al. (1999)"},
+    {"finding": "Illuminant discounting with a residual bias toward the more lit patch", "source_cited": "Gilchrist et al. (1999, p. 826)"},
+    {"finding": "Contrast constancy in evenly and unevenly illuminated Mondrians", "source_cited": "Grossberg and Todorovic (1988), named as the first single-scale simulation of the effect"},
+    {"finding": "Craik-O'Brien-Cornsweet effect", "source_cited": "Cornsweet (1970); Hung et al. (2001)"},
+    {"finding": "Double brilliant illusion", "source_cited": "Bressan (2001)"},
+    {"finding": "Simultaneous contrast", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No integrator or time step is printed on any page; the port must choose both for the differential equations",
+      "B_s has no printed value (only the symbol B_z/C_I); the text requires B_s to be at least B_z/C_I",
+      "tau_H has no printed value; it matters only if A47 is implemented, since the simulations use A53"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "An integrator and time step for A2, A6, A9, A45, A46 and A47",
+      "The anchoring kernel sizes (100 for the area rule, 4 for the others) are fitted to the Gilchrist et al. (1999) data, not derived",
+      "The retinal gain-control parameters in Table 2 have no stated fitting method"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1980", "relation": "uses"},
+    {"work": "Grossberg 1983", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1981", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1985a, 1985b", "relation": "uses"},
+    {"work": "Grossberg and Todorovic 1988", "relation": "extends"},
+    {"work": "Gove, Grossberg and Mingolla 1995; Mingolla, Ross and Grossberg 1999", "relation": "cites-for-equations"},
+    {"work": "Helson 1943", "relation": "compares"},
+    {"work": "Gilchrist et al. 1999", "relation": "compares"},
+    {"work": "Bressan 2001", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "BHCAW anchoring simulates the four Gilchrist et al. (1999) anchoring effects quantitatively, for the first time", "page": "4, 25-26"},
+    {"claim": "The BHCAW rule gets the whiteboard and bright light source right, where the average-luminance rule and HLAW each fail", "page": "6"},
+    {"claim": "Boundary-gated long-range filling-in runs at least 1000 times faster than nearest-neighbour diffusion models", "page": "3, 30"},
+    {"claim": "Under spatial contrast adaptation, gated HC coupling gives a rescaled output, while free diffusion gives a halo and no diffusion compresses signals", "page": "27-28"},
+    {"claim": "Anchoring follows filling-in, in V2 or V4; the surface stream runs through blobs and V2 thin strips to V4", "page": "17, 32"}
+  ],
+  "limits_stated": [
+    "The model is achromatic in this paper; the chromatic variant is cited as Hong and Grossberg (2004)",
+    "The boundary system omits boundary completion",
+    "The cone-rod switch and the pupillary reflex are not simulated",
+    "The Kamermans et al. (1996) refinement of the HC length constant is not modelled",
+    "The area effect is limited to two-region Ganzfelds; the anchoring module has no multiple scales and uses two kernel sizes instead",
+    "Automatic rescaling of anchoring is deferred",
+    "The V1 versus V2 placement of anchoring is argued, not demonstrated",
+    "The noise-suppression result depends on the gating constant",
+    "The BHCAW rule can be violated when a bright light source is strong enough (Figure 12, p. 19)",
+    "The model is sensitive to B_s: compression if larger than B_z/C_I, expansion if smaller (p. 33)"
+  ],
+  "open_points": [
+    "Year of publication and any journal version are not settled by the text; the catalog gives 2006",
+    "Which filling-in form produced each figure: p. 41 names the A40 to A44 form as the one shown in the article; Figure 16B uses the non-diffusive form (p. 30); other figures do not name a form",
+    "tau_H has no printed value on any page",
+    "Integrator, time step and boundary handling for the differential equations are not stated",
+    "Figure 19 panel assignment: the p. 29 sentence says C uses the smaller gating parameter, the p. 30 caption says D does; epsilon = 20 appears only in the caption and not in Table 2",
+    "The 1000-times figure is 1000 in the abstract and at least 1000 on p. 30; Appendix A gives 100 for the long-range diffusion form and 1000 for the non-diffusive form",
+    "Several cross-references are wrong (Figure 10 for the retinal circuit, Figure 5G, Table 1 for parameters, Table 2 for kernel sizes, Figure 8C for the area simulation)",
+    "The reference list is duplicated and spliced; some entries lack titles or years",
+    "The printed_count of 49 is the note's 51 named constants less B_s and tau_H, which have no printed value"
+  ],
+  "lamina": [
+    "kernel: the shunting on-centre off-surround and its equilibrium (A9 to A24, A18 to A19) and the divisive HC rescaling S = s / [f(H)(B_s - s) + 1] (A4) bear on the shunting rate and signal functions",
+    "pathway: gap-junction permeability (A7), boundary gating of connections (A36, A37, A39) and the tonic gain Psi with inhibitory H (A46) bear on the gated pathway terms",
+    "layer: simple cells are placed in V1 layer 4 and long-range gated connections in V2 layer 2/3 (p. 29), as anatomical placement only; no layer-6 or layer-2/3 equations are given",
+    "lightness: this is the retina-to-lightness model with anchoring (Grossberg and Hong); its front end and anchoring stage are the closest published counterpart to the lightness front end",
+    "fillingin: boundary-gated filling-in with conductance P (A38 to A44) and the Gated Blurring extension bear directly on the filling-in module"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. The note records audit A, audit B, an equation reconciliation against a second transcription, two Codex reconciliation passes and a merge check, with corrections applied in each.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Page views (pp. 44 to 57 are text layer only)"]
+  },
+  "verdict_note": "Kind stays model because the paper prints its own aFILM equations A1 to A53 and B1 (pp. 33 to 43), and the verdict stays partly because no integrator or time step is printed on any page (note, Numerical method, pp. 33 and 41) and B_s has no printed value (p. 31, p. 33), so every simulation needs choices from outside the paper."
+}

@@ -1,0 +1,514 @@
+{
+ "tumbler": "1.12.391",
+ "title": "A Survey of Adaptive Resonance Theory Neural Network Models for Engineering Applications",
+ "authors": [
+  "Leonardo Enzo Brito da Silva",
+  "Islam Elnabarawy",
+  "Donald C. Wunsch II"
+ ],
+ "year": 2019,
+ "venue": null,
+ "kind": "review",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "reinforcement-cogem"
+ ],
+ "tags": [
+  "art-survey",
+  "stability-plasticity",
+  "winner-take-all",
+  "vigilance",
+  "match-tracking",
+  "map-field",
+  "distributed-code",
+  "dual-vigilance",
+  "fusion-art",
+  "ddvfa",
+  "falcon-rl",
+  "order-dependence"
+ ],
+ "summary": "A survey of the adaptive resonance theory (ART) family for clustering, classification, regression and reinforcement learning. The shared elementary model has an F1 comparison field, an F2 category field, bottom-up and top-down long-term memories, a winner-take-all choice, a vigilance test and a reset-and-search loop. The survey groups unsupervised models into elementary, topological, hierarchical and biclustering families, covers ARTMAP-based supervised models in classification and regression, and covers four reinforcement models. It gives the printed equations or prose for each model and summarises others' results without reproducing experiments. The paper reports no experiment of its own. The authors conclude that the field is mature and still has room to grow.",
+ "named_models": [
+  "ART 1",
+  "ART 2",
+  "ART 2-A",
+  "ART 3",
+  "Exact ART",
+  "Fuzzy ART",
+  "Fuzzy Min-Max",
+  "Distributed ART",
+  "Gaussian ART",
+  "Hypersphere ART",
+  "Ellipsoid ART",
+  "Quadratic neuron ART",
+  "Bayesian ART",
+  "Grammatical ART (GramART)",
+  "Validity index-based vigilance fuzzy ART",
+  "Dual vigilance fuzzy ART",
+  "Fuzzy ART-GL",
+  "TopoART",
+  "ARTtree",
+  "SMART",
+  "ArboART",
+  "HART-J",
+  "HART-S",
+  "DDVFA",
+  "Merge ART",
+  "Fusion ART",
+  "BARTMAP",
+  "GHF-ART",
+  "H-BARTMAP",
+  "ARTMAP",
+  "Fuzzy ARTMAP",
+  "Fusion ARTMAP",
+  "LAPART",
+  "ART-EMAP",
+  "ARAM",
+  "Gaussian ARTMAP",
+  "PFAM",
+  "ARTMAP-IC",
+  "Distributed ARTMAP",
+  "Hypersphere ARTMAP",
+  "Ellipsoid ARTMAP",
+  "muARTMAP",
+  "Default ARTMAP 1",
+  "Default ARTMAP 2",
+  "Boosted ARTMAP",
+  "FAMR",
+  "Bayesian ARTMAP",
+  "Generalized ART (GART)",
+  "EGART",
+  "IGART",
+  "SSARTMAP",
+  "Biased ARTMAP",
+  "TopoART-C",
+  "PROBART",
+  "Modified PROBART",
+  "FasArt",
+  "FasBack",
+  "TopoART-R",
+  "R-FALCON",
+  "TD-FALCON",
+  "Unified ART",
+  "Extended unified ART"
+ ],
+ "mechanisms": [
+  {
+   "name": "Winner-take-all category choice",
+   "what_it_does": "Selects the F2 category J with the largest activation T_j (Eq. 1).",
+   "page": 5
+  },
+  {
+   "name": "Vigilance test and reset search",
+   "what_it_does": "Accepts the winner only if its match passes vigilance rho; a failed winner is inhibited and the search resumes, or a new category is created (Algorithm 1).",
+   "page": 6
+  },
+  {
+   "name": "Complement coding",
+   "what_it_does": "Doubles the input to [x, 1-x], fixing the L1 norm at d (Eq. 15).",
+   "page": 8
+  },
+  {
+   "name": "Weber-law choice function",
+   "what_it_does": "Fuzzy ART activation T_j = ||x ^ w_j|| / (alpha + ||w_j||) (Eq. 16).",
+   "page": 8
+  },
+  {
+   "name": "Distributed code with depletion",
+   "what_it_does": "F2 activity is distributed over several nodes with depletion terms Delta and delta and adaptive thresholds tau (Eqs. 23 to 32).",
+   "page": 9
+  },
+  {
+   "name": "IG CAM contrast enhancement",
+   "what_it_does": "Power rule over the active set, y_j = (T_j)^p / sum (T)^p, with p > 0 (Eq. 25).",
+   "page": 10
+  },
+  {
+   "name": "Second-winner learning and lateral links",
+   "what_it_does": "TopoART learns the second winner with a rate below 1 and links the two winners (beta_J2 < beta_J1 = 1).",
+   "page": 17
+  },
+  {
+   "name": "Dual vigilance with cluster mapping",
+   "what_it_does": "Two vigilances rho_UB and rho_LB, with a many-to-one matrix mapping new categories to clusters (Eq. 68).",
+   "page": 15
+  },
+  {
+   "name": "Hierarchical layer vigilance",
+   "what_it_does": "HART-J layers cluster prototypes of the layer below; effective vigilance is the product of layer vigilances (Eq. 72).",
+   "page": 18
+  },
+  {
+   "name": "Local-module DDVFA with dual vigilance",
+   "what_it_does": "Global ART whose F2 nodes are local fuzzy ART modules; rho_LB applies globally and rho_UB locally (Eqs. 76 to 79).",
+   "page": 19
+  },
+  {
+   "name": "Merge ART stage",
+   "what_it_does": "Concatenates weights of DDVFA modules that pass its match, then runs fuzzy ART with rho_UB (Eqs. 80 and 81).",
+   "page": 20
+  },
+  {
+   "name": "Multi-channel fusion",
+   "what_it_does": "K input channels with contributions gamma^k share one F2 layer; the global vigilance requires every channel to pass (Eqs. 82 to 84).",
+   "page": 21
+  },
+  {
+   "name": "ARTMAP map field and match tracking MT+",
+   "what_it_does": "Map field between ART_a and ART_b; a class mismatch raises rho_a to M_J + epsilon (Eqs. 96 to 99, 98 for MT+).",
+   "page": 27
+  },
+  {
+   "name": "Fuzzy ARTMAP map field",
+   "what_it_does": "Replaces the AND of the map field with a fuzzy AND (Eqs. 102 to 105).",
+   "page": 28
+  },
+  {
+   "name": "Parallel match tracking and credit assignment in fusion ARTMAP",
+   "what_it_does": "Raises each module's vigilance by Delta rho so the least predictive module searches (Eqs. 107 to 109).",
+   "page": 30
+  },
+  {
+   "name": "ART-EMAP distributed inference",
+   "what_it_does": "Power and threshold rules over the ART_a activities and an evidence accumulation field (Eqs. 110 to 119).",
+   "page": 30
+  },
+  {
+   "name": "Counting field and Q-max inference in ARTMAP-IC",
+   "what_it_does": "Instance counts c_j weight the map field; inference keeps the Q largest categories (Eqs. 135 to 142).",
+   "page": 34
+  },
+  {
+   "name": "MT- match tracking",
+   "what_it_does": "Lowers the baseline vigilance slightly for one presentation and restarts the search (Eq. 139).",
+   "page": 34
+  },
+  {
+   "name": "Distributed ARTMAP credit assignment",
+   "what_it_does": "After a resonant distributed event, nodes tied to the wrong class are inhibited and F2 activity is renormalised.",
+   "page": 36
+  },
+  {
+   "name": "muARTMAP conditional entropy control",
+   "what_it_does": "Regulates the conditional entropy between ART_a and ART_b categories with a per-node entropy vigilance h_max and an offline phase with H_max (Eqs. 151 to 158).",
+   "page": 37
+  },
+  {
+   "name": "Safe-muARTMAP distance criterion",
+   "what_it_does": "Learns only when the relative weight change is at most delta (Eq. 159).",
+   "page": 38
+  },
+  {
+   "name": "Boosted ARTMAP error-based vigilance",
+   "what_it_does": "Raises the vigilance of nodes whose error exceeds eps_max by delta (Eq. 167).",
+   "page": 39
+  },
+  {
+   "name": "FAMR relevance-weighted map field",
+   "what_it_does": "Stochastic approximation of the map field with per-sample relevance q_t (Eqs. 173 to 175).",
+   "page": 40
+  },
+  {
+   "name": "Bayesian ARTMAP sample-count map field",
+   "what_it_does": "Map field is a sample-count matrix with conditional probability match and a margin delta on mismatch (Eqs. 178 to 185).",
+   "page": 41
+  },
+  {
+   "name": "SSARTMAP undercommitment",
+   "what_it_does": "Choice term reduced by the degree of undercommitment phi_j, with partial feature presentation in phase 1 (Eqs. 199 to 203).",
+   "page": 44
+  },
+  {
+   "name": "Biased ARTMAP attention bias",
+   "what_it_does": "Bias vector e shifts the input and F1 activity, updated after a predictive error (Eqs. 204 to 207).",
+   "page": 45
+  },
+  {
+   "name": "PROBART co-occurrence map field",
+   "what_it_does": "Map field is a co-occurrence counter with no match tracking; prediction is a conditional-probability average (Eqs. 208 to 210).",
+   "page": 46
+  },
+  {
+   "name": "Reinforcement action selection",
+   "what_it_does": "R-FALCON argmax over motor activity (Eq. 220); TD-FALCON Q-values read from the reward channel with Q-learning or SARSA targets (Eqs. 221 to 227); unified and extended unified ART use controller and actor matrices (Eqs. 228 to 233).",
+   "page": 48
+  },
+  {
+   "name": "Actor update with MT- in default ARTMAP type",
+   "what_it_does": "Updates only the actor on a correct action and runs MT- on an incorrect one (Eq. 234).",
+   "page": 52
+  }
+ ],
+ "equations": {
+  "numbered_count": 234,
+  "state_variables": [
+   "T_j (activation)",
+   "J (winning category)",
+   "y^(F1)",
+   "y^(F2)",
+   "w^bu, w^td (bottom-up and top-down LTM)",
+   "M_J (match)",
+   "rho (vigilance)",
+   "tau^bu, tau^td (distributed thresholds)",
+   "Delta, delta (depletion)",
+   "sigma_i (top-down sum)",
+   "w^ab (map field weights)",
+   "y^(F^ab) (map field activity)",
+   "rho_a (ART_a vigilance)",
+   "c_j (instance count)",
+   "mu_j, Sigma_j, n_j (Gaussian and Bayesian ART)",
+   "m_j, R_j (hypersphere and ellipsoid)",
+   "Q (reinforcement value)",
+   "V (controller matrix)",
+   "U (actor matrix)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 1,
+  "not_printed": [
+   "rho (vigilance, all models)",
+   "alpha (choice)",
+   "beta (learning rate)",
+   "p (IG CAM power)",
+   "L (ART 1)",
+   "sigma_init (Gaussian ART)",
+   "s_init (quadratic neuron)",
+   "eta, eta_b, eta_w, eta_s (quadratic neuron)",
+   "tau and phi (TopoART)",
+   "gamma and lambda (Algorithm 1)",
+   "epsilon in Eq. 158",
+   "h_max and H_max (muARTMAP)",
+   "beta_ab (Eq. 105)",
+   "gamma (FasArt fuzzification)",
+   "eta (FasBack)",
+   "alpha (TD-FALCON and unified ART)",
+   "v_max and u_max",
+   "rho_RL",
+   "rho_ab (BAM; rho_ab = 1 is the printed special case)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "A survey with no experiment, simulation or benchmark of its own",
+   "No numerical method or step size is stated anywhere in the paper",
+   "Most constants are ranges or user choices, with no printed value (rho, alpha, beta, p, and others)",
+   "Prose-only models with no equations: Fuzzy Min-Max, ArboART, SMART (architecture only), LAPART, Hypersphere and Ellipsoid ARTMAP, Gaussian ARTMAP, the Fuzzy ART-GL variants, TopoART-R",
+   "Indices I, J, i and u_max in Eq. 234 are not defined on pp. 52 to 66",
+   "Eq. 197 prints ART_a terms under an ART_b label; Eq. 180 cites Eq. 59 without explanation"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Parameter values and the numerical method from the original papers of each model",
+   "The original papers for the prose-only models (Simpson 1992, 1993; Healy et al. 1993; Bartfai 1994; Isawa et al. 2007 and later; Anagnostopoulos and Georgiopoulos 2001a,b)",
+   "The definitions of I, J, i and u_max for the actor update (Eq. 234), from the text before p. 52 or from Seiffertt and Wunsch II 2010",
+   "The link from Eq. 180 (BAM) to Eq. 59 (Bayesian ART match), from Vigdor and Lerner 2007",
+   "The tie-breaking rule and the initial weights of uncommitted nodes, which the text gives only in words for several models"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg 1987a",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987b; Carpenter et al. 1991b",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. 1991c",
+   "relation": "extends"
+  },
+  {
+   "work": "Zadeh 1965",
+   "relation": "uses"
+  },
+  {
+   "work": "Anagnostopoulos and Georgiopoulos 2000",
+   "relation": "extends"
+  },
+  {
+   "work": "Anagnostopoulos and Georgiopoulos 2001a,b",
+   "relation": "extends"
+  },
+  {
+   "work": "Vigdor and Lerner 2007",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Williamson 1996",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Isawa et al. 2007, 2008a,b, 2009",
+   "relation": "extends"
+  },
+  {
+   "work": "Tscherepanow 2010; Furao and Hasegawa 2006",
+   "relation": "extends"
+  },
+  {
+   "work": "Brito da Silva and Wunsch II 2017; Xu and Wunsch II 2009",
+   "relation": "extends"
+  },
+  {
+   "work": "Brito da Silva et al. 2019",
+   "relation": "extends"
+  },
+  {
+   "work": "Brito da Silva et al. 2018",
+   "relation": "extends"
+  },
+  {
+   "work": "Tan et al. 2007",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter et al. 1992",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Markuzon 1998",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter 2003",
+   "relation": "extends"
+  },
+  {
+   "work": "Marriott and Harrison 1995",
+   "relation": "extends"
+  },
+  {
+   "work": "Tan 2004; Tan et al. 2008",
+   "relation": "extends"
+  },
+  {
+   "work": "Seiffertt and Wunsch II 2010",
+   "relation": "extends"
+  },
+  {
+   "work": "Watkins and Dayan 1992; Rummery and Niranjan 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Simpson 1992, 1993",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Simpson 1992, 1993 (Fuzzy Min-Max; prose only in the survey)",
+  "Healy et al. 1993; Healy and Caudell 1998 (LAPART; no equations in the survey)",
+  "Bartfai 1994 (SMART; architecture only in the survey)",
+  "Isawa et al. 2007, 2008a,b, 2009 (Fuzzy ART-GL variants; no equations given)",
+  "Anagnostopoulos and Georgiopoulos 2001a,b (Ellipsoid ARTMAP; no equations)",
+  "Tscherepanow 2011 (TopoART-R; the survey points only to Eq. 70)",
+  "Gomez-Sanchez et al. 2001 (safe-muARTMAP criterion, cited for Eq. 159)",
+  "Vigdor and Lerner 2007 (Bayesian ART match, Eq. 59, cited by Eq. 180)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The field is mature and still has room to grow.",
+   "page": 55
+  },
+  {
+   "claim": "Vigilance is the most influential parameter, and it is often set ad hoc.",
+   "page": 53
+  },
+  {
+   "claim": "Input order dependence is an open problem for incremental and agglomerative ART methods, most of all for random order.",
+   "page": 53
+  },
+  {
+   "claim": "Winner-take-all selection causes category proliferation and limits capacity, so distributed architectures are needed.",
+   "page": 54
+  },
+  {
+   "claim": "ART 1 and fuzzy ART need work linear in the number of samples per epoch and in d and k per presentation, O(Ndk).",
+   "page": 52
+  },
+  {
+   "claim": "Match-based learning (Hebbian and ART) and error-based learning (backpropagation) are a false dichotomy, a conjecture the authors attribute to Wunsch II (2009).",
+   "page": 54
+  }
+ ],
+ "limits_stated": [
+  "The survey is a representative sample, not a comparative assessment of the models (p. 3).",
+  "The paper reports no experiment of its own; results of other studies are cited in summary (Simulations section of the note).",
+  "Gaussian ART with diagonal covariance cannot capture correlated features (p. 11).",
+  "Ellipsoid ART results depend on presentation order because of its fixed axis ratio and direction (p. 12).",
+  "Validity-index vigilance is offline, needs the whole data set, and is biased toward the index's preferred structures (p. 15).",
+  "PROBART needs a large ART_a vigilance and so generates many categories (p. 46).",
+  "R-FALCON suffers category proliferation, needs pruning, and handles only immediate rewards (p. 49).",
+  "TD-FALCON's Q-values in [0, 1] limit the problems it can solve (p. 50).",
+  "The authors state that the order problem and vigilance adaptation, especially online, remain open (pp. 53)."
+ ],
+ "open_points": [
+  "The venue is not printed; p. 1 gives arXiv:1905.11437v1 [cs.NE], 4 May 2019, and a preprint date of May 29, 2019.",
+  "Eq. 59 (Bayesian ART match, p. 14) is cited by Eq. 180 (BAM, p. 41) as M_J^a; the BAM text does not say the two are the same quantity.",
+  "Eq. 197 (p. 43): the labelled M_J^b uses ART_a terms on the right, as printed. Transcribed as printed; the note does not correct it.",
+  "Eq. 60 (p. 14): the Hadamard symbol is a circled dot; the literal form is not fully clear from the page.",
+  "Eq. 61 (p. 14): the successor relation is printed as '> 0' with no further definition.",
+  "Eq. 67 (p. 15): the direction of the validity-index inequality for minimisation is not transcribed; the maximisation form is recorded.",
+  "Eq. 68 (p. 16): four printed cases of the mapping matrix update, transcribed as printed.",
+  "Eq. 158 (p. 37): epsilon has no printed value or smallness restriction.",
+  "Eq. 65 (p. 15): N is not defined on the page; the count reading is inferred.",
+  "Eq. 170 (p. 40): ceiling function printed as ceil(0 + epsilon); read from the image.",
+  "Eq. 207 (p. 45): the text layer is garbled; the page image prints the three-case form clean.",
+  "The symbols I, J, i and u_max in Eq. 234 (p. 52) are not defined on pp. 52 to 66; the definition is probably on p. 51.",
+  "HART-J layer bound Eq. 73 (p. 19): the closing delimiter is not legible at image resolution.",
+  "Table 2 centroid row (p. 21) has repeated and fragmented symbols in the text layer; the note reads the cell from the image.",
+  "Equations on pp. 18 to 23, 26 to 29, 31 to 33, 35 to 37, 39, 40, 42 and 46 to 48 were transcribed from the text layer and not checked on the image in the segment checks.",
+  "The reference list was not checked entry by entry; some entries are spliced, and the Brito da Silva, Elnabarawy and Wunsch II (2019) entry appears twice.",
+  "The Port assessment's model counts and the Index quality statements were not covered by the second audit pass."
+ ],
+ "lamina": [
+  {
+   "item": "kernel",
+   "how": "The paper's Weber-law activation (Eqs. 16, 24) and IG CAM power rule (Eq. 25) are choice and contrast functions over category activities; the survey gives no shunting-rate form, so the bearing is by form only."
+  },
+  {
+   "item": "pathway",
+   "how": "Learning laws for distributed ART (outstar Eq. 31, instar Eq. 32), the map-field rules (Eqs. 96 to 105), and the reinforcement update rules (Eqs. 221 to 233) are the laws a pathway term would need to match."
+  },
+  {
+   "item": "layer",
+   "how": "The survey names F1 and F2 comparison and category fields and the map field, but no layer 6, 4 or 2/3 mapping is given."
+  },
+  {
+   "item": "match",
+   "how": "The core topic: vigilance-gated match, match tracking (MT+ Eq. 98, MT- Eq. 139) and the reset-and-search loop of Algorithm 1 (p. 6) bear directly on ART search and reset."
+  },
+  {
+   "item": "learning",
+   "how": "Fuzzy ART learning (Eq. 22), distributed learning (Eqs. 31 and 32) and the ARTMAP map-field update (Eq. 99, Eq. 105) bear on the learning trial."
+  },
+  {
+   "item": "none",
+   "how": "cartword, listparse, kg14, laminart, lightness and fillingin: the paper does not address these circuits or their stages."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict. It records an Equation reconciliation (234 rows matched by label and page, 1 row differing, eq. 200, which the note already had right), Audit A (rows 71 to 92 and Eq. 207 checked on the image; rows 93 to 234 not), Audit B (45 sentences checked by search, 6 corrected, pass not completed), a Merge check (280 page citations, 110 statements, 4 corrections) and a Codex reconciliation (4 disagreements, 3 note-wrong, 1 codex-wrong, 1 cannot-tell).",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Pages to view",
+   "Index quality (damaged-equations)",
+   "Audit A (equation rows 93 to 234 not image-checked)",
+   "Audit B (sections 2.2 to 2.4, 3.1.4 to 3.1.22, 3.2, 4, 5 and 6 not searched)",
+   "Equations on text-layer-only pages (18 to 23, 26 to 29, 31 to 33, 35 to 37, 39, 40, 42, 46 to 48)",
+   "Parameters (constants with no printed value)",
+   "Port assessment (counts of equations per model)"
+  ]
+ },
+ "verdict_note": "The paper prints numbered rules for about two dozen models (ART 1 at Eqs. 4 to 11, pp. 6 to 7; fuzzy ART at Eqs. 15 to 22, pp. 8 to 9), but it reports no simulation and gives no numerical method or step size, and its constants (rho, alpha, beta and others) are ranges or user choices with no printed value, so a port must choose them from outside (Parameters and Port assessment sections)."
+}

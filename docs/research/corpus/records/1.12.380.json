@@ -1,0 +1,367 @@
+{
+ "tumbler": "1.12.380",
+ "verdict_note": "Kind stays model: Appendices A to E (pp. 43 to 51) print term-by-term equations for the component circuits, but the paper reports no simulation and prints no value for any constant (A, B, C, D, eps, alpha, tau, f), and the mismatch detector, arousal source and network-level expectancy have no equations, so a full-circuit port must choose those from outside; the verdict stays partly.",
+ "title": "How does a brain build a cognitive code?",
+ "authors": [
+  "Grossberg, S."
+ ],
+ "year": 1980,
+ "venue": "Psychological Review, 87(1)",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "learning-laws",
+  "reinforcement-cogem",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "adaptive-resonance",
+  "expectancy-matching",
+  "learned-feedback-expectancy",
+  "arousal-reset",
+  "on-cell-off-cell-dipole",
+  "antagonistic-rebound",
+  "quenching-threshold",
+  "noise-suppression",
+  "parallel-hypothesis-testing",
+  "outstar",
+  "p300-reset-wave",
+  "pgo-wave"
+ ],
+ "summary": "Grossberg argues, with no simulation, that a developing code can stay stable and correct its own errors through a feedback loop. Field F(2) sends learned expectancies back to F(1), where they are matched against afferent input. A match locks both fields into short-term memory (adaptive resonance). A mismatch quenches F(1), which releases a nonspecific arousal pulse; the pulse rebounds the active F(2) dipoles and resets them, so that parallel hypothesis testing can select an uncommitted code. Shunting on-center off-surround networks supply contrast enhancement and normalization. The paper reads a list of data as consequences of these parts and states its predictions as untested. The appendices give term-by-term equations for the components, with no numerical constants and no assembled network.",
+ "named_models": [
+  "F(1)-F(2) learned feedback expectancy network with arousal-driven dipole reset (no proper name given)"
+ ],
+ "mechanisms": [
+  {
+   "name": "Learned feedback expectancy",
+   "what_it_does": "F(2) sends a learned template of its expected F(1) pattern back to F(1), where it is compared with the afferent pattern.",
+   "page": "7 to 9"
+  },
+  {
+   "name": "Noise suppression and edge enhancement by shunting competition",
+   "what_it_does": "Mismatched patterns are suppressed at F(1) and matched patterns are amplified; uniform input is suppressed when C B^-1 = (n - 1)^-1.",
+   "page": "10 to 11"
+  },
+  {
+   "name": "Nonspecific arousal released by mismatch",
+   "what_it_does": "Mismatch quenches F(1) activity, which disinhibits an arousal source that sends a nonspecific pulse to all of F(2).",
+   "page": "12 to 13"
+  },
+  {
+   "name": "Parallel hypothesis testing",
+   "what_it_does": "The most active cells at arousal onset are inhibited most, and renormalization runs until a match occurs or an uncommitted cell is found.",
+   "page": "13 to 14"
+  },
+  {
+   "name": "Recurrent on-center off-surround competition",
+   "what_it_does": "Contrast enhancement, normalization and a variable quenching threshold in F(2), with a shunting form.",
+   "page": "14 to 15"
+  },
+  {
+   "name": "On-cell off-cell dipole and antagonistic rebound",
+   "what_it_does": "Two channels gated by depletable transmitters rebound antagonistically when arousal increases or input offsets.",
+   "page": "16 to 19"
+  },
+  {
+   "name": "Reset wave",
+   "what_it_does": "A reset of active F(2) cells, proposed as the mechanism behind the P300 and the complementary CNV.",
+   "page": "24 to 26"
+  },
+  {
+   "name": "Geniculate reset by PGO wave",
+   "what_it_does": "A PGO wave disinhibits LGN relay cells when terminal and proprioceptive eye-muscle maps match; corticogeniculate feedback acts as a template.",
+   "page": "26 to 28"
+  },
+  {
+   "name": "Adaptive resonance and LTM coding",
+   "what_it_does": "An approximate F(1)-F(2) match produces mutual reinforcement and locks both fields into STM; resonance is the only route to LTM coding in the account.",
+   "page": "28 to 30"
+  },
+  {
+   "name": "Neocortex-hippocampus conditioned reinforcer and incentive pathways",
+   "what_it_does": "Reinforcer signals run from neocortex to hippocampus and incentive signals run back, forming a resonance.",
+   "page": "30 to 32"
+  },
+  {
+   "name": "Outstar learning",
+   "what_it_does": "The outstar laws learn an arbitrary spatial pattern across F(1); the pattern factorizes into probabilities theta and I.",
+   "page": "44 to 45"
+  },
+  {
+   "name": "Depletable transmitter gate",
+   "what_it_does": "Transmitter z in each channel is depleted by the signal and recovers at rate A; the on channel gives a larger signal despite its smaller transmitter amount.",
+   "page": "50"
+  }
+ ],
+ "equations": {
+  "numbered_count": 37,
+  "state_variables": [
+   "x_i (F(2) STM activity)",
+   "z_ij (LTM trace)",
+   "x_0 and x_i (CS and UCS population STM)",
+   "z_0i (outstar LTM trace)",
+   "z_1 and z_2 (on and off transmitter gates)",
+   "x and z (total STM and total LTM)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A",
+   "A_0",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "eps",
+   "alpha",
+   "C_ki",
+   "E_ki",
+   "tau",
+   "f (sigmoid form and bounds)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Overshadowing and cross-conditioning in four and three conditioning designs",
+   "source_cited": null
+  },
+  {
+   "finding": "Reaction time rises with P300 size",
+   "source_cited": "Squires et al. (1976)"
+  },
+  {
+   "finding": "Longer sequences give larger P300s",
+   "source_cited": "Remington (1969); Squires et al. (1976)"
+  },
+  {
+   "finding": "P300 occurs without motor activity",
+   "source_cited": "Donchin, Gerbrandt, Leifer and Tucker (1972)"
+  },
+  {
+   "finding": "P300 is not the same potential as the CNV",
+   "source_cited": "Donchin et al. (1975)"
+  },
+  {
+   "finding": "Monocular rivalry",
+   "source_cited": "Rauschecker, Campbell and Atkinson (1973)"
+  },
+  {
+   "finding": "Binocular hysteresis",
+   "source_cited": "Julesz (1971); Fender and Julesz (1967)"
+  },
+  {
+   "finding": "Underaroused and overaroused depression of incentive motivation",
+   "source_cited": "Campbell; Gardner, Licklider and Weisz; Myers; Fuxe and Ungerstedt; Ladisich et al.; Ricklan"
+  },
+  {
+   "finding": "Learned helplessness, superconditioning and vicious-circle behavior",
+   "source_cited": "Grossberg (1971a, 1972b, 1972c), as the mechanisms the paper says explain them"
+  },
+  {
+   "finding": "Positive and negative aftereffects, spatial frequency adaptation and the McCollough effect, without conditioning",
+   "source_cited": "Wilson (1975) and Montalvo (1976) set against the account; no data source given for the effects themselves"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "No equations for the match or mismatch detector at F(1), for the arousal source and its inhibition by F(1), for the arousal pulse onto F(2), or for the feedback expectancy at network level.",
+   "The coefficients E, F and G of A6 and A7 are not printed; the note derives them from A4, A5, A8 and A9 as a check, and the paper does not print that derivation.",
+   "The signal function f is a sigmoid only in the simplest case; the paper gives examples only.",
+   "No numerical value is printed for any named constant.",
+   "No integrator or step size is stated.",
+   "The bracket denominator of the unnumbered Appendix C display on p. 48 is not legible in the page image."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for the decay rates A and A_0, the coefficient C, the signals B and D, the quenching threshold eps, alpha, and the delay tau.",
+   "The mismatch detector and arousal functions, and the arousal increment and dipole gating constants.",
+   "The sigmoid form and its bounds.",
+   "An integrator and step size."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1964",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1969a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1971b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1972d",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1970",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1972b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1972c",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1977",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978d",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978c",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978e",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Levine and Grossberg 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "Ellias and Grossberg 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pepe 1970, 1971",
+   "relation": "uses"
+  },
+  {
+   "work": "Anderson, Silverstein, Ritz and Jones 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Ratliff 1965",
+   "relation": "compares"
+  },
+  {
+   "work": "Wilson 1975",
+   "relation": "compares"
+  },
+  {
+   "work": "Montalvo 1976",
+   "relation": "compares"
+  },
+  {
+   "work": "Freeman 1975",
+   "relation": "compares"
+  },
+  {
+   "work": "Atkinson and Shiffrin 1968, 1971; Schneider and Shiffrin 1976",
+   "relation": "compares"
+  },
+  {
+   "work": "Stryker and Sherk 1975",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Expectancy matching at F(1), with arousal reset through dipole rebound, stabilizes developing codes against erosion by new input.",
+   "page": "19"
+  },
+  {
+   "claim": "A mismatch at F(1) is the only signal that can tell F(2) an error has occurred, so it must act nonspecifically on all of F(2) through the arousal source.",
+   "page": "12 to 13"
+  },
+  {
+   "claim": "One large arousal increment rebounds every dipole in a field together, correcting all active errors at once, which a serial processor cannot do.",
+   "page": "18"
+  },
+  {
+   "claim": "Resonance between F(1) and F(2) is the only route to LTM coding in the paper's account, and it gives a context-dependent code.",
+   "page": "28 to 30"
+  },
+  {
+   "claim": "Aftereffects and the McCollough effect follow from slowly varying transmitter gates and fast contrast enhancement, without conditioning.",
+   "page": "22"
+  },
+  {
+   "claim": "Serial models are fundamentally inequivalent to these parallel dynamics.",
+   "page": "15 to 16"
+  }
+ ],
+ "limits_stated": [
+  "The paper does not say where expectancy matching takes place.",
+  "Whether P300 and CNV generators compete at their neural loci is not settled; nor which pathways subserve arousal, nor whether a chemical switch contributes to code stability (p. 25).",
+  "Whether an analogous reset wave exists for motor events is not settled (p. 25).",
+  "The binocular representation is not complete (p. 33).",
+  "The predictions are untested, and the serial learning properties and the overaroused syndrome are not tested (p. 38).",
+  "Probabilistic logic only partly approximates the shunting dynamics, and serial hypothesis testing is not equivalent to the parallel theory (p. 15).",
+  "The networks are not Fourier analyzers, since Fourier analyzers are linear (p. 11).",
+  "Long-term effects must be ruled out before conditioning is invoked as a unitary explanation (p. 22).",
+  "The paper gives no equations for the arousal source, the F(1) mismatch detector, or the network-level feedback expectancy (pp. 43 to 51)."
+ ],
+ "open_points": [
+  "The bracket denominator of the unnumbered Appendix C display on p. 48 is read as Gamma in the extracted text, as C/(B + C) in the Codex pass, and is unreadable in the page image at 300 dpi.",
+  "The exact coefficients E, F and G of A6 and A7 are not printed on any page.",
+  "The Section 14 heading page is p. 26 by the page images; the segment heading range gives pp. 25 to 28.",
+  "Figure 14 labels V21 to V24, V31 to V34 and V41 to V44 (p. 20) are garbled and were not checked at 200 dpi.",
+  "The Wilson-Cowan equations are cited without a year in the extracted text.",
+  "Figures 1 to 16 are images whose contents are not in the text layer, and Table 1 is read only for its seven rows.",
+  "The sign of the F(2) to F(1) expectancy pathway is not stated.",
+  "The paper names an F(1)-F(2) network but gives no proper name for it."
+ ],
+ "lamina": {
+  "kernel": "Shunting rate and signal functions: recurrent on-center off-surround A18 (p. 48), noise suppression A14 to A17 (p. 47), and the signal-function classes g(w) = w^-1 f(w) (p. 48 to 49).",
+  "pathway": "LTM trace law A2 (p. 43), outstar law A5 (p. 44), depletable transmitter gates A23 to A31 (p. 50), and the learned feedback expectancy from F(2) to F(1), which has no printed equation.",
+  "layer": "F(1) and F(2) are idealized as LGN and cortex (p. 7). The paper makes no mapping to layers 6, 4 or 2/3.",
+  "match": "The F(1) match and mismatch, with the arousal reset and parallel hypothesis testing (pp. 7 to 9, 12 to 14). The paper prints no equation for the match or mismatch detector itself.",
+  "learning": "Outstar learning (Appendix B, pp. 44 to 46) and the LTM symmetry relation with the proportionality alpha (p. 30)."
+ },
+ "note_quality": {
+  "verification_verdict": "The note states no single verdict. Its merge repair check found 48 of 50 statements correct, 1 wrong and 1 with a wrong page citation, 0 unsupported; both errors were corrected. Its Codex reconciliation passes corrected 6 material items and left the p. 48 denominator unsettled.",
+  "sections_flagged_uncertain": [
+   "Parameters and Equations: the p. 48 bracket denominator",
+   "Parameters: the coefficients E, F and G of A6 and A7",
+   "Phenomena and Pages to view: the Section 14 heading page (p. 26 or 25)",
+   "Index quality and Page views: text-layer status of pp. 1 to 5, 12, 14 and 16",
+   "Figure 14 labels (p. 20)",
+   "Relations: the Wilson-Cowan year",
+   "Simulations: figure contents and Table 1 beyond its seven rows"
+  ]
+ }
+}

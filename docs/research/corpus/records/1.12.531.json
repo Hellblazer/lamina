@@ -1,0 +1,394 @@
+{
+ "tumbler": "1.12.531",
+ "title": "The cell-type specific connectivity of the local cortical network explains prominent features of neuronal activity",
+ "authors": [
+  "Potjans",
+  "Diesmann"
+ ],
+ "year": 2011,
+ "venue": "arXiv preprint arXiv:1106.5678v1 (journal not stated in the extracted text; catalog title and 2014 year do not match the supplied PDF)",
+ "kind": "model",
+ "family": [
+  "neuroscience-data",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "balanced-network",
+  "asynchronous-irregular",
+  "i-specific-feedback",
+  "target-specificity",
+  "connection-probability-map",
+  "layer-2-3-4-5-6",
+  "thalamic-pulse",
+  "peters-rule",
+  "lateral-gaussian-profile",
+  "feed-forward-loop",
+  "golomb-synchrony",
+  "nest-simulation"
+ ],
+ "summary": "The paper compiles an integrated connection-probability map for eight populations (excitatory and inhibitory in layers 2/3, 4, 5 and 6) in a 1 mm2 patch. It combines an anatomical map (Binzegger et al., 2004) and a physiological map (Thomson et al., 2002) after fitting a Gaussian lateral profile and correcting target specificity. The map wires a 77,169-neuron current-based leaky integrate-and-fire network simulated in NEST with Poisson background and thalamic input. The network shows asynchronous irregular firing with layer-specific rates close to awake in vivo values, needs its i-specific feedback projections for that state, and spreads a thalamic pulse from the input layers, with the shortest latency in L4.",
+ "named_models": [
+  "Potjans-Diesmann layered cortical microcircuit",
+  "balanced random network (Amit and Brunel)"
+ ],
+ "mechanisms": [
+  {
+   "name": "integrated connectivity map",
+   "what_it_does": "Averages an anatomically derived and a physiologically derived connection probability after rescaling both to a common lateral profile and correcting target specificity; C_m = (C_a + C_p)/2.",
+   "page": "PDF p. 48, step (v); PDF p. 9"
+  },
+  {
+   "name": "Gaussian lateral profile",
+   "what_it_does": "Sets the average connection probability for a given network size through C0 and sigma; the network itself has no lateral structure and wires populations randomly.",
+   "page": "PDF pp. 5, 15"
+  },
+  {
+   "name": "target specificity correction",
+   "what_it_does": "Splits a projection's probability between excitatory and inhibitory targets using T = (C_e - C_i)/(C_e + C_i); the exact redistribution is eq. (12).",
+   "page": "PDF pp. 8, 9, 45"
+  },
+  {
+   "name": "i-specific feedback",
+   "what_it_does": "Strongly inhibitory-specific inter-layer projections (L2/3e to L4, L5e to L2/3, L2/3e to L6, L6e to L4) that the authors identify as needed for the asynchronous state and for propagation of inputs.",
+   "page": "PDF pp. 19, 27, 28"
+  },
+  {
+   "name": "excitatory strength asymmetry",
+   "what_it_does": "Excitatory-to-inhibitory strength made larger than excitatory-to-excitatory strength; offsets the extra excitation produced without i-specific feedback.",
+   "page": "PDF p. 27"
+  },
+  {
+   "name": "five-step thalamic propagation",
+   "what_it_does": "Describes how a transient thalamic input spreads: L2/3 recruits L4 interneurons that stop L4 excitation; L2/3 prolongs L5 excitation; early L5 sharpens L2/3 via L2/3 interneurons; L6e to L4i sharpens L4; weak L2/3 to L6 i-specific input limits the L6 ramp-up.",
+   "page": "PDF pp. 28 to 30"
+  },
+  {
+   "name": "input hierarchy",
+   "what_it_does": "Graph on the eight populations with edges where connection probability exceeds 0.04; second-order inputs carry the sign of the product of strengths along the path.",
+   "page": "PDF p. 51, Figure 15"
+  },
+  {
+   "name": "serial and distributed wiring algorithm",
+   "what_it_does": "Creates K synapses in O(K) time by drawing pre- and postsynaptic neurons; the distributed version draws per-process synapse counts from a shared-seed multinomial.",
+   "page": "PDF pp. 51 to 52, Figure 16"
+  },
+  {
+   "name": "external input structure",
+   "what_it_does": "Three input types: thalamic afferents (in the anatomical map), gray-matter long-range inputs from bouton-cluster ranks and weights, and white-matter inputs from the difference between synapse counts.",
+   "page": "PDF pp. 9 to 10, 48 to 50"
+  }
+ ],
+ "equations": {
+  "numbered_count": 12,
+  "state_variables": [
+   "V (membrane potential)",
+   "I_syn (synaptic current)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 101,
+  "not_printed": [
+   "truncation thresholds of the Gaussian weight and delay distributions",
+   "handling of negative Gaussian draws",
+   "anatomical sampling radius r_a (the text takes the limit r_a to infinity)",
+   "numerical sigma and C0 of the compiled map (given only in closed form and as Figure 3 bar heights)",
+   "root-finder for eq. (12)",
+   "update algorithm inside NEST's grid constrained solver"
+  ],
+  "table_page": "PDF p. 12 (Table 3); printed count is Table 3 only: 9 population sizes, 8 external counts, background rate, 72 connection probabilities, 11 synapse, delay and neuron constants"
+ },
+ "integration": {
+  "method": "NEST grid constrained solver (update algorithm not stated); neuron equations left to Table 2 and NEST",
+  "step": "0.1 ms",
+  "stated_on_page": "PDF p. 13"
+ },
+ "simulations": [
+  {
+   "name": "spontaneous activity",
+   "figure": "Figure 7 (PDF p. 23)",
+   "shows": "Per-layer rates, single-unit ISI CV above 0.8, and synchrony; L2/3e and L6e at or below about 1 Hz, L4e near 4 Hz, L5e above 7 Hz; 100 random external draws.",
+   "inputs_printed": true
+  },
+  {
+   "name": "comparison to in vivo activity",
+   "figure": "Table 5 (PDF p. 25)",
+   "shows": "Reference model rates against awake data from several species and areas.",
+   "inputs_printed": true
+  },
+  {
+   "name": "stability over background rate and relative inhibition",
+   "figure": "Figure 8 (PDF p. 26)",
+   "shows": "Asynchronous irregular state region as background rate and relative inhibition vary.",
+   "inputs_printed": true
+  },
+  {
+   "name": "target-specificity sweep",
+   "figure": "Figure 9A (PDF p. 27)",
+   "shows": "Rate and synchrony as the four candidate projections move toward random connectivity; saturation above about 0.2.",
+   "inputs_printed": true
+  },
+  {
+   "name": "asymmetry and inhibition controls",
+   "figure": "Figure 9B, C (PDF p. 27)",
+   "shows": "Control networks with E to I raised and E to E lowered; asymmetry 0.095 offsets excess excitation but partly inverts layer order.",
+   "inputs_printed": true
+  },
+  {
+   "name": "transient thalamic input",
+   "figure": "Figure 10A, B, E, F (PDF p. 29)",
+   "shows": "Stereotyped spread of a 15 Hz, 10 ms step through layers; latency shortest in L4, then L6 and L5, last in L2/3; dynamical gain lowest in L4 and L6.",
+   "inputs_printed": true
+  },
+  {
+   "name": "control without i-specific feedback",
+   "figure": "Figure 10C, D (PDF p. 30)",
+   "shows": "Candidate target specificity +0.4 gives a stronger, longer, oscillating response after the input.",
+   "inputs_printed": true
+  },
+  {
+   "name": "constant-current background",
+   "figure": "Figure 17 (PDF p. 53)",
+   "shows": "Poisson background replaced by constant currents; rates read from bars stay similar, slightly more synchrony.",
+   "inputs_printed": false
+  },
+  {
+   "name": "homogeneous external input",
+   "figure": "Figure 18 (PDF p. 53)",
+   "shows": "Rate order stays the same; L6e essentially silent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "L4e to L2/3e strength sweep",
+   "figure": "Figure 19 (PDF p. 54)",
+   "shows": "L2/3e fires a significant number of spikes only above relative strength 1.6; reference value 2.",
+   "inputs_printed": true
+  },
+  {
+   "name": "membrane synchrony against recorded neuron count",
+   "figure": "Figure 20 (PDF p. 55)",
+   "shows": "chi against 10 to 4000 recorded traces; chi(infinity) about 0.1, weakly synchronised, as in mono-layer models.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Layer-specific rates close to awake in vivo values, including low L2/3 and L6 excitatory rates",
+   "source_cited": "Greenberg et al. (2008); Lee et al. (2006); de Kock and Sakmann (2009); Sakata and Harris (2009); Swadlow (1988, 1989, 1991, 1994); Crochet and Petersen (2006); Poulet and Petersen (2008); Heimel et al. (2005)"
+  },
+  {
+   "finding": "Earlier layered models failing to match cell-type specific rates, which the authors attribute to incomplete connectivity maps",
+   "source_cited": "Haeusler and Maass (2007); Izhikevich and Edelman (2008); Binzegger et al. (2009)"
+  },
+  {
+   "finding": "Wide spread of rates among neighbouring neurons with the same statistics",
+   "source_cited": "de Kock and Sakmann (2009), tied by the authors to binomial convergence"
+  },
+  {
+   "finding": "Early L5 response to a thalamic pulse, compared with the classical L4 to L2/3 to L5 loop",
+   "source_cited": "Sakata and Harris (2009); Gilbert (1983); Mitzdorf (1985)"
+  },
+  {
+   "finding": "Relative convergence of L4 and L2/3 onto L2/3 pyramidal cells, used to set the L4e to L2/3e strength",
+   "source_cited": "Feldmeyer et al. (2006)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Gaussian truncation thresholds and handling of negative draws are not printed",
+   "The update algorithm inside NEST's grid constrained solver is not stated, and the neuron integration scheme is not printed as an equation",
+   "Eq. (12) is solved numerically with no root-finder named; this blocks recompilation of the map, not a simulation port",
+   "The linear and exact forms of Delta differ; a port of the linear display would not match the paper's redistribution",
+   "The i-specific projection set is the authors' reference choice, and the L6e to L4 projection rests on a contested reading"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A grid-constrained or equivalent integrator for the LIF equations, as the paper runs them in NEST",
+   "Truncation rules for the Gaussian weight and delay draws, which the paper says follow Nordlie et al. (2009)",
+   "A root-finder for eq. (12) only if the connection map is recompiled from Table 7"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Amit and Brunel (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brunel (2000a)",
+   "relation": "uses"
+  },
+  {
+   "work": "van Vreeswijk and Sompolinsky (1996, 1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Thomson et al. (2002)",
+   "relation": "compares"
+  },
+  {
+   "work": "Binzegger et al. (2004)",
+   "relation": "compares"
+  },
+  {
+   "work": "Izhikevich and Edelman (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Haeusler and Maass (2007)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Nordlie et al. (2009)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Gewaltig and Diesmann (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Djurfeldt et al. (2010)",
+   "relation": "uses"
+  },
+  {
+   "work": "Binzegger et al. (2007)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Stepanyants et al. (2008, 2009)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Thomson and Morris (2002)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Feldmeyer et al. (2006)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Peters and Payne (1993)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Beaulieu and Colonnier (1983, 1985)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Braitenberg and Schuz (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hellwig (2000)",
+   "relation": "compares"
+  },
+  {
+   "work": "Buzas et al. (2006)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gilbert (1983)",
+   "relation": "compares"
+  },
+  {
+   "work": "Douglas and Martin (1991)",
+   "relation": "compares"
+  },
+  {
+   "work": "Lefort et al. (2009)",
+   "relation": "compares"
+  },
+  {
+   "work": "Ahmed et al. (1994)",
+   "relation": "compares"
+  },
+  {
+   "work": "Golomb (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brunel (2000b)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Nordlie et al. (2009) (model description, Table 2)",
+  "Haeusler and Maass (2007) (probability settings and bracketed Table 7 values)",
+  "Binzegger et al. (2004) (anatomical map, synapse counts)",
+  "Thomson et al. (2002) (physiological hit-rate data, Table 1)",
+  "Binzegger et al. (2007) (bouton-cluster ranks and weights for gray-matter input)",
+  "Beaulieu and Colonnier (1985) (synapse density)",
+  "Izhikevich and Edelman (2008) (sub-cellular counts and modified anatomical map)",
+  "Thomson and Morris (2002) (100 micrometre sampling radius)",
+  "Feldmeyer et al. (2006) (convergence ratio for Figure 19)",
+  "Stepanyants et al. (2008) (anatomical L5 to L2/3 estimate)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The integrated map consistently combines anatomical and physiological data once sampling radii and target specificity are accounted for",
+   "page": "PDF pp. 13 to 19"
+  },
+  {
+   "claim": "The layered model reproduces the asynchronous irregular state with no tuning and the cell-type rates of Table 5, including low L2/3 and L6 rates",
+   "page": "PDF pp. 24, 32"
+  },
+  {
+   "claim": "The i-specific feedback projections are needed for the asynchronous irregular state",
+   "page": "PDF p. 28"
+  },
+  {
+   "claim": "Interaction of excitation and inhibition, not within-layer recurrent inhibition alone, sets the propagation of a thalamic input",
+   "page": "PDF p. 28"
+  },
+  {
+   "claim": "The authors attribute the inconsistency among earlier layered models to incomplete connectivity maps",
+   "page": "PDF p. 32"
+  }
+ ],
+ "limits_stated": [
+  "The L6e to L4 projection rests on few electron-microscopy samples with indirect identification of the postsynaptic cell, and Ahmed et al. (1994) read many of its synapses as potentially landing on excitatory cells (PDF pp. 31, 47)",
+  "The L2/3e to L4 projection rests on Thomson et al. (2002) alone; no further study of L2/3 inputs to L4 inhibitory cells is known to the authors (PDF pp. 46, 47)",
+  "The L5e to L2/3 projection rests on photostimulation and asymmetry studies; no paired-recording study reports L5e to L2/3i (PDF pp. 46, 47)",
+  "The L4e to L2/3e strength is an exception to the cell-type independent parameters (PDF p. 32)",
+  "The lateral model assumes C0 and sigma are universal across both maps, and the network has no lateral structure (PDF pp. 5, 15)",
+  "Physiological statistics for interneuron-to-interneuron connections are poor (PDF p. 13)",
+  "Gray-matter and white-matter input estimates are approximations from morphology and dark-matter counts (PDF pp. 9 to 10)",
+  "Statistical errors are minimal estimates and do not account for systematic sampling bias, synapse-number error or limited reconstructions (PDF p. 44)",
+  "The data combine different laboratories, areas and species (PDF p. 31)",
+  "Morphology was not required for the findings discussed; more complex dynamics may show where spatially extended models are needed (PDF pp. 31, 32)",
+  "A refinement with separate L5A and L5B populations may resolve connectivity on a finer scale (PDF p. 47)"
+ ],
+ "open_points": [
+  "Sign and presence of the L5e to L2/3 and L2/3e to L5 target specificities: Table 4 lists L2/3e to L5 at T = 0.29 and L5e to L2/3 at T = -0.4, while the supplement describes L5e to L2/3 as a candidate and the anatomical estimates point the other way (PDF pp. 19, 47); the note reports both as printed and this was not settled on the page",
+  "Table 1 (hit-rate data, PDF pp. 6 to 8) is not transcribed; it feeds the raw and modified physiological columns of Table 7",
+  "Figure 3 fitted spread (about 220 and 300 micrometres) is read from bar heights, not printed",
+  "Equation (7) anatomical mean shows a double bar whose meaning is not defined on the page",
+  "Linear Delta (PDF p. 9) and exact eq. (12) (PDF p. 45) are different expressions; the paper says it uses the exact form in practice",
+  "Compilation step (ii)(a) on PDF p. 48 omits the pi r_p^2 factor that eq. (5) carries; the paper does not say whether C~_p already includes it",
+  "Figure 16 caption gives C = 0.357, which is inconsistent with N_pre, N_post, K and eq. (1) (about 0.036); kept as printed",
+  "Table 6 printed totals for L5e (1997) and L6e (2915) differ by one from the component sums; the table says totals are rounded",
+  "Table 7 bracketed values (Haeusler and Maass, 2007) are estimates, not measurements",
+  "Figure 14 and supplementary Figures 13, 15, 16 and 19 are described from captions and page images only; Figures 17 to 19 rates are read from bars and curves",
+  "Figure 20 synchrony values at 4000 neurons (about 0.06 to 0.1) are read by eye",
+  "Supplementary table references are inconsistent: the text cites supplementary Table 6 for connectivity values, which prints external inputs, and the numbers are in Table 7",
+  "Equation row count: the Equations table has 44 rows against 45 in the segment notes; the missing row was not identified",
+  "Page checks not repeated in the second Codex pass: L5e to L2/3 sign conflict (PDF pp. 19, 47), the double bar in eq. (7) (PDF p. 6), the Figure 8 wording (PDF p. 26), and the Figure 9 raster and synchrony definition (PDF p. 23)"
+ ],
+ "lamina": [
+  {
+   "item": "layer",
+   "how": "The circuit is a laminar model with excitatory and inhibitory populations in layers 2/3, 4, 5 and 6 plus a thalamic population driving layers 4 and 6, with layer-specific connection probabilities and external input."
+  },
+  {
+   "item": "none",
+   "how": "kernel, pathway, cartword, listparse, kg14, laminart, lightness, fillingin, match and learning are not bearing: the neurons are current-based leaky integrate-and-fire units with exponential synaptic currents, and the paper has no learning laws or ART search."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations"
+  ]
+ },
+ "verdict_note": "Kind stays model: the neuron equations are printed (Table 2D, PDF p. 11) and the connectivity map is the paper's own; verdict stays partly because every simulation draws Gaussian weights and delays whose truncation thresholds and negative-draw handling are not printed and are left to Nordlie et al. (2009) (PDF pp. 9 to 10), and the update algorithm of the NEST grid constrained solver is not stated (PDF p. 13)."
+}

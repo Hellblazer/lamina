@@ -1,0 +1,214 @@
+{
+ "tumbler": "1.89.19",
+ "title": "DISCOV: A neural model of colour vision, with applications to image processing and classification",
+ "authors": [
+  "Suhas E. Chelian",
+  "Gail A. Carpenter"
+ ],
+ "year": 2005,
+ "venue": "Proceedings of AIC05, 10th Congress of the International Colour Association, Granada, May 2005; Boston University Technical Report CAS/CNS TR-2005-006",
+ "kind": "model",
+ "family": [
+  "artmap-supervised",
+  "machine-learning-application",
+  "other",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "discov",
+  "dimensionless-shunting",
+  "colour-opponency",
+  "retinal-ganglion",
+  "single-opponent",
+  "double-opponency",
+  "double-opponent-ii",
+  "steady-state-activation",
+  "artmap-classification",
+  "neural-fusion-comparison",
+  "car-colour-benchmark",
+  "centre-surround"
+ ],
+ "summary": "The paper presents DISCOV, a dimensionless shunting model of primate colour vision. Four cell types (retinal ganglion, thalamic single opponent, and two double opponent classes) share one equation and one parameter set. Steady-state centre responses are compared with reported physiology for 16 red-green square inputs. They match except for two double opponent II cases, where the model predicts a reversed sign. In a car-colour recognition benchmark on orthophoto pixels, classified with default ARTMAP, each DISCOV cell type raises overall accuracy, while the Neural Fusion single opponent component lowers it.",
+ "named_models": [
+  "DISCOV",
+  "Neural Fusion",
+  "default ARTMAP"
+ ],
+ "mechanisms": [
+  {
+   "name": "dimensionless shunting equation",
+   "what_it_does": "Gives the activation z from centre excitation x and surround inhibition y: dz/dt = -Bz + (1 - z)Cx - (1 + zD)y.",
+   "page": 3
+  },
+  {
+   "name": "steady-state shunting ratio",
+   "what_it_does": "Steady state of the shunting equation with B assumed small: z = (Cx - y)/(Cx + Dy). Large centre input drives z toward 1; large surround input drives it toward -1/D. At x = y = 0 the paper gives z = 0.",
+   "page": 3
+  },
+  {
+   "name": "retinal centre-surround input",
+   "what_it_does": "Retinal cell uses the ON-channel input [R/R]: R averaged over the centre against R averaged over the surround.",
+   "page": 4
+  },
+  {
+   "name": "single opponent input",
+   "what_it_does": "Combines the red ON-channel centre input with the green surround input as a shunting ratio, [R/G].",
+   "page": 4
+  },
+  {
+   "name": "double opponent I",
+   "what_it_does": "Rectified ON and OFF terms of one colour minus those of the other: { [R/R]+ + [1-G/1-G]+ } - { [G/G]+ + [1-R/1-R]+ }. No cross-term.",
+   "page": 4
+  },
+  {
+   "name": "double opponent II gain",
+   "what_it_does": "K-weighted centre term minus the complement term, subtracted from the same for the other colour: { K[R/R]+ - [1-G/1-G]+ } - { K[G/G]+ - [1-R/1-R]+ }. K is not given a value.",
+   "page": 4
+  },
+  {
+   "name": "ARTMAP classification",
+   "what_it_does": "Default ARTMAP with five voters classifies the cell-type responses on car-colour pixels in the benchmark.",
+   "page": 5
+  }
+ ],
+ "equations": {
+  "numbered_count": 3,
+  "state_variables": [
+   "z"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 3,
+  "not_printed": [
+   "B",
+   "K"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "physiological centre-response comparison",
+   "figure": "Figure 2",
+   "shows": "Centre responses of retinal, single opponent, double opponent I and II cells for 16 red-green square inputs, compared with reported physiology (panel a) and DISCOV (panel b). DISCOV matches all reported responses except double opponent II in squares 9 and 10, where the sign is reversed. Neural Fusion double opponent I is shown to behave like its single opponent cell (panel c).",
+   "inputs_printed": true
+  },
+  {
+   "name": "car-colour recognition, cell types removed in turn",
+   "figure": "Table 2",
+   "shows": "Percent correct with the full three-type set gives DISCOV 87.0% overall; removing retinal gives 78.9%; removing single opponent gives 82.3%; the retinal, single opponent and DO II set without DO I gives 72.2%. Neural Fusion gives 61.3% overall with the same three types.",
+   "inputs_printed": false
+  },
+  {
+   "name": "marginal utility of each cell type",
+   "figure": "Table 3",
+   "shows": "Overall accuracy effect of removing one cell type: DISCOV retinal +8.1, single opponent +4.7, DO I +28.2, DO II +13.4. Neural Fusion retinal +18.6, DO I +2.4, single opponent -3.5. Effects under 2% are marked negligible.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Centre responses of retinal ganglion cells to red-green centre-surround inputs, in 16 input combinations",
+   "source_cited": "Enroth-Cugell and Robson (1984), for retinal centre-surround antagonism; the physiological values in Figure 2a are stated as from the literature"
+  },
+  {
+   "finding": "Centre responses of single opponent cells to red-green pairs",
+   "source_cited": "Reid and Shapley (2002), with Livingstone and Hubel (1984), for the ideal stimulus"
+  },
+  {
+   "finding": "Responses of double opponent I cells",
+   "source_cited": "Livingstone and Hubel (1984)"
+  },
+  {
+   "finding": "Responses of double opponent II cells with broad-band suppressive surround",
+   "source_cited": "T'so and Gilbert (1988)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "K, the double opponent II gain, has only a range (between 1 and E/epsilon, endpoints unspecified), so DO II is not fully determined",
+   "B, the passive decay rate, is not printed; eq. (2) drops it under a small-B assumption",
+   "No integrator or time step is named for eq. (1)",
+   "Benchmark image data are not supplied: the paper gives source, classes and pixel scales but no pixel samples or class sizes"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A value or fitting rule for K",
+   "A value for B, or confirmation that the simulations evaluate eq. (2) directly",
+   "An integration method and time step for eq. (1)",
+   "The MassGIS 0.5 m orthophoto benchmark data",
+   "The default ARTMAP classifier (Carpenter 2003)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Waxman et al. (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter (2003)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "One shunting formalism with common parameter values explains the centre responses of retinal, single opponent and double opponent cells in the red-green physiology comparison",
+   "page": 3
+  },
+  {
+   "claim": "DISCOV's predictions fill gaps in the reported data, including the response to a white spot on a green surround (square 7)",
+   "page": 3
+  },
+  {
+   "claim": "The model's double opponent II responses in squares 9 and 10 are predicted to be reversed relative to the reported data",
+   "page": 3
+  },
+  {
+   "claim": "Each DISCOV cell type adds to overall benchmark accuracy, while the Neural Fusion single opponent component lowers it",
+   "page": 4
+  }
+ ],
+ "limits_stated": [
+  "The Figure 2b results are valid under the constraints of eq. (3)",
+  "The benchmark uses one imagery source and one classifier (ARTMAP)",
+  "The physiology comparison covers the 16 squares only",
+  "The Neural Fusion comparison has no double opponent II: that cell is marked not modeled"
+ ],
+ "open_points": [
+  "The source of the physiological values in Figure 2a is not specified beyond being from the literature",
+  "The typical values A = 25, C = 1.1 and D = 2 are called typical; the paper does not say whether they were fitted or chosen",
+  "K endpoint inclusion is not specified (range 1 to E/epsilon in words)",
+  "B is not printed on any viewed page",
+  "The paper does not say whether the simulations evaluate eq. (2) directly or integrate eq. (1)",
+  "The school attribution (carpenter-art or other-modelling) is not settled by the text"
+ ],
+ "lamina": [
+  {
+   "bears_on": "kernel",
+   "how": "Eq. (1) is the dimensionless shunting equation and eq. (2) its steady state, z = (Cx - y)/(Cx + Dy), with centre and surround terms."
+  },
+  {
+   "bears_on": "pathway",
+   "how": "The four Table 1 input forms are rectified ON and OFF sums and a K-weighted gain term; the K term is not determined by the page."
+  },
+  {
+   "bears_on": "match",
+   "how": "Default ARTMAP appears only as the benchmark classifier. The paper says nothing about ART search or reset."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain: source of the Figure 2a physiology data",
+   "Uncertain: school attribution",
+   "Parameters: K endpoint inclusion"
+  ]
+ },
+ "verdict_note": "Equations (1) to (3) and all four Table 1 input formulas are printed on pp. 3-4, but the double opponent II column of Figure 2 needs the gain K, which the page gives only as a range between 1 and E/epsilon (p. 4), and the car-colour benchmark needs the external default ARTMAP classifier (Carpenter 2003) and class samples the paper does not print (p. 5), so no reported simulation is fully printed."
+}

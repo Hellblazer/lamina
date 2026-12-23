@@ -1,0 +1,47 @@
+{
+  "tumbler": "1.12.363",
+  "headline": "Figure 19 (PDF p. 25): 20- and 60-unit movements lasting 560 ms under one shared GO signal give velocity profiles that superimpose after rescaling, the duration-invariance result.",
+  "headline_page": "25",
+  "page_checked": true,
+  "has_simulation": true,
+  "one_line": "VITE model of planned arm movement: Eqs 2 to 6 are all printed, with state V and P. The headline simulation (Figure 19) is missing G0, the integration method and step, and the run length with its stopping rule, none of which has a named source. P(0) is not counted: the dynamics use only T minus P.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "printed_items": 11,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 3,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 0,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "G0, the GO amplitude for the Figure 19 run (one value shared by the 20- and 60-unit movements)",
+      "class": "constant",
+      "page": "22",
+      "status": "no_source",
+      "source": null,
+      "where": "Eq 5 gives G = G0 g(t) (PDF p. 22) with G0 as a symbol only. The Figure 19 caption (PDF p. 25) gives alpha, n, beta, gamma and the 560 ms duration, and says 'equal GO signals', but no G0 value. The top panels plot G(t) to about 46 at the last tick, which reads as G0 near 36 under g(t) = t^1.4 if the axis is seconds. That is a plot readout, not a printed value. Figures 20 to 22 vary G0 and change the velocity shape, so the value matters."
+    },
+    {
+      "item": "Integration method and step size for the differential equations (Eqs 2 and 3)",
+      "class": "numerical-procedure",
+      "page": "25",
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed on any page viewed. The text says only 'computer simulations' (PDF p. 22 and p. 24). Appendix A's closed form covers only a step GO onset (PDF p. 22 text), not the faster-than-linear g(t) = t^1.4 used in Figure 19. No held source is named."
+    },
+    {
+      "item": "Run length beyond the movement, and the stopping rule",
+      "class": "numerical-procedure",
+      "page": "25",
+      "status": "no_source",
+      "source": null,
+      "where": "The Figure 19 caption gives a 560 ms movement and the time axis runs to 1.19. No stopping rule is printed. Figure 18 has the same scale with an 1100 ms movement, so the axis is probably seconds, but the paper does not say the units. Model time is needed because alpha = 30 is per unit time."
+    }
+  ]
+}

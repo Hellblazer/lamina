@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.302",
+  "headline": "Fig. 6 (PDF p. 11): with 50 msec of noise in place of item 2 and item 3 following, the model restores item 2 in forward order as one continuous resonant wave across items 1, 2 and 3, the 1-2-3 chunk winning at 100 msec.",
+  "headline_page": "11",
+  "one_line": "cARTWORD is a two-area laminar circuit for phonemic restoration; its noise simulation restores a missing item in forward order via a resonant wave.",
+  "equations_complete": true,
+  "state_variables": 13,
+  "quantitative_target": true,
+  "missing_total": 10,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 10,
+  "items": [
+    {
+      "item": "Input pulse height (about 0.1, read from the INPUT axes of Figs. 5 and 6; not printed in the text)",
+      "class": "input",
+      "page": 11,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Noise input realization: which feature is stimulated at each step and the random draw sequence or seed (the rule, one randomly chosen feature per step equal to all five at 1/5 strength, is printed on page 10)",
+      "class": "input",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration method (the text says only numerical integration)",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration time step size",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Time unit mapping the dimensionless rates to msec",
+      "class": "numerical-procedure",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Run length and stopping rule for the Fig. 6 run (the time axis extent is not stated in the text)",
+      "class": "numerical-procedure",
+      "page": 11,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial state of all cell activities and habituative gates (only the maximal transmitter strength of 1 is printed, page 14, not stated as an initial value)",
+      "class": "initial-condition",
+      "page": 10,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Eq. (14) gate symbol: left side is dZ^(I,Y)/dt but the decay term uses Z^(I,X); the intended gate is not stated",
+      "class": "equation",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Eq. (17) self-excitation term: printed as |J| f2(C_J Z_j) on page 15 and explained as |J| f2(C_J) Z_j on page 16; the simulated form is not stated",
+      "class": "equation",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Summation ranges in Eqs. (13), (15) and (17): no explicit sum over list chunks j in Eq. (15) and no explicit sum over items i in Eq. (17) as printed",
+      "class": "equation",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

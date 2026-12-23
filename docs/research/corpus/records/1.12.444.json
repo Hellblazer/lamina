@@ -1,0 +1,110 @@
+{
+  "tumbler": "1.12.444",
+  "verdict_note": "The paper is an in vivo V1 recording letter that prints no model equations; its only formulas are the two data-analysis definitions (modulation index and normalization) on PDF p. 5, so the verdict is not-a-model and the kind stays experimental-data.",
+  "title": "Object-based attention in the primary visual cortex of the macaque monkey",
+  "authors": ["Roelfsema", "Lamme", "Spekreijse"],
+  "year": 1998,
+  "venue": "Nature 395, 376-381",
+  "kind": "experimental-data",
+  "family": ["attention-and-search", "neuroscience-data"],
+  "tags": [
+    "object-based-attention",
+    "v1",
+    "curve-tracing",
+    "target-curve-enhancement",
+    "modulation-index",
+    "spotlight-attention",
+    "perceptual-grouping",
+    "horizontal-connections",
+    "multiunit-recording",
+    "macaque"
+  ],
+  "summary": "The paper records multiunit activity from V1 of two macaques performing a curve-tracing task with two red circles and two white curves. Sites whose receptive fields lay on the target curve fired more than on the distractor curve (median modulation index 0.27 over 45 sites, a 31% rate enhancement), starting about 235 ms after stimulus onset. The effect survived microsaccade exclusion and eye-position stratification, appeared at several sites along one curve, and held when the two curves crossed. The authors read it as an early correlate of object-based attention and conjecture that horizontal V1 connections carry it along a curve. No model tests this.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "object-based attention", "what_it_does": "Selects the whole target object rather than a spot; the paper invokes it because a circular spotlight could not enclose the target curve while excluding the distractor.", "page": 2},
+    {"name": "spotlight and zoom-lens attention", "what_it_does": "Spatial accounts the paper cites (refs 8, 9); it argues attention cannot rest entirely on spotlight position.", "page": null},
+    {"name": "pre-attentive response enhancement", "what_it_does": "Earlier response modulations (refs 3 to 5, 23 to 25) that the paper treats as pre-attentive and not sufficient to explain the present effect.", "page": null},
+    {"name": "attentive rate modulation", "what_it_does": "Higher firing at V1 sites whose receptive field lies on the target curve than on the distractor, measured as a modulation index over 200 to 600 ms.", "page": 2},
+    {"name": "perceptual grouping by collinearity and connectedness", "what_it_does": "Grouping criteria the paper predicts should decide which of two overlapping curves receives a selective label; the prediction is not tested.", "page": null},
+    {"name": "horizontal intracortical connections", "what_it_does": "Conjectured carrier of the modulation along a curve, linking collinear neurons with closely spaced receptive fields; no sign, kernel or cell population is given.", "page": null},
+    {"name": "classical receptive field", "what_it_does": "The stimulus region of each recording site; averaged 0.66 deg^2 (range 0.14 to 1.6 deg^2).", "page": null},
+    {"name": "modulation index", "what_it_does": "Data measure MI = (T - D) / ((T + D)/2) on spontaneous-subtracted responses to target (T) and distractor (D); median 0.27.", "page": 5},
+    {"name": "eye-position stratification", "what_it_does": "Fixation control that bins eye position at 0.2 deg x 0.2 deg and reanalyses the 400 to 500 ms window; median index 0.28.", "page": 3}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Higher V1 firing when the receptive field lies on the target curve than on the distractor curve during curve tracing (median MI 0.27 over 45 sites; 31% rate enhancement)", "source_cited": null},
+    {"finding": "Enhancement begins about 235 ms after stimulus onset, after stimulus transients have left V1", "source_cited": null},
+    {"finding": "Enhancement follows the whole target curve across sites and across an intersection with the distractor", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper gives no circuit and no model; it reports recordings only",
+      "Per-site traces and population responses exist only as figures, which the extraction does not carry"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A circuit for horizontal V1 propagation along collinear elements; the paper only conjectures it",
+      "A grouping or boundary model that would produce the target-curve enhancement; the paper names the criteria but tests none"
+    ]
+  },
+  "builds_on": [
+    {"work": "Lamme 1995", "relation": "compares"},
+    {"work": "Zipser, Lamme and Schiller 1996", "relation": "compares"},
+    {"work": "Knierim and Van Essen 1992", "relation": "compares"},
+    {"work": "Nelson and Frost 1985", "relation": "compares"},
+    {"work": "Kapadia, Ito, Gilbert and Westheimer 1995", "relation": "compares"},
+    {"work": "Polat, Mizobe, Pettet, Kasamatsu and Norcia 1998", "relation": "compares"},
+    {"work": "Motter 1993", "relation": "compares"},
+    {"work": "Posner, Snyder and Davidson 1980", "relation": "compares"},
+    {"work": "Eriksen and St James 1986", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "V1 firing is higher when the receptive field lies on the target curve than on the distractor curve (median MI 0.27 over 45 sites, a 31% enhancement, sign test P < 0.0005)", "page": 2},
+    {"claim": "The enhancement is a correlate of object-based attention at the earliest level of the visual cortical hierarchy; the results strongly suggest this", "page": null},
+    {"claim": "The effect follows the position of the whole target curve, not only the fixation point or the planned saccade, and holds across a curve intersection", "page": 4},
+    {"claim": "The modulation is not purely sensory: it is stronger for receptive fields on the distal segment (MI 0.49 without intersection, 0.30 with) than on the proximal segment (MI 0.35 and 0.18)", "page": 4},
+    {"claim": "The enhancement appears about 235 ms after stimulus onset, when stimulus transients have vanished from V1", "page": 2}
+  ],
+  "limits_stated": [
+    "The sample is relatively devoid of upper-layer recordings, because the wire tips lay 1 to 2 mm below the cortical surface",
+    "Propagation of the modulation through horizontal connections is a conjecture",
+    "The fixation control reduced significance (single site P < 0.02 instead of P < 10^-6) although the median index was virtually unaltered (0.27 to 0.28)",
+    "The recordings are multiunit"
+  ],
+  "open_points": [
+    "Fig. 4e intersection labels conflict with the Results text on which proximal MI (0.35 or 0.18) belongs to the intersection condition; the page does not settle it",
+    "The 235 ms population latency has no SEM or confidence interval in the text, and no error bar on its arrow in Fig. 1g",
+    "The grouping-criteria prediction and the horizontal-propagation conjecture are untested"
+  ],
+  "lamina": [
+    {"component": "layer", "how": "The recordings come from wires 1 to 2 mm below the surface, so the sample is sparse in the upper layers; the paper does not assign sites to layers."},
+    {"component": "laminart", "how": "The conjectured carrier is horizontal V1 connections between collinear neurons. The paper gives no circuit, sign or kernel for them, so it states a target for a V1 grouping model rather than a circuit to port."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equations (two inline data formulas; corrected in Audit A)",
+      "Fig. 4e intersection labels",
+      "Latency 235 ms (no SEM in text)",
+      "Index quality (indexed text is a splice of three letters; the Roelfsema range is lines 82 to 311)"
+    ]
+  }
+}

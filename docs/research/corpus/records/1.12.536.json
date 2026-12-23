@@ -1,0 +1,319 @@
+{
+ "tumbler": "1.12.536",
+ "verdict_note": "The segmentation model's equations are not printed: the paper refers the reader to Francis et al. (2017) for them (pages 4 and 13), and its only printed equations, (1) and (2) on pages 8 and 9, are the measurement equations, so the verdict is no.",
+ "title": "Running Large-Scale Simulations on the Neurorobotics Platform to Understand Vision – The Case of Visual Crowding",
+ "authors": [
+  "Bornet, A.",
+  "Kaiser, J.",
+  "Kroner, A.",
+  "Falotico, E.",
+  "Ambrosano, A.",
+  "Cantero, K.",
+  "Herzog, M. H.",
+  "Francis, G."
+ ],
+ "year": 2019,
+ "venue": "Frontiers in Neurorobotics 13:33",
+ "kind": "model-application",
+ "family": [
+  "boundary-surface-vision",
+  "deep-learning-or-transformer",
+  "laminar-vision",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "crowding",
+  "inward-outward-anisotropy",
+  "laminart",
+  "selection-signals",
+  "retina-model",
+  "saliency-model",
+  "template-match",
+  "neurorobotics-platform",
+  "vernier-acuity",
+  "mooney-faces",
+  "illusory-contours",
+  "uncrowding"
+ ],
+ "summary": "The paper couples three published models on the Neurorobotics Platform: a segmentation model extending LAMINART, a retina model with retinal magnification, and a VGG16-based saliency model. A simulated iCub views a Vernier target or Mooney faces with flankers, and crowding is measured as threshold elevation from the segmentation output. The combined system reproduces the inward-outward difference of Manassi et al. (2012) experiment 1b and the eccentricity interaction of Farzin et al. (2009) experiment 5. The authors take this as support for the grouping account once the retina model precedes segmentation. The Mooney 6 and 10 degree ordering does not fit the data, and a five-square display gives weaker illusory contours, which the authors leave to future work.",
+ "named_models": [
+  "segmentation model (Francis, Manassi and Herzog 2017)",
+  "LAMINART (Cao and Grossberg 2005)",
+  "retina model built with COREM",
+  "X-cell retina model (Wohrer and Kornprobst 2009)",
+  "saliency model (Kroner et al. 2019)"
+ ],
+ "mechanisms": [
+  {
+   "name": "grouping by selection signals and segmentation layers",
+   "what_it_does": "Selection signals start segmentation at locations sampled from the saliency density; activity spreads along real or illusory contours into segmentation layers SL0 and SL1, one per perceptual group.",
+   "page": 5
+  },
+  {
+   "name": "illusory contours between collinear edges",
+   "what_it_does": "Orientation-selective neurons encode the stimulus and illusory contours form between collinear edges.",
+   "page": 5
+  },
+  {
+   "name": "ON- and OFF-centred ganglion cells",
+   "what_it_does": "The retina model has ON-centred and OFF-centred ganglion cell layers whose output feeds the segmentation model.",
+   "page": 5
+  },
+  {
+   "name": "contrast gain control by retinal feedback",
+   "what_it_does": "Feedback loops between retinal layers set contrast gain (Shapley and Victor 1978).",
+   "page": 5
+  },
+  {
+   "name": "retinal magnification",
+   "what_it_does": "Space-variant Gaussian integration filters widen with eccentricity, followed by a log-polar transform of the output.",
+   "page": 5
+  },
+  {
+   "name": "saliency density as proxy for covert attention",
+   "what_it_does": "The saliency network outputs a two-dimensional probability density from which selection signals are sampled; the simulations use it as a proxy for covert attention.",
+   "page": 6
+  },
+  {
+   "name": "template matching with exponential interference kernel",
+   "what_it_does": "Match M sums signal-array values minus noise-array values weighted by I0 exp(-distance/sigma) (equation 1); a threshold is a negative linear function of M.",
+   "page": 8
+  },
+  {
+   "name": "Bouma pooling window",
+   "what_it_does": "The decay length sigma = 30 pixels is set to approximate Bouma's pooling range, so the pooling range grows with eccentricity in image space.",
+   "page": 8
+  },
+  {
+   "name": "global inhibitory reset",
+   "what_it_does": "When the target disappears, an overall inhibition signal resets the segmentation model.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 2,
+  "state_variables": [
+   "s_ij (signal array)",
+   "n_kl (noise array)",
+   "I0",
+   "sigma",
+   "T_i(n)",
+   "T_u(n)",
+   "N"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 2,
+  "not_printed": [
+   "slope and intercept of the linear threshold function of M",
+   "segmentation model parameters and sign or kernel of its internal connections",
+   "selection-signal radius",
+   "spread of the saliency-off Gaussian",
+   "COREM filter widths and gains",
+   "saliency network weights, learning rate, epoch count",
+   "time-step count for the template",
+   "numerical integration scheme and step size"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Simulation 1: Vernier discrimination, experiment 1b of Manassi et al. (2012)",
+   "figure": "Figures 9, 10 and 11 (pages 7 and 8)",
+   "shows": "Threshold elevation for inner and outer flankers at 3.89 degrees; full system versus ablations of retina and saliency modules. Outer flanker exceeds inner by about 0.4 with both modules on, per the Figure 10C reading.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Simulation 2: Mooney faces, experiment 5 of Farzin et al. (2009)",
+   "figure": "Figures 12, 13 and 14 (pages 9 to 11)",
+   "shows": "Threshold elevations for inner and outer flankers at 3, 6 and 10 degrees; the 6 and 10 degree ordering does not match the data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Simulation 3: five-square-flanker display",
+   "figure": "Figure 15 (page 12)",
+   "shows": "Illusory contours between squares, generated to a lesser extent after retinal distortion. No measurement is reported.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "inward-outward anisotropy in Vernier discrimination",
+   "source_cited": "Manassi et al. (2012), experiment 1b"
+  },
+  {
+   "finding": "inward-outward anisotropy with Mooney faces and its interaction with eccentricity",
+   "source_cited": "Farzin et al. (2009), experiment 5"
+  },
+  {
+   "finding": "uncrowding, reproduced with the earlier segmentation model",
+   "source_cited": "Manassi et al. (2013), experiment 1; Doerig et al. (2019) Figure 2"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "The segmentation model's equations and parameters are not printed; the paper refers to Francis et al. (2017) for them.",
+   "The selection-signal radius has no numerical value on any page.",
+   "The slope and intercept of the threshold-to-match mapping are not stated.",
+   "The spread of the saliency-off Gaussian is not stated.",
+   "The sign and kernel of connections inside the segmentation model are not printed.",
+   "COREM filter constants, saliency network weights and training schedule, and the numerical scheme are not given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Francis, Manassi and Herzog (2017) for the segmentation model equations and parameters",
+   "Martinez-Canada et al. (2015, 2016) COREM and Wohrer and Kornprobst (2009) for retina filter constants",
+   "Kroner et al. (2019) for the saliency network weights and training",
+   "The code repository https://bitbucket.org/albornet/crowding_asymmetry_nrp, which was not checked for this note",
+   "Human data in Manassi et al. (2012) and Farzin et al. (2009), printed in Figures 3, 10A and 13a"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Cao and Grossberg (2005)",
+   "relation": "extends"
+  },
+  {
+   "work": "Francis, Manassi and Herzog (2017)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ambrosano et al. (2016)",
+   "relation": "uses"
+  },
+  {
+   "work": "Martinez-Canada et al. (2015, 2016)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wohrer and Kornprobst (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kroner et al. (2019)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bouma (1970)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Francis et al. (2017)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Manassi et al. (2012)",
+   "relation": "compares"
+  },
+  {
+   "work": "Farzin et al. (2009)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Francis, Manassi and Herzog (2017): segmentation model equations and parameters, and the threshold relation (cited as 'exactly as in' that paper)",
+  "Martinez-Canada et al. (2015, 2016): COREM retina filter constants",
+  "Wohrer and Kornprobst (2009): X-cell retina model"
+ ],
+ "key_claims": [
+  {
+   "claim": "The grouping model of Francis et al. (2017), connected to a retina model, accounts for uncrowding and inward-outward anisotropy.",
+   "page": 12
+  },
+  {
+   "claim": "The retina is the main source of asymmetry in the Vernier paradigm; the authors state this as a suggestion from the saliency ablation.",
+   "page": 10
+  },
+  {
+   "claim": "The inner flanker is always better represented than the outer one, which the authors say produces the Mooney threshold differences.",
+   "page": 11
+  },
+  {
+   "claim": "The pooling account with magnification predicts the opposite of the data, and the grouping simulation matches the data.",
+   "page": 12
+  },
+  {
+   "claim": "The NRP lets models from different labs be combined with a minimal amount of code, and the retina module is switched off by a single line in the setup file.",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "The model gives more anisotropy at 6 degrees than at 10, which the data do not show.",
+  "The unflanked and inner-flanker threshold elevations swap at 10 degrees.",
+  "The model cannot give error bars across observers, because only one parameter set is used.",
+  "The resolution was too low to capture the face-ness of Mooney faces.",
+  "In the five-square simulation the model still generates illusory contours, to a lesser extent; the authors expect retinal distortion to impair them and say future work is needed.",
+  "A full run took about two weeks on servers with limited resources."
+ ],
+ "open_points": [
+  "The sign and kernel of connections inside the segmentation model are not printed.",
+  "The selection-signal size appears only as blue circles in Figures 4 and 14; no number is given.",
+  "The spread of the saliency-off Gaussian is not stated.",
+  "The slope and intercept of the threshold-to-match mapping are not stated.",
+  "The Figure 8 caption prints 'by 1 min' for the noise operation, most likely 'minus'; the operator is open.",
+  "Whether the segmentation layer count is fixed at two is not stated.",
+  "The number of template time-steps and the simulated trial duration are not stated.",
+  "The Figure 10C bar heights are read from the figure and are approximate; the body text on page 10 describes the saliency-off condition as giving the same asymmetry to a smaller extent, which the note records as agreeing with the caption.",
+  "The 6 versus 10 degree ordering and the 10-degree swap are reported without model-side statistics.",
+  "Whether the NRP code reproduces the figures was not checked."
+ ],
+ "lamina": [
+  {
+   "bears_on": "laminart",
+   "how": "The segmentation model is the Laminart-based circuit of Cao and Grossberg (2005) extended by Francis et al. (2017), with illusory contours between collinear edges."
+  },
+  {
+   "bears_on": "pathway",
+   "how": "The exponential interference term of equation 1 (I0, sigma) is an interaction term between noise and signal pixels; the sign of segmentation connections is not printed."
+  },
+  {
+   "bears_on": "match",
+   "how": "Equation 1 is a template match measured after segmentation, read out as threshold elevation; it is a measurement, not an ART search. The global inhibitory reset after target offset is the only reset stated."
+  },
+  {
+   "bears_on": "layer",
+   "how": "The paper names two segmentation layers, SL0 and SL1, one per perceptual group; it does not use the cortical layer 6, 4 and 2/3 scheme."
+  },
+  {
+   "bears_on": "kernel",
+   "how": "none stated"
+  },
+  {
+   "bears_on": "cartword",
+   "how": "none"
+  },
+  {
+   "bears_on": "listparse",
+   "how": "none"
+  },
+  {
+   "bears_on": "kg14",
+   "how": "none"
+  },
+  {
+   "bears_on": "lightness",
+   "how": "none; the retina model (COREM, X cells) is a different front end from the Hong and Grossberg lightness solver"
+  },
+  {
+   "bears_on": "fillingin",
+   "how": "none"
+  },
+  {
+   "bears_on": "learning",
+   "how": "none; no learning law is stated, and the saliency network is trained offline on SALICON"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "No explicit verdict word in the note. The note records an audit (A, B), an equation reconciliation (2 rows matched), and a Codex cross-check (31 rows: 27 agree, 1 disagree and corrected, 3 cannot tell).",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

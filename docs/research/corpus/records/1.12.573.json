@@ -1,0 +1,244 @@
+{
+ "tumbler": "1.12.573",
+ "title": "Neural mechanisms of selective visual attention",
+ "authors": [
+  "Desimone R",
+  "Duncan J"
+ ],
+ "year": 1995,
+ "venue": "Annual Review of Neuroscience 18:193-222",
+ "kind": "theory-no-equations",
+ "verdict_note": "The chapter proposes the biased competition model in words and prints no equations, state variables or parameters on any of its 16 PDF pages (note, Equations and Port assessment sections, PDF p. 1 to 16), so the verdict stays not-a-model.",
+ "family": [
+  "attention-and-search",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "biased-competition",
+  "visual-attention",
+  "visual-search",
+  "selectivity",
+  "limited-capacity",
+  "novelty-bias",
+  "attentional-template",
+  "working-memory-templates",
+  "pulvinar",
+  "neglect-extinction",
+  "object-selection-it",
+  "serial-vs-parallel"
+ ],
+ "summary": "A review chapter arguing that visual attention is biased competition among objects for limited processing capacity at several stages between input and response, not a spotlight or a serial scanner. The evidence comes from human displays (limited capacity, selectivity, divided attention, visual search, novelty bias), V4 and IT recordings, and lesion and pulvinar deactivation studies. It gives no equations, parameters or simulations. Its seven conclusions include that top-down templates probably come from working-memory circuits, perhaps prefrontal, and that objects compete as wholes. The authors call the matter controversial and leave open the serial versus parallel question and the gating mechanism.",
+ "named_models": [
+  "biased competition model"
+ ],
+ "mechanisms": [
+  {
+   "name": "biased competition",
+   "what_it_does": "Objects compete for limited processing capacity at several stages; attention is an emergent property of that competition, not a separate mechanism.",
+   "page": 1
+  },
+  {
+   "name": "attentional template in working memory",
+   "what_it_does": "Top-down templates for locations and objects are probably derived from working-memory circuits, perhaps especially prefrontal cortex.",
+   "page": 13
+  },
+  {
+   "name": "surround suppression",
+   "what_it_does": "A receptive-field response is suppressed by similar stimuli in a larger surround (Allman et al 1985; Desimone et al 1985).",
+   "page": null
+  },
+  {
+   "name": "novelty and recency bias through repetition",
+   "what_it_does": "Stimulus repetition suppresses responses of anteroventral IT cells; the suppression is an automatic outcome of repetition, not of working memory.",
+   "page": 5
+  },
+  {
+   "name": "spatial gating of inputs or of cells",
+   "what_it_does": "Gating either turns inputs to a cell on or off, or selects which cells in a population may fire. The data do not decide between the two classes.",
+   "page": 6
+  },
+  {
+   "name": "saccadic enhancement",
+   "what_it_does": "Cells in superior colliculus, substantia nigra, Pdm, posterior parietal cortex and frontal eye fields respond more to a receptive-field target than to a distractor.",
+   "page": 10
+  },
+  {
+   "name": "pulvinar gating",
+   "what_it_does": "Pulvinar deactivation impairs target discrimination mainly when a distractor is present; the paper treats the pulvinar as no more likely than other structures to be the critical source.",
+   "page": 9
+  },
+  {
+   "name": "object grouping before selection",
+   "what_it_does": "Objects are constructed in parallel across the visual field before individual objects are selected, and so before attentional binding.",
+   "page": 13
+  },
+  {
+   "name": "extinction as competitive bias",
+   "what_it_does": "Neglect and extinction after unilateral lesions are read as competitive bias, not as a specific attentional-control deficit.",
+   "page": 8
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Limited capacity and selectivity in human displays: accuracy falls with added targets and is largely unaffected by added nontargets",
+   "source_cited": null
+  },
+  {
+   "finding": "Divided-attention interference between two objects, largely independent of spatial separation when the field is otherwise empty",
+   "source_cited": "Sagi and Julesz 1985; Vecera and Farah 1994"
+  },
+  {
+   "finding": "Divided-attention interference abolished when the two items are shown sequentially",
+   "source_cited": "Duncan 1980"
+  },
+  {
+   "finding": "Visual search: pop-out for a unique target, and about 50 ms per nontarget when the target is hard to discriminate",
+   "source_cited": "Treisman and Gelade 1980"
+  },
+  {
+   "finding": "Novelty bias in search: an inverted letter among upright nontargets is found more easily than the reverse",
+   "source_cited": "Wang et al 1992"
+  },
+  {
+   "finding": "Neglect and extinction after unilateral lesions",
+   "source_cited": "Petersen et al 1987; Desimone et al 1990b; Schiller and Lee 1991; Desimone et al 1990a"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equations, state variables, rate laws or connection weights are printed",
+   "The two gating circuit classes are not settled by the data",
+   "No numerical method or step size is printed on any page"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations that turn the qualitative constraints (competition within one receptive field, top-down baseline elevation, nontarget suppression within about 200 ms) into a model",
+   "A choice between the two gating classes, which the paper does not make",
+   "The gating models cited for equations (Anderson and Van Essen 1987; Crick and Koch 1990; Desimone 1992; Niebur et al 1993; Olshausen et al 1993; Tsotsos 1994), none of which is read in this note"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Walley and Weiden 1973",
+   "relation": "extends"
+  },
+  {
+   "work": "Harter and Aine 1984",
+   "relation": "extends"
+  },
+  {
+   "work": "Baddeley 1986",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "compares"
+  },
+  {
+   "work": "Eriksen and Hoffman 1973",
+   "relation": "compares"
+  },
+  {
+   "work": "Posner et al 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Treisman and Gelade 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Schneider and Shiffrin 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Olshausen et al 1993",
+   "relation": "compares"
+  },
+  {
+   "work": "Motter 1993",
+   "relation": "compares"
+  },
+  {
+   "work": "Moran and Desimone 1985",
+   "relation": "compares"
+  },
+  {
+   "work": "Wolfe et al 1989",
+   "relation": "compares"
+  },
+  {
+   "work": "Treisman and Sato 1990",
+   "relation": "compares"
+  },
+  {
+   "work": "Grossberg et al 1994",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Competition between objects occurs at several levels between input and response, and bias comes from bottom-up figure-ground mechanisms and top-down relevance",
+   "page": 12
+  },
+  {
+   "claim": "Top-down selection templates for locations and objects are probably derived from working-memory circuits, perhaps especially in prefrontal cortex",
+   "page": 13
+  },
+  {
+   "claim": "Objects act as wholes in competition, with object construction occurring in parallel across the visual field before individual objects are selected",
+   "page": 13
+  },
+  {
+   "claim": "Attention is not a high-speed mental spotlight that scans each item but an emergent property of slow, competitive interactions working in parallel across the visual field, though the matter remains controversial",
+   "page": 13
+  }
+ ],
+ "limits_stated": [
+  "The serial versus parallel question is not settled: hybrid serial models exist and the IT data do not distinguish them conclusively",
+  "The synaptic mechanism of gating is unknown, and the data do not decide between the two gating classes",
+  "The source of spatial and object templates is not pinned down; the pulvinar is judged no more likely than other structures to be the critical source",
+  "The discrepancy between Motter (1993) and Moran and Desimone (1985) is unresolved",
+  "The neural mechanisms of object grouping are unknown",
+  "The role of attention in binding remains open, and more must be known about object representations in cortex before it can be settled",
+  "Whether a specific parietal role in disengagement exists is left open",
+  "The authors call the matter controversial"
+ ],
+ "open_points": [
+  "Whether the 22 Figure 5 cells were recorded in one session is not stated",
+  "Whether the Motter (1993) discrepancy reflects set size or the explicit spatial cue is not settled; the authors offer set size as a possible reason and list the cue as another difference",
+  "The Figure 5 peak of about 27 spikes per second near 0.1 s is read from the figure and is approximate",
+  "Figure content beyond the captions is not in the indexed text; each figure was checked on its page image",
+  "The numerical method and step size are not printed on any page"
+ ],
+ "lamina": {
+  "pathway": "Two classes of gating (gating inputs to a cell on or off, or gating which cells in a population may fire) are described in words only; the paper gives no terms or gate laws.",
+  "layer": "Top-down bias in some cases arrives as elevated baseline activity in cells coding the expected location or feature; the ventral-stream stages (V1, V2, V4, TEO, TE) are named with receptive-field sizes, but no layer structure is given.",
+  "match": "The attentional template held in working memory is named as the top-down template; ART is cited only as compatible with the novelty result, and the chapter does not name ART matching.",
+  "learning": "Repetition suppression of IT cells and the novelty result are cited, with ART (Carpenter and Grossberg 1987) cited as compatible because novel stimuli let new long-term memories form; no learning law is given."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Simulations (Figure 5 peak read from the figure, approximate)",
+   "Index quality (extraction duplicates; the page prints each paragraph once)"
+  ]
+ }
+}

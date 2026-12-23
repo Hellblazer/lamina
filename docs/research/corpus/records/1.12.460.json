@@ -1,0 +1,333 @@
+{
+ "tumbler": "1.12.460",
+ "title": "The resonant dynamics of speech perception: Interword integration and duration-dependent backward effects",
+ "authors": [
+  "Stephen Grossberg",
+  "Christopher W. Myers"
+ ],
+ "year": 1999,
+ "venue": "Technical Report CAS/CNS-TR-99-001, Boston University Center for Adaptive Systems",
+ "kind": "model",
+ "family": [
+  "list-chunking-masking-field",
+  "sequence-working-memory",
+  "speech-and-language"
+ ],
+ "tags": [
+  "artword",
+  "resonance",
+  "habituative-collapse",
+  "resonant-transfer",
+  "competitive-teaming",
+  "masking-field",
+  "list-chunk",
+  "repp-1978-data",
+  "silence-noise-trading",
+  "duration-rules",
+  "working-memory-recency",
+  "phonemic-integration"
+ ],
+ "summary": "The paper presents ARTWORD, a real-time model of speech perception in which a short-term item working memory feeds a multiple-scale masking field of list chunks, and habituating transmitters end each resonance. Resonant transfer and competitive teaming let the model group items across a silent gap, which is the backward effect in the Repp, Liberman, Eccardt and Pesetsky (1978) data. Eight response-mapping parameters are fitted to the single-word probabilities over 44 silence-noise combinations and account for 91 percent of their variance. The authors argue that silence is an emergent break in the rate of resonance, not a fixed feature.",
+ "named_models": [
+  "ARTWORD",
+  "ARTPHONE",
+  "PHONET",
+  "TRACE",
+  "Cohort",
+  "Shortlist",
+  "MERGE",
+  "Interactive Activation",
+  "Massaro fuzzy logical model"
+ ],
+ "mechanisms": [
+  {
+   "name": "STORE item working memory with recency gradient",
+   "what_it_does": "Stores phonemic items with activities that fall with order through competition in working memory; the recency gradient is shown in Fig. 4B.",
+   "page": 9
+  },
+  {
+   "name": "Masking field of list chunks",
+   "what_it_does": "Each chunk is excited by its thresholded items, normalised by list length, with self-excitation growing with list length; chunks inhibit each other through the signal function g with strength psi set from list lengths and overlap (Eq. A2).",
+   "page": 54
+  },
+  {
+   "name": "Non-specific top-down inhibition (automatic gain control)",
+   "what_it_does": "Inhibits items not represented by active chunks and scales total item activity.",
+   "page": 9
+  },
+  {
+   "name": "ART matching by top-down Heaviside gate",
+   "what_it_does": "The top-down sum to an item is gated by H(w), with H(0) = 0 and H(w) = 1 for w > 0 (Eq. A1).",
+   "page": 54
+  },
+  {
+   "name": "Resonance",
+   "what_it_does": "A loop of bottom-up gating, top-down feedback and transmitter depletion that boosts both chunk and items.",
+   "page": 18
+  },
+  {
+   "name": "Habituative transmitter gates",
+   "what_it_does": "Item-to-chunk and chunk-to-item pathways carry transmitters that deplete under activity (Eqs. A4 and A5).",
+   "page": 56
+  },
+  {
+   "name": "Habituative collapse",
+   "what_it_does": "Transmitter depletion ends a resonance.",
+   "page": 19
+  },
+  {
+   "name": "Resonant transfer",
+   "what_it_does": "A resonance shifts to a larger primed chunk during the habituative collapse of the first; GRAY to GREAT transfer in Fig. 12B and C.",
+   "page": 20
+  },
+  {
+   "name": "Competitive teaming",
+   "what_it_does": "Two chunks with no shared items jointly suppress a third chunk that shares items with both (Fig. 5A; Fig. 14B).",
+   "page": 20
+  },
+  {
+   "name": "Mismatch reset by the orienting system",
+   "what_it_does": "Described in words as a vigilance-threshold reset with an arousal burst; not simulated.",
+   "page": 17
+  },
+  {
+   "name": "Duration-dependent item input",
+   "what_it_does": "The /t/, /tf/ and /sh/ input durations are set by silence and noise (Eqs. A6 to A8), giving the informational route of duration effects.",
+   "page": 56
+  }
+ ],
+ "equations": {
+  "numbered_count": 16,
+  "state_variables": [
+   "w_i (item working memory activity)",
+   "u_j (list chunk activity)",
+   "z_wi and z_uj (habituative transmitters)",
+   "U_GRAY, U_GREAT, U_CHIP, U_SHIP (integrated chunk activities in Section 6 and 7)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 10,
+  "not_printed": [
+   "theta_1",
+   "theta_2",
+   "theta_3",
+   "theta_4",
+   "theta_5",
+   "theta_6",
+   "theta_7",
+   "theta_8",
+   "integration step (adaptive, no value)",
+   "solver tolerance and initial step",
+   "Section 6 input magnitudes",
+   "Fig. 17 parameters as a separate set"
+  ],
+  "table_page": 57
+ },
+ "integration": {
+  "method": "second-order Runge-Kutta with adaptive step size, in MATLAB 5.2",
+  "step": null,
+  "stated_on_page": 33
+ },
+ "simulations": [
+  {
+   "name": "Bottom-up activation of list nodes",
+   "figure": "Fig. 9 (PDF 34)",
+   "shows": "One /g/ input of 62 msec into GRAY and GREAT with no feedback; GRAY leads until about 260 msec.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Three-item sequence without feedback",
+   "figure": "Fig. 10 (PDF 36)",
+   "shows": "/g/ /r/ /ei/ at 62 msec each; GRAY keeps its advantage for nearly 300 msec.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Three-item sequence with feedback",
+   "figure": "Fig. 11 (PDF 37)",
+   "shows": "With eta = 3, GRAY resonates; with an added /t/, GREAT resonates once near 260 msec.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Resonant transfer by silence",
+   "figure": "Fig. 12 A to D (PDF 40)",
+   "shows": "Silence 60, 65, 70 and 75 msec after /ei/ with a 34 msec /t/; GREAT resonates in B and C by transfer, not in A or D.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Silence and /t/ duration map",
+   "figure": "Fig. 13 (PDF 42)",
+   "shows": "Total GREAT activation over silence 65 to 100 msec and /t/ duration 32 to 52 msec; a partial account of the gray-chip and great-ship trading relation.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Competitive teaming among GRAY, GREAT and CHIP",
+   "figure": "Fig. 14 A to D (PDF 46)",
+   "shows": "With /tf/ input of 60 or 70 msec, GREAT is suppressed by CHIP in B; GRAY to GREAT transfer then CHIP resonance in C; GRAY then CHIP in D.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Fit to Repp et al. (1978) single-word probabilities",
+   "figure": "Fig. 15 (PDF 47)",
+   "shows": "P(GRAY) and P(CHIP) by silence for noise 62, 102, 142 and 182 msec, model against data; 91 percent of variance accounted for.",
+   "inputs_printed": true
+  },
+  {
+   "name": "50 percent boundaries",
+   "figure": "Fig. 16 (PDF 49)",
+   "shows": "Repp et al. (1978) boundary map (A) against the ARTWORD map (B), with deviations at the longest silences.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Silence between gray and ship switches the first word between gray and great; noise duration in ship switches the second word between ship and chip",
+   "source_cited": "Repp, Liberman, Eccardt and Pesetsky (1978)"
+  },
+  {
+   "finding": "Single-word probabilities of GRAY and CHIP across 44 silence-noise combinations, including the non-monotonic P(GRAY) at long silences for longer noise",
+   "source_cited": "Repp et al. (1978)"
+  },
+  {
+   "finding": "Trading relation between silence and noise in the gray-great and chip-ship boundaries",
+   "source_cited": "Repp et al. (1978)"
+  },
+  {
+   "finding": "Boundary between gray chip and great ship rising at intermediate silences, 40 to 80 msec",
+   "source_cited": "Repp et al. (1978)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "theta_1 to theta_8 are fitted in the paper but their values are not printed; the Section 7 fit has to be redone",
+   "The integration step is adaptive with no value printed",
+   "Input magnitudes for the Section 6 simulations are not printed",
+   "Item index conflict: Appendix B names items 5 to 8 as /tf/, /sh/, /I/ and /p/, while Eqs. A6 to A8 name the variable-duration items /t/, /tf/ and /sh/ as items 4 to 6, so which duration rule drives which item is not settled",
+   "Fig. 11A text and figure disagree on the transmitter inflection and the peak time",
+   "Mismatch reset is described in words only"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Repp et al. (1978) response data, 88 points, to refit theta by maximum likelihood with Nelder-Mead, 500 iterations",
+   "PHONET (Boardman et al. 1999) for the acoustic-phonetic front end and the item mapping",
+   "ARTPHONE (Grossberg, Boardman and Cohen 1997) for the single-item grouping equations and the form of Eqs. A4 and A5",
+   "A choice of input magnitudes for the Section 6 simulations"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1969, 1973",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg 1986",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter and Grossberg 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+   "relation": "extends"
+  },
+  {
+   "work": "Boardman, Grossberg, Myers and Cohen 1999 (PHONET)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Repp et al. 1978",
+   "relation": "compares"
+  },
+  {
+   "work": "Repp 1980",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Mattys 1997",
+   "relation": "cites-for-parameters"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg, Boardman and Cohen 1997 (ARTPHONE), for Eqs. A1 to A5 form",
+  "Cohen and Grossberg 1986, for the masking field and the psi inhibition rule",
+  "Boardman et al. 1999 (PHONET), for the acoustic-phonetic mapping",
+  "Gaudiano and Grossberg 1991, for the transmitter gate form"
+ ],
+ "key_claims": [
+  {
+   "claim": "Resonance dynamics with masking-field competition, resonant transfer and competitive teaming explain the context-sensitive grouping of the Repp et al. (1978) data",
+   "page": 20
+  },
+  {
+   "claim": "The model accounts for 91 percent of the variance of the single-word probabilities",
+   "page": 47
+  },
+  {
+   "claim": "The model explains the trading of silence and noise and the non-monotonic gray probability at long silences",
+   "page": 45
+  },
+  {
+   "claim": "Silence is an emergent break in the rate of resonance, not a fixed feature as in TRACE",
+   "page": 51
+  },
+  {
+   "claim": "ARTWORD is perhaps the first real-time model of speech perception to simulate these context effects with a chunking network",
+   "page": 15
+  }
+ ],
+ "limits_stated": [
+  "Fitted only to single-word response probabilities, which avoids a higher decision stage",
+  "The single-word probabilities are not independent; a chi-squared test rejects independence of first- and second-word responses",
+  "The model does not reproduce the upward swerves in the data at 60 to 70 msec (gray-great) and 30 and 80 msec (chip-ship)",
+  "The masking field is not learned in the paper; learning is assumed to have stabilised",
+  "One speaking rate only",
+  "Mismatch reset is given in words only and not simulated",
+  "The acoustic-phonetic input mapping is not determined beyond the chosen durations",
+  "The model uses simplified inputs, and no existing model, ARTWORD included, yet covers all the temporal details of the speech literature"
+ ],
+ "open_points": [
+  "Integration step is adaptive with no printed value",
+  "theta_1 to theta_8 values are not printed",
+  "Figure 17 is not on any PDF page and its caption is absent from the extraction; its parameters are taken as the Section 7 set",
+  "Duration-rule conflict for items 5 to 7 between Appendix B and Eqs. A6 to A8",
+  "Fig. 11A text places the GRAY transmitter inflection at about 225 msec; the figure shows a fall from about 300 msec",
+  "The /t/ input at long silences is not known from data, and the authors defer it (PDF 48)",
+  "Whether total GRAY chunk activation falls when GREAT resonates is stated in the text, but its page was not isolated",
+  "The authors' suggestion that the upward swerves reflect individual decision thresholds is a conjecture, not a result",
+  "The Section 7 heading gives 1988 for the Repp et al. data; the body gives 1978"
+ ],
+ "lamina": {
+  "kernel": "The signal functions f and g (Eq. A3) are the rational forms x^2 / (c^2 + x^2) with c = 0.75 and 0.15; the paper does not give a shunting rate of the form in the kit.",
+  "pathway": "The transmitter laws (Eqs. A4 and A5), habituative gates and collapse, and the item-to-chunk and chunk-to-item weights tau are the pathway terms the paper prints.",
+  "layer": "none",
+  "cartword": "none",
+  "listparse": "The masking field of list chunks, with list-length-weighted masking and psi inhibition (Eq. A2), is a chunk-over-items structure close to list parsing; the paper does not name listparse.",
+  "kg14": "none",
+  "laminart": "none",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "ART matching by the top-down Heaviside gate H(w) in Eq. A1, and mismatch reset described in words and not simulated.",
+  "learning": "The learning of the item-chunk weights and the acoustic-phonetic mapping is assumed stabilised and not modelled; the theta fit is a single-stage parameter fit."
+ },
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. It holds a full page pass over all 67 PDF pages, Audit A (16 equations checked at 200 dpi), Audit B (about 95 sentences checked), two Codex reconciliations and a merge check that corrected 11 page citations.",
+  "sections_flagged_uncertain": [
+   "Uncertain section: Figure 17 location and parameters",
+   "Uncertain section: fitted theta values (not printed)",
+   "Uncertain section: Fig. 11A text against figure",
+   "Uncertain section: duration-rule conflict for items 5 to 7",
+   "Uncertain section: Section 7 heading year printed as 1988",
+   "Not verified in merge check: silence embedded in learned knowledge location (PDF 21 to 22 against PDF 52); total GRAY activation falls when GREAT resonates"
+  ]
+ },
+ "verdict_note": "Verdict stays partly: the equations (1 to 8, A1 to A8) and the Appendix B constants are printed, but the fitted theta_1 to theta_8 are not printed (PDF 45), and the Section 6 input magnitudes and the adaptive integration step are not printed (PDF 33, 57), so every simulation needs a value chosen from outside the paper."
+}

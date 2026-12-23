@@ -1,0 +1,162 @@
+{
+  "tumbler": "1.12.493",
+  "title": "Filling-in the forms: Surface and boundary interactions in visual cortex",
+  "authors": ["Grossberg, S."],
+  "year": 2000,
+  "venue": "Technical Report CAS/CNS-TR-2000-018; to appear in L. Pessoa and P. De Weerd (Eds.), Filling-in: From Perceptual Completion to Skill Learning, Oxford University Press (volume year not given in the text)",
+  "kind": "theory-no-equations",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "filling-in",
+    "boundary-contour-system",
+    "feature-contour-system",
+    "facade",
+    "brightness-model-1988",
+    "bipole-cells",
+    "illuminant-discounting",
+    "neon-colour-spreading",
+    "kanizsa-square",
+    "fido",
+    "surface-capture",
+    "mccollough-effect"
+  ],
+  "summary": "A book chapter for a filling-in volume, arguing that boundary and surface processing are complementary streams of visual cortex and that filling-in is the boundary-gated surface stage. It sets out the complementarity principle, reviews the Grossberg and Todorovic (1988) brightness model (illuminant discounting, boundary completion, filling-in within boundaries), and sketches the 3-D FACADE extension with monocular and binocular FIDOs, surface capture and pruning. It reports no new experiments. Figure 3 shows four brightness examples as model traces, and the text claims the brightness model covers a broad range of brightness data with a fixed parameter set.",
+  "named_models": [
+    "FACADE",
+    "Boundary Contour System (BCS)",
+    "Feature Contour System (FCS)",
+    "Grossberg and Todorovic (1988) brightness model"
+  ],
+  "mechanisms": [
+    {"name": "Boundary completion (BCS)", "what_it_does": "Oriented, inward, long-range cooperation with shorter-range competition; complex cells pool opposite contrast polarities so boundary output is polarity-insensitive.", "page": "PDF p. 7"},
+    {"name": "Bipole cell as statistical AND gate", "what_it_does": "Fires across two flanks only when it has no direct bottom-up activation of its cell body, and then only if both flanks are active.", "page": "PDF p. 14"},
+    {"name": "Hypercomplex short-range competition and bipole feedback", "what_it_does": "Hypercomplex cells give short-range competition; bipole feedback to them produces the T-junction end-gap.", "page": "PDF p. 14"},
+    {"name": "Illuminant discounting", "what_it_does": "On-centre off-surround network of shunting cells that discounts the illuminant.", "page": "PDF p. 9"},
+    {"name": "Surface filling-in (FCS)", "what_it_does": "Unoriented, outward diffusion of the discounted signal, gated by boundary signals, so diffusion is anisotropic; sensitive to contrast polarity, giving visible brightness.", "page": "PDF p. 8"},
+    {"name": "Brightness model, three mechanisms", "what_it_does": "Discounting network, boundary detection and completion network, and a filling-in network acting within the boundaries; the text says these suffice for many brightness data but not all.", "page": "PDF p. 10"},
+    {"name": "Monocular FIDO", "what_it_does": "Monocular filling-in domain taking the FCS signal in each eye; presently thought to lie in V2 thin stripes.", "page": "PDF p. 15"},
+    {"name": "Surface capture", "what_it_does": "Boundaries capture surfaces in the monocular FIDO (pathway 6).", "page": "PDF p. 15"},
+    {"name": "Boundary pruning", "what_it_does": "FCS-to-BCS feedback from filled-in contours inhibits boundaries from near to far (pathway 7).", "page": "PDF p. 16"},
+    {"name": "Binocular FIDO", "what_it_does": "Combines monocular FCS with surface pruning from monocular FIDOs and depth-selective capture; predicted to lie in V4.", "page": "PDF p. 17"},
+    {"name": "Surface pruning and boundary enrichment", "what_it_does": "Surface pruning from monocular FIDOs (pathway 9) and enrichment that adds nearer boundaries to farther depths at binocular FIDOs.", "page": "PDF p. 17"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "numerical values behind the Figure 3 brightness examples",
+      "numerical method",
+      "step size",
+      "simulation settings",
+      "pathway weights",
+      "depth-plane count",
+      "quantitative boundary gating rule"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Brightness model, steps on a flat baseline and on a gradient", "figure": "Figure 3a and 3b (PDF p. 11)", "shows": "Discounting compensates for the luminance gradient and recovers reflectances under some circumstances (text, p. 12).", "inputs_printed": false},
+    {"name": "Brightness contrast with gradual background", "figure": "Figure 3c (PDF p. 11)", "shows": "Two equal steps on a gradually varying background with no boundary between them; the right step is more active in OUTPUT, and the background becomes uniform because no boundary restricts filling-in.", "inputs_printed": false},
+    {"name": "Brightness assimilation (Shapley and Reid 1986 stimulus)", "figure": "Figure 3d (PDF p. 11)", "shows": "The left test step is brighter than the right, as in human reports; discounting gives cusps and dips broader than the boundaries, and filling-in within narrower boundaries yields assimilation.", "inputs_printed": false},
+    {"name": "Filling-in temporal dynamics (Arrington 1994)", "figure": null, "shows": "Quantitative simulation of filling-in dynamics with the Grossberg and Todorovic (1988) model, reported in text only.", "inputs_printed": null},
+    {"name": "McCollough effect simulation (Grossberg, Hwang and Mingolla 2000)", "figure": null, "shows": "Described as in preparation at the time of writing, possibly simulating thirteen McCollough effect experiments; text only.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Kanizsa square and its reverse-contrast variant; boundary recognised but not seen", "source_cited": null},
+    {"finding": "Neon colour spreading", "source_cited": "Redies and Spillmann 1981"},
+    {"finding": "Brightness constancy, brightness contrast and brightness assimilation (Shapley and Reid 1986 assimilation effect)", "source_cited": "Shapley and Reid 1986"},
+    {"finding": "Craik-O'Brien-Cornsweet variants, Koffka-Benussi ring, Kanizsa-Minguzzi anomalous brightness differentiation, Hermann grid, impossible staircases, bull's eyes, nested luminance profiles, Land Mondrian under constant and gradient illumination (text only; claimed explained by the brightness model)", "source_cited": null},
+    {"finding": "Figure-ground separation and T-junctions", "source_cited": null},
+    {"finding": "3-D surface percepts: neon colour spreading in depth, Kanizsa stratification, da Vinci stereopsis, Weisstein effect, 3-D Kanizsa-Varin percepts, Bregman-Kanizsa figure-ground separation (text only)", "source_cited": null},
+    {"finding": "McCollough effect (qualitative BCS-FCS learning account; text only)", "source_cited": "Grossberg 1987b"}
+  ],
+  "verdict_note": "The chapter proposes FACADE mechanisms and the complementarity principle but prints no numbered or displayed equations on PDF pp. 1 to 18 (all viewed as page images), so there are no model equations to build from it.",
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The chapter gives no equations and no numerical parameters on PDF pages 1 to 18",
+      "No numerical method or step size is printed",
+      "Depth-stage pathway weights, depth-plane count and the quantitative gating rule are not printed; gating is stated only in words",
+      "Figure 3 brightness examples use a fixed parameter set whose values are not given"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Pathway weights for the depth stages (pathways 1 to 10)",
+      "Depth-plane count",
+      "Quantitative boundary and surface gating rule",
+      "Numerical scheme for anisotropic diffusion",
+      "Parameter values behind Figure 3"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Grossberg (1994, 1997)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985)", "relation": "uses"},
+    {"work": "Grossberg and McLoughlin (1997)", "relation": "uses"},
+    {"work": "Grossberg and Kelly (1999)", "relation": "uses"},
+    {"work": "Grossberg (1987b)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Grossberg and Williamson (2000)", "relation": "uses"},
+    {"work": "Dennett (1991)", "relation": "compares"},
+    {"work": "Pessoa, Thompson and Noe (1998)", "relation": "compares"},
+    {"work": "Arrington (1994)", "relation": "uses"},
+    {"work": "Paradiso and Nakayama (1991)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "FACADE predicts that all boundaries are invisible within the boundary stream and that all visible percepts form in the surface stream.", "page": "PDF p. 5"},
+    {"claim": "The brightness model explains a broad range of brightness data with a fixed set of parameters.", "page": "PDF p. 12"},
+    {"claim": "FACADE explains 3-D figure-ground percepts, including da Vinci stereopsis.", "page": "PDF p. 15"},
+    {"claim": "Boundary-surface complementarity arises through global symmetry-breaking as the embryonic brain bifurcates into parallel streams (the author's prediction).", "page": "PDF p. 10"},
+    {"claim": "Whether a physical filling-in interaction exists can only be answered empirically, by direct tests and by showing that models with filling-in explain data that models without it do not.", "page": null}
+  ],
+  "limits_stated": [
+    "The mathematics of anisotropic diffusion has hardly begun.",
+    "The origin of boundary-surface complementarity is open.",
+    "Filling-in cannot be understood outside a full vision model.",
+    "The three-mechanism brightness model suffices for quite a few brightness data but not all of them."
+  ],
+  "open_points": [
+    "The catalog year 2003 is not supported by the text; the title page gives September 2000 and the copyright page October 2000.",
+    "The Oxford volume's year is not given in the text.",
+    "Parameter values behind Figure 3 are not given; the text says only that a fixed set was used.",
+    "Whether Grossberg, Hwang and Mingolla (2000), cited as in preparation, was later published is not stated.",
+    "The Section 31 pointer to Grossberg (1987a) for the blue-colour argument does not name which of the two 1987 papers it means.",
+    "The transparency exception in the claims (PDF p. 15) was not checked in the Codex pass.",
+    "Port sufficiency judgment for the depth stages is left as cannot-tell in the note."
+  ],
+  "lamina": [
+    "kernel: the on-centre off-surround shunting network that discounts the illuminant is a shunting-rate network of the kind the kernel holds, but no equations or constants are printed.",
+    "pathway: bipole cells as AND gates, boundary-gated diffusion, and polarity pooling at complex cells bear on the pathway terms; only in words, with no weights.",
+    "layer: the stream assignments place boundaries in V2 interstripe and surfaces in V2 thin stripe and V4; no layer 6, 4 or 2/3 equations are given. V1 layer 4B appears only as magnocellular input.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: bipole and hypercomplex stages and T-junction end-gap are laminar grouping mechanisms of the kind LAMINART models; the chapter cites Grossberg and Raizada (2000) and Grossberg and Williamson (2000) for laminar grouping circuits.",
+    "lightness: the discount-then-fill brightness model (Grossberg and Todorovic 1988) is the lightness front end the port would have to reproduce; Figure 3 gives four checks.",
+    "fillingin: boundary-gated anisotropic filling-in of the discounted signal is the central claim and mechanism of the chapter.",
+    "match: none.",
+    "learning: the McCollough effect BCS-FCS learning account is stated qualitatively, with no learning law printed."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A, Audit B, the equation reconciliation and the Codex reconciliation, with corrections applied in each.",
+    "sections_flagged_uncertain": [
+      "Uncertain: catalog year 2003 against the text's 2000 dates",
+      "Uncertain: Figure 3 parameter values",
+      "Uncertain: publication status of Grossberg, Hwang and Mingolla (2000)",
+      "Uncertain: Section 31 target in Grossberg (1987a)",
+      "Left as cannot-tell: transparency exception (PDF p. 15)",
+      "Left as cannot-tell: Port assessment sufficiency judgment"
+    ]
+  }
+}

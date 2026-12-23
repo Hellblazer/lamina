@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.89.35",
+  "title": "Fuzzy ARTMAP: A Neural Network Architecture for Incremental Supervised Learning of Analog Multidimensional Maps",
+  "authors": ["Carpenter", "Grossberg", "Markuzon", "Reynolds", "Rosen"],
+  "year": 1992,
+  "venue": "IEEE Transactions on Neural Networks, vol. 3, no. 5, September 1992, pp. 698-713",
+  "kind": "model",
+  "verdict_note": "Partly: the circle-in-the-square run (PDF p. 8) prints beta = 1, baseline vigilance 0, the complement-coded input A and the label rule, but the choice parameter is only \"alpha ≅ 0\" in the conservative limit (alpha >= 0.001 on p. 3), and the circle's radius and centre are not printed on p. 8.",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "fuzzy-art",
+    "fuzzy-artmap",
+    "complement-coding",
+    "match-tracking",
+    "map-field",
+    "fast-learning",
+    "hyperrectangle-categories",
+    "vigilance",
+    "voting",
+    "circle-in-the-square",
+    "two-spirals",
+    "letter-recognition"
+  ],
+  "summary": "Fuzzy ARTMAP replaces the binary ART 1 modules of ARTMAP with fuzzy ART modules and links two of them through a map field, so it learns supervised category maps incrementally from ordered analog inputs. When the map field's prediction is wrong, match tracking raises the ART_a vigilance just enough to start a new search, so categories are added only as predictive accuracy requires. The paper gives the fuzzy ART equations, a hyperrectangle size bound, and a stability result for fast-learning fuzzy ART with complement coding. Benchmarks are the circle-in-the-square task, two spirals, a sinusoid approximation and the Frey and Slate letter set. It reports about 98 percent test accuracy on the circle task at 100,000 exemplars, 125 weights on the spirals, and 96.0 percent on letters with voting.",
+  "named_models": ["Fuzzy ARTMAP", "fuzzy ART", "ARTMAP", "ART 1", "ART_a", "ART_b", "Salzberg nested generalized exemplar system", "Fuzzy min-max classifier (Simpson 1991)"],
+  "mechanisms": [
+    {"name": "Choice function", "what_it_does": "Scores each F2 node as the fuzzy membership |I and w_j| / (alpha + |w_j|); the winner is the maximum, ties to the lowest index.", "page": 3},
+    {"name": "Resonance and mismatch reset", "what_it_does": "A winning node resonates when |I and w_J| / |I| reaches vigilance rho; otherwise it is reset and a new node is searched.", "page": 4},
+    {"name": "Complement coding", "what_it_does": "Each input a is presented as (a, 1 minus a), so every input has norm M and a weight vector encodes a hyperrectangle.", "page": 4},
+    {"name": "Fast learning", "what_it_does": "Learning rate beta = 1, so a winning node's weights move to the fuzzy AND of input and old weights in one presentation (Eq. 11).", "page": 4},
+    {"name": "Hyperrectangle categories", "what_it_does": "Each category is a rectangle whose size is bounded by M(1 minus rho) (Eq. 33).", "page": "5-6"},
+    {"name": "Map field", "what_it_does": "Joins the F2 layers of ART_a and ART_b through weights w^ab; its output x^ab takes one of four cases (Eq. 34) and mismatch is tested by Eq. 35.", "page": 7},
+    {"name": "Match tracking", "what_it_does": "On a map-field mismatch, raises the ART_a vigilance to just above the match ratio |x^a|/|A| (Eqs. 35 to 37), which triggers a search for another ART_a node.", "page": 7},
+    {"name": "Search cycle shutdown", "what_it_does": "Shuts F2^a down when no node qualifies after a map-field mismatch (described in prose).", "page": null},
+    {"name": "Voting", "what_it_does": "Combines outputs of several runs trained with different input orders; ties are broken at random and the vote count is the confidence measure.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 49,
+    "state_variables": ["I (F1 input, complement-coded)", "x (F1 activity)", "w_j (F2 weight vector)", "T_j (choice value)", "x^ab (map field output)", "w^ab_jk (map field weights)", "R_j (category rectangle size)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": ["gamma (norm of normalized inputs, Eq. 12; no value on any page)", "rho_ab (no fixed value for the function task; any value in [0,1] for the circle and letter tasks)"],
+    "table_page": 13
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Circle-in-the-square", "figure": "Figs. 5-8", "shows": "Test accuracy 88.6 to 98.0 percent after one epoch on 100 to 100,000 points; multi-epoch runs to 99.5 percent; voting over five runs 93.9 percent.", "inputs_printed": true},
+    {"name": "Two spirals", "figure": "Figs. 9-10, Table I", "shows": "100 percent on the training and dense test points with baseline vigilance 1.0; five-epoch training with 25 categories and 125 weights, against epoch counts for back-propagation and quickprop from Lang and Witbrock.", "inputs_printed": true},
+    {"name": "Incremental approximation of (sin 2 pi a)^2", "figure": "Figs. 11-12, Tables II-III", "shows": "Fraction of test points meeting the matching criterion rises from 31.9 percent at 10 exemplars to 98.7 percent at 1000 exemplars with rho_b = 0.9.", "inputs_printed": true},
+    {"name": "Letter recognition (Frey and Slate)", "figure": "Tables IV-V", "shows": "Average 89.6, 90.1 and 94.0 percent across alpha values over 28 runs; best single run 94.7 percent; best voting result 96.0 percent.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The two-spiral encoding (Eqs. 43-44) prints a_1^(2n-1) in both places, so the odd-indexed point has no printed second coordinate (page 9).",
+      "The function task has no printed complement-coded input form; only f(a) (Eq. 49) and M_a = M_b = 1 are given (page 11).",
+      "gamma, the norm of normalized inputs, has no value on any page (Eq. 12)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The Frey and Slate letter data set from the UCI repository, which the paper cites but does not contain.",
+      "A value for gamma and a complement-coded form for the function task, both chosen outside the paper."
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987; Carpenter and Grossberg 1991", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen 1991 (fuzzy ART)", "relation": "uses"},
+    {"work": "Zadeh 1965", "relation": "uses"},
+    {"work": "Kosko 1986", "relation": "uses"},
+    {"work": "Salzberg 1991", "relation": "compares"},
+    {"work": "Simpson 1991", "relation": "compares"},
+    {"work": "Frey and Slate 1991", "relation": "compares"},
+    {"work": "Lang and Witbrock 1989", "relation": "compares"},
+    {"work": "Wilensky 1990", "relation": "compares"},
+    {"work": "Moore 1989", "relation": "compares"},
+    {"work": "Bezdek 1981; Pal and Dutta Majumder 1986", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Match tracking raises the ART_a vigilance by the minimum amount needed to correct a predictive error, which tightens the categories and gives up generalization.", "page": 7},
+    {"claim": "For fuzzy ART with complement coding, fast learning and constant vigilance, the number of categories stays bounded when the vigilance is below 1.", "page": null},
+    {"claim": "Fuzzy ARTMAP needs far fewer training epochs than the back-propagation systems it cites.", "page": null},
+    {"claim": "On the letter task its error is less than a third of the best genetic classifier of Frey and Slate.", "page": null},
+    {"claim": "The map can be made arbitrarily accurate as the number of ART_a nodes grows, and the function approximation reaches any accuracy as rho_b approaches 1.", "page": null}
+  ],
+  "limits_stated": [
+    "One-shot learning does not necessarily occur in fuzzy ARTMAP, where vigilance changes after predictive errors (page 5); it holds for fuzzy ART with constant vigilance.",
+    "The spiral run with zero baseline vigilance may overfit; a softer criterion or slow learning in the map field might help.",
+    "Voting leaves a residual error that the authors attribute to gaps in the fixed training set.",
+    "Fast learning creates a distinct category structure for each input order."
+  ],
+  "open_points": [
+    "gamma is not printed on any page.",
+    "The numerical method and step size are not printed; learning is discrete presentation with no integration step.",
+    "The two-spiral task is credited to Wieland in the text but cited as [16], which the printed list gives as Lang and Witbrock; the citation is not resolved.",
+    "Fig. 11(a) is cited in the text for rho_b = 0.6, but the page prints rho_b = 0.6 on Fig. 12; the note follows the caption and page.",
+    "Not checked in the note's second pass: the Table II footnote inequality, the M_b = 1 statement for the letter task, the 19,000/1,000 letter split, and the function-task conservative limit.",
+    "The Frey and Slate data and the published back-propagation and genetic-algorithm numbers are not in the paper."
+  ],
+  "lamina": [
+    {"area": "pathway", "how": "The map field joins the F2 layers of ART_a and ART_b through one-to-one ART_b pathways and weights w^ab; its output x^ab has four printed cases (Eq. 34) and the map weights start at 1 (Eq. 39)."},
+    {"area": "learning", "how": "Fast learning with beta = 1 (Eq. 11) and ART_a weights that only decrease; map field learning is stated in prose, with a learned association permanent under fast learning."},
+    {"area": "match", "how": "Map-field mismatch raises ART_a vigilance (Eqs. 35-37), starts an ART_a search and reset, and shuts F2^a down when no node qualifies."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters", "Port assessment"]
+  }
+}

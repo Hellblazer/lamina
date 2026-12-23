@@ -1,0 +1,19 @@
+{
+  "tumbler": "1.12.391",
+  "headline": "None: the survey reports no simulation, experiment or benchmark of its own; its only figures are schematics (Figure 1, p. 4; Figure 2, p. 26).",
+  "headline_page": "none",
+  "one_line": "Survey of adaptive resonance theory models for clustering, supervised ARTMAP learning and reinforcement; it reports no simulation, so no headline result is shown.",
+  "equations_complete": false,
+  "state_variables": 0,
+  "quantitative_target": false,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 0,
+  "missing_total": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 0,
+  "items": []
+}

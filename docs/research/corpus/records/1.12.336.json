@@ -1,0 +1,93 @@
+{
+  "tumbler": "1.12.336",
+  "title": "Analyzing Biomedical Datasets with Symbolic Tree Adaptive Resonance Theory",
+  "authors": ["Sasha Petrenko", "Daniel B. Hier", "Mary A. Bone", "Tayo Obafemi-Ajayi", "Erik J. Timpson", "William E. Marsh", "Michael Speight", "Donald C. Wunsch II"],
+  "year": 2024,
+  "venue": "Information, 15, 125",
+  "kind": "model",
+  "family": ["art-unsupervised", "artmap-supervised", "machine-learning-application"],
+  "tags": ["start", "symbolic-tree-art", "dv-start", "ddv-start", "gram-art", "parse-tree", "prototype-pmf", "vigilance", "hac-linkage", "supervised-startmap", "cmt-variants", "shap"],
+  "summary": "The paper introduces symbolic tree ART (START), with dual-vigilance (DV-START) and distributed dual-vigilance (DDV-START) forms and supervised versions of each, for clustering categorical data whose rows are nested, variable-length statements. Each row is parsed under a context-free grammar into a tree, matched against prototype trees whose nodes hold terminal probability tables, and learned in a single pass. Applied to 81 Charcot-Marie-Tooth variants, unsupervised START gives nine clusters at vigilance 0.6, the largest with 53 members. SHAP names protein length, chromosome, inheritance and three phenotypes as influential. The authors call the clusters biologically plausible. The clusters have no ground-truth labels, so no accuracy is reported.",
+  "named_models": ["START", "DV-START", "DDV-START", "Simplified STARTMAP", "Simplified DV-STARTMAP", "Simplified DDV-STARTMAP", "Gram-ART", "FuzzyART", "Simplified FuzzyARTMAP"],
+  "mechanisms": [
+    {"name": "Constituency parse tree of each statement", "what_it_does": "A context-free grammar in EBNF, applied by a parser, turns each row into a tree whose leaves are terminals and whose internal nodes are non-terminal positions.", "page": 7},
+    {"name": "ProtoNode prototype tree", "what_it_does": "Each prototype node holds a non-terminal symbol, a dictionary of terminal probabilities and a dictionary of instance counts. Prototype nodes have no terminal leaves.", "page": 6},
+    {"name": "Activation and match", "what_it_does": "Activation is the L1 norm of the intersection of input and prototype weights (eq. 1). The match is the activation divided by the L1 norm of the input, here the unparsed statement length (eq. 2). Activation at a node is evaluated over each terminal descendant.", "page": 8},
+    {"name": "PMF update", "what_it_does": "The terminal probability at a node is updated as w = (w N + delta) / (N + 1) after N instances (eqs. 3 and 4).", "page": 9},
+    {"name": "Winner-take-all search with vigilance and deactivation", "what_it_does": "The winner over the active set is tested against vigilance rho. A pass updates the winner; a failure deactivates it and the search continues. If none passes, a new prototype is created as a structural clone of the input tree with terminal leaves removed (Algorithm 1).", "page": 9},
+    {"name": "Dual-vigilance cascade (DV-START)", "what_it_does": "A match above the upper bound updates the winner. A match between the bounds opens a new category in the same cluster. A match below the lower bound deactivates the category. With no candidate left, a new cluster opens (Algorithm 2, cascade in text).", "page": 10},
+    {"name": "Distributed dual-vigilance global module (DDV-START)", "what_it_does": "A global F2 layer whose nodes are START modules. Global match and activation are formed from local node values by one of five hierarchical agglomerative clustering linkages (single, complete, median, average, weighted average with p_j = n_j^i / n_i^g).", "page": 12},
+    {"name": "Supervised label map", "what_it_does": "Follows Simplified FuzzyARTMAP. An unseen label starts a new category. Otherwise the winner is updated only if it predicts the label, and a mismatch starts a new category (Algorithm 3).", "page": 13}
+  ],
+  "equations": {"numbered_count": 4, "state_variables": ["x", "w_j", "T_j", "M_j", "N", "delta_Tx"], "has_appendix_of_equations": false},
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["rho_lb (lower vigilance bound value)", "rho_ub (upper vigilance bound value)", "initial value of the instance count N", "number of Monte Carlo shuffles in the vigilance sweep", "per-variant hyperparameters (Supplementary Table S1)", "SHAP model hyperparameters", "the bodies of f_T, f_M, f_N, f_L and f_V"],
+    "table_page": 5
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "Vigilance sweep on CMT", "figure": "Figure 3, page 18", "shows": "Number of clusters, largest cluster size and singletons as rho runs over 0.0 to 1.0 with shuffled presentation order and 1-sigma bands; the figure axis runs 0.4 to 1.0", "inputs_printed": null},
+    {"name": "Cluster configuration at rho = 0.6", "figure": "Figure 4 and Table 7, pages 19 and 20", "shows": "Nine clusters, largest 53 members (cluster 4); clusters 6 and 9 are singletons; one pass with original START on the CMT data", "inputs_printed": false},
+    {"name": "Feature composition per cluster", "figure": "Figures 5 to 11, pages 20 to 23", "shows": "Per-cluster means of molecular function, process, location, motifs, weight and length, phenotype scores and inheritance", "inputs_printed": null},
+    {"name": "SHAP attribution", "figure": "Figure 12, page 24", "shows": "Feature contributions to the partition from a HistGradientBoostingClassifier fitted to the flattened features and cluster labels", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Cluster differences in inheritance and phenotype are biologically plausible and consistent with clinical practice", "source_cited": null},
+    {"finding": "SHAP-identified features that shaped the partition are rated highly plausible by a domain expert", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["Algorithm has no neurons, cell populations, kernels or differential equations, so it is not a model of cortical circuitry"],
+    "what_a_port_needs_from_elsewhere": ["Bodies of f_T, f_M, f_N, f_L and f_V (roles given, expressions not written)", "Values of rho_lb and rho_ub", "Per-variant hyperparameters in Supplementary Table S1", "Number of Monte Carlo shuffles", "The full CMT grammar (only part is printed in Listing 1)"]
+  },
+  "builds_on": [
+    {"work": "Meuth (2007), thesis, cited as Gram-ART", "relation": "extends"},
+    {"work": "Brito da Silva, Elnabarawy and Wunsch (2019), dual-vigilance FuzzyART", "relation": "uses"},
+    {"work": "Brito da Silva, Elnabarawy and Wunsch (2020), distributed dual-vigilance FuzzyART", "relation": "uses"},
+    {"work": "Kasuba (1993), Simplified FuzzyARTMAP", "relation": "uses"},
+    {"work": "Brito da Silva, Elnabarawy and Wunsch (2019), Table 1 notation", "relation": "uses"},
+    {"work": "Lundberg et al. (2020), SHAP", "relation": "uses"},
+    {"work": "Hester and Shinan (2021), Lerche.jl", "relation": "uses"},
+    {"work": "Petrenko and Wunsch (2022), AdaptiveResonance.jl", "relation": "uses"},
+    {"work": "Gowda and Diday (1992)", "relation": "compares"},
+    {"work": "Gowda and Diday (1991)", "relation": "compares"},
+    {"work": "Tan (1997), Cascade ARTMAP", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Brito da Silva, Elnabarawy and Wunsch (2019), for the FuzzyART match forms the text describes in prose beside the ART1 forms of eqs. 1 and 2; the paper does not point to any work for parameter values"],
+  "key_claims": [
+    {"claim": "START clusters multi-valued categorical data without an encoding step such as one-hot or ordinal encoding", "page": 2},
+    {"claim": "Missing fields are handled by leaving non-terminal positions unused, which lowers the match of samples that lack features", "page": 24},
+    {"claim": "Nested attributes of arbitrary depth can be handled when categories are non-terminals with production rules; the paper itself analyzes only depth 2", "page": 24},
+    {"claim": "The CMT clusters differ in inheritance and phenotype in biologically plausible ways consistent with clinical practice", "page": 25},
+    {"claim": "The SHAP plots give biologically plausible explanations of how START relied on features to form the clusters", "page": 25}
+  ],
+  "limits_stated": [
+    "The CMT partition has no ground-truth cluster labels, so accuracy cannot be measured (Section 6.3, page 25)",
+    "All available features are used as inputs",
+    "Generalization to other disease datasets is limited by data format and ontology granularity (the single pain category, page 25)",
+    "Datasets with no shared symbols are treated as having no shared features; the model then reduces to two separate START models",
+    "The protein-to-phenotype link is not established: the observations do not offer a precise path from protein function to the neurological phenotype (page 25)",
+    "Only the original START variant was run on CMT; DV-START and DDV-START were not (Section 4.3, page 16)",
+    "Benchmark results for the real-valued and categorical sets are in the Supplementary Materials and are not reported in the text"
+  ],
+  "open_points": [
+    "Values of rho_lb and rho_ub, the Monte Carlo shuffle count and the per-variant hyperparameters are not printed on any page viewed",
+    "Exact expressions of f_T, f_M, f_N, f_L and f_V are not written; the activation over descendant nodes is inferred from prose (page 8)",
+    "Cluster membership is readable only approximately from Figure 4; no membership list is printed",
+    "Table 7 text layer prints cluster 5 as L0 and has empty rows; the printed page 20 table has nine complete rows",
+    "The DV cascade row in the equation table (page 11) says M_J below rho_lb opens a new cluster; Algorithm 2 (page 10) deactivates and continues, and opens a cluster only when no candidate remains. The note does not settle which governs",
+    "Whether the Gram-ART reference [24] gives the original Gram-ART definition: the reference list (pages 28 to 30) was not viewed",
+    "Supplementary benchmark runs were not viewed"
+  ],
+  "lamina": {
+    "match": "ART match rule (eq. 2, normalized by unparsed length), vigilance test and deactivation logic (Algorithms 1 and 2) are the only elements that bear on lamina's ART search and reset",
+    "learning": "Single-pass, one-sample update with new category instantiation (Algorithm 1). Eq. 3 is a count-based PMF update, not an instar or outstar law",
+    "none": "kernel, pathway, layer, cartword, listparse, kg14, laminart, lightness and fillingin: the paper has no shunting, habituative gate, masking field, filling-in, bipole or cell layers"
+  },
+  "note_quality": {
+    "verification_verdict": "partial: the note records a Codex reconciliation as partial; pages 8 to 13, 18 and 20 were checked on the page image, pages 5 to 7, 14 to 17, 19, 24 and 27 were not, and steps 3 to 5 are not complete. Audits A and B and the equation reconciliation are recorded as done",
+    "sections_flagged_uncertain": ["Uncertain", "Codex reconciliation (partial)", "Index quality", "Parameters (values not printed on any page viewed)"]
+  },
+  "verdict_note": "The paper prints its own START equations (1) to (4) and Algorithms 1 to 3 (pp. 8 to 13), but the bodies of f_T, f_M, f_N, f_L and f_V are not written (p. 9), and rho_lb, rho_ub and the per-variant hyperparameters of Supplementary Table S1 are not printed (p. 5, p. 27), so a port needs values from outside the paper."
+}

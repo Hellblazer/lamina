@@ -1,0 +1,142 @@
+{
+  "tumbler": "1.12.278",
+  "title": "Adaptive pattern classification and universal recoding: I. Parallel development and coding of neural feature detectors",
+  "authors": ["S. Grossberg"],
+  "year": 1976,
+  "venue": "Biological Cybernetics 23, 121-134 (1976)",
+  "kind": "model",
+  "family": ["art-unsupervised", "learning-laws", "shunting-network-theory"],
+  "tags": [
+    "shunting-normalization",
+    "classifying-vectors",
+    "ltm-gated-signal",
+    "choice-rule",
+    "partial-contrast",
+    "quenching-threshold",
+    "satiation",
+    "arousal-search",
+    "recoding",
+    "convex-hull-class-coding",
+    "additive-threshold-interneuron",
+    "critical-period"
+  ],
+  "summary": "Part I of a two-part analysis of how cortical feature detectors are tuned by experience and how the tuned detectors then classify patterns. V1 normalizes the input by shunting on-center off-surround interaction. V2 stores either a choice or a partial contrast of the signals in short term memory, and long term memory weights learn only while V2 holds a population active, relaxing toward the normalized input. Theorem 1 shows that one repeatedly practiced pattern turns its classifying vector toward that pattern. Theorem 2 shows that sparse classes are coded stably, each classifying vector approaching the convex hull of its class. Stable coding of dense pattern sets and universal recoding are not established here and are deferred to Part II. Satiation and arousal are offered as partial stabilizers only.",
+  "named_models": [
+    "minimal model of developmental tuning using STM and LTM mechanisms",
+    "additive threshold alternative (Section 4)"
+  ],
+  "mechanisms": [
+    {"name": "shunting V1 normalization", "what_it_does": "Shunting on-center off-surround network keeps total V1 activity at or below B.", "page": 2},
+    {"name": "recurrent V2 contrast enhancement and STM storage", "what_it_does": "Recurrent shunting on-center off-surround network in V2 with feedback signal f and total excitatory input.", "page": 3},
+    {"name": "gated signal", "what_it_does": "Each V2 population receives the inner product of the normalized pattern with its classifying vector, S_j = Theta . z^(j).", "page": 4},
+    {"name": "LTM learning gated by V2 STM", "what_it_does": "Classifying weights relax toward the normalized pattern, scaled by the V2 STM state x_2j; no learning while V2 is inactive.", "page": 5},
+    {"name": "choice rule", "what_it_does": "The population with the largest signal above the quenching threshold stores activity 1; others 0; ties share activity equally.", "page": 5},
+    {"name": "partial contrast rule", "what_it_does": "Signals above the quenching threshold are contrast-enhanced by f and normalized to sum to 1.", "page": 5},
+    {"name": "additive threshold interneurons", "what_it_does": "Feedforward subtractive interneurons with per-pathway signal thresholds, followed by a self-limiting rule for large signals.", "page": 7},
+    {"name": "arousal scaling", "what_it_does": "Arousal multiplies the signals or lowers the quenching threshold.", "page": 8},
+    {"name": "satiation", "what_it_does": "Each population's signal is scaled by a satiation state G_j that decays with the time its population has been active; a partial stabilizer only.", "page": 12},
+    {"name": "search by arousal", "what_it_does": "When a pattern stores nothing, arousal is raised until some V2 population is active.", "page": 9}
+  ],
+  "equations": {
+    "numbered_count": 24,
+    "state_variables": ["x_1i", "x_2j", "z_ij", "G_j"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": ["A", "B", "eps", "D", "Gamma", "Gamma_ij", "D_ij", "alpha", "beta"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "Critical-period plasticity in kitten visual cortex: altered visual experience changes the patterns to which feature detectors are tuned. The abstract says the mechanisms capture some experimental properties of this plasticity; the paper gives no data set.",
+      "source_cited": "Barlow and Pettigrew 1971; Blakemore and Cooper 1970; Blakemore and Mitchell 1973; Hirsch and Spinelli 1970, 1971; Wiesel and Hubel 1963, 1965; Hubel and Wiesel 1970"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No numerical values for A, B, eps, Gamma, Gamma_ij, alpha or beta on any page; the only numerical values are the examples C_ij = 1 and the endpoints g(0) = 0, g(1) = 1, K(0) = 1, K(inf) = 0, and the examples f(w) = w^2 and K(w) = e^-w.",
+      "No printed forms for the arousal functions phi and phi*, for g, or for f and K beyond their examples.",
+      "The V2 kernels C_kj and E_kj have no numerical form beyond the general ordering condition.",
+      "No integration scheme, step size or protocol is printed; the analysis is analytic."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numeric constants and function forms chosen by the porter, since the paper prints none.",
+      "The instantaneous normalization and STM-storage assumptions of Section 2 (page 4), which the paper states as assumptions.",
+      "The general stable code and universal recoding, which the text defers to Part II."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1967", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1970a", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1971", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1974", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1970b", "relation": "compares"},
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Grossberg and Levine 1975", "relation": "uses"},
+    {"work": "Ellias and Grossberg 1975", "relation": "cites-for-equations"},
+    {"work": "Levine and Grossberg 1976", "relation": "uses"},
+    {"work": "Grossberg 1972", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1975", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1976 (Biol. Cybernetics 21, 145-159)", "relation": "uses"},
+    {"work": "Von der Malsburg 1973", "relation": "compares"},
+    {"work": "Perez, Glass and Shlaer 1974", "relation": "compares"},
+    {"work": "Gierer and Meinhardt 1972", "relation": "compares"},
+    {"work": "Meinhardt and Gierer 1974", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1967, 1970a, 1971, 1974 (LTM rule and gated signals)",
+    "Grossberg 1973 (recurrent shunting networks and the sigmoid choice)",
+    "Grossberg and Levine 1975 (STM analysis)",
+    "Levine and Grossberg 1976 (recurrent off-surround kernels)",
+    "Grossberg 1976, Biol. Cybernetics 21 (the model itself is introduced there)"
+  ],
+  "key_claims": [
+    {"claim": "Shunting normalization with STM and LTM mechanisms produces feature detectors that respond to average features of a prescribed convex set of patterns, including averages that were never presented.", "page": 1},
+    {"claim": "Repeated practice of one pattern turns its classifying vector toward that pattern and sets the vector's length to the pattern's length.", "page": 9},
+    {"claim": "Sparse classes of patterns, partitioned by the separation condition, are each coded stably, and each classifying vector approaches the convex hull of its class.", "page": 11},
+    {"claim": "The same functional principles recur in retina, cortex and cerebellum.", "page": null},
+    {"claim": "A choice held in STM sharpens the tuning of classifying vectors more than partial contrast does.", "page": 9},
+    {"claim": "Satiation damps fluctuations within a fixed interval but does not prevent recoding.", "page": 12}
+  ],
+  "limits_stated": [
+    "A stable code is not guaranteed when there are many patterns relative to the number of populations; a repetitive statistical trend can recode coded populations.",
+    "Once V2 is built, its number of populations cannot be raised at will.",
+    "A biochemically timed critical period can obliterate the code learned throughout the period if its last phase exhibits an unlikely statistical trend.",
+    "Universal recoding is not achieved in this part and is deferred to Part II.",
+    "Satiation alone does not meet requirement (B) that a learned population not code very different patterns; the space-time problem raised by requirements (A) and (B) is deferred to Part II."
+  ],
+  "open_points": [
+    "Equation (20) is printed with H(P*_j(t)); the note records that under a literal reading of the definition of P*_j(t) on page 10 the distance is identically zero, and the page does not say whether that is intended.",
+    "The forms of phi, phi* and g are not printed; D_ij has no value.",
+    "I_2j in eq (3) is read as the total signal S_j from the page 4 text; this identification is inferred, not printed as an equation.",
+    "The companion model of Grossberg (1976) is described only by reference, so its relation to the present analysis is known only as the text states it.",
+    "The tie rule for equal maximal signals is tacitly assumed throughout (page 5).",
+    "The text lists the C_ij and D_ij terms under eq (6), but they appear in an unlabelled LTM display on page 4; the note leaves this as printed."
+  ],
+  "lamina": [
+    "kernel: eqs 1 to 4 are shunting on-center off-surround forms, with bound B and decay A, and the V2 recurrent form with feedback f and off-surround E; the paper prints no values for A, B or D.",
+    "pathway: gated signal S_j = Theta . z (eq 5), threshold signals with Gamma_ij and the self-limiting rule (eqs 11, 12), and satiation (eqs 23, 24) bear on the terms and gates.",
+    "layer: none directly; V1 and V2 are two regions of the analysis, not layers 6, 4 or 2/3.",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: the choice rule (eq 7), partial contrast (eq 8), the quenching threshold eps and search by arousal (Section 7) are a largest-signal choice with a threshold and a search; the paper has no reset rule as such.",
+    "learning: LTM rule z' = -z + Theta gated by the V2 STM state (eq 6 and the unlabelled display on page 4) is a time-averaged instar law, with the x_2j factor printed."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict. Codex reconciliation (second pass) found 2 note-wrong rows and 0 codex-wrong; all corrections are applied in the note. Audit A and Audit B changes are recorded in the note.",
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The paper prints its own model's equations (eqs 1 to 24, pp. 2 to 12) but gives no numerical value for A, B, eps, Gamma, Gamma_ij, alpha or beta on any page and reports no numerical simulation (Figs 7 to 9 are planar schematics, p. 10 to 12), so no reported simulation has every constant and procedure printed (Parameters section, pp. 2 to 12)."
+}

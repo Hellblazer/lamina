@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.501",
+  "headline": "Target swap: the model's selectivity for boat P and bowl N at the swap position reverses across about 600 swaps (Figure 1B, left).",
+  "headline_page": "PDF p. 3 (Figure 1B; the 600 is printed in the caption)",
+  "one_line": "pARTSCAN is a view- and position-invariant IT learning model; its target-swap run reverses object selectivity at the swap position near 600 swaps.",
+  "equations_complete": true,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 1,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "N^v, the normalizing constant of the Gaussian kernels G^v in eq 6; the stated condition N^v sum G = 1 fixes it only in terms of itself, so no value is printed",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 8, eq 6 and the sentence after it; no value and no pointer to another work"
+    },
+    {
+      "item": "Retinal grid size and Gaussian kernel extent over which the sums over all p, q in eqs 4 and 5 run",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "grid and kernel extent are not printed on any of the 12 pages"
+    },
+    {
+      "item": "Pixel scale that places the swap and non-swap objects 3 degrees above and below fixation on the retinal grid",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 2 gives the eccentricity in degrees; p. 6 places the swap position above fixation and the non-swap position below; no pixel mapping is printed"
+    },
+    {
+      "item": "Retinal input images of boat (P) and bowl (N) at the fovea and at the two extra-foveal positions",
+      "class": "input",
+      "page": 6,
+      "status": "named_source_not_held",
+      "source": "Li and DiCarlo (2008), the target-swap experiment the paper models; not in the collection (no entry in titles.tsv or aliases.tsv)",
+      "where": "p. 6 names P and N as boat and bowl and shows schematic views in Figure 5; no pixel images are printed"
+    },
+    {
+      "item": "Split and order of the 10,000 normal exposures across the swap, non-swap and fovea positions and across P and N",
+      "class": "input",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 6 gives the total and the three positions only"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+ "tumbler": "1.12.519",
+ "title": "Recurrent Convolutional Neural Networks: A Better Model of Biological Object Recognition",
+ "authors": [
+  "Spoerer CJ",
+  "McClure P",
+  "Kriegeskorte N"
+ ],
+ "year": 2017,
+ "venue": "Frontiers in Psychology 8:1551",
+ "kind": "model",
+ "family": [
+  "deep-learning-or-transformer",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "rcnn",
+  "recurrent-convolution",
+  "occlusion",
+  "digit-debris",
+  "digit-clutter",
+  "lateral-connections",
+  "top-down-connections",
+  "local-response-normalization",
+  "backprop-through-time",
+  "robustness"
+ ],
+ "summary": "Spoerer, McClure and Kriegeskorte test whether recurrent convolutional networks recognise objects better than feedforward convolutional networks. They build four variants of a two-hidden-layer convolutional network (B, BT, BL, BLT), with the recurrent variants unrolled for four time steps under shared weights, and compare them with two roughly parameter-matched feedforward controls (B-F, B-K). The stimuli are digit debris (occluded digits), digit clutter (overlapping digits) and MNIST with additive Gaussian noise. The recurrent models have lower classification error on debris and noise, and the advantage on clutter holds in absolute error. The B-K control is strongest on some multi-digit tasks. The paper makes no comparison with neural or behavioural data, and its networks are trained by backpropagation rather than as shunting ODEs.",
+ "named_models": [
+  "RCNN",
+  "B",
+  "BT",
+  "BL",
+  "BLT",
+  "B-F",
+  "B-K"
+ ],
+ "mechanisms": [
+  {
+   "name": "bottom-up, lateral and top-down connections",
+   "what_it_does": "Standard stride-1 learned convolutions. Lateral input comes from the same layer at the previous time step. Top-down input from layer 2 reaches only layer 1, through a transposed convolution with output stride 2. Recurrent inputs are zero at tau = 0.",
+   "page": 6
+  },
+  {
+   "name": "recurrence unrolled with shared weights",
+   "what_it_does": "The recurrent graph is unrolled over four time steps with the static input replicated at each step. Error is backpropagated through time.",
+   "page": 4
+  },
+  {
+   "name": "local response normalization",
+   "what_it_does": "Divisive normalization across n = 5 neighbouring features (Eq. 7). The paper describes it as competition across features and describes no separate inhibitory or shunting connection.",
+   "page": 6
+  },
+  {
+   "name": "max pooling",
+   "what_it_does": "2 x 2 max pooling with stride 2 between hidden layers on the feedforward path.",
+   "page": 4
+  },
+  {
+   "name": "global max pooling readout with sigmoid outputs",
+   "what_it_does": "Each feature map is globally max-pooled, then a fully connected layer with 10 sigmoid outputs gives per-class presence probabilities (Eq. 9).",
+   "page": 7
+  }
+ ],
+ "equations": {
+  "numbered_count": 15,
+  "state_variables": [
+   "h (layer output for layer m, time tau, position i, j), Eq. 8",
+   "y-hat (sigmoid readout outputs), Eq. 9",
+   "w (all trainable parameters), Eq. 12",
+   "v (momentum velocity), Eq. 13"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 15,
+  "not_printed": [
+   "weight initialization scheme",
+   "bias initialization",
+   "padding for convolutions",
+   "features per hidden layer beyond the single Table 1 column",
+   "whether pooling applies to top-down paths",
+   "early stopping rule",
+   "value of T in Eq. 11",
+   "random seed handling"
+  ],
+  "table_page": 6
+ },
+ "integration": {
+  "method": "discrete unrolling of the recurrent graph with backpropagation through time and momentum stochastic gradient descent; no continuous-time integration scheme",
+  "step": "one discrete time step per unrolled iteration; four steps for the recurrent models",
+  "stated_on_page": 4
+ },
+ "simulations": [
+  {
+   "name": "digit debris, single digit",
+   "figure": "Figures 1, 2, 5; Table 2",
+   "shows": "Classification error at light (10), moderate (30) and heavy (50) debris fragments. At light and moderate levels BL and BLT do not differ significantly in one of the two tests reported; under heavy debris all pairs differ. B-K is the best feedforward model at light and moderate levels.",
+   "inputs_printed": true
+  },
+  {
+   "name": "generalization of debris-trained networks to unoccluded digits",
+   "figure": "Figure 6; Table 3",
+   "shows": "Networks trained on heavy debris are tested with no debris. B-K has the lowest error (0.34 percent), followed by BLT (0.55) and BL (2.11). All pairwise differences are significant.",
+   "inputs_printed": true
+  },
+  {
+   "name": "digit clutter, three to five overlapping digits",
+   "figure": "Figure 7; Table 4",
+   "shows": "Error rises with digit count for all models. With three digits BT and B-K do not differ significantly. With four and five digits all pairs differ, and B-K outperforms BT.",
+   "inputs_printed": true
+  },
+  {
+   "name": "MNIST with additive Gaussian noise",
+   "figure": "Figure 8; Table 5",
+   "shows": "Error with no noise and at SNR 1 and SNR 0.5. At SNR 0.5 BL is significantly worse than BT and BLT. The authors suggest top-down connections may matter more than lateral ones under high noise.",
+   "inputs_printed": true
+  },
+  {
+   "name": "robustness of error to difficulty level",
+   "figure": "Figure 9; Section 2.3.2",
+   "shows": "Pairwise arrows show the more robust model for debris, clutter and noise. The slope values are not printed. Recurrent models are more robust than feedforward models for debris and noise, and clutter shows no such relation; only BT is significantly less robust to increasing clutter.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "the model is trained by backpropagation as a discrete unrolled network, not as a shunting ODE, so it does not fit the kit's term-by-term discipline",
+   "weight and bias initialization, padding and the per-layer feature counts are not printed",
+   "the top-down upsampling and cropping details are not printed",
+   "the lateral and top-down terms are standard learned convolutions, with no sign or shunting form"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a weight initialization scheme and padding rule from the authors' code or a cited source",
+   "the feature count for each hidden layer",
+   "the value of T in Eq. 11",
+   "the stimulus generator code, whose address is printed in the Introduction"
+  ]
+ },
+ "verdict_note": "Equations 1 to 15 and the training values are printed, but weight initialization and convolution padding are not printed on any page viewed (PDF pp. 3 to 12), and every reported simulation needs both to train, so the verdict is partly, not yes.",
+ "builds_on": [
+  {
+   "work": "Liang and Hu (2015)",
+   "relation": "extends"
+  },
+  {
+   "work": "Liao and Poggio (2016)",
+   "relation": "extends"
+  },
+  {
+   "work": "O'Reilly et al. (2013)",
+   "relation": "extends"
+  },
+  {
+   "work": "Krizhevsky, Sutskever and Hinton (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Zeiler et al. (2010)",
+   "relation": "uses"
+  },
+  {
+   "work": "LeCun et al. (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wyatte, Curran and O'Reilly (2012)",
+   "relation": "compares"
+  },
+  {
+   "work": "Johnson and Olshausen (2005)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Krizhevsky, Sutskever and Hinton (2012), cited for the local response normalization method; no source is given for its constants"
+ ],
+ "key_claims": [
+  {
+   "claim": "Recurrent convolutional networks have lower error than feedforward models under digit debris and digit clutter, and under additive Gaussian noise on MNIST.",
+   "page": 1
+  },
+  {
+   "claim": "Recurrence gives a particularly strong benefit for occlusion generated by a non-target and for Gaussian noise.",
+   "page": 10
+  },
+  {
+   "claim": "Lateral connections help most with debris, and top-down connections help most with noise.",
+   "page": 10
+  },
+  {
+   "claim": "Recurrent models are more robust than feedforward models for debris and noise. Clutter shows no such relation, and only BT is significantly less robust to increasing clutter.",
+   "page": 10
+  },
+  {
+   "claim": "The recurrent advantage in absolute error on clutter is kept, but the robustness difference disappears.",
+   "page": 10
+  }
+ ],
+ "limits_stated": [
+  "the models were trained on small digit images and are not yet tested on natural images",
+  "the work does not show which model best describes human object recognition, and no comparison with neural or behavioural data is made",
+  "the functions of the recurrent connections are not established; completion of occluded input and suppression of occluders are offered as two candidate accounts",
+  "parameter matching is imperfect: B-F changes the number of units and B-K changes the receptive field",
+  "BLT could be argued to win on its larger number of learnable parameters; the authors answer that B-F has the largest parameter count and performs poorly"
+ ],
+ "open_points": [
+  "the value of T in Eq. 11 is not stated; the text's four time steps imply T = 3, which the text does not say",
+  "the number of features in each hidden layer is settled only by the single Table 1 column",
+  "the text says BLT is best across all tasks, but Table 2 (light debris, BL 0.77 against BLT 0.80) and Table 5 (SNR 1 and SNR 0.5, BT ahead of BLT) contradict this",
+  "top-down input is given only to layer 1, and the paper offers one reason for that choice",
+  "the robustness slopes are not printed on any page; Figure 9 gives arrows only",
+  "the MNIST total is stated as 60,000 images but the split sums to 65,000",
+  "the upper summation bound in Eq. 7 is printed as min(n - 1, k + n/2), which does not depend on the feature count; the note flags it as a guess"
+ ],
+ "lamina": [
+  "kernel: Eq. 7 local response normalization is a divisive normalization across neighbouring features. The note does not identify it as shunting, and the paper describes no separate inhibitory or shunting connection.",
+  "pathway: the lateral and top-down connections are learned standard convolutions with no habituative gate, rate gate or masking term.",
+  "layer: two recurrent convolutional hidden layers with max pooling and a readout; no mapping to layers 6, 4 or 2/3.",
+  "learning: momentum SGD with L2 regularization and backpropagation through time (Eqs. 12 to 14), with no instar or outstar law.",
+  "none for cartword, listparse, kg14, laminart, lightness, fillingin and match: the paper names no Grossberg-school mechanism, and masking appears only as an experimental manipulation in cited work."
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records a second blind transcription of the equations and values with zero rows differing, and two Codex cross-check passes with zero rows disagreeing; the note errors they found were corrected. All pages 1 to 12 were viewed as images, and pages 13 and 14 (bibliography) were not.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters (value of T in Eq. 11, features per layer, MNIST total)",
+   "Claims (BLT best across all tasks)",
+   "Equations (Eq. 7 upper bound)"
+  ]
+ }
+}

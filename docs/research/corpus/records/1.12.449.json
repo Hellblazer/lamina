@@ -1,0 +1,209 @@
+{
+ "tumbler": "1.12.449",
+ "verdict_note": "The paper is an electrophysiology report that prints no model equations on any page (checked pp. 1 to 5, note Equations section), so it is experimental-data and not-a-model.",
+ "title": "Visual cortical mechanisms detecting focal orientation discontinuities",
+ "authors": [
+  "Sillito, A. M.",
+  "Grieve, K. L.",
+  "Jones, H. E.",
+  "Cudeiro, J.",
+  "Davis, J."
+ ],
+ "year": 1995,
+ "venue": "Nature 378, pp. 492-495 (30 November 1995)",
+ "kind": "experimental-data",
+ "family": [
+  "boundary-surface-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "surround-suppression",
+  "patch-suppression",
+  "disinhibition",
+  "cross-orientation-facilitation",
+  "end-stopping",
+  "bipartite-grating",
+  "cross-correlogram-synchrony",
+  "focal-orientation-discontinuity",
+  "emergent-configuration-response",
+  "primate-v1",
+  "cat-v1"
+ ],
+ "summary": "Sillito et al. record single-cell and cross-correlogram data from cat and macaque V1, using a central grating patch and a surrounding annulus. Iso-orientation surround suppression is present at all orientations. At an orientation discontinuity the suppression is lost and responses rise, and some cells respond only to a cross-oriented centre and surround together. Pairs of cells with cross-oriented fields show synchronised firing under the bipartite stimulus, and the peaks are lost when the relative orientation shifts. The authors suggest a network of cross-oriented cells that signals focal orientation discontinuities. They say the inhibitory and excitatory mechanisms overlap, which makes the interpretation complex. No model is built and no equations are printed.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "iso-orientation surround suppression",
+   "what_it_does": "The outer grating at the cell's orientation suppresses the response to the central patch at all orientations of the patch, not only the optimal one.",
+   "page": "PDF p. 2 (Fig. 1c, d); PDF p. 4"
+  },
+  {
+   "name": "patch suppression",
+   "what_it_does": "A grating patch in the classical receptive field gives a response that falls as the patch is expanded over the surround; 33 of 36 monkey cells showed it, mean 68%.",
+   "page": "PDF p. 1 (Fig. 1a)"
+  },
+  {
+   "name": "disinhibition",
+   "what_it_does": "The outer stimulus releases the cell from an input driven by the inner stimulus. The authors name it as one route but say their data suggest the facilitatory reading instead.",
+   "page": "PDF p. 2"
+  },
+  {
+   "name": "active cross-orientation facilitation",
+   "what_it_does": "A cross-oriented surround raises the response to the central patch above its optimal-orientation level. It needs both components present, and neither alone drives the cell.",
+   "page": "PDF p. 1; PDF p. 2; PDF p. 4 (cross-orientation counts 17/28 primate, 8/13 cat)"
+  },
+  {
+   "name": "emergent configuration response",
+   "what_it_does": "Cells respond strongly to a cross-oriented bipartite configuration where neither component produces a response alone.",
+   "page": "PDF p. 3 (Fig. 3a-f)"
+  },
+  {
+   "name": "cross-correlogram synchrony as functional connectivity",
+   "what_it_does": "Cell pairs with cross-oriented fields show central peaks above the 99.5% limit under the bipartite stimulus; the authors read these as functional connectivity. The peaks are lost when the relative orientation shifts.",
+   "page": "PDF p. 4 (Fig. 4)"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "connection strengths and signs between cross-oriented cells",
+   "kernels of the surround and facilitatory routes",
+   "response magnitudes in tabulated form (figure rectangles only)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "patch and annulus diameter sweep, primate simple cell",
+   "figure": "Fig. 1a",
+   "shows": "Response of a patch-suppressed cell falls with grating diameter; the response is shown as rectangle area.",
+   "inputs_printed": true
+  },
+  {
+   "name": "PSTH of centre, surround and combined stimulus",
+   "figure": "Fig. 1b",
+   "shows": "A 2 degree patch and a 2 degree annulus are each excitatory alone but ineffective together at the optimal orientation.",
+   "inputs_printed": true
+  },
+  {
+   "name": "inner by outer orientation map",
+   "figure": "Fig. 1c, d",
+   "shows": "Response depends on relative orientation of centre and surround; the same-orientation diagonal is silent.",
+   "inputs_printed": true
+  },
+  {
+   "name": "cross-orientation potentiation, patch-suppressed simple cell",
+   "figure": "Fig. 2a, b",
+   "shows": "With the outer at 30 to 90 degrees from optimal, the bipartite response exceeds the inner alone at 1 degree; the outer alone gives no response. The maximum falls from roughly 100 to under 30 impulses per second going from 1 to 3 degrees.",
+   "inputs_printed": true
+  },
+  {
+   "name": "emergent response, simple and special complex cells",
+   "figure": "Fig. 3a-f",
+   "shows": "Centre and surround together give a strong response where each alone gives none.",
+   "inputs_printed": true
+  },
+  {
+   "name": "cell-pair cross-correlograms",
+   "figure": "Fig. 4a-f",
+   "shows": "Central peaks above the 99.5% limit for cross-oriented pairs under the bipartite stimulus; peaks lost when the relative orientation changes.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Patch suppression in primate V1, with response falling as grating diameter grows (33 of 36 cells, mean 68%)",
+   "source_cited": "Born and Tootell (1991), cited as previously reported for the monkey result; earlier surround work in refs 1 to 7"
+  },
+  {
+   "finding": "Cross-orientation facilitation in cells that show alignment inhibition (primate 17/28, cat 8/13)",
+   "source_cited": null
+  },
+  {
+   "finding": "Emergent excitatory responses to cross-oriented bipartite configurations",
+   "source_cited": null
+  },
+  {
+   "finding": "Synchronised firing in 14 cross-oriented or near cross-oriented cell pairs, lost when relative orientation is shifted",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "no model equations are printed on any page",
+   "no circuit wiring, connection signs or kernels are given",
+   "response magnitudes exist only as figure rectangles and plots, not tabulated"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a circuit specification for the surround and facilitatory routes, from a model paper",
+   "tabulated response magnitudes, read from the figures",
+   "a formal account of the disinhibition versus facilitation question"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Sillito, Cudeiro and Murphy (1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ts'o, Gilbert and Wiesel (1986)",
+   "relation": "compares"
+  },
+  {
+   "work": "Born and Tootell (1991)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Iso-orientation surround suppression acts at all orientations of the patch, and at an orientation discontinuity the suppression is lost and responses are enhanced.",
+   "page": "PDF p. 4"
+  },
+  {
+   "claim": "Cross-oriented centre and surround combinations give strong responses where neither component alone is effective.",
+   "page": "PDF p. 4; Fig. 3"
+  },
+  {
+   "claim": "V1 cells with cross-oriented fields are functionally connected under bipartite stimulation, as suggested by synchrony in cross-correlograms.",
+   "page": "PDF p. 4; Fig. 4"
+  },
+  {
+   "claim": "V1 cells respond to the configuration of a stimulus rather than its parts, and may signal focal orientation discontinuities such as junctions and corners.",
+   "page": "PDF p. 1; PDF p. 4"
+  }
+ ],
+ "limits_stated": [
+  "The interpretation is complex because the inhibitory and excitatory mechanisms overlap (PDF p. 1).",
+  "The network account is hedged: the observations suggest a neural organisation that may represent a mechanism for detecting a local orientation discontinuity (PDF p. 4)."
+ ],
+ "open_points": [
+  "Disinhibition versus cross-orientation facilitation: the data suggest facilitation, but the two routes are not separated in the text (PDF p. 2).",
+  "The repeat count for Fig. 4 is not printed on any page.",
+  "Rectangle values in Fig. 1a and 1c, Fig. 2 magnitudes and Fig. 4 correlograms are read from figures only and are not tabulated.",
+  "The numerical method and step size are not printed; the paper has no model."
+ ],
+ "lamina": [
+  {
+   "area": "pathway",
+   "how": "The suppressive iso-orientation term and the facilitatory cross-orientation term are described only in words, with signs but no kernel or strength. The paper gives a qualitative constraint for any signed or gated pathway that requires both components."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ }
+}

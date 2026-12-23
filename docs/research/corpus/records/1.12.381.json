@@ -1,0 +1,349 @@
+{
+ "tumbler": "1.12.381",
+ "title": "A neural model of normal and abnormal learning and memory consolidation: adaptively timed conditioning, hippocampus, amnesia, neurotrophins, and consciousness",
+ "authors": [
+  "Franklin, D. J.",
+  "Grossberg, S."
+ ],
+ "year": 2017,
+ "venue": "Cognitive, Affective, & Behavioral Neuroscience 17:24-76 (DOI 10.3758/s13415-016-0463-y), from the page layer of PDF 1",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "learning-laws",
+  "reinforcement-cogem",
+  "shunting-network-theory",
+  "timing"
+ ],
+ "tags": [
+  "nstart",
+  "spectral-timing",
+  "adaptive-timing",
+  "trace-conditioning",
+  "delay-conditioning",
+  "bdnf",
+  "hippocampus",
+  "amygdala",
+  "orbitofrontal",
+  "consolidation",
+  "amnesia",
+  "now-print-signal"
+ ],
+ "summary": "Franklin and Grossberg present nSTART, a rate-based model of adaptively timed eyeblink conditioning that joins ART, CogEM and START into one macrocircuit. A spectrally timed hippocampal population bridges the CS-US gap in trace conditioning, and time-averaged BDNF holds hippocampal and orbitofrontal activity so that cortico-cortical weights consolidate. The authors report that the model reproduces qualitatively the Smith (1968) trace data across intervals and US levels, that delay conditioning does not need an intact hippocampus, and that lesion effects depend on when the lesion is made, including orbitofrontal lesions that impair retention after trace training. A single parameter set is used for all simulations except the lesion and US-level changes.",
+ "named_models": [
+  "nSTART",
+  "START",
+  "ART",
+  "CogEM"
+ ],
+ "mechanisms": [
+  {
+   "name": "shunting on-center off-surround",
+   "what_it_does": "Recurrent shunting competition within sensory cortex S_i (Eq. 2) and orbitofrontal cortex O_i (Eq. 7).",
+   "page": "PDF 41-42"
+  },
+  {
+   "name": "faster-than-linear signal function",
+   "what_it_does": "Half-wave rectified signal f_S(S) = [S - 0.02]+ (Eq. 4) that suppresses noise and contrast-enhances the most active cell.",
+   "page": "PDF 42"
+  },
+  {
+   "name": "habituative transmitter gates",
+   "what_it_does": "Gates S_mi (Eq. 6), O_mi (Eq. 13) and y_ij (Eq. 22) that accumulate toward 1 and are inactivated in proportion to the signal they gate.",
+   "page": "PDF 42-44"
+  },
+  {
+   "name": "polyvalent orbitofrontal gating",
+   "what_it_does": "Orbitofrontal cells fire vigorously only when they receive both CS and US (amygdala and hippocampal incentive) signals.",
+   "page": "PDF 20"
+  },
+  {
+   "name": "outstar adaptive weights",
+   "what_it_does": "Learned weights w_Si, w_Ai, w_Hi toward 2 O_i, gated by sampling signals (Eqs. 8-11); category learning when O_1 and S_1 are both active.",
+   "page": "PDF 43"
+  },
+  {
+   "name": "conditioned reinforcer learning",
+   "what_it_does": "Amygdala drive A (Eq. 14) gated by F_1 (Eq. 15), with F_0 = 0.50 fixed.",
+   "page": "PDF 43"
+  },
+  {
+   "name": "Now Print signal",
+   "what_it_does": "Transient increment N = [A - E - 0.04]+ from amygdala drive minus a feedforward interneuron E time-averaging A (Eqs. 25, 26).",
+   "page": "PDF 45"
+  },
+  {
+   "name": "spectral timing with time cells",
+   "what_it_does": "Twenty populations with rates r_j (Eq. 21) give a sigmoid activation, a gate y and a gated signal g_ij that peaks at a time increasing with j; weights z_ij learn from N and drive hippocampal R.",
+   "page": "PDF 44; text PDF 22-23"
+  },
+  {
+   "name": "BDNF time averaging",
+   "what_it_does": "Hippocampal B_H (Eq. 27) and orbitofrontal B_Oi (Eq. 12) extend activity beyond the input; cortical B_Ci appears in Eqs. 7 and 13 without a defining equation.",
+   "page": "PDF 43, 45"
+  },
+  {
+   "name": "ART orienting system and cognitive-emotional resonance",
+   "what_it_does": "Places category learning and the spectral timing circuit on the orienting system; an F1 to F2 match and the timed hippocampal signal inhibit it. Match and reset and vigilance are named but not simulated.",
+   "page": "PDF 38; PDF 8-10"
+  },
+  {
+   "name": "expected versus unexpected disconfirmation",
+   "what_it_does": "Hippocampal timing signal R activates the amygdala drive, which inhibits orienting for expected non-occurrences of reward.",
+   "page": "PDF 15-16"
+  },
+  {
+   "name": "pontine output",
+   "what_it_does": "P = A + O_1 (Eq. 28) is the read-out for the conditioned response; the cerebellum is not simulated.",
+   "page": "PDF 45; PDF 23"
+  }
+ ],
+ "equations": {
+  "numbered_count": 28,
+  "state_variables": [
+   "S_i",
+   "S_mi",
+   "N_mi",
+   "O_i",
+   "O_mi",
+   "w_Mi",
+   "w_Si",
+   "w_Ai",
+   "w_Hi",
+   "B_Oi",
+   "A",
+   "F_1",
+   "E",
+   "N",
+   "H",
+   "R",
+   "B_H",
+   "x_ij",
+   "y_ij",
+   "z_ij",
+   "g_ij",
+   "h_ij",
+   "P"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 35,
+  "not_printed": [
+   "sigma (external stimulus intensity; the paper uses I_1 and I_0 directly)",
+   "C, V+, V-, Vp, g+, g-, gp in the generic shunting equation (Eq. 1)"
+  ],
+  "table_page": "PDF 36-37 (Table 2); inline constants on PDF 19 and 41-45"
+ },
+ "integration": {
+  "method": "Runge-Kutta 4, written in MatLab 12.1 (run on Windows 8, Intel Quad Core)",
+  "step": null,
+  "stated_on_page": "PDF 40"
+ },
+ "simulations": [
+  {
+   "name": "Smith (1968) trace conditioning",
+   "figure": "Fig. 8",
+   "shows": "Model R peaks move later with ISI (125, 250, 500, 1,000 ms) at US levels 1, 2, 4, compared qualitatively with Smith data; BDNF removal (panel c) and pontine output P (panel d).",
+   "inputs_printed": false
+  },
+  {
+   "name": "delay conditioning with hippocampal lesion",
+   "figure": "Fig. 9",
+   "shows": "Pontine output stays near normal at beta_H reductions of 50% and 80%; amygdala role in peak amplitudes; 5 and 10 trials.",
+   "inputs_printed": true
+  },
+  {
+   "name": "amygdala lesions in delay and trace conditioning",
+   "figure": "Fig. 10",
+   "shows": "Partial amygdala lesions reduce R, O and P amplitude with timing kept (delay); trace lesions reduce R and P; complete ablation after training leaves a learned response on retention.",
+   "inputs_printed": true
+  },
+  {
+   "name": "spectral timing and time cells",
+   "figure": "Fig. 11",
+   "shows": "Spectrum f(x), y decay, g_ij, h_ij and R after one acquisition trial; each population peaks at a different time with Weber-law spread.",
+   "inputs_printed": false
+  },
+  {
+   "name": "hippocampal lesion before trace training",
+   "figure": "Fig. 12",
+   "shows": "50% lesion gives small amplitude reduction with retained timing; 80% lesion weakens and advances the response; 60 trials improve R but not P enough for a normal CR.",
+   "inputs_printed": true
+  },
+  {
+   "name": "early versus late hippocampal ablation",
+   "figure": "Fig. 13",
+   "shows": "Early ablation impairs orbitofrontal amplitude and cortico-cortical weight growth after five acquisition trials; curves coincide after 20 trials; with hippocampal and cortical BDNF removed, deficits at both times.",
+   "inputs_printed": false
+  },
+  {
+   "name": "thalamic or sensory cortex lesions",
+   "figure": "Fig. 14",
+   "shows": "Sensory cortex beta_S reduced 25% and 50%; lesioned trace worse than lesioned delay; extra trials help delay more than trace.",
+   "inputs_printed": false
+  },
+  {
+   "name": "orbitofrontal lesions before and after training",
+   "figure": "Fig. 15",
+   "shows": "beta_O reduced 5% and 10% before training (delay, trace) and complete lesions after training; post-training trace lesion collapses R and P amplitudes.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Trace conditioning across CS-US intervals and US levels (qualitative properties)",
+   "source_cited": "Smith (1968)"
+  },
+  {
+   "finding": "Delay conditioning does not need an intact hippocampus; trace conditioning does, before acquisition and in early consolidation",
+   "source_cited": "Table 1 literature map: Berger 1984, Daum et al. 1996, Lee and Kim 2004 (delay); Anagnostaras et al. 1999, Kim et al. 1995, Clark and Squire 1998 (trace)"
+  },
+  {
+   "finding": "Early but not late amygdala lesions slow delay acquisition",
+   "source_cited": "Lee and Kim (2004)"
+  },
+  {
+   "finding": "Amygdala lesions decelerate trace learning",
+   "source_cited": "Buchel et al. (1999)"
+  },
+  {
+   "finding": "Early versus late hippocampal ablation after trace conditioning differs in recent and remote trace memory",
+   "source_cited": "Takehara et al. (2003); Kim et al. (1995)"
+  },
+  {
+   "finding": "Orbitofrontal ablation after trace training impairs retention, read as a retrieval deficit",
+   "source_cited": "Takehara et al. (2003); Kronforst-Collins and Disterhoft (1998)"
+  },
+  {
+   "finding": "Temporal gradient of retrograde amnesia after medial prefrontal ablation",
+   "source_cited": "Takehara et al. (2003); Simon et al. (2005)"
+  },
+  {
+   "finding": "Hippocampal time cells with adaptive timing; CA1 acquisition activity",
+   "source_cited": "MacDonald et al. (2011); McEchron and Disterhoft (1997)"
+  },
+  {
+   "finding": "Thalamic or sensory cortex lesions degrade trace conditioning more than delay conditioning",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Cortical BDNF B_Ci appears in Eqs. 7 and 13 with no defining equation or initial value; a port must choose B_Oi or build dynamics from the text, and the two readings differ in the orbitofrontal drive",
+   "The spectral gate form is not settled: Eq. 23 gives g = [f y - 0.03]+, the Fig. 11 caption and PDF 28 text give g = f y and h = 8 g z, and PDF 22 prose gives g = f z",
+   "The integration step size is not printed",
+   "The factor 8 in Eq. 18 is printed without explanation",
+   "US onset, duration or trial spacing is missing for Figs. 8, 11, 14 and 15; the Fig. 13 no-stimulus intervals are not given in ms"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A choice of cortical BDNF dynamics (B_Oi or a text-derived form)",
+   "The RK4 step size used in the original simulations",
+   "The no-stimulus interval durations in ms for Fig. 13",
+   "The US timing for the Fig. 11, 14 and 15 simulations"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg (1987, 1991, 1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1971 and later); Grossberg and Schmajuk (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill (1992, 1996); Grossberg and Schmajuk (1989)",
+   "relation": "extends"
+  },
+  {
+   "work": "Franklin and Grossberg (2005, 2008)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1980)",
+   "relation": "uses"
+  },
+  {
+   "work": "McClelland, McNaughton and O'Reilly (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Moustafa et al. (2013)",
+   "relation": "compares"
+  },
+  {
+   "work": "Takehara et al. (2003)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Hodgkin (1964) and Grossberg (1968b), cited for the generic shunting membrane form (Eq. 1)",
+  "Abbott et al. (1997) and Grossberg (1968b, 1972b, 1980), cited for the habituative transmitter gate form (Eq. 6)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The hippocampus bridges the trace gap with adaptively timed signals, and BDNF prolongs that activity so that cortico-cortical weights consolidate",
+   "page": "PDF 7, 16, 18"
+  },
+  {
+   "claim": "Delay conditioning does not need an intact hippocampus; pontine output remains close to normal across hippocampal lesions",
+   "page": "PDF 23"
+  },
+  {
+   "claim": "Trace conditioning needs a sustained interaction of sensory cortex, orbitofrontal cortex and hippocampus, and conscious awareness is supported by a sustained cognitive-emotional resonance",
+   "page": "PDF 31"
+  },
+  {
+   "claim": "The amygdala drives acquisition through conditioned reinforcer and incentive learning and is not needed for performance after consolidation",
+   "page": "PDF 5, 27"
+  },
+  {
+   "claim": "The model reproduces the qualitative properties of the Smith (1968) trace data across intervals and US levels, with one parameter set for all simulations",
+   "page": "PDF 20, 40-41"
+  },
+  {
+   "claim": "nSTART avoids the representation problem, the learning-rate problem and the real-time learning problem that the paper attributes to the unitary trace-transfer view",
+   "page": "PDF 39-40"
+  }
+ ],
+ "limits_stated": [
+  "The cerebellum is not simulated; pontine output stands in for it",
+  "Basal ganglia and hypothalamus are not simulated; the amygdala and hypothalamus are lumped, and MOTIVATOR could be incorporated later",
+  "The article does not explain all aspects of consolidation",
+  "Sequence-dependent learning with prefrontal working memory and list chunking, spatial navigation, hippocampal replay, and sleep, sharp-wave ripples and spindles are not part of the model",
+  "Hypothesis testing and memory search are not simulated; vigilance control is omitted; sensory categories are assumed already learned",
+  "The model simulates conditioning with only a single type of reinforcer",
+  "The model is qualitative in places; long-ISI deficits (Beylin et al. 2001) are not simulated",
+  "The Smith (1968) animals had far more complex conditions than the model; averaged data show a later peak than the mean of individual responses",
+  "The mGluR activation spectrum (Fiala et al. 1996) is described and not used in the simulations",
+  "The model does not include spatial representations or prefrontal working-memory and list-chunking networks, so it does not attempt to explain episodic learning and memory data"
+ ],
+ "open_points": [
+  "The dynamics and source of cortical BDNF B_Ci; Eqs. 7 and 13 print B_Ci where the text names B_Oi",
+  "The gated spectrum form: which of the g and h variants the simulations used cannot be settled from the pages",
+  "The role of the factor 8 in Eq. 18",
+  "The integration step size and whether the RK4 run uses a fixed step",
+  "The no-stimulus interval durations in ms for the Fig. 13 panels",
+  "Whether beta_O = 12.5 from Table 2 is the value used in every panel of Fig. 15, and whether the lesion percentages are beta reductions in each case",
+  "Fig. 8b and 8d peak positions are read from the figure and are approximate",
+  "Reference pages PDF 46-53 were not viewed as page images"
+ ],
+ "lamina": [
+  "kernel: Eq. 2, 4 and 7 are shunting on-center off-surround with a faster-than-linear threshold signal f_S = [S - 0.02]+, and Eq. 1 gives the generic shunting form",
+  "pathway: habituative transmitter gates (Eqs. 5, 6, 13, 22), outstar learning laws for the adaptive weights (Eqs. 8-11, 15, 24), and time-averaged BDNF terms (Eqs. 12, 27)",
+  "match: ART match and reset and vigilance are named as the orienting system and not simulated; the paper uses a simplified attentive matching for cognitive-emotional resonance"
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict. Its merge repair check sampled 44 statements: 40 correct, 4 wrong, 0 unsupported, 0 material. The equation reconciliation found 28 of 28 numbered rows matched on the page images.",
+  "sections_flagged_uncertain": [
+   "Uncertain (cortical BDNF, spectral gate form, factor 8, integration step, Fig. 13 durations, beta_O, lesion percentages)",
+   "Phenomena and data and Architecture: not re-read line by line in Audit B",
+   "Simulations: Fig. 8b and 8d peak positions read from the figure",
+   "Page views: reference pages PDF 46-53 not viewed",
+   "Relations: the Discussion sentences on Atallah et al. (2004) and Moustafa et al. (2013) were checked only for matched phrases"
+  ]
+ },
+ "verdict_note": "Kind stays model and verdict stays partly: all 28 numbered equations are printed (PDF 41 to 45), but the RK4 step size is not printed on any page (PDF 40), so every simulation needs a step chosen from outside, and cortical BDNF B_Ci in Eqs. 7 and 13 has no defining equation (PDF 43)."
+}

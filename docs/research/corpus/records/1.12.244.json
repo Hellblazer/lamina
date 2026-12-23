@@ -1,0 +1,171 @@
+{
+  "tumbler": "1.12.244",
+  "title": "Distributed Prediction and Hierarchical Knowledge Discovery by ARTMAP Neural Networks",
+  "authors": ["Gail Carpenter"],
+  "year": 2003,
+  "venue": "KES 2003, LNAI 2773, pp. 1-4, Springer-Verlag Berlin Heidelberg (V. Palade, R. J. Howlett and L. C. Jain, eds.)",
+  "kind": "theory-no-equations",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "artmap",
+    "distributed-coding",
+    "winner-take-all",
+    "default-artmap",
+    "artmap-ic",
+    "one-to-many-learning",
+    "art-matching-rule",
+    "fuzzy-artmap",
+    "technology-transfer",
+    "pilot-study"
+  ],
+  "summary": "A four-page introduction to a talk. It summarizes the ARTMAP family of supervised ART networks and argues for distributed output coding in place of winner-take-all coding. Distributed coding gives continuous-valued test-set predictions across output classes and lets the network learn one-to-many mappings. The paper lists the ART lineage from fuzzy ARTMAP to Gaussian and distributed ARTMAP, and names default ARTMAP as the variant chosen for simplicity and robust performance. It gives no equations, parameter values or data. Its one result is stated in a sentence: a pilot study inferred multi-level fused relationships among object groups in an image without supervised labels.",
+  "named_models": [
+    "ARTMAP",
+    "fuzzy ARTMAP",
+    "ART-EMAP",
+    "ARTMAP-IC",
+    "Gaussian ARTMAP",
+    "distributed ARTMAP",
+    "default ARTMAP"
+  ],
+  "mechanisms": [
+    {
+      "name": "ART matching rule",
+      "what_it_does": "Matches a top-down expectation against bottom-up input, creating a focus of attention that determines the coded memories.",
+      "page": 1
+    },
+    {
+      "name": "distributed code representation",
+      "what_it_does": "Spreads the internal code across output classes, giving continuous-valued test-set predictions and allowing one-to-many learning.",
+      "page": 2
+    },
+    {
+      "name": "winner-take-all coding",
+      "what_it_does": "Codes the output as a single winning class during training and testing; the paper says WTA variants show consistent deficits in labeling accuracy and post-processing adjustment.",
+      "page": 2
+    },
+    {
+      "name": "one-to-many learning",
+      "what_it_does": "The capacity of distributed-coded ARTMAP to learn mappings in which one input has several output classes.",
+      "page": 2
+    },
+    {
+      "name": "default ARTMAP",
+      "what_it_does": "Labels an arbitrary number of output classes in a supervised problem with a distributed internal code and gives continuous-valued test-set predictions across classes. The paper does not specify the algorithm further.",
+      "page": 2
+    },
+    {
+      "name": "ARTMAP-IC",
+      "what_it_does": "Instance-counting, inconsistent-case variant of ARTMAP. The paper names it and gives no detail.",
+      "page": null
+    },
+    {
+      "name": "supervised ARTMAP learning of multidimensional maps",
+      "what_it_does": "Named as a mechanism of the ARTMAP family. The paper gives no learning equations.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["vigilance", "learning rate", "choice constant", "step size"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "pilot study of multi-level fused relationships",
+      "figure": null,
+      "shows": "Inference of multi-level fused relationships among groups of objects in an image without supervised labels of those relationships. The paper gives only this qualitative result, with no protocol, dataset or measure.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "WTA ARTMAP variants show consistent deficits in labeling accuracy and post-processing adjustment",
+      "source_cited": null
+    },
+    {
+      "finding": "Multi-level fused relationships among object groups inferred without supervised labels (pilot study)",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No circuit is printed",
+      "No equations are printed",
+      "No constants or parameter values are given",
+      "No simulation is specified"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The definition of default ARTMAP, from Parsons and Carpenter 2003 (ref [4]) and Carpenter 2003 (ref [14])"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991", "relation": "extends"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "extends"},
+    {"work": "Carpenter and Ross 1995", "relation": "extends"},
+    {"work": "Carpenter and Markuzon 1998", "relation": "extends"},
+    {"work": "Williamson 1998", "relation": "extends"},
+    {"work": "Carpenter 1997", "relation": "extends"},
+    {"work": "Carpenter, Milenova and Noeske 1998", "relation": "extends"},
+    {"work": "Carpenter 2003", "relation": "cites-for-equations"},
+    {"work": "Parsons and Carpenter 2003", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1999", "relation": "uses"},
+    {"work": "Grossberg 2003", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Parsons and Carpenter 2003 (ref [4]), for default ARTMAP",
+    "Carpenter 2003 (ref [14]), for default ARTMAP"
+  ],
+  "key_claims": [
+    {
+      "claim": "ARTMAP variants with WTA coding and discrete target class predictions have shown consistent deficits in labeling accuracy and post-processing adjustment capabilities.",
+      "page": 2
+    },
+    {
+      "claim": "Distributed code representations exploit the ARTMAP capacity for one-to-many learning, which has enabled self-organizing expert systems for multi-level object grouping, information fusion and discovery of hierarchical knowledge structures.",
+      "page": 2
+    },
+    {
+      "claim": "A pilot study demonstrated inference of multi-level fused relationships among object groups without supervised labels.",
+      "page": 2
+    },
+    {
+      "claim": "Choosing one ARTMAP algorithm, default ARTMAP, is intended to facilitate ongoing technology transfer.",
+      "page": null
+    }
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "The pilot study's method, data and quantitative results are not reported.",
+    "The talk referred to in the abstract is not in the text, and the note cannot say whether it is a separate paper.",
+    "Default ARTMAP is named but not specified in the text, so its claimed simplicity and robustness cannot be checked.",
+    "No numerical comparison of distributed and WTA coding is given."
+  ],
+  "lamina": [
+    {
+      "area": "match",
+      "how": "The ART matching rule (top-down expectation matched against bottom-up input, focus of attention) is named as the mechanism; the paper gives no equations for it."
+    },
+    {
+      "area": "learning",
+      "how": "Supervised ARTMAP learning and the distributed-versus-WTA output coding are described in words only; no learning law is printed."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The paper proposes distributed output coding and one-to-many learning as mechanisms and prints no model equations (Equations: 0 numbered, no display math, per the note's Equations section, confirmed on PDF pp. 1-4), so the port verdict stays not-a-model."
+}

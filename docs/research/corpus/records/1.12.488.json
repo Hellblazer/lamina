@@ -1,0 +1,125 @@
+{
+  "tumbler": "1.12.488",
+  "title": "Computational modeling and exploration of contour integration for visual saliency",
+  "authors": ["T Nathan Mundhenk", "Laurent Itti"],
+  "year": 2005,
+  "venue": "Biological Cybernetics",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "cinnic",
+    "contour-integration",
+    "hyper-kernel",
+    "collinearity",
+    "fast-plasticity",
+    "group-suppression",
+    "end-stop",
+    "junction",
+    "flanker-enhancement",
+    "make-snake",
+    "saliency-map",
+    "pseudo-convolution"
+  ],
+  "summary": "Presents CINNIC, a model of contour integration for visual saliency: orientation layers at three image scales, a hyper-kernel of collinear excitation and parallel inhibition, a dopamine-like fast plasticity term, and GABAergic group suppression. Fitted to one observer's flanker data within two standard errors. On 2,000 synthetic Make Snake images the top five salient points lie on the embedded contour far more often than chance. Junction and conditional end-stop sensitivity follow from the same kernel. On 132 photographs the most salient location lies on a contour junction in 42% of cases.",
+  "named_models": ["CINNIC"],
+  "mechanisms": [
+    {"name": "hyper-kernel of excitation and inhibition", "what_it_does": "Connects each orientation neuron to others by collinearity-weighted excitation over 12 pixels and inhibition over 10 pixels; 144 slices from 12 by 12 orientation pairs.", "page": 6},
+    {"name": "collinearity angle polynomials", "what_it_does": "Gives the excitation and inhibition angle terms as a linear term plus second and third order polynomials, with normalisers l_fe and l_fs left unvalued.", "page": 8},
+    {"name": "pseudo-convolution with stored outputs", "what_it_does": "Multiplies each neuron's activity by the kernel-weighted sum of other neurons' activity, priming and group suppression, and stores the result at the receiving location.", "page": 9},
+    {"name": "dopamine-like fast plasticity", "what_it_does": "Primes a neuron in proportion to its activity on the previous iteration, times gain F, clamped between 1 and 5.", "page": 9},
+    {"name": "GABAergic group suppression", "what_it_does": "A local interneuron scales gain over a block of one eighth of the image side, driven by the finite-difference gradient of summed excitation.", "page": 9},
+    {"name": "leaky-integrator saliency map", "what_it_does": "Sums the 12 orientation outputs at each location in a leaky integrator, giving one saliency map per scale.", "page": 9},
+    {"name": "logistic firing rate", "what_it_does": "Logistic sigmoid turning integrator potential into firing rate; its gain beta is not valued.", "page": 10},
+    {"name": "weighted scale averaging", "what_it_does": "Combines the three scale maps by w_u-weighted sum divided by n_u = 3, not by the sum of weights.", "page": 10},
+    {"name": "Gabor orientation bank with image pyramid", "what_it_does": "Twelve orientation-filtered images, each reduced by a Burt and Adelson pyramid to 64, 32 and 16 pixel scales.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 18,
+    "state_variables": ["x_ij alpha (input)", "v_ij alpha (per-orientation output)", "V_ij (summed integrator)", "f_ij alpha (fast plasticity)", "g_ij (group suppression)", "I_ij (per-scale saliency)", "M_ij (combined saliency)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 13,
+    "not_printed": ["l_fe", "l_fs", "beta (Eq. 12)", "q (Eq. 16)", "m and n as numbers", "time step", "iteration count", "fitted constants (none identified)"],
+    "table_page": 24
+  },
+  "integration": {
+    "method": null,
+    "step": "one iteration per time step; no size in seconds or milliseconds printed",
+    "stated_on_page": 9
+  },
+  "simulations": [
+    {"name": "flanker enhancement", "figure": "Figs. 9 to 11 (section 3.1)", "shows": "Enhancement of a central Gabor by two collinear flankers at 0, 1, 2, 3, 4 and 12 lambda, fitted to observer AM; falls off at very close separations.", "inputs_printed": true},
+    {"name": "Make Snake contour detection", "figure": "Figs. 12 to 15, Table 1 (section 3.2)", "shows": "Top five salient points fall on the embedded closed contour well above chance; 2,000 images of 1024 by 1024 pixels.", "inputs_printed": true},
+    {"name": "junction and end-stop probes", "figure": "Figs. 16 and 17 (section 3.3)", "shows": "Enhancement along L, plus and T shapes, and end-stop bars under group suppression from 0 to 250 percent.", "inputs_printed": true},
+    {"name": "real-image salient points", "figure": "Fig. 18, Table 2 (section 3.4)", "shows": "Category of the most salient location in 132 photographs, classified by hand after the run; 42 percent on a contour junction.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Flanker enhancement of a central element by collinear flankers, with the fall-off at very close separations", "source_cited": "Polat and Sagi (1993a,b)"},
+    {"finding": "End-stop sensitivity in V1", "source_cited": "Jones et al. (2001); Sceniak et al. (2001); Pack et al. (2003)"},
+    {"finding": "Correlated alternation of motion, argued to need no explicit synchrony (argued, not simulated)", "source_cited": "Lee and Blake (2001)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Normalisers l_fe and l_fs are not defined by a formula.",
+      "Sigmoid gain beta in Eq. 12 has no value.",
+      "Time step and iteration count are not stated.",
+      "Initial recurrent state, update order around Eqs. 8 and 11, and convergence criterion are not stated.",
+      "Eq. 5 sign conflicts with the text's definition of a^s.",
+      "Eqs. 11a and 11b give a block of width m/4, against the text's one-eighth-side block.",
+      "Eq. 8 writes V at t, the text places it at t+1."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for l_fe, l_fs and beta",
+      "Time step and iteration count, chosen or taken from another source",
+      "Gabor filter bank parameters (wavelength, size, phase)",
+      "Numerical kernel slice weights; Fig. 5 shows them only as drawings",
+      "Resolution of the Eq. 5 sign, by figures or a port test"
+    ]
+  },
+  "builds_on": [
+    {"work": "Mundhenk and Itti (2003)", "relation": "uses"},
+    {"work": "Braun (1999)", "relation": "uses"},
+    {"work": "Itti, Koch and Braun (2000)", "relation": "uses"},
+    {"work": "Burt and Adelson (1983)", "relation": "uses"},
+    {"work": "Polat and Sagi (1993a,b)", "relation": "compares"},
+    {"work": "Schultz (2002)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "CINNIC approximates human contour integration: it fits one observer's flanker data within two standard errors.", "page": 13},
+    {"claim": "The top five salient points lie on the embedded contour far more often than chance on Make Snake images.", "page": 16},
+    {"claim": "Junction sensitivity, and end-stop sensitivity under high group suppression, follow from the same kernel with no extra design.", "page": 19},
+    {"claim": "Fast plasticity can account for correlated alternation without explicit temporal synchronization.", "page": 23},
+    {"claim": "The most salient location lies on a contour junction in 42% of 132 real images.", "page": 20}
+  ],
+  "limits_stated": [
+    "No colour input; colour would make the hyper-kernel six dimensional.",
+    "No enhancement of parallel elements such as ladder rungs.",
+    "Excitation and inhibition use similar temporal dynamics at the kernel level.",
+    "End-stop sensitivity is conditional and needs high group suppression.",
+    "Whether parallel elements enhance in the same corresponding group or in a second set of integrators is open.",
+    "The synchrony explanation via fast plasticity is argued, not simulated.",
+    "The real-image result has an unknown posterior significance; the hand classification may carry expectation bias."
+  ],
+  "open_points": [
+    "Eq. 5 sign conflicts with the text; the Eq. 5 sign was not checked on page 8 in the final pass.",
+    "Error rate is 75 plus or minus 1 percent in the text but 25 percent in the Fig. 9 caption.",
+    "Eq. 8 time index (V at t) differs from the text (V at t+1); the intended timing is not stated.",
+    "Eqs. 11a and 11b block width (m/4) does not match the one-eighth-side block in the text.",
+    "Whether the second, slow interneuron is modelled or only described is not settled; Eq. 11 uses one finite difference.",
+    "Text gives 3.5 lambda Gabor size and Fig. 11 gives 4 lambda; not stated which stimulus the flanker fit used.",
+    "Collinearity kernel shape is shown only in Fig. 5 slices; the text gives no numbers."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The logistic sigmoid (Eq. 12) is a firing-rate signal function; the hyper-kernel is a collinearity-weighted pseudo-convolution, not a shunting rate."},
+    {"area": "pathway", "how": "The fast plasticity term (Eqs. 9 and 10) multiplies pathway output, and group suppression (Eq. 11) is a gain term."},
+    {"area": "layer", "how": "Twelve orientation layers at three scales, one neuron per orientation per location; no mapping to layers 6, 4 or 2/3."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (rows 5 and 8)", "Parameters (numerical method, fitted constants)", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "Eqs. 1 to 14 are printed (pp. 8 to 10), but every reported simulation needs a time step and iteration count that no page prints (p. 9; the Fig. 7 caption on p. 10 gives only \"several iterations\"), and the sigmoid gain beta in Eq. 12 (p. 10) and the normalisers l_fe and l_fs (p. 8) have no value, so these must be chosen from outside the paper."
+}

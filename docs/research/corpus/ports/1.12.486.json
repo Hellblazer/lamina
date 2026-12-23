@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.486",
+  "headline": "Contrast-duration simulation on the 15 by 15 V2 layer 2/3 grid (Table 2, Figure 4a to 4c): dominance and suppression durations against test contrast for CC, SS and SD, with simulated slopes matching the Mueller and Blake (1989) signs and order.",
+  "headline_page": "PDF p. 14 (Table 2), p. 15 (Figure 4a to 4c)",
+  "one_line": "A 15 by 15 V2 layer 2/3 grouping network with habituative transmitters; its headline run reproduces the Mueller and Blake contrast-duration slopes.",
+  "equations_complete": true,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 3,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 5,
+  "items": [
+    {
+      "item": "Contrast-to-input map f(x) = 2.67x + 15/37 for x from 0.05 to 0.80: the page prints a slash, so the constant is either 15.37 or 15 divided by 37",
+      "class": "constant",
+      "page": 16,
+      "status": "no_source",
+      "source": "none; the paper does not say which reading is meant",
+      "where": "p. 16 prints the map. Read as 15.37 it gives 15.50 to 17.51, matching the stated 15.5 to 17.5 range. Read as 15/37 it gives 0.54 to 2.54. The note records this as an inference, not a statement in the paper"
+    },
+    {
+      "item": "Initial conditions of the state variables x, s1, s2, h+ and h- for each cell of the 15 by 15 grid",
+      "class": "initial-condition",
+      "page": 31,
+      "status": "no_source",
+      "source": "none; the paper points nowhere",
+      "where": "the note records no initial value for any state variable on pp. 31 to 33 or elsewhere"
+    },
+    {
+      "item": "Integration step size for the forward Euler method used in the Appendix A simulations",
+      "class": "numerical-procedure",
+      "page": 31,
+      "status": "no_source",
+      "source": "none; the method is named but no step is given",
+      "where": "p. 31 states forward Euler. The note finds no step size on any page and no solver or step in the text layer"
+    },
+    {
+      "item": "Run length, number of trials per contrast, and the sampling of durations behind the Figure 4 error bars",
+      "class": "numerical-procedure",
+      "page": 16,
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 16 says the error bars are standard deviations of durations at each contrast. The note records no trial count or run length"
+    },
+    {
+      "item": "Rule that ends a dominance or suppression phase in the simulated activity (threshold or comparison), which the CC, SS and SD contrast schedules depend on",
+      "class": "numerical-procedure",
+      "page": 15,
+      "status": "no_source",
+      "source": "none",
+      "where": "pp. 15 to 16 change the test contrast with the dominance or suppression phase. The note records no switching threshold or rule for deciding when a phase ends"
+    }
+  ]
+}

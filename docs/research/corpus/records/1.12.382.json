@@ -1,0 +1,332 @@
+{
+  "tumbler": "1.12.382",
+  "title": "Neural dynamics of motion integration and segmentation within and across apertures",
+  "authors": [
+    "Grossberg, S.",
+    "Mingolla, E.",
+    "Viswanathan, L."
+  ],
+  "year": 2000,
+  "venue": "Technical Report CAS/CNS-2000-004, Boston University (no journal venue)",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "other"
+  ],
+  "tags": [
+    "formotion",
+    "motion-bcs",
+    "barber-pole",
+    "motion-capture",
+    "aperture-problem",
+    "intrinsic-terminators",
+    "transient-cells",
+    "opponent-direction-inhibition",
+    "mst-winner-take-all",
+    "transparency",
+    "chopsticks",
+    "translating-square"
+  ],
+  "summary": "The report presents the Formotion BCS model, which computes motion integration and motion segmentation together within and across apertures. It extends the Motion BCS with a form-to-motion interaction from FACADE to MT. Directional transient cells with asymmetric inhibition, a short-range filter, shunting competition and a long-range MT-MST loop produce motion capture by intrinsic terminators. The paper simulates barber poles, the translating square, motion transparency and the chopsticks illusion, using FACADE boundary inputs that it assumes rather than computes. It gives equations for Levels 2 to 6. It does not simulate illusory contours or plaid adaptation, and it does not re-simulate earlier data.",
+  "named_models": [
+    "Formotion BCS",
+    "Motion BCS",
+    "FACADE"
+  ],
+  "mechanisms": [
+    {
+      "name": "directional transient cells with asymmetric inhibition (veto)",
+      "what_it_does": "Null-direction cells are vetoed by inhibition from the interneuron tuned to the opposite direction, offset one unit along the preferred direction.",
+      "page": "44"
+    },
+    {
+      "name": "habituative transmitter gate",
+      "what_it_does": "Gates simple-cell output to give undirectional transient cells responding to luminance transients of either sign.",
+      "page": "44"
+    },
+    {
+      "name": "self-similar threshold short-range filter",
+      "what_it_does": "Sums transient-cell output over an anisotropic Gaussian oriented along the preferred direction, then subtracts a threshold of s/4.",
+      "page": "45"
+    },
+    {
+      "name": "shunting competition and opponent direction inhibition",
+      "what_it_does": "Competes spatially within a direction and scale, and inhibits the opposite direction at the same scale.",
+      "page": "45-46"
+    },
+    {
+      "name": "long-range directional grouping",
+      "what_it_does": "Pools squared competition output over a wide isotropic Gaussian, across polarities and orientations, within one scale and direction.",
+      "page": "46"
+    },
+    {
+      "name": "MST winner-take-all and feedback to MT",
+      "what_it_does": "MST cells inhibit one another across directions; the winning direction is fed back to MT.",
+      "page": "47"
+    },
+    {
+      "name": "top-down matching and attentional priming",
+      "what_it_does": "The MST winner is said to excite MT cells tuned to its direction and spread capture into ambiguous interiors; the ART matching is named but not given an equation.",
+      "page": "16"
+    },
+    {
+      "name": "attentional gain",
+      "what_it_does": "Adds a fixed amplitude to a box of MT cells at the attended scale and direction; used for motion transparency only.",
+      "page": "48"
+    },
+    {
+      "name": "interscale asymmetric inhibition",
+      "what_it_does": "Inhibits the far-scale directional competition from the near scale, for the two-scale simulations.",
+      "page": "47"
+    },
+    {
+      "name": "intrinsic and extrinsic terminators",
+      "what_it_does": "Intrinsic terminators give feature-tracking signals that capture nearby ambiguous motion; extrinsic terminators give weaker signals and count only when intrinsic features are absent.",
+      "page": "5, 20-21"
+    },
+    {
+      "name": "bipole end-gaps at T-junctions",
+      "what_it_does": "Assigns the top of a T junction to the occluder; supplied to the model as FACADE input.",
+      "page": "8-9"
+    }
+  ],
+  "equations": {
+    "numbered_count": 20,
+    "state_variables": [
+      "x_ij",
+      "z_ij",
+      "b_ij",
+      "c^d_ij",
+      "e^d_ij",
+      "f^ds_ij",
+      "h^ds_ij",
+      "m^ds_ij",
+      "n^ds_ij"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 29,
+    "not_printed": [
+      "attention centre C_X and C_Y",
+      "discrete size of the attention box",
+      "MT-MST and MST-MT adaptive weights",
+      "FACADE input I_ij (no equation)"
+    ],
+    "table_page": "43"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {
+      "name": "tilted line",
+      "figure": "9A-9E",
+      "shows": "Aperture problem visible at the transient-cell stage and resolved at MST, showing motion capture.",
+      "inputs_printed": true
+    },
+    {
+      "name": "classic barber pole",
+      "figure": "10A, 10B, 11A",
+      "shows": "Rightward motion wins the MT-MST competition.",
+      "inputs_printed": true
+    },
+    {
+      "name": "motion capture of random dots by a barber pole",
+      "figure": "10C, 10D, 11B",
+      "shows": "Dots move with the grating.",
+      "inputs_printed": true
+    },
+    {
+      "name": "spotted barber pole",
+      "figure": "10E, 10F, 11C",
+      "shows": "Grating and dots move down.",
+      "inputs_printed": true
+    },
+    {
+      "name": "partially occluded line",
+      "figure": "12A, 12B, 13A",
+      "shows": "Line moves with its extrinsic terminators only when no intrinsic features are present.",
+      "inputs_printed": true
+    },
+    {
+      "name": "horizontal line capture",
+      "figure": "12C, 12D, 13B",
+      "shows": "Flanking motion captures the line.",
+      "inputs_printed": true
+    },
+    {
+      "name": "triple barber pole",
+      "figure": "14, 15A, 15B",
+      "shows": "Downward motion with visible occluders, rightward with invisible occluders.",
+      "inputs_printed": true
+    },
+    {
+      "name": "translating square behind multiple apertures",
+      "figure": "16 to 19, 18A to 18C",
+      "shows": "Integration with visible rectangular and invisible jagged occluders; segmentation with invisible rectangular occluders.",
+      "inputs_printed": true
+    },
+    {
+      "name": "motion transparency",
+      "figure": "20A, 21A, 21B",
+      "shows": "Two depths of superimposed motion, with attention selecting scale 1.",
+      "inputs_printed": true
+    },
+    {
+      "name": "chopsticks illusion",
+      "figure": "22, 23A to 23C",
+      "shows": "Coherent downward motion with visible occluders; incoherent motion at two depths with invisible occluders after a second MT-MST pass with supplied boundaries.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Motion capture of random dots by a barber pole grating",
+      "source_cited": "Ramachandran and Inada (1985)"
+    },
+    {
+      "finding": "Spotted barber pole: dots moving down capture the grating",
+      "source_cited": "Shiffrar, Li and Lorenceau (1995)"
+    },
+    {
+      "finding": "Triple barber pole: downward with visible, rightward with invisible occluders",
+      "source_cited": "Shimojo, Silverman and Nakayama (1989); Tommasi and Vallortigara (1999)"
+    },
+    {
+      "finding": "Translating square: integration with visible occluders, segmentation with invisible rectangular occluders",
+      "source_cited": "Lorenceau and Shiffrar (1992); Giersch and Lorenceau (1999)"
+    },
+    {
+      "finding": "Motion transparency at two depths",
+      "source_cited": "Snowden et al. (1991)"
+    },
+    {
+      "finding": "Chopsticks illusion: coherent with visible, incoherent with invisible occluders",
+      "source_cited": "Anstis (1990)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Integration method, step size, frame-time mapping, grid boundary and initial conditions are not printed",
+      "FACADE boundary input I_ij (Level 1) has no equation and is assumed per frame",
+      "No learning equations for MT-MST or MST-MT weights; ART matching has no equation",
+      "The discrete form of the kernel-alignment rule for seven of the eight directions is stated only in words",
+      "Chopsticks grid is 57 by 35 in Table 2 and 57 by 33 in the Figure 23 caption"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A FACADE figure-ground boundary source for the per-frame input",
+      "A chosen integration scheme and step size",
+      "A discrete indexing rule for the non-cardinal kernels",
+      "Learned MT-MST weights if the learning predictions are to be simulated"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Chey, Grossberg and Mingolla (1997, 1998)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg and Rudd (1989, 1992)",
+      "relation": "extends"
+    },
+    {
+      "work": "Baloch et al. (1999)",
+      "relation": "uses"
+    },
+    {
+      "work": "Baloch and Grossberg (1997); Francis and Grossberg (1996)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg (1994, 1997); Grossberg and Kelly (1999); Grossberg and McLoughlin (1997); Grossberg and Pessoa (1998); Kelly and Grossberg (2001)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla (1985); von der Heydt, Peterhans and Baumgartner (1984)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg (1987)",
+      "relation": "uses"
+    },
+    {
+      "work": "Viswanathan, Grossberg and Mingolla (1999)",
+      "relation": "extends"
+    },
+    {
+      "work": "Adelson and Movshon (1982); Ferrera and Wilson (1990, 1991); Rubin and Hochstein (1993); Johnston, McOwan and Benton (1999)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "A single system performs both integration and segmentation of motion, without explicit feature detection or feature matching",
+      "page": "37-41"
+    },
+    {
+      "claim": "Intrinsic terminators generate feature-tracking signals that capture the motion of nearby ambiguous regions; extrinsic terminators generate weaker ones",
+      "page": "5, 20-21"
+    },
+    {
+      "claim": "Integration versus segmentation depends on terminator intrinsicness and aperture jaggedness, not on physical motion",
+      "page": "22-25"
+    },
+    {
+      "claim": "Motion transparency is bistable, with attention selecting the depth",
+      "page": "26-28"
+    },
+    {
+      "claim": "The Formotion inputs to the Motion BCS do not change its V1-to-MT parameters, so earlier simulations are unaffected",
+      "page": "35"
+    }
+  ],
+  "limits_stated": [
+    "The figure-ground stage is assumed, not simulated",
+    "The incoherent chopsticks percept needs the full FACADE and Formotion circuit, which lies beyond the paper",
+    "The illusory-contour and plaid-adaptation cases are qualitative, with no simulation",
+    "A re-simulation of earlier data with one parameter set is not carried out",
+    "Form-motion attention and learning are predictions, not simulations",
+    "Liden and Pack (1999) cannot explain transparency",
+    "The multi-channel gradient model of Johnston and colleagues fails on Type 2 plaids",
+    "The Yo and Wilson two-pathway proposal lacks psychophysical support"
+  ],
+  "open_points": [
+    "The numerical integration method and step size are not printed",
+    "Section 5.5.1 claims a same-direction MST term that A15 and A16 do not print",
+    "The layer-6 MST-to-MT pathway is predicted in the text but not drawn in Figure 1, which has no layers",
+    "Chopsticks grid: 57 by 35 in Table 2, 57 by 33 in the Figure 23 caption",
+    "Discrete form of the kernel-alignment rule for directions other than 1 and 2",
+    "Attention region: 6.25 percent of a 20 by 20 display does not match the 10 by 10 or 11 by 11 box from A20",
+    "Attention direction: randomly chosen (p. 28) in one place and maximum long-range activity (p. 47) in another",
+    "Interscale index in A17 is printed inside the spatial sum",
+    "Figure 21 arrow directions are the reverse of the text reading",
+    "Year: catalog gives 2001 (revised March 2001); the note records 2000 as the first date"
+  ],
+  "lamina": {
+    "kernel": "Bears on it: A10 is the shunting competition with rectification [h]+, and A11 and A12 give the excitatory and inhibitory kernels.",
+    "pathway": "Bears on it: directional transient cells with asymmetric inhibition (A5, A6), the habituative gate (A4), long-range pooling (A13, A14), MST inhibition (A16) and the interscale Case II term (A17 to A19).",
+    "layer": "Bears on it: the predicted layer-6 MST to layer-6 MT pathway and a layer-6-to-4 modulatory surround in MT (pp. 16, 42), with no layer-resolved equations.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "Indirect: the boundary input the paper assumes comes from FACADE figure-ground processing, a stage LAMINART also models; no LAMINART equation is used.",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "Bears on it: ART top-down matching is named for MST-to-MT feedback (pp. 16, 42), with no equation; A15 holds only the other-direction inhibition.",
+    "learning": "Bears on it: the learning predictions for MT-MST and MST-MT adaptive weights (p. 42) have no equations in the paper."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The equations A1 to A20 are printed (pp. 42 to 48), but no integration method or step size is printed on any content page (pp. 1 to 48), and the FACADE boundary input I_ij that every simulation runs on is assumed per frame with no equation (Section 2.1, pp. 7 to 10)."
+}

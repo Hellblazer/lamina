@@ -1,0 +1,204 @@
+{
+ "tumbler": "1.12.277",
+ "headline": "PAN on MNIST with Omniglot characters added: GAP 0.913 against 0.361 to 0.599 for the compared variants, from Table 3 (PDF page 12).",
+ "headline_page": "12",
+ "one_line": "PAN is a convolutional ART network for online learning of new categories; on MNIST with Omniglot characters added it reaches global average precision 0.913.",
+ "equations_complete": false,
+ "state_variables": 6,
+ "quantitative_target": true,
+ "missing_constants": 14,
+ "missing_functions_or_kernels": 5,
+ "missing_inputs": 1,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "missing_total": 23,
+ "resolved_by_held": 3,
+ "named_source_not_held": 4,
+ "no_source": 16,
+ "items": [
+  {
+   "item": "Constant a in eq 1 (ART II feedback weight, z_i = x_i + a u_i)",
+   "class": "constant",
+   "page": "4",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg 1987, ART 2 (ref 19), held as 1.89.25",
+   "where": "a = 10 in the Fig. 8a caption (PDF p. 10); the same feedback form as ART 2 eq 8 (p. 7). The value is ART 2's own setting, not one PAN prints"
+  },
+  {
+   "item": "Constant c in eq 2 (resonance intensity)",
+   "class": "constant",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Constant e in eq 2 (small constant, a decimal approaching zero)",
+   "class": "constant",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Constant m in inline f(X, W) = mX + nW",
+   "class": "constant",
+   "page": "4-5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Constant n in inline f(X, W) = mX + nW",
+   "class": "constant",
+   "page": "4-5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Learning step eta in eqs 8 and 9",
+   "class": "constant",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Expected influence factor in eq 9 (base symbol absent in print)",
+   "class": "constant",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Number of F2 units admitted by the gate",
+   "class": "constant",
+   "page": "4",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Dropout probability (dropout in FC1 named for ConvART II only)",
+   "class": "constant",
+   "page": "6",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "CNN channel counts per layer",
+   "class": "constant",
+   "page": "4",
+   "status": "named_source_not_held",
+   "source": "Sucholutsky and Schonlau 2018 (ref 17), not held",
+   "where": "Figure 3 prints block types only; ConvART II is built on ref 17"
+  },
+  {
+   "item": "CNN max-pooling window and stride",
+   "class": "constant",
+   "page": "4",
+   "status": "named_source_not_held",
+   "source": "Sucholutsky and Schonlau 2018 (ref 17), not held",
+   "where": "Figure 3 prints max pooling, no window or stride"
+  },
+  {
+   "item": "CNN fully connected layer widths (Fc1, Fc2)",
+   "class": "constant",
+   "page": "4",
+   "status": "named_source_not_held",
+   "source": "Sucholutsky and Schonlau 2018 (ref 17), not held",
+   "where": "Figure 3 prints Fc1 and Fc2 with no widths"
+  },
+  {
+   "item": "Experience-pool size and expansion rule",
+   "class": "constant",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Network sizes M and N (eq 1 sums j = M+1 to N)",
+   "class": "constant",
+   "page": "4",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Transform function f in eq 1 (f(q_i, s_i))",
+   "class": "function-or-kernel",
+   "page": "4",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg 1987, ART 2 (ref 19), held as 1.89.25",
+   "where": "signal functions eqs 10 and 11 (PDF p. 7); the PAN note attributes eq 1 to the ART II base"
+  },
+  {
+   "item": "Transform function g in eq 1 (g(y_j), output gate)",
+   "class": "function-or-kernel",
+   "page": "4",
+   "status": "resolved_by_held",
+   "source": "Carpenter and Grossberg 1987, ART 2 (ref 19), held as 1.89.25",
+   "where": "gated-dipole output g(y_J) in eq 14 (PDF p. 8); the PAN note attributes eq 1 to the ART II base"
+  },
+  {
+   "item": "Decision subsystem comparison rule and threshold (resonance vs learning)",
+   "class": "function-or-kernel",
+   "page": "5",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Light induction (loss with bias)",
+   "class": "function-or-kernel",
+   "page": "4",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "One-class SVM settings for the new-versus-known split",
+   "class": "function-or-kernel",
+   "page": "3",
+   "status": "named_source_not_held",
+   "source": "Schölkopf et al. 2000 (ref 34), not held",
+   "where": ""
+  },
+  {
+   "item": "Omniglot sampling rule (which classes, how many instances per class)",
+   "class": "input",
+   "page": "11-12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial values of the ART weights",
+   "class": "initial-condition",
+   "page": "not printed on any page",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Integration method, time step, and discretization of continuous eqs 3 and 4",
+   "class": "numerical-procedure",
+   "page": "not printed on any page",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Number of runs behind the plus-minus values in Table 3",
+   "class": "numerical-procedure",
+   "page": "12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
+}

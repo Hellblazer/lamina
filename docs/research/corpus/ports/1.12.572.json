@@ -1,0 +1,30 @@
+{
+  "tumbler": "1.12.572",
+  "headline": "Square-contour simulation at three sizes (Figure 3A to 3G) showing border-ownership signals emerging at 2 to 3 membrane time constants, with weaker signals for larger squares.",
+  "headline_page": "PDF p. 5",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 2,
+  "printed_items": 23,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 3,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "quantitative_target": true,
+  "one_line": "Delay network of V2 cells whose lateral connections assign border ownership. The square simulation in Figure 3 is buildable from the printed equations and constants, but the integration scheme, noise generator, grid extent, delay draw, initial state, stimulus offset and latency criterion are not printed.",
+  "items": [
+    {"item": "Integration scheme and time step for the delay differential equations", "class": "numerical-procedure", "page": 10, "status": "named_source_not_held", "source": "Supplemental Data, cited on p. 10 (seven supplemental figures); not in the PDF and not held", "where": "not printed on pages 9 or 10"},
+    {"item": "Noise generator (distribution, seed) and number of trials; amplitude 0.2 and correlation time about 10% of tau_m are printed", "class": "numerical-procedure", "page": 10, "status": "no_source", "source": "none", "where": "not printed"},
+    {"item": "Latency significance criterion (when the two opposite-BOWN responses differ significantly)", "class": "numerical-procedure", "page": 4, "status": "no_source", "source": "none", "where": "paper gives no numerical significance criterion"},
+    {"item": "Grid extent and placement of the square on the wrap-around grid (size not given)", "class": "constant", "page": 9, "status": "no_source", "source": "none", "where": "not printed"},
+    {"item": "Per-connection conduction delay draw (range 0.8 to 1.0 membrane time constants is printed; the individual draw is not)", "class": "constant", "page": 10, "status": "no_source", "source": "none", "where": "range printed, sample not"},
+    {"item": "Stimulus offset or duration (caption gives onset at t = 0 only)", "class": "input", "page": 5, "status": "no_source", "source": "none", "where": "not printed"},
+    {"item": "Initial state of x and y at t = 0", "class": "initial-condition", "page": 9, "status": "no_source", "source": "none", "where": "not printed"}
+  ]
+}

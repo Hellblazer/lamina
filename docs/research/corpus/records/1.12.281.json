@@ -1,0 +1,138 @@
+{
+  "tumbler": "1.12.281",
+  "title": "The watercolor illusion and neon color spreading: a unified analysis of new cases and neural mechanisms",
+  "authors": ["Pinna, B.", "Grossberg, S."],
+  "year": 2005,
+  "venue": "Journal of the Optical Society of America A, 22(10)",
+  "kind": "theory-no-equations",
+  "verdict_note": "Pages 1 to 13 print no numbered or displayed equations (note, Equations section and Page views), and the model is stated only in words (note, Architecture section), so the paper is theory without equations and its port verdict is not-a-model.",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": [
+    "neon-color-spreading",
+    "watercolor-illusion",
+    "two-dot-limiting-case",
+    "boundary-web",
+    "end-cut",
+    "fido",
+    "size-disparity",
+    "chromatic-assimilation",
+    "layer-6-4-competition",
+    "bipole-grouping",
+    "asymmetric-luminance-contrast",
+    "facade"
+  ],
+  "summary": "The paper joins neon color spreading and the watercolor illusion and proposes that both reduce to a two-dot limiting case: a color transition at two nearby dots creates the coloration, and the surrounding line geometry may decide the figural appearance. The explanation is verbal and draws on the LAMINART and FACADE accounts. Layer 6 to 4 competition weakens lower-contrast boundaries more, so color spreads across them, and boundary-gated filling-in in depth-specific FIDOs yields the figural and transparent percepts. One experiment with fifteen observers rates coloration across eight arc and dash stimuli. Shortening the purple arcs changes ratings little, and removing the purple arcs drops coloration sharply. The paper has no equations and no simulations.",
+  "named_models": ["LAMINART", "FACADE", "BCS", "FCS"],
+  "mechanisms": [
+    {"name": "two-dot limiting case", "what_it_does": "A color transition at two nearby dots creates the coloration common to neon spreading and the watercolor illusion; the geometry of surrounding lines may decide the figural appearance.", "page": "Section 4"},
+    {"name": "layer 6 to 4 spatial competition", "what_it_does": "Nearby boundaries compete spatially; the weaker boundary of a lower-contrast edge is weakened more, so color spreads across it more than the reverse.", "page": "Section 6"},
+    {"name": "boundary-gated filling-in in depth-specific FIDOs", "what_it_does": "Boundaries gate filling-in within depth-specific domains, producing the figural and transparent percepts.", "page": "Section 6"},
+    {"name": "bipole cooperation and end cuts", "what_it_does": "Line ends form end cuts that become perpendicular illusory contours by bipole cooperation, containing spreading color within the square annuli of Figure 10.", "page": "p. 12"},
+    {"name": "depth-specific boundary capture of color", "what_it_does": "Boundaries capture color into FIDOs at one depth, taken from FACADE theory.", "page": "p. 12"},
+    {"name": "size-disparity correlation", "what_it_does": "Multiple-scale filters set the depth of the rounded surface; the rounded depth is predicted to increase with the contrast ratio of the two lines.", "page": "Section 6E"},
+    {"name": "two-step color account", "what_it_does": "Lateral inhibition first weakens the boundaries around a colored region, the weaker boundaries being inhibited more; color then spreads through the weakened boundaries.", "page": "p. 9"},
+    {"name": "transparent percept of the framed watercolor", "what_it_does": "The watercolor boundary is stronger than a vertical boundary and is seen in front of it; two gray surfaces fill in on a FIDO at a slightly farther depth.", "page": "p. 13"},
+    {"name": "asymmetric luminance contrast principle", "what_it_does": "Pinna's principle of figure-ground segregation in the watercolor illusion. The paper describes its role in Figure 4's reversal but does not model it.", "page": "Section 3B"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "FACADE parameter set",
+      "boundary contrast values",
+      "number and spacing of dots",
+      "spatial scale and gap sizes in degrees beyond Section 5B",
+      "mapping from model activity to the 8-point ratings"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Coloration of neon color spreading and the watercolor illusion from the two-dot limiting case, with coloration weakening as the arcs become dashes and then dots (Section 4B)", "source_cited": null},
+    {"finding": "Figural segregation in the watercolor illusion stronger than the Gestalt principles of proximity, good continuation, prägnanz, closure, symmetry, convexity, past experience and similarity", "source_cited": "Pinna et al. (2001); Pinna (2005)"},
+    {"finding": "Depth stratification and reversal with contrast in neon color spreading (Section 2B)", "source_cited": "Kelly and Grossberg (2000); Grossberg and Yazdanbakhsh (2005)"},
+    {"finding": "Color spreads across the lower-contrast line more than the reverse (asymmetry of color spreading)", "source_cited": null},
+    {"finding": "Reversal of the watercolor figure of Figure 3 to Figure 4 by swapping the two line colors", "source_cited": null},
+    {"finding": "Long-range watercolor spread up to 45 degrees of visual angle from a thin colored line", "source_cited": null},
+    {"finding": "Chromatic assimilation of arcs gives much weaker coloration than neon spreading (Figure 11, stimuli 7 and 8)", "source_cited": "the paper's own experiment (Section 5)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The model is stated only in words; the paper prints no equations and no model parameters.",
+      "The paper gives no mapping from model activity to the 8-point coloration ratings.",
+      "The stimulus scales beyond Section 5B, the boundary contrasts and the dot counts are not printed, so a simulation would have to guess them.",
+      "The paper runs no simulations; the simulations it cites are by others."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The circuit rebuilt from the cited FACADE papers (Grossberg 1994, 1997) and LAMINART papers (Grossberg and Raizada 2000; Raizada and Grossberg 2001, 2003)",
+      "The FACADE parameter set, which this paper does not give",
+      "The stimulus geometry of Figures 3 to 10 as images, and the Figure 11 means read from the page"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "uses"},
+    {"work": "Grossberg (1994, 1997)", "relation": "uses"},
+    {"work": "Grossberg (1999)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Raizada and Grossberg (2001, 2003)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "uses"},
+    {"work": "Grossberg (1973, 1980)", "relation": "uses"},
+    {"work": "Kelly and Grossberg (2000)", "relation": "uses"},
+    {"work": "Grossberg and Yazdanbakhsh (2005)", "relation": "uses"},
+    {"work": "Bressan (1993)", "relation": "compares"},
+    {"work": "Redies and Spillmann (1981); Redies et al. (1984)", "relation": "compares"},
+    {"work": "van Tuijl (1975)", "relation": "compares"},
+    {"work": "Devinck et al. (2005); Pinna et al. (2001, 2003)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1994, 1997) for FACADE",
+    "Grossberg and Raizada (2000) for the LAMINART circuit",
+    "Raizada and Grossberg (2001, 2003) for the LAMINART circuit"
+  ],
+  "key_claims": [
+    {"claim": "Neon color spreading and the watercolor illusion share one limiting case, the two-dot configuration, so their coloration has a common basis; the figural differences may depend on global geometry.", "page": "Section 4"},
+    {"claim": "Chromatic assimilation seems to be a different phenomenon from neon color induction, and illusory contours do not necessarily play any role in neon color induction.", "page": "Section 5"},
+    {"claim": "Spatial competition between layers 6 and 4 weakens lower-contrast boundaries more than higher-contrast ones, so color spreads through the weaker boundary.", "page": "Section 6"},
+    {"claim": "The FACADE model explains the asymmetry of color spreading, the figure-ground asymmetry, and the transparency of the framed watercolor in Figure 8.", "page": "Sections 6E and 6F"},
+    {"claim": "A watercolor region can look a little closer than its bounding edge, and a region suffused with the watercolor illusion can have a stronger figural quality than a uniformly colored one.", "page": "p. 13"},
+    {"claim": "In the assimilation conditions, weak or absent end cuts and illusory contours explain why coloration is much weaker than neon spreading.", "page": "p. 12"}
+  ],
+  "limits_stated": [
+    "The geometric reduction changes the strength and mode of appearance of the coloration and figural effects; small variations create large qualitative differences that are hard to quantify (Section 4B).",
+    "The experiment tests only one set of stimuli (Section 5).",
+    "The phenomenal differences between the two illusions may depend on geometry; the experiment does not test this (Section 5).",
+    "The account of why assimilation is weaker (Section 6D) is the authors' account, not a tested result."
+  ],
+  "open_points": [
+    "Whether the paper is best classed as a model paper or an experiment-and-data paper; the note records the kind as model because most of the argument is the FACADE account.",
+    "The statistical test behind the two F values, F(2,39) with 15 observers, is not named.",
+    "Whether the error bars in Figure 11 are standard errors, standard deviations or confidence intervals is not stated.",
+    "The sentence on page 9 gives drops of up to 2.7 and 1.1, but Figure 11 shows these as rating levels of stimuli 7 and 8 (drops of about 3.9 and 5.5 from stimulus 6). The values 6.6, 2.7 and 1.1 are read from the figure and are approximate.",
+    "The claim that coloration grows with dot density rests on data 'not shown' and cannot be checked from the text.",
+    "The role of the asymmetric luminance contrast principle in Figure 4's reversal is described but not modeled.",
+    "No DOI appears on pages 1 to 13; pages 14 and 15 are bibliography and were not viewed.",
+    "The catalog title is truncated; the title in the text is used here."
+  ],
+  "lamina": {
+    "kernel": "The paper cites shunting on-center off-surround networks (Grossberg 1973, 1980) for the analog coherence of the competition. It prints no kernel equations.",
+    "pathway": "Layer 6 to 4 on-center off-surround competition is named in words; no pathway terms are printed.",
+    "layer": "Layers 6, 4 and 2/3 appear in the V1 and V2 account (Figure 12, reprinted from Grossberg and Raizada 2000), described in words only.",
+    "laminart": "The paper's explanation of color spreading, end cuts and boundary strength rests on the LAMINART circuit as it describes it.",
+    "fillingin": "Boundary-gated filling-in in depth-specific FIDOs is named and used for the transparent percept, but no filling-in equations are given.",
+    "none": "Not applicable to cartword, listparse, kg14, lightness, match and learning."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Simulations", "Equation reconciliation"]
+  }
+}

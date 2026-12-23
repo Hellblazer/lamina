@@ -1,0 +1,29 @@
+{
+  "tumbler": "1.12.369",
+  "headline": "Figure 13 (PDF 18): READ I gated dipoles under primary excitatory conditioning and extinction, where CS1-ON grows to 35.8476 and stays near that value during extinction.",
+  "headline_page": "18",
+  "one_line": "Grossberg-Schmajuk READ circuit: a gated dipole with habituating transmitters, simulated in primary conditioning and extinction. Figure 13's CS1-ON trace reaches 35.85 and persists.",
+  "equations_complete": false,
+  "missing_total": 9,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 3,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "state_variables": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 8,
+  "quantitative_target": true,
+  "items": [
+    {"item": "g, the transfer function of equations 6 to 9 (gate output signal from x1 and x2); no formula on any page", "class": "function-or-kernel", "page": "9", "status": "named_source_not_held", "source": "Grossberg 1972b (named for the gated dipole; not in collection)", "where": ""},
+    {"item": "I, tonic arousal in equations 4 and 5; no printed value (value 10 is inferred from the figure minima)", "class": "constant", "page": "8", "status": "no_source", "source": "", "where": ""},
+    {"item": "S, the constant total of sensory activation in equation 35; no value", "class": "constant", "page": "11", "status": "no_source", "source": "", "where": ""},
+    {"item": "J, the US input to the on-channel; qualitative only, no magnitude", "class": "input", "page": "9", "status": "no_source", "source": "", "where": ""},
+    {"item": "S_k, the magnitudes of the CS1 and CS2 sensory inputs; no values", "class": "input", "page": "16", "status": "no_source", "source": "", "where": ""},
+    {"item": "CS-US interval and trial timing of the Figure 12a protocol; onsets drawn without labelled intervals", "class": "input", "page": "16", "status": "no_source", "source": "", "where": ""},
+    {"item": "Initial state of the trial beyond the no-input equilibrium", "class": "initial-condition", "page": "10", "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration method (integrator not named)", "class": "numerical-procedure", "page": "17", "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration step size and time unit (Figure 12 and 13 time axes have no unit)", "class": "numerical-procedure", "page": "16", "status": "no_source", "source": "", "where": ""}
+  ]
+}

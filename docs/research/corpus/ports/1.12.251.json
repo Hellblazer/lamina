@@ -1,0 +1,124 @@
+{
+ "tumbler": "1.12.251",
+ "headline": "Ten-stack, ten-block blocks-world run of the bidirectional fuzzy ARTMAP, averaged over 100 experiments: category prediction in both directions, Figure 4.",
+ "headline_page": "p. 5",
+ "equations_complete": true,
+ "state_variables": 10,
+ "missing_constants": 9,
+ "missing_functions_or_kernels": 0,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 1,
+ "missing_numerical_procedure": 2,
+ "missing_total": 13,
+ "resolved_by_held": 0,
+ "named_source_not_held": 1,
+ "no_source": 12,
+ "quantitative_target": true,
+ "one_line": "A bidirectional fuzzy ARTMAP that links blocks-world actions to their sensory effects; the ten-stack run reaches about 0.9 category prediction by about 200 steps.",
+ "items": [
+  {
+   "item": "Choice parameter alpha for the ten-stack run (the two-stack value 0.001 is printed and does not carry over)",
+   "class": "constant",
+   "page": "p. 4-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Learning rate beta for the ten-stack run (the two-stack value 1 is printed; the authors call it harsh and point to Venturini's moyenne adaptive modifiee technique as applicable for a later choice)",
+   "class": "constant",
+   "page": "p. 4-5",
+   "status": "named_source_not_held",
+   "source": "Venturini (1994), moyenne adaptive modifiee; not in the collection",
+   "where": null
+  },
+  {
+   "item": "Baseline vigilance rho-bar^a of ART^a for the ten-stack run (two-stack value 0 is printed)",
+   "class": "constant",
+   "page": "p. 4-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Baseline vigilance rho-bar^b of ART^b for the ten-stack run (two-stack value 1.0 is printed)",
+   "class": "constant",
+   "page": "p. 4-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Mapfield vigilance rho^ab (eq. 5 resonance test); no value printed on any page",
+   "class": "constant",
+   "page": "pp. 2-4",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Mapfield vigilance rho^ba; no value printed on any page",
+   "class": "constant",
+   "page": "pp. 2-4",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Size of the temporary vigilance increase in ART^a after a mapfield mismatch; the page gives only the inequality that the increased value must exceed |x^a|/|I^a|",
+   "class": "constant",
+   "page": "p. 2",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Mapfield learning rate beta^ab (eqs. 6 and 9); no separate value printed",
+   "class": "constant",
+   "page": "pp. 2-3",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Mapfield learning rate beta^ba (eqs. 7 and 8); no separate value printed",
+   "class": "constant",
+   "page": "p. 3",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Initial values of the reverse mapfield weights w^ba; the paper states no initialization for them (forward mapfield and uncommitted categories start at 1)",
+   "class": "initial-condition",
+   "page": "pp. 2-3",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Action code encoding for ART^b: whether it is complement-coded, and its bit layout (the printed grip code 000111 has six bits against the stated length of 1 + ceil(log2 s))",
+   "class": "input",
+   "page": "p. 4",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Random-number seed and generator for the random action sequence",
+   "class": "numerical-procedure",
+   "page": "p. 4-5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  },
+  {
+   "item": "Run length and stopping rule for the ten-stack run (plot spans about 0 to 1500 explore steps; no stopping rule printed)",
+   "class": "numerical-procedure",
+   "page": "p. 5",
+   "status": "no_source",
+   "source": null,
+   "where": null
+  }
+ ]
+}

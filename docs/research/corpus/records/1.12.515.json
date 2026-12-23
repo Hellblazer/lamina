@@ -1,0 +1,127 @@
+{
+  "tumbler": "1.12.515",
+  "title": "Neocortical layer 6, a review",
+  "authors": ["Alex M. Thomson"],
+  "year": 2010,
+  "venue": "Frontiers in Neuroanatomy 4:13",
+  "verdict_note": "The paper is a review that prints no model equations (its equation table has no rows and no page prints a displayed equation, note Equations section, pages 1 to 11), so it is not a model and the verdict is not-a-model.",
+  "kind": "review",
+  "family": ["laminar-vision", "neuroscience-data"],
+  "tags": [
+    "layer-6",
+    "corticothalamic",
+    "corticocortical",
+    "claustrum-projecting",
+    "facilitating-synapse",
+    "depressing-synapse",
+    "binomial-release",
+    "nrt",
+    "end-inhibition",
+    "length-tuning",
+    "gain-control"
+  ],
+  "summary": "A review of neocortical layer 6 in primary sensory areas. It describes three pyramidal classes (corticothalamic, corticocortical and claustrum-projecting) by morphology, firing pattern, paired-recording synaptic outputs, inputs and thalamic targets. It argues that corticothalamic and corticocortical outputs differ in target choice and in short-term dynamics: corticothalamic outputs facilitate and mostly reach interneurons, while corticocortical outputs depress and reach pyramidal cells far more often. It reports the visual-thalamus functional roles proposed for layer 6 and marks which of them are disputed. The paper builds no model and runs no simulation.",
+  "named_models": ["binomial release model (Bremaud et al. 2007, cited)"],
+  "mechanisms": [
+    {"name": "facilitating corticothalamic local outputs", "what_it_does": "Layer 6 corticothalamic local synapses facilitate on repeated activation and frequently contact interneurons, rarely other pyramidal cells.", "page": 7},
+    {"name": "depressing corticocortical local outputs", "what_it_does": "Layer 6 corticocortical and claustrum-projecting local synapses depress and contact pyramidal cells more than four times as often as corticothalamic cells do.", "page": 5},
+    {"name": "binomial release", "what_it_does": "Pyramid-to-pyramid connections are described by quantal amplitude q, release site number n and release probability p, fitted in Bremaud et al. (2007).", "page": 5},
+    {"name": "reciprocal corticothalamic innervation with nRT collaterals", "what_it_does": "Upper layer 6 corticothalamic cells project back to the thalamic nucleus they receive input from and send collaterals to the reticular nucleus.", "page": null},
+    {"name": "modulatory corticothalamic synapses", "what_it_does": "Corticothalamic synapses on relay cells are small and distal, use NR2B and mGluR1 as well as AMPA receptors, and facilitate on repetitive activation; the review calls them modulatory, citing Sherman and Guillery (1998).", "page": 8},
+    {"name": "end-inhibition in layers 2 to 4", "what_it_does": "Layer 6 may contribute to end-inhibition in layers 2 to 4; the review reports that the effect is disputed.", "page": 11},
+    {"name": "length tuning and gain control in LGN and perigeniculate nucleus", "what_it_does": "Corticothalamic cells are proposed to influence length tuning, centre-surround antagonism and gain control of thalamic cells; the extent of this influence relative to local thalamic mechanisms is controversial.", "page": 11},
+    {"name": "large layer 4 basket-cell inhibition across layers 4 and 6", "what_it_does": "Large basket cells send axons from layer 4 into layer 6.", "page": null}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": null},
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "numerical integration method",
+      "time step",
+      "simulation settings",
+      "connection probabilities as numbers (hit rates given only in words)",
+      "synapse counts for layer 6 to layer 5 and layer 6 to layer 4 connections",
+      "facilitation time constants",
+      "species-matched parameter set"
+    ],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Corticothalamic and corticocortical pyramids differ in morphology and firing pattern: corticocortical and claustrum-projecting cells adapt strongly, corticothalamic cells fire near tonically", "source_cited": null},
+    {"finding": "Corticothalamic local outputs facilitate and rarely contact other pyramids; corticocortical outputs depress and contact pyramids far more often", "source_cited": ["Mercer et al. 2005", "West et al. 2006", "Bremaud et al. 2007"]},
+    {"finding": "Layer 6 to layer 4 connections are weak, with EPSPs of about 0.2 mV against 0.9 mV for layer 4 spiny-to-spiny connections", "source_cited": ["Tarczy-Hornoch et al. 1999"]},
+    {"finding": "Layer 6 corticocortical to layer 5 connections exceed 1 mV on average", "source_cited": ["Mercer et al. 2005"]},
+    {"finding": "Local layer 5 inactivation removes the matching component of layer 6 receptive fields, with the effect held over displacements up to 3 mm", "source_cited": ["Bolz and Gilbert 1989"]},
+    {"finding": "About 17% of layer 6 cells in V1 have receptive fields greater than 8 degrees", "source_cited": ["Grieve and Sillito 1991a"]},
+    {"finding": "Layer 6 sublayers project to the LGN parvocellular and magnocellular layers and to layer 4 subdivisions in macaque V1", "source_cited": ["Yoshioka et al. 1994"]},
+    {"finding": "Proportion of GABA-positive targets of layer 6 cells is 14% in rat in layers 4 and 5 and was described differently in a cat study", "source_cited": ["Staiger et al. 1996a", "McGuire et al. 1984"]}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "the paper builds no model, prints no equations and runs no simulation",
+      "no integration method, step or settings are printed",
+      "connection probabilities are given only in words",
+      "no synapse counts for layer 6 to layer 5 and layer 6 to layer 4 connections",
+      "no facilitation or depression time constants",
+      "no species-matched parameter set",
+      "the Mercer et al. (2005) pairs and the quantal amplitude spread (0.37 mV with 11 mV) are unresolved in the text"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "equations or kinetics for facilitation and depression from the paired-recording papers",
+      "the binomial fit values with their source checked (Bremaud et al. 2007)",
+      "the multicompartmental model of corticothalamic feedback (Emri et al. 2003), cited but not described here",
+      "connection probabilities and synapse counts from the cited anatomy studies"
+    ]
+  },
+  "builds_on": [
+    {"work": "Mercer et al. 2005", "relation": "cites-for-parameters"},
+    {"work": "West et al. 2006", "relation": "uses"},
+    {"work": "Bremaud et al. 2007", "relation": "cites-for-parameters"},
+    {"work": "Zarrinpar and Callaway 2006", "relation": "uses"},
+    {"work": "Tarczy-Hornoch et al. 1999", "relation": "cites-for-parameters"},
+    {"work": "Staiger et al. 1996a", "relation": "uses"},
+    {"work": "McGuire et al. 1984", "relation": "compares"},
+    {"work": "Beierlein and Connors 2002", "relation": "compares"},
+    {"work": "Bolz and Gilbert 1989", "relation": "uses"},
+    {"work": "Sherman and Guillery 1998", "relation": "uses"},
+    {"work": "Emri et al. 2003", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Bremaud et al. 2007 (binomial release fit values)",
+    "Emri et al. 2003 (multicompartmental model of corticothalamic feedback, not described in this paper)"
+  ],
+  "key_claims": [
+    {"claim": "Corticothalamic and corticocortical layer 6 pyramids differ in morphology, firing pattern and synaptic dynamics, and in their target choices", "page": 5},
+    {"claim": "Corticothalamic local outputs are facilitating and mostly reach interneurons, so they may prolong interneuron responses rather than activate them rapidly", "page": 7},
+    {"claim": "Corticocortical and claustrum-projecting local outputs are depressing and contact pyramidal cells far more often than corticothalamic cells do", "page": 5},
+    {"claim": "Corticothalamic cells may integrate layer 5 and corticocortical information with direct thalamic input; the author presents this as an inference from anatomy, not a tested result", "page": 6},
+    {"claim": "Layer 6 may modulate later components of layer 4 responses to novel stimuli", "page": 7},
+    {"claim": "Corticothalamic connections may synchronize thalamic inputs to cortex, which could influence cortical responsiveness", "page": 11}
+  ],
+  "limits_stated": [
+    "in vivo extracellular recordings often could not identify cell type",
+    "the weak layer 6 to layer 4 connection may reflect axons cut in slices",
+    "the layer 5 to layer 6 paired-recording sample was too small to estimate hit rates",
+    "unambiguous identification of inter-laminar connections needs dye-filling and full reconstruction, and the published examples are layer 5 to layer 6",
+    "the role of layer 6 in layer 4 end-inhibition is disputed, and the size of cortical influence on thalamus relative to local mechanisms is not settled"
+  ],
+  "open_points": [
+    "whether the layer 6 targets of laterally displaced layer 5 cells are corticocortical or corticothalamic cells, and whether either class has long receptive fields",
+    "the two Mercer et al. (2005) connections are described on page 6 (layer 5 to layer 6) and on page 7 (layer 6 corticocortical to layer 5) with cell-size labels that disagree; the text does not resolve this",
+    "the quantal amplitude for corticocortical outputs is printed as 0.37 mV with a spread of 11 mV (page 5); the spread is implausible for a quantal amplitude and is probably a printing or reading error, unchecked against the source",
+    "the site-count value for corticocortical outputs (9.9 with spread 12.6) carries a mV unit that the text does not explain",
+    "the difference in GABA-positive target proportions between the cat and rat studies is not explained by the text",
+    "the reference list was read from extracted text; bibliography pages 12 to 14 were not viewed"
+  ],
+  "lamina": [
+    "layer: bears on layers 6, 4 and 2/3 through the cell classes and connections of layer 6 (corticothalamic and corticocortical targets, layer 6 to layer 4 EPSP sizes, layer 6 role in layer 4 end-inhibition); data only, no layer equations",
+    "pathway: bears on facilitating and depressing short-term dynamics and binomial release values for pyramid-to-pyramid layer 6 connections; qualitative and experimental, with no term or learning law given"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters"]
+  }
+}

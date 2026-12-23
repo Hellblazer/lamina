@@ -1,0 +1,94 @@
+{
+  "tumbler": "1.89.27",
+  "title": "Fusion ARTMAP: An Adaptive Fuzzy Network for Multi-channel Classification",
+  "authors": ["Asfour, Y. R.", "Carpenter, G. A.", "Grossberg, S.", "Lesher, G. W."],
+  "year": 1993,
+  "venue": "Technical Report CAS/CNS-93-052, Boston University Center for Adaptive Systems and Department of Cognitive and Neural Systems",
+  "kind": "theory-no-equations",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": ["fusion-artmap", "fuzzy-artmap", "fuzzy-art", "match-tracking", "parallel-match-tracking", "selective-reset", "credit-assignment", "complement-coding", "symmetric-fusion-artmap", "parametric-bias", "multi-channel", "quadruped-mammal"],
+  "summary": "Fusion ARTMAP is a multi-channel supervised classifier from the ART family. Each sensor channel gets its own fuzzy ART module, and the channel codes feed one global fuzzy ARTMAP module. On a predictive error, parallel match tracking raises every channel's vigilance, and only the worst-matching module searches and resets. A symmetric variant replaces the map field with a global ART module and assigns channel roles by parametric bias. The paper prints no equations and no constant values. On the Quadruped Mammal database, two simulations report four unsupervised categories and 100% prediction within one presentation with 1000 exemplars, at about 1.5 times the connections and weights of a single-channel fuzzy ARTMAP. The missing-input and sensor-change claims are not tested.",
+  "named_models": ["Fusion ARTMAP", "Symmetric Fusion ARTMAP", "fuzzy ARTMAP", "fuzzy ART", "ARTMAP"],
+  "mechanisms": [
+    {"name": "complement coding", "what_it_does": "Turns the ART_a input a into A = (a, a^c) at field F_0^a, and B = (b, b^c) for ART_b. Unnumbered, printed in the Figure 1 caption and figure.", "page": "4"},
+    {"name": "match tracking", "what_it_does": "On disconfirmation by ART_b, inhibition of the map field raises the ART_a vigilance rho_a to just above the match value |x^a|/|A|, forcing a search for a category that predicts b or an uncommitted node. The text says the rise is the minimal amount needed.", "page": "3-4"},
+    {"name": "channel modules", "what_it_does": "One fuzzy ART module per sensor channel compresses that channel's input into a category code. The codes feed one global fuzzy ARTMAP module that makes the prediction.", "page": "4"},
+    {"name": "parallel match tracking", "what_it_does": "On a predictive error one nonspecific feedback signal goes to all channel modules and raises their vigilances together. Only the module with the poorest bottom-up/top-down match searches and resets; the other channels keep their active categories. The displayed ratio |x^an|/|I^an| is in Figure 4.", "page": "4; 7"},
+    {"name": "selective reset as credit assignment", "what_it_does": "The authors read the choice of which module resets as credit assignment, which builds a parsimoniously connected learned network. This is a claim about the design, not a tested result.", "page": "2"},
+    {"name": "global ART module (symmetric variant)", "what_it_does": "Replaces the inter-ART map field. It takes the outputs of all sensor and teacher classifiers and self-organizes them. Its learning rule is not stated to be the Section II rule.", "page": "5-6"},
+    {"name": "parametric bias and gain control", "what_it_does": "Each channel is set as input or teacher by a parametric bias, so the number of teacher channels is not fixed. Gain control is claimed to keep the system working when a channel's input is missing. No rule is given.", "page": "3; 5"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["a", "a^c", "A", "b", "b^c", "B", "x^a", "x^an", "I^an", "rho_a"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["rho_a value", "initial vigilance", "choice parameter", "learning rate", "vigilance increment", "Gaussian means and variances of the mammal attributes", "weight initialization", "global-module learning rule", "gain-control rule", "bias rule"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Simulation 1: unsupervised fuzzy ART on the 72-attribute vector", "figure": null, "shows": "Number of stable categories; four, one per mammal. No figure cited.", "inputs_printed": false},
+    {"name": "Simulation 2: multi-channel Fusion ARTMAP versus single-channel fuzzy ARTMAP on the merged vector", "figure": null, "shows": "Prediction rate on training and testing sets after one presentation: 100% on both with 1000 training exemplars. Single-channel system uses about 1.5 times the path connections and weights. No figure cited.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper prints no equations; the choice function, learning law and learning rate are described in words or absent.",
+      "rho_a is named but no value, increment or update rule is printed.",
+      "The minimax learning rule is named and not specified.",
+      "No weight initialization, global-module learning rule, gain-control rule or bias rule is given.",
+      "The paper is a classifier, not a laminar circuit."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fuzzy ARTMAP equations and parameters from Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992 (ref [4])",
+      "Fuzzy ART choice and learning equations from Carpenter, Grossberg and Rosen 1991 (ref [6])",
+      "Match tracking detail from Carpenter, Grossberg and Reynolds 1991 (ref [5])",
+      "The analysis behind the symmetric reduction, which the paper asserts without showing"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "extends"},
+    {"work": "Carpenter, Grossberg, Rosen 1991", "relation": "uses"},
+    {"work": "Carpenter, Grossberg, Reynolds 1991", "relation": "uses"},
+    {"work": "Chu and Aggarwal", "relation": "compares"},
+    {"work": "Bezdek 1981", "relation": "compares"},
+    {"work": "Pal and Dutta Majumder 1986", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Selective reset is a form of credit assignment that builds a parsimoniously connected learned network.", "page": "2"},
+    {"claim": "Channel-wise compression gives fewer paths and weights than a single-channel fuzzy ARTMAP on the merged vector.", "page": "5"},
+    {"claim": "Gain control keeps the system working when a channel's input is missing, and faulty sensors can be deleted and new ones added.", "page": "3"},
+    {"claim": "The symmetric version reduces functionally to the modular Section III system when one teacher channel is fixed.", "page": "5-6"},
+    {"claim": "With 1000 training exemplars the multi-channel system reaches 100% prediction on training and testing sets within one presentation.", "page": "5"}
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "Whether the 100% result holds across runs or is one run; whether the 1.5-times ratio is one run or an average.",
+    "Size of the testing set, and whether the 1000 exemplars were chosen or drawn from the generator.",
+    "The amount by which vigilances rise in parallel match tracking.",
+    "Whether the global ART module of Section IV uses the Section II choice and learning rules.",
+    "The symmetric reduction is asserted without its analysis.",
+    "The missing-data and sensor-change claims are not tested.",
+    "The year of Chu and Aggarwal (ref [7]) is not given."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "none; the paper prints no shunting rate or signal function."},
+    {"area": "pathway", "how": "none; no learning law or gating term is written out."},
+    {"area": "match", "how": "ART search and reset: match tracking and parallel match tracking, with the worst-matching channel module searching and resetting."},
+    {"area": "learning", "how": "names a minimax learning rule without specifying it; the global-module learning rule is not given."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equations (figure labels read from page, not extraction)"]
+  },
+  "verdict_note": "The paper prints no model equations on any of its seven pages (PDF pp. 3-7): the four unnumbered expressions are complement coding and match ratios from figures and captions, and the mechanisms are described in words."
+}

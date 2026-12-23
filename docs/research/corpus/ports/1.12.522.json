@@ -1,0 +1,108 @@
+{
+  "tumbler": "1.12.522",
+  "headline": "The gamma-Net trained on the full augmented BSDS500 set reaches F1 ODS 0.802 on object contour detection, against 0.806 for the BDCN and 0.803 for humans (Fig. 2a, PDF p. 6).",
+  "headline_page": "PDF p. 6",
+  "equations_complete": false,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 5,
+  "no_source": 6,
+  "one_line": "A recurrent gated convolutional contour detector (gamma-Net) that matches the BDCN on BSDS500, F1 ODS 0.802 against 0.806.",
+  "quantitative_target": true,
+  "state_variables": 1,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 4,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "items": [
+    {
+      "item": "Trained values of the fGRU gains mu, alpha, nu and omega; only their initial values (0, 0.1, 0, 0.1) are printed",
+      "class": "constant",
+      "page": "PDF pp. 5, 18",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Instance-normalisation regularisation constant eta; no value in the text (the IN form is cited to Ulyanov et al., 2016)",
+      "class": "constant",
+      "page": "PDF p. 18",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Top-down upsampling operator that resizes layer activity to the lower layer's resolution; no form given",
+      "class": "function-or-kernel",
+      "page": "PDF pp. 15, 16",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Max-pool window and stride of the bottom-up pass in Algorithm 1",
+      "class": "function-or-kernel",
+      "page": "PDF p. 15",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Operator in the candidate-state omega term (C^F * S): convolution or elementwise product; the printed sign is the convolution sign and the text does not settle the reading",
+      "class": "function-or-kernel",
+      "page": "PDF pp. 4, 18",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Table S1 1x1 convolutions to 8 channels (conv-4-up) and 16 channels (conv-3-up) before the 1x1 convolutions to 512 and 256; intent not stated",
+      "class": "function-or-kernel",
+      "page": "PDF p. 16",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Kernel initialisation (orthogonal), cited to Vorontsov et al. (2017); the procedure is not given",
+      "class": "initial-condition",
+      "page": "PDF p. 18",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Gate-bias initialisation for b_F and b_H (Chronos scheme, cited to Tallec and Ollivier, 2018); bias values not given",
+      "class": "initial-condition",
+      "page": "PDF p. 18",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "ILSVRC12-pretrained VGG16 weights of the BSDS backbone, named through the BDCN (He et al., 2019)",
+      "class": "initial-condition",
+      "page": "PDF p. 7",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "BSDS500 augmentation scheme; the text gives only the citation to Xie and Tu (2017)",
+      "class": "input",
+      "page": "PDF p. 8",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Total epoch cap (maximum run length); the stopping rule of 50 epochs without a fall in validation loss is printed, the cap is not",
+      "class": "numerical-procedure",
+      "page": "PDF p. 6",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

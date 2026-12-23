@@ -1,0 +1,158 @@
+{
+  "tumbler": "1.12.413",
+  "title": "A spectral network model of pitch perception",
+  "authors": ["Cohen", "Grossberg", "Wyse"],
+  "year": 1995,
+  "venue": "J. Acoust. Soc. Am. 98 (2), Pt. 1, August 1995, pp. 862-879",
+  "kind": "model",
+  "family": ["shunting-network-theory", "other"],
+  "tags": [
+    "spinet",
+    "pitch-perception",
+    "gammatone-filter-bank",
+    "erb-channels",
+    "on-center-off-surround",
+    "harmonic-summation",
+    "winner-take-all",
+    "dominance-region",
+    "tritone-paradox",
+    "rippled-noise",
+    "edge-pitch",
+    "phase-sensitivity"
+  ],
+  "summary": "The paper builds SPINET, a spectral network model of pitch perception. A gammatone filter bank with 512 ERB-spaced channels, a short-term power envelope, a broad bandpass, an on-center off-surround lateral interaction, and a weighted harmonic sum whose weights fall with harmonic number feed a winner-take-all choice of pitch. The same stage chain is shown to reproduce the dominance region, octave shifts for ambiguous complexes, the tritone paradox, rippled noise, narrow-band edge pitch and phase effects, without an attentional window. The authors state that the model gives too little difference between the 100 and 400 Hz pitch-shift slopes and does not reproduce the fundamental-frequency dependence of percent correct.",
+  "named_models": ["SPINET"],
+  "mechanisms": [
+    {"name": "gammatone filter bank", "what_it_does": "512 fourth-order gammatone filters with ERB-spaced centre frequencies from 50 Hz to 5 kHz, sampled at 16 kHz, bandwidth b = ERB/0.982", "page": 2},
+    {"name": "envelope", "what_it_does": "exponentially windowed measure of the square root of channel power, averaged over about 5 ms", "page": 2},
+    {"name": "broad bandpass", "what_it_does": "BB(f) = s f exp(-s f), lumping outer and middle ear transfer and phase locking", "page": 3},
+    {"name": "on-center off-surround lateral interaction", "what_it_does": "excitatory and inhibitory regions of 0.4 and 0.6 ERB, normalized to equal area so a flat spectrum gives zero output", "page": 3},
+    {"name": "harmonic weighting and summation", "what_it_does": "sums rectified lateral output at multiples of a candidate pitch, each weighted by h(m) = 1 - M log2(m), with M = 0.15", "page": 3},
+    {"name": "winner-take-all choice", "what_it_does": "selects the maximal pitch, said to be implementable by an on-center off-surround feedback network", "page": 3},
+    {"name": "partial masking and edge pitch", "what_it_does": "center-surround output produces partial masking and peaks at the edges of narrow noise bands", "page": 11},
+    {"name": "dominance region", "what_it_does": "relative heights of the two Plomp peaks shift with the harmonic count m", "page": 11},
+    {"name": "octave drop", "what_it_does": "for ambiguous components the pitch falls by an octave without an attentional window", "page": 12},
+    {"name": "within-channel phase interaction", "what_it_does": "phase effects arise from cancellation and reinforcement within the peripheral filters", "page": 14}
+  ],
+  "equations": {
+    "numbered_count": 15,
+    "state_variables": ["Y(f_i, n)", "S(f_i, n)", "P(p, n)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 17,
+    "not_printed": [
+      "coefficients of the four cascaded first-order digital filters",
+      "gain g of the rippled noise (eqs 10, 11, 14)",
+      "delay T as a number (eqs 10, 11, 14); Fig. 9 caption implies 5 ms",
+      "numerator of eq 14",
+      "meaning of m in eq 15",
+      "grid spacing of the 200 pitch channels",
+      "step size and tolerance of any integrator",
+      "level of the constant noise floor",
+      "width of the attentional window"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "no ODE integrator stated; filter bank realized as cascaded first-order digital filters; lateral stage solved algebraically at equilibrium with the current inputs",
+    "step": "sampling period 1/16 000 s",
+    "stated_on_page": 2
+  },
+  "simulations": [
+    {"name": "excitation and spectral representation", "figure": "Fig. 2", "shows": "six harmonics of 100 Hz from 1000 to 1500 Hz; excitation pattern and center-surround output with edge and partial-masking effects", "inputs_printed": true},
+    {"name": "tone with flat versus decreasing harmonic weight", "figure": "Fig. 4", "shows": "pitch activation for a 1 kHz tone with h = 1 (equal subharmonic peaks) and with a fall of 0.15 per octave (unique peak)", "inputs_printed": true},
+    {"name": "shifted harmonic complexes", "figure": "Fig. 6", "shows": "pitch shift against lowest harmonic number for six 100 Hz components, compared with Patterson and Wightman (1976) data", "inputs_printed": true},
+    {"name": "pitch-shift slopes for 100 and 400 Hz", "figure": "Fig. 7", "shows": "model slopes at harmonic points and endpoint to endpoint; too little difference between the two fundamentals", "inputs_printed": true},
+    {"name": "tritone paradox", "figure": "Fig. 8", "shows": "direction of the tritone interval against pitch class for octave-spaced complexes under a raised-cosine envelope", "inputs_printed": true},
+    {"name": "Cos+ and Cos- rippled noise", "figure": "Fig. 9", "shows": "one peak near 200 Hz for Cos+ and two peaks near 183 and 222 Hz for Cos-", "inputs_printed": false},
+    {"name": "narrow noise bands and edge pitch", "figure": "Fig. 10", "shows": "pitch function for 1/10, 1/5 and 2/5 octave bands centred at 500 Hz, averaged over ten trials", "inputs_printed": true},
+    {"name": "dominance region", "figure": "Fig. 11", "shows": "Plomp stimulus peaks for m from 1 to 5 at f0 = 100 and 1400 Hz", "inputs_printed": true},
+    {"name": "ambiguous region octave drop", "figure": "Fig. 12", "shows": "model pitch for four components spaced 200 Hz, octave drop without attentional window, with reprinted data in (a)", "inputs_printed": true},
+    {"name": "anharmonic comb-filtered noise", "figure": "Fig. 14", "shows": "pitch strength as lower harmonics are removed; octave peak weakens as the high-pass cutoff rises", "inputs_printed": false},
+    {"name": "Hartmann phase effect", "figure": "Fig. 15", "shows": "Euclidean distance between model pitch functions with and without a mistuned fourth harmonic, against its phase", "inputs_printed": true},
+    {"name": "three-tone quasi-FM stimulus, n = 12", "figure": "Fig. 16", "shows": "peak at f0 = 167 Hz, and peaks near 307 and 363 Hz with a dip near 333 Hz, at both phases", "inputs_printed": false},
+    {"name": "three-tone quasi-FM stimulus, n = 11", "figure": "Fig. 17", "shows": "main peak near 182 Hz with lower peaks near 166 and 200 Hz, and a single peak near 362 Hz for the higher pitches, at both phases", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "pitch shift begins with mistuning of a component and is negligible at about 8 percent", "source_cited": "Moore et al. (1985)"},
+    {"finding": "pitch shifts with shifted harmonic components", "source_cited": "Patterson and Wightman (1976); Schouten et al. (1962)"},
+    {"finding": "dominance region", "source_cited": "Plomp (1967); Ritsma (1967)"},
+    {"finding": "octave drop for ambiguous stimuli", "source_cited": "Gerson and Goldstein (1978)"},
+    {"finding": "tritone paradox", "source_cited": "Deutsch (1992a,b); Shepard (1964)"},
+    {"finding": "Cos+ and Cos- rippled noise pitch", "source_cited": "Bilsen and Ritsma (1970); Yost et al. (1978)"},
+    {"finding": "pitch of narrow noise bands and edge pitch", "source_cited": "von Bekesy (1963); Small and Daniloff (1967); Fastl (1971)"},
+    {"finding": "anharmonic comb-filtered noise and high-pass cutoff", "source_cited": "Raatgever and Bilsen (1991)"},
+    {"finding": "phase sensitivity with a mistuned fourth harmonic", "source_cited": "Hartmann (1988)"},
+    {"finding": "split-peak pitch for a quasi-FM three-tone stimulus", "source_cited": "Ritsma and Engel (1964)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "eq 7 leaves f_j unbound; the inner variable of the lateral sum must be read as a sum over channel frequencies, which the text implies",
+      "eq 14 is printed with no numerator, so the comb-filtered noise experiment cannot be reproduced exactly",
+      "eq 15 leaves m undefined and the middle term carries no printed coefficient, so the three-tone experiment cannot be reproduced exactly",
+      "g in eqs 10, 11 and 14 and T as a number are not printed",
+      "the constant noise floor for the f0 dependence is described in words only, with no level given",
+      "the attentional window is described in words only"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "coefficients of the four cascaded first-order digital filters, which the paper does not print",
+      "a reading of the f_j sum in eq 7",
+      "the numerator of eq 14 and values of g and T",
+      "the definition of m in eq 15",
+      "the grid spacing of the 200 pitch channels",
+      "the level of the constant noise floor and the width of the attentional window"
+    ]
+  },
+  "builds_on": [
+    {"work": "Holdsworth et al. (1988)", "relation": "cites-for-parameters"},
+    {"work": "Moore and Glasberg (1983)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg (1973, 1988)", "relation": "uses"},
+    {"work": "Grossberg (1976, 1982); Carpenter and Grossberg (1991); Kohonen (1989)", "relation": "compares"},
+    {"work": "Goldstein (1973); Goldstein et al. (1978)", "relation": "compares"},
+    {"work": "Gerson and Goldstein (1978)", "relation": "compares"},
+    {"work": "Yost and Hill (1979)", "relation": "compares"},
+    {"work": "Terhardt (1972, 1974); Terhardt et al. (1982a,b)", "relation": "compares"},
+    {"work": "Duifhuis et al. (1982); Scheffers (1983)", "relation": "compares"},
+    {"work": "Meddis and Hewitt (1991a,b)", "relation": "compares"},
+    {"work": "Wightman (1973a,b)", "relation": "compares"},
+    {"work": "Govindarajan et al. (1994)", "relation": "extends"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Moore and Glasberg (1983), for the ERB coefficients in eq 2",
+    "Holdsworth et al. (1988), for the derivation of b = ERB/0.982 in eq 3 and the gammatone filter"
+  ],
+  "key_claims": [
+    {"claim": "A harmonic weight that falls with harmonic number removes the need for an attentional window to stop subharmonic pitch matches", "page": 15},
+    {"claim": "The center-surround interaction produces noise suppression, partial masking and edge pitch", "page": 11},
+    {"claim": "The dominance region moves toward the lowest harmonic as the fundamental rises", "page": 11},
+    {"claim": "The pitch of a three-tone stimulus has a dip at 2 f0 for even n regardless of phase, and a peak at 2 f0 for odd n", "page": 15},
+    {"claim": "The octave drop for ambiguous components is reproduced without an attentional window", "page": 12}
+  ],
+  "limits_stated": [
+    "The model does not produce the fundamental-frequency dependence of percent correct that the optimal processor predicts and the data show; the authors suggest a constant noise floor as a fix, not tested in the text",
+    "The slope difference between 100 and 400 Hz fundamentals in the ambiguous region is too small; combination tones, secondary modes and a grouping mechanism are offered as explanations",
+    "The model has no integration over time on the scale of 100 ms, so Hartmann's long-term improvement is not reproduced",
+    "Frequency-specific attentional effects are sometimes operative, though the default expectation is unbiased",
+    "The appendix comparison of models is a quick comparison, and different incarnations of each model could change its entries"
+  ],
+  "open_points": [
+    "eq 7 uses f_j in the kernel without a sum that binds it",
+    "the numerator of eq 14 is not printed on the page",
+    "m in eq 15 is not defined on page 14",
+    "g and T in eqs 10, 11 and 14 are not printed; the Fig. 9 caption implies T = 5 ms through 1/T = 200 Hz",
+    "whether kappa_ex, kappa_in, M and s are fitted, chosen or taken from data is not settled; page 4 says the lateral interaction sizes were used to fit the pitch data without naming the constants",
+    "the constant noise floor and the attentional window are described in words only"
+  ],
+  "lamina": [
+    "kernel: eqs 6 and 7 are a lateral on-center off-surround in power-gain form with equal-area normalization; the paper does not use the shunting rate",
+    "pathway: eq 8 is a weighted sum of half-wave rectified lateral outputs with weights h(m), a weighted-sum term with a rectifier",
+    "cartword, listparse, kg14, laminart, lightness, fillingin, match, learning, layer: none"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A (page re-view, 6 changes), Audit B (sentence-level pass, 19 corrections), an equation reconciliation with a second transcription (2 rows differed, both note-correct on the page), and two Codex reconciliations (all disagreements settled on the page).",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment"]
+  },
+  "verdict_note": "Eq. (7) on page 3 leaves f_j unbound, and the filter bank on page 2 is given only as cascaded first-order digital filters whose coefficients are not printed, so no reported simulation can be rebuilt from the printed text alone."
+}

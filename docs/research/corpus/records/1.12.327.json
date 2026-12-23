@@ -1,0 +1,147 @@
+{
+  "tumbler": "1.12.327",
+  "title": "A Path Toward Explainable AI and Autonomous Adaptive Intelligence: Deep Learning, Adaptive Resonance, and Models of Perception, Emotion, and Action",
+  "authors": ["Stephen Grossberg"],
+  "year": 2020,
+  "venue": "Frontiers in Neurorobotics 14:36",
+  "kind": "review",
+  "family": ["art-unsupervised", "artmap-supervised", "boundary-surface-vision", "motor-control", "reinforcement-cogem", "deep-learning-or-transformer"],
+  "tags": ["art", "vigilance", "match-tracking", "fuzzy-artmap", "art-matching-rule", "facade", "motivator", "vite", "vam", "direct", "explainable-ai", "catastrophic-forgetting"],
+  "summary": "A review article arguing that Grossberg's biological ART-family and motor models are explainable, because their short-term memory activity and long-term memory weights can be inspected and interpreted. It sets them against back propagation and Deep Learning, which the author says suffer catastrophic forgetting and expose no short-term representation. It summarizes the ART Matching Rule, vigilance and reset, fuzzy ARTMAP, FACADE, ARTSTREAM, MOTIVATOR, VITE, VAM and SOVEREIGN. It reports no new simulations; the results it discusses come from earlier papers.",
+  "named_models": ["ART", "ART 1", "ARTMAP", "Fuzzy ARTMAP", "FACADE", "ARTSTREAM", "MOTIVATOR", "VITE", "VAM", "DIRECT", "DIVA", "SOVEREIGN", "SOVEREIGN2", "GridPlaceMap", "CRIB", "3D ARTSCAN Search"],
+  "mechanisms": [
+    {"name": "ART Matching Rule", "what_it_does": "Top-down on-center off-surround expectation that adds to F1 and forms the attentional focus X* of matched features.", "page": 7},
+    {"name": "Orienting system and vigilance", "what_it_does": "Fires a non-specific reset to F2 when rho times the input norm exceeds the matched activity; the vigilance inequality is printed.", "page": 14},
+    {"name": "Feature-category resonance", "what_it_does": "F1 and F2 resonance synchronizes and prolongs their activity and triggers LTM learning in both pathways.", "page": 9},
+    {"name": "Match tracking (minimax learning)", "what_it_does": "Raises ARTa vigilance just above the analog match when ARTb makes a predictive error.", "page": 12},
+    {"name": "Fuzzy ARTMAP hyper-rectangles", "what_it_does": "Fuzzy ARTMAP weights read as hyper-rectangles, which the author calls fuzzy IF-THEN rules; the maximal rectangle size is bounded as vigilance falls.", "page": null},
+    {"name": "Complement coding", "what_it_does": "Codes each input as (a, a^c) with a^c = 1 - a before ARTa and ARTb.", "page": 14},
+    {"name": "Shunting on-center off-surround competition", "what_it_does": "Recurrent competition at F2 that selects a winning category Y; described in words, no shunting equation printed.", "page": 6},
+    {"name": "VITE difference vector", "what_it_does": "Computes D as target minus present position; the outflow [D]+G integrates P until P = T, with [D]+ = max(D, 0) printed.", "page": 18},
+    {"name": "VAM mismatch learning", "what_it_does": "Calibrates T-to-D gains until they match P-to-D gains, using opponent ERG+ and ERG- signals and a Now Print gate.", "page": 19},
+    {"name": "What and Where streams", "what_it_does": "What stream uses excitatory matching and match learning; Where stream uses inhibitory matching and mismatch learning.", "page": 18},
+    {"name": "FACADE boundary-surface filling-in", "what_it_does": "Boundary contour signals gate color-selective filling-in domains; feature contour signals are captured where the two align. Drawn as a schematic, no equations.", "page": 15},
+    {"name": "Surface-shroud and stream-shroud resonance", "what_it_does": "Link V4 surfaces to parietal cortex and auditory streams; claimed to support conscious seeing and hearing.", "page": 16},
+    {"name": "Drive-value resonance", "what_it_does": "Reciprocal lateral hypothalamus and amygdala connections form drive-value resonances in the MOTIVATOR macrocircuit.", "page": 17}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["I (input)", "X* (matched F1 activity)", "Y (F2 winning category)", "rho (vigilance)", "D (difference vector)", "[D]+", "P (present position)", "T (target position)", "G (GO signal)", "a, a^c, b, b^c (complement-coded inputs)", "delta_k, delta_j (back propagation errors, Figure 1)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": ["shunting constants", "VITE rate constants", "adaptive-weight learning rate", "choice-rule constants", "bias terms theta_j and theta_k (named, unvalued)", "lambda of the Kirkpatrick et al. 2017 method (named, unvalued)", "fuzzy ARTMAP parameters", "VAM parameters", "DIRECT parameters", "DIVA parameters", "MOTIVATOR parameters", "learning rate of the alphabet simulation (called high, no number)"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "ABCAD catastrophic forgetting, without and with the ART Matching Rule", "figure": "Figures 5 and 6 (from Carpenter and Grossberg 1987)", "shows": "Unstable coding without the matching rule and stable coding with it, over 15 learning trials; the Figure 5 constraint display is printed.", "inputs_printed": true},
+    {"name": "Alphabet categorization at vigilance 0.5 and 0.8", "figure": "Figure 7 (from Carpenter and Grossberg 1987)", "shows": "Letters A to T learned as 4 categories at rho = .5 and 9 at rho = .8.", "inputs_printed": true},
+    {"name": "VITE comparison with monkey cell PCA217.S03", "figure": "Figure 13 (data from Georgopoulos et al. 1982)", "shows": "The difference vector V, GO signal G, position P and outflow dP/dt time courses, described as matching the recorded response shape.", "inputs_printed": null},
+    {"name": "DIRECT tool use and reaching", "figure": "Figure 14 is a block diagram; results described in text (Bullock et al. 1993)", "shows": "First-try reaching with a fixed elbow is accurate; blindfolded memory-guided reaching is nearly accurate. Text only.", "inputs_printed": false},
+    {"name": "VAM circular reaction", "figure": null, "shows": "Workspace sampling in the critical period and learning of LTM traces; described with no plot (Gaudiano and Grossberg 1991, 1992).", "inputs_printed": null},
+    {"name": "CRIB joint attention and imitation", "figure": null, "shows": "Said to explain and simulate joint attention and imitation, with no quantitative result.", "inputs_printed": null},
+    {"name": "DIVA speech acquisition and coarticulation", "figure": "Figure 14 is a block diagram (Guenther 1995)", "shows": "Described in words; no simulation plot or data in this paper.", "inputs_printed": false},
+    {"name": "SOVEREIGN route learning in virtual reality", "figure": null, "shows": "Said to be demonstrated; no figure or data in this paper.", "inputs_printed": null},
+    {"name": "GO-signal gait control of bipeds and quadrupeds", "figure": null, "shows": "Described in words (Pribe et al. 1997); no figure or data in this paper.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Catastrophic forgetting under the ABCAD list sequence, and its prevention by the ART Matching Rule", "source_cited": "Carpenter and Grossberg 1987"},
+    {"finding": "Alphabet category learning at vigilance 0.5 and 0.8", "source_cited": "Carpenter and Grossberg 1987"},
+    {"finding": "Monkey cell PCA217.S03 responses during reaching, matched by the VITE difference vector", "source_cited": "Georgopoulos et al. 1982"},
+    {"finding": "Motor-equivalent reaching with tools and clamped joints", "source_cited": "Bullock et al. 1993"},
+    {"finding": "Speech acquisition and coarticulation", "source_cited": "Guenther 1995"},
+    {"finding": "Visual neglect, agnosia and sustained attention deficits after parietal lesion", "source_cited": "clinical citations (not named in the note)"},
+    {"finding": "Social place cells in the bat hippocampus", "source_cited": "Omer et al. 2018"},
+    {"finding": "Gait transitions in bipeds and quadrupeds", "source_cited": "Pribe et al. 1997"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Review article: it summarizes other models and prints no full circuit with all equations.",
+      "Shunting equations, adaptive-weight laws, VITE rate constants, learning rate and choice-rule constants are not printed.",
+      "Only a few inline relations are printed: the vigilance inequality, complement coding, [D]+ = max(D, 0), the outflow product, the Figure 1 back propagation terms, and the Figure 5 input constraints.",
+      "VAM, DIRECT, DIVA, FACADE, MOTIVATOR, ARTSTREAM and SOVEREIGN are described in words only."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Carpenter and Grossberg 1987, 1988 for the ART 1 search cycle and dynamics",
+      "Bullock and Grossberg 1988, 1989 for VITE",
+      "Gaudiano and Grossberg 1991, 1992 for VAM",
+      "Bullock et al. 1993 for DIRECT",
+      "Guenther 1995 for DIVA",
+      "Grossberg and Zajac 2017 for FACADE",
+      "Grossberg et al. 2004 for ARTSTREAM",
+      "Gnadt and Grossberg 2008 for SOVEREIGN"
+    ]
+  },
+  "verdict_note": "The paper is about ART, VITE, VAM and the other models but prints neither the shunting nor the adaptive-weight equations of ART and no G or T equation for VITE (Section 5.2, p. 18), and it sends the reader to Carpenter and Grossberg 1987, 1988 and Bullock and Grossberg 1988 for them, so the equations needed to build the models are not in this paper.",
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987, 1988", "relation": "uses"},
+    {"work": "Carpenter et al. 1991", "relation": "uses"},
+    {"work": "Carpenter et al. 1992; Carpenter and Markuzon 1998", "relation": "uses"},
+    {"work": "Grossberg 1973, 1976a,b, 1978, 1980, 2017b", "relation": "uses"},
+    {"work": "Bullock and Grossberg 1988", "relation": "uses"},
+    {"work": "Gaudiano and Grossberg 1991, 1992", "relation": "uses"},
+    {"work": "Bullock et al. 1993", "relation": "uses"},
+    {"work": "Guenther 1995", "relation": "uses"},
+    {"work": "Gnadt and Grossberg 2008", "relation": "uses"},
+    {"work": "Grossberg 2019a", "relation": "uses"},
+    {"work": "Grossberg and Pilly 2014", "relation": "uses"},
+    {"work": "Grossberg and Vladusich 2010", "relation": "uses"},
+    {"work": "Grossberg et al. 2004", "relation": "uses"},
+    {"work": "Grossberg and Zajac 2017", "relation": "uses"},
+    {"work": "Dranias et al. 2008", "relation": "uses"},
+    {"work": "Rumelhart et al. 1986; Werbos 1974", "relation": "compares"},
+    {"work": "Hinton et al. 2012; LeCun et al. 2015", "relation": "compares"},
+    {"work": "McCloskey and Cohen 1989; Ratcliff 1990; French 1999", "relation": "compares"},
+    {"work": "Kirkpatrick et al. 2017", "relation": "compares"},
+    {"work": "Velez and Clune 2017; Clune et al. 2013", "relation": "compares"},
+    {"work": "Yao 1999", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg 1987, 1988 (ART 1; shunting and weight laws not printed)",
+    "Bullock and Grossberg 1988, 1989 (VITE; no equation for G or T printed)",
+    "Gaudiano and Grossberg 1991, 1992 (VAM)",
+    "Bullock et al. 1993 (DIRECT)",
+    "Guenther 1995 (DIVA)",
+    "Cao and Grossberg 2012 (spiking conversion, cited with no step size)"
+  ],
+  "key_claims": [
+    {"claim": "Back propagation and Deep Learning cannot solve the stability-plasticity dilemma or the explainability problem, and ART overcomes the 17 computational problems of back propagation listed in the author's 1988 article.", "page": 5},
+    {"claim": "The STM activity patterns and LTM weights of these models can be inspected and interpreted, so they are explainable.", "page": 1},
+    {"claim": "ART learns on-line, with local computations, without labeled data and without catastrophic forgetting.", "page": 6},
+    {"claim": "ART match learning and VAM mismatch learning together form a self-stabilizing system.", "page": 21},
+    {"claim": "Conscious states are resonant states, and surface-shroud and stream-shroud resonances support conscious seeing and hearing (Section 5.1).", "page": null}
+  ],
+  "limits_stated": [
+    "The ART catastrophic-forgetting result depends on the ART Matching Rule (Section 2.8).",
+    "The fuzzy ARTMAP algebra is not reviewed in the paper (Section 2.14).",
+    "The STM representations of SOVEREIGN and SOVEREIGN2 are explainable in principle, not demonstrated (end of Section 6.3).",
+    "No experiment is reported as performed for this paper, and the paper gives no list of open problems for its models."
+  ],
+  "open_points": [
+    "No numerical method or step size is stated.",
+    "The VITE parameter set is said to be used but no values are given.",
+    "Parameters of fuzzy ARTMAP, VAM, DIRECT, DIVA and MOTIVATOR are not given.",
+    "Whether the reference list is complete is not checked item by item for pages 1 to 24; the reference pages 25 and 26 show each entry once.",
+    "The text layer is damaged (repeated paragraphs, spliced references); the page views resolved the equations and figure readings."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Prints the thresholded difference [D]+ = max(D, 0) (p. 18), a signal function. No shunting rate is printed."},
+    {"area": "pathway", "how": "VAM mismatch learning and the ERG+/ERG- gates are described in words (p. 19); the adaptive-weight laws are not printed."},
+    {"area": "layer", "how": "Table 1 names the What and Where streams (p. 18); no assignment to layers 6, 4 or 2/3."},
+    {"area": "listparse", "how": "The ABCAD list sequence (Figures 5 and 6) is the paper's catastrophic-forgetting test; no list-parsing model is printed."},
+    {"area": "fillingin", "how": "FACADE boundary-gated filling-in (FIDOs) is drawn as a schematic (Figure 10, p. 15); no equations are printed."},
+    {"area": "match", "how": "ART Matching Rule (p. 7), match tracking (p. 12) and the vigilance inequality rho|I| - |X*| <= 0 (p. 14) bear on ART search and reset."},
+    {"area": "learning", "how": "ART match learning and VAM mismatch learning are named (pp. 18, 21); the learning rate is not given."},
+    {"area": "cartword", "how": "none"},
+    {"area": "kg14", "how": "none"},
+    {"area": "laminart", "how": "none"},
+    {"area": "lightness", "how": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A, Audit B, an equation reconciliation and a Codex reconciliation, with corrections applied in each.",
+    "sections_flagged_uncertain": ["Uncertain (reference list completeness)", "Index quality (extraction damage)"]
+  }
+}

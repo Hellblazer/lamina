@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.532",
+  "title": "Learning long-range spatial dependencies with horizontal gated recurrent units",
+  "authors": ["Linsley", "Kim", "Veerabadran", "Windolf", "Serre"],
+  "year": 2018,
+  "venue": "NIPS 2018 (32nd Conference, Montreal); arXiv:1805.08315v4",
+  "kind": "model",
+  "family": ["deep-learning-or-transformer", "boundary-surface-vision"],
+  "tags": [
+    "hgru",
+    "pathfinder",
+    "contour-integration",
+    "shunting-inhibition",
+    "gru-gates",
+    "time-gain",
+    "symmetric-kernel",
+    "association-field",
+    "eigenconnectivity",
+    "batch-normalization",
+    "synthetic-contours",
+    "bsds500"
+  ],
+  "summary": "The paper turns the contextual recurrent circuit of Mely et al. (2018) into a trainable convolutional layer, the horizontal gated recurrent unit (hGRU). It adds GRU-style gates, symmetric channel-wise horizontal kernels, a squashing nonlinearity and a learned per-timestep time-gain, and derives the discrete form by Euler integration. On the Pathfinder contour-tracing task one hGRU layer solves all three path lengths at 4, 6 and 8 timesteps with far fewer parameters than the feedforward baselines; among those, only the 152-layer ResNet also solved it. The learned kernels resemble association fields, and on a synthetic contour task accuracy falls with paddle spacing in a pattern like human data.",
+  "named_models": ["hGRU", "hGRU-BN", "GRU", "GRU-2L", "ResNet-18", "ResNet-50", "ResNet-152", "FCN", "U-Net", "SegNet", "Highway networks"],
+  "mechanisms": [
+    {"name": "Gain gate G(1)", "what_it_does": "Gate G(1)[t] = sigma(U(1) * H(2)[t-1] + b(1)) that scales the horizontal inhibition drive.", "page": 4},
+    {"name": "Shunting horizontal inhibition", "what_it_does": "C(1)[t] = W * (G(1)[t] times H(2)[t-1]) acts on the feedforward drive X through linear (mu) and quadratic (alpha) terms: H(1)[t] = zeta(X - C(1)[t](alpha H(2)[t-1] + mu)), with zeta tanh.", "page": 4},
+    {"name": "Horizontal excitation and candidate", "what_it_does": "C(2)[t] = W * H(1)[t]; the candidate combines H(1)[t] with the excitation through k-vectors kappa, beta and omega, with a peephole from H(1)[t].", "page": 5},
+    {"name": "Mix gate G(2) and time-gain", "what_it_does": "G(2)[t] = sigma(U(2) * H(1)[t] + b(2)); H(2)[t] = eta_t (H(2)[t-1](1 - G(2)) + candidate times G(2)), with a learned per-timestep time-gain eta_t.", "page": 5},
+    {"name": "Symmetric channel-wise horizontal kernel", "what_it_does": "W is constrained to be symmetric across the two channel indices, which the paper says reduces learnable parameters by nearly half.", "page": 4},
+    {"name": "Batch-normalized variant (hGRU-BN)", "what_it_does": "Batch normalization added to the gates, the inhibition and the excitation computations (Eqs 16 to 20).", "page": 18}
+  ],
+  "equations": {
+    "numbered_count": 20,
+    "state_variables": ["H(1)", "H(2)", "G(1)", "G(2)", "C(1)", "C(2)", "candidate H~(2)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 30,
+    "not_printed": [
+      "eta_t values (learned T-dimensional time-gain)",
+      "entries of U(1), U(2)",
+      "bias values b(1), b(2)",
+      "epsilon in the batch-normalization definition",
+      "explicit formula for the gate nonlinearity sigma",
+      "Gabor wavelength, phase and envelope; difference-of-Gaussian parameters",
+      "Table S1 generator values (r, k, l, d, m, c)",
+      "learned weight values"
+    ],
+    "table_page": 17
+  },
+  "integration": {
+    "method": "Euler integration of the continuous circuit; training by gradient descent with Adam",
+    "step": "h = eta / epsilon^2",
+    "stated_on_page": 14
+  },
+  "simulations": [
+    {"name": "Pathfinder accuracy and learning rate", "figure": "Fig. 3a and 3b", "shows": "Accuracy falls monotonically with path length for each recurrent model; the 8-timestep hGRU is least strained by length; its ALC is rivaled only by U-Net.", "inputs_printed": true},
+    {"name": "Minimum timesteps", "figure": "Fig. 3a (first two columns)", "shows": "4, 6 and 8 timesteps suffice for path lengths 6, 9 and 14.", "inputs_printed": true},
+    {"name": "Lesion and control recurrent models", "figure": "Fig. S4 (p. 20); Fig. 3a control without time-gain", "shows": "Lesioned hGRUs and a one-layer GRU fall below the full hGRU; GRU-2L solves only length 6; hGRU-BN and nonnegative hGRU solve the task.", "inputs_printed": true},
+    {"name": "Feedforward screen", "figure": "Fig. 3a (pp. 6 to 7)", "shows": "Dilated and non-local variants make no discernible difference; 1-layer models do best on length 6 only; 3 layers rescue most; only the 5-layer large-kernel model comes close on length 14, slowly.", "inputs_printed": true},
+    {"name": "ResNets and per-pixel models", "figure": "Fig. 3a to 3c (pp. 7 to 8); Fig. S4", "shows": "Only ResNet-152 solves the challenge, at nearly 1000 times the hGRU parameters; FCN learns all conditions at 200 times; U-Net and SegNet reach accuracy at 350 and 400 times.", "inputs_printed": true},
+    {"name": "Parameter efficiency", "figure": "Fig. 3c", "shows": "Length-14 accuracy against model size as a multiple of the hGRU.", "inputs_printed": true},
+    {"name": "Learned kernel eigenconnectivity", "figure": "Fig. 5a and 5b (pp. 19 to 20); Fig. S5 (p. 21)", "shows": "PCA components of learned horizontal kernels from Pathfinder and BSDS500 show near-excitatory and far-inhibitory surrounds and collinear excitation with orthogonal inhibition; Pathfinder is less clean than BSDS.", "inputs_printed": true},
+    {"name": "Synthetic contour human comparison", "figure": "Fig. S6 (p. 22)", "shows": "BSDS-trained hGRU fine-tuned per condition is more accurate than the human average and shows similar straining with paddle spacing; correlation 0.947.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Accuracy falls with paddle spacing on straight-contour saliency, in a pattern like human contour data", "source_cited": "Li and Gilbert (2002)"},
+    {"finding": "Time dependence of accuracy, consistent with the accuracy-reaction-time tradeoff", "source_cited": "Houtkamp and Roelfsema (2010)"},
+    {"finding": "Learned kernels resemble cortical association fields with near-excitatory, far-inhibitory surrounds", "source_cited": "Field, Hayes and Hess (1993)"}
+  ],
+  "verdict_note": "Kind model stands: the hGRU forward pass is printed as Eqs. (3) to (9) on pp. 4 to 5, but every Pathfinder simulation needs the generator values of Table S1, which p. 17 defines without numbers, so a port must choose them; verdict partly stands.",
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Trained weights are not printed; a port has to learn them, and the training procedure is needed as well as the equations",
+      "Entries of U(1), U(2), the biases b(1), b(2) and the batch-normalization epsilon are not printed",
+      "The gate nonlinearity sigma has no printed formula beyond its [0, 1] range",
+      "Eq. (12) second row carries label G(1)[t] over mix-stage terms; the intended label and time index are unsettled",
+      "Input-stage Gabor and difference-of-Gaussian parameters beyond 12 orientations and 2 phases are not printed",
+      "The paper does not describe how gradients are propagated through the timesteps"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Training procedure details: Adam, learning rate 1e-3, batch 32, 2 epochs (given in the paper, but the initialization scheme is only cited)",
+      "The chronos bias initialization scheme (cited, not described)",
+      "The Pathfinder generator with Table S1 values, which the paper does not print",
+      "BSDS500 data and the first two VGG16 blocks if the BSDS-trained results are to be reproduced"
+    ]
+  },
+  "builds_on": [
+    {"work": "Mely, Linsley and Serre (2018)", "relation": "uses"},
+    {"work": "Cho et al. (2014)", "relation": "extends"},
+    {"work": "Li and Gilbert (2002)", "relation": "uses"},
+    {"work": "He et al. (2016)", "relation": "compares"},
+    {"work": "Long et al. (2015)", "relation": "compares"},
+    {"work": "Ronneberger et al. (2015)", "relation": "compares"},
+    {"work": "Badrinarayanan et al. (2017)", "relation": "compares"},
+    {"work": "Houtkamp and Roelfsema (2010)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "One hGRU layer solves all three Pathfinder datasets (path lengths 6, 9 and 14) at 4, 6 and 8 timesteps, the minimum for each set", "page": 6},
+    {"claim": "Only the 152-layer ResNet among the feedforward baselines solved the challenge, with nearly 1000 times the hGRU parameters", "page": 8},
+    {"claim": "The hGRU's horizontal interactions, linear and quadratic, are needed for the Pathfinder result, since lesioned variants do worse", "page": 6},
+    {"claim": "The learned horizontal kernels resemble cortical association fields and near-excitatory, far-inhibitory surrounds", "page": 9},
+    {"claim": "The learned time-gain improves model performance", "page": 5}
+  ],
+  "limits_stated": [
+    "The eigenconnectivity from Pathfinder is less clean than the BSDS one; the authors ascribe this to different image statistics (p. 20)",
+    "The hGRU is more accurate than the human average on the synthetic contour task; the paper reports similar straining rather than a matched accuracy level (p. 22)",
+    "The main normalization is a constrained form of batch normalization; the full batch-normalized variant also works (p. 18)",
+    "Datasets are stated as available upon request; a code URL is printed on p. 18"
+  ],
+  "open_points": [
+    "Venue and year: NIPS 2018 is printed on p. 1 and the arXiv stamp reads 11 Jun 2019; the note records only the catalog year 2018 as a choice",
+    "Human-comparison condition count: 28 total (line 548) against 4 lengths by 5 spacings (20) in the SCD description",
+    "Meaning of Eq. (12) second row: label G(1)[t] over mix-stage terms, index n; whether it is a typo for G(2)",
+    "Whether the batch-normalized hGRU is the one behind the main Pathfinder results or a variant; the main text reports the constrained form",
+    "Values of learned parameters and the exact form of the time-gain across timesteps",
+    "Table S2 is referenced on p. 3 but is not in the paper; Fig. 5 and Fig. S6 are cited inconsistently for the kernel visualization",
+    "The printed_count of 30 was tallied by hand from the note's Parameters and Simulations sections and may be off by a few"
+  ],
+  "lamina": {
+    "kernel": "Eq. (5) has a shunting horizontal term (alpha H(2)[t-1] + mu) acting on the drive and a tanh squashing as the signal function; it is not the lamina shunting rate itself.",
+    "pathway": "Gated terms with gates G(1), G(2) (sigma, normalized to [0, 1]) (Eqs 3, 6), the mix update with time-gain eta_t (Eq 9) and the symmetric kernel W (Eqs 4, 7) are the nearest pathway terms.",
+    "layer": "none",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "none",
+    "learning": "Training is by Adam gradient descent with batch normalization in the variant (Eqs 16 to 20); the paper states no instar or outstar law."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (label 12 row)", "Index quality"]
+  }
+}

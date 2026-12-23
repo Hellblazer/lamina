@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.347",
+  "headline": "Full What-and-Where system (fuzzy ARTMAP on the What stream, Kalman tracks on the Where stream, evidence accumulation per track) on the radar pulse data, scored by hit rate and false-alarm rate against training fraction (Figure 7, Section 7.3).",
+  "headline_page": "PDF p. 27 (Figure 7); text PDF pp. 25 to 26",
+  "one_line": "Fuzzy ARTMAP classifies radar pulses; Kalman tracks group them by emitter. Trained on 0.5 percent of data, the full system reaches 96.9 percent hit rate.",
+  "equations_complete": false,
+  "state_variables": 9,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "Kalman state-transition model for each track (the predicted-position model that gives x̂_h and Λ_h); its form is not printed",
+      "class": "function-or-kernel",
+      "page": 23,
+      "status": "named_source_not_held",
+      "source": "none held",
+      "where": "Paper cites Bar-Shalom and Li (1993) and Blackman (1986) for Kalman tracking; neither title is in titles.tsv"
+    },
+    {
+      "item": "Kalman process noise value",
+      "class": "constant",
+      "page": 23,
+      "status": "named_source_not_held",
+      "source": "none held",
+      "where": "Not printed on pp. 23 to 25; same cited sources as the state-transition model, neither held"
+    },
+    {
+      "item": "Kalman measurement noise value",
+      "class": "constant",
+      "page": 23,
+      "status": "named_source_not_held",
+      "source": "none held",
+      "where": "Not printed on pp. 23 to 25; same cited sources as the state-transition model, neither held"
+    },
+    {
+      "item": "Where resolution sigma, which sets the initial track covariance Lambda_H = sigma^2 I_M at each new track",
+      "class": "initial-condition",
+      "page": 23,
+      "status": "no_source",
+      "source": "none",
+      "where": "Named only as the resolution of the Where measurements; no value and no source printed"
+    },
+    {
+      "item": "Radar pulse data set (about 52,192 tagged pulses from 34 modes of 15 radar types, from a field trial)",
+      "class": "input",
+      "page": 10,
+      "status": "named_source_not_held",
+      "source": "none held",
+      "where": "Data source named as the Defence Research Establishment Ottawa field trial (p. 10); the paper gives a description only, and no data-set title is in titles.tsv"
+    },
+    {
+      "item": "Numerical procedure for the Kalman prediction and filtering steps (integration scheme and time step between pulses)",
+      "class": "numerical-procedure",
+      "page": 25,
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 25 names Matlab only; the note records that no numerical method and no step size is printed, and the classifier learns per pattern"
+    },
+    {
+      "item": "Symbol l in the lower limit i-(l+1) of the moving-average PRI equation (Eq 11), used for constant-PRI emitters",
+      "class": "equation",
+      "page": 25,
+      "status": "no_source",
+      "source": "none",
+      "where": "p. 25 leaves l undefined; p. 26 gives Delta as the pulses in a window of the last 5 PRIs, which does not fix l"
+    }
+  ]
+}

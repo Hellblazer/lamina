@@ -1,0 +1,127 @@
+{
+  "tumbler": "1.12.568",
+  "title": "Stochastic completion fields: a neural model of illusory contour shape and salience",
+  "authors": ["Lance R. Williams", "David W. Jacobs"],
+  "year": 1997,
+  "venue": "Neural Computation",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "stochastic-completion-field",
+    "random-walk-prior",
+    "illusory-contour",
+    "source-sink-factorization",
+    "curve-of-least-energy",
+    "ehrenstein-figure",
+    "kanizsa-figures",
+    "steerable-filter-keypoints",
+    "green-function-monte-carlo"
+  ],
+  "summary": "The paper defines a stochastic completion field: for each position and orientation, a relative likelihood that a particle leaving a source reaches a sink through that state under a directional random walk with Gaussian heading noise and exponential decay. The field is the product of a source field and a sink field, each a convolution with a Green's function that the authors estimate by Monte Carlo. The appendix shows that the most likely discrete path is the discrete curve of least energy, which becomes the continuous curve in the small-step limit. The results are demonstrations, not data fits: two source-sink pairs, the Ehrenstein figure, a pacman corner and Kanizsa figures. The paper claims that one assumption, a random walk prior, yields illusory contour shape and salience. It states that it does not model brightness, modal versus amodal status or surface topology.",
+  "named_models": ["stochastic completion field"],
+  "mechanisms": [
+    {"name": "Directional random walk prior", "what_it_does": "A particle moves at constant speed, its heading changes by Gaussian noise with variance sigma squared, and it decays at a rate set by tau.", "page": 6},
+    {"name": "Green's function G' (decayed transition kernel)", "what_it_does": "Time integral of the transition density weighted by e^(-t/tau); the authors estimate it by Monte Carlo, not in closed form.", "page": 9},
+    {"name": "Source field p'", "what_it_does": "Integral over time of the position-orientation density started from the source distribution, computed as a convolution with G'.", "page": 9},
+    {"name": "Sink field q'", "what_it_does": "Same form as the source field, with G' applied from the state to the sink distribution.", "page": 11},
+    {"name": "Completion field C = p' q'", "what_it_does": "Pointwise product of source and sink fields; the paper tentatively identifies this third layer with V2 neurons.", "page": 11},
+    {"name": "Curve of least energy as maximum likelihood path", "what_it_does": "The most likely discrete path has energy equal to a weighted sum of segment count and squared exterior angles; in the small-step limit it becomes the continuous curve of least energy.", "page": 20},
+    {"name": "Steerable one-sided filter key points", "what_it_does": "Maximum and minimum of an oriented filter response give sources and sinks at corners (pacman corner); unit mass is split between two orientations 10 degrees apart.", "page": 16}
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": ["x", "y", "theta", "u", "v", "phi", "p(x,y,theta;t)", "q(x,y,theta;0)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "Monte Carlo segment length",
+      "per-step conversion of the angle variance into angle increments",
+      "Monte Carlo time step",
+      "grid spacing in physical units",
+      "time unit for the decay fraction",
+      "steerable filter's own parameters",
+      "sigma squared and tau for the Ehrenstein and Kanizsa figures (Figures 8 to 11)",
+      "value of the normalizing constant C in (A.1)",
+      "time-step size in the appendix's discrete approximation",
+      "analytic form of G' (cited to Thornber and Williams 1996, not printed)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Direct Monte Carlo simulation of the random walk to estimate G'; the kernel estimate is the fraction of simulated trajectories that intersect a target region. Followed by discrete subsampling of the continuous field.",
+    "step": null,
+    "stated_on_page": 13
+  },
+  "simulations": [
+    {"name": "Two source-sink pairs", "figure": "Figure 7", "shows": "Completion field for two source-sink pairs, summed over 36 orientations, with sigma squared = 0.005 and tau = 20; the text and caption disagree on the second pair's sink orientation", "inputs_printed": true},
+    {"name": "Source fields for four parameter pairs", "figure": "Figure 4", "shows": "Source fields for sigma squared = 0.05 and 0.01, each with tau = 100 and 20", "inputs_printed": true},
+    {"name": "Ehrenstein figure", "figure": "Figure 8", "shows": "Completion field as a narrow band around an approximately circular ridge, from four oriented impulses on a circle", "inputs_printed": false},
+    {"name": "Pacman corner and Kanizsa triangle", "figure": "Figure 9", "shows": "Pacman sources and sinks from a steerable one-sided filter; Kanizsa triangle key points at positive curvature maxima; triangle and three discs both completed", "inputs_printed": false},
+    {"name": "Kanizsa paisleys", "figure": "Figure 10", "shows": "Key points at negative curvature minima; shorter, modally perceived completions have greater average likelihood than longer, amodal ones", "inputs_printed": false},
+    {"name": "Complex Kanizsa figure", "figure": "Figure 11", "shows": "Salient completions of the four rectangles, and weaker completions of discs and squares in the log image; some unperceived completions also appear", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Illusory contours joining boundary fragments follow the curve of least energy for pairs whose orientations differ significantly less than pi/2", "source_cited": "Horn 1981"},
+    {"finding": "Ehrenstein figure: the completed shape is an approximately circular ridge, consistent with the shape most often reported by observers; some observers see a diamond", "source_cited": null},
+    {"finding": "Kanizsa paisleys: shorter completions, perceived modally, have average likelihood several orders of magnitude greater than longer, amodal ones", "source_cited": null},
+    {"finding": "Kanizsa complex figure: completions needed for the four rectangles are among the most salient; discs and squares are completed more weakly", "source_cited": "Kanizsa 1979"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "G' has an integral definition but no closed form; the paper estimates it by Monte Carlo and does not state the time step or segment length",
+      "The per-step conversion of the angle variance into Monte Carlo angle increments is not stated",
+      "The time unit for decay is not defined beyond per unit time",
+      "The steerable filter's parameters are not stated, and the paper does not say how key points for the Kanizsa and paisley figures were extracted from images",
+      "No parameter values are printed for Figures 8 to 11"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The analytic form of G' from Thornber and Williams 1996, which this paper cites but does not print",
+      "A chosen time step, segment length and time unit, since the paper leaves them open",
+      "A quadrature convention for the continuous-angle convolutions"
+    ]
+  },
+  "builds_on": [
+    {"work": "Mumford 1994", "relation": "uses"},
+    {"work": "Jacobs 1989", "relation": "extends"},
+    {"work": "Horn 1981", "relation": "compares"},
+    {"work": "Thornber and Williams 1996", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Mingolla 1985", "relation": "compares"},
+    {"work": "Simoncelli and Farid 1996", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Thornber and Williams 1996"],
+  "key_claims": [
+    {"claim": "A single assumption, a Markov random walk over position and orientation with decay, yields the shape and salience of illusory contours without numerical relaxation or explicit minimization", "page": 5},
+    {"claim": "The maximum likelihood paths under the walk are curves of least energy", "page": 20},
+    {"claim": "The mode, magnitude and variance of the completion field relate to the shape, salience and sharpness of illusory contours; the variance-sharpness link is a belief the authors state", "page": null},
+    {"claim": "Outwardly similar algorithms and representations follow from one clearly stated assumption, that the prior over boundary completion shapes is a random walk", "page": null},
+    {"claim": "The completion field is a precursor to a true surface representation and is not by itself a perception", "page": null}
+  ],
+  "limits_stated": [
+    "No theory from raw brightness to sources and sinks; key-point classification is called a difficult research problem",
+    "No apparent brightness",
+    "The field does not determine modal or amodal status, consistency in a Huffman-labeled figure, or surface topology",
+    "Some completions in Figure 11 are not perceived by observers",
+    "Generalizing the key-point scheme to realistic images is the only obstacle to demonstrating the model on realistic images"
+  ],
+  "open_points": [
+    "Figure 7: the text says the second pair's source and sink share an orientation, but the caption gives q2 = (40, 0, -30 degrees), the same as q1; the disagreement stands",
+    "Whether the parameter values for Figures 8 to 11 match Figure 7; no page prints them",
+    "Whether the key points in Figures 9 to 11 come from the steerable filter or were placed by hand",
+    "Monte Carlo step size and segment length, and the per-step conversion of the angle variance",
+    "Time unit for the decay fraction 1 - e^(-1/tau)"
+  ],
+  "lamina": [
+    {"area": "pathway", "how": "Exponential decay e^(-t/tau) and a convolution with a translated and rotated Green's function; neither is a term the kit prints."},
+    {"area": "layer", "how": "A product stage C = p' q' over orientation-tuned positions, tentatively identified with V2; no mapping to layers 6, 4 or 2/3 is stated."},
+    {"area": "laminart", "how": "Contrasted with the Grossberg and Mingolla 1985 boundary-completion network, which the paper calls complex; the paper does not use LAMINART."},
+    {"area": "fillingin", "how": "The paper states that the field is a precursor to a surface representation and does not model brightness or surface filling-in."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The equations are printed (pages 6 to 21, with the Figure 7 pair at sigma squared = 0.005 and tau = 20 on page 14), but G' has only an integral form (page 9), its Monte Carlo time step and segment length are not stated (page 13), and the time unit is undefined (page 6), so a port must choose them."
+}

@@ -1,0 +1,226 @@
+{
+  "tumbler": "1.89.36",
+  "title": "Toward a brain-based componential semantic representation",
+  "authors": ["J. R. Binder", "L. L. Conant", "C. J. Humphries", "L. Fernandino", "S. B. Simons", "M. Aguilar", "R. H. Desai"],
+  "year": 2016,
+  "venue": "Cognitive Neuropsychology, vol. 33, nos. 3-4, pp. 130-174",
+  "kind": "theory-no-equations",
+  "family": ["neuroscience-data"],
+  "tags": [
+    "componential-attributes",
+    "salience-ratings",
+    "category-structure",
+    "cosine-vs-lsa",
+    "factor-analysis",
+    "k-means-categories",
+    "context-effects",
+    "conceptual-combination",
+    "animacy-interaction",
+    "feature-weighting",
+    "category-specific-deficit"
+  ],
+  "summary": "The paper defines 65 experiential attributes, grouped in sensory, motor, spatial, temporal, causal, social, cognitive, emotional, drive and attention domains, and collects 0 to 6 salience ratings for 535 English words from Amazon Mechanical Turk, keeping 15,268 rating vectors. Mean attribute vectors separate a priori categories. Cosine similarity on these vectors separates within-category from between-category pairs more strongly than LSA vectors (Cohen's d 2.64 against 1.09). Factor analysis gives 16 factors explaining 81% of variance, and k-means at k = 28 gives clusters that mostly match the a priori categories. The theory section proposes that the representation bears on feature selection, feature weighting, abstract words, context and conceptual combination, but states these mechanisms in words only. It is a normative rating study with no dynamical model.",
+  "named_models": [
+    "brain-based componential semantic representation (65 experiential attributes)",
+    "LSA (comparison vectors)"
+  ],
+  "mechanisms": [
+    {
+      "name": "attribute salience weighting",
+      "what_it_does": "Feature weights are the averaged salience ratings on the 0 to 6 scale; weights follow how regularly an attribute is experienced.",
+      "page": 31
+    },
+    {
+      "name": "processor activation by degree",
+      "what_it_does": "A concept activates neural processors by degree (scene evocation, face activation for human concepts). Stated as a hypothesis; no activation rule is given.",
+      "page": 6
+    },
+    {
+      "name": "top-down attention and context-attribute enhancement",
+      "what_it_does": "Context raises activation of the attributes it shares with the concept. Described in words with a schematic; no rule or equation.",
+      "page": 34
+    },
+    {
+      "name": "ad hoc categories from shared context-enhanced attributes",
+      "what_it_does": "Ad hoc categories form from attributes that context enhances. Described in words only.",
+      "page": 33
+    },
+    {
+      "name": "attribute overlap in conceptual combination",
+      "what_it_does": "Modifier and noun interact where their attribute representations overlap. A multiplicative product of mean attribute vectors is given as an illustration; the paper does not say whether it is the mechanism.",
+      "page": 36
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 26,
+    "not_printed": [
+      "numerical integrator",
+      "time step",
+      "gain",
+      "connection weight",
+      "cross-attribute kernel",
+      "context activation rule",
+      "combination rule beyond the multiplicative illustration",
+      "rating-to-node activation map",
+      "word-level rating means (in downloadable files, not in the extracted text)"
+    ],
+    "table_page": "Table 3 (p. 14), Table 4 (p. 15), Table 6 (p. 18), Table 8 (p. 24)"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "parallel analysis",
+      "figure": null,
+      "shows": "16 factors retained, using the 95th percentile of eigenvalues from 1,000 random permutations (p. 17)",
+      "inputs_printed": true
+    },
+    {
+      "name": "mean attribute profiles by category",
+      "figure": "Figures 1 to 6",
+      "shows": "Category contrasts; 57 of 65 attributes separate abstract from concrete entities (p. 20)",
+      "inputs_printed": false
+    },
+    {
+      "name": "cosine similarity against LSA",
+      "figure": "Figure 7",
+      "shows": "Within- against between-category separation, Cohen's d 2.64 for the brain-based vectors and 1.09 for LSA (pp. 22-23)",
+      "inputs_printed": false
+    },
+    {
+      "name": "k-means clustering",
+      "figure": "Table 8",
+      "shows": "28 clusters at k = 28, sizes summing to 535; k from 20 to 30 tried (pp. 23-24)",
+      "inputs_printed": false
+    },
+    {
+      "name": "hierarchical clustering",
+      "figure": "Figures 8 to 10",
+      "shows": "Branch structure within concrete and abstract nouns (pp. 27-28)",
+      "inputs_printed": false
+    },
+    {
+      "name": "correlations with word frequency, imageability and lexical variables",
+      "figure": null,
+      "shows": "Attribute correlations with frequency, imageability, word length and neighbourhood size (pp. 28-29)",
+      "inputs_printed": false
+    },
+    {
+      "name": "animacy interaction for angry",
+      "figure": "Figures 14 and 15",
+      "shows": "Mean interaction 3.26 for angry*boy against 0.83 for angry*chair (pp. 36-37)",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Selective category-specific semantic deficits, with impairments matching the attribute composition of categories",
+      "source_cited": "Gainotti (2000)"
+    },
+    {
+      "finding": "Context effects and ad hoc category formation",
+      "source_cited": "Barsalou (1982, 1983, 1991), as the contrasted accounts"
+    },
+    {
+      "finding": "Feature weighting by how regularly an attribute is experienced (polar bear white, stop sign red)",
+      "source_cited": "Murphy and Medin (1985) and Keil (1991), as the contrasted accounts"
+    },
+    {
+      "finding": "Animacy is graded, and some concepts combine with angry and others do not",
+      "source_cited": "Yamamoto (2006)"
+    },
+    {
+      "finding": "Lake house is read locatively, while house lake fails",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No executable model and no simulated dynamics (p. 29)",
+      "No update rule or parameters for context or combination (pp. 33-36)",
+      "No rule that maps a rating to a node activation (pp. 6, 31-34)",
+      "No numerical integrator, step size, gain or connection weight"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Word-level rating means and the full word list, from the downloadable files the paper names",
+      "An activation rule for top-down attention and attribute overlap in context",
+      "A combination rule beyond the multiplicative illustration",
+      "A dynamics model, from a circuit paper, to run the representation"
+    ]
+  },
+  "builds_on": [
+    {"work": "Jackendoff (1990)", "relation": "extends"},
+    {"work": "Warrington and Shallice (1984)", "relation": "extends"},
+    {"work": "Lynott and Connell (2009, 2013)", "relation": "extends"},
+    {"work": "Gainotti et al. (2009, 2013)", "relation": "extends"},
+    {"work": "Cree and McRae (2003)", "relation": "extends"},
+    {"work": "Martin and Caramazza (2003)", "relation": "extends"},
+    {"work": "Tranel et al. (1997)", "relation": "extends"},
+    {"work": "Vigliocco et al. (2004)", "relation": "extends"},
+    {"work": "Landauer and Dumais (1997)", "relation": "compares"},
+    {"work": "McRae et al. (2005)", "relation": "compares"},
+    {"work": "Barsalou (1982, 1983, 1991)", "relation": "compares"},
+    {"work": "Murphy and Medin (1985)", "relation": "compares"},
+    {"work": "Capitani et al. (2003)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Mean attribute vectors separate a priori categories; 57 of 65 attributes separate abstract from concrete entities",
+      "page": 20
+    },
+    {
+      "claim": "Cosine similarity over the brain-based vectors gives larger within-category than between-category separation than LSA (d 2.64 against 1.09), though priming data are still needed for validation",
+      "page": 23
+    },
+    {
+      "claim": "Factor analysis gives 16 factors explaining 81% of variance",
+      "page": 18
+    },
+    {
+      "claim": "K-means at k = 28 gives clusters that mostly match a priori categories, with new distinctions such as social against non-social places and verbal against festive social events",
+      "page": 24
+    },
+    {
+      "claim": "The representation offers potential solutions to feature selection, feature weighting and the content of abstract words, and supplies general mechanisms that may explain context and combinatorial effects",
+      "page": 38
+    }
+  ],
+  "limits_stated": [
+    "The ratings are subjective and may vary with experience",
+    "The concept set is a selected sample of 535 words",
+    "More work is needed on word combinations and syntactic effects",
+    "The account explains lake house but not house lake; a syntactic head-modifier constraint may do so",
+    "For male and female, the account appears to fail when applied to animals, plants or electronic connectors, where experiential overlap is small",
+    "The appeal to experience-based attributes is a preliminary exploration",
+    "The 16 factors leave about 20% of variance unexplained"
+  ],
+  "open_points": [
+    "Whether the per-attribute interaction values in Figure 14 average to the stated 3.26 for angry*boy; the figure prints no numbers",
+    "The printed session counts (16,373 sessions, 1,097 removed, 15,268 kept) do not reconcile: 16,373 minus 1,097 is 15,276",
+    "Table 4 prints Artefacts 130 and Living things 126, while the text gives 132 and 128",
+    "Whether the multiplication of attribute vectors is element-wise, and whether it is the combination mechanism",
+    "Whether the r = .5 session threshold was applied to Fisher z values",
+    "The loadings beyond the highest-loading attributes in Table 6 are not in the text",
+    "The effect of the Not Applicable recoding to 0 on the means is not reported",
+    "Attention (p. 13) and Communication (p. 12) are not tied to a cited network, and Benefit and Harm are not linked to one (by the note's reading)"
+  ],
+  "lamina": {
+    "pathway": "Attribute weighting by averaged salience ratings (p. 31) and top-down enhancement of shared attributes in context (p. 34); both are stated in words, with no term form.",
+    "none": "No kernel, layer, cartword, listparse, kg14, laminart, lightness, fillingin, match or learning content. The paper uses no shunting, masking fields, habituative gates, ART matching rules, or instar and outstar laws."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The paper prints no numbered or displayed equations (note, Equations section, pp. 1 to 38) and states its mechanisms for feature weighting, context and combination in words only (p. 31 to 37), so it is a theory paper without equations; with no equations to build, and p. 29 giving no executable model or dynamics, the port verdict stays not-a-model."
+}

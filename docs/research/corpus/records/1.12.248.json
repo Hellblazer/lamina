@@ -1,0 +1,274 @@
+{
+ "tumbler": "1.12.248",
+ "title": "Evaluation of speaker normalization methods for vowel recognition using fuzzy ARTMAP and K-NN",
+ "authors": [
+  "Carpenter",
+  "Govindarajan"
+ ],
+ "year": null,
+ "venue": null,
+ "kind": "model-application",
+ "family": [
+  "artmap-supervised",
+  "machine-learning-application",
+  "speech-and-language"
+ ],
+ "tags": [
+  "fuzzy-artmap",
+  "k-nn",
+  "speaker-normalization",
+  "bark-scale",
+  "mel-scale",
+  "erb-scale",
+  "centroid-subtraction",
+  "linear-transformation-lms",
+  "diff-all",
+  "peterson-barney",
+  "vowel-recognition"
+ ],
+ "summary": "The paper builds an evaluation procedure for speaker normalization schemes applied to vowel identification on the Peterson-Barney database (1520 tokens, 76 speakers). Classifiers are trained on 480 tokens and tested on 1040. Fuzzy ARTMAP is compared with K-NN (L1 and L2, K = 10). Thirty-two intrinsic methods are tabulated: eight frequency scales crossed with four frequency sets. The bark scale applied to all pairwise differences gives the best fuzzy ARTMAP score, 83.1 percent. Four extrinsic adaptations are ordered LT, CSi, LS, CS, but their results are in a separate report. K-NN scores a few points higher, while fuzzy ARTMAP stores 22 to 135 nodes against 480 training vectors.",
+ "named_models": [
+  "fuzzy ARTMAP",
+  "K-nearest neighbor (K-NN) with L1 and L2 metrics",
+  "LT",
+  "CS",
+  "CSi",
+  "LS"
+ ],
+ "mechanisms": [
+  {
+   "name": "fuzzy ARTMAP",
+   "what_it_does": "Clusters frequency vectors on-line in module ART_a and vowel labels in ART_b, associated through the inter-ART map field F^ab. The matching rule and learning laws are not described in this paper.",
+   "page": 2
+  },
+  {
+   "name": "K-NN classification",
+   "what_it_does": "Chooses a vowel category from the K = 10 training points nearest the test point, under L1 or L2 distance.",
+   "page": 2
+  },
+  {
+   "name": "psychophysical frequency scales",
+   "what_it_does": "Transform each frequency: bark (with and without end-correction), mel, ERB.",
+   "page": 2
+  },
+  {
+   "name": "log frequency scales",
+   "what_it_does": "Transform each frequency: semitone (base 1.06), natural log, log base 10.",
+   "page": 3
+  },
+  {
+   "name": "difference coding",
+   "what_it_does": "Frequency sets are the three successive differences (Diff Subset) or all six pairwise differences (Diff All).",
+   "page": 3
+  },
+  {
+   "name": "centroid subtraction (CS, CSi)",
+   "what_it_does": "Subtracts the speaker's grand mean (CS) or the per-frequency mean (CSi) from each transformed frequency.",
+   "page": 3
+  },
+  {
+   "name": "linear rescaling (LS)",
+   "what_it_does": "Rescales each frequency per speaker linearly to the range [0, 999].",
+   "page": 3
+  },
+  {
+   "name": "linear transformation (LT)",
+   "what_it_does": "Applies a matrix A and offsets beta_i, fitted by the LMS algorithm, to each speaker's transformed frequencies. The fit requires vowels labelled a priori.",
+   "page": 4
+  }
+ ],
+ "equations": {
+  "numbered_count": 10,
+  "state_variables": [
+   "F_i (Hz)",
+   "F_i' (transformed frequency)",
+   "F_i'' (adapted frequency)",
+   "F-bar (grand mean)",
+   "F_i-bar (per-frequency mean)",
+   "F_i^min' and F_i^max' (per-speaker extremes)",
+   "alpha_ik",
+   "beta_i"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 26,
+  "not_printed": [
+   "LT matrix alpha_ik",
+   "LT offsets beta_i",
+   "LMS step size",
+   "LMS iteration count",
+   "LMS stopping rule"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "intrinsic evaluation of 32 methods",
+   "figure": "Table 1 (page 4); Figure 1 (page 5)",
+   "shows": "Test-set percent correct. Fuzzy ARTMAP is best at 83.1 (Diff All, bark, ids 26 and 27). K-NN L1 is best at 85.5 and K-NN L2 at 85.8 (id 27).",
+   "inputs_printed": true
+  },
+  {
+   "name": "extrinsic evaluation of 128 methods",
+   "figure": null,
+   "shows": "No table or figure in this paper. Page 5 gives the preferred method per classifier and adaptation. The abstract gives the order LT, CSi, LS, CS.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The fuzzy ARTMAP learning and matching equations are not in this paper; it cites [4] for them.",
+   "The LT matrix and offsets are not printed, and the LMS step size, iteration count and stopping rule are not printed.",
+   "The K-NN classifier is described in one sentence.",
+   "The speakers in the training split are not named, and the selection rule is not given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Fuzzy ARTMAP equations and the meaning of rho-bar_a, from Carpenter et al. 1992 [4]",
+   "The LMS algorithm, from Widrow and Stearns 1985 [20]",
+   "The extrinsic results, from the authors' 1993 report [3]",
+   "The Peterson-Barney database, from [15] and Watrous 1991 [18]"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter et al. 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Dasarathy 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Widrow and Stearns 1985",
+   "relation": "uses"
+  },
+  {
+   "work": "Syrdal and Gopal 1986",
+   "relation": "extends"
+  },
+  {
+   "work": "Gerstman 1968",
+   "relation": "uses"
+  },
+  {
+   "work": "Hindle 1978",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Watrous 1992",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Zahorian and Jagharghi 1991",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Miller 1989",
+   "relation": "uses"
+  },
+  {
+   "work": "Miller, Engebretson and Vemula 1980",
+   "relation": "uses"
+  },
+  {
+   "work": "Nearey 1978",
+   "relation": "uses"
+  },
+  {
+   "work": "Nearey 1989",
+   "relation": "uses"
+  },
+  {
+   "work": "Assmann, Nearey and Hogan 1982",
+   "relation": "uses"
+  },
+  {
+   "work": "Zwicker and Terhardt 1980",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Traunmüller 1981",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Fant 1973",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Moore and Glasberg 1983",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Peterson and Barney 1952",
+   "relation": "uses"
+  },
+  {
+   "work": "Watrous 1991",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter et al. 1992 [4] (fuzzy ARTMAP learning and matching equations)",
+  "Widrow and Stearns 1985 [20] (LMS algorithm for the LT fit)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Bark scale applied to all pairwise differences gives the best fuzzy ARTMAP performance, 83.1 percent.",
+   "page": 4
+  },
+  {
+   "claim": "Psychophysical scales (bark, bark with end-correction, mel, ERB) beat the log scales in most cases, for both classifiers.",
+   "page": 5
+  },
+  {
+   "claim": "LT gives the best extrinsic performance, but it needs vowels labelled a priori to fit its matrix.",
+   "page": 5
+  },
+  {
+   "claim": "CSi may be the best candidate for prototype human and machine perception systems, because it needs less a priori knowledge and less computation, and its performance is almost as good.",
+   "page": 5
+  },
+  {
+   "claim": "K-NN tended to outperform fuzzy ARTMAP by a few percent, at the cost of storing all training vectors.",
+   "page": 5
+  }
+ ],
+ "limits_stated": [
+  "The extrinsic results are in a separate report and are not tabulated in this paper.",
+  "The paper does not say whether differences between methods are statistically significant. No variance over runs or speaker splits is reported.",
+  "The evaluation uses one database and one speaker split.",
+  "The claim that CSi suits human perception is a suggestion from the authors and is not tested."
+ ],
+ "open_points": [
+  "The year and venue are not printed on any page.",
+  "rho-bar_a is printed as 0.0 but never defined, and no range is given.",
+  "The sign of the mel coefficient in equation (2) is not settled by the page image.",
+  "In equation (1) the printed square does not show whether it applies to the ratio or to the arctan result.",
+  "The abstract says fuzzy ARTMAP needs about 1/10 the memory; page 4 gives a compression of 3.5 to 21.8. The paper does not say which is the summary.",
+  "The LT fit is described both as per speaker and as once across all speakers.",
+  "The paper does not say whether the test set was excluded from the preliminary simulations that chose the classifier parameters.",
+  "The speakers in the training split and the selection rule are not named."
+ ],
+ "lamina": [
+  "match: fuzzy ARTMAP's ART search and reset rule is not described; only the vigilance value rho-bar_a = 0.0 is printed, undefined.",
+  "learning: instar and outstar laws are not described; the map field F^ab is named only.",
+  "none: no kernel, pathway term, layer, cartword, listparse, kg14, laminart, lightness or fillingin content; the paper is a normalization and classifier evaluation with no differential equations."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters (rho-bar_a, test-set exclusion)",
+   "Equations (1) and (2) printed forms"
+  ]
+ },
+ "verdict_note": "No simulation has every input printed: fuzzy ARTMAP learning and matching equations are cited to Carpenter et al. 1992 (page 2), and the training speakers are given by counts only, with no names or selection rule (page 2)."
+}

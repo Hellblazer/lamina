@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.459",
+  "headline": "Figure 3 developmental run: 20,000 unstructured then 30,000 structured images train the horizontal network, and the simulated projection range grows from about 2 to 4 hypercolumns after eye opening, against the Galuske and Singer data.",
+  "headline_page": "PDF 56 (Figure 3); training passage PDF 39 to 40",
+  "one_line": "Model in which V1 horizontal connections develop from images into grouping circuits; the headline run grows projection range from about two to four hypercolumns.",
+  "equations_complete": true,
+  "missing_total": 10,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 9,
+  "state_variables": 13,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Integration time step dt for relaxing the activity equations to equilibrium",
+      "class": "numerical-procedure",
+      "page": "PDF 39",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed on any page viewed"
+    },
+    {
+      "item": "Step size of the developmental integration, one developmental step per presented image (delta_A, delta_V, delta_W are time constants, not the step)",
+      "class": "numerical-procedure",
+      "page": "PDF 39",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated on any page viewed"
+    },
+    {
+      "item": "Size of the retinotopic lattice and input images, and cell spacing in hypercolumns (only the metric 450 and 900 micrometers is printed)",
+      "class": "input",
+      "page": "PDF 8 to 9; metric PDF 19",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated on any page viewed"
+    },
+    {
+      "item": "Distribution of rectangle contrast in structured images (printed as random between 0 and 2; whether uniform is not stated)",
+      "class": "input",
+      "page": "PDF 39; PDF 50",
+      "status": "no_source",
+      "source": "none",
+      "where": "PDF 39 and PDF 50 give the range only"
+    },
+    {
+      "item": "Random seed and generator for the unstructured noise and the rectangle placement",
+      "class": "input",
+      "page": "PDF 39",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated on any page viewed"
+    },
+    {
+      "item": "Prespecified spatial kernels (a) and (b) of Figure 14, whose form and values the text does not give",
+      "class": "function-or-kernel",
+      "page": "PDF 67",
+      "status": "no_source",
+      "source": "none",
+      "where": "PDF 67 shows the kernels; the text gives no form"
+    },
+    {
+      "item": "Initial activity of each cell population before relaxation for each image",
+      "class": "initial-condition",
+      "page": "PDF 39",
+      "status": "no_source",
+      "source": "none",
+      "where": "not stated on any page viewed"
+    },
+    {
+      "item": "Classical simple-cell fields and mutual inhibition between simple cells, taken as already developed",
+      "class": "initial-condition",
+      "page": "PDF 9",
+      "status": "named_source_not_held",
+      "source": "Olson and Grossberg (1998) for developed mutual inhibition of simple cells; not in the collection (no title match in titles.tsv or aliases.tsv)",
+      "where": "PDF 9 (Simple cells: development cited to Olson and Grossberg 1998; classical fields assumed developed)"
+    },
+    {
+      "item": "Readout that turns the simulated horizontal kernel into a projection range (threshold and extent measure not stated)",
+      "class": "numerical-procedure",
+      "page": "PDF 56 (Figure 3)",
+      "status": "no_source",
+      "source": "none",
+      "where": "the simulation axis is unlabelled; no readout rule on any page viewed"
+    },
+    {
+      "item": "Readout for the cluster-index analogue (share of connections to nearby same-orientation columns; 'nearby' and the window are not defined)",
+      "class": "numerical-procedure",
+      "page": "PDF 57 (Figure 4)",
+      "status": "no_source",
+      "source": "none",
+      "where": "the note records the statistic as named only in the panel label"
+    }
+  ]
+}

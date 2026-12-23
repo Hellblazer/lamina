@@ -1,0 +1,274 @@
+{
+ "tumbler": "1.12.357",
+ "title": "How do spatial learning and memory occur in the brain? Coordinated learning of entorhinal grid cells and hippocampal place cells",
+ "authors": [
+  "Pilly, P. K.",
+  "Grossberg, S."
+ ],
+ "year": 2012,
+ "venue": "Journal of Cognitive Neuroscience",
+ "kind": "model",
+ "verdict_note": "The paper prints its own model's equations (Eqs. 1 to 13, PDF pp. 9 to 12) and every named constant (PDF p. 12), but the random-rotation range applied to each trial's trajectory is not printed on any page (PDF p. 14), and every reported simulation depends on those rotations, so a port must choose it.",
+ "family": [
+  "learning-laws",
+  "shunting-network-theory",
+  "spatial-navigation"
+ ],
+ "tags": [
+  "gridplacemap",
+  "grid-cells",
+  "place-cells",
+  "stripe-cells",
+  "ring-attractor",
+  "competitive-instar",
+  "shunting-off-surround",
+  "hexagonal-grid",
+  "trajectory-novelty",
+  "developmental-time-course"
+ ],
+ "summary": "Pilly and Grossberg (2012) present GridPlaceMap, a two-stage hierarchy of self-organizing maps that learns hexagonal grid cells in medial entorhinal cortex layer II and unimodal place cells in hippocampus from path-integration input. Stripe cells, computed algorithmically from integrated velocity, feed a grid map, and the grid outputs feed a place map. Both maps use shunting off-surround competition and competitive instar learning. A virtual rat follows a rotated copy of one recorded rat trajectory on each of 30 trials. The model learns grid cells at three spacings and place cells whose ensemble map correlates with occupancy. It qualitatively reproduces the developmental rise in grid score and place information and the effect of trajectory novelty. The top-down attentive match is described but not simulated.",
+ "named_models": [
+  "GridPlaceMap",
+  "GRIDSmap"
+ ],
+ "mechanisms": [
+  {
+   "name": "Ring-attractor path integration",
+   "what_it_does": "Velocity along direction d is cos(d minus heading) times speed (Eq. 1); displacement is its time integral (Eq. 2). Stated to be algorithmic, not a dynamical ring attractor.",
+   "page": "PDF p. 9 to 10"
+  },
+  {
+   "name": "Stripe cells",
+   "what_it_does": "For each spacing, 18 directions and five phases, a Gaussian in the wrapped spatial phase (Eqs. 3 and 4). Assumed to lie in deeper MEC layers.",
+   "page": "PDF p. 10"
+  },
+  {
+   "name": "Shunting off-surround competition",
+   "what_it_does": "Grid map (Eq. 5) and place map (Eq. 11) recurrent shunting networks with inhibition only; no recurrent on-centre. Grid inhibition pools within the same scale.",
+   "page": "PDF p. 10 to 11"
+  },
+  {
+   "name": "Threshold-linear signal function",
+   "what_it_does": "Output is [x minus Gamma] positive part over (1 minus Gamma) (Eqs. 6 and 7 for grid, Eq. 12 for place), with Gamma = 0.25.",
+   "page": "PDF p. 10 to 11"
+  },
+  {
+   "name": "Competitive instar learning, stripe to grid",
+   "what_it_does": "Weights from stripe cells to grid cells learn with a normalizing competition (Eqs. 8 to 10); each weight is capped at 1.",
+   "page": "PDF p. 11"
+  },
+  {
+   "name": "Competitive instar learning, grid to place",
+   "what_it_does": "Weights from grid cells to place cells learn by the same competitive instar law (Eq. 13).",
+   "page": "PDF p. 12"
+  },
+  {
+   "name": "Top-down attentive match",
+   "what_it_does": "Hippocampus to MEC feedback that would stabilize memories. Described in the Discussion, not simulated, and not specified in equations.",
+   "page": "PDF p. 29 (Figure 1 dashed)"
+  },
+  {
+   "name": "Habituative transmitter gate",
+   "what_it_does": "Named as a GRIDSmap mechanism; discussed, not part of this model.",
+   "page": "PDF p. 31"
+  }
+ ],
+ "equations": {
+  "numbered_count": 13,
+  "state_variables": [
+   "D_d",
+   "omega_dps",
+   "S_dps",
+   "g_js",
+   "G_js",
+   "p_k",
+   "P_k",
+   "w^g_dpsj",
+   "w^p_jsk"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 5,
+  "not_printed": [
+   "random-rotation range for each trial's trajectory",
+   "absolute angular offset of the 18 stripe directions (only the count and 10 degree step are printed)",
+   "trajectory position samples (Sargolini et al. 2006, external data)"
+  ],
+  "table_page": "PDF p. 12"
+ },
+ "integration": {
+  "method": "Euler forward",
+  "step": "2 ms",
+  "stated_on_page": "PDF p. 32"
+ },
+ "simulations": [
+  {
+   "name": "Learning run, 30 trials on novel rotated trajectories",
+   "figure": "Figures 5 to 12",
+   "shows": "Grid cells with grid score above 0.3 and hexagonal fields at 20, 35 and 50 cm spacing; place cells with spatial information above 0.5 and unimodal fields; ensemble place map correlates with occupancy, r(1598) = 0.88",
+   "inputs_printed": false
+  },
+  {
+   "name": "Developmental comparison",
+   "figure": "Figures 13 and 14",
+   "shows": "Grid score rises with trials while grid spacing stays flat near stripe spacing / cos 30 deg; place spatial information rises; place inter-trial stability rises qualitatively",
+   "inputs_printed": false
+  },
+  {
+   "name": "Same versus novel trajectory",
+   "figure": "Figure 15 and Table 1",
+   "shows": "Repeated trajectory gives more stable but fewer grid cells (39, 85, 137) and less hexagonal gridness; novel trajectories give 131, 146, 176 grid cells and 97, 106, 85 unique groups",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Grid cells fire at hexagonal positions with spatial scale increasing along the dorsoventral MEC axis",
+   "source_cited": "Hafting et al. (2005); scale ratios from Barry et al. (2007)"
+  },
+  {
+   "finding": "Neighbouring grid cells show distributed spatial phase: cross-correlogram without a peak at the origin",
+   "source_cited": "Hafting et al. (2005), Figure 6a,b"
+  },
+  {
+   "finding": "Grid orientations are tuned rather than uniform",
+   "source_cited": null
+  },
+  {
+   "finding": "Place cells have unimodal fields that match environment occupancy",
+   "source_cited": null
+  },
+  {
+   "finding": "Developmental rise of grid score with flat grid spacing, and rise of place spatial information and stability",
+   "source_cited": "Wills et al. (2010); Langston et al. (2010)"
+  },
+  {
+   "finding": "Trajectory novelty affects grid learning: novel trajectories give more grid cells and less stable grids",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Random-rotation range per trial is not printed",
+   "Absolute angular offset of the 18 stripe directions is not printed",
+   "Trajectory position samples come from Sargolini et al. (2006) and are not printed",
+   "Top-down match is described but not specified in equations and is not simulated"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Sargolini et al. (2006) rat trajectory data"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Mhatre, Gorchetchnikov and Grossberg (2010)",
+   "relation": "extends"
+  },
+  {
+   "work": "Gorchetchnikov and Grossberg (2007)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Grossberg (1987, 1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973, 1976a, 1976b, 1980, 1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (2009); Grossberg and Seitz (2003); Grossberg and Versace (2008); Grossberg and Pilly (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Barry et al. (2007)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Sargolini et al. (2006)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Hafting et al. (2005)",
+   "relation": "compares"
+  },
+  {
+   "work": "Langston et al. (2010); Wills et al. (2010)",
+   "relation": "compares"
+  },
+  {
+   "work": "Burgess, Barry and O'Keefe (2007); Burgess (2008); Hasselmo, Giocomo and Zilli (2007); Rolls, Stringer and Elliot (2006); Savelli and Knierim (2010); Molter and Yamaguchi (2008); Solstad, Moser and Einevoll (2006); Fuhs and Touretzky (2006)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Barry et al. (2007) for the stripe-spacing ratios",
+  "Sargolini et al. (2006) for the trajectory data"
+ ],
+ "key_claims": [
+  {
+   "claim": "The same self-organizing map laws (shunting competition and competitive instar learning) learn both grid and place fields.",
+   "page": "PDF p. 6"
+  },
+  {
+   "claim": "Hexagonal grids arise because the map is most sensitive to the most energetic and frequent coactivations of stripe cells.",
+   "page": "PDF p. 13 (Figure 4)"
+  },
+  {
+   "claim": "Place cells arise from the superposition of the three grid scales.",
+   "page": "PDF p. 24 (Figure 11)"
+  },
+  {
+   "claim": "Trained on novel rotated trajectories, the model learns grid cells with grid score above 0.3 and place cells with spatial information above 0.5.",
+   "page": "PDF p. 16"
+  },
+  {
+   "claim": "The model qualitatively replicates the developmental time course of grid score, grid spacing and place-cell information and stability in juvenile rats.",
+   "page": "PDF p. 25 to 26"
+  },
+  {
+   "claim": "Novel trajectories give more grid cells and less stable grids than repeated trajectories.",
+   "page": "PDF p. 28 (Table 1)"
+  }
+ ],
+ "limits_stated": [
+  "GRIDSmap's grid fields were fuzzy in some cases (PDF p. 31).",
+  "The habituative gate may be too slow or too fast for real speed profiles (PDF p. 31).",
+  "A top-down ART matching loop is needed to stabilize memories in dense environments, and Figure 15 shows drift with novel trajectories, but it is not simulated.",
+  "The grid orientation distribution is not tight; reconciling it with the data is future work (PDF p. 18, 31).",
+  "The environment must be large enough to support at least one triangular firing pattern for a grid cell to be learned (Figure 8 text).",
+  "Juvenile experience in piecewise-linear tunnels rather than open fields is suggested as future work (Results)."
+ ],
+ "open_points": [
+  "Random-rotation range per trial is not stated on the pages.",
+  "Absolute angular offset of the 18 stripe directions is not printed.",
+  "Boundary-excursion rule is stated only as bounded by the environment limits.",
+  "Group counts are printed two ways: 96, 104, 85 in the text (PDF p. 18) and 97, 106, 85 in the Figure 7 panels and Table 1. The paper does not reconcile them.",
+  "Whether the Discussion's speed-dependent habituation, multiplicative self-excitation and recurrent excitation were ever simulated; the text presents them as possible future extensions.",
+  "Top-down match is not specified in equations.",
+  "Figure 1 draws the top-down feedback as dashed; the text names grid cells as the target. The note records both."
+ ],
+ "lamina": [
+  "kernel: Eq. 5 and Eq. 11 are shunting rates with off-surround inhibition; Eq. 7 and Eq. 12 are threshold-linear signal functions (Gamma = 0.25).",
+  "pathway: Eq. 8 to 10 and Eq. 13 are competitive instar terms, normalized, with weights capped at 1.",
+  "layer: none. The grid and place maps are MEC layer II and hippocampal populations, not laminar layers 6, 4 or 2/3.",
+  "cartword: none.",
+  "listparse: none.",
+  "kg14: none.",
+  "laminart: none.",
+  "lightness: none.",
+  "fillingin: none.",
+  "match: the top-down attentive match is described in the Discussion and not simulated; no ART search or reset is built here.",
+  "learning: competitive instar law with lambda_w = 0.01; the same law at both stages."
+ ],
+ "note_quality": {
+  "verification_verdict": "Not stated as one verdict in the note. The second equation transcription matched 13 of 13 rows; the second Codex reconciliation found 77 of 80 rows agreeing, with the remaining disagreements corrected or resolved by page view.",
+  "sections_flagged_uncertain": [
+   "Uncertain: random-rotation distribution",
+   "Uncertain: group counts 96/104/85 against 97/106/85, not reconciled",
+   "Uncertain: whether the Discussion extensions were simulated",
+   "Eq. 4 squared min term: read from the page image at PDF p. 10 and resolved"
+  ]
+ }
+}

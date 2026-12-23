@@ -1,0 +1,120 @@
+{
+  "tumbler": "1.12.537",
+  "title": "Surface construction by a 2-D differentiation–integration process: A neurocomputational model for perceived border ownership, depth, and lightness in Kanizsa figures",
+  "authors": ["Naoki Kogo", "Christoph Strecha", "Luc Van Gool", "Johan Wagemans"],
+  "year": 2010,
+  "venue": "Psychological Review 117(2), 406–439",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": ["kanizsa", "border-ownership", "illusory-contour", "illusory-brightness", "depth-lightness-link", "polarity-depth", "leaky-integration", "bilateral-filter", "anchoring", "junction-cues", "free-space-bown", "support-ratio"],
+  "summary": "DISC is a two-channel model of the Kanizsa figure. Border ownership is computed from L- and T-junction occlusion cues by an iterative interaction across the image. Leaky integration of border ownership gives a depth map, and leaky integration of log-luminance ratios gives a primary lightness map. A polarity-depth modification factor links depth to lightness. The authors argue that depth (occlusion) cues, not collinear completion, separate the illusory Kanizsa figure from its non-illusory variants. The paper runs no new experiment and reports qualitative outputs that the authors judge to match perception. It gives no quantitative comparison with psychophysical data.",
+  "named_models": ["DISC"],
+  "mechanisms": [
+    {"name": "log-luminance differentiation (Retinex-style luminance ratio)", "what_it_does": "Takes the logarithm of input luminance and differentiates it into a luminance-ratio map that feeds the primary lightness.", "page": 8},
+    {"name": "L- and T-junction occlusion cues", "what_it_does": "Detects L-junctions (bending points of one-pixel borderlines) and T-junctions (splits of a borderline) with binary amplitude; the concave narrow side of an L and the top of a T are taken as occluders.", "page": 9},
+    {"name": "border ownership (BOWN) iteration", "what_it_does": "Updates two opposing BOWN values per borderline point first against junction signals and then against each other, for 20 iterations; a binary map is taken from the two values.", "page": 31},
+    {"name": "illusory T-junctions and free-space BOWN", "what_it_does": "Reinterprets an inconsistent L-junction as an illusory T-junction, computes free-space BOWN at the four borders of each pixel, and combines illusory and physical BOWN by logical OR.", "page": 32},
+    {"name": "leaky integration of BOWN (depth map)", "what_it_does": "Half-Gaussian spatial integration of BOWN along straight pathways from segment central points, summed over segments, gives the depth map.", "page": 32},
+    {"name": "primary lightness by leaky integration", "what_it_does": "Leaky integration of the luminance-ratio map, then exponentiation, gives the primary lightness map.", "page": 11},
+    {"name": "polarity map and polarity-depth product", "what_it_does": "Thresholds log-lightness to a polarity of +1, 0 or -1, and multiplies depth by polarity.", "page": 33},
+    {"name": "polarity-depth modification factor", "what_it_does": "Linear modification factor M = beta times polarity-depth plus 1; final lightness is primary lightness times M.", "page": 13},
+    {"name": "anchoring rules", "what_it_does": "Area rule sets the largest depth segment to zero; highest-value rule sets the highest primary lightness to 1.", "page": 13},
+    {"name": "bilateral smoothing", "what_it_does": "Bilateral filter with spatial and amplitude Gaussian kernels, iterated 50 times, applied to the depth and lightness maps.", "page": 33}
+  ],
+  "equations": {
+    "numbered_count": 19,
+    "state_variables": ["BOWN (border ownership)", "depth D", "primary lightness L_P", "final lightness L", "brightness B"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": ["C_D", "C_L", "k"],
+    "table_page": 34
+  },
+  "integration": {
+    "method": "leaky half-Gaussian spatial convolution along straight pathways, summed over BOWN segments; bilateral filter",
+    "step": null,
+    "stated_on_page": 32
+  },
+  "simulations": [
+    {"name": "original Kanizsa figure", "figure": "Figures 8 to 10", "shows": "Central square owns its borderlines, has higher depth and higher lightness than the surround; black-on-white and white-on-black depth maps are the same, with mirror polarity-depth maps.", "inputs_printed": true},
+    {"name": "support-ratio series", "figure": "Figure 11", "shows": "Central segment becomes clearer and central lightness rises as the support ratio increases.", "inputs_printed": true},
+    {"name": "four crosses", "figure": "Figure 12", "shows": "Borderlines owned by the crosses; depth shows only the crosses and the centre is flat; no central lightness difference.", "inputs_printed": true},
+    {"name": "side-lined figure", "figure": "Figure 13", "shows": "Illusory T-junctions at the Pac Man side junctions and a raised central lightness.", "inputs_printed": true},
+    {"name": "misaligned Pac Man", "figure": "Figure 14", "shows": "Illusory BOWN only between the three aligned shapes; depth and lightness decay toward the misaligned shape.", "inputs_printed": true},
+    {"name": "white-on-black Kanizsa", "figure": "Figure 15", "shows": "Polarity-depth mirror of the black-on-white figure; central square darker than the surround.", "inputs_printed": true},
+    {"name": "midgray diagonal and horizontal", "figure": "Figure 16 and Figures 1J, 1K", "shows": "Same depth as the original figure but no polarity-depth at the centre, so centre lightness equals the surround.", "inputs_printed": true},
+    {"name": "all lightness maps", "figure": "Figure 17", "shows": "Lightness surfaces for panels A to K: central square raised in A, E, F, G and H; flat in B, C, D, J and K.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Kanizsa figure produces illusory contours and illusory brightness, while several non-illusory variants with the same collinear borders do not.", "source_cited": null},
+    {"finding": "Depth-nulling and isoluminance results indicate depth involvement in these illusions.", "source_cited": "Gregory and Harris 1974; Whitmore et al. 1976; Brussell et al. 1977; de Weert 1979, 1983"},
+    {"finding": "Patient with agnosia case used as evidence for the depth account.", "source_cited": "Stevens 1983"},
+    {"finding": "Subjects perceive smoother edges for the misaligned figure while the salient region remains.", "source_cited": "Stanley and Rubin 2003"},
+    {"finding": "Superwhite perception for a small lighter area.", "source_cited": "Li and Gilchrist 1999"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "C_D, C_L and k have no printed values; C_D and C_L are replaced by prose anchoring rules.",
+      "The feedback step from primary depth to final depth (Figure 2, p. 8) has no formula in the Appendix.",
+      "The BOWN-BOWN stage is given only by reference to Equation A1 (p. 31).",
+      "The Figure A2 caption and the Appendix body disagree on which BOWN-BOWN cases agree, disagree or are ignored (p. 31).",
+      "The illusory-T trigger is stated in words on pp. 31 to 32 and only its direction is in the figure.",
+      "The sampling and stopping rule of the leaky integral are not printed (p. 32).",
+      "The normalisation k(X) in Equation A9 has no formula or value (p. 33)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Matlab code at www.gestaltrevision.be/sources/DISC, cited on p. 30; not fetched, and the paper does not say what it resolves.",
+      "Kogo, Van Gool and Wagemans (2010), for the detailed argument behind the anchoring rules (pp. 13, 26).",
+      "Zhaoping (2005), the BOWN algorithm that the Appendix says is modified here (p. 30)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Zhaoping (2005)", "relation": "extends"},
+    {"work": "Land and McCann (1971)", "relation": "uses"},
+    {"work": "Horn (1974)", "relation": "uses"},
+    {"work": "Tomasi (1998)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "compares"},
+    {"work": "Grossberg (1994)", "relation": "compares"},
+    {"work": "Grossberg (1997); Grossberg and Yazdanbakhsh (2005); Kelly and Grossberg (2000)", "relation": "compares"},
+    {"work": "Sajda and Finkel (1992, 1995); Kumaran et al. (1996); Geiger et al. (1998); Williams and Jacobs (1997); Gillam and Nakayama (2002)", "relation": "compares"},
+    {"work": "Arend (1973); Arend and Goldstein (1987); Gilchrist et al. (1983); Ross and Pessoa (2000)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Zhaoping (2005)", "Tomasi (1998)"],
+  "key_claims": [
+    {"claim": "Kanizsa illusions come from depth (occlusion) cues, not collinear borderline completion, because collinearity is neither necessary nor sufficient.", "page": 19},
+    {"claim": "Border ownership is the differentiated depth signal, and integrating it gives a surface with sharp edges.", "page": 6},
+    {"claim": "Illusory brightness is contrast enhancement of the depth-separated surface, with its sign set by contrast polarity.", "page": 13},
+    {"claim": "The illusory contour can appear without the brightness change, as in the midgray variants.", "page": 22},
+    {"claim": "The inward skew of the Pac Man configuration biases border ownership toward the centre, which explains the difference from the four crosses.", "page": 20}
+  ],
+  "limits_stated": [
+    "Junction detection is binary and at pixel resolution, so thin lines are treated as corners and lines are not discriminated from surfaces (p. 25).",
+    "Transparency and neon colour spreading depend on T- and X-junction contrast polarity and are not implemented (pp. 25 to 26).",
+    "Lightness is computed under constant illuminance, so uneven illumination such as the checkerboard case is not handled (p. 26).",
+    "The depth-lightness function M is a simple linear function, chosen because the psychophysical literature does not fix its form (p. 13).",
+    "The anchoring rules are stated as rules; the detailed argument is deferred to Kogo, Van Gool and Wagemans (2010) (pp. 13, 26).",
+    "The model is being investigated further for a wider range of perceptual phenomena (Discussion)."
+  ],
+  "open_points": [
+    "Figures are images with no text layer; the plotted lightness and depth maps were read from the page only approximately, and the claim that the outputs match perception is not tested.",
+    "Equation A2 as printed gives a sign times a normalised difference, not a binary value; whether the normalisation reaches 1 is not settled (p. 31).",
+    "alpha is attributed to Equation A7 in the text (p. 34) but appears in Equations 2, 4, A8 and A11; beta and th are attributed to other equations in the text than the ones that use them.",
+    "The text says depth is an average over pathways (p. 11) while Equation A7 and the Figure A3 caption sum; the paper gives both.",
+    "Sigma of the leaky kernel is printed as sigma_1 in Equation A6 and as sigma_I in the parameter list (p. 34).",
+    "The feedback step from primary to final depth is not given a formula (p. 8).",
+    "The Matlab code the paper points to was not fetched."
+  ],
+  "lamina": [
+    {"area": "pathway", "how": "The polarity-depth modification factor M = beta times D_P + 1 is a linear multiplicative term on lightness; no habituative gate, rate gate or learning law is in the paper."},
+    {"area": "lightness", "how": "Lightness is primary lightness from leaky integration of log-luminance ratios, multiplied by the polarity-depth factor; the paper gives no retina-to-lightness front end of the Hong and Grossberg kind."},
+    {"area": "fillingin", "how": "Surfaces are built by leaky 2-D integration of BOWN and log-luminance, with no closed-boundary diffusion; the paper contrasts this with FACADE filling-in, which it says needs a closed borderline."},
+    {"area": "laminart", "how": "Border ownership from junction cues is a comparison point against bipole grouping and borderline completion; the paper does not build any laminar layer."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. Audit A cleared equation extraction against the page, audit B corrected 11 sentences, and two Codex reconciliation passes checked pages 11 to 34 and corrected the note.",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "Kind stays model: the paper prints 19 numbered equations for DISC (pp. 8, 11, 13, 14, 31 to 34). Verdict stays partly: the bilateral-filter normalisation k(X) has no formula or value (p. 33), the feedback step from primary to final depth has no formula (Figure 2, p. 8), and C_D and C_L are set by prose anchoring rules with no printed value (pp. 13, 26)."
+}

@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.571",
+  "title": "A neural model of figure–ground organization",
+  "authors": ["Craft", "Schütze", "Niebur", "von der Heydt"],
+  "year": 2007,
+  "venue": "J Neurophysiol 97: 4310–4326",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "border-ownership",
+    "b-cells",
+    "g-cells",
+    "cocircularity",
+    "figure-ground",
+    "annular-receptive-field",
+    "conduction-delay",
+    "t-junction-bias",
+    "recurrent-loop",
+    "feedback-inhibition",
+    "gain-control",
+    "proto-object-attention"
+  ],
+  "summary": "Craft and colleagues model border-ownership coding in macaque V2, which tells which side of a contour is figure. Opposed border-ownership cells receive annular feedback inhibition from grouping cells in a higher area, through a recurrent loop with a 12 ms round trip. The model assigns the correct ownership for single squares, a C-shape and overlapping squares, and its signal emerges about 20 ms after the edge, independent of figure size. The B cells respond only to edges inside the receptive field but are modulated by distant context. The authors argue that this avoids the lateral spread the latencies rule out. They predict results for unrecorded stimuli, and conjecture that grouping cells serve as attentional handles.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "Opposed border-ownership channels", "what_it_does": "Each edge orientation drives a pair of mutually inhibitory B cells, one per ownership direction, giving four channels from horizontal and vertical edges.", "page": 5},
+    {"name": "Mutual inhibition between opposed B cells", "what_it_does": "Each B cell is reduced by beta times the activity of its opposite partner (Eqs 4 and 5).", "page": 8},
+    {"name": "Annular grouping cells with feedback", "what_it_does": "Each G cell pools B-cell input from an annulus of radius r through a Gaussian-smoothed, normalized circle, and feeds inhibition back onto the opposing B cell.", "page": 8},
+    {"name": "Cocircularity nonlinearity", "what_it_does": "G-cell output is the square root of the sum of unique pairwise products of curvature-segment inputs (Eq 2).", "page": 7},
+    {"name": "Rectified bracket with subtractive G feedback", "what_it_does": "B-cell rate is a rectified bracket of feedforward input, minus beta times the opposite cell, minus weighted G feedback.", "page": 8},
+    {"name": "T-junction bias", "what_it_does": "End-stopped input at a T-junction sets the feedforward term to 2C, 0 or C, according to the directed ownership indicated.", "page": 16},
+    {"name": "Conduction delay in recurrent loop", "what_it_does": "A one-way 6 ms delay between B and G layers gives a 12 ms loop, justified by the V2 to V4 white-matter length and conduction speed. The delay appears in the text only, not in Eqs 3 to 5.", "page": 9},
+    {"name": "Vectorial modulation index", "what_it_does": "Horizontal and vertical indices computed from B-cell responses at four orientations give the direction of ownership (Eqs 6 and 7).", "page": 9},
+    {"name": "Inhibitory self-feedback gain control", "what_it_does": "Optional interneuron gain control, with alpha and tau_I, used only for Fig 8B; it gives overshoot and damped oscillation with the steady state unchanged.", "page": 11},
+    {"name": "Grouping-cell handles for attention", "what_it_does": "Conjectured role of G-cell activity as handles for object-based attention on proto-objects. Shown as a schematic (Fig 11), not a simulation.", "page": 14}
+  ],
+  "equations": {
+    "numbered_count": 19,
+    "state_variables": ["B_theta+", "B_theta-", "G^(r)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": [
+      "time step",
+      "integrator and tolerance",
+      "interneuron equation for Fig 8B (only alpha and tau_I are printed)",
+      "absolute number of G cells at each scale",
+      "initial conditions"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "numerical integration of Eqs 3 to 5, method not named; steady states found with dB/dt = 0 and dG/dt = 0",
+    "step": null,
+    "stated_on_page": "9"
+  },
+  "simulations": [
+    {"name": "Zhou-stimulus comparison", "figure": "Fig 6A to D", "shows": "Correct side of ownership for a single square, a C-shape and overlapping squares. Fig 6D compares one V2 B cell and one model B cell for the A and B display types at one location.", "inputs_printed": true},
+    {"name": "Figure size", "figure": "Fig 7 left column", "shows": "Sign of the ownership difference persists as squares grow by more than threefold; the difference shrinks with size.", "inputs_printed": true},
+    {"name": "Classical receptive field", "figure": "Fig 7 right column", "shows": "No response when the edge lies outside the receptive field; context far outside modulates the response.", "inputs_printed": true},
+    {"name": "Timing of ownership signal", "figure": "Fig 8A and 8B", "shows": "Ownership and edge signals start about 20 ms after the edge response, at the same time for 3 and 8 degree squares, and reach half height well before 100 ms. Fig 8B adds interneuron gain control.", "inputs_printed": true},
+    {"name": "Predictions for unrecorded stimuli", "figure": "Fig 9A to D", "shows": "Reversal along a contour owned by a rectangle; occluding bar; grouping of isolated contours by proximity; reversal of that grouping when horizontal contours are added. No recordings exist for these, so the results are predictions.", "inputs_printed": true},
+    {"name": "Grouping-cell skeleton", "figure": "Fig 10", "shows": "G-cell maps at six annulus sizes for a C-shape; one subpopulation (panel B) follows the medial axis. Maps only, no quantitative measure.", "inputs_printed": true},
+    {"name": "Parameter sweep", "figure": "Fig A1", "shows": "Correct ownership direction across gamma0 from 1 to 8 and beta from 0 to 0.7, with saturation at |m| = 1 for larger values.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Border-ownership coding for a single square, a C-shape and overlapping squares, with the correct side assigned", "source_cited": "Zhou et al. (2000), Fig 23 data; Fig 27 for the proportion of neurons"},
+    {"finding": "Sign of the ownership difference persists as square size grows by more than threefold, and the difference shrinks with size", "source_cited": null},
+    {"finding": "No response to an edge outside the classical receptive field, with large context modulating responses", "source_cited": "Zhou et al. (2000), Figs 5 and 13B"},
+    {"finding": "Ownership signal begins about 20 ms after the edge response", "source_cited": "Sugihara et al. (2003)"},
+    {"finding": "Observed V2 latencies of about 30 ms, too short for lateral conduction over 4 degrees of V2 cortex", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No integration method, step size or tolerance is stated, so the transient in Fig 8 cannot be reproduced exactly.",
+      "The interneuron equation for Fig 8B is not printed; only alpha and tau_I are given.",
+      "The annular kernel has no centre convention: A7 divides by the distance, which is zero at the centre. No discrete radius rounding rule is given.",
+      "The modulation index has no value for a zero denominator.",
+      "The index set for the pairwise products in Eqs 2 and 3 must be read from the prose (six unique pairs).",
+      "The 6 ms delay appears in no equation; it is unclear whether the simulations use a delay term.",
+      "The absolute number of G cells at each scale is not given; only the 1/r^2 scaling is."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Edge-detector and end-stopped input maps, which the paper takes as given rather than computing from the retina.",
+      "An integrator and time step.",
+      "The interneuron equation for the Fig 8B gain control."
+    ]
+  },
+  "builds_on": [
+    {"work": "Zhou et al. (2000)", "relation": "uses"},
+    {"work": "Sugihara et al. (2003)", "relation": "compares"},
+    {"work": "Girard et al. (2001)", "relation": "cites-for-parameters"},
+    {"work": "Angelucci et al. (2002)", "relation": "cites-for-parameters"},
+    {"work": "Gattass et al. (1981)", "relation": "cites-for-parameters"},
+    {"work": "Heitger et al. (1998)", "relation": "compares"},
+    {"work": "Zhaoping (2005)", "relation": "compares"},
+    {"work": "Grossberg and Mingolla (1985)", "relation": "compares"},
+    {"work": "Carpenter and Grossberg (1993)", "relation": "compares"},
+    {"work": "Vecera and O'Reilly (1998)", "relation": "compares"},
+    {"work": "Kienker et al. (1986)", "relation": "compares"},
+    {"work": "Sajda and Finkel (1995)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Girard et al. (2001), for the 0.3 m/s conduction velocity the paper assumes for horizontal fibres (a V1 measurement, used only in the conduction argument)"
+  ],
+  "key_claims": [
+    {"claim": "A recurrent loop between B cells and G cells assigns border ownership fast, without lateral propagation over distances the physiology rules out.", "page": 12},
+    {"claim": "The model assigns correct ownership for a single square, a C-shape and overlapping squares, matching Zhou et al. (2000).", "page": 9},
+    {"claim": "The ownership signal emerges about 20 ms after the edge response, with no dependence on figure size.", "page": 9},
+    {"claim": "B cells respond only to edges inside the classical receptive field, while context far outside modulates them.", "page": 10},
+    {"claim": "Cocircular, convex, proximal grouping in G cells gives a skeleton-like representation of figure shape.", "page": 13}
+  ],
+  "limits_stated": [
+    "The model describes an average border-ownership neuron; recorded cells vary in modulation strength, size dependence and configuration sensitivity.",
+    "Exact quantitative agreement is not expected. The steady-state size difference is larger in the model than in the data, which the authors attribute to a strong proximity bias in the feedback (p. 13).",
+    "The model takes the complex and end-stopped cell rates as given rather than computing them from the retina.",
+    "It does not explain images in which object recognition must come first, such as the Dalmatian image (p. 14).",
+    "The attention role of G cells is a conjecture, not a tested result.",
+    "Horizontal intracortical connections may also contribute; the two mechanisms are not exclusive (p. 14)."
+  ],
+  "open_points": [
+    "Whether the Fig 9 predictions use the same beta and gamma0 as the other figures. The Fig 8B caption says the other figures share the parameters; the Fig 9 caption does not.",
+    "Whether the square-root nonlinearity of Eq 2 is used in all figures. The text says a logarithmic alternative gives similar selectivity, without showing results.",
+    "The numerical integrator and step size, which no page states.",
+    "Whether the 6 ms conduction delay enters the simulations as a delay term or only as the 12 ms round trip in the text.",
+    "Not printed on any page: the time step, the interneuron equation for Fig 8B, and the absolute count of G cells at each scale."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The B and G rates use a rectified bracket with subtractive feedback terms; no shunting product appears in Eqs 3 to 5."},
+    {"area": "pathway", "how": "Opposed mutual inhibition (beta), annular G feedback through kernels and weights rho, a square-root cocircularity nonlinearity, and a 6 ms loop delay are pathway-level terms."},
+    {"area": "fillingin", "how": "Contrast only: the paper names filling-in models (Grossberg and Mingolla 1985, Grossberg 1994) as the alternative it argues against. This model has no filling-in stage."}
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line is recorded. The note records Audit A, Audit B, the equation reconciliation, and two Codex reconciliation passes; in the second pass the one disagreement was ruled codex-wrong and the note was left unchanged.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "Eqs 1 to 5 and the annular kernel (A1 to A11) are printed, but the edge and end-stopped input maps are taken as given rather than computed (p. 14), and no integrator or time step is stated for the dynamics (p. 9), so no reported simulation has every input and procedure in the paper."
+}

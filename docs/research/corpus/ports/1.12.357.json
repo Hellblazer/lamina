@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.357",
+  "headline": "Learning run of GridPlaceMap: 30 trials on a rotated copy of one rat trajectory, in which the grid map and then the place map learn hexagonal grid cells at 20, 35 and 50 cm spacing and unimodal place cells (Figure 5 for the learned cells, Figure 8 for grid evolution across trials).",
+  "headline_page": "PDF p. 15 (Figure 5) and PDF p. 21 (Figure 8); setup on PDF p. 12 and p. 14",
+  "one_line": "Two self-organizing maps, grid then place, driven by stripe cells from a virtual rat; 30 trials learn hexagonal grid cells and unimodal place cells.",
+  "equations_complete": true,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 1,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "Random-rotation range applied to each trial's trajectory: the paper says each trial rotates the trajectory by 'a random angle' and gives no range",
+      "class": "input",
+      "page": 14,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Absolute angular offset of the 18 stripe-cell directions: only the count (18) and the 10 degree step are printed",
+      "class": "constant",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Recorded rat trajectory position samples (about 9.93 min in a 100 by 100 cm box), which drive the virtual rat",
+      "class": "input",
+      "page": 14,
+      "status": "named_source_not_held",
+      "source": "Sargolini et al. (2006); not in the collection (no titles.tsv or aliases.tsv entry)",
+      "where": ""
+    },
+    {
+      "item": "Realization of the random initial weights on each run (the uniform 0 to 0.1 range is printed; the draws are not specified)",
+      "class": "initial-condition",
+      "page": 11,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Rule for bounding trajectory excursions beyond the environment limits: the paper says only 'bounded by the environment limits'",
+      "class": "numerical-procedure",
+      "page": 14,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

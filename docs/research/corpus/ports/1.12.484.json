@@ -1,0 +1,31 @@
+{
+  "tumbler": "1.12.484",
+  "headline": "The six-stage boundary-and-surface pipeline's enhancement of the 35-GHz bridge SAR image, shown as the final result in Fig. 1(d).",
+  "headline_page": "2",
+  "one_line": "A six-stage Boundary and Feature Contour System network that enhances a synthetic aperture radar bridge image; the headline result is visual, with no metric.",
+  "equations_complete": false,
+  "missing_total": 11,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 4,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 10,
+  "quantitative_target": false,
+  "state_variables": 6,
+  "items": [
+    {"item": "sigma_E, width of the on-centre Gaussian in Eq. 3 (also enters Eqs. 2 and 5)", "class": "constant", "page": "9", "status": "no_source", "source": "", "where": ""},
+    {"item": "sigma_I, width of the off-surround Gaussian in Eq. 4 (also enters Eqs. 2 and 5)", "class": "constant", "page": "9", "status": "no_source", "source": "", "where": ""},
+    {"item": "K, number of bipole orientations in the Eq. 24 kernel (inferred as 12, not stated)", "class": "constant", "page": "11", "status": "no_source", "source": "", "where": ""},
+    {"item": "Image array size and model grid spacing", "class": "constant", "page": "all", "status": "no_source", "source": "", "where": ""},
+    {"item": "S^s and S^cg, the undefined terms in the OFF channel Eq. 7 (Eq. 8 defines only S^c and S^sg)", "class": "function-or-kernel", "page": "10", "status": "no_source", "source": "", "where": ""},
+    {"item": "Neighbourhood N_ij over which the filling-in sums run in Eqs. 25 and 26", "class": "function-or-kernel", "page": "11", "status": "no_source", "source": "", "where": ""},
+    {"item": "Convention for the Eq. 24 bipole kernel at m = 0, where the division by m is undefined", "class": "function-or-kernel", "page": "11", "status": "no_source", "source": "", "where": ""},
+    {"item": "Form of the oriented simple-cell kernel Eq. 14 at k = 0, where the printed exponent has no q dependence", "class": "function-or-kernel", "page": "10", "status": "no_source", "source": "", "where": ""},
+    {"item": "Bridge SAR image pixel data (the input stimulus, shown in Fig. 1(a)); the paper names Novak et al. (1990) as the radar source and Dr. Allen Waxman as the provider", "class": "input", "page": "2", "status": "named_source_not_held", "source": "", "where": ""},
+    {"item": "Initial values of all state variables (Stage 1 activations, the Stage 3-4 loop state, the filling-in surfaces)", "class": "initial-condition", "page": "all", "status": "no_source", "source": "", "where": ""},
+    {"item": "Integration method and step size for the Stage 1 and Stage 3 steady-state equations and for Eqs. 25 and 26", "class": "numerical-procedure", "page": "10-11", "status": "no_source", "source": "", "where": ""}
+  ]
+}

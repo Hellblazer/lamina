@@ -1,0 +1,430 @@
+{
+ "tumbler": "1.12.400",
+ "verdict_note": "Verdict stays partly because the ODE integration step size is not printed anywhere (the numerical method is given on p. 73 with no step), and every reported simulation depends on that integration, so no simulation has all its constants and procedures printed.",
+ "title": "SOVEREIGN: An Autonomous Neural System for Incrementally Learning Planned Action Sequences to Navigate Towards a Rewarded Goal",
+ "authors": [
+  "Gnadt, W.",
+  "Grossberg, S."
+ ],
+ "year": 2007,
+ "venue": "Technical Report CAS/CNS TR-07-015, Boston University",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "motor-control",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "spatial-navigation"
+ ],
+ "tags": [
+  "sovereign",
+  "list-chunks",
+  "masking-field",
+  "gated-multipole",
+  "cogem",
+  "fuzzy-art",
+  "store-2",
+  "erg",
+  "sensory-drive-heterarchy",
+  "arousal-rebound",
+  "latent-learning",
+  "planned-vs-reactive"
+ ],
+ "summary": "The report presents SOVEREIGN, a controller for a simulated animat that navigates a 3D virtual plus-maze to a rewarded goal. It joins published Grossberg-school circuits (LAMINART and FORMOTION vision, Fuzzy ART, STORE working memory, masking fields, gated multipoles, CogEM, vector associative maps) into one end-to-end system. Three simulations are reported: a motivated choice task with hunger and thirst, repeated shuttling between two food sites, and shortest-path learning after random exploration. The results are qualitative. Trajectories and learned chunk and gate weights change over trials, and planned movement overrides reactive movement once learned. The text reports no quantitative comparison with rat data.",
+ "named_models": [
+  "SOVEREIGN",
+  "LAMINART",
+  "FORMOTION",
+  "Fuzzy ART",
+  "STORE 2",
+  "masking field",
+  "gated multipole",
+  "CogEM",
+  "vector associative map (VAM)",
+  "DODOG",
+  "DIRECT",
+  "DIVA",
+  "VITE",
+  "FLETE"
+ ],
+ "mechanisms": [
+  {
+   "name": "Parvo form stream",
+   "what_it_does": "Figure-ground by a yellow-target threshold, Laplacian-of-Gaussian edges, centring, log-polar transform, coarse coding into a 12 by 16 Invariant Visual Target Map, then Fuzzy ART categorization of the target.",
+   "page": "14-17; 74-76"
+  },
+  {
+   "name": "Magno motion stream",
+   "what_it_does": "Two-frame doublets feed directional transient cells; left and right hemifield difference sums give motion decisions. The text says only left and right motion is needed.",
+   "page": "16-19; 79-80"
+  },
+  {
+   "name": "Spatial Attention competition",
+   "what_it_does": "Two-layer feedforward winner-take-all over left Magno, Parvo and right Magno signals; a motor plant counter triggers head-orienting movements.",
+   "page": "21-23; 81-83"
+  },
+  {
+   "name": "Motor DV System",
+   "what_it_does": "Reactive and planned difference vectors with inhibitory stages so that Planned DVC inhibits Reactive DVC, letting a planned command override a reactive one.",
+   "page": "37-38"
+  },
+  {
+   "name": "Sensory-Motor NET Movement",
+   "what_it_does": "Estimates body displacement from visual (NET_S), vestibular and motor-copy (NET_MV) inputs; S-MV and M-V mismatches are calibrated by VAM learning.",
+   "page": "31-36; 100-104"
+  },
+  {
+   "name": "Endogenous Random Generator (ERG)",
+   "what_it_does": "Endogenously active noise source; releases random orienting or approach when no output is strong, and is disinhibited at a dead end after a short delay so exploration continues if unrewarded.",
+   "page": "40-41; 100"
+  },
+  {
+   "name": "STORE 2 and masking field",
+   "what_it_does": "Working memory of visual and motor items; a modified masking field (F1 inputs, F2 list chunks) codes list chunks and suppresses sub-sequences of a longer plan.",
+   "page": "44-45; 84-87"
+  },
+  {
+   "name": "Gated multipole",
+   "what_it_does": "Four-layer gated network with three drive channels; habituative transmitter gates, a second-layer gated cell, a third-layer winner-take-all, and a fourth-layer incentive cell.",
+   "page": "50-51; 88-90"
+  },
+  {
+   "name": "Arousal burst rebound",
+   "what_it_does": "When NET displacement mismatches the learned readout, a nonspecific arousal burst rebounds the least-habituated channel; the new channel can then be conditioned.",
+   "page": "51; 95-96"
+  },
+  {
+   "name": "Drive Representation and Sensory-Drive Heterarchy",
+   "what_it_does": "CogEM-style drive cells with a polyvalent constraint: strong incentive output only when reinforcer and internal drive inputs are both large; the heterarchy picks a winning sensory-drive combination.",
+   "page": "46-48; 91-92"
+  },
+  {
+   "name": "Global winner-take-all",
+   "what_it_does": "Single winner-take-all over gated multipoles (eq. 66) picks the Motivated WHAT and WHERE decisions.",
+   "page": "91"
+  }
+ ],
+ "equations": {
+  "numbered_count": 121,
+  "state_variables": [
+   "V (membrane potential, eqs 1-4)",
+   "x_i, y_i (STORE 2 input and memory cells, eqs 38-41)",
+   "p_ij, q_ij, u_ij, v_ij (gated multipole cells and habituative transmitter, eqs 54-58)",
+   "r_k (Drive Representation, eq 67)",
+   "l_1, p_1, r_1 (attention cells, eqs 26-28)",
+   "v, t, u, s (Reactive DV, Reactive DVC, Planned DV, Planned DVC channels; NET t, eqs 89-121)",
+   "w (learned weights, eqs 50, 62, 65, 90, 107, 115, 118)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 35,
+  "not_printed": [
+   "C_m, gamma_leak, A, B, E (membrane eqs 1-4)",
+   "K, doublet interval (eq 20)",
+   "epsilon in eq 113",
+   "A_2 in eq 120",
+   "magnitudes of drive inputs D_k and reward inputs U_k (eq 67)",
+   "Phi magnitude (eq 98; stated only as much greater than 1)",
+   "slow long-term memory learning rate (Section 3.1)",
+   "ODE integration step size",
+   "ERG noise amplitude"
+  ],
+  "table_page": "73-104"
+ },
+ "integration": {
+  "method": "Matlab; Runge-Kutta fourth order, or iteration to steady state, or direct steady-state evaluation, chosen per case; STORE 2 equations (37-45) computed by iteration",
+  "step": null,
+  "stated_on_page": 73
+ },
+ "simulations": [
+  {
+   "name": "Reactive exploration trial",
+   "figure": "Figures 3 and 4 (Section 2.3, pp. 11-14)",
+   "shows": "One reactive trial from a left-shifted start: approach to triangle cue, motion-driven head turn to square cue, reward at West arm end; learned chunks Triangle and Triangle-Square. No numerical results.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Invariance of target representation",
+   "figure": "Figure 6 (Section 2.4, pp. 14-18)",
+   "shows": "Target shown centred, close-up and shifted; representations after processing are similar and invariant. No numerical results.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Motion left/right decision",
+   "figure": "Figure 8 (pp. 20-21)",
+   "shows": "Two approach frames: (a) dL = 28, dR = 34; (b) dL = 35, dR = 14.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Spatial Attention competition",
+   "figure": "Figure 9 (pp. 22-23)",
+   "shows": "Left, Parvo and Right signals and head-orienting output over approach steps 1 to 51 (a) and 1 to 48 (b); Right signal wins and head orients near steps 49-51 in (a). Threshold line drawn at 1 in both panels.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Motor Approach and Orienting System states",
+   "figure": "Figure 11 a to e (pp. 27-29)",
+   "shows": "Five panels of on and off channel activities under reactive and planned control for the triangle, square and chunk-learning scenario.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Sensory-Motor NET calibration",
+   "figure": "Figure 13 a to e (pp. 34-36)",
+   "shows": "Distance fields for NET from vision, from calibrated integrators, and without vision; NET_S, NET_MV, S-MV mismatch and W1 to W3 after each calibration step. Units not given.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Masking field and gated multipole responses",
+   "figure": "Figure 21 a to d (pp. 52-54)",
+   "shows": "One input (triangle) and two inputs (triangle and square); masking field STM and multipole responses; bar heights read approximately.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Motivated choice experiment",
+   "figure": "Figures 22 to 26 (Section 3.1, pp. 56-64)",
+   "shows": "Five hunger, five thirst and one hunger test trial, then eleven trials of conditioned reinforcement and incentive; thirst conditioned reinforcement zero until trial 5 and about 2.8 at trial 7 (Figure 26 reading).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Multiple reward (shuttling) experiment",
+   "figure": "Figure 27 (Section 3.2, pp. 64-67)",
+   "shows": "Animat shuttles between two food sites under hunger over seven trials in reactive then planned control; exploratory curves peak near trial 4.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Shortest path experiment",
+   "figure": "Figure 28 a to c (Section 3.3, pp. 67-70)",
+   "shows": "Three phases from varying starts; schematic route and chunk diagrams with no plotted learning curves; cue sequence given in text.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Maze trial after learning",
+   "figure": "None (narrative, pp. 54-56)",
+   "shows": "Planned approach to triangle, planned left head turn, approach to square where food is delivered; no plotted results.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Latent learning in the first two paradigms (reward introduced after unrewarded runs; unrewarded maze exploration)",
+   "source_cited": "Blodgett 1929; Tolman and Honzik 1930; Haney 1931; Buxton 1940; Leeper 1935; paradigm framing Munn 1950"
+  },
+  {
+   "finding": "Third latent-learning paradigm (cue learning under another drive): said only to be possibly clarified by drive sampling; not simulated",
+   "source_cited": "Blodgett 1929; Tolman and Honzik 1930; Haney 1931; Buxton 1940; Leeper 1935; paradigm framing Munn 1950"
+  },
+  {
+   "finding": "Rats follow learned spatial plans or motor habits even when the plan leads them wrong; the text says plan simplification is open and offers conditioning as one explanation",
+   "source_cited": "Carr and Watson 1908; Dennis 1932; Stoltz and Lott 1964"
+  },
+  {
+   "finding": "Speed increase near a goal (qualitative, emulated by the Approach GO_P incentive input)",
+   "source_cited": "Hull 1932; Hull 1934"
+  },
+  {
+   "finding": "Rats chunk maze sequences by reward type",
+   "source_cited": "Dallal and Meck 1990"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Several constants are not printed: membrane constants (eqs 1-4), epsilon (eq 113), A_2 (eq 120), drive and reward input magnitudes (eq 67), Phi (eq 98), long-term learning rate, integration step",
+   "Motor Plant (A3), the A7 motor-memory self-organizing map and the A10.1 integrators are given in words or without equations",
+   "The DODOG vector-to-map transform is named but not specified, and the paper does not say which transform the simulations use",
+   "A4.1 view-invariant category learning is algorithmic; its dynamics are cited to other work and not modelled",
+   "ERG is an endogenous noise source with no noise model or amplitude",
+   "The 3D scene renderer settings beyond flat-shaded OpenGL polygons are not given",
+   "Figures 22 to 28 are image-only in the extraction, so the reproduction target for the simulations partly lies in the figure pages"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for the unprinted constants, from the authors or from the predecessor models (LAMINART and FORMOTION, Fuzzy ART, STORE, CogEM, DIRECT)",
+   "A choice of vector-to-map transform (DODOG or other) for the motor memory",
+   "A noise model and amplitude for the ERG, from Gaudiano and Grossberg 1991 or Pribe et al. 1997",
+   "A 3D maze renderer",
+   "Figure page image checks for the simulation targets"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Berzhanskaya et al. 2007",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao and Grossberg 2005; Grossberg and Yazdanbakhsh 2005; Raizada and Grossberg 2003",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Viswanathan 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski et al. 1992 and 1994",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen and Grossberg 1986 and 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill 1992, 1996; Grossberg 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Pribe et al. 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock et al. 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1972",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Schalkoff 1989",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Zadeh 1965",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Fiala, Grossberg and Bullock 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Gnadt and Grossberg 2005a, 2005b, 2006",
+   "relation": "extends"
+  },
+  {
+   "work": "Barto and Sutton 1981; Dayan 1987; Schmajuk 1990",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1973 (membrane equation, eqs 1-4)",
+  "Carpenter et al. 1991 (Fuzzy ART, eqs 11-19)",
+  "Carpenter and Grossberg 1987 (ART1 learning law, eqs 50-52)",
+  "Bradski et al. 1992 (STORE 2, eqs 37-47)",
+  "Cohen and Grossberg 1986, 1987 (masking field, eqs 48-53)",
+  "Grossberg and Merrill 1992, 1996; Grossberg 2000 (CogEM and gated multipole, eqs 54-66)",
+  "Gaudiano and Grossberg 1991 (VAM and DODOG, eqs 90, 107, 115, 118)",
+  "Pribe et al. 1997 (ERG and GO gating, eqs 101-105)",
+  "Grossberg, Mingolla and Viswanathan 2001 (directional transient cells, eqs 20-25)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The model shows reactive and planned behaviour balanced by relative bottom-up and top-down salience",
+   "page": 71
+  },
+  {
+   "claim": "Visual and motor list chunks disambiguate decisions that only one of them would find ambiguous",
+   "page": 42
+  },
+  {
+   "claim": "A drive-gated multipole lets one learned chunk control different responses under different drives, so the animat learns different routes to one goal under hunger and thirst",
+   "page": 62
+  },
+  {
+   "claim": "The exploratory drive accounts for latent learning without reward for the first two paradigms",
+   "page": 70
+  },
+  {
+   "claim": "Once learned, a planned movement overrides a reactive one",
+   "page": "26, 31, 38"
+  },
+  {
+   "claim": "Single-trial learning is reliable when the goal is found during exploration",
+   "page": 71
+  }
+ ],
+ "limits_stated": [
+  "Navigation is route-based only: no hippocampal place cells, head-direction cells or theta; entorhinal grid cells named as future work (pp. 6, 72)",
+  "One visual cue visible at a time, yellow targets for figure-ground, grayscale, Laplacian boundaries, one view per object; the Fuzzy ART classifier does not yet learn 3D objects from several views (Section 2.4; p. 16)",
+  "Body dynamic stability is assumed, not modelled (p. 13)",
+  "Volitional gating is always on; its circuits are outside the scope of the project (pp. 39, 99)",
+  "Arm and body dynamics are heuristic; the ERG has no noise model or amplitude",
+  "The ERG could start a random body approach, which the simulations do not use (p. 100)",
+  "No quantitative comparison with rat data; simulation results are qualitative trial curves with no fit to data",
+  "The Motor Plant counter is said to reduce false alarms from discrete-step noise; no measurement is given (p. 82)",
+  "The model does not explain hippocampal place-cell navigation (p. 6)"
+ ],
+ "open_points": [
+  "Fuzzy ART vigilance: the text writes sigma = 0.995, the equations use rho (p. 79); the page does not settle which symbol carries the value",
+  "Eq 77 reads r where eq 76 reads q; transcribed as printed (p. 94)",
+  "Epsilon in eq 113 and A_2 in eq 120 have no printed value",
+  "Magnitudes of drive inputs D_k and reward inputs U_k are not stated; Phi is much greater than 1 with no value",
+  "Figure 9 speed-sensitive threshold is 2 in the text (p. 21) but drawn at 1 (p. 22)",
+  "Figure 9b animat position: caption says left (p. 23), body text says centreline (p. 21); not settled on the page",
+  "Figure 11 caption says six panels but lists a to e; text cites panel 11f, not printed (p. 30)",
+  "Figure 27 seven-trial count and the Figure 26 thirst reading are taken from page views, not from the figure data",
+  "Third latent-learning paradigm: text says the effect was experimentally demonstrated in a simple case; the cited literature was not checked",
+  "Which speed the first DV_M drop at 750 units gives is not stated (p. 74); the text then cites 140 units per step (p. 75)",
+  "Equations (1) and (2) text is garbled (p. 73); the symbol for the habituative transmitter and NET channel is printed as nu in the extraction and read as v on pp. 88 and 96-97",
+  "The integration step size and the doublet interval K are not printed",
+  "Figures 1 to 28 are image-only in the extraction; simulation results rest on captions and body text",
+  "Reference list has duplicates; Grossberg and Pearson 2007 is cited and absent; Bradski and Grossberg 1993 is cited where the list has 1995"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Shunting membrane equations (1) to (4) on p. 73, and the shunting on-centre off-surround of eq 68 (p. 92)."
+  },
+  {
+   "area": "pathway",
+   "how": "Habituative transmitter gate eq 57 (p. 88) and the gated outstar and instar laws (eqs 62, 65), gated multipole stages (eqs 54-66), and VAM learning (eqs 90, 107, 115, 118)."
+  },
+  {
+   "area": "laminart",
+   "how": "LAMINART is named as a component of the visual front end (Section 2.2, Berzhanskaya et al. 2007); the note gives no layer or option mapping for how it is wired here."
+  },
+  {
+   "area": "match",
+   "how": "Fuzzy ART choice, resonance and reset tests (eqs 13-18, pp. 78-79) on the complement-coded target, run as the animat turns away from targets."
+  },
+  {
+   "area": "learning",
+   "how": "ART1 weight learning (eqs 50-52, pp. 86-87), Fuzzy ART update (eq 19), VAM learning of NET weights (eqs 90, 107, 115, 118), and gated outstar and instar learning (eqs 62, 65)."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": "No single verdict is recorded. The note lists Audit A, Audit B, an equation reconciliation, two Codex reconciliation passes, a merge repair and a merge repair check, each with its own counts.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equation or value doubts, not changed",
+   "Index quality",
+   "Page views (pages not checked against a page image: 1-6, 8, 10-14, 16, 18)",
+   "Port assessment (missing constants)"
+  ]
+ }
+}

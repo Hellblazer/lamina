@@ -1,0 +1,278 @@
+{
+  "tumbler": "1.12.575",
+  "title": "Hierarchical models of object recognition in cortex",
+  "authors": [
+    "Riesenhuber, M.",
+    "Poggio, T."
+  ],
+  "year": 1999,
+  "venue": "Nature Neuroscience 2(11), 1019-1025",
+  "kind": "model",
+  "family": [
+    "other"
+  ],
+  "tags": [
+    "hmax",
+    "max-pooling",
+    "view-tuned-units",
+    "gaussian-rbf",
+    "template-matching",
+    "invariance",
+    "it-cortex",
+    "softmax-pooling",
+    "paperclip-stimuli",
+    "scrambling",
+    "pseudo-mirror-views",
+    "feedforward-hierarchy"
+  ],
+  "summary": "The paper builds a purely feedforward hierarchy of S1 derivative-of-Gaussian filters, C1 MAX pooling, S2 Gaussian template units, C2 pooling and Gaussian view-tuned units, and tests it on paperclip objects. Its 21 view-tuned units show rotation, scale and translation invariance ranges (average 30.9 degrees, 2.1 octaves and 4.6 degrees) comparable to IT data. A many-feature version recognizes a preferred object in two-object displays in 90 percent of cases, against 40 percent for the basic version. Responses to scrambled stimuli fall as tiles get finer, a prediction the authors report was later matched by physiology. They argue that MAX pooling is a key mechanism of object recognition in cortex.",
+  "named_models": [
+    "view-tuned units (VTUs) hierarchy",
+    "simple version (ten C2 cells)",
+    "many-feature version (256 C2 units)",
+    "softmax two-layer approximation"
+  ],
+  "mechanisms": [
+    {
+      "name": "S1 template filtering",
+      "what_it_does": "First-derivative-of-Gaussian receptive fields at 0, 45, 90 and 135 degrees, zero-sum and square-normalized; response is abs(w_j . I_j), which the text calls rectified dot products.",
+      "page": "6"
+    },
+    {
+      "name": "C1 MAX pooling",
+      "what_it_does": "Pools S1 cells of one orientation over an eight-pixel neighbourhood and all scales with a maximum, so a C1 unit reports its best-matching afferent.",
+      "page": "6"
+    },
+    {
+      "name": "S2 Gaussian template units",
+      "what_it_does": "Combines pairs of C1 units of different orientations at one location through exp of minus the summed squared deviations from 1, sigma 1.",
+      "page": "6"
+    },
+    {
+      "name": "Many-feature S2 and C2 pooling",
+      "what_it_does": "Each S2 unit takes four C1 units in a 2 by 2 arrangement, giving 256 S2 types; C1 pooling runs in four scale bands; 256 C2 units.",
+      "page": "6"
+    },
+    {
+      "name": "View-tuned Gaussian units",
+      "what_it_does": "Each VTU's weights are the C2 activations evoked by the training view, so it is a Gaussian centre in C2 space; in the clutter simulations a VTU connects to 40 of 256 C2 cells, the ones most strongly excited by its preferred stimulus.",
+      "page": "4-5"
+    },
+    {
+      "name": "Softmax pooling",
+      "what_it_does": "Replaces MAX by a softmax-weighted sum of afferents with strength p; p = 0 gives linear summation scaled by afferent number and p to infinity gives MAX.",
+      "page": "6"
+    },
+    {
+      "name": "Lateral or shunting inhibition as MAX implementation",
+      "what_it_does": "Proposed as the most likely neural implementation of MAX: lateral inhibition within a layer, with shunting inhibition by pool cells as one example. Stated in words, not as a printed circuit.",
+      "page": "6"
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "s^1_j (S1 response)",
+      "c^1_i (C1 response)",
+      "s^2_k (S2 response)"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 28,
+    "not_printed": [
+      "softmax strength p",
+      "numerical integration method and step size (none described; model is static feedforward)"
+    ],
+    "table_page": "6"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Invariance of single VTUs to rotation, scale and translation against 60 distractors",
+      "figure": "Fig. 4a to c (page 4)",
+      "shows": "Average invariance over 21 units: 30.9 degrees rotation, 2.1 octaves scale, 4.6 degrees translation; sample unit 24 degrees, 2.6 octaves, 4.7 degrees.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Pseudo-mirror views",
+      "figure": "Fig. 4d (page 4)",
+      "shows": "Preferred paperclip rotated 180 degrees in depth; 5 of 21 units respond.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Afferent number, many-feature version",
+      "figure": null,
+      "shows": "With 40 of 256 afferents: scale 1.9 octaves, rotation 36.2 degrees, translation 4.4 degrees. With all 256: 47 degrees, 2.4 octaves, 4.7 degrees.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Recognition in context",
+      "figure": null,
+      "shows": "Two-clip displays: correct in 90 percent of cases for 40 of 256 afferents, against 40 percent for the 10-C2 version; the pair response falls below the distractor response in 10 percent of cases.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Background",
+      "figure": null,
+      "shows": "Foreground object on a background; model response stays above the distractor response in most cases; compared with physiology.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Simplification procedure",
+      "figure": "Fig. 3a (IT data) and Fig. 3b (model, page 3)",
+      "shows": "Model C1 units pooling by MAX match the strong response change of an IT neuron; SUM pooling does not; the paper says a linear model cannot reproduce the change.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Size dependence in a simplified two-layer model",
+      "figure": null,
+      "shows": "SUM excitation increases with stimulus size while MAX excitation changes relatively little (pages 2 to 3).",
+      "inputs_printed": false
+    },
+    {
+      "name": "Scrambled stimuli",
+      "figure": "Fig. 5 (page 5)",
+      "shows": "Model average about 1.0 unscrambled, 0.57 at 4 tiles, 0.25 at 16, 0.12 at 64, 0.07 at 256; IT responses to scrambled trees about 1.0, 0.45, 0.40, 0.20, 0.16 (values read from figure, approximate).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Softmax approximation",
+      "figure": null,
+      "shows": "In a simplified two-layer model the softmax in place of MAX keeps its basic properties; reported as robust to the strength of the nonlinearity.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Computer-rendered cars",
+      "figure": null,
+      "shows": "Similar recognition results to the paperclip stimuli; text only, supplementary URL printed.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Single IT neuron invariance to rotation in depth, size and position against distractor paperclips",
+      "source_cited": "Logothetis et al. 1995 (Fig. 1 is modified from it)"
+    },
+    {
+      "finding": "Pseudo-mirror views in some IT neurons",
+      "source_cited": null
+    },
+    {
+      "finding": "Response to a pair of stimuli in one receptive field is dominated by the stronger stimulus alone, and falls below it",
+      "source_cited": "refs. 24 and 29"
+    },
+    {
+      "finding": "Nonlinear shape tuning under the simplification procedure",
+      "source_cited": "Wang, Tanifuji and Tanaka (as given in the paper; no year in the note)"
+    },
+    {
+      "finding": "IT responses to scrambled images fall as tiles become finer",
+      "source_cited": "Vogels 1999 (ref. 30), scrambled trees"
+    },
+    {
+      "finding": "Neuronal responses to background objects reduced to about a quarter of the foreground response",
+      "source_cited": "ref. 23"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Softmax strength p is not printed on any page",
+      "Paperclip image set is not described; the 21 units use randomly selected paperclips from the physiology set",
+      "Many-feature S2 transfer function is not written out (input geometry is given)",
+      "Tie handling at rank 40 in the VTU afferent selection is not stated",
+      "Paper does not say whether the rectified dot product in the text and the absolute value in the S1 formula are the same operation",
+      "The paper has no dynamics; the MAX stage is a static function and its neural implementation is only proposed in words"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value for the softmax strength p, which this paper does not give",
+      "The paperclip image set used in the simulations",
+      "A transfer function for the many-feature S2 units",
+      "The S1 stage of the simplified two-layer model of Riesenhuber and Poggio (1998), which no page prints"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Hubel and Wiesel (1962)",
+      "relation": "extends"
+    },
+    {
+      "work": "Fukushima (1980)",
+      "relation": "uses"
+    },
+    {
+      "work": "Poggio and Edelman (1990)",
+      "relation": "uses"
+    },
+    {
+      "work": "Riesenhuber and Poggio (1998)",
+      "relation": "uses"
+    },
+    {
+      "work": "Logothetis, Pauls and Poggio (1995)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "A MAX-like operation is a key mechanism for object recognition in cortex, distinguishing the model from the linear summation usually assumed for complex cells",
+      "page": "6"
+    },
+    {
+      "claim": "The 21 view-tuned units show rotation, scale and translation invariance ranges comparable to IT data",
+      "page": "4"
+    },
+    {
+      "claim": "Disjunction (MAX) stages build invariance and conjunction stages build feature complexity",
+      "page": "6"
+    },
+    {
+      "claim": "The many-feature version recognizes a preferred object in two-object displays in 90 percent of cases, against 40 percent for the basic version",
+      "page": "5"
+    },
+    {
+      "claim": "The model predicted that IT responses to scrambled images fall as tiles get finer; the authors learned of a confirming physiology experiment (Vogels 1999) only after obtaining the prediction",
+      "page": "5"
+    },
+    {
+      "claim": "MAX most likely arises from lateral, possibly recurrent, inhibition within a cortical layer",
+      "page": "6"
+    }
+  ],
+  "limits_stated": [
+    "The model is purely feedforward",
+    "Learning is restricted to synapses onto the view-tuned cells at the top; the effect of experience on other cells is not modelled",
+    "Features are not learned; the trace rule is suggested as a principled alternative and was not used",
+    "View invariance requires training with several views",
+    "Recognition in clutter is weakened when occlusion or wrong-afferent activation affects the MAX (pages 4 and 5)",
+    "The number of afferents per VTU trades specificity against clutter robustness (page 4)",
+    "Pooling ranges were chosen for simplicity, not fitted; a check with twice the neighbourhood gives comparable results with a slight drop for overlapping stimuli (page 6)"
+  ],
+  "open_points": [
+    "The value of the softmax strength p is not printed on any page",
+    "The Fig. 4 caption does not name the version; page 4 points to the ten-cell (simple) version",
+    "The number of afferents each of the 21 units used in Fig. 4 is not stated in the caption",
+    "The two-clip and background results have no identified figure",
+    "The S1 nonlinearity is written as an absolute value and described as rectified dot products; the paper does not say whether they are the same operation",
+    "Whether the simplified two-layer model of Riesenhuber and Poggio (1998) differs from the basic model in its S1 stage; no page prints it",
+    "The numerical method and step size are not printed (all pages viewed)"
+  ],
+  "lamina": {
+    "kernel": "The S1 response abs(w . I) is a rectifying signal function in the kernel sense; the paper gives no shunting form for it.",
+    "pathway": "C1 MAX pooling, the S2 Gaussian template term and the softmax pooling term are static pooling and template terms; the paper's shunting inhibition appears only as a proposed mechanism in words (page 6)."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The four model equations are printed (page 6), but every reported simulation needs the paperclip image set, which the paper does not describe (pages 4 and 5), and the many-feature S2 transfer function and the softmax strength p are not printed, so a constant or input must come from outside the paper."
+}

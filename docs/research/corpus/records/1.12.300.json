@@ -1,0 +1,202 @@
+{
+  "tumbler": "1.12.300",
+  "title": "Explainable one-class feature extraction by adaptive resonance for anomaly detection in quality assurance",
+  "authors": ["Kamran", "Aleman", "McIntosh", "Purdie"],
+  "year": 2025,
+  "venue": "PLoS One 20(6): e0321968",
+  "kind": "model",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": [
+    "oart",
+    "one-class-classification",
+    "adaptive-resonance-theory",
+    "distributed-dual-vigilance",
+    "feature-stability",
+    "one-class-svm",
+    "autoencoder",
+    "radiotherapy-qa",
+    "anomaly-detection",
+    "interpretability"
+  ],
+  "summary": "The paper proposes OART, a one-class feature extractor built on an ART-style learner, and applies it to quality assurance of radiotherapy treatment plans. It trains on acceptable plans only, keeps the features that stay stable across shuffled training rounds, and scores a test plan by its deviations from stored memory values. Those deviations feed a one-class SVM or an autoencoder, and OART improves both on a breast set of 160 plans and a prostate set of 434 plans. The summed-deviation score (OART+Σ) is the most interpretable option. The data are not public, so the results cannot be checked from the paper.",
+  "named_models": ["OART", "OART+Σ", "OSVM", "AE"],
+  "mechanisms": [
+    {
+      "name": "Binary feature switch (resonance gate)",
+      "what_it_does": "A feature stays active in a round only while |x[i] - z[i]| is at most sigma; otherwise its switch is set to 0 for the rest of that round.",
+      "page": 7
+    },
+    {
+      "name": "Long-term memory update",
+      "what_it_does": "Memory z moves toward the new plan x with learning rate alpha (Eq 1).",
+      "page": 7
+    },
+    {
+      "name": "Stable-feature survival across rounds",
+      "what_it_does": "A feature is stable if it survives in at least a fraction gamma of the E rounds (Eq 2).",
+      "page": 8
+    },
+    {
+      "name": "Averaged memory and deviation representation",
+      "what_it_does": "Memory is averaged over rounds, and the representation is the absolute deviation of each plan from that average on stable features (Eq 3).",
+      "page": 9
+    },
+    {
+      "name": "One-class SVM decision score summed over sigma and nu",
+      "what_it_does": "The OSVM is fitted on deviation vectors, and its decision values are summed over the sigma and nu grids to give the classification score.",
+      "page": 11
+    },
+    {
+      "name": "Distributed dual vigilance",
+      "what_it_does": "The unsupervised ART implementation adopted to reduce order dependence of the learner.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 3,
+    "state_variables": ["z (long-term memory)", "f (feature switch)", "zbar (averaged memory)", "fbar (stable-feature indicator)", "W and b (OSVM normal vector and bias)", "s (OSVM slack)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 3,
+    "not_printed": [
+      "sigma headline value for the reported AUCs",
+      "AE shallow and deep layer sizes",
+      "AE dropout rate",
+      "AE optimiser",
+      "AE epochs",
+      "OSVM Gaussian kernel width",
+      "libsvm settings",
+      "dictionary size",
+      "dictionary clustering settings"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Classification comparison, breast and prostate",
+      "figure": "Tables 2 and 3 (pages 13 and 14); ROC curves in Figs 7 and 8 (page 15)",
+      "shows": "Sens100, Spec100, Sens80, Spec80 and AUC for binary classifiers (LR, RF, SVM, NB, NN) and one-class models (AE, OSVM, OART with Σ, AE and OSVM) on original, PCA, ICA and AE features; OART-based extraction improves AE and OSVM on both sets.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Feature survival over sigma",
+      "figure": "Figs 5 and 6 (pages 9 and 10)",
+      "shows": "Number of surviving and stable features per round and per sigma; small sigma keeps mostly machine features and larger sigma adds ROI and dose features.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Convergence of surviving-feature count",
+      "figure": "Figs 5 and 6 (page 12)",
+      "shows": "Surviving-feature count across the two shuffled epochs per round; stable count changes by under 0.1% after 12 rounds (breast) and 17 rounds (prostate).",
+      "inputs_printed": false
+    },
+    {
+      "name": "Autoencoder structure search",
+      "figure": "Text, page 12",
+      "shows": "Reconstruction MSE for shallow, deep and bottleneck structures with 50 to 1600 units; the 1600-unit bottleneck is selected.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Interpretability by feature category",
+      "figure": "Figs 9 and 10 (page 16)",
+      "shows": "Average OART+Σ deviation per feature category for each test plan on the smaller grid, with class separation marked.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Eq (1) is printed without a switch factor, so it updates every memory component; the text does not say whether memory of a deactivated feature is left unchanged, and that choice changes the result (page 7).",
+      "The stopping rule does not say what happens in a round with fewer than two epochs (page 11).",
+      "Dictionary size, clustering and encoder for the beam and control-point features are not given, so the 1,727 and 2,697 feature vectors cannot be reproduced from the text (page 6).",
+      "The OSVM Gaussian kernel width and libsvm settings are not printed (page 10).",
+      "The AE shallow and deep layer sizes, dropout rate, optimiser and epochs are not printed.",
+      "The sigma value behind the headline AUCs is not printed; only a grid and examples are given (pages 11 and 12).",
+      "The clinical data are not public, so the printed tables cannot be used as a check."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Dictionary learning settings from the cited bag-of-words method (Coates and Ng 2012).",
+      "The standard one-class SVM formulation in Schölkopf et al. (2001), to compare with the printed objective whose bias sits inside the slack sum.",
+      "The MATLAB implementation of OART that the paper says is on GitHub (page 11).",
+      "The clinical breast and prostate plan data, if the printed AUCs are to serve as a target."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1976)", "relation": "uses"},
+    {"work": "Brito da Silva et al. (2020)", "relation": "uses"},
+    {"work": "Grossberg (1987)", "relation": "uses"},
+    {"work": "Schölkopf et al. (2001)", "relation": "uses"},
+    {"work": "Tax and Duin (1999)", "relation": "uses"},
+    {"work": "Vincent et al. (2008)", "relation": "uses"},
+    {"work": "Boser et al. (1992)", "relation": "uses"},
+    {"work": "Brown et al. (2018)", "relation": "compares"},
+    {"work": "Ruff et al. (2018)", "relation": "compares"},
+    {"work": "Hu et al. (2020)", "relation": "compares"},
+    {"work": "Pearson (1901)", "relation": "compares"},
+    {"work": "Hyvärinen and Oja (2000)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Schölkopf et al. (2001)"],
+  "key_claims": [
+    {
+      "claim": "One-class learning from acceptable plans beats binary classification and standard one-class methods on both data sets.",
+      "page": 17
+    },
+    {
+      "claim": "OART is the only one-class supervised version of the ART algorithm.",
+      "page": 4
+    },
+    {
+      "claim": "The summed-deviation score is interpretable at the level of feature categories and can point a planner to the machine features to inspect.",
+      "page": 16
+    },
+    {
+      "claim": "An automated QA could accept up to 35% of breast and 81% of prostate plans with no risk of accepting an unacceptable plan by mistake.",
+      "page": 17
+    }
+  ],
+  "limits_stated": [
+    "The breast set is especially difficult to learn from (about 100 samples and 1,700 features).",
+    "Sigma cannot be tuned in the one-class setting.",
+    "Equal deviations are treated as equally significant evidence; a probabilistic treatment is future work.",
+    "Generalisation to other cancer sites and institutions is not tested.",
+    "Convergence properties of this ART adaptation are not established; the authors cite Grossberg (2013) for ART convergence under certain conditions and say theory for their own adaptation is still needed.",
+    "Clinical comparison with human QA is not done.",
+    "Only a vanilla autoencoder is used, although AE variants exist.",
+    "The one-class setting gives each test sample less training data than the binary setting.",
+    "The data cannot be shared."
+  ],
+  "open_points": [
+    "Whether memory values are updated for features deactivated in a step; the text does not say.",
+    "The training sample counts (119 breast, 345 prostate) do not match the 80% split of acceptable plans stated in Section 2.2 (about 114 and 337), and the text does not explain the difference.",
+    "The sigma value behind the headline AUCs is not named.",
+    "How the per-sigma normalisers combine in the average feature-wise deviation of Section 4.2.",
+    "AE baseline shallow and deep architectures, dropout rate and training schedule.",
+    "The sign convention and bias placement of the OSVM objective as printed, and whether it matches Schölkopf et al. (2001).",
+    "The page 15 comparison sentence compares OART Σ values with the OART AE rows; it stays inconsistent as printed."
+  ],
+  "lamina": [
+    "kernel: none; the paper has no shunting rate or signal function.",
+    "pathway: Eq (1) is a gated memory update with a learning rate, but as printed it has no switch factor; a term-level reading needs the deactivated-feature choice settled first.",
+    "layer: none; no layers 6, 4 or 2/3 and no cortical claims.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none.",
+    "match: h_sigma is a distance-threshold resonance check (|x - z| at most sigma) that gates features; the note records no reset or search step.",
+    "learning: Eq (1) is a memory learning law with rate alpha = 0.1, and the survival rule (Eq 2) and averaged memory (Eq 3) set which memory values are kept."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A (equations, parameters, absence claims, figures), Audit B (prose), and two Codex reconciliation passes, with corrections applied; the equation reconciliation caveats that its second transcription was not blind.",
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment (items a to f)", "Index quality", "Equation reconciliation (non-blind second transcription)", "Simulations (Fig 4 unit labels and Fig 5 and 6 stable counts read from figures)"]
+  },
+  "verdict_note": "OART is the paper's own algorithm, and its update, stability, deviation and OSVM equations are printed (pages 7, 9 and 11), so the kind is model rather than model-application; the verdict stays partly because no reported simulation has the dictionary settings for the beam features or the OSVM kernel width printed (pages 6 and 10), and the clinical data are not public."
+}

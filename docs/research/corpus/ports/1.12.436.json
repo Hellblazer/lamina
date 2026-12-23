@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.436",
+  "headline": "The headline simulation is the dichoptic masking of Figure 5 (PDF page 11): a high-contrast bar in one eye masks a low-contrast bar in the other, and a V4 surface fills in at the near plane.",
+  "headline_page": "11",
+  "equations_complete": false,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "one_line": "3D LAMINART model of stereopsis and surface depth across LGN, V1, V2 and V4; the headline dichoptic-masking simulation (Figure 5) gives qualitative depth-plane outcomes.",
+  "quantitative_target": false,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "state_variables": 11,
+  "items": [
+    {
+      "item": "Y^H and Y^V, the terms in the V4 boundary-gating coefficient (A20 to A23)",
+      "class": "function-or-kernel",
+      "page": "41-42",
+      "status": "named_source_not_held",
+      "source": "1.12.469 (Grossberg and Todorovic 1988, named for lightness and filling-in; its note shows no Y term)",
+      "where": null
+    },
+    {
+      "item": "Form of the layer 2/3A obligate-cell dynamics (A11 pools layer 3B cells with no separate obligate equation)",
+      "class": "function-or-kernel",
+      "page": "39",
+      "status": "named_source_not_held",
+      "source": "Poggio 1991 (named for obligate cells; not in the collection)",
+      "where": null
+    },
+    {
+      "item": "Euler step size for the A15 integration (the paper also solves A18 by Euler's method, with no step size)",
+      "class": "numerical-procedure",
+      "page": "37, 41",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Iteration stopping rule for the A18 diffusion",
+      "class": "numerical-procedure",
+      "page": "41",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Iteration counts and integration durations (run length)",
+      "class": "numerical-procedure",
+      "page": "37, 41",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial conditions for the dynamic states",
+      "class": "initial-condition",
+      "page": "37, 41",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stimulus placement and bar geometry within the 55 by 70 grid for Figure 5",
+      "class": "input",
+      "page": "11, 36-37",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Assignment of the printed luminances (white 2, light grey 0.85, and the others) to the high-contrast and low-contrast bars of Figure 5",
+      "class": "input",
+      "page": "11, 37",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Row and column convention of the Table 2 disparity inhibition matrix",
+      "class": "constant",
+      "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

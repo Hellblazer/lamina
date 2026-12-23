@@ -1,0 +1,255 @@
+{
+ "tumbler": "1.12.439",
+ "title": "How does the cerebral cortex work? Learning, attention, and grouping by the laminar circuits of visual cortex",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 1998,
+ "venue": "Spatial Vision, in press (Technical Report CAS/CNS-97-023, Boston University)",
+ "kind": "theory-no-equations",
+ "verdict_note": "No body page (all 25 viewed, body pp. 1 to 20) prints a numbered or displayed equation, so the rubric's not-a-model test applies and the paper is a theory with no equations to build from.",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "learning-laws"
+ ],
+ "tags": [
+  "folded-feedback",
+  "bipole-grouping",
+  "art-matching-rule",
+  "attention-preattention-interface",
+  "on-center-off-surround",
+  "layer-6-to-4",
+  "habituative-synapses",
+  "kanizsa-square",
+  "stable-development",
+  "v1-v2-hierarchy",
+  "subliminal-priming",
+  "adaptive-resonance"
+ ],
+ "summary": "Grossberg proposes how the six layers of V1 and V2 can carry out, in one laminar circuit, preattentive perceptual grouping, top-down attentional priming and stable learning. The central move is folded feedback: the layer 6-to-4 on-center off-surround network both primes attention and carries grouping feedback, so a preattentive grouping can act as its own attentional prime. The paper gives eight design principles and four predictions plus a habituation test. It states no equations and prints no parameters. Its one simulation output is a reprinted Kanizsa-square boundary picture, and the circuit is specified in words and figures.",
+ "named_models": [
+  "ART",
+  "Boundary Contour System"
+ ],
+ "mechanisms": [
+  {
+   "name": "Folded feedback (layer 2/3 to layer 6 to layer 4)",
+   "what_it_does": "Carries both attentional priming and grouping feedback through one on-center off-surround network, so a preattentive grouping acts as its own attentional prime.",
+   "page": null
+  },
+  {
+   "name": "Bipole grouping in layer 2/3",
+   "what_it_does": "Layer 2/3 pyramidal cells excite neighbours along the horizontal axis and inhibit them disynaptically through a shared stellate pool. The grouping is inward only: it links two or more inducers and does not spread from a single one.",
+   "page": 10
+  },
+  {
+   "name": "Layer 6 to layer 4 feedforward on-center off-surround",
+   "what_it_does": "Layer 6 excites layer 4 through a narrow on-center and inhibits it through interneurons spanning a broader off-surround.",
+   "page": 12
+  },
+  {
+   "name": "ART Matching Rule and top-down on-center off-surround network",
+   "what_it_does": "Top-down expectation primes the layer that matches bottom-up input; the paper states four matching properties (bottom-up automatic activation, top-down priming, match, mismatch).",
+   "page": 7
+  },
+  {
+   "name": "On-center off-surround normalisation",
+   "what_it_does": "Normalises cell activity in each layer; the membrane equations are cited to other works, not given here.",
+   "page": 10
+  },
+  {
+   "name": "Layer 6 top-down feedback to LGN and V1 layer 6 priming of layer 4",
+   "what_it_does": "V1 layer 6 sends an on-center off-surround projection to LGN; V2 layer 6 activates V1 layer 6, which primes layer 4 through the layer 6-to-4 network.",
+   "page": 14
+  },
+  {
+   "name": "Subliminal layer 6-to-4 priming",
+   "what_it_does": "Indirect layer 6-to-4 inputs activate layer 4 subliminally, while direct LGN input is needed for supraliminal activation.",
+   "page": 15
+  },
+  {
+   "name": "Habituative layer 6-to-4 synapses (predicted, not modelled)",
+   "what_it_does": "Suprathreshold top-down priming from V2 would habituate layer 6-to-4 synapses; the paper proposes this as a test.",
+   "page": 19
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "all kernels",
+   "synaptic weights",
+   "time constants",
+   "bipole spatial ranges",
+   "layer-to-layer gains",
+   "stellate-cell pool size",
+   "signal function gains and thresholds",
+   "top-down and bottom-up gain balance"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Kanizsa-square boundary simulation (reprinted from Grossberg, Mingolla and Ross 1997)",
+   "figure": "Figure 1C (p. 4)",
+   "shows": "Boundary formation for the perpendicular line-end inducers of Figure 1B.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Illusory Kanizsa square with colinear and perpendicular inducers",
+   "source_cited": "Figure 1, p. 4 (no source given for the figure's data)"
+  },
+  {
+   "finding": "Attentional priming in V1, V2, V4, MT and MST",
+   "source_cited": "Motter 1994a, 1994b; Reynolds et al. 1995; Treue and Maunsell 1997"
+  },
+  {
+   "finding": "Attentional focusing from V1 to LGN",
+   "source_cited": "Sillito et al. 1994"
+  },
+  {
+   "finding": "Layer 6-to-4 subliminal priming",
+   "source_cited": "Hupe et al. 1997; Wittmer, Dalva and Katz 1997"
+  },
+  {
+   "finding": "Stability of developmental and learning changes",
+   "source_cited": "Bailey et al. 1992; Kandel and O'Dell 1992; Mayford et al. 1992; Gilbert and Wiesel 1992; Karni and Sagi 1991; Poggio, Fahle and Edelman 1992"
+  },
+  {
+   "finding": "Short-range V1 groupings",
+   "source_cited": "Redies, Crook and Creutzfeldt 1986; Grosof, Shapley and Hawken 1993"
+  },
+  {
+   "finding": "Longer-range V2 groupings",
+   "source_cited": "von der Heydt, Peterhans and Baumgartner 1984; Peterhans and von der Heydt 1989"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No kernel, weight or time constant is printed on any page",
+   "Bipole spatial ranges are not given",
+   "Layer-to-layer gains are not given",
+   "Gain and threshold of the signal functions are not given (their forms are described in words only, pp. 12-13)",
+   "Balance of top-down and bottom-up gains is not given",
+   "No numerical method or step size is printed",
+   "The simulations cited for grouping and development (Grossberg, Mingolla and Ross 1997; Grossberg and Williamson 1997) are not reproduced and their parameters are not given"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Membrane equations for on-center off-surround normalisation (Grossberg 1973, 1980; Douglas et al. 1995)",
+   "Numerical content of the grouping simulation (Grossberg, Mingolla and Ross 1997)",
+   "Numerical content of the developmental simulation (Grossberg and Williamson 1997)",
+   "ART circuit equations (Carpenter and Grossberg 1987, 1991)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg 1987, 1991, 1993; Grossberg 1976a, 1976b, 1980, 1982",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Mingolla 1985; Grossberg 1994; Gove, Grossberg and Mingolla 1995",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and McLoughlin 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Ross 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Williamson 1997",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973; Douglas et al. 1995",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Zeki and Shipp 1988",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1973",
+  "Grossberg 1980",
+  "Douglas et al. 1995",
+  "Grossberg, Mingolla and Ross 1997",
+  "Grossberg and Williamson 1997"
+ ],
+ "key_claims": [
+  {
+   "claim": "One laminar circuit realizes analog preattentive grouping, attentional priming consistent with the ART Matching Rule, and stable development and learning in V1 and V2.",
+   "page": null
+  },
+  {
+   "claim": "Folded feedback lets a preattentive grouping act as its own attentional prime, which resolves the attention-preattention interface problem.",
+   "page": null
+  },
+  {
+   "claim": "For familiar inputs, ART circuits select the correct cells on the first bottom-up pass, and resonance can stabilise within one cycle of attentional feedback, so feedback is not too slow.",
+   "page": 8
+  },
+  {
+   "claim": "Stable development in the Grossberg and Williamson model requires the layer 6-to-4 circuits to activate layer 4 subliminally.",
+   "page": 19
+  },
+  {
+   "claim": "The model makes testable predictions: four numbered tests and a habituation test.",
+   "page": 19
+  }
+ ],
+ "limits_stated": [
+  "The article focuses on one combination of intracortical and intercortical pathways and does not model all cortical connections or species variation (p. 9)",
+  "Preliminary studies indicate that the principles extend to other cases (no page given)",
+  "Each of the four predictions is technically difficult to test (p. 19)",
+  "The circuits are claimed to be sufficient to explain the V2 and V4 data, with no stated test (p. 16)"
+ ],
+ "open_points": [
+  "Kind: the text calls itself a model but prints no equations or simulations of its own; the note records the kind as model-paper with that caveat, and the schema value theory-no-equations is used here.",
+  "Journal volume and page numbers are not printed on any page.",
+  "The catalog year 1999 is not shown on any page; page 1 prints April, 1998, and 1998 is used.",
+  "The numerical content of the cited simulations cannot be checked from this paper.",
+  "The bipole spatial range is not given on any page.",
+  "The number of layers in the model is not given as a parameter; the text says neocortex has six layers (p. 3).",
+  "Whether the model reproduces the V4 and MT attention results is not tested on any page.",
+  "Figure images are not in the indexed text; captions for Figures 1 to 6 are."
+ ],
+ "lamina": {
+  "kernel": "Bears on it only in words: the signal functions are described as half-wave rectified (p. 12), full-wave rectified (p. 13) and saturating normalised inhibition (p. 13), with no gain or threshold; on-center off-surround normalisation is Design 1 (p. 10), with its equations cited elsewhere.",
+  "pathway": "Layer 6-to-4 on-center off-surround network and habituative synapses (predicted only, p. 19); inward-only bipole grouping in layer 2/3 (p. 10).",
+  "layer": "Wiring of layers 2/3, 4, 5 and 6 in V1 and V2, with folded feedback from layer 2/3 through 6 to 4 (Figures 3 to 5, pp. 12 to 17).",
+  "cartword": "none",
+  "listparse": "none",
+  "kg14": "none",
+  "laminart": "Describes a layered V1 and V2 grouping and feedback circuit in words and figures; LAMINART is not named in the note.",
+  "lightness": "none",
+  "fillingin": "none",
+  "match": "The ART Matching Rule and top-down on-center off-surround network are the attentional priming mechanism (pp. 6 to 7, Figure 2C).",
+  "learning": "Stable development and learning in V1 and V2 via folded feedback (Stable Cortical Development section, p. 19 for the subliminal condition); the developmental result is cited to Grossberg and Williamson 1997."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Metadata",
+   "Equations (page views not re-checked image by image in Audit B)"
+  ]
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "tumbler": "1.12.503",
+ "title": "Neuronal circuits of the neocortex",
+ "authors": [
+  "Douglas RJ",
+  "Martin KAC"
+ ],
+ "year": 2004,
+ "venue": "Annual Review of Neuroscience 27:419-451",
+ "kind": "review",
+ "family": [
+  "laminar-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "canonical-cortex",
+  "laminar-circuit",
+  "patchy-lateral-connections",
+  "sln-distance-rule",
+  "soft-wta-horizontal-smooth",
+  "double-bouquet-cells",
+  "layer-6-subtypes",
+  "dendritic-sampling-malach",
+  "recurrent-amplification",
+  "gabaergic-morphology",
+  "interareal-hierarchy"
+ ],
+ "summary": "Douglas and Martin review the laminar and tangential circuitry of neocortex across cat, tree shrew, macaque and rodent data. They argue that the excitatory organization is canonical across areas and species, and that inhibitory cell morphology and connection patterns are conserved. They end with a verbal, unnamed model: superficial pyramids in patches explore interpretations of their inputs, a soft winner-take-all selection through horizontal smooth cells settles on one, vertical double bouquet cells adjust dendritic transfer, and layer 5 decides the output. The paper prints no equations and reports no simulation of its model. It gives anatomical and physiological values and the constraints a model would need, not a specified circuit.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "Soft winner-take-all selection through horizontal smooth cells",
+   "what_it_does": "Superficial pyramid outputs take part in a soft MAX selection, and the selection changes the vertical smooth cell pattern.",
+   "page": 24
+  },
+  {
+   "name": "Vertical double bouquet cell modulation of dendritic transfer",
+   "what_it_does": "The transfer properties of superficial pyramid dendrites are adjusted dynamically by the pattern of vertical smooth cell inputs.",
+   "page": 23
+  },
+  {
+   "name": "Superficial exploration with deep-layer selection",
+   "what_it_does": "Layer 5 pyramids have a similar selection configuration and decide the output to subcortical motor structures; layer 5 recurrent projections constrain superficial exploration to the output already decided.",
+   "page": 24
+  },
+  {
+   "name": "Layer 6 to layer 4 combination",
+   "what_it_does": "Layer 6 pyramids project to layer 4, where their wide arbors combine with thalamic afferents on layer 4 spiny stellates.",
+   "page": 24
+  },
+  {
+   "name": "Dendritic sampling model of patch structure (Malach 1992)",
+   "what_it_does": "A neuron at the centre of a patch samples pure patch input, a neuron in a non-patch samples pure non-patch input, and neurons between receive mixed input. The paper offers it as a hypothesis for the match between patch size and dendritic size.",
+   "page": 13
+  },
+  {
+   "name": "Recurrent amplification of small inputs",
+   "what_it_does": "Thalamic and interareal inputs are a few percent of synapses yet are thought to be powerful; the paper offers recurrent amplification of the small inputs as one solution.",
+   "page": 10
+  },
+  {
+   "name": "SLN% distance rule",
+   "what_it_does": "The proportion of superficial-layer-neuron labelled cells after an injection ranks areas, giving a hierarchy that differs from Felleman and Van Essen (1991).",
+   "page": 15
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 30,
+  "not_printed": [
+   "dendritic transfer function and the law by which vertical smooth input sets its gain",
+   "soft winner-take-all selection equations and horizontal smooth cell gain",
+   "time constants and delays beyond one synaptic delay per edge",
+   "synaptic weights",
+   "numerical method and step size"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Layer 4 stimulation activates layer 3 more strongly than layer 5, from caged-glutamate uncaging in rat",
+   "source_cited": "Callaway 2002"
+  },
+  {
+   "finding": "Patch size matches the basal dendritic spread of layer 3 pyramids",
+   "source_cited": "Malach 1992 (dendritic sampling model, offered as a convenient hypothesis)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "No equations are printed and the model is verbal (Figure 6).",
+   "The model is given no name in the text.",
+   "The dendritic transfer law and the gain of vertical smooth input are not given.",
+   "The soft winner-take-all selection equations and horizontal smooth cell gain are not given.",
+   "Time constants beyond one synaptic delay per edge and synaptic weights are not given.",
+   "No numerical method or step size is stated."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations for dendritic transfer and vertical smooth cell gain, from a source other than this paper.",
+   "Equations for the soft winner-take-all selection, which the paper cites to Maass (2000), Riesenhuber and Poggio (1999) and Yuille and Geiger (2003).",
+   "Synaptic weights, delays and time constants."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Gilbert and Wiesel (1983)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hubel and Wiesel (1962)",
+   "relation": "compares"
+  },
+  {
+   "work": "Malach (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Sherman and Guillery (1996, 2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Crick and Koch (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Douglas et al. (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kennedy and Bullier (1985)",
+   "relation": "uses"
+  },
+  {
+   "work": "Rockland (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Barone et al. (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Szentagothai (1978)",
+   "relation": "uses"
+  },
+  {
+   "work": "Felleman and Van Essen (1991)",
+   "relation": "corrects"
+  },
+  {
+   "work": "Hilgetag et al. (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Gilbert (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Stettler et al. (2002)",
+   "relation": "compares"
+  },
+  {
+   "work": "Yoshioka et al. (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Sincich and Blasdel (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Nimchinsky et al. (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "DeFelipe (2002)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The same basic laminar and tangential organization of excitatory neurons appears wherever it has been sought, so the circuit is canonical across neocortex.",
+   "page": null
+  },
+  {
+   "claim": "Inhibitory neurons show a similarly conserved morphology and pattern of connection across species and areas.",
+   "page": 16
+  },
+  {
+   "claim": "The SLN% distance rule ranks areas in a hierarchy that differs from earlier hierarchies.",
+   "page": 15
+  },
+  {
+   "claim": "Malach's dendritic sampling model provides a convenient hypothesis for the match between patch size and dendritic size.",
+   "page": 13
+  },
+  {
+   "claim": "Superficial layers distribute and explore interpretations of their inputs while the deeper layers exploit them, through a soft winner-take-all selection.",
+   "page": 23
+  }
+ ],
+ "limits_stated": [
+  "No quantitative estimates exist for the proportion of synapses each spiny class contributes to a given lamina.",
+  "Thalamic and interareal inputs are a few percent of synapses; recurrent amplification is offered as one solution.",
+  "The function of lateral connections remains largely unanswered; what sets the number and extent of patches, how single neurons contribute to them, and where their outputs go are unknown.",
+  "Hierarchies derived from feedforward and feedback laminar patterns are under-constrained.",
+  "The functional significance of the revisions of the cortical hierarchy has yet to be explored.",
+  "The functional roles of the two morphological types of direct inter-areal projections in primate visual cortex remain unexplored.",
+  "Calbindin-based cell counts are indirect, and molecular markers do not yet give a one-to-one correspondence between morphology and immunochemistry.",
+  "The paper derives no testable predictions from its model; whether photostimulation strengths quantitatively reflect anatomy is an open question."
+ ],
+ "open_points": [
+  "The Callaway (2002) uncaging figure is not printed on any page of this paper, and the text reports the result without quantities.",
+  "Edges in Figures 1 and 2 that the prose does not state are not described in the note.",
+  "The synaptic weights and the model's dynamics are not printed on any content page.",
+  "Bibliography pages 25 to 35 were not viewed, and the 'Witteridge' spelling in the reference list is unchecked.",
+  "The venue page range is 419-451 from the extracted text; the running header reads 27:419-51.",
+  "The Figure 6 block diagram and the Figure 1, 2 and 5 descriptions were not re-read from images in audit B."
+ ],
+ "lamina": [
+  {
+   "area": "layer",
+   "how": "Describes the layer 4, 2/3, 5 and 6 excitatory connections and cell classes verbally; no layer equations are given."
+  },
+  {
+   "area": "pathway",
+   "how": "Vertical double bouquet cell modulation of dendritic transfer and horizontal smooth cell selection are named qualitatively; no term or learning law is given."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations",
+   "Index quality",
+   "Pages to view",
+   "Audit B (Figure 6 and Figures 1, 2, 5 not re-read)"
+  ]
+ },
+ "verdict_note": "The paper prints no model equations on pp. 1 to 24 (no equation tags, no display math, and the equation table has no rows), so there is nothing to build; its closing model on page 24 (Figure 6) is verbal, and the paper is a review of anatomy and physiology."
+}

@@ -1,0 +1,108 @@
+{
+  "tumbler": "1.89.16",
+  "headline": "Table 4 (p. 15) and Fig. 9 (p. 16): FasArt and FasBack fit 1000 noisy samples of the Marriott and Harrison benchmark, with lower test error than PROBART and Fuzzy ARTMAP.",
+  "headline_page": "15-16",
+  "equations_complete": false,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 4,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 10,
+  "one_line": "FasArt and FasBack are fuzzy-ART neuro-fuzzy identifiers; on a noisy benchmark their test error is lower than PROBART's and Fuzzy ARTMAP's.",
+  "quantitative_target": true,
+  "state_variables": 7,
+  "items": [
+    {
+      "item": "Centre learning rate beta^c for the experiments (beta_a = beta_b = 1 is printed, but the note reads it as the Fuzzy ART rate)",
+      "class": "constant",
+      "page": 12,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Inter-ART vigilance rho_ab for FasArt and FasBack (used in eq. 7)",
+      "class": "constant",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "FasBack parameter vector adapted in Table 4: output centres, inter-ART weights, input centres, or all three combined",
+      "class": "constant",
+      "page": 9,
+      "status": "named_source_not_held",
+      "source": "Cano et al. (1997), FasBack; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Defuzzification centre c_km, given only as the point where the F2b rule-1 activation is maximal in dimension m",
+      "class": "function-or-kernel",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial values of w_ji, w^c_ji and c_ji for a newly committed unit",
+      "class": "initial-condition",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Lower limit of the l sum in the output-centre update, eq. (19)",
+      "class": "equation",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Exponent on the second-branch baseline of the eq. (22) derivative (printed on the baseline, read as squared)",
+      "class": "equation",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of training passes over the learning patterns",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Presentation order of the training patterns",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stopping rule",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Tie-breaking rule when two units have equal activation in the winner choice (step 3a)",
+      "class": "numerical-procedure",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "tumbler": "1.12.347",
+  "title": "A What-and-Where Fusion Neural Network for Recognition and Tracking of Multiple Radar Emitters",
+  "authors": ["E. Granger", "M. A. Rubin", "S. Grossberg", "P. Lavoie"],
+  "year": 2000,
+  "venue": "Technical Report CAS/CNS-TR-2000-029, Boston University",
+  "kind": "model",
+  "verdict_note": "The paper prints its own equations (Eqs 1 to 12, Table 3 indicator-vector rules, Eqs 5 to 11 for the What-and-Where system), so it is not an unchanged application; the radar pulse data are described but not supplied (p. 10), and the Kalman noise and Where sigma are not printed (p. 23), so no simulation is fully buildable from the paper alone.",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "fuzzy-artmap",
+    "negative-match-tracking",
+    "familiarity-discrimination",
+    "learning-of-unfamiliar-classes",
+    "indicator-vector",
+    "what-where-streams",
+    "evidence-accumulation",
+    "kalman-tracking",
+    "radar-esm",
+    "missing-components",
+    "gaussian-artmap",
+    "complement-coding"
+  ],
+  "summary": "The paper builds a radar electronic-support system from fuzzy ARTMAP. The What stream (PRI, PW, RF) is classified by fuzzy ARTMAP. The Where stream (bearing, amplitude) is clustered into emitter tracks by nearest-neighbour matching against Kalman predictions, and classifier responses are summed per track. It adds negative match tracking, familiarity discrimination, an indicator vector for missing components and learning of unfamiliar classes. On 52,192 tagged field pulses from 34 modes of 15 radar types, fuzzy ARTMAP with negative match tracking reached 99.56%, comparable to kNN, RBF and Gaussian ARTMAP (99.64 to 99.69%), with far less memory. Trained on 0.5% of the data, the full system gave a 96.9% hit rate on familiar-class patterns and a 12.9% false-alarm rate on unfamiliar ones.",
+  "named_models": ["Fuzzy ARTMAP", "ARTMAP-IC", "ARTMAP-FD", "ART-EMAP", "Gaussian ARTMAP", "fuzzy ART", "RBF", "kNN"],
+  "mechanisms": [
+    {"name": "Negative match tracking (MT-)", "what_it_does": "Match tracking with a negative epsilon, taken from ARTMAP-IC; lets fuzzy ARTMAP converge on identical overlapping patterns with different classes, where the standard algorithm does not.", "page": 16},
+    {"name": "Familiarity discrimination (FD)", "what_it_does": "Familiarity measure phi(A) of an input under its winning node, compared with a threshold Gamma chosen from training hit and false-alarm curves, taken from ARTMAP-FD.", "page": 20},
+    {"name": "Indicator vector for missing components", "what_it_does": "A binary vector delta marks present and missing components; the vigilance, choice and prototype update use A and delta, so prototypes are modified as well as the input.", "page": 17},
+    {"name": "Learning of unfamiliar classes (LUC)", "what_it_does": "After training, weights of training-phase nodes are frozen; unfamiliar patterns can join a test-time node (vigilance check, then coactivation test with margin eps_co) and only new nodes adapt, with slow learning rate 0.5.", "page": 21},
+    {"name": "Fuzzy ART choice, vigilance and prototype update", "what_it_does": "Choice T_j(A) = |A and w_j| / (alpha + |w_j|), vigilance test |A and w_J| / M >= rho, fast-learning update of the winning prototype; joined to a binary map field carrying class labels.", "page": 12},
+    {"name": "Where-stream track clustering", "what_it_does": "Each Where vector b is matched against Kalman-predicted track positions by Gaussian match s_h(b); the best track is chosen by argmax, a new track starts when the match tests fail, and tracks age out after tau.", "page": 23},
+    {"name": "Evidence accumulation per track", "what_it_does": "One evidence field per track sums the classifier output y^ab over the pulses assigned to it; the predicted type is the argmax of the accumulated field.", "page": 24},
+    {"name": "Moving-average PRI", "what_it_does": "Estimates PRI for constant-PRI emitters from pulse-to-pulse intervals divided by nominal multiples q_k over a window of 5 PRIs.", "page": 25}
+  ],
+  "equations": {
+    "numbered_count": 12,
+    "state_variables": ["T_j choice activation", "w_j prototype weights", "w^ab map weights", "s_h(b) track match", "S_H cumulative average match", "Lambda_h track covariance", "x_hat_h predicted track position", "T^e_h evidence field", "PPI pulse-to-pulse interval"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 23,
+    "not_printed": ["Kalman filter process and measurement noise", "Kalman state-transition model", "Where resolution sigma (sets track initial covariance sigma^2 I_M)", "Sign of the MT- epsilon in Table 2 (negative value given in text only)"],
+    "table_page": 15
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Classifier comparison", "figure": "Table 2", "shows": "Classification rate, compression, memory in normalized registers and convergence epochs for fuzzy ARTMAP with MT-, ordinary fuzzy ARTMAP, ART-EMAP, ARTMAP-IC, Gaussian ARTMAP, kNN and RBF on the 50% training split, 20 trials.", "inputs_printed": true},
+    {"name": "Missing components", "figure": "Table 3 and Figure 5", "shows": "Classification rate and compression with 0% to 70% of components removed, indicator vector against replacement by 0 or 1; with 0.5% of training data and no missing components the test rate was 91.4% against 99.6% with all data.", "inputs_printed": true},
+    {"name": "Familiarity discrimination and LUC", "figure": "Table 4", "shows": "Hit rate, false-alarm rate, classification rate, memory and Rand score for fuzzy ARTMAP with FD, and with FD plus LUC, with 13 familiar and 2 unfamiliar classes.", "inputs_printed": true},
+    {"name": "What-and-Where system against training size", "figure": "Figure 7", "shows": "Classification rate and memory for kNN, fuzzy ARTMAP with MT-/IVS and the full What-and-Where system, training from 0.05% to 0.5% of the data; about 98% at 0.15%.", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Kalman filter process and measurement noise are not printed, so the tracker cannot be reproduced as printed",
+      "Kalman state-transition model is not printed",
+      "Where resolution sigma, which initializes each track covariance, is not printed",
+      "The radar data set is described but not supplied, and the paper gives no data-sharing statement",
+      "Complement-bar placement in Eqs 4 and 12 is not visible at the page resolutions used"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Kalman noise values, state model and Where resolution sigma, from a source the paper does not give",
+      "The radar pulse data set, or an equivalent one, to run the comparisons"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
+    {"work": "Carpenter et al. (1991a)", "relation": "uses"},
+    {"work": "Carpenter et al. (1991b)", "relation": "uses"},
+    {"work": "Carpenter et al. (1992)", "relation": "uses"},
+    {"work": "Carpenter et al. (1997a, 1997b)", "relation": "uses"},
+    {"work": "Carpenter and Markuzon (1998)", "relation": "uses"},
+    {"work": "Carpenter and Ross (1995)", "relation": "uses"},
+    {"work": "Williamson (1996)", "relation": "cites-for-equations"},
+    {"work": "Granger et al. (1999a, 1999b, 2000)", "relation": "uses"},
+    {"work": "Parra et al. (1996)", "relation": "uses"},
+    {"work": "Bradski, Carpenter and Grossberg (1994)", "relation": "uses"},
+    {"work": "Bradski and Grossberg (1995)", "relation": "uses"},
+    {"work": "Bar-Shalom and Li (1993)", "relation": "uses"},
+    {"work": "Blackman (1986)", "relation": "uses"},
+    {"work": "Grossberg (2000)", "relation": "uses"},
+    {"work": "Ghahramani and Jordan (1994)", "relation": "uses"},
+    {"work": "Little and Rubin (1987)", "relation": "uses"},
+    {"work": "Hubert and Arabie (1985)", "relation": "uses"},
+    {"work": "Cover and Hart (1967)", "relation": "compares"},
+    {"work": "Specht (1990)", "relation": "compares"},
+    {"work": "Rumelhart et al. (1986)", "relation": "compares"},
+    {"work": "Chen et al. (1991)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Williamson (1996, 1997), the source of the Gaussian ARTMAP rules in Table 5, which the paper does not derive"],
+  "key_claims": [
+    {"claim": "Fuzzy ARTMAP with negative match tracking reaches a classification rate comparable to kNN, RBF and Gaussian ARTMAP, with far less memory", "page": 15},
+    {"claim": "Negative match tracking lets fuzzy ARTMAP converge where the standard algorithm does not", "page": 16},
+    {"claim": "Fusing What and Where information by evidence accumulation improves classification along an emitter trajectory", "page": 24},
+    {"claim": "Fusing What and Where raises familiar-class accuracy about 2 points over fuzzy ARTMAP with MT- and IVS", "page": 26},
+    {"claim": "Training on field data may give higher accuracy than hand-built ESM libraries, and the network can learn new modes incrementally", "page": 7},
+    {"claim": "Trained on 0.5% of the data, the full system gives a 96.9% hit rate on familiar-class patterns and a 12.9% false-alarm rate on unfamiliar-class patterns", "page": 26}
+  ],
+  "limits_stated": [
+    "Standard fuzzy ARTMAP needs manual termination on this data",
+    "TOA deinterleaving was assumed reliable only for constant-PRI emitters in simulation, because agile PRI is hard to deinterleave",
+    "The Rand score of LUC on the test set is described as moderate, and LUC gives 7.46% false alarms against 14.33% with FD alone",
+    "With no components missing and a 0.5% training set the test rate is 91.4%, against 99.6% with all training data",
+    "Missing-label semi-supervised training never beat discarding the unlabeled data",
+    "Presented as a proof of concept on one data set; the simulations are software on recorded data, with no hardware or real-time test"
+  ],
+  "open_points": [
+    "The year: the text says December 2000 and the catalog says 2001; the text shows no journal, so it is not known whether this is the published version",
+    "Kalman filter noise and state model are not printed on pp. 23 to 25",
+    "The Where resolution sigma is not printed",
+    "Whether the 91.4% and 99.6% figures in Section 5.5 come from the same runs as Table 2 is not stated",
+    "The symbol l in the lower limit of Eq 11 is not defined on the page",
+    "Complement-bar placement in Eqs 4 and 12 is not visible at 170 or 260 dpi",
+    "The source of the clustering and LUC values is not given"
+  ],
+  "lamina": [
+    {"area": "match", "how": "Fuzzy ART choice and vigilance (Eqs 1 and 2) are the ART search and reset that the match area covers; match tracking and negative match tracking (MT-) change the reset threshold; the LUC second-chance test is a test-time match."},
+    {"area": "pathway", "how": "The prototype update w' = beta(A and w) + (1 - beta) w (Eq 3) and the indicator-vector update (Table 3) are learning laws in the pathway sense; the LUC slow learning for new nodes (beta = 0.5) is the same form."},
+    {"area": "none", "how": "No shunting rate, layer 6, 4 or 2/3 role, cartword, listparse, kg14, laminart, lightness or fillingin content; the paper is an engineering classifier and tracker, not a laminar circuit."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain (year, Kalman noise and state model, the shared-runs question, the meaning of l in Eq 11)",
+      "Equations (complement bars in Eqs 4 and 12; the Eq 11 symbol l)",
+      "Parameters (Kalman noise and state model, Where sigma, MT- sign in Table 2)",
+      "Port assessment (complement-bar placement)"
+    ]
+  }
+}

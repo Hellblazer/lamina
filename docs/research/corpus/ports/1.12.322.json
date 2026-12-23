@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.12.322",
+  "headline": "The list-coding simulations of Figs 3 to 5 show that one masking field with fixed parameters and no learning picks one focal F2 node per list pattern, with the node fed by the most F1 items masking nodes with smaller input sets.",
+  "headline_page": "PDF pp. 5 to 7 (Figs 3 to 5)",
+  "one_line": "Masking field of shunting F2 nodes behind an adaptive F1 filter; the no-learning list-coding run picks one focal node per list pattern.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 7,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 4,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Integration scheme and step size; the singular approximation the paper uses is attributed to Fenichel (1979) and Carpenter (refs 44, 50, 51), neither held",
+      "class": "numerical-procedure",
+      "page": "13, 25",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stopping rule for 'near equilibrium' in Figs 3 to 5: threshold and run length (the 1.0e-4 derivative threshold is printed only for Figs 9 and 10)",
+      "class": "numerical-procedure",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial STM state vector",
+      "class": "initial-condition",
+      "page": "13, 25",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial LTM trace values z_ji",
+      "class": "initial-condition",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Random seed for the p_ji and r_ji draws",
+      "class": "initial-condition",
+      "page": "23",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Sample values of p_ji and r_ji, given only by their generating rule",
+      "class": "initial-condition",
+      "page": "23",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of populations per item set J (the paper allows any number)",
+      "class": "constant",
+      "page": "22",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Rule for singleton sets |J| = 1, where the fluctuation coefficient in A18 is undefined",
+      "class": "function-or-kernel",
+      "page": "23",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

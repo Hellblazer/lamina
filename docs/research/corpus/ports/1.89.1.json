@@ -1,0 +1,55 @@
+{
+  "tumbler": "1.89.1",
+  "headline": "Figure 13.18 (p. 48): a single-channel VITE circuit, in which a difference vector is integrated into a present position under a GO signal, gives a bell-shaped velocity profile for a 1100 msec movement after the target command steps from 0 to 20.",
+  "headline_page": "p. 48",
+  "one_line": "A VITE model integrates a difference vector into a present position under a GO signal. Its headline simulation, Figure 13.18 (p. 48), gives a bell-shaped dP/dt for a 1100 msec movement with alpha 30, n 1.4, beta 1, gamma 0; the G0 value, initial position, time unit and numerical method are not printed.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 6,
+  "missing_total": 4,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 0,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "GO amplitude G0 in G(t) = G0 g(t); no value is printed for the Figure 13.18 run (the G trace on p. 48 reaches about 17 at its end, a plotted value and not a printed one)",
+      "class": "constant",
+      "page": "p. 46 (eq. 13.5); p. 48 (caption)",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "Initial present position P(0) for the Figure 13.18 run. The p. 47 text gives equilibrium before the switch, so V(0) = -P(0) follows from (13.2) with T = 0; the P trace on p. 48 starts at 0, but no value is printed",
+      "class": "initial-condition",
+      "page": "p. 47; p. 48",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "Time unit of the Figure 13.18 simulation, needed to convert alpha, G0 and the 1100 msec duration. The time unit of 10 msec is printed only for Section 13.29 (p. 63); the p. 48 time axis runs to 1.49 and is not labelled with a unit",
+      "class": "constant",
+      "page": "p. 48; p. 63 (13.29 only)",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    },
+    {
+      "item": "Numerical integration method and step size; the simulations are called computer simulations with no method on any page (no Euler, Runge-Kutta or step size in the text layer)",
+      "class": "numerical-procedure",
+      "page": "all pages viewed",
+      "status": "no_source",
+      "source": "none",
+      "where": ""
+    }
+  ]
+}

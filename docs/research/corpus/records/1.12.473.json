@@ -1,0 +1,91 @@
+{
+  "tumbler": "1.12.473",
+  "title": "Computational Differences between Asymmetrical and Symmetrical Networks",
+  "authors": ["Zhaoping Li", "Peter Dayan"],
+  "year": 1998,
+  "venue": null,
+  "kind": "model",
+  "family": ["shunting-network-theory", "boundary-surface-vision"],
+  "tags": ["ei-system", "s-system", "symmetric-connections", "selective-amplification", "symmetry-breaking", "limit-cycle", "orientation-tuning", "two-point-reduction", "contour-enhancement"],
+  "summary": "The paper compares recurrent networks with separate excitatory and inhibitory cells (EI systems) against networks whose connection matrices are symmetric (S systems). Using a linear-stability and fixed-point analysis of a two-population system, followed by simulations, it shows that the EI system can reach selective amplification ratios the S system cannot. With the Figure 2 parameters the EI system gives a ratio of 97, against a stability bound of 2 for the S system. The EI system can oscillate where the S system is stable, and it avoids the spurious tuned response that the S orientation network shows to untuned input. The two systems are stated to be equivalent in the translation-invariant mode under translation-invariant input.",
+  "named_models": ["EI system", "S system", "two-point system", "orientation network"],
+  "mechanisms": [
+    {"name": "EI pair with threshold-linear excitatory cells", "what_it_does": "Excitatory cells x_i with output g(x) = [x - T]+ drive inhibitory cells y_i, which feed back to the excitatory cells.", "page": 2},
+    {"name": "Linear inhibitory activation", "what_it_does": "Inhibitory activation h(y) = y - T_y in the analysis; the rectified form [y - T_y]+ is said to give similar results.", "page": 2},
+    {"name": "Effective weight J minus W", "what_it_does": "With the inhibitory time constant set to zero, the excitatory cells interact through J_ij minus W_ij, which can be excitatory or inhibitory.", "page": 2},
+    {"name": "Symmetric (Lyapunov) condition on J and W", "what_it_does": "The S system takes J and W symmetric, which permits a Lyapunov function and easy analysis; the paper contrasts this with biological asymmetry.", "page": 1},
+    {"name": "Two-point reduction", "what_it_does": "A two-cell (S) or two-pair (EI) system with J and W of the form [[j0, j], [j, j0]] and [[w0, w], [w, w0]] serves as an analytic device.", "page": 3},
+    {"name": "Mode stability analysis", "what_it_does": "Linearised growth rates of the eigenmodes of J and W give the stability of the EI and S systems, including the oscillatory case.", "page": 3},
+    {"name": "Limit cycles and symmetry breaking", "what_it_does": "The EI system can hold a symmetric input in a limit cycle where the S system breaks symmetry, and the asymmetric input gives a stable limit cycle.", "page": 5},
+    {"name": "Gaussian-tuned Toeplitz connections", "what_it_does": "The orientation network uses J_ij Gaussian in orientation difference and a constant W, with units at preferred orientations theta_i.", "page": 6},
+    {"name": "Fourier-mode equivalence", "what_it_does": "A design rule maps the orientation network onto a two-point system through the Fourier transforms of J and W, matching the translation-invariant mode.", "page": 6}
+  ],
+  "equations": {
+    "numbered_count": 4,
+    "state_variables": ["x_i", "y_i"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 11,
+    "not_printed": ["threshold T", "inhibitory offset T_y", "two-point input amplitude I", "noise amplitude", "number of orientation units N", "S-system weights for Figure 1", "constants kappa_i in equation (3)", "input values a and b in Figure 3 panels B and C", "tau_y for the Figure 2 and Figure 3 simulations", "whether the Figure 2 values were chosen or fitted"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {"name": "Two-point S system phase portraits", "figure": "Figure 1 (p. 4)", "shows": "Trajectories and fixed points for inputs (1,1) and (1,0); a stable symmetric region and an unstable region with two asymmetric fixed points.", "inputs_printed": false},
+    {"name": "Two-point EI system time courses", "figure": "Figure 2 (p. 5)", "shows": "Symmetric input: the x1 = x2 mode dominates and the difference is suppressed. Asymmetric input: x1 dominates over the oscillation, with the ratio R^EI = 97 against the S comparison value 2.", "inputs_printed": true},
+    {"name": "Orientation network responses", "figure": "Figure 3 (p. 6)", "shows": "Mean response of the theta = 0 unit to untuned and tuned input (log scale); activity of the theta = 0 and 30 degree units; activity of all units at three phases. The S network breaks symmetry at b = 0, the scaled S network has ratio 4.2, and the EI network magnification is stated as greater than 1000.", "inputs_printed": false}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["threshold T, inhibitory offset T_y and two-point input amplitude I are not printed", "noise amplitude is not printed", "tau_y for the Figure 2 and Figure 3 simulations is not printed", "number of orientation units N is not printed", "input values a and b for Figure 3 are not printed", "constants kappa_i in equation (3) are not given", "S-system weights for Figure 1 are not printed", "integration method and step size are not printed"],
+    "what_a_port_needs_from_elsewhere": ["a choice of integrator and step size", "a value for the threshold T", "a value for N to build the orientation network", "a reproduction of Figure 2 before the orientation result is trusted, since the result depends on the oscillatory regime"]
+  },
+  "builds_on": [
+    {"work": "Li, Z (1997)", "relation": "uses"},
+    {"work": "Li, Z (1998)", "relation": "uses"},
+    {"work": "Li & Dayan (1999)", "relation": "cites-for-equations"},
+    {"work": "Hopfield, JJ (1982)", "relation": "compares"},
+    {"work": "Hopfield, JJ (1984)", "relation": "compares"},
+    {"work": "Grossberg, S (1988)", "relation": "compares"},
+    {"work": "Braun, J et al (1994)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The EI system can be a more powerful selective amplifier than the S system, with a ratio that can exceed the S bound of 2.", "page": 5},
+    {"claim": "The EI system can be unstable and oscillatory where the S system is stable.", "page": 3},
+    {"claim": "In the two-point case, any meaningful S behaviour, including symmetry breaking, can be qualitatively replicated in the EI system, but not the reverse.", "page": 5},
+    {"claim": "The EI orientation network does not produce a tuned response to untuned input, while the S orientation network does under the Figure 3 weights.", "page": 6},
+    {"claim": "Stable contour enhancement is limited to a factor of 3.0 for S systems, citing a companion analysis, and this may explain poor S performance in the literature.", "page": 7}
+  ],
+  "limits_stated": [
+    "The EI system's amplification comes at the cost of oscillations (p. 5).",
+    "The model simplifies cortical inhibition: cortical inhibitory cells have faster but finite time constants and are less subject to spike-rate adaptation (p. 7).",
+    "The amplification ratio differs quantitatively between the two-point system and the full orientation system (p. 6).",
+    "The authors expect the detailed pairing of cells and the threshold non-linearity are not crucial, but the paper gives no test of this (p. 7)."
+  ],
+  "open_points": [
+    "Threshold T, inhibitory offset T_y and input amplitude I have no printed value.",
+    "Noise amplitude, tau_y for the simulations, and N are not printed.",
+    "Whether the Figure 2 parameters were chosen or fitted is not stated.",
+    "Whether any figure uses the rectified inhibitory activation is not stated.",
+    "The sign of J and W and of the orientation weights is not stated in words.",
+    "The constants kappa_i in equation (3) are given as constants only; under the linear h they equal T_y if the offset is common, which the paper does not print.",
+    "The companion result (factor 3.0) is not reproduced in this paper."
+  ],
+  "lamina": [
+    {"bucket": "kernel", "how": "The threshold-linear signal g(x) = [x - T]+ and the linear inhibitory activation h(y) = y - T_y are the paper's signal functions, so the kernel bears on the paper directly."},
+    {"bucket": "pathway", "how": "The EI pair and the effective weight J minus W are pathway terms for an inhibitory population that feeds back to the excitatory cells."},
+    {"bucket": "none", "how": "layer, cartword, listparse, kg14, laminart, lightness, fillingin, match and learning: the note records no bearing on these."}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A and Audit B, an equation reconciliation with 0 differences against the second transcription, and two Codex reconciliation passes, with their corrections applied to the note.",
+    "sections_flagged_uncertain": ["Uncertain: year 1998 comes from the catalog only", "Uncertain: venue not stated on any page", "Uncertain: rectified h in the figures", "Uncertain: sign of the orientation-network weights", "Uncertain: Figure 3B inset time axis is approximate", "Index quality: text layer damage on equations (cleared against page images)"]
+  },
+  "verdict_note": "Equations (1) to (3) and the Figure 2 parameters are printed (pp. 2, 5), but the threshold T, the two-point input amplitude I, tau_y for the simulations and the integration method are not printed on any page, and Figure 2 needs them, so no reported simulation is fully printed: partly."
+}

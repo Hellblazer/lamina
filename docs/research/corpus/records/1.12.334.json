@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.12.334",
+  "title": "Neural dynamics of 3-D surface perception: Figure-ground separation and lightness perception",
+  "authors": ["Kelly, F.", "Grossberg, S."],
+  "year": null,
+  "venue": "Perception & Psychophysics (in press; the text shows no year)",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper prints no model equations (none numbered or displayed on PDF pp. 1 to 27, per Audit A); the equations sit in an external appendix the text names at PDF pp. 7, 11 and 27, so the not-a-model rule applies.",
+  "family": ["boundary-surface-vision"],
+  "tags": ["facade", "bipole-grouping", "surface-capture", "boundary-pruning", "surface-pruning", "boundary-enrichment", "fido", "amodal-completion", "benary-cross", "munker-white", "checkerboard", "kanizsa-stratification"],
+  "summary": "The paper applies the FACADE theory of 3-D vision to single 2-D pictures. Boundary and surface stages run at several depth ranges with feedback between them. Three instances of a near-far asymmetry (boundary pruning, surface pruning, boundary enrichment) decide which surface is seen in front. The model is simulated on five displays: Bregman-Kanizsa amodal completion, Kanizsa stratification, and the Benary cross, Munker-White and checkerboard lightness illusions. The authors report that amodal completion and the lightness differences follow from the figure-ground computation, with the Benary difference about 10 percent. The equations and parameter table are in an external appendix that the text names but does not print.",
+  "named_models": ["FACADE"],
+  "mechanisms": [
+    {"name": "T-junction sensitivity from bipole grouping and shorter-range competition", "what_it_does": "Gives T-junction sensitivity without T-junction operators.", "page": "Section 3.2"},
+    {"name": "Bipole grouping", "what_it_does": "Long-range collinear grouping; a bipole cell fires only when both flanks are active.", "page": "PDF p. 7"},
+    {"name": "Bipole feedback to hypercomplex cells", "what_it_does": "Excitatory at the same position and orientation, inhibitory at the same and nearby positions and orientations.", "page": "PDF p. 7 (pathway 5, Section 3.1)"},
+    {"name": "Surface capture", "what_it_does": "Each BCS copy sends boundaries to its own monocular FIDO; only FCS inputs aligned with those boundaries fill in.", "page": "PDF p. 7 (pathways 6)"},
+    {"name": "Surface-to-boundary feedback", "what_it_does": "Contours of filled-in surfaces strengthen the boundary that produced them and inhibit redundant boundaries at the same position and farther depths.", "page": "PDF p. 9 (pathway 7)"},
+    {"name": "Boundary pruning", "what_it_does": "First near-far asymmetry in which the FCS-to-BCS feedback inhibits farther redundant boundaries.", "page": "Section 3.3, PDF p. 9"},
+    {"name": "Surface pruning", "what_it_does": "Monocular FIDO outputs inhibit binocular FCS signals at their own positions and farther depths.", "page": "PDF p. 9 (pathway 9)"},
+    {"name": "Boundary enrichment", "what_it_does": "Near boundaries are added to far boundaries at the binocular stage (pathway 10).", "page": "Section 3.3; PDF p. 12 (called the second asymmetry in Section 4.1)"},
+    {"name": "Size-disparity correlation", "what_it_does": "Binocular complex cells form disparity-sensitive cells with a size-disparity correlation.", "page": "PDF p. 7 (pathway 3)"},
+    {"name": "Habituative transmitter gates", "what_it_does": "Invoked for bistable reset of stratification in the Kanizsa display; not simulated in the figures.", "page": "Section 4.2, PDF p. 16"},
+    {"name": "FIDO filling-in", "what_it_does": "Monocular and binocular filling-in domains; FIDO activities are normalized at each depth and summed across nearby depths, with larger depth differences kept apart as transparency.", "page": "Section 3.4"},
+    {"name": "ON and OFF double-opponent lightness with normalization", "what_it_does": "Opponent activities (ON-minus-OFF and OFF-minus-ON) each divided by ON-plus-OFF, so near and far outputs combine into values between 0 and 1.", "page": "Section 4, PDF p. 11"},
+    {"name": "Amodal completion", "what_it_does": "Amodal boundaries and surfaces from the binocular BCS and the monocular FIDOs complete occluded shapes at the far depth.", "page": "Section 4.1, PDF pp. 10 to 15"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["ON and OFF filled-in activities", "opponent activities (ON-minus-OFF, OFF-minus-ON)", "FIDO activities at each depth", "BCS and FCS boundary and surface activities"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["all model constants", "bipole and competition kernel weights and shapes", "kernel sizes", "number of depth copies", "magnitude of the D1 disparity (D0 is zero disparity, D1 slightly farther, in words only)", "decision rule for nearby depths"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Bregman-Kanizsa figure-ground with amodal completion", "figure": "Figures 7 to 11", "shows": "Opaque occluder at near depth; amodal boundaries and surfaces complete the B at far depth while the modal far-depth binocular surface covers only the unoccluded part.", "inputs_printed": true},
+    {"name": "Kanizsa stratification", "figure": "Figure 12", "shows": "Cross arms at near depth and square at far depth; bistability linked to habituative transmitter reset (not simulated), with a bipole-support account of which region wins.", "inputs_printed": null},
+    {"name": "Benary cross", "figure": "Figures 13 and 14", "shows": "Near-depth cross filled; far-depth removal of end-gaps and surface pruning give a modal difference of about 10 percent between the two gray squares (text values: 0.8 white in cross, 0.45 gray on white cross, 0.5 gray on black background).", "inputs_printed": null},
+    {"name": "Munker-White assimilation", "figure": "Figures 15 to 19", "shows": "Top gray bars average 0.6 and bottom 0.4; near output is a vertical gray band and far output three light horizontal bars (Figure 18); a bistable transparent overlay is simulated in Figure 17.", "inputs_printed": null},
+    {"name": "Checkerboard (Mingolla variant)", "figure": "Figures 20 to 23", "shows": "Gray patch is 0.45 next to X and 0.55 in the cross display; white or black filling-in at a disparity just behind the gray outweighs the contrastive effect.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Amodal completion of partly occluded B shapes and the occluder-sharing-background effect on recognition (occluded B shapes are much harder to recognize)", "source_cited": "Section 2.2 (paper's own display; no external source named for the effect)"},
+    {"finding": "Kanizsa stratification bistability (cross in front or square in front)", "source_cited": "Petter 1956; Tommasi, Bressan and Vallortigara 1995 (thin-behind-thick heuristic, cited as the usual account); Brown and Weisstein 1988 (Weisstein effect)"},
+    {"finding": "Benary cross lightness difference between equal gray squares", "source_cited": "Gilchrist 1977 (coplanar ratio hypothesis, cited as comparable)"},
+    {"finding": "Munker-White assimilation, stronger than Benary, possibly due to amodal completion of gray patches", "source_cited": "Kingdom and Moulden 1991; Spehar, Gilchrist and Arend 1995 (short- and long-range mechanisms)"},
+    {"finding": "Lighter or brighter objects look closer on a dark background", "source_cited": "Egusa 1983"},
+    {"finding": "Lightness matches depend on coplanar relations; surface curvature affects lightness", "source_cited": "Schirillo, Reeves and Arend 1990; Knill and Kersten 1991"},
+    {"finding": "Amodal representations develop over a longer time than modal percepts", "source_cited": "Sekuler and Palmer 1992"},
+    {"finding": "Amodal surface representations support recognition and reaching around occluders", "source_cited": "Streri et al. 1993; Johnson and Aslin 1995; Kovacs et al. 1995; Nakamura et al. 1993 (cited as consistent with the proposal)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["every equation is in an external appendix not printed in the text (the appendix was not opened for this note)", "no constants or parameter table in the text", "time step and integration method not stated", "kernel shapes, sizes and weights not stated", "number of depth copies not stated", "magnitude of D1 disparity not given", "decision rule for when two depths count as nearby not stated"],
+    "what_a_port_needs_from_elsewhere": ["the external appendix with the equations and the table of parameters, whose address is printed at PDF pp. 7, 11 and 27", "the numerical method and step size, which the appendix may supply"]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1987, 1994, 1997", "relation": "extends"},
+    {"work": "Grossberg and McLoughlin 1997", "relation": "uses"},
+    {"work": "Francis 1997; Francis and Grossberg 1996a, 1996b; Francis, Grossberg and Mingolla 1994", "relation": "uses"},
+    {"work": "Gilchrist 1977", "relation": "compares"},
+    {"work": "Agostini and Proffitt 1993", "relation": "compares"},
+    {"work": "Todorovic 1997", "relation": "compares"},
+    {"work": "Zaidi, Spehar and Shy 1997", "relation": "compares"},
+    {"work": "Dalby, Saillant and Wooten 1995", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "T-junction sensitivity follows from bipole cooperation and shorter-range competition, without T-junction operators.", "page": "Section 3.2"},
+    {"claim": "Amodal completion can be simulated quantitatively.", "page": "Section 4.1, PDF pp. 10 to 15"},
+    {"claim": "The Benary, Munker-White and checkerboard illusions are by-products of figure-ground computation.", "page": "Sections 4.3 to 4.6, PDF pp. 17 to 27"},
+    {"claim": "Both modal and amodal surface representations are needed; amodal surfaces from early stages can be routed directly to object recognition.", "page": "Section 3.6"},
+    {"claim": "The lightness illusions follow from the figure-ground computation and the same network parameters are used across simulations.", "page": "Section 4.6, PDF p. 25"}
+  ],
+  "limits_stated": [
+    "The simulated Benary illusion is quite small (about 10 percent), and the gray scale of the image is too coarse to make its magnitude clear (Section 4.3).",
+    "The Munker-White percept is bistable for many observers, and the Benary depth percept is weaker and ambiguous.",
+    "The bistability is proposed through habituative transmitter reset and not simulated.",
+    "The checkerboard simulation was split into two parts to compensate for the sparseness of model cells (Section 4.6, PDF p. 25).",
+    "Explaining the full set of properties also requires an analysis of 3-D figure-ground and surface formation mechanisms (Conclusion)."
+  ],
+  "open_points": [
+    "The asymmetry numbering: Section 3.3 calls surface pruning the second instance, while Section 4.1 calls boundary enrichment the second asymmetry. The text does not reconcile them.",
+    "Grossberg and Kelly is dated 1999 in the introduction and 1998 in the reference list.",
+    "The publication year: the text says only in press. The catalog's year 2000 is not confirmed by the text.",
+    "The contents of the external appendix (equations and parameters) are named but not printed; they were not checked.",
+    "Whether the quoted Benary, Munker-White and checkerboard values match the figures exactly; the figures have no numeric scale.",
+    "The numerical values of D0 and D1 are not given beyond zero disparity and slightly farther.",
+    "Whether the habituative transmitter mechanism was simulated in these figures; the text says it is not."
+  ],
+  "lamina": {
+    "kernel": "none: no shunting rate is printed; the text gives only the ON-minus-OFF over ON-plus-OFF normalization of lightness activities.",
+    "pathway": "bears on: bipole feedback signs (pathways 5, 7, 9), the boundary and surface pathways 1 to 10, and habituative transmitter gates (invoked for bistability, not simulated).",
+    "layer": "none directly: binocular FIDOs are interpreted as V4 and monocular FIDOs as V2, not as laminar layers 6, 4 or 2/3.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "bears on: bipole grouping with endstopping and orientational competition (pathways 3 to 5); the text does not compare it with LAMINART.",
+    "lightness": "bears on: ON and OFF double-opponent lightness and its normalization (Section 4, PDF p. 11), and the lightness outputs of the Benary, Munker-White and checkerboard simulations.",
+    "fillingin": "bears on: monocular and binocular FIDO filling-in with surface capture and pruning (pathways 6, 8, 9).",
+    "match": "none: no ART search or reset is in the text; the IT-like recognition stage is proposed without equations.",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["asymmetry numbering", "Grossberg and Kelly year", "publication year", "external appendix contents", "figure values against figures", "D0 and D1 values", "habituative transmitter simulation"]
+  }
+}

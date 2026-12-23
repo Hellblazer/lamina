@@ -1,0 +1,299 @@
+{
+ "tumbler": "1.12.277",
+ "title": "Pretrained back propagation based adaptive resonance theory network for adaptive learning",
+ "authors": [
+  "Zhang",
+  "Jiang",
+  "Xu"
+ ],
+ "year": 2023,
+ "venue": "Journal of Algorithms & Computational Technology 17: 1-13",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "deep-learning-or-transformer",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "pan",
+  "bpart",
+  "convart-ii",
+  "pconvart-ii",
+  "resconvart-ii",
+  "art-ii",
+  "stm-ltm",
+  "back-propagation",
+  "one-class-svm",
+  "online-learning",
+  "omniglot",
+  "mnist"
+ ],
+ "summary": "The paper proposes PAN (Pretrained Back Propagation ART Network, also written BPART), an online-learning model in the ART II line. It replaces the ART II feature layer with a convolutional network, adds back propagation to the ART weight rules, adds a pretraining stage, and adds a learning subsystem that trains a separate network on the difference between a new input and stored memory. A decision subsystem chooses resonance or learning from resonance intensity and positional confidence. On MNIST with Omniglot characters added, PAN reaches a global average precision of 0.913, against 0.361 to 0.599 for the compared variants. The paper reports fewer newly created classes than ConvART II and PConvART II, and it states that recognition of new classes remains insufficient.",
+ "named_models": [
+  "PAN",
+  "BPART",
+  "ConvART II",
+  "PConvART II",
+  "ResConvART II",
+  "ART II",
+  "ConvART",
+  "ResART"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART II feature normalization with back-propagated term",
+   "what_it_does": "Normalizes the input with a term fed back from the output nodes through weights, giving the STM vector used by the resonance test (eq 1).",
+   "page": 4
+  },
+  {
+   "name": "LTM feedback for contrast enhancement",
+   "what_it_does": "The LTM of the winning F2 unit is fed back to F1 to enhance contrast of the feature.",
+   "page": 4
+  },
+  {
+   "name": "Decision subsystem",
+   "what_it_does": "Reads resonance intensity and positional confidence and chooses the resonance state (classify and consolidate) or the learning state (create or bias a category). No comparison rule or threshold is printed.",
+   "page": 5
+  },
+  {
+   "name": "Resonance intensity",
+   "what_it_does": "Scores the match of the input against the winning F2 unit (eqs 2 and 5); the text does not say which one the decision uses.",
+   "page": 5
+  },
+  {
+   "name": "Positional confidence",
+   "what_it_does": "Scores the enhanced vector against the LTM weights of the resonant unit (eq 7).",
+   "page": 5
+  },
+  {
+   "name": "Gate at F2",
+   "what_it_does": "Activates only a limited number of the strongest memory units in forward propagation. The number admitted is not printed.",
+   "page": 4
+  },
+  {
+   "name": "Learning subsystem with experience pool",
+   "what_it_does": "Trains a separate network on an experience pool of previous samples and the current input, with a bias term from the expected influence factor (eq 9).",
+   "page": 5
+  },
+  {
+   "name": "One-class SVM separation",
+   "what_it_does": "Splits new inputs from known inputs for the learning subsystem (Schölkopf et al. 2000).",
+   "page": 3
+  },
+  {
+   "name": "Light induction",
+   "what_it_does": "Named in prose as loss with bias, tied to the expected influence factor; no separate formula is printed.",
+   "page": 4
+  },
+  {
+   "name": "Back-propagated weight update for resonance",
+   "what_it_does": "Updates the F1 to F2 and F2 to F1 weights from the actual and expected outputs (eq 8).",
+   "page": 5
+  },
+  {
+   "name": "Pretraining stage",
+   "what_it_does": "Pretrains the convolutional network and the ART nodes before online learning; saved ART node data are reloaded and briefly retrained later.",
+   "page": 11
+  }
+ ],
+ "equations": {
+  "numbered_count": 10,
+  "state_variables": [
+   "input x_i and X",
+   "STM and LTM weights p_i, u_i, w_ji, w_ij",
+   "CNN features Conv(x_i)",
+   "mixed vector X'",
+   "actual and expected outputs O_j*, O_j",
+   "memory units omega_J of ART II"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "a (eq 1)",
+   "b (named, no equation)",
+   "c (eq 2)",
+   "e (eq 2, only a decimal approaching zero)",
+   "m and n (inline f(X, W) = mX + nW)",
+   "beta (eq 10, range (0, 1] only)",
+   "eta (eqs 8 and 9)",
+   "expected influence factor in eq 9",
+   "transform functions f and g (eq 1)",
+   "network sizes M and N",
+   "number of F2 units admitted by the gate",
+   "dropout probability",
+   "experience-pool size and expansion rule",
+   "initial values of ART weights",
+   "meaning of the operator in eq 10"
+  ],
+  "table_page": null,
+  "text_stated_settings": [
+   "ConvART II CNN depth four, 5 by 5 kernel, dropout in FC1 (p.6)",
+   "Adam learning rate 1e-4 for the convolutional network (p.6)",
+   "batch size 200 over 1000 trainings, epochs or iterations not stated (p.6)",
+   "PAN pretraining: CNN 1000 generations of 1000 images; ART nodes 100,000 generations of 100 images, from 60,000 MNIST images (p.11)",
+   "ResNet comparison: 2048-channel global average pooling, [1 x 1 x 3] preprocessing kernel, 64 images per run, ten runs (p.10)"
+  ]
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ConvART II and ConvART I on ten MNIST digit classes",
+   "figure": "Figures 5 and 6; Table 1 (p.6-7)",
+   "shows": "Cluster counts (ConvART II 33, ConvART I 40) and the proportion of each digit in the top three clusters, under FirstCluster and MaxCluster labelling",
+   "inputs_printed": true
+  },
+  {
+   "name": "PConvART II on MNIST",
+   "figure": "Figure 7 (p.8) and Figure 9b (p.9)",
+   "shows": "Cluster-error accumulation in early learning, and the proportion of each category in the largest and preset clusters; five clusters beyond the 10 preset ones",
+   "inputs_printed": true
+  },
+  {
+   "name": "ResConvART II on FLOWERS",
+   "figure": "Figure 10b (p.9)",
+   "shows": "Global accuracy (not less than 0.58) and cluster count (no more than 12) per cycle",
+   "inputs_printed": true
+  },
+  {
+   "name": "Feature comparison ResNet vs custom CNN on MNIST",
+   "figure": "Figure 10a (p.10)",
+   "shows": "ResNet features only slightly different from custom CNN features, and worse on MNIST",
+   "inputs_printed": true
+  },
+  {
+   "name": "PAN on MNIST with Omniglot characters added",
+   "figure": "Table 3 and Table 4 (p.12); Figure 12 (p.11)",
+   "shows": "GAP and New-CN for PAN, ConvART II, PConvART II and ResART; PAN GAP 0.913, New-CN 2-6 (ave 4.67); Table 4 over three N-way k-shot settings",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "ConvART and ConvART II accuracy of 0.4 to 0.6 on MNIST, which the authors attribute to a CNN too simple for the features, the ART parameter update rule, and the resonance-intensity rule",
+   "source_cited": null
+  },
+  {
+   "finding": "Explosive class growth and low accuracy of ConvART, which PAN is said to overcome",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Constants a, b, c, e, m, n, beta and eta are not printed with values",
+   "Transform functions f and g in eq 1 are named but not given",
+   "Decision threshold or comparison rule of the decision subsystem is not printed",
+   "Channel counts, pooling window and stride, and fully connected widths of the CNN are not printed",
+   "Expected influence factor in eq 9 has no printed base symbol and no formula",
+   "Experience-pool size, one-class SVM settings and light induction are in prose only",
+   "Integration method and time step are not stated; eqs 3 and 4 are continuous but eqs 8 and 9 are discrete"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Values for the printed-but-unvalued constants and the CNN architecture details; the note names no other work that supplies them"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter, Grossberg and Rosen 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987 (ART 2)",
+   "relation": "uses"
+  },
+  {
+   "work": "Sucholutsky and Schonlau 2018",
+   "relation": "extends"
+  },
+  {
+   "work": "Brito Da Silva, Elnabarawy and Wunsch 2019",
+   "relation": "uses"
+  },
+  {
+   "work": "Rumelhart and McClelland 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Schölkopf et al. 2000",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)",
+   "relation": "compares"
+  },
+  {
+   "work": "Kirkpatrick et al. 2017 (elastic weight consolidation)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "PAN keeps the adaptive growth of ART, recognizes unfamiliar inputs, learns from few new samples, and avoids forgetting",
+   "page": 12
+  },
+  {
+   "claim": "The back-propagation mechanism in the ART structure gives the accuracy gain",
+   "page": 12
+  },
+  {
+   "claim": "PAN reaches a GAP of 0.913 on MNIST with Omniglot characters added, with fewer new classes than ConvART II and PConvART II",
+   "page": 12
+  },
+  {
+   "claim": "PAN overcomes the explosive class growth and low accuracy of ConvART",
+   "page": 4
+  },
+  {
+   "claim": "The pretrained network builds clusters with strong learning ability",
+   "page": 8
+  }
+ ],
+ "limits_stated": [
+  "ConvART II and PConvART II reach only 0.4 to 0.6 global accuracy, below practical requirements and not comparable to published MNIST results (p.9)",
+  "Causes listed: a convolutional network too simple for features, the ART parameter update rule, and the resonance-intensity rule (p.9)",
+  "Recognition of newly constructed classes in online learning is still insufficient; the number of Omniglot classes in the 6-shot setting does not meet expectations (p.12)",
+  "Future work names increasing the capability for new classes (conclusion)"
+ ],
+ "open_points": [
+  "The base symbol of the expected influence factor in eq 9 is absent in print on page 5, so its identity is not established",
+  "Whether 1000 trainings means epochs or iterations, and whether the Adam rate applies to the CNN only",
+  "How the Omniglot characters are sampled: page 12 says N random classes with k+1 instances each, while the Table 4 caption says six images from one to six classes",
+  "Which model Table 4 reports; the table names none",
+  "Whether the PAN decision rule has a stated threshold",
+  "What the +/- values in Table 3 are and how many runs were made",
+  "Whether the claimed competitive accuracy has a fixed-task baseline; none is printed on any page"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "none; the paper's equations are norms, ratios and weight updates, not shunting rate or signal functions"
+  },
+  {
+   "area": "pathway",
+   "how": "eqs 3 and 4 are STM/LTM learning laws in continuous form; eqs 8 and 9 are back-propagated weight updates. The paper names neither as instar or outstar"
+  },
+  {
+   "area": "match",
+   "how": "resonance intensity (eq 2, 5) and positional confidence (eq 7) feed a resonance-or-learning decision, but no decision threshold is printed to copy"
+  },
+  {
+   "area": "learning",
+   "how": "the learning subsystem trains a separate network on an experience pool with a bias term (eq 9); no lamina learning law is involved"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations: row (9), base symbol absent in print"
+  ]
+ },
+ "verdict_note": "The equations (1) to (10) are printed (pp. 4-5, 10), but the constants a, c, e, m, n, beta and eta have no values, and the CNN's channel counts, pooling window and fully connected widths are printed nowhere (p. 4, Figure 3), so every simulation needs values chosen from outside the paper."
+}

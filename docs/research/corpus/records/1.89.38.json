@@ -1,0 +1,250 @@
+{
+  "tumbler": "1.89.38",
+  "title": "Phoneme restoration and empirical coverage of interactive activation and adaptive resonance models of human speech processing",
+  "authors": ["Magnuson, J. S."],
+  "year": 2015,
+  "venue": "Journal of the Acoustical Society of America 137(3), March 2015, pages 1481-1492, DOI 10.1121/1.4904543",
+  "kind": "model-application",
+  "verdict_note": "The paper reruns the unchanged TRACE model (jTRACE) on phoneme-restoration stimuli (pp. 5 to 11), so kind is model-application, and the verdict stays not-a-model because no model equations are printed on any of pages 1 to 11 (only inline cARTWORD chunk orderings on p. 3).",
+  "family": ["speech-and-language", "sequence-working-memory"],
+  "tags": [
+    "phoneme-restoration",
+    "trace",
+    "cartword",
+    "noise-replacement",
+    "silence-phoneme",
+    "lexical-feedback",
+    "reduplicated-units",
+    "bigram-probability",
+    "word-length-effect",
+    "item-order-rank",
+    "lateral-inhibition",
+    "saturation"
+  ],
+  "summary": "Magnuson answers Grossberg and Kazerounian (2011), who argued that cARTWORD simulates phoneme restoration where TRACE does not. He re-runs the luxury simulations in TRACE (jTRACE) with Gaussian noise or zero splices in place of a noise phoneme or a silence phoneme. Early activation of a noise-replaced phoneme exceeds true silence, and the effect grows with word length. The replacement-position pattern is mixed in the human data, and TRACE's position pattern is offered as a possible account. A single-word lexicon gives a clear early top-down effect. The paper concludes that cARTWORD should not yet be preferred to TRACE, since it cannot represent repeated elements and has been applied to one phenomenon.",
+  "named_models": ["TRACE", "jTRACE", "cARTWORD"],
+  "mechanisms": [
+    {
+      "name": "reduplicated time-specific units",
+      "what_it_does": "Feature, phoneme and word units are reduplicated: feature and word units recur at each time slice, and phoneme detectors recur every three slices from memory onset.",
+      "page": 1
+    },
+    {
+      "name": "silence phoneme and silence word",
+      "what_it_does": "Driven by the silence input (ninth feature level, zeros on the first eight levels) and inhibit the other units. The paper calls the silence phoneme a computational shortcut for a detector of absent input, which a bias node with cancelling inhibition could implement.",
+      "page": 2
+    },
+    {
+      "name": "lexical top-down feedback",
+      "what_it_does": "Feedback runs from words to phonemes and is not gated by bottom-up support.",
+      "page": null
+    },
+    {
+      "name": "noise replacement",
+      "what_it_does": "Replaces stretches of input with Gaussian noise whose mean equals the noise level and whose standard deviation is 25 percent of that level, spliced over the whole replaced segment including coarticulated slices.",
+      "page": 5
+    },
+    {
+      "name": "phoneme lateral inhibition",
+      "what_it_does": "TRACE model constant, 0.4 by default and 0.3 in one reduced check.",
+      "page": 11
+    },
+    {
+      "name": "input saturation",
+      "what_it_does": "TRACE treats input above 1.0 as 1.0, so noise levels above 1.0 have no further effect.",
+      "page": 11
+    },
+    {
+      "name": "chunk-mediated gating of list chunks with stipulated wiring",
+      "what_it_does": "cARTWORD gating in which earlier elements receive stronger expected input (A > B > C for chunk ABC). Chunk expressions are inline text only.",
+      "page": 3
+    },
+    {
+      "name": "ART matching rule",
+      "what_it_does": "Blocks top-down support without bottom-up support, as part of cARTWORD.",
+      "page": null
+    },
+    {
+      "name": "item-order-rank working memory",
+      "what_it_does": "Possible extension of cARTWORD discussed by the author; the author argues it would need time-specific slots per element and so reproduces TRACE's reduplication.",
+      "page": null
+    },
+    {
+      "name": "phonotactic bigram probability as a driver of restoration",
+      "what_it_does": "The next-most-active phoneme in TRACE tends to sit in more probable bigrams, which the author takes as TRACE mirroring lexical probabilities.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["unit activation"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 4,
+    "not_printed": [
+      "other TRACE model parameters (referred to only as original or standard parameters)",
+      "integration step size",
+      "integration method"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "luxury with /l/, /S/ or /i/ replaced by silence phoneme, true silence, or noise",
+      "figure": "Figure 3",
+      "shows": "Activation of /l/ at onset and of the replaced phoneme at medial and final position by cycle. Any non-zero noise gives more early activation than true silence (before cycle 25); noise of 0.6 or greater gives more late activation too.",
+      "inputs_printed": true
+    },
+    {
+      "name": "phoneme activations for all phonemes under true silence or noise 1.0, original definitions",
+      "figure": "Figure 4",
+      "shows": "/k/ and /g/ dominate early for initial and medial replacements at noise 1.0, which the text attributes to their larger feature counts (broadband-like).",
+      "inputs_printed": true
+    },
+    {
+      "name": "all three-, five- and seven-phoneme words, original definitions",
+      "figure": "Figure 5",
+      "shows": "Mean critical phoneme activation. In about 75 percent of 1.0-noise simulations the replaced phoneme was not the most active early, mostly for initial and medial cases.",
+      "inputs_printed": true
+    },
+    {
+      "name": "revised definitions, luxury, multiple positions and noise levels",
+      "figure": "Figures 7 and 8",
+      "shows": "Final-position replacement shows top-down preactivation of /i/. Initial and medial replacements do not dominate early; the text gives lexical onset and medial weakness and competitors /r/ and /i/ as causes.",
+      "inputs_printed": true
+    },
+    {
+      "name": "revised definitions, replaced versus next-most-active phoneme, bigram probability",
+      "figure": "Figures 9 and 10",
+      "shows": "In initial and medial position the next-most-active phoneme has more early activation and sits in bigrams as or more probable than the target's, which the author reads as TRACE mirroring lexical probabilities.",
+      "inputs_printed": true
+    },
+    {
+      "name": "single-word lexicon (luxury), revised definitions",
+      "figure": "Figures 11 and 12",
+      "shows": "Noise 0.0, 0.2, 0.6, 1.0 and silence phoneme, and noise 0.0 and 1.0 at each position. Described by the author as the purer test of lexical restoration; a clear early top-down effect.",
+      "inputs_printed": true
+    },
+    {
+      "name": "early peak activation (before cycle 50) by word length and replacement position, full lexicon",
+      "figure": "Figure 13",
+      "shows": "Larger effects for longer words, mainly from final-position replacements; no trend for initial position and a weaker trend for medial position.",
+      "inputs_printed": true
+    },
+    {
+      "name": "twelve core McClelland and Elman (1986) simulations with revised definitions, from the jTRACE gallery",
+      "figure": null,
+      "shows": "Negligible quantitative change, critical details intact (Section IV). No figure given.",
+      "inputs_printed": false
+    },
+    {
+      "name": "noise values not shown in Figure 3, and four-word lexicons with lateral inhibition 0.3",
+      "figure": "Footnotes 4 and 5 (p. 11)",
+      "shows": "Early trends hold for noise values 0.1, 0.3, 0.4, 0.5, 0.7, 0.8, 0.9, 1.1 and 1.2. Four-word lexicons show clear selective early activation under noise; lateral inhibition 0.3 leaves early results nearly identical.",
+      "inputs_printed": true
+    },
+    {
+      "name": "noise construction robustness",
+      "figure": null,
+      "shows": "Positively shifted noise, or a constant-valued feature matrix in place of Gaussian noise, gives virtually identical results (p. 5).",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Greater restoration (early activation of the replaced phoneme) for longer words",
+      "source_cited": "Samuel 1981a, 1981b, 1996"
+    },
+    {
+      "finding": "Replacement-position pattern, which is mixed in the human literature; TRACE's position pattern offered as a possible account",
+      "source_cited": "Samuel 1981a, 1981b, 1996"
+    },
+    {
+      "finding": "Short-word and long-word lexical effects, which TRACE is said to exhibit (cited, not simulated here)",
+      "source_cited": "Pitt and Samuel 2006"
+    },
+    {
+      "finding": "Eye-tracking time-course data, which TRACE is said to cover (cited, not simulated here)",
+      "source_cited": "Allopenna et al. 1998; Dahan et al. 2001a, 2001b"
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper gives no circuit diagram and no displayed or numbered equations, for TRACE or cARTWORD.",
+      "Most TRACE numeric constants and the step size are not printed on any page.",
+      "The revised phoneme feature table is given as a heatmap, not as numbers.",
+      "The noise stimulus generator is specified in words only."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The jTRACE source (Strauss et al. 2007) or the original TRACE paper for constants and integration settings.",
+      "The phoneme feature values as numbers."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Kazerounian 2011", "relation": "compares"},
+    {"work": "McClelland and Elman 1986", "relation": "uses"},
+    {"work": "Strauss et al. 2007", "relation": "uses"},
+    {"work": "Silver et al. 2012", "relation": "compares"},
+    {"work": "McClelland 1986", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The failures Grossberg and Kazerounian (2011) reported for TRACE came from poor analogs of noise and silence; with spliced noise or zeros, TRACE gives greater early activation of noise-replaced phonemes.",
+      "page": null
+    },
+    {
+      "claim": "TRACE's reduplicated units are a plausible echoic memory, and non-modulatory feedback was not the basis of the failure.",
+      "page": null
+    },
+    {
+      "claim": "TRACE's predictions are consistent with greater restoration for longer words, and cARTWORD should not be preferred to TRACE yet.",
+      "page": null
+    },
+    {
+      "claim": "TRACE alone has demonstrated coverage of phoneme restoration across word lengths and replacement positions with the same parameters used for other phenomena (Section V).",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "The TRACE restoration effect is not pure in a 200-word lexicon, because the replaced phoneme is often not the most probable one.",
+    "The single-word lexicon is the paper's own pure test (pp. 7 to 8); the four-word lexicons of footnote 5 (p. 11) are a further check.",
+    "The TRACE phoneme definitions are revised; the 12 core simulations show negligible quantitative differences.",
+    "cARTWORD cannot represent repeated elements (ABA versus AB), and it has only five abstract inputs and two words.",
+    "cARTWORD has been applied to one phenomenon, and the author does not test it himself; a scaled-up cARTWORD should be simulated before the models are compared.",
+    "The human literature on replacement position is mixed.",
+    "Unbiased predictions may need a decision process, since listeners may adopt an intact response bias (Samuel 1981b, 1996)."
+  ],
+  "open_points": [
+    "The TRACE numeric parameters other than the resting level (-0.10, p. 5) and lateral inhibition (0.4, 0.3 in one check) and the step size are not printed on any page.",
+    "Whether the Figure 13 effect is significant beyond the 95 percent confidence bars is not determined from the text.",
+    "Whether the early-window lexical feedback check (Figures 4 and 8) holds for every word is not determined; only one example word and length-set averages are shown.",
+    "The about-75-percent claim for Figure 5 is printed only in the text (p. 6); Figure 5 shows means and error bars, not per-simulation counts.",
+    "The 12 core simulations have no figure.",
+    "Plotted values were not read off the figures; the figure images are not indexed as text."
+  ],
+  "lamina": [
+    "kernel: none; the paper does not discuss the shunting rate or the signal functions.",
+    "pathway: none; the lateral inhibition and silence-phoneme inhibition described are TRACE constants and links, not kit terms.",
+    "layer: none stated.",
+    "cartword: the paper describes cARTWORD's chunk gating and its item-order-rank extension in text, and argues against preferring it to TRACE.",
+    "listparse: none stated.",
+    "kg14: none stated.",
+    "laminart: none stated.",
+    "lightness: none stated.",
+    "fillingin: none stated.",
+    "match: the ART matching rule, which blocks top-down support without bottom-up support, is named as part of cARTWORD.",
+    "learning: none stated."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  }
+}

@@ -1,0 +1,180 @@
+{
+ "tumbler": "1.12.368",
+ "headline": "GRIDSmap learning run (Figures 16.9 to 16.12): one SOM learns hexagonal grid fields from a rat trajectory over 100 trials",
+ "headline_page": "12 to 13",
+ "one_line": "Two self-organizing maps learn grid cells from stripe cells and place cells from grid cells; the GRIDSmap run shows hexagonal grid fields over 100 trials.",
+ "equations_complete": false,
+ "state_variables": 4,
+ "missing_constants": 9,
+ "missing_functions_or_kernels": 5,
+ "missing_inputs": 3,
+ "missing_initial_conditions": 1,
+ "missing_numerical_procedure": 2,
+ "missing_total": 20,
+ "resolved_by_held": 0,
+ "named_source_not_held": 13,
+ "no_source": 7,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "Constant A (passive decay) in the STM shunting SOM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Constant B (upper shunting bound) in the STM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Constant C (lower shunting bound) in the STM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Constant gamma (habituation-gate depletion) in the MTM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Constant eta_m (MTM gate rate) in the MTM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Constant lambda (LTM learning rate) in the LTM equation",
+   "class": "constant",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Rate spectrum mu_m for the grid map (no value printed; not stated to equal the 1 to 0.1 DV gradient)",
+   "class": "constant",
+   "page": "21 to 22",
+   "status": "named_source_not_held",
+   "source": "Garden et al. (2008) for the DV rate gradient (p. 21), not held",
+   "where": ""
+  },
+  {
+   "item": "Stripe-cell spacing and spatial phases per direction for the run (20 cm appears only in the p. 16 example)",
+   "class": "constant",
+   "page": "16",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Population sizes (number of grid map cells and stripe cells) for the run",
+   "class": "constant",
+   "page": "12 to 14",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Signal function f(V) in the STM and MTM equations (symbol only)",
+   "class": "function-or-kernel",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Signal function g(V) in the STM and LTM equations and the off-surround sum (symbol only)",
+   "class": "function-or-kernel",
+   "page": "22",
+   "status": "named_source_not_held",
+   "source": "Chapter 5 of this book (ART and SOM, Figures 5.10 to 5.19), not held",
+   "where": ""
+  },
+  {
+   "item": "Form of the stripe-cell inputs x_dps (tuning, phase wrapping, normalization); the STM equation takes a weighted sum over them",
+   "class": "function-or-kernel",
+   "page": "10 to 11, 22",
+   "status": "named_source_not_held",
+   "source": "Mhatre, Gorchetchnikov and Grossberg (2012), not held",
+   "where": ""
+  },
+  {
+   "item": "GRIDSmap model dynamics for the run (prose only; no equations printed)",
+   "class": "function-or-kernel",
+   "page": "12 to 14",
+   "status": "named_source_not_held",
+   "source": "Mhatre, Gorchetchnikov and Grossberg (2012), not held",
+   "where": ""
+  },
+  {
+   "item": "Head-direction ring and linear-velocity transduction beyond the cosine modulation (ring dynamics and calibration; prose only)",
+   "class": "function-or-kernel",
+   "page": "10 to 11, 23, 38",
+   "status": "named_source_not_held",
+   "source": "Fortenberry, Gorchetchnikov and Grossberg (2012) HeadMoVVes, not held; the paper says it gives no equations",
+   "where": ""
+  },
+  {
+   "item": "Rat trajectory input (angular and linear velocity sequence) for the run",
+   "class": "input",
+   "page": "12",
+   "status": "named_source_not_held",
+   "source": "Moser lab rat trajectories (p. 12); Sargolini et al. (2006) is cited for a trajectory elsewhere; neither held",
+   "where": ""
+  },
+  {
+   "item": "Stripe orientation set for the main run (7, 10, 15, 20 degrees and random are the p. 14 sweep; the run's orientations are not stated)",
+   "class": "input",
+   "page": "12 to 14",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Trial-to-trial input protocol (whether each trial reuses or varies the trajectory)",
+   "class": "input",
+   "page": "12",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Initial weights, grid activities and habituation-gate values at trial 1",
+   "class": "initial-condition",
+   "page": "12 to 13",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Integration method and time step",
+   "class": "numerical-procedure",
+   "page": "not printed",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Within-trial settling or equilibrium rule and trial stopping rule (run length 1 to 100 is printed)",
+   "class": "numerical-procedure",
+   "page": "12 to 13",
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
+}

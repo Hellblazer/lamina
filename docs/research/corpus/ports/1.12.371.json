@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.371",
+  "headline": "Standard Binocular simulation (Figure 4, PDF p. 15): after alternating magenta and green adaptation, the binocular test gives an aftereffect of about 100 against about 78 to 80 in each monocular test, plotted with the R.S. and M.B. data and the McLoughlin model.",
+  "headline_page": "15",
+  "equations_complete": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 2,
+  "missing_numerical_procedure": 5,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 9,
+  "state_variables": 8,
+  "quantitative_target": true,
+  "one_line": "FACADE-based model of the McCollough effect as adaptive boundary-surface alignment; its Standard Binocular run gives about 100 binocular against 78 to 80 monocular.",
+  "items": [
+    {
+      "item": "Binocular transmitter constant: printed as L_2 in Eq 24, while the parameter block gives L_1 = 1.0 for this constant; the text does not say which symbol is meant",
+      "class": "constant",
+      "page": "39, 41",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Achromatic test grating: amplitude and positions are not given (the readout at the middle of the white stripes is given, p. 12)",
+      "class": "input",
+      "page": "12",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Rest values of the monocular transmitter t_i and the binocular transmitter t^b_i, which the test phase returns to rest; no numerical value is given",
+      "class": "initial-condition",
+      "page": "13, 36, 39",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Initial binocular FIDO activity x_i",
+      "class": "initial-condition",
+      "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Convergence rule for the filling-in iteration of Eq 31",
+      "class": "numerical-procedure",
+      "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Endpoint rule for the Eq 32 neighbourhood N_i = {i-1, i+1} at the ends of the 300-unit array",
+      "class": "numerical-procedure",
+      "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Stopping rule for bottom-up FCS learning (Pathway 5, Eq 27)",
+      "class": "numerical-procedure",
+      "page": "24, 39",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Split of the 40 adaptation iterations between the magenta and green presentations, since the paper uses continuous presentation in place of five-second alternation",
+      "class": "numerical-procedure",
+      "page": "13, 14",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Test-phase run length and stopping rule",
+      "class": "numerical-procedure",
+      "page": "13",
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

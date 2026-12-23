@@ -1,0 +1,150 @@
+{
+  "tumbler": "1.12.530",
+  "title": "Persistence and storage of activity patterns in spiking recurrent cortical networks: modulation of sigmoid signals by after-hyperpolarization currents and acetylcholine",
+  "authors": ["Palma, J.", "Grossberg, S.", "Versace, M."],
+  "year": 2012,
+  "venue": "Front. Comput. Neurosci. 6:42",
+  "kind": "model",
+  "family": ["sequence-working-memory", "spiking-and-oscillation", "shunting-network-theory"],
+  "tags": [
+    "sigmoid-signal-function",
+    "ahp-currents",
+    "acetylcholine",
+    "shunting-recurrence",
+    "stm-storage",
+    "winner-take-all",
+    "partial-contrast-enhancement",
+    "spiking-pyramidal-cell",
+    "delta-oscillation",
+    "distance-dependent-ring",
+    "art-vigilance",
+    "quenching-threshold"
+  ],
+  "summary": "The paper extends a rate-based account of short-term memory storage in a recurrent shunting on-center off-surround network to spiking cells. It simulates four circuit variants on a 20-cell ramp input and classifies the final state as no stored pattern, a partial contrast-enhanced pattern, or winner-take-all. With suitable recurrent excitation and inhibition a partial pattern persists 800 ms or longer after stimulus offset. Threshold and slope of the sigmoid, which the three after-hyperpolarization currents control, produce the same range of storage behaviours. The authors map acetylcholine levels onto these currents and report that higher ACh lengthens persistence, stores more items and, in a distance-dependent ring, forms clusters. They also report 1 to 4 Hz oscillations in the interneuron-mediated circuit at high inhibition.",
+  "named_models": [
+    "rate-based recurrent shunting network (Grossberg 1973 first equation)",
+    "spiking pyramidal cell model (Palma et al. 2011, extended here)",
+    "global spiking circuit",
+    "interneuron-mediated spiking circuit",
+    "distance-dependent ring circuit"
+  ],
+  "mechanisms": [
+    {"name": "shunting on-center off-surround recurrence", "what_it_does": "Self-excitation with gain D and global off-surround inhibition with gain C drives the population x_i.", "page": 6},
+    {"name": "sigmoid signal function with threshold and slope", "what_it_does": "f(x) = 1/(1 + exp(-8S(x-T))) sets the quenching threshold and the gain of the recurrent signal.", "page": 6},
+    {"name": "hill function f(x)/x", "what_it_does": "Gives the transfer function whose peak position and width the threshold and slope change.", "page": 3},
+    {"name": "fAHP, mAHP and sAHP currents", "what_it_does": "Three spike-triggered after-hyperpolarization conductances whose changes shift the sigmoid threshold and slope.", "page": 8},
+    {"name": "saturating-differentials conductance", "what_it_does": "Bounded conductance g_SD driven by transmitter variable R; used for the AHP currents and all synapses.", "page": 8},
+    {"name": "interneuron-mediated inhibition", "what_it_does": "Global inhibition relayed through one interneuron per pyramidal cell, with GABA synapses on the proximal dendrite.", "page": 7},
+    {"name": "ACh to AHP mapping", "what_it_does": "Five ACh intensities set the three AHP conductances as percent of basal, hence threshold and slope.", "page": 10},
+    {"name": "distance-dependent ring connectivity", "what_it_does": "Gaussian-in-distance excitatory and inhibitory weights on a 20-cell ring; produces one or two clusters.", "page": 11},
+    {"name": "delta-band oscillation", "what_it_does": "At high inhibition in the interneuron-mediated circuit, dominant power moves to 1 to 4 Hz.", "page": 19}
+  ],
+  "equations": {
+    "numbered_count": 33,
+    "state_variables": ["x_i (rate-based activity)", "V_s", "V_p", "V_d (somatic, proximal and distal potentials)", "m_Na", "h_Na", "n_K", "R (transmitter variable)", "g_SD (saturating-differentials conductance)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": null,
+    "not_printed": ["A and B in Equation (1)", "tau in Equation (1)", "default D and C for the rate-based circuit", "initial values of R and g_SD", "width of the temporal Gaussian for spectra", "phase of regular spike trains", "fixed time step for any run", "solver tolerance", "intended denominator of Equation (20)"],
+    "table_page": 7
+  },
+  "integration": {
+    "method": "Dormand-Prince variable-step solver in MATLAB Simulink",
+    "step": "0.02 ms maximum variable step; no fixed step printed",
+    "stated_on_page": 13
+  },
+  "simulations": [
+    {"name": "exemplar trial", "figure": "Figure 3", "shows": "Distributed partial pattern near 1.3 s, stabilization near 1.8 s onto high-rate upper cells.", "inputs_printed": true},
+    {"name": "recurrent inhibition and excitation sweep", "figure": "Figure 4", "shows": "Spiking global circuit at 0.4, 0.8 and 3.2 fS gives 18, 12 and 1 winners and partial patterns of 423, 799 and 167 ms; rate-based circuit at C = 0.05, 0.1 and 0.45.", "inputs_printed": true},
+    {"name": "connectivity parametric maps", "figure": "Figure 5", "shows": "Final storage state, order-preserving persistence and time to stability over 441 simulations of recurrent excitation and inhibition.", "inputs_printed": true},
+    {"name": "threshold and slope transfer-function maps", "figure": "Figures 6 and 7", "shows": "Lower threshold adds winners and survivors; lower slope moves the last partial pattern later; sAHP can cause rebound. 289 simulations.", "inputs_printed": true},
+    {"name": "distance-dependent clusters", "figure": "Figure 8", "shows": "One or two clusters on the ring at inhibition 2.2 and 1.8 fS.", "inputs_printed": true},
+    {"name": "delta oscillations", "figure": "Figure 9", "shows": "Dominant power near 80 Hz at 2.8 fS moves to the delta band at 3.2 fS; delta grows with excitatory recurrence.", "inputs_printed": true},
+    {"name": "ACh intensity levels", "figure": "Figure 10", "shows": "Low to very high ACh: more items stored for longer; in the ring a single winner becomes multiple clusters.", "inputs_printed": true},
+    {"name": "stimulus amplitude invariance", "figure": "Figure 11", "shows": "Parameter maps for 200 Hz and 100 Hz ramps are nearly identical for the global spiking circuit.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Under ACh agonists the fAHP rises to 150 percent of basal (6.7 to 10.1 mV), the mAHP falls to 80 percent and the sAHP to 30 percent.", "source_cited": "Cited physiological studies, as reported in Table 3 (page 10); the note gives no single source per row."},
+    {"finding": "Behavioural ACh levels (sleep, quiet waking, attention, cued detection) map onto five ACh intensities.", "source_cited": "Authors' combination of microdialysis, choline electrode and behavioural state estimates (Table 4, page 10); the Very High row has no source."},
+    {"finding": "Delta oscillations increase with GABA agonists.", "source_cited": "Lancel and Faulhaber (1996), page 19."}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "A and B in the rate-based Equation (1) are not printed on any page",
+      "tau in Equation (1) is not given",
+      "rate-based D and C have no stated default",
+      "denominator of Equation (20) is printed as tau_f - tau_f, which is zero as written",
+      "initial values of R and g_SD are not stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values of A, B and tau for the rate-based circuit, from the Grossberg (1973) equation the paper cites",
+      "the intended denominator and sign of the peak-time formula, Equation (20)",
+      "width of the temporal Gaussian used for spectra",
+      "a fixed time step and solver tolerance for the runs"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg (1980, 1988)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "compares"},
+    {"work": "Grossberg and Levine (1975, 1976)", "relation": "compares"},
+    {"work": "Palma et al. (2011)", "relation": "extends"},
+    {"work": "Grossberg and Versace (2008)", "relation": "cites-for-parameters"},
+    {"work": "Cox et al. (1997)", "relation": "cites-for-equations"},
+    {"work": "Destexhe et al. (1994a, b)", "relation": "cites-for-equations"},
+    {"work": "Lee et al. (2005)", "relation": "cites-for-parameters"},
+    {"work": "Storm (1987)", "relation": "cites-for-parameters"},
+    {"work": "Miller et al. (2003)", "relation": "compares"},
+    {"work": "Camperi and Wang (1998)", "relation": "compares"},
+    {"work": "Barkai and Hasselmo (1994)", "relation": "compares"},
+    {"work": "Wang et al. (2003)", "relation": "compares"},
+    {"work": "Soto et al. (2006)", "relation": "compares"},
+    {"work": "Hasselmo et al. (1995)", "relation": "compares"},
+    {"work": "Xie et al. (2002)", "relation": "compares"},
+    {"work": "Yi et al. (2003)", "relation": "compares"},
+    {"work": "Wersing et al. (2001)", "relation": "compares"},
+    {"work": "Köhn and Wörgötter (1998)", "relation": "compares"},
+    {"work": "Lau and Bi (2005)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1973), the source of the rate-based equation (1); A and B are not printed here",
+    "Palma et al. (2011), the source of the previous-model column in Table 1"
+  ],
+  "key_claims": [
+    {"claim": "With suitable recurrent excitation and inhibition, a partial contrast-enhanced pattern persists 800 ms or longer after stimulus offset.", "page": 14},
+    {"claim": "The AHP currents set the threshold and slope of the spiking sigmoid and so produce the same range of storage behaviours as changing recurrent strengths.", "page": 16},
+    {"claim": "Higher ACh lengthens persistence, increases the number of stored items and, with distance-dependent connectivity, splits activity into clusters.", "page": 21},
+    {"claim": "Cholinergic modulation of AHP currents is a route by which ACh could alter ART vigilance control.", "page": 19},
+    {"claim": "The interneuron-mediated circuit shows delta-band oscillations at high inhibition.", "page": 19}
+  ],
+  "limits_stated": [
+    "The physiological ACh-to-AHP estimates are not precise, and the two measurement methods show no significant conformity; the authors are concerned with relative fluctuations (page 9).",
+    "Simulations do not include the ACh-driven desynchronization and gamma or beta oscillation effects the discussion mentions (page 22).",
+    "The sAHP-driven rebound can disrupt order preservation; the authors say rebound is not the typical behaviour (page 16).",
+    "The rate-based circuit and the global spiking circuit do not show the persistence and time-to-stability trends clearly in the ranges tested (page 14)."
+  ],
+  "open_points": [
+    "The sign rules for the AHP currents on page 5 disagree with the unit changes on page 16 for the slope; the sAHP increase from 0.2 to 0.6 pS conflicts with page 5 only.",
+    "Figure 4 panel labels in the text (4B, 4D, 4C) do not match the caption; the caption gives 0.45 for panel H excitation against 2.0 in the panel label and text.",
+    "Figure 7 caption swaps panels A and B against the panel titles.",
+    "The ring weights of Equations (32) and (33) are printed with 10 - |i - j - 10|; whether that is the intended distance is not stated.",
+    "The 800 ms headline is not tied to a trial count; the measured case in Figure 4C is 799 ms.",
+    "Equation (20) as printed has a zero denominator and a log argument that the page does not settle.",
+    "The GABA time constants are printed with the AMPA subscript on page 11, while Equation (30) writes the GABA subscript.",
+    "The text gives an mAHP reduction of about 70 percent under muscarinic agonists against 80 percent in Table 3.",
+    "The Very High ACh row in Table 4 has no behavioural state or reference.",
+    "No value is printed for the rate-based A, B and tau, or for the default rate-based D and C."
+  ],
+  "lamina": [
+    {"bears_on": "kernel", "how": "Equations (1) and (2) are the shunting recurrent rate equation and the sigmoid signal function, with the threshold and slope the paper varies."},
+    {"bears_on": "pathway", "how": "The saturating-differentials conductance (Equations 23 to 24) and the AHP and synapse terms (Equations 25 to 31) are pathway-type terms."},
+    {"bears_on": "match", "how": "The paper proposes that ACh-modulated AHP currents could alter ART vigilance; it does not model match or reset."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The initial values of R and g_SD are printed on no page (the note's Equations and Port assessment sections, page 8 for Equations 23 and 24), and every spiking simulation runs the synapse equations that depend on R and g_SD, so each one needs an initial condition chosen from outside the paper."
+}

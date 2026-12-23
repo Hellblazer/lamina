@@ -1,0 +1,123 @@
+{
+  "tumbler": "1.12.442",
+  "title": "Visual brain and visual perception: how does the cortex do perceptual grouping?",
+  "authors": ["Stephen Grossberg", "Ennio Mingolla", "William D. Ross"],
+  "year": 1996,
+  "venue": "Boston University Technical Report CAS/CNS-TR-96-018; Trends in Neurosciences (in press)",
+  "kind": "theory-no-equations",
+  "verdict_note": "Page 6 prints one unnumbered single-neuron membrane equation with no synaptic weights, kernel widths or population terms, and the cortical circuit is given only in words and figures, so the model is not stated in enough detail to build (kind), and the equations needed to build it are not in this paper (verdict no).",
+  "family": ["laminar-vision", "boundary-surface-vision"],
+  "tags": [
+    "bipole",
+    "boundary-contour-system",
+    "facade",
+    "interlaminar-loop",
+    "feedback-grouping",
+    "endstopping",
+    "corticogeniculate-feedback",
+    "illusory-contours",
+    "homologous-v1-v2",
+    "hypercolumn",
+    "patch-suppression",
+    "line-end-inducers"
+  ],
+  "summary": "The paper proposes a laminar circuit for LGN, V1 and V2, built from the Boundary Contour System and the boundary circuits of FACADE theory. Boundary grouping is said to come from cooperative-competitive feedback across layers 4, 3, 5 and 6 and from corticogeniculate feedback. The circuit is described in words and figures. No layer equations, synaptic weights, kernel widths or integration method are printed. The simulations (Figures 1C, 2A, 2B, 4 and 6) are shown qualitatively against known grouping data: illusory contour strength rising with support ratio, an inverted-U with line-end density, and V1 and V2 responses to offset and line-end displays. The authors claim the circuit explains context-sensitive grouping that feedforward bipole models cannot. No quantitative comparison is given.",
+  "named_models": ["Boundary Contour System (BCS)", "FACADE theory"],
+  "mechanisms": [
+    {"name": "bipole property", "what_it_does": "Layer 3 pyramidal cells excite each other monosynaptically through long-range horizontal connections and inhibit each other disynaptically through smooth stellate cells; horizontal waves from isolated inducers are attenuated.", "page": 4},
+    {"name": "feedforward on-center off-surround (LGN and layer 4)", "what_it_does": "Retinal ON and OFF cells with on-center off-surround organization feed LGN ON and OFF cells, which feed layer 4 simple cells; opposite-polarity simple cells of the same orientation inhibit each other.", "page": 4},
+    {"name": "layer 6 to layer 4 feedforward on-center off-surround", "what_it_does": "A narrow excitatory and a broader inhibitory layer 6 input to layer 4, through layer 4 interneurons; the text says this gives short-range competition across a hypercolumn map of position and orientation.", "page": 4},
+    {"name": "interlaminar loop 4 to 3 to 5 to 6 to 4", "what_it_does": "Layer 3 sends excitatory feedback to layer 6 through layer 5; layer 6 returns to layer 4, so cells in a column act as a unit with shared orientational preference.", "page": 4},
+    {"name": "hypercolumn map", "what_it_does": "Layer 6 to layer 4 inhibition is distributed over position and orientation, giving short-range competition.", "page": 4},
+    {"name": "corticogeniculate feedback", "what_it_does": "Layer 6 reaches LGN ON and OFF cells with topographic excitation and broader inhibition through LGN interneurons; the text says this selects, gain-controls and synchronizes LGN cells, acting like an automatic attentional focus.", "page": 6},
+    {"name": "endstopping by layer 6 inhibition", "what_it_does": "Layer 6 to layer 4 inhibition and layer 6 to LGN inhibition contribute to length-sensitive responses that facilitate grouping perpendicular to line ends; the text says the layer 6 to 4 inhibition may also contribute to endstopping.", "page": 7},
+    {"name": "homologous V1 and V2 modules", "what_it_does": "Layer 3 of model V1 drives layers 4 and 6 of model V2; V2 has longer-range horizontal interactions, supporting long-range boundary completion.", "page": 9}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["V(t)", "C_m", "E_EXCIT", "E_INHIB", "E_LEAK", "g_EXCIT(t)", "g_INHIB(t)", "g_LEAK"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["C_m", "E_EXCIT", "E_INHIB", "E_LEAK", "g_LEAK", "synaptic weights", "kernel widths", "signal function formula", "integration step"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "perpendicular line-end grouping", "figure": "Figure 1C (p. 2)", "shows": "Simulated perpendicular line-end grouping for Kanizsa-type displays.", "inputs_printed": false},
+    {"name": "illusory contour strength against support ratio", "figure": "Figure 2A (p. 3)", "shows": "Three points rising from low to high support ratio; axes unlabeled with tick marks only, no units.", "inputs_printed": false},
+    {"name": "contour strength against line-end inducer density", "figure": "Figure 2B (p. 3)", "shows": "Inverted-U: one low point, a peak at the middle display, and a lower value at the last display; axes unlabeled.", "inputs_printed": false},
+    {"name": "V1 and V2 responses to offset and line-end displays", "figure": "Figure 4A to 4C (p. 8)", "shows": "Simulated V1 (middle row) and V2 (bottom row) responses to the Grosof, von der Heydt and Kapadia displays; the text says the simulations match the displays, with no quantitative comparison.", "inputs_printed": false},
+    {"name": "ambiguous grouping under added horizontal lines", "figure": "Figure 6 (p. 11)", "shows": "An ambiguous vertical and horizontal grouping that becomes horizontal when more horizontal lines are added.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Kanizsa squares with colinear and perpendicular line-end inducers", "source_cited": null},
+    {"finding": "Illusory-contour strength rising with support ratio", "source_cited": "Shipley and Kellman 1992"},
+    {"finding": "Inverted-U contour strength with line-end inducer density", "source_cited": "Lesher and Mingolla 1993; Sobiano, Spillman and Bach 1996"},
+    {"finding": "Illusory contours in V1 and V2 across offset gratings", "source_cited": "Grosof, Shapley and Hawken 1993"},
+    {"finding": "Line ends grouped by V2 but not V1", "source_cited": "von der Heydt, Peterhans and Baumgartner 1984"},
+    {"finding": "Horizontal orientations competing with vertical grouping", "source_cited": "Kapadia et al. 1995"},
+    {"finding": "Patch-suppressed cell responses (discussed, not simulated)", "source_cited": "Born and Tootell 1991; Sillito et al. 1995"}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "No layer equations are printed; the only equation is a single-compartment membrane equation with conductances, and it has no synaptic weights or population terms.",
+      "No synaptic weights, kernel widths or signal-function formulas are printed; kernel shapes are described in words only.",
+      "No integration method or step size is stated; simulations are described as steady-state.",
+      "The 2.8 degree length is a cat V1 measurement the text compares with the endstopping field, not a stated model kernel width.",
+      "Simulated results are given without parameters or quantitative comparison."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numerical synaptic weights and kernel widths for each layer connection",
+      "An explicit signal function (layer 4 half-wave rectification and layer 3 full-wave rectification are stated in words only)",
+      "Membrane constants (C_m, E_EXCIT, E_INHIB, E_LEAK, g_LEAK) with values"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1994", "relation": "extends"},
+    {"work": "Grossberg and Mingolla 1993", "relation": "extends"},
+    {"work": "Gove, Mingolla and Grossberg 1995", "relation": "extends"},
+    {"work": "Grossberg and Todorovic 1988", "relation": "extends"},
+    {"work": "Grossberg and Rudd 1992", "relation": "extends"},
+    {"work": "Grossberg 1984", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1984", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1985", "relation": "uses"},
+    {"work": "Francis, Grossberg and Mingolla 1994", "relation": "uses"},
+    {"work": "Francis and Grossberg 1996", "relation": "uses"},
+    {"work": "Heitger, Rosenthaler, von der Heydt, Peterhans and Kubler 1992", "relation": "compares"},
+    {"work": "Heitger and von der Heydt 1993", "relation": "compares"},
+    {"work": "Grieve and Sillito 1991", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": ["Grieve and Sillito 1991 (the 2.8 degree inhibitory length, ref 27)"],
+  "key_claims": [
+    {"claim": "The BCS circuit with feedback across layers explains context-sensitive boundary grouping, including colinear and perpendicular inducers, illusory contours spanning closely spaced line ends in V1 and V2, the V2-only response to long-range grouping, and the inverted-U in line-end density.", "page": null},
+    {"claim": "Layer 4-to-6 organization may help explain patch-suppressed responses.", "page": 7},
+    {"claim": "Feedback models can make coherent representations, such as fast synchronous binding, that feedforward bipole models cannot.", "page": null},
+    {"claim": "The refined grouping mechanisms give more accurate and noise-tolerant boundary groupings of radar images than earlier BCS versions.", "page": 10}
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "Whether the published Trends in Neurosciences version differs from this technical report in its figures or equations. The text cannot settle it. The journal version (1.12.447) was not checked for this note.",
+    "Whether the 2.8 degree endstopping field is a model constant or a literature value. The text says it well matches the value predicted for the inhibitory field, which suggests a data value.",
+    "Whether the model uses any numerical constants at all: none are printed in the cortical model.",
+    "The learning role of corticogeniculate feedback (section 'A Role for Feedback in Learning?') is stated as a suggestion; no learning simulation is in the extracted text.",
+    "Figure 2A and 2B plots have unlabeled axes with no units, and no quantitative comparison with the data is given.",
+    "The catalog year 1997 is not supported by the text, which is dated November 7, 1996 and marks the Trends article as in press; the record uses 1996."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "The text describes kernel shapes in words only (narrow on-center, broader off-surround for layer 6 to layer 4 and for LGN); the 2.8 degree field is a measurement, not a printed kernel width."},
+    {"area": "pathway", "how": "Sign pattern of the connections: monosynaptic excitation and disynaptic inhibition in layer 3 bipole cells, and a narrow excitatory with broader inhibitory layer 6 to 4 projection; the membrane equation is a conductance form with reversal potentials, not the shunting form."},
+    {"area": "layer", "how": "Layer 3 (roughly 2/3), layer 4, layer 5 and layer 6 connectivity: layer 3 to layer 6 feedback through layer 5, layer 6 to layer 4 inhibition, and layer 6 to LGN feedback, all given in words."},
+    {"area": "learning", "how": "The paper suggests corticogeniculate feedback may stabilize V1 perceptual learning; this is a suggestion only, with no learning simulation or learning law printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain: published Trends version may differ from the technical report", "Uncertain: whether the 2.8 degree endstopping field is a model constant or a literature value"]
+  }
+}

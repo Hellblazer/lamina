@@ -1,0 +1,151 @@
+{
+  "tumbler": "1.12.360",
+  "title": "Neural dynamics of form perception: Boundary completion, illusory figures, and neon color spreading",
+  "authors": ["Grossberg, S.", "Mingolla, E."],
+  "year": 1985,
+  "venue": "Psychological Review, 92(2), 173-211",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "shunting-network-theory"],
+  "tags": [
+    "boundary-contour-system",
+    "feature-contour-system",
+    "gated-dipole",
+    "neon-color-spreading",
+    "illusory-contours",
+    "end-cutting",
+    "filling-in",
+    "boundary-feature-trade-off",
+    "kanizsa-square",
+    "faster-than-linear-signal",
+    "shunting-competition",
+    "competition-cooperation-loop"
+  ],
+  "summary": "Grossberg and Mingolla propose a real-time theory of form and brightness in which two parallel systems work together. The boundary contour system completes contours by competition and cooperation among oriented masks, and the feature contour system fills in brightness and colour, confined to regions bounded by completed boundaries. The paper uses illusory figures and neon colour spreading as probes and qualitatively explains Kanizsa and radial-line illusory contours, neon spreading, end-cutting and the perpendicular versus parallel induction of contours. The appendix prints the boundary equations, but no constant has a value, no integrator is named, and the two simulations are described without a quantitative fit to data.",
+  "named_models": [
+    "boundary contour system (BCS)",
+    "feature contour system (FCS)",
+    "gated dipole field",
+    "monocular preprocessing (MP)",
+    "monocular brightness and color (MBC)",
+    "binocular percept (BP)",
+    "Ehrenstein neon-spreading account"
+  ],
+  "mechanisms": [
+    {"name": "boundary-feature trade-off", "what_it_does": "BCS sees orientation and amount of contrast and completes boundaries; FCS sees amount and direction of contrast, discounts the illuminant and fills in featural quality. Neither yields a visible percept alone.", "page": "p. 174"},
+    {"name": "on-center off-surround shunting", "what_it_does": "Shunting competition among like orientations at nearby positions (equations A12 and A13).", "page": "p. 211"},
+    {"name": "gated dipole field", "what_it_does": "Push-pull competition between perpendicular orientations at each position, with dipole pair outputs rectified above a zero threshold (A8, A10, A11).", "page": "p. 194"},
+    {"name": "long-range oriented cooperation", "what_it_does": "Aligned positions cooperate through a boundary completion cell z driven by oriented strips on each side (A17, A18), feeding back to the competing cells (A19).", "page": "p. 196"},
+    {"name": "faster-than-linear signal function", "what_it_does": "Signal h selects one orientation per position; the text gives power, threshold and exponential forms.", "page": "p. 196; p. 211"},
+    {"name": "positive feedback between competition and cooperation", "what_it_does": "Local competitive signals and long-range cooperation feed each other, so boundary completion is a statistical grouping of many segments.", "page": "p. 187"},
+    {"name": "end-cutting", "what_it_does": "Competition between perpendicular orientations stops featural flow at the ends of thin lines and at corners.", "page": "p. 192"},
+    {"name": "diffusive filling-in in a gated syncytium", "what_it_does": "Featural filling-in diffuses across cell compartments whose diffusion constant is reduced by boundary contour input.", "page": "p. 178 (PDF 6); Figure 3, PDF 7"},
+    {"name": "double-opponent color channels", "what_it_does": "Light-dark, red-green and blue-yellow channels in gated dipole fields, at several spatial frequencies.", "page": "p. 178 (PDF 6)"},
+    {"name": "tonic input for disinhibition", "what_it_does": "Persistently active internal input I that biases the dipole pairs; printed in A7 and A19, absent from A5.", "page": "p. 194"},
+    {"name": "Ehrenstein-type orientation inhibition", "what_it_does": "Orientation inhibition used in the account of neon colour spreading in the Ehrenstein figure.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 18,
+    "state_variables": ["w_ijk", "y_ijk", "z_ijk", "x_ijk", "O_ijk", "J_ijk"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["alpha", "beta", "A", "B", "C", "gamma", "I", "D", "E", "F", "g", "h constants A, B and n", "number of orientations n", "Figure 11 thickness calibration factors"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "equilibrium equations, with variables assumed to equilibrate rapidly; no integrator named",
+    "step": null,
+    "stated_on_page": "Appendix, after A6 and A12"
+  },
+  "simulations": [
+    {"name": "Simulation 1, one-dimensional boundary completion", "figure": "Figure 20 (PDF 25, p. 197)", "shows": "A uniformly active boundary between sustained inputs at positions 15 and 25 that ends sharply at the inducing positions, with subliminal z extension beyond them.", "inputs_printed": true},
+    {"name": "Simulation 2, noisy inducing sources", "figure": "Figure 21 (PDF 26)", "shows": "Transient horizontal end cuts, then oriented cooperation attenuates the nonvertical elements and completes a vertical boundary. Described from the text; traces not legible at 110 dpi.", "inputs_printed": null},
+    {"name": "Simulation 3, orientation fields on a narrow bar", "figure": "Figures 22a and 22b (caption PDF 26; panels PDF 27, p. 199)", "shows": "Parallel induction along long edges and ambiguous orientations at line ends. Higher alpha in 22b clusters responses nearer the edges and removes responses near the line end.", "inputs_printed": null},
+    {"name": "Simulation 4, dipole-field output on the orientation fields", "figure": "Figures 23a and 23b (panels PDF 28, caption PDF 29)", "shows": "A horizontal end cut at the bar end in 23a, with oblique activations near the line end; end cuts at positions off the bar end in 23b. Described from the text.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Neon colour spreading from a red cross inside an Ehrenstein figure", "source_cited": "Redies and Spillmann (1981); Van Tuijl (1975)"},
+    {"finding": "Distance and relative-orientation dependence of neon spreading", "source_cited": "Redies and Spillmann (1981)"},
+    {"finding": "Enhancement of neon spreading when figure contrast is lower than bounding contour contrast", "source_cited": "Van Tuijl and de Weert (1979)"},
+    {"finding": "Illusory circle from radial lines, and its orientation dependence", "source_cited": "Kennedy (1979)"},
+    {"finding": "Contrast and assimilation effects for three shapes", "source_cited": "Kennedy (1979)"},
+    {"finding": "Kanizsa illusory square, including the variant across opposite contrast, and complementary colour induction on a blue/black grid", "source_cited": null},
+    {"finding": "Stabilized images and filling-in of colour", "source_cited": "Yarbus (1967)"},
+    {"finding": "Area 17 and Area 18 cell responses to illusory contour stimuli, supporting two of the paper's predictions", "source_cited": "von der Heydt, Peterhans and Baumgartner (1984)"},
+    {"finding": "Apparent brightness depends more on the number of inducing elements, and apparent sharpness more on element width", "source_cited": "Petry et al. (1983)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Constants alpha, beta, A, B, C, gamma, I, D, E, F, g and the h constants A, B and n are not printed anywhere in the paper.",
+      "Strip kernels E and F and the inhibitory interaction D are described in words only.",
+      "Tonic input I appears in A7 and A19 but not in A5, though the text says w is also excited by I.",
+      "A9 is not printed, and the second line under A8 is unlabeled.",
+      "The integrator, time step, cell count and lattice size are not stated.",
+      "The feature-system diffusion equations are not in this paper.",
+      "Figure 20 is a time course, and the differential equations it needs are not given."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Feature diffusion equations from Cohen and Grossberg (in press).",
+      "Values for the named constants and the kernel shapes, chosen or fitted, with the choice recorded.",
+      "A dynamics choice (integrator and step) for the time-course simulations.",
+      "A choice of h from the three printed forms, with a large slope."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg (1980, 1982)", "relation": "uses"},
+    {"work": "Grossberg (1983a)", "relation": "uses"},
+    {"work": "Grossberg (1984a)", "relation": "uses"},
+    {"work": "Hubel and Wiesel (1977)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (in press)", "relation": "cites-for-equations"},
+    {"work": "Kennedy (1979)", "relation": "compares"},
+    {"work": "Land (1977)", "relation": "compares"},
+    {"work": "Prazdny (1983)", "relation": "compares"},
+    {"work": "Day (1983)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Cohen and Grossberg (in press)"],
+  "key_claims": [
+    {"claim": "The boundary and feature contour systems are separate parallel systems, and filling-in is confined to regions whose edges are completed boundaries.", "page": "p. 174"},
+    {"claim": "Competition between perpendicular orientations yields end-cutting, which stops featural flow at the ends of thin lines and corners.", "page": "p. 192"},
+    {"claim": "The same mechanism applied to a red cross inside an Ehrenstein figure produces neon colour spreading.", "page": "PDF 9"},
+    {"claim": "The theory explains brightness effects that Land's serial-scan account cannot, because the global configuration of inducing lines decides them.", "page": "p. 202"},
+    {"claim": "Two of the paper's predictions are supported by von der Heydt, Peterhans and Baumgartner (1984) data.", "page": "p. 203"}
+  ],
+  "limits_stated": [
+    "The theory does not give a complete description of colour processing, and the colour-specific input to the feature syncytium needs more work.",
+    "The brightness analysis extends beyond the article and is treated in Cohen and Grossberg (in press), which also holds the feature system's equations.",
+    "Several spatial scales interact in the model, and their quantitative analysis is not done.",
+    "The equilibrium equations summarize the logic, but the differential equations are needed for full understanding.",
+    "The simulations do not state the number of cells or the lattice size.",
+    "The simulations are part of an ongoing program and give no quantitative fit to data."
+  ],
+  "open_points": [
+    "The values of all named constants, and the numerical method and step size used in the simulations.",
+    "The shape of the strip kernels E and F and of the inhibitory interaction D.",
+    "Whether tonic input I belongs in A5: the text says w is excited by I, and A5 as printed has no I term.",
+    "The missing label A9 and the unlabeled second line under A8.",
+    "The panel values of Figures 20 to 23 at 110 dpi: Figure 20 panel (a) and the Figure 21 to 23 traces are not legible, so Simulations 2 to 4 rest on the text.",
+    "Whether the reference Grossberg and Mingolla (1984) and the in-text citation (1985) are the same article.",
+    "The alpha values behind Figures 22a and 22b."
+  ],
+  "lamina": [
+    "kernel: the shunting on-center off-surround with decay (A12, A13) and the rectified dipole outputs (A10, A11) bear on the shunt kernel; the faster-than-linear signal forms (p. 196) are the signal function.",
+    "pathway: the gated dipole pairs (A8), the linear input f(J) = gamma J (A6), and the boundary-gated diffusion in the feature system are pathway terms; the transmitter gates are not discussed.",
+    "layer: none directly; the paper places BCS in Area 17 hypercolumns and MBC in the blobs (Table 1) and assigns no layers 6, 4 or 2/3.",
+    "lightness: the feature contour system discounts the illuminant (Section 3); the paper gives no equations for it.",
+    "fillingin: boundary-gated diffusion across a syncytium (Section 5, Figure 3), with its equations deferred to Cohen and Grossberg (in press).",
+    "none: cartword, listparse, kg14, laminart, match and learning are not addressed."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Its own record: 10 of 21 equation rows corrected on the page view; Audit A made no changes; Audit B corrected 6 sentences; the equation reconciliation found 0 rows different; the Codex reconciliation found 4 disagree rows, all where the note stands.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Simulations 2 to 4 (panels not legible at 110 dpi)",
+      "Parameters (no constant values printed)"
+    ]
+  },
+  "verdict_note": "The boundary-contour equations A1 to A19 are printed (PDF pages 38 and 39, pp. 210 to 211), but no constant alpha, beta, A, B, C, gamma, I, D, E, F, g or h-constant has a value and no integrator or step is stated, so every reported simulation (Figs 20 to 23, pp. 197 to 199) needs choices from outside the paper."
+}

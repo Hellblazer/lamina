@@ -1,0 +1,422 @@
+{
+ "tumbler": "1.12.376",
+ "title": "How We See and Recognize Object Motion",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Oxford University Press (Conscious MIND Resonant BRAIN, chapter 8; DOI 10.1093/oso/9780190070557.003.0008)",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision"
+ ],
+ "tags": [
+  "motion-bcs",
+  "3d-formotion",
+  "mode",
+  "g-wave",
+  "long-range-directional-filter",
+  "short-range-directional-filter",
+  "aperture-problem",
+  "art-matching-rule",
+  "formotion",
+  "ternus",
+  "korte-laws",
+  "transparency"
+ ],
+ "summary": "A book chapter on how the visual system computes the direction and speed of moving objects. It builds the Motion BCS, in which sustained simple-cell signals are multiplied by transient ON and OFF signals and pooled by a long-range directional Gaussian filter. That filter generates G-waves, which the chapter uses to account for long-range apparent motion, variable-speed tracking, Korte's laws and Ternus displays. An MT-MSTv loop with ART matching-rule feedback is proposed for the aperture problem. The model is extended to 3D FORMOTION and applied to induced motion, transparency, chopsticks and Duncker displays, and it ends with the MODE model of LIP saccade decisions. The data fits are shown only in figures; the printed mathematics is the G-wave kernel, two flash ODEs, two theorems and the Bayes identities.",
+ "named_models": [
+  "Motion BCS",
+  "3D FORMOTION",
+  "MODE",
+  "ViSTARS"
+ ],
+ "mechanisms": [
+  {
+   "name": "Long-range directional filter",
+   "what_it_does": "Elongated Gaussian pooling of Level 4 cells with the same direction across orientations, polarities and eyes, giving true directional complex cells.",
+   "page": 18
+  },
+  {
+   "name": "G-wave",
+   "what_it_does": "Gaussian pooling of flash activity with lateral competition; two flashes produce a traveling peak between them, giving apparent motion when L < 2K.",
+   "page": 14
+  },
+  {
+   "name": "Motion BCS transient-sustained product",
+   "what_it_does": "Sustained directional signals multiplied by unoriented ON and OFF transient signals, so each cell is direction-selective for a contrast polarity.",
+   "page": 18
+  },
+  {
+   "name": "Short-range directional filter at several scales",
+   "what_it_does": "Normalised receptive fields elongated in the preferred direction; larger scales need more evidence and each prefers a different speed.",
+   "page": 23
+  },
+  {
+   "name": "Feature tracking",
+   "what_it_does": "Line-end and corner signals are amplified and capture ambiguous interior motion signals across an object.",
+   "page": 5
+  },
+  {
+   "name": "MT-MSTv ART matching-rule loop",
+   "what_it_does": "Bottom-up MT- to MSTv grouping and top-down MSTv to MT- feedback with a modulatory on-centre off-surround; selects consistent directions and keeps their speed.",
+   "page": 27
+  },
+  {
+   "name": "Gated dipole with habituative transmitters",
+   "what_it_does": "Mutual inhibition between opposite directions (and perpendicular orientations) giving waterfall and MacKay aftereffects and transparency rebounds.",
+   "page": 34
+  },
+  {
+   "name": "Multi-scale depth asymmetry",
+   "what_it_does": "Inhibition from scales representing nearer depths onto scales representing farther depths, stronger than the reverse, giving the near-far asymmetry.",
+   "page": 35
+  },
+  {
+   "name": "Ternus transient cells",
+   "what_it_does": "Waning activation after the first flash drives OFF transients and waxing activation after the second drives ON transients; the sum decides element versus group motion.",
+   "page": 19
+  },
+  {
+   "name": "Directional peak shift",
+   "what_it_does": "Gaussian excitation from the part direction and Gaussian inhibition from the common-frame direction in a directional hypercolumn produce a shifted peak for vector decomposition.",
+   "page": 40
+  },
+  {
+   "name": "Formotion (V2 to MT)",
+   "what_it_does": "Cross-stream input from V2 boundaries selects MT motion signals; depth is computed in V2 and selected into MT.",
+   "page": 3
+  },
+  {
+   "name": "MODE recurrent LIP field",
+   "what_it_does": "Recurrent on-centre off-surround competition in LIP turns the MST directional output into a saccade command held in short-term memory, with basal ganglia (SNr) gating between tasks.",
+   "page": 44
+  }
+ ],
+ "equations": {
+  "numbered_count": 2,
+  "state_variables": [
+   "x_0(t)",
+   "x_L(t)",
+   "G(w,t)",
+   "R_i",
+   "r_j",
+   "x_i^(R)",
+   "G_ji"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A (decay rate)",
+   "I (onset of second flash)",
+   "T (flash duration)",
+   "K (Gaussian width; only grid values 3, 7, 11, 15 on Fig 8.19 axes)",
+   "a (Duncker wheel scale; diameter 2a, no value)",
+   "feedback gain of the MT-MSTv loop",
+   "normalisation constants",
+   "MODE recurrent network gains and time scale"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Apparent motion: delta, split and speed-up with flash duration (Grossberg and Rudd 1992)",
+   "figure": "Figs 8.8 to 8.10",
+   "shows": "Delta motion from the more intense second flash; split motion in opposite directions; faster apparent motion with shorter flash duration.",
+   "inputs_printed": false
+  },
+  {
+   "name": "G-wave theorem grid",
+   "figure": "Figs 8.17 to 8.21",
+   "shows": "Apparent motion below the line L = 2K and none above it; equal half-time across K.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Korte's laws (Francis and Grossberg 1996)",
+   "figure": "Fig 8.22b",
+   "shows": "Simulated maximal ISI against spatial separation, compared with Korte, Boring and Kolers data.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Tilted-line speed (Chey, Grossberg and Mingolla 1997)",
+   "figure": "Fig 8.30",
+   "shows": "Relative speed against relative orientation, compared with Castet et al 1993 data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Speed selectivity population",
+   "figure": "Figs 8.31 to 8.33",
+   "shows": "Total transient response, per-scale responses, thresholded and normalised speed tuning.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Motion capture propagation (MT-MSTv loop)",
+   "figure": "Figs 8.36, 8.37",
+   "shows": "Line-end signals selecting consistent interior directions over time; tilted moving line in six panels.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Pack and Born 2001 MT timing",
+   "figure": "Fig 8.38",
+   "shows": "MT direction shift over about 170 ms, against a simulated 0 degree target on an arbitrary time scale.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Multi-aperture and barberpole (Berzhanskaya, Grossberg and Mingolla 2007)",
+   "figure": "Figs 8.39, 8.40",
+   "shows": "Barberpole direction field at two times; transparency-style multi-aperture integration.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Transparency with multi-scale depth",
+   "figure": "Fig 8.41",
+   "shows": "Two superimposed opposite dot fields seen at two depths.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Chopsticks and motion capture (Grossberg, Mingolla and Viswanathan 2001)",
+   "figure": "Figs 8.42 to 8.45",
+   "shows": "Visible-occluder and invisible-occluder percepts; attentional enhancement and figure-ground separation.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Duncker and Johansson vector decomposition (Grossberg, Leveille and Versace 2011)",
+   "figure": "Figs 8.52 to 8.56",
+   "shows": "Direction fields after peak shift; downward-signal activity; Duncker wheel activity for eight directions.",
+   "inputs_printed": false
+  },
+  {
+   "name": "MODE random-dot decision simulations",
+   "figure": "Figs 8.57 to 8.62",
+   "shows": "LIP responses on RT and FD correct and error trials; percent correct and reaction time against motion strength.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Element motion and group motion in Ternus displays as ISI increases; contrast reversal removes element motion",
+   "source_cited": "Ternus (1926, 1938); Pantle and Picciano (1976)"
+  },
+  {
+   "finding": "Speed of apparent motion increases as flash duration decreases",
+   "source_cited": "Giaschi and Anstis (1989)"
+  },
+  {
+   "finding": "Korte's laws: maximal ISI for apparent motion against separation, luminance and duration",
+   "source_cited": "Korte (1915); Boring (1950); Kolers (1972)"
+  },
+  {
+   "finding": "Tilted lines appear slower; relative speed against relative orientation",
+   "source_cited": "Castet et al (1993)"
+  },
+  {
+   "finding": "Type II plaids move toward feature-tracking directions over 60 to 150 ms",
+   "source_cited": "Ferrera and Wilson (1990)"
+  },
+  {
+   "finding": "MT direction response shifts to the true direction over about 170 ms",
+   "source_cited": "Pack and Born (2001)"
+  },
+  {
+   "finding": "Induced motion of an enclosed dot; no capture into empty space",
+   "source_cited": "Wallach (1976); Ramachandran and Inada (1985)"
+  },
+  {
+   "finding": "LIP firing and reaction time on random-dot RT and FD tasks",
+   "source_cited": "Roitman and Shadlen (2002); Shadlen and Newsome (2001); Mazurek et al (2003)"
+  },
+  {
+   "finding": "Fast backprojections to primary visual cortex are needed for motion awareness",
+   "source_cited": "Pascual-Leone and Walsh (2001)"
+  },
+  {
+   "finding": "Chopsticks illusion: intersection moves upward",
+   "source_cited": "Anstis (1990)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "No equations for the shunting, sustained or transient cells, directional competition, MT-MSTv feedback, speed normalisation, 3D boundary input or the MODE recurrent network are printed on any of the 48 pages",
+   "No numeric value for K, A, I or T; no value for the feedback gain, time step or normalisation constants",
+   "Proof of Theorem 2 is not printed",
+   "Fig 8.22b curve labels 10, 45 and 90 are not explained",
+   "Figure values are read from axes and are approximate"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Neural dynamics and gains from Grossberg and Rudd (1992), Chey et al (1997) and Grossberg and Pilly (2008), as the text refers the dynamics to them",
+   "Theorem 2 proof from Grossberg and Rudd (1989), Appendix"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1977)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Rudd (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Rudd (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Chey, Grossberg and Mingolla (1997, 1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Viswanathan (2001)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pilly (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Leveille and Versace (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Berzhanskaya, Grossberg and Mingolla (2007)",
+   "relation": "uses"
+  },
+  {
+   "work": "Browning, Grossberg and Mingolla (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Francis and Grossberg (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Baloch and Grossberg (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ditterich (2006a, 2006b)",
+   "relation": "compares"
+  },
+  {
+   "work": "Wilson, Ferrera and Yo (1992) against Bowns (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hikosaka et al (1993a, 1993b)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg and Rudd (1989), Appendix (Theorem 2 proof)",
+  "Grossberg and Rudd (1992) (Motion BCS dynamics)",
+  "Chey, Grossberg and Mingolla (1997) (speed and tilted-line dynamics)",
+  "Grossberg and Pilly (2008) (MODE dynamics)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The Motion BCS with its long-range directional filter explains long-range apparent motion, including G-waves, variable-speed tracking, Korte's laws and Ternus displays",
+   "page": 13
+  },
+  {
+   "claim": "The MT-MSTv ART feedback loop solves the global aperture problem",
+   "page": 25
+  },
+  {
+   "claim": "Form and motion streams overcome each other's deficits through formotion (V2 to MT) interactions",
+   "page": 2
+  },
+  {
+   "claim": "The MODE model accounts for LIP decision data without Bayesian inference",
+   "page": 44
+  },
+  {
+   "claim": "The same mechanisms give vector decomposition through directional peak shifts",
+   "page": 38
+  }
+ ],
+ "limits_stated": [
+  "The early Motion BCS stops at motion complex cells and has no directional grouping stage; the grouping stage was added in 3D FORMOTION",
+  "The G-wave theorem holds only for L < 2K, and long-range apparent motion does not occur above the dashed line in Fig 8.19",
+  "The simulations are of laboratory stimuli; natural scenes are deferred to Chapter 9",
+  "The motion-capture account often uses form-completed boundaries, and the text does not say these are required",
+  "Empty-space capture is explained by modulatory feedback that needs bottom-up input",
+  "The conscious-percept predictions are not shown by data in the chapter; the author says resonance is necessary but not sufficient"
+ ],
+ "open_points": [
+  "Values of A, I, T and K are not given; the value used for any figure is unknown",
+  "Whether the simulations share constants across figures; one time scale is said to fit Castet et al and Pack and Born without its value",
+  "Purpose of the Fig 8.22b curve labels 10, 45 and 90",
+  "The 3D FORMOTION and MODE dynamics are described in words only",
+  "Fig 8.55 velocities appear only in the figure image",
+  "Whether the Theorem 2 bracket is balanced as printed: the page image shows it balanced, and the text layer drops a parenthesis"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "The Gaussian kernel G_ji and the sharp winner-take-all rule (Fig 8.16) bear on the kernel functions; no shunting rate is printed."
+  },
+  {
+   "area": "pathway",
+   "how": "Long-range directional filter, sustained-transient product, habituative gated dipole and the asymmetric near-far inhibition are pathway terms."
+  },
+  {
+   "area": "layer",
+   "how": "Boundaries are said to form in layer 2/3 of MT (PDF 36, 41); layer assignment for the motion stages is not given."
+  },
+  {
+   "area": "laminart",
+   "how": "V2 illusory-contour bipole grouping and formotion are the form-stream side of the LAMINART-style boundary account."
+  },
+  {
+   "area": "match",
+   "how": "The ART Matching Rule with modulatory on-centre off-surround selects directions in the MT-MSTv loop, the central match and reset use here (PDF 27 to 28)."
+  },
+  {
+   "area": "listparse",
+   "how": "Chapter says the ART Matching Rule governs list chunking as well (PDF 29); no list-chunking equations are given."
+  },
+  {
+   "area": "lightness",
+   "how": "Motion BCS Level 1 is a discounted illuminant (PDF 18); the chapter does not model lightness."
+  },
+  {
+   "area": "cartword",
+   "how": "none"
+  },
+  {
+   "area": "kg14",
+   "how": "none"
+  },
+  {
+   "area": "fillingin",
+   "how": "none"
+  },
+  {
+   "area": "learning",
+   "how": "Section heading 'Stable learning unifies preattentive motion capture and attentive directional priming' (PDF 28); no learning law is printed."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Index quality: duplicated text pervasive; 102 image placeholders, so figure content is absent from the text",
+   "Simulations: figure values read from page images are approximate",
+   "Merge repair check: 8 corrections and 6 wrong statements among 43 sampled",
+   "Uncertain: values of A, I, T, K and the 3D FORMOTION and MODE dynamics"
+  ]
+ },
+ "verdict_note": "Kind stays model: the chapter prints its own G-wave kernel, flash ODEs and Theorems 1 and 2 (PDF 14 to 15), but not the Motion BCS or MODE dynamics. Verdict stays partly: no numeric value or numerical method is printed for A, I, T, K or the feedback gain (PDF 14 to 16, 45), so even the Fig 8.19 G-wave grid (PDF 15) needs values chosen from outside the paper."
+}

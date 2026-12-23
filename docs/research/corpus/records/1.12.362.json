@@ -1,0 +1,96 @@
+{
+  "tumbler": "1.12.362",
+  "title": "ART-EMAP: A neural network architecture for object recognition by evidence accumulation",
+  "authors": ["Gail A. Carpenter", "William D. Ross"],
+  "year": 1993,
+  "venue": "Technical Report CAS/CNS-TR-93-035, Boston University; submitted to IEEE Transactions on Neural Networks",
+  "kind": "model",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": ["art-emap", "fuzzy-artmap", "power-rule", "decision-criterion", "evidence-accumulation", "rehearsal", "multiple-views", "circle-in-the-square", "3d-object-views", "match-tracking", "fuzzy-art", "emap-weights"],
+  "summary": "Carpenter and Ross extend fuzzy ARTMAP into ART-EMAP, a four-stage classifier for ambiguous or noisy single views. Stage 1 applies power-rule contrast enhancement to the view category activity and passes it through learned EMAP weights. Stage 2 adds a decision criterion, so the system asks for another view when the top class does not lead by a set ratio. Stage 3 sums evidence over views or samples in a medium-term memory. Stage 4 adds unsupervised rehearsal that trains a filter so single inputs predict the same class. On the circle-in-the-square benchmark, Stage 2 with multiple views reaches 100% noise-free, against 93.1% for fuzzy ARTMAP. On a three-class 3-D view database, Stage 2 reaches 98.0% at 4.8 views, against 64.7% for fuzzy ARTMAP. The rehearsal gains are small.",
+  "named_models": ["ART-EMAP", "fuzzy ARTMAP", "fuzzy ART", "ART 1", "ARTMAP", "EMAP"],
+  "mechanisms": [
+    {"name": "fuzzy ART choice and vigilance match", "what_it_does": "Category choice by |I and w_j| over alpha plus |w_j|, winner-take-all with smallest index on ties, resonance if the match ratio reaches vigilance rho, else reset.", "page": 10},
+    {"name": "match tracking", "what_it_does": "A map field mismatch raises ART_a vigilance until a category matches both sides; the map field output is one of four cases by which F2 layers are active.", "page": 12},
+    {"name": "power-rule contrast enhancement", "what_it_does": "Replaces the winner-take-all view choice during performance with y_j = (T_j)^p normalized over the category field, p = 10 for the circle and 24 for 3-D.", "page": 15},
+    {"name": "threshold-rule contrast enhancement", "what_it_does": "Subtracts a threshold T from the category activity and keeps the positive part; not used in the reported results.", "page": 17},
+    {"name": "EMAP weights and EMAP choice", "what_it_does": "Sums fixed-after-training EMAP weights over the distributed view output to give the EMAP field input; Stage 1 picks the winner with the binary choice rule.", "page": 17},
+    {"name": "decision criterion", "what_it_does": "A class is predicted only when its EMAP activity exceeds every other class by a factor DC; otherwise the system asks for another view.", "page": 19},
+    {"name": "medium-term evidence accumulation", "what_it_does": "Stage 3 adds class activity over successive inputs to a memory field and applies the DC to the running sum; the DC follows a decreasing schedule (eq 28, offsets 5.0 and 1.0, r = 0.2).", "page": 26},
+    {"name": "rehearsal learning", "what_it_does": "Stage 4 clamps the predicted class during rehearsal and changes the adaptive filter u_jk by a rate law proportional to F2a activity, so single inputs accumulate the same evidence.", "page": 29}
+  ],
+  "equations": {
+    "numbered_count": 34,
+    "state_variables": ["w_j (fuzzy ART weights)", "T_j (choice activity)", "x (F1 activity)", "y_j^a (distributed F2a output)", "S_k^ab (EMAP field input)", "x_k^ab", "T_k^ab (accumulated evidence)", "u_jk^ab (rehearsal filter)", "w_jk^ab (EMAP weights)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": ["choice parameter alpha", "circle vigilance rho", "map field vigilance rho_ab", "threshold T of eq 21", "integration step or scheme for eq 33", "rehearsal stop tolerance (stated in words only)"],
+    "table_page": 36
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "circle-in-the-square, Stages 1 and 2", "figure": "Fig. 5 and Fig. 6", "shows": "Fuzzy ARTMAP 93.1% noise-free and 86.5% noisy; Stage 1 (p = 10, DC 1.0) 95.7% and 88.4%; Stage 2 (multiple views, DC 2.0) 100% and 93.1%.", "inputs_printed": true},
+    {"name": "circle-in-the-square, Stage 3", "figure": "Fig. 11", "shows": "Additive evidence with the decreasing DC: multiple views 97.6% on the noisy set after about 3.1 samples per decision; multiple samples 92.2%.", "inputs_printed": true},
+    {"name": "circle-in-the-square, Stage 4 rehearsal", "figure": "Fig. 14", "shows": "Rehearsal after 50 sequences 96.2% noise-free and 88.5% noisy; after 900 sequences 96.6% and 88.7%; no-rehearsal panels 95.7% and 88.4%.", "inputs_printed": true},
+    {"name": "3-D object views, Stages 1 to 4", "figure": "Fig. 15, Fig. 16, Fig. 17, Table 1", "shows": "Fuzzy ARTMAP 64.7% noise-free; Stage 1 70.6%; Stage 2 at fixed DC 5.0 98.0% at 4.8 views; Stage 3 98.0% at 9.2 views; Stage 4 rehearsal 73% on the original 51 views.", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["choice parameter alpha is not printed on any page", "circle vigilance rho and map field vigilance rho_ab are not printed", "eq 33 is a continuous-time rate with no integration scheme or step given", "rehearsal stop rule is stated in words only", "3-D preprocessing (Gabor filtering, competitive interaction, coarse coding) has no numeric values"],
+    "what_a_port_needs_from_elsewhere": ["an integration scheme for eq 33", "values for alpha, circle rho and rho_ab, which a rebuild would have to guess", "numeric 3-D preprocessing parameters"]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen (1991)", "relation": "uses"},
+    {"work": "Seibert and Waxman (1989)", "relation": "extends"},
+    {"work": "Baloch and Waxman (1991)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Stage 2 with multiple views and DC 2.0 reaches 100% noise-free on the circle benchmark, against 93.1% for fuzzy ARTMAP.", "page": 20},
+    {"claim": "On the 3-D problem, Stage 2 with DC 5.0 reaches 98.0% at an average of 4.8 test views, against 64.7% for fuzzy ARTMAP.", "page": 36},
+    {"claim": "Temporal evidence accumulation over views or samples reduces errors further than single-view spreading of activity.", "page": null},
+    {"claim": "Rehearsal can fine-tune a decision boundary from the system's own confident predictions, with small further gains (73% against 70.6% on 3-D).", "page": 36},
+    {"claim": "Evidence accumulation matters more with three or more classes than with two.", "page": null}
+  ],
+  "limits_stated": [
+    "Stage 2 needs some a priori knowledge of the structure of the test inputs, and the target identity must stay the same across the views or samples (Section IV).",
+    "Multiple samples help less than multiple views, though they may be available when multiple views are not.",
+    "The rehearsal gain on the 3-D problem is marginal (73% against 70.6%).",
+    "High DC values buy accuracy with more views; the paper says the trade-off can be adjusted for different applications.",
+    "The threshold rule showed no comparable gain and is not used; the paper says it may still suit some problems.",
+    "The paper ties the power to input dimension through two paired settings (M_a = 2 with p = 10; M_a about 100 with p = 24) and states no general rule."
+  ],
+  "open_points": [
+    "alpha, the circle vigilance rho, rho_ab and the threshold T are not printed on any page of the 40-page report.",
+    "No integration scheme or step is printed for the rehearsal rate law (eq 33); the stop rule is in words only.",
+    "The 3-D preprocessing numbers are not printed.",
+    "The circle DC of 2.0 is not shown to come from a sweep; p = 10 was chosen on a 900-point set that the text calls a test set, and no validation set is stated.",
+    "The Figure 11 caption labels panels (b) and (c) as Stages 2 and 3, while the text calls both Stage 3; the note follows the text.",
+    "Figure 17 intermediate labels (86.3%, 96%) are read from the figure and are approximate.",
+    "Whether the 1993 report and a later journal article carry different numbers cannot be settled from this text; the catalog year 1995 is not supported by the report."
+  ],
+  "lamina": [
+    "kernel: none; the power rule is said to approximate a shunting short-term memory, but no differential equation for it is printed.",
+    "pathway: none beyond the rehearsal rate law (eq 33), the paper's only differential equation; its gates are discrete fuzzy ART and EMAP rules.",
+    "layer: none; the paper gives no cell-level or laminar structure.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none.",
+    "lightness: none.",
+    "fillingin: none; the paper does not use filling-in terms.",
+    "match: fuzzy ART choice, vigilance match and reset (eqs 2 to 11), and match tracking across the map field (eqs 12 to 16).",
+    "learning: fast-learning fuzzy ART (eq 11, beta = 1.0), EMAP weights fixed after supervised training, and the rehearsal filter u_jk (eqs 29 to 34)."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters (circle DC 2.0 not from a sweep)", "Simulations (Figure 17 labels read approximately)"]
+  },
+  "verdict_note": "The choice parameter alpha in equations 2 and 18 is not printed on any page (page 10 gives only alpha > 0), and the circle vigilance rho is not printed either, so every reported simulation needs constants chosen from outside the paper."
+}

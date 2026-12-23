@@ -1,0 +1,84 @@
+{
+ "tumbler": "1.12.293",
+ "headline": "Stream classification by MPART with Random, Memory and Explorer queries at 1/500 frequency: hold-out accuracy against training samples on four data sets.",
+ "headline_page": "PDF p. 7 (Figure 4; setup on p. 6)",
+ "one_line": "MPART is a Fuzzy ART model with graph message passing for online active semi-supervised learning; its runs show hold-out accuracy rising on four datasets.",
+ "equations_complete": false,
+ "state_variables": 9,
+ "quantitative_target": true,
+ "missing_constants": 0,
+ "missing_functions_or_kernels": 5,
+ "missing_initial_conditions": 0,
+ "missing_inputs": 0,
+ "missing_numerical_procedure": 3,
+ "missing_total": 8,
+ "resolved_by_held": 0,
+ "named_source_not_held": 2,
+ "no_source": 6,
+ "items": [
+  {
+   "item": "Parametric UMAP encoder weights: the pretrained embedding network used for all four data sets; the paper gives the training recipe (30% of each training split, 50 epochs, Table 5) but not the trained weights",
+   "class": "function-or-kernel",
+   "page": 7,
+   "status": "named_source_not_held",
+   "source": "Sainburg et al. 2020 (Parametric UMAP), named on p. 7; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "BYOL feature network for CIFAR-10: the ImageNet-pretrained network that gives the 2048-dimensional input; weights not printed",
+   "class": "function-or-kernel",
+   "page": 7,
+   "status": "named_source_not_held",
+   "source": "Grill et al. 2020 (BYOL), named on pp. 7 and 14; not in the collection",
+   "where": ""
+  },
+  {
+   "item": "CNN architecture of the Parametric UMAP encoder for Fashion MNIST and EMNIST Letters",
+   "class": "function-or-kernel",
+   "page": 14,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Random query rule: the query decision is described in words only, with no form given",
+   "class": "function-or-kernel",
+   "page": 6,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Memory query rule: which sample is kept in the one-sample store of each period is not stated",
+   "class": "function-or-kernel",
+   "page": 7,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Tie-breaking rule for the winner J_t = argmax of T_j when choice values tie",
+   "class": "numerical-procedure",
+   "page": 4,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Period-boundary reading of W - t_p in Eq. 11, and whether the first position in a period counts as zero or one",
+   "class": "numerical-procedure",
+   "page": 7,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  },
+  {
+   "item": "Random seed for the shuffle of the 10,000-sample stream and for the Random query draws",
+   "class": "numerical-procedure",
+   "page": 6,
+   "status": "no_source",
+   "source": "",
+   "where": ""
+  }
+ ]
+}

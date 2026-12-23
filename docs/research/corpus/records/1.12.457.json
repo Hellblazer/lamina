@@ -1,0 +1,259 @@
+{
+  "tumbler": "1.12.457",
+  "title": "Contrast-sensitive perceptual grouping and object-based attention in the laminar circuits of primary visual cortex",
+  "authors": [
+    "Stephen Grossberg",
+    "Rajeev D. S. Raizada"
+  ],
+  "year": 1999,
+  "venue": "Technical report CAS/CNS TR-99-008, Boston University Center for Adaptive Systems and Department of Cognitive and Neural Systems, March 1999",
+  "kind": "model",
+  "family": [
+    "laminar-vision",
+    "boundary-surface-vision",
+    "attention-and-search"
+  ],
+  "tags": [
+    "folded-feedback",
+    "layer-6-to-4",
+    "on-center-off-surround",
+    "subthreshold-modulation",
+    "bipole",
+    "collinear-grouping",
+    "attention-protection",
+    "curve-tracing",
+    "polat-flankers",
+    "preattentive-attentive-interface",
+    "illusory-contours",
+    "filling-in"
+  ],
+  "summary": "Grossberg and Raizada (1999) propose a laminar network for V1 and V2 in which attention and perceptual grouping share one top-down route, from layer 6 up to layer 4 (folded feedback). The layer 6 to layer 4 on-center is modulatory and subthreshold, and its divisive off-surround selects against unattended stimuli. Layer 2/3 horizontal connections carry collinear grouping with a bipole property. The network is run on three experiments: attention protecting a target from a distractor (Reynolds et al.), attention spreading along a curve (Roelfsema et al.), and contrast-dependent collinear facilitation and suppression (Polat et al.). The paper also lists testable predictions about layer 6 and layer 4 responses. It specifies connectivity and the sign of each connection, but not the numbers a rebuild needs.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "folded feedback, layer 6 to layer 4 path",
+      "what_it_does": "Carries attention and grouping feedback down into layer 6 and back up to layer 4 through an on-center off-surround. The on-center is modulatory; the off-surround inhibits layer 4 divisively.",
+      "page": "PDF p. 8; Figure 4 at PDF p. 9"
+    },
+    {
+      "name": "subthreshold modulatory on-center",
+      "what_it_does": "Layer 6 input onto layer 4 spiny stellates is subthreshold. Attention can modulate layer 2/3 but cannot by itself create suprathreshold activity, although a slight baseline rise with no stimulus is allowed.",
+      "page": "PDF p. 5"
+    },
+    {
+      "name": "layer 2/3 bipole collinear grouping",
+      "what_it_does": "Intrinsic horizontal connections in layer 2/3, coaxial with the preferred orientation, integrate collinear inputs and respond to real and illusory contours of similar orientation. Interneurons keep outward growth subthreshold and normalize inhibition. Bipole kernel 15 pixels in V1, 20 in V2.",
+      "page": "PDF p. 8; Figure 5 at PDF p. 11; kernel lengths PDF p. 17"
+    },
+    {
+      "name": "attention field input",
+      "what_it_does": "Attention enters layer 6 as a two-dimensional Gaussian of activity, with an inhibitory off-surround whose strength falls with distance from the attended location.",
+      "page": "PDF p. 6 and p. 14; off-surround PDF p. 8"
+    },
+    {
+      "name": "signal threshold",
+      "what_it_does": "Layer 2/3 cell output passes through f(x) = max(x - Gamma, 0), Gamma = 0.2. Layer 4 output is half-wave rectified before layer 2/3.",
+      "page": "PDF p. 17"
+    },
+    {
+      "name": "retina and LGN front end",
+      "what_it_does": "Difference-of-Gaussian on-center and off-center retina cells and LGN ON and OFF cells, then oriented difference-of-offset-Gaussian cortical filters and half-wave rectification.",
+      "page": "PDF p. 16-17"
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "V(t)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": [
+      "C_m (capacitance)",
+      "E_excit, E_inhib, E_leak (reversal potentials)",
+      "gamma_leak (leak conductance)",
+      "formulas for gamma_excit(t) and gamma_inhib(t) (defined only as total inputs)",
+      "connection weights and kernel shapes beyond the difference-of-Gaussian and offset filters",
+      "strength of the 6 to 4 on-center and off-surround",
+      "strength of the attention Gaussian (not stated as common across simulations)",
+      "layer 6 and layer 4 cell counts and grid spacing",
+      "Reynolds stimulus settings",
+      "Polat contrast levels sampled (axis 7 to 30 percent printed; sampled levels not)",
+      "integration step size and convergence tolerance",
+      "whether any parameter was fitted or chosen"
+    ],
+    "table_page": "PDF p. 17 (printed p. 14) for Table 1; constants in Methods, PDF p. 16-17"
+  },
+  "integration": {
+    "method": "Fourth-order Runge-Kutta in Matlab, run until equilibrium; independent check with Matlab's adaptive second- and third-order solvers",
+    "step": null,
+    "stated_on_page": "PDF p. 16 (printed p. 13)"
+  },
+  "simulations": [
+    {
+      "name": "Reynolds et al. (1999) attention and competition",
+      "figure": "Figure 2 (panel e model response; panel d macaque V2 data)",
+      "shows": "Layer 2/3 response for a target alone, a target with a nearby distractor, and the distractor with attention on the target. Attention protects the target and suppresses the distractor, through the 6 to 4 off-surround.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Roelfsema et al. (1998) curve tracing",
+      "figure": "Figure 3c (model); Figure 3b macaque V1 data",
+      "shows": "Layer 2/3 output over time at the distal recorded point, for target and distractor curves. Target curve responses are enhanced only after a delay of about 200 ms, enhancement spreading along the curve by lateral propagation. A subthreshold control with attention and no stimulus gives only subthreshold layer 2/3 excitation.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Polat et al. (1998) cat V1 collinear facilitation and suppression",
+      "figure": "Figure 1c (model); Figure 1b cat V1 data",
+      "shows": "Layer 4 activity at the target position against target contrast. Flankers-present curve starts higher and crosses below the target-alone curve, because the off-surround is divisive. The flankers-alone condition gives only subthreshold V1 excitation, primed by V2 layer 6 feedback.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Layer 6 to layer 4 component simulation",
+      "figure": "Figure 4b",
+      "shows": "Layer 4 cross-sections for a Gaussian layer 6 pattern (weak on-center about +0.06, off-surround about -0.3) and a bar pattern (on-center about +0.04, off-surround about -0.22). Values read from the plot.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Contrast-dependent collinear facilitation of low-contrast targets and suppression of high-contrast targets in cat V1",
+      "source_cited": "Polat et al. (1998)"
+    },
+    {
+      "finding": "Attention protects a target from a nearby distractor and suppresses the distractor in macaque V2",
+      "source_cited": "Reynolds et al. (1999), ref 14"
+    },
+    {
+      "finding": "Attention spreads along a smooth object boundary after a delay of about 200 ms, not into a different object, in macaque V1",
+      "source_cited": "Roelfsema et al. (1998)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "gamma_excit(t) and gamma_inhib(t) are defined only as total inputs; no formula is printed",
+      "connection weights and kernel shapes beyond the difference-of-Gaussian and offset filters are not printed",
+      "strengths of the 6 to 4 on-center and off-surround are not printed",
+      "strength of the attention Gaussian is not printed",
+      "reversal potentials, leak conductance and capacitance are not printed",
+      "layer 6 and layer 4 cell counts and grid spacing are not printed",
+      "integration step and convergence tolerance are not printed",
+      "Reynolds stimulus settings and Polat sampled contrast levels are not printed",
+      "no learning or fitting procedure is stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for the constants, weights and strengths listed as blockers; the paper gives none and the note names no source for them"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg and Mingolla (1985)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1994)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg, Mingolla and Ross (1997)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1980); Grossberg (1999)",
+      "relation": "extends"
+    },
+    {
+      "work": "Rao and Ballard (1999)",
+      "relation": "compares"
+    },
+    {
+      "work": "Stemmler et al. (1995); Somers et al. (1998); Li (1998); Yen and Finkel (1998)",
+      "relation": "compares"
+    },
+    {
+      "work": "Elder and Zucker (1998)",
+      "relation": "compares"
+    },
+    {
+      "work": "Mignard and Malpeli (1991)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The layer 6 to layer 4 folded feedback path lets attention and grouping share their enhancing and suppressing properties while keeping attention from making suprathreshold activity without a stimulus",
+      "page": null
+    },
+    {
+      "claim": "Attention protects a target from a distractor",
+      "page": "PDF p. 6"
+    },
+    {
+      "claim": "Attention can propagate along an object grouping",
+      "page": "PDF p. 7; PDF p. 14"
+    },
+    {
+      "claim": "Contextual flankers enhance or suppress a target depending on its contrast",
+      "page": "PDF p. 5"
+    },
+    {
+      "claim": "Groupings are represented by regions of above-threshold layer 2/3 firing, so a Kanizsa illusory contour and a Glass-pattern amodal percept are both grouping representations",
+      "page": "PDF p. 15"
+    },
+    {
+      "claim": "The model connects grouping theory to ART, so that top-down feedback can stabilize learning",
+      "page": "PDF p. 15"
+    }
+  ],
+  "limits_stated": [
+    "The Discussion says a full review of the experimental evidence for the boundary and surface theory is beyond the report's scope (PDF p. 15).",
+    "The Methods say every aspect of the connectivity is experimentally supported, as shown in Table 1 (PDF p. 16). The report otherwise says little about its own limits."
+  ],
+  "open_points": [
+    "Figure 2 panel d is attributed to Caputo and Guerra (ref 13) in the caption and to Reynolds et al. in the text.",
+    "The date is printed as March 1999, 1999-03 on the cover and as March 16, 1999 or March, 1999 elsewhere; taken as 1999.",
+    "Superscript citation numbers cannot be matched to the extracted reference list except for the entries named in Relations, which are matched by printed number.",
+    "The attention strength, the integration step and the Polat sampled contrast levels are not printed.",
+    "The Figure 4b values are read from the plot and are approximate.",
+    "The catalog title is a file name and the catalog author and year are empty; the title, authors and date above come from the paper text."
+  ],
+  "lamina": [
+    {
+      "item": "kernel",
+      "how": "Row 1 is the single-compartment conductance equation with shunting form, and row 2 its equilibrium V = (sum of E times gamma) / (sum of gamma); the signal function f(x) = max(x - Gamma, 0), Gamma = 0.2, is printed."
+    },
+    {
+      "item": "pathway",
+      "how": "Layer 6 to 4 on-center (modulatory) and off-surround (divisive inhibition), bipole horizontal connections in layer 2/3, and the Table 1 routing; no learning law is printed."
+    },
+    {
+      "item": "layer",
+      "how": "Describes layers 6, 4 and 2/3 of V1 and V2, with the routes into layer 6 from layers 1, 2/3 and 5 and the layer 6 to 4 feedback."
+    },
+    {
+      "item": "fillingin",
+      "how": "Cites boundary-surface completion and filling-in as shared mechanisms and Rossi, Desimone and Ungerleider (1998) as support for filling-in; no filling-in equation is printed."
+    },
+    {
+      "item": "match",
+      "how": "Names top-down on-center off-surround matching of the ART kind as shared with the model and cites matching evidence (Bullier et al. 1996; Sillito et al. 1994); no match or reset equation is printed."
+    },
+    {
+      "item": "learning",
+      "how": "Claims the model links to ART so that top-down feedback can stabilize learning; no learning law is printed."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "Codex reconciliation, second pass: 0 disagreements, 0 material corrections; the six cannot-tell rows that concern values or equations were checked on the page and supported. Audit A and Audit B corrections were applied before that pass.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Parameters"
+    ]
+  },
+  "verdict_note": "The membrane equation and its equilibrium and signal-function forms are printed (PDF pp. 16-17), but the conductance inputs gamma_excit(t) and gamma_inhib(t) have no printed formula, the connection weights and the 6-to-4 and attention strengths are not printed, and every reported simulation needs such values from outside the paper (PDF pp. 14-17)."
+}

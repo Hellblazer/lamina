@@ -1,0 +1,105 @@
+{
+  "tumbler": "1.12.246",
+  "title": "Deep ARTMAP: Generalized Hierarchical Learning with Adaptive Resonance Theory",
+  "authors": ["Niklas M. Melton", "Leonardo Enzo Brito da Silva", "Sasha Petrenko", "Donald C. Wunsch II"],
+  "year": 2025,
+  "venue": "arXiv preprint arXiv:2503.07641v1 [cs.LG]",
+  "kind": "model",
+  "family": ["art-unsupervised", "artmap-supervised"],
+  "tags": ["deep-artmap", "smart", "artmap", "simplified-artmap", "map-field", "match-tracking", "vigilance", "hierarchical-art", "fuzzy-art", "one-to-many-mapping", "identity-transform", "integer-labels"],
+  "summary": "The paper proposes Deep ARTMAP, a stack of ART modules joined by inter-ART map fields that generalizes the SMART architecture. Each module sees its own transform of the same input. Training runs top down: the last module clusters by ordinary ART, and each lower module is trained as a Simplified ARTMAP against the category of the layer above. The paper states that the model reduces to SMART when unsupervised with identity transforms and to ARTMAP when supervised with two layers, and that it supports supervised and unsupervised learning, arbitrary transforms and multi-layer hierarchies. It prints no experiment or measured result. It notes that the order and quality of the transforms strongly affect the resulting label hierarchy.",
+  "named_models": ["Deep ARTMAP", "SMART", "ARTMAP", "Simplified ARTMAP", "Fuzzy ART"],
+  "mechanisms": [
+    {"name": "Stack of ART modules with per-module transforms", "what_it_does": "Each module ART_k receives its own transform f_k of the same sample x, so the input to each layer is a distinct transform of x.", "page": 3},
+    {"name": "Top-down training", "what_it_does": "Training runs from module L down to module 1. Module L is clustered by ordinary ART; each earlier module is trained against the category prescribed by the layer above.", "page": 3},
+    {"name": "Inter-ART map field MF_k", "what_it_does": "Joins adjacent modules k and k+1; each lower module is assembled from ART_k and MF_k and trained as a Simplified ARTMAP.", "page": 3},
+    {"name": "Simplified ARTMAP", "what_it_does": "Each lower module uses the category of ART_{k+1} as its supervised target, replacing the B side of ARTMAP with class labels. The paper cites Kasuba 1993 and Gotarredona et al. 1998 for it; the learning rule is not printed.", "page": 2},
+    {"name": "Match-tracking", "what_it_does": "Raises the A-side vigilance so that the A-side cluster can no longer resonate, and the search for a resonant A-side cluster continues.", "page": 2},
+    {"name": "Monotonically increasing vigilance across SMART layers", "what_it_does": "Each parent category splits into non-overlapping child categories across layers.", "page": 2},
+    {"name": "Integer-label bypass", "what_it_does": "When Y is an integer label column, the module L bootstrap training is skipped and the label is assigned directly to the top module's category.", "page": 4},
+    {"name": "Vector-valued labels", "what_it_does": "Where available, vector-valued labels replace the sample input in the training of module L.", "page": 4},
+    {"name": "Unsupervised chain", "what_it_does": "A single ARTMAP drives a chain of L-2 Simplified ARTMAPs.", "page": 2},
+    {"name": "Feed-forward inference", "what_it_does": "Each module classifies its own transform in a single forward pass and the labels are aggregated. The paper says inference is not recursive and can run in parallel across modules.", "page": 3}
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": ["x_k (feature matrix at layer k)", "x_1 (original feature matrix)", "f_k (transform of module k)", "X (data samples)", "Y (target set)", "Y_hat (prescribed submodule categories)", "theta_k^ART", "theta_k^MF", "Theta_k", "rho (vigilance)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["theta_k^ART values", "theta_k^MF values", "rho value", "transform choices f_k", "ART clustering rule parameters", "map field parameters"],
+    "table_page": null
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [],
+  "data_explained": [],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "The ART clustering rule (activation, match criterion, vigilance test, learning update) is not printed.",
+      "The Simplified ARTMAP learning rule is not printed.",
+      "The map field learning rule is not printed.",
+      "The bodies of classifyART and trainART are not printed.",
+      "No hyper-parameter values are printed.",
+      "How the transforms f_k are chosen is not stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fuzzy ART rules for the L-th module clustering (cited, ref [18])",
+      "ARTMAP and match-tracking rules (cited, refs [14] and [15])",
+      "Simplified ARTMAP rule (cited, refs [16] and [17])",
+      "Public implementations named in Section V: artlib (Python) and AdaptiveResonance.jl (Julia)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Bartfai 1994 (SMART)", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)", "relation": "extends"},
+    {"work": "Carpenter and Grossberg 1988; Grossberg 2013; Brito da Silva, Elnabarawy and Wunsch 2019 (ART family)", "relation": "cites-for-equations"},
+    {"work": "Carpenter, Grossberg and Rosen 1991 (Fuzzy ART)", "relation": "cites-for-equations"},
+    {"work": "Kasuba 1993; Gotarredona, Barranco and Andreou 1998 (Simplified ARTMAP)", "relation": "uses"},
+    {"work": "Melton, Brito da Silva and Wunsch 2025 (match-tracking)", "relation": "uses"},
+    {"work": "Melton 2024 (AdaptiveResonanceLib); Petrenko and Wunsch 2022 (adaptiveresonance.jl)", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Grossberg and Rosen 1991 (Fuzzy ART): ART clustering rule for module L",
+    "Carpenter, Grossberg and Reynolds 1991 (ARTMAP)",
+    "Kasuba 1993 and Gotarredona, Barranco and Andreou 1998 (Simplified ARTMAP learning rule)",
+    "Melton, Brito da Silva and Wunsch 2025 (match-tracking)",
+    "Melton 2024 (AdaptiveResonanceLib) and Petrenko and Wunsch 2022 (adaptiveresonance.jl): outside implementations"
+  ],
+  "key_claims": [
+    {"claim": "Deep ARTMAP generalizes SMART and reduces to SMART when unsupervised with identity transforms.", "page": 2},
+    {"claim": "Deep ARTMAP reduces to ARTMAP when used supervised with two layers, f_2 the identity and f_1 the target set Y.", "page": 2},
+    {"claim": "ARTMAP is contained in SMART, which is contained in Deep ARTMAP.", "page": 2},
+    {"claim": "The model supports supervised and unsupervised learning, arbitrary transforms of the input and multi-layer configurations.", "page": 1},
+    {"claim": "Deep ARTMAP offers significantly enhanced flexibility over the ARTMAP and SMART it reduces to, accommodating a broader range of data transformations and learning modalities.", "page": 1}
+  ],
+  "limits_stated": [
+    "Layers are processed in sequence during training, so the order and quality of the f_k have a significant effect on the resulting label hierarchy.",
+    "With a fixed selection of the f_k, experimentation and multiple simulations may be required to determine the most useful hierarchy."
+  ],
+  "open_points": [
+    "Whether the printed algorithm fully specifies the model's dynamics cannot be settled from this paper, because the ART clustering and map-field learning rules are not printed on any page.",
+    "The paper cites Fuzzy ART for the clustering of module L and prints no ART rule.",
+    "The year 2025 comes from the arXiv stamp on p. 1; the paper names no separate publication year or journal venue.",
+    "The reference to an accepted SSCI 2025 paper (ref [15]) does not fix this preprint's date."
+  ],
+  "lamina": [
+    {"area": "match", "bearing": "The paper describes ART search by match-tracking (raising the A-side vigilance until the cluster no longer resonates) and the vigilance-based match criterion, but prints no equation for either."},
+    {"area": "learning", "bearing": "The top-down Simplified ARTMAP training and the map field learning rule bear on learning laws, but the map field rule is not printed."},
+    {"area": "kernel", "bearing": "The match-criterion and activation functions are named but not written out, so no kernel is defined."},
+    {"area": "layer", "bearing": "The paper's module stack is ART modules, not laminar layers 6, 4 or 2/3."},
+    {"area": "cartword", "bearing": "none"},
+    {"area": "listparse", "bearing": "none"},
+    {"area": "kg14", "bearing": "none"},
+    {"area": "laminart", "bearing": "none"},
+    {"area": "lightness", "bearing": "none"},
+    {"area": "fillingin", "bearing": "none"},
+    {"area": "pathway", "bearing": "none"}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality (extraction damage in the text layer; page images checked and clean)"]
+  },
+  "verdict_note": "The paper prints Eq. (1) and the Algorithm 1 pseudo-code (p. 4), but the ART clustering rule, the Simplified ARTMAP rule and the map field rule that drive every module are not printed on any page; it sends the reader to Fuzzy ART, ARTMAP, Simplified ARTMAP and match-tracking for them, and reports no simulation, so the model is about the equations the paper omits (verdict no, not partly)."
+}

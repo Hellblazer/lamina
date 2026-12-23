@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.272",
+  "headline": "No simulation: the headline is Theorem 1, a global convergence result for the symmetric competitive system (1) (every admissible trajectory approaches the largest invariant set in E, via the Liapunov function (21)). The paper reports no simulation, figure or numerical result. Build taken as system (1) with the Theorem 1 hypotheses, run on any admissible input.",
+  "headline_page": "p. 6 (Theorem 1 statement, with hypotheses a) to f)); p. 7 (completing where-clause)",
+  "page_checked": true,
+  "has_simulation": false,
+  "equations_complete": true,
+  "state_variables": 1,
+  "printed_items": 3,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 3,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 5,
+  "quantitative_target": false,
+  "one_line": "Theory paper with no simulation: the headline theorem (p. 6) is printed with its hypotheses, but a run of system (1) needs n, the coupling matrix C, the functions a_i, b_i, d_i and an integration scheme, none of which are printed. The earlier result's zero missing count was wrong.",
+  "items": [
+    {
+      "item": "network size n",
+      "kind": "constant",
+      "status": "no_source",
+      "note": "Paper says n-dimensional; no value. The n = 3 setting on p. 3 is the May-Leonard special case, not the headline."
+    },
+    {
+      "item": "coupling matrix C = ||c_ik|| (symmetric, nonnegative per Theorem 1 a)",
+      "kind": "constant",
+      "status": "no_source",
+      "note": "Only the symmetry and sign conditions are printed (p. 6); no entries given."
+    },
+    {
+      "item": "a_i(x_i) (positive, continuous, integral condition (36))",
+      "kind": "function",
+      "status": "named_source_not_held",
+      "note": "Only conditions printed (p. 6 c, f). Paper cites Grossberg 1978a and 1980 for adaptation-level systems; neither is held. Held Grossberg 1978 chapter (1.12.326) prints a different system (its eq. 7)."
+    },
+    {
+      "item": "b_i(x_i) (limit conditions (33) to (35))",
+      "kind": "function",
+      "status": "named_source_not_held",
+      "note": "Only conditions printed (p. 6 b, e, f). Same unheld sources as a_i."
+    },
+    {
+      "item": "d_i(x_i) (signal, monotone nondecreasing, differentiable)",
+      "kind": "function",
+      "status": "named_source_not_held",
+      "note": "Only conditions printed (p. 6 d). Sigmoid and polynomial forms (66), (67) are constraints on chosen parameters, with no values. Same unheld sources."
+    },
+    {
+      "item": "integration method for the ODE run",
+      "kind": "numerical procedure",
+      "status": "no_source",
+      "note": "Not stated; the paper computes nothing. Its 'extensive numerical analysis' remark (Section IX) is not supplied."
+    },
+    {
+      "item": "step size",
+      "kind": "numerical procedure",
+      "status": "no_source",
+      "note": "Not stated."
+    },
+    {
+      "item": "run length and stopping rule",
+      "kind": "numerical procedure",
+      "status": "no_source",
+      "note": "Theorem 1 is an asymptotic statement; no time horizon or convergence tolerance is given."
+    }
+  ]
+}

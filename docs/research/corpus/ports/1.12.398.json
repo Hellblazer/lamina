@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.398",
+  "headline": "Fig. 7: LIST PARSE serial recall of six visual letters at a 500 ms interval, with serial position and error-type curves simulated against Henson, Norris, Page and Baddeley (1996) Experiment 1, using the fitted parameters.",
+  "headline_page": "PDF p. 24 (Fig. 7; Sections 5.1 and 5.4)",
+  "one_line": "LIST PARSE is a laminar working-memory model of serial order; its headline simulation reproduces bowed serial position and error curves for six-letter immediate serial recall.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "Layer 6 weight b for human serial recall: eq. (3) gives 0.7 and Table 3 gives 0.2 for both its serial and free columns; no printed rule chooses between them",
+      "class": "constant",
+      "page": 97,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 97 eq. (3) (0.7); PDF 57 Table 3 (0.2); the note records the conflict and no held work is named for it"
+    },
+    {
+      "item": "Variance of the Gaussian noise added once to Y_i at 5 units after the recall cue: printed as standard deviation 0.015, variance 0.015, and variance 0.23 in three places",
+      "class": "constant",
+      "page": 52,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 96 (SD 0.015, A.2); PDF 52 to 53 (variance 0.015, Section 5.1); PDF 57 (variance 0.23, Table 3)"
+    },
+    {
+      "item": "Integration time step (the method is named, the step is not)",
+      "class": "numerical-procedure",
+      "page": 96,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 96 (A.1): fourth-order Runge-Kutta in C++; no step size in the text layer or in the image-checked Appendix, PDF 96 to 102"
+    },
+    {
+      "item": "Initial activity of the layer 4 cells X_i and layer 6 cells Y_i before the first item input; only the initial weights W_ij and M_ji (0.001) are printed",
+      "class": "initial-condition",
+      "page": 97,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 97 eqs. (2) and (3) give the state equations; PDF 98 to 99 (A.5) give initial weights only"
+    },
+    {
+      "item": "Scoring rule that maps the simulated output order to error types (omission, order error, transposition, neighbour transposition) for the error-type panel of Fig. 7",
+      "class": "function-or-kernel",
+      "page": 24,
+      "status": "named_source_not_held",
+      "source": "",
+      "where": "PDF 24 to 25 cite Henson, Norris, Page and Baddeley (1996) for the error types; that work is not in the collection (titles.tsv holds only Henson 1998, the Start-End model, 1.12.498)"
+    }
+  ]
+}

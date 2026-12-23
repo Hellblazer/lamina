@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.569",
+  "headline": "Absolute-statistics prediction of two-interval contour detection accuracy against observed accuracy, r = 0.87 (Fig. 6, open circles; sigma = 20 deg, beta = 0.05)",
+  "headline_page": "PDF p. 7 (Fig. 6); simulation text PDF p. 8 (Section 5)",
+  "one_line": "A local grouping rule thresholded from natural-image edge co-occurrence, with transitivity and a longest-group decision, predicts human two-interval contour detection accuracy (r = 0.87).",
+  "equations_complete": false,
+  "state_variables": 8,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 1,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "E50, the constant added in the contrast normalization (value not printed; the paper sets it so the half-saturation contrast of an optimal sine grating is 40%, the monkey V1 average)",
+      "class": "constant",
+      "page": 12,
+      "status": "named_source_not_held",
+      "source": "Geisler and Albrecht (1997), named for the V1 filter parameters; not in the collection (no entry in titles.tsv)",
+      "where": ""
+    },
+    {
+      "item": "Exclusion radius r of the display generator (printed only as 'of arbitrary size')",
+      "class": "constant",
+      "page": 13,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Element density of the stimulus (same for contour and background; no numeric value)",
+      "class": "constant",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Tolerance function behind sigma (described in words only as giving relative probability to orientation differences around the maximum; no formula)",
+      "class": "function-or-kernel",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Thresholded co-occurrence grouping function for the absolute route (the bin values of the three-dimensional histogram; Fig. 3C and 3E show colour only, with no numeric bins)",
+      "class": "function-or-kernel",
+      "page": 5,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "The 20 natural images from which the co-occurrence statistics are estimated (shown in Fig. 1 only; not given as data)",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Number of simulated trials per prediction (run length; no count stated for the Section 5 predictions)",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

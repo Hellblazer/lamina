@@ -1,0 +1,346 @@
+{
+  "tumbler": "1.12.495",
+  "verdict_note": "Experiment 1 (Figure 4, PDF p. 22) prints its facilitation equation, unit-contrast input and co-axial and trans-axial constants, but the Gaussian kernel G(x, sigma) is described only in words on p. 20 (\"half-width at half-height\") and the neighbourhood N has no printed extent, so every evaluation of F needs a choice from outside the paper.",
+  "title": "Extraction of Perceptually Salient Contours by Striate Cortical Networks",
+  "authors": [
+    "Yen, S.-C.",
+    "Finkel, L. H."
+  ],
+  "year": 1998,
+  "venue": "Vision Research 38(5), 719-741",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "spiking-and-oscillation"
+  ],
+  "tags": [
+    "association-field",
+    "co-circularity",
+    "co-axial-facilitation",
+    "trans-axial-facilitation",
+    "dynamic-threshold",
+    "phase-synchrony",
+    "perceptual-salience",
+    "closure-pop-out",
+    "steerable-filters",
+    "contour-grouping"
+  ],
+  "summary": "Yen and Finkel build a network of oriented striate-cell units joined by long-range co-axial and trans-axial facilitation, with a dynamic threshold, competition between the two connection sets, longer-latency inhibition, and phase-coupled oscillators. A contour's salience is the summed activity of its synchronized elements. The paper reports qualitative agreement with the co-axial facilitation data of Polat and Sagi and of Kapadia et al., with the contrast maps and closure effect of Kovacs and Julesz, and with the orientation, offset and spacing results of Field et al. It states that closed contours synchronize at larger element separations than open ones. The simulations use one parameter set chosen on a single stimulus, and the paper also runs the model on one real image.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "oriented cell array",
+      "what_it_does": "One oriented cell per position, with a dominant orientation and squared response from a G2 and H2 steerable filter pair.",
+      "page": 20
+    },
+    {
+      "name": "co-circular preferred orientation",
+      "what_it_does": "Gives each position pair a preferred orientation phi from the relative position of the two cells (co-circularity rule of Parent and Zucker 1989).",
+      "page": 20
+    },
+    {
+      "name": "co-axial facilitation",
+      "what_it_does": "Excitatory connections along the cell's orientation axis, fan-out kappa_c = 30 deg, orientation width 20 deg, distance falloff as a Gaussian.",
+      "page": 21
+    },
+    {
+      "name": "trans-axial facilitation",
+      "what_it_does": "Excitatory connections orthogonal to the axis, fan-out kappa_t = 10 deg, distance width 30. Active in Experiment 2 and in the orthogonal-element runs of Experiment 3; otherwise switched off.",
+      "page": 10
+    },
+    {
+      "name": "connection gate Gamma",
+      "what_it_does": "Set to 1 only for pairs inside both the post- and pre-synaptic fan-outs, so connections are reciprocal in that sense.",
+      "page": 21
+    },
+    {
+      "name": "facilitation gating by classical input",
+      "what_it_does": "A cell is facilitated only if it also receives direct supra-threshold input to its classical receptive field. Facilitatory inputs are normalized to be largely independent of average contrast.",
+      "page": null
+    },
+    {
+      "name": "dynamic threshold",
+      "what_it_does": "Estimates the mean neighbour input from a non-oriented pool of cells; input above 1.5 times that mean counts as facilitatory.",
+      "page": 21
+    },
+    {
+      "name": "competition between connection sets",
+      "what_it_does": "Compares the averaged supra-threshold inputs of the co-axial and trans-axial sets; the stronger set inactivates the other.",
+      "page": null
+    },
+    {
+      "name": "longer-latency inhibition",
+      "what_it_does": "Each element divides its support equally among the cells that give it supra-threshold input; a cell whose total support is below 0.5 is suppressed, giving a 0 or 1 output.",
+      "page": 22
+    },
+    {
+      "name": "phase-coupled synchronization",
+      "what_it_does": "Surviving cells are phase-coupled oscillators, coupled to strongly and reciprocally facilitated neighbours within separation tau = 2.8 s. Phase averaging runs for at most t_max steps; a chain counts as synchronized when pairwise phase differences are below delta.",
+      "page": 22
+    },
+    {
+      "name": "salience as synchronized activity",
+      "what_it_does": "Contour salience is the sum of activities of the synchronized cells on the contour.",
+      "page": 22
+    }
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": [
+      "filter response A(x,y,theta)",
+      "facilitation F(x,y,theta)",
+      "oscillator phase Theta_i(t)",
+      "contour salience S_c",
+      "surround input I",
+      "mean element separation s"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "steerable filter scale (no page prints it)",
+      "common oscillator fundamental frequency",
+      "index set of the phase-averaging sum",
+      "facilitation threshold in the reduced Experiment 3 and 4 formula",
+      "Experiment 5 threshold value",
+      "Experiment 5 normalization constants beyond the 0.0 to 1.0 rescale",
+      "extent or truncation of the neighbourhood N",
+      "Experiment 2 close-range inhibitory profile and magnitude"
+    ],
+    "table_page": 22
+  },
+  "integration": {
+    "method": "No integration scheme named. The synchronization is a discrete phase-averaging recurrence iterated for at most t_max steps; the paper gives no continuous-time law.",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "connectivity display",
+      "figure": "Figure 1(b)",
+      "shows": "Model-generated connectivity for a horizontally oriented central cell. Not compared with data.",
+      "inputs_printed": null
+    },
+    {
+      "name": "closed contour in random field",
+      "figure": "Figure 2",
+      "shows": "Preferred orientations, facilitated elements, a distractor facilitated by a contour element, and the effect of inhibition. Qualitative only.",
+      "inputs_printed": null
+    },
+    {
+      "name": "open, closed and straight chains",
+      "figure": "Figure 3",
+      "shows": "Salience of an open chain, a closed chain and a line of orthogonal elements. Qualitative.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Experiment 1 collinear flanker facilitation",
+      "figure": "Figure 4",
+      "shows": "Post-synaptic response against co-axial separation, lateral offset and pre-synaptic orientation, compared with Kapadia et al. (1995) and Polat and Sagi (1993).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 2 contrast sensitivity maps",
+      "figure": "Figures 5 and 6",
+      "shows": "Sensitivity peaks at the centre of a circle and the foci of an ellipse, and the circle cross-section, against Kovacs and Julesz psychophysics. Uses trans-axial connections only.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Experiment 3 contour detection in random fields",
+      "figure": "Figures 7 to 9",
+      "shows": "Two-alternative contour detection as a function of beta, alpha and average separation, 500 trials per point, against Field et al. (1993) data.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 4 closure and element separation",
+      "figure": "Figure 10",
+      "shows": "Salience of open and closed contours as elements are added, with threshold ratios of about 0.9 (open) and 0.6 (closed) on the background-to-contour convention.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 5 real image",
+      "figure": "Figure 11",
+      "shows": "Edges of a grayscale camouflaged-plane image extracted by the network with all salient contours grouped and no temporal binding.",
+      "inputs_printed": false
+    },
+    {
+      "name": "non-oriented separation test",
+      "figure": "Figure A1",
+      "shows": "Predicted against simulated separation for the non-oriented network, average separations about 20 to 70 pixels. The prediction slightly overestimates and otherwise matches.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Co-axial facilitation of a Gabor probe by collinear flanking elements, with separation, offset and orientation varied",
+      "source_cited": "Polat and Sagi 1993; Kapadia et al. 1995"
+    },
+    {
+      "finding": "Contrast sensitivity peaks at the centre of a circle and at the foci of an ellipse of aligned elements",
+      "source_cited": "Kovacs and Julesz 1993, 1994"
+    },
+    {
+      "finding": "Closure effect: closed contours are more salient and pop out, while open contours do not",
+      "source_cited": "Kovacs and Julesz 1993"
+    },
+    {
+      "finding": "Contour detection in random Gabor fields as a function of element orientation, offset and spacing",
+      "source_cited": "Field et al. 1993"
+    },
+    {
+      "finding": "Maximum element separation for contour detection, with the separation range from 0.25 to 0.9 deg",
+      "source_cited": "Kovacs, Polat and Norcia 1996"
+    },
+    {
+      "finding": "Smoothness of contours; mentioned at the end of Experiment 4 and discussed, not simulated",
+      "source_cited": "Pettet et al. 1996"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Steerable filter scale and aspect ratio are not printed on any page.",
+      "The phase-averaging sum has no printed index set.",
+      "The inhibition equation's first case uses i/j where the facilitation terms use j/i; the printed sign of the surround-input exponent makes the dynamic-threshold closed form diverge as printed.",
+      "No integration scheme or step size is stated for the iterative simulation.",
+      "The Experiment 2 inhibitory profile and the Experiment 5 threshold and normalization constants are absent.",
+      "The facilitation threshold for the reduced Experiment 3 and 4 formula is not restated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A filter scale and aspect ratio for the G2 and H2 pair, from a source outside this paper.",
+      "A decision on the sign of the exponent in the surround-input sum, which the paper does not settle.",
+      "The common oscillator frequency and an integration rule for the recurrence."
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Field et al. 1993",
+      "relation": "uses"
+    },
+    {
+      "work": "Parent and Zucker 1989",
+      "relation": "extends"
+    },
+    {
+      "work": "Freeman and Adelson 1991",
+      "relation": "uses"
+    },
+    {
+      "work": "Young 1987",
+      "relation": "uses"
+    },
+    {
+      "work": "Young and Lesperance 1993",
+      "relation": "uses"
+    },
+    {
+      "work": "Kopell and Ermentrout 1986",
+      "relation": "uses"
+    },
+    {
+      "work": "Baldi and Meir 1990",
+      "relation": "uses"
+    },
+    {
+      "work": "Kapadia et al. 1995",
+      "relation": "compares"
+    },
+    {
+      "work": "Polat and Sagi 1993",
+      "relation": "compares"
+    },
+    {
+      "work": "Kovacs and Julesz 1993",
+      "relation": "compares"
+    },
+    {
+      "work": "Kovacs and Julesz 1994",
+      "relation": "compares"
+    },
+    {
+      "work": "Stemmler, Usher and Niebur 1995",
+      "relation": "compares"
+    },
+    {
+      "work": "Sha'ashua and Ullman 1988",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Parent and Zucker 1989 (co-circularity rule giving phi)",
+    "Freeman and Adelson 1991 (steerable filter pair)",
+    "Young 1987 (G2 and H2 approximations)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Closed contours are more salient and pop out at closure, because closed chains synchronize at larger element separations than open chains.",
+      "page": 12
+    },
+    {
+      "claim": "Salience is the summed activity of synchronized elements, so the network selects the contour with the longest synchronized chain.",
+      "page": 6
+    },
+    {
+      "claim": "The model reproduces the co-axial facilitation curves of Kapadia et al. (1995) and Polat and Sagi (1993) qualitatively.",
+      "page": 8
+    },
+    {
+      "claim": "The trans-axial connections reproduce the contrast sensitivity peaks in circles and ellipses of aligned elements.",
+      "page": 9
+    },
+    {
+      "claim": "The model accounts for contour detection in random Gabor fields as a function of element orientation, offset and spacing.",
+      "page": 11
+    }
+  ],
+  "limits_stated": [
+    "The oscillators are phase-coupled and not relaxation oscillators, which would give a sharper transition.",
+    "The salience measure is an unweighted linear sum.",
+    "Contrast dependence of long-range interactions is not in the model.",
+    "The longer-latency inhibition is not in the Experiment 1 simulation.",
+    "The trans-axial set is disabled in most runs.",
+    "The curvature-steering mechanism of Figure 12(b) is proposed but not built, and does not explain the open and closed difference.",
+    "Whether the steered response becomes supra-threshold in higher areas is left open.",
+    "The synchronization is the simplest mechanism and probably does not match cortex; bursting mechanisms (Traub et al. 1996) and relaxation oscillators are named as more plausible.",
+    "The model makes no assumption about a functional role of oscillations in cortex.",
+    "The model cannot segregate multiple contours at a junction without a desynchronization mechanism, which is not built.",
+    "The model is a functional description and is not specific as to the type of cortical cell that determines salience.",
+    "The simulations use filters at one spatial scale only."
+  ],
+  "open_points": [
+    "The steerable filter scale and aspect ratio are not printed on any page.",
+    "The index set of the phase-averaging sum is not printed.",
+    "The common oscillator frequency has no value.",
+    "The Experiment 5 threshold and normalization constants are not printed.",
+    "The inhibition equation's first case uses i/j, the facilitation terms use j/i; the paper does not say whether this is intended.",
+    "The surround-input exponent is positive as printed. The integral form does not converge with that sign, so the closed form for s does not follow as printed. The paper does not say whether a minus sign was lost.",
+    "The threshold ratio is defined as contour to background separation in the text, but the Figure 10(a) axis and the reported range use background to contour. The note uses background to contour. The Experiment 4 values (open about 0.9, closed about 0.6) run against the statement that closed chains synchronize at higher separations, and the paper does not reconcile them.",
+    "The Experiment 2 inhibitory profile is not given.",
+    "The extent or truncation of neighbourhood N is not stated.",
+    "The facilitation threshold for the reduced Experiment 3 and 4 formula is not restated."
+  ],
+  "lamina": [
+    "kernel: none. The paper has no shunting rate; its salience is a sum of synchronized activity and its inhibition divides support by counts.",
+    "pathway: partly. Co-axial and trans-axial facilitation with a Gaussian distance weight, the connection gate Gamma, and the 1.5 dynamic threshold are facilitation terms of the same kind; the paper has no habituative gates or learning laws.",
+    "layer: none. One oriented cell array, with no layer 6, 4 or 2/3 assignment.",
+    "cartword: none.",
+    "listparse: none.",
+    "kg14: none.",
+    "laminart: none stated. The paper has long-range oriented facilitation without a laminar structure.",
+    "lightness: none.",
+    "fillingin: none. Salience comes from synchrony, not from surface filling-in.",
+    "match: none. The paper has no ART search or reset.",
+    "learning: none."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict recorded. The note records Audit A (equations and values), Audit B (wording), and two Codex reconciliations, which corrected the note on several rows.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations",
+      "Parameters",
+      "Port assessment",
+      "Index quality"
+    ]
+  }
+}

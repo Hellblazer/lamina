@@ -1,0 +1,52 @@
+{
+  "tumbler": "1.12.498",
+  "headline": "Demonstration 1: six-item serial recall simulation with start and end position markers, reproducing the serial position curve and transposition gradients (Figs 4 and 5), RMSE 4.02% over 36 points.",
+  "headline_page": "PDF pp. 15-17 (Demonstration 1 text on PDF 15 to 19; Fig 4 on PDF 16, Fig 5 on PDF 17)",
+  "one_line": "Start-End Model of serial recall: position markers tag episodic tokens, and competition with suppression and noise gives six-item serial position curves and transposition gradients.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "Item-identity component of each episodic token (the [X] in Fig 3); its form is not given, only the verbal definition i(t) = identity of the item of token t",
+      "class": "function-or-kernel",
+      "page": 13,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 13 (Fig 3, [X] with verbal definition 'some code for the identity of Item X'); PDF 54 defines i(t) verbally only. The paper points to no source for its form."
+    },
+    {
+      "item": "Stimulus vocabulary and list composition for Demonstration 1 (which letters are in the vocabulary, and how six-item lists are drawn from it)",
+      "class": "input",
+      "page": 15,
+      "status": "named_source_not_held",
+      "source": "Henson, Norris, Page and Baddeley (1996) Experiment 1, named on PDF 15 as the data source; no entry in pipeline/titles.tsv or pipeline/aliases.tsv matches it",
+      "where": "PDF 15 gives only six-item lists of phonologically dissimilar letters and 100,000 trials. No vocabulary size or sampling rule is printed in this paper."
+    },
+    {
+      "item": "Random seed and pseudo-random generator for the Gaussian noise draws and the 100,000-trial Monte Carlo run",
+      "class": "numerical-procedure",
+      "page": 14,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 14 states the simulation method and the 100,000 trials. No seed or generator is printed on any page read; PDF 55 says noise is drawn per item. The paper points to no source."
+    },
+    {
+      "item": "Recall stage count: Appendix B says 'Stages 1 to 5 are then repeated' but describes only four stages, so whether a fifth stage runs in Demonstration 1 is not settled",
+      "class": "numerical-procedure",
+      "page": 55,
+      "status": "no_source",
+      "source": "",
+      "where": "PDF 54 to 55 describe Stages 1 to 4 (B4 to B6 and the threshold rule). The paper points to no source for a fifth stage."
+    }
+  ]
+}

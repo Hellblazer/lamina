@@ -1,0 +1,79 @@
+{
+  "tumbler": "1.12.332",
+  "headline": "Simulated LIP firing time courses for the FD and RT tasks on correct and error trials, set against Roitman and Shadlen (2002) and Shadlen and Newsome (2001) data (Fig. 5a to 5f), PDF p. 8.",
+  "headline_page": "8",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 10,
+  "missing_total": 7,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 5,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "printed_items": 100,
+  "quantitative_target": true,
+  "one_line": "Motion-decision network (MODE): an MT/MST cascade feeds a basal-ganglia-gated LIP competitive field; all 26 equations and their constants are printed, and seven items needed to run Fig. 5 are not.",
+  "items": [
+    {
+      "item": "Forced-choice time in the RT task: a random time between 1000 and 1100 ms; the distribution is not stated.",
+      "class": "input",
+      "page": 26,
+      "status": "no_source",
+      "source": null,
+      "where": "Section A.3.6 (p. 26), Eq. 29 forced-choice rule; the paper names the RT protocol (Roitman and Shadlen 2002) but gives no distribution for this draw"
+    },
+    {
+      "item": "Delay-period draw for the 2002 FD task: randomly varied between 500 and 1500 ms; the distribution is not stated.",
+      "class": "input",
+      "page": 26,
+      "status": "no_source",
+      "source": null,
+      "where": "Section A.3.6 (p. 26), FD task 2002 paragraph; needed for Fig. 5c and 5d"
+    },
+    {
+      "item": "Delay-period draw for the 2001 FD task: randomly chosen between 200 and 2000 ms; the distribution is not stated.",
+      "class": "input",
+      "page": 27,
+      "status": "no_source",
+      "source": null,
+      "where": "Section A.3.6 (p. 27), FD task 2001 paragraph; needed for Fig. 5e and 5f"
+    },
+    {
+      "item": "Dot count per signal sequence at fractional coherences: 100 dots at 3.2 and 6.4 percent gives 3.2 and 6.4 dots per frame, and the paper does not say how a fractional count is realised or how collisions are handled. The stimulus is said to be generated 'as described in the neurophysiological experiments being simulated' (Roitman and Shadlen 2002; Shadlen and Newsome 2001), neither held.",
+      "class": "input",
+      "page": 23,
+      "status": "named_source_not_held",
+      "source": "Roitman and Shadlen (2002) and Shadlen and Newsome (2001), not held",
+      "where": "Section A.1 (p. 23); no held note covers the generator"
+    },
+    {
+      "item": "Mapping from dot intensity to the luminance increment I_ij in Eq. 10: the paper gives intensity 255 for dots and 0 for background, but no formula or scale converts these to I_ij, and the magnitude of I_ij sets the transient response through theta_b.",
+      "class": "input",
+      "page": 24,
+      "status": "no_source",
+      "source": null,
+      "where": "Eq. 10 and A.3.1 (p. 24) with A.1 (p. 23)"
+    },
+    {
+      "item": "Frame-to-step mapping: 60 Hz stimulus frames are integrated with a forward Euler step of 0.001 s, and the paper does not say how many steps a frame spans or whether the input is held constant across them.",
+      "class": "numerical-procedure",
+      "page": 23,
+      "status": "no_source",
+      "source": null,
+      "where": "Section A.1 (p. 23) and A.2 (p. 23); the held motion-stage notes 1.12.384 and 1.12.382 also say the frame-time mapping is not printed"
+    },
+    {
+      "item": "Grid boundary handling in the directional stages (V1 short-range filter, competition, long-range filter, MST-to-MT kernel): the paper gives wrap-around only for signal dots (p. 23), and says nothing about kernel support at the 60 by 60 grid edge.",
+      "class": "numerical-procedure",
+      "page": 25,
+      "status": "no_source",
+      "source": null,
+      "where": "Eqs. 15 to 25 (pp. 25 to 26); the held motion-stage notes 1.12.384 and 1.12.382 state that grid boundary conditions are not printed"
+    }
+  ]
+}

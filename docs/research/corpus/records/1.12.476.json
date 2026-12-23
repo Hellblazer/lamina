@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.476",
+  "verdict_note": "Every reported simulation runs layer 4 and layer 2/3 somata under the Hodgkin-Huxley form of eq. (3) on p. 27, and g_K, g_Na, E_K and E_Na are not printed on pp. 1 to 36 (Table 4 on p. 32 gives only E_L), so each simulation needs them chosen from outside the paper.",
+  "title": "Running as fast as it can: How spiking dynamics form object groupings in the laminar circuits of visual cortex",
+  "authors": ["Léveillé", "Versace", "Grossberg"],
+  "year": 2010,
+  "venue": "Journal of Computational Neuroscience (in press; Technical Report CAS/CNS-0009-010)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "spiking-and-oscillation"],
+  "tags": ["slaminart", "bipole-grouping", "illusory-contour", "hodgkin-huxley-spiking", "gamma-synchrony", "horizontal-kernel", "horizontal-summation", "left-right-interneurons", "normalisation", "first-spike-latency", "synchrony-by-binding", "double-exponential-synapse"],
+  "summary": "The paper builds sLAMINART, a spiking version of the LAMINART layer 2/3 circuit. Its pyramidal cells are Hodgkin-Huxley compartments, with Left and Right interneurons that inhibit each other, horizontal Gaussian excitation with distance-dependent delays, and a 51-position one-dimensional network. The authors say the Hodgkin-Huxley dynamics supply the threshold that gives the bipole property without an explicit threshold. The model forms illusory contours inward from two collinear inducers and not outward from one, with first spikes in illusory contours more than 50 ms later than in real ones. It reproduces several V1 data sets (Kapadia 2000, Polat 1998, Crook 2002, Chisum 2003, Gray 1989) and reports gamma-range synchrony of 20 to 40 Hz along a grouped contour.",
+  "named_models": ["sLAMINART", "LAMINART", "SMART"],
+  "mechanisms": [
+    {"name": "Two-against-one bipole grouping", "what_it_does": "Two flanking pyramidal inputs drive both Left and Right interneurons, which normalise each other, so that boundary support from both sides is needed for grouping.", "page": 13},
+    {"name": "Mutual inhibition of Left and Right interneurons", "what_it_does": "Each interneuron population inhibits the other at the same position, and the Left soma receives inhibition only from the Right interneuron (eq. 17). Cited as normalisation to Grossberg (1973).", "page": 31},
+    {"name": "Dendritic excitation and somatic inhibition", "what_it_does": "Layer 2/3 pyramidal dendrites receive horizontal AMPA-like excitation and the soma receives GABA-like inhibition from the interneurons, with the dendrite and soma coupled through an axial term.", "page": 30},
+    {"name": "Horizontal Gaussian kernel", "what_it_does": "Horizontal weights w_mi = g_max exp((m - i)^2 / sigma^2) with sigma = 4.47 over a 7-position kernel. The exponent is printed with a positive sign.", "page": 30},
+    {"name": "Distance-dependent axonal delay", "what_it_does": "Horizontal conduction delay grows linearly with distance, delta = 1 + 3|i - m| ms by eq. (14); the Methods give 3 ms between neighbouring hypercolumns.", "page": 30},
+    {"name": "Hodgkin-Huxley cell dynamics with implicit threshold", "what_it_does": "Compartmental cell equations with sodium, potassium and leak currents and gate kinetics adapted from Traub and Miles (1991), set so that cells have a supercritical Andronov-Hopf bifurcation. The threshold is not set explicitly.", "page": 28},
+    {"name": "Double-exponential synaptic conductance", "what_it_does": "Synaptic conductance rises and decays with time constants tau_r and tau_f after each presynaptic spike, and the synaptic current is multiplied by (E - V).", "page": 29},
+    {"name": "Synchrony by binding", "what_it_does": "Gamma-range synchrony along a grouped contour emerges from the grouping itself, with no separate binding mechanism.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 20,
+    "state_variables": ["V (compartment voltage)", "S (soma)", "D (dendrite)", "n, m, h (gate variables)", "g (synaptic conductance)", "S^L, D^L (Left interneuron soma and dendrite)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 70,
+    "not_printed": ["g_K", "g_Na", "E_K", "E_Na", "double-exponential normalising constant p"],
+    "table_page": "16 (Table 3, synaptic); 32 (Table 4, leak, geometry, axial resistance)"
+  },
+  "integration": {
+    "method": null,
+    "step": "0.05, 0.02 or 0.01 ms",
+    "stated_on_page": "33"
+  },
+  "simulations": [
+    {"name": "Real and illusory contour latency", "figure": "Figure 3", "shows": "First spike latency of the middle bipole cell is more than 50 ms later for the illusory contour at every current from 0.0084 to 0.12 nA.", "inputs_printed": true},
+    {"name": "Long-range completion with a 5-position gap", "figure": "Figure 5", "shows": "Layer 2/3 bipole cells fire across the gap with no outward propagation.", "inputs_printed": true},
+    {"name": "Short-range grouping after Kapadia et al. (2000)", "figure": "Figure 6", "shows": "Flankers-only, target-only and target-with-flankers conditions at 20, 30 and 50 percent contrast.", "inputs_printed": true},
+    {"name": "Long-range modulation after Polat et al. (1998)", "figure": "Figure 7", "shows": "Target-with-flankers activity is higher at low current and falls below target-only at higher current.", "inputs_printed": true},
+    {"name": "Outward propagation after Crook et al. (2002)", "figure": "Figure 8", "shows": "Target and flanker alone and together, and with GABA inactivated at the flanker site; flanker alone gives zero target activity.", "inputs_printed": true},
+    {"name": "Horizontal summation after Chisum et al. (2003)", "figure": "Figure 9", "shows": "Activity against stimulus length at three contrasts: summation at lower contrast and saturation at the highest.", "inputs_printed": true},
+    {"name": "Burst resynchronisation", "figure": "Figure 10", "shows": "Real contour resynchronises within about 100 ms of an input change; illusory contour about 300 ms later.", "inputs_printed": true},
+    {"name": "Synchrony between cell pairs", "figure": "Figure 11", "shows": "Coherence for a full bar and coherent bars is significant; incoherent bars show none; illusory contour has lower spectral power than the full bar.", "inputs_printed": true},
+    {"name": "Local field potential", "figure": "Figure 12", "shows": "Power spectrum of the layer 2/3 LFP with a low gamma peak, reported in the upper 30 Hz to 50 Hz range.", "inputs_printed": true},
+    {"name": "Phase planes and firing rate of a single cell", "figure": "Figure 13", "shows": "Phase planes from eqs (5) to (7) at three input levels, and firing rate against input current.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Short-range grouping: flankers alone, target alone and target with flankers at 20, 30 and 50 percent contrast", "source_cited": "Kapadia et al. (2000)"},
+    {"finding": "Long-range facilitation at low contrast and depression at high contrast with two flankers", "source_cited": "Polat et al. (1998)"},
+    {"finding": "Long-range modulation with one flanker, including the GABA-inactivation condition", "source_cited": "Crook et al. (2002)"},
+    {"finding": "Horizontal summation: activity grows with stimulus length at lower contrast", "source_cited": "Chisum et al. (2003)"},
+    {"finding": "Synchrony between cell pairs for a continuous bar and an illusory contour, in the 20 to 40 Hz range", "source_cited": "Gray et al. (1989)"},
+    {"finding": "Large-scale gamma peak in the local field potential", "source_cited": "Tallon et al. (1995)"},
+    {"finding": "Illusory contours take longer to perceive than real contours (read as consistent with the simulated resynchronisation delay)", "source_cited": "Francis et al. (1994); Meyer and Ming (1988)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "g_K, g_Na, E_K and E_Na are not printed on the pages viewed",
+      "The double-exponential normalising constant p is not printed",
+      "The integrator is not named and no tolerance is given",
+      "Figure 9 baseline conflicts: 0.0408 nA in the caption, 0.048 nA in the text and Methods",
+      "Figure 11 bar width and gap conflict between the Results and the Appendix",
+      "Firing-rate window conflicts: 500 ms after a transient on p. 15, the last second on p. 33",
+      "Delay between neighbouring hypercolumns: eq. (14) gives 4 ms, the Methods give 3 ms",
+      "Eq. (13) has a positive exponent, probably a printed sign error; the note keeps the printed form"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for g_K, g_Na, E_K and E_Na, which the paper does not print",
+      "A value for the double-exponential constant p",
+      "The integrator choice and error tolerance"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1999, 2003, 2007; Grossberg, Mingolla and Ross 1997; Grossberg and Raizada 2000; Raizada and Grossberg 2001, 2003; Yazdanbakhsh and Grossberg 2004 (LAMINART)", "relation": "extends"},
+    {"work": "Grossberg and Versace (2008) (SMART)", "relation": "uses"},
+    {"work": "Hodgkin and Huxley (1952)", "relation": "uses"},
+    {"work": "Traub and Miles (1991)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg and Swaminathan (2004); Yazdanbakhsh and Grossberg (2004)", "relation": "cites-for-parameters"},
+    {"work": "Versace et al. (2008) (KInNeSS simulator)", "relation": "uses"},
+    {"work": "VanRullen, Delorme and Thorpe (2001)", "relation": "compares"},
+    {"work": "Domijan, Setic and Svegar (2007)", "relation": "compares"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "compares"},
+    {"work": "Yen, Menschik and Finkel (1999); Yen and Finkel (1998)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Hodgkin and Huxley (1952)",
+    "Traub and Miles (1991)",
+    "Köhn and Wörgötter (1998)",
+    "Grossberg and Swaminathan (2004)",
+    "Yazdanbakhsh and Grossberg (2004)"
+  ],
+  "key_claims": [
+    {"claim": "Bipole grouping can be realised with spiking cells and no explicit threshold, because the Hodgkin-Huxley dynamics supply the threshold", "page": 3},
+    {"claim": "Illusory contours form inward from two collinear inducers and do not spread outward from one inducer", "page": 15},
+    {"claim": "The first spike in the middle of an illusory contour comes more than 50 ms later than in a real contour", "page": 11},
+    {"claim": "Gamma synchrony along a grouped contour (20 to 40 Hz) emerges from the grouping itself, as synchrony by binding", "page": null},
+    {"claim": "Real contours resynchronise within about 100 ms after an input change, and illusory contours about 300 ms later", "page": 21}
+  ],
+  "limits_stated": [
+    "The study addresses horizontal interactions and omits bottom-up and top-down attentional processes, which a future study is to add",
+    "The paper says V2 may behave similarly but does not simulate V2",
+    "The sLAMINART network has no layer 6 and no top-down input, so LAMINART's layer 6 to 4 on-center off-surround and folded feedback are not included",
+    "Exact spike coincidence is not required, but the paper does not state how much spike asynchrony the network tolerates"
+  ],
+  "open_points": [
+    "Whether the Figure 9 simulations used the 0.0408 nA or the 0.048 nA baseline; the pages do not say",
+    "Integrator and error tolerance are not stated; the paper names only KInNeSS and the time step",
+    "The value of the double-exponential constant p is not printed",
+    "Figure 12 noise: the Figure 12 run uses noise in [0, 0.006] nA, but the simulation the Appendix calls shown in Figure 10 has noise set to 0; the pages do not say which configuration Figure 12 plots",
+    "The meaning of the squared coherency in eq. (20) beyond its printed form",
+    "Figure 11 bar width (11 positions on p. 21, 9 on p. 35) and gap (5 on p. 21, 3 on p. 35)",
+    "Firing-rate window: 500 ms after a transient (p. 15) or the last second of a run (p. 33); the note records only the Figure 5 window",
+    "Eq. (13) positive exponent is probably a printed sign error, which the note keeps as printed",
+    "Eq. (14) gives 4 ms between neighbouring hypercolumns; the Methods give 3 ms",
+    "Table 4 row identity of the 0.032 mm dendrite length; the text layer and the page view disagree",
+    "No publication year is printed; 2010 is the catalog year and matches the revision date",
+    "Figure 11 says significant coupling for the full bar and coherent bars; the 20 to 40 Hz range is wider than the single peak shown in Figure 11"
+  ],
+  "lamina": [
+    "kernel: no shunting rate form; the cell and synapse dynamics are Hodgkin-Huxley conductance equations (eqs 1 to 4 and 9)",
+    "pathway: double-exponential synaptic conductance (eq 10), Gaussian horizontal kernel (eq 13) and distance-dependent delay (eq 14); no learning laws, no habituative gates",
+    "layer: layer 4 and layer 2/3 pyramidal cells with Left and Right interneurons; no layer 6",
+    "laminart: sLAMINART is a spiking, V1-only LAMINART layer 2/3 network without layer 6 or top-down input",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: none",
+    "learning: none"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note gives no single verdict word. It records a page-view audit of pp. 1 to 35 (Audit A), a sentence audit (Audit B), an equation reconciliation with a second transcription (74 values, 0 different), and two Codex reconciliations with their corrections.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit B equation or value doubts", "Figure 12 noise configuration"]
+  }
+}

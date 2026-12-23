@@ -1,0 +1,171 @@
+{
+  "tumbler": "1.12.477",
+  "verdict_note": "The paper proposes the LAMINART and 3D LAMINART mechanisms and prints no equations on any page (Equations section; equation table has zero rows), so kind is theory-no-equations and the port verdict stays not-a-model, since the paper prints no model equations to build (Equations section; Port assessment, PDF 2 to 82).",
+  "title": "How Does the Cerebral Cortex Work? Development, Learning, Attention, and 3D Vision by Laminar Circuits of Visual Cortex",
+  "authors": ["Grossberg, S."],
+  "year": 2003,
+  "venue": "Behavioral and Cognitive Neuroscience Reviews (invited article; volume and pages not stated in the extracted text; Boston University Technical Report CAS/CNS TR-2003-005)",
+  "kind": "theory-no-equations",
+  "family": ["laminar-vision", "boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "laminart",
+    "3d-laminart",
+    "folded-feedback",
+    "bipole",
+    "obligate-cells",
+    "disparity-filter",
+    "filling-in-across-depth",
+    "habituative-reset",
+    "attention-priming",
+    "art-matching",
+    "necker-cube",
+    "correspondence-problem"
+  ],
+  "summary": "This invited review presents Grossberg's laminar-circuit theory of primary and secondary visual cortex, the LAMINART family and its 3D extension. It argues that one layered circuit supports development, learning, boundary grouping, attention and 3D vision. The main claims are that the layer 6-to-4 on-center off-surround realizes top-down attentional priming and ART matching, that layer 2/3 bipoles and layer 3B binocular matching rest on a balance of excitation and inhibition, and that a V2 pale-stripe disparity filter with V4 filling-in handles stereopsis and surfaces. The paper extends the account to slanted surfaces, Necker-cube bistability and habituative reset. It prints no equations or model constants, and its simulations are shown as figures with no fit measure.",
+  "named_models": ["LAMINART", "3D LAMINART", "FACADE", "SOS (Spatial Object Search)", "Grossberg and Swaminathan (2003) slanted-surface model", "ART"],
+  "mechanisms": [
+    {"name": "Layer 6-to-4 on-center off-surround (folded feedback)", "what_it_does": "Top-down or grouping feedback reaches layer 4 through a balanced excitatory and inhibitory path, so the net effect is modulatory; it sets attentional priming and ART matching.", "page": "10, 12, 16"},
+    {"name": "Layer 2/3 horizontal bipole grouping", "what_it_does": "Colinear, co-oriented excitatory connections between pyramidal cells, balanced by disynaptic inhibition through pooled interneurons that inhibit each other.", "page": "23, 27"},
+    {"name": "Preattentive-attentive interface and intercortical folded feedback", "what_it_does": "Layer 2/3 groupings and attention drive the same layer 6-to-4 circuit; strong groupings inhibit weaker ones, and higher-order constraints bias grouping selection.", "page": "8, 16, 18, 21"},
+    {"name": "Binocular matching in layer 3B with obligate balance", "what_it_does": "Excitation from monocular layer 4 cells balanced by inhibition from layer 3B interneurons, so binocular cells respond to left and right inputs of roughly equal size.", "page": "31, 32, 33, 44, 47"},
+    {"name": "V2 pale-stripe disparity filter", "what_it_does": "Adds monocular boundary outputs to all depth planes along lines of sight and removes most monocular boundaries not at the correct depth, using line-of-sight and across-depth inhibition.", "page": "33, 34, 35, 39, 40"},
+    {"name": "Layer 5-to-6 horizontal connections and 3D grouping loop", "what_it_does": "Proposed outward connections that close a 2/3A-6-4-3B-2/3A feedback loop selecting 3D groupings; attention enters from layer 6 of a higher area. These are proposals, not simulated results.", "page": "47, 48"},
+    {"name": "Angle cells and disparity-gradient cells", "what_it_does": "Context-sensitive cells that group object fragments at several depths, with monocular angle cues biasing which disparity-gradient cell wins the competition; the slanted-surface extension.", "page": "51, 52"},
+    {"name": "Filling-in across depth with boundary barriers", "what_it_does": "Surfaces fill outward until a boundary is reached; a boundary is a strong barrier at its preferred depth and a weak barrier at nearby depths, so each depth has closed compartments.", "page": "36, 55, 56"},
+    {"name": "Habituative transmitter reset", "what_it_does": "Activity-dependent habituation that causes antagonistic rebound after an input offset, giving the reset and the bistable switch; no circuit diagram is given.", "page": "54, 55"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "synaptic weights",
+      "gains",
+      "time constants",
+      "kernel widths",
+      "rectification and divisive-normalization constants",
+      "habituation rates",
+      "filling-in rates",
+      "disparity and binocular shift parameters",
+      "layer 3B interneuron weights",
+      "width and gain of the Gaussian attentional input"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Attention on V2 target and distractor (Simulation 1)", "figure": "Figure 3e (PDF 13)", "shows": "Layer 2/3 output over 0 to 350 ms for target alone, distractor plus target, and distractor plus attended target; the last is suppressed by the distractor and restored by spatial attention, as in Reynolds et al. (1999). Values read from plot axes.", "inputs_printed": true},
+    {"name": "Curve tracing along a boundary (Simulation 2)", "figure": "Figure 4c (PDF 17)", "shows": "Target and distractor curve output over 0 to 700 ms: both peak near 0.19 then fall, and the target curve rises to a plateau near 0.072 while the distractor falls to about 0.045.", "inputs_printed": null},
+    {"name": "Colinear flank facilitation and suppression (Simulation 3)", "figure": "Figure 5c (PDF 24)", "shows": "Layer 4 activity at the target position against target contrast from 7 to about 23 percent, with and without colinear flanks; flanks raise the response at low contrast and lower it at high contrast, as in Polat et al. (1998).", "inputs_printed": true},
+    {"name": "Smallman and McKee control correspondence case (Simulation 4)", "figure": "Figure 12a (PDF 39)", "shows": "V1 binocular boundaries, V2 initial and final boundaries, and V4 surfaces per depth plane for two bars per eye; matches the perception of two identical far bars.", "inputs_printed": true},
+    {"name": "Complex correspondence case (Simulation 5)", "figure": "Figure 12b (PDF 39)", "shows": "False matches in the second V2 plot are suppressed by correct matches through line-of-sight inhibition in the disparity filter. Stimulus counts not given.", "inputs_printed": null},
+    {"name": "Venetian blind illusion", "figure": null, "shows": "Short sloping ramps of the percept from two gratings of different frequency in the two eyes, stated in text only; no figure.", "inputs_printed": false},
+    {"name": "da Vinci stereopsis display (Simulation 7)", "figure": "Figure 13a (PDF 41)", "shows": "Thin bar seen behind the thick bar at the depth where the right edges fuse; the thin bar's left edge is added to all V2 disparity planes and V4 fills in enclosed regions.", "inputs_printed": true},
+    {"name": "Gillam, Blackburn and Nakayama display (Simulation 8)", "figure": "Figure 13b (PDF 41)", "shows": "Two thin bars, one near and one far, from monocular gaps inducing stereopsis.", "inputs_printed": true},
+    {"name": "Attention along an illusory contour", "figure": null, "shows": "Flow of attention along an illusory contour, as cited to Raizada and Grossberg (2001); prose only.", "inputs_printed": false},
+    {"name": "Layer 2/3 and layer 6-to-4 connections forming in development", "figure": null, "shows": "Connections forming in development, as cited to Grossberg and Williamson (2001) and Grossberg and Seitz (2003); prose only.", "inputs_printed": false},
+    {"name": "Bistable oscillation between two 3D Necker-cube representations", "figure": null, "shows": "Oscillation between two 3D representations of a Necker cube, as cited to Grossberg and Swaminathan (2003); prose only, no protocol or result.", "inputs_printed": false},
+    {"name": "Slanted surface from differential filling-in across depths", "figure": "Figure 17 is a schematic only", "shows": "Slanted surface produced by filling-in across depths, cited to Grossberg and Swaminathan (2003); prose only, no protocol or result.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Target suppressed near a distractor in V2, with spatial attention restoring the response", "source_cited": "Reynolds, Chelazzi and Desimone (1999)"},
+    {"finding": "Enhancement of V1 firing spreads along an attended curve with distance-dependent delay", "source_cited": "Roelfsema, Lamme and Spekreijse (1998)"},
+    {"finding": "Flow of attention along an illusory contour", "source_cited": "Moore, Yantis and Vaughan (1998)"},
+    {"finding": "Contrast-dependent collinear facilitation and suppression in cat V1", "source_cited": "Polat et al. (1998)"},
+    {"finding": "Bipole grouping and suppression in V2 and V1 layer 2/3", "source_cited": "von der Heydt, Peterhans and Baumgartner (1984); Tucker and Katz (2003a, 2003b); Ramsden, Hung and Roe (2001)"},
+    {"finding": "Correspondence and Panum's limiting case; the Venetian blind illusion", "source_cited": "Smallman and McKee (1995); McKee et al. (1994); Howard and Rogers (1995)"},
+    {"finding": "da Vinci stereopsis, and monocular gaps inducing stereopsis", "source_cited": "Nakayama and Shimojo (1990); Gillam, Blackburn and Nakayama (1999)"},
+    {"finding": "Depth-dependent filling-in with contained or leaking fills in 3D illusory surfaces", "source_cited": "Carman and Welch (1992); Liinasuo et al. (2000)"},
+    {"finding": "Necker-cube bistability and slanted or curved surface percepts", "source_cited": "Kawabata (1986); Tse (1999)"},
+    {"finding": "Rebound after offset and habituation in visual cortex", "source_cited": "Ringach et al. (1999); Abbott et al. (1997)"},
+    {"finding": "Attention gates plasticity; top-down input controls plasticity in bat inferior colliculus", "source_cited": "Ahissar and Hochstein (1993); Gao and Suga (1998)"},
+    {"finding": "Binocular-only cells in macaque V1 (about 40 percent of tuned excitatory cells) and fewer in cat", "source_cited": "Poggio and Talbot (1981); Anzai et al. (1995)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No equations are printed in the text or on the 31 pages viewed as images.",
+      "No model constant has a printed value; the parameter table has no model rows.",
+      "No numerical method, step size or solver is named.",
+      "Sign and kernel of the connections are given in words, except excitatory and inhibitory marks in Figures 2, 6, 15 and 16.",
+      "The wiring of Figure 8 could not be traced reliably at printed resolution.",
+      "Whether V1 bipoles fire or only modulate is stated as undecided.",
+      "The layer 5-to-6 and top-down wiring are proposals, not simulated results."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Time constants, weights, gains and kernel widths of every stage.",
+      "Form of divisive normalization in layer 4.",
+      "Habituation law and filling-in equation with barrier strengths.",
+      "Disparity filter weights and line-of-sight and across-depth inhibition.",
+      "Layer 2/3 bipole and layer 3B obligate balance values.",
+      "Developmental laws for layer 5-to-6 and layer 2/3 connections, from Grossberg and Williamson (2001) and Grossberg and Seitz (2003).",
+      "The model equations of LAMINART, 3D LAMINART and the slanted-surface model, from Raizada and Grossberg (2001), Grossberg and Howe (2003) and Grossberg and Swaminathan (2003)."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1976, 1980)", "relation": "uses"},
+    {"work": "Raizada and Grossberg (2001)", "relation": "uses"},
+    {"work": "Grossberg and Raizada (2000)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a, 1985b)", "relation": "uses"},
+    {"work": "Grossberg and McLoughlin (1997); McLoughlin and Grossberg (1998)", "relation": "extends"},
+    {"work": "Grossberg and Howe (2003)", "relation": "extends"},
+    {"work": "Grossberg and Swaminathan (2003)", "relation": "uses"},
+    {"work": "Grossberg and Williamson (2001)", "relation": "uses"},
+    {"work": "Ohzawa, DeAngelis and Freeman (1990)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Layered circuits of visual cortex realize development, learning, perceptual grouping, attention and 3D vision through bottom-up, horizontal and top-down interactions.", "page": 2},
+    {"claim": "The layer 6-to-4 on-center off-surround realizes top-down attentional priming and ART-style matching, and top-down attention acts as a modulatory on-center off-surround.", "page": "12, 14"},
+    {"claim": "Layer 2/3 bipole grouping and layer 3B binocular matching rest on the same balance of excitation and inhibition that stabilizes development.", "page": "11, 12, 44, 46"},
+    {"claim": "3D LAMINART explains and simulates a larger set of stereopsis and 3D surface data than before; the pages do not back this with results.", "page": 30},
+    {"claim": "Every relevant neurophysiological and anatomical datum the author knows supports the model.", "page": 44}
+  ],
+  "limits_stated": [
+    "V3, V3A and MT are not in the 3D model, and the function of V3A is contested.",
+    "Whether V1 bipoles fire or only modulate is open and undecided.",
+    "The 3D model treats only achromatic lightness and does not treat chromatic filling-in.",
+    "The slanted and curved extension is initial work, and Figure 8 covers only 3D planar surfaces.",
+    "The micro-architecture of attention is analysed inside a larger global control that the article does not analyse.",
+    "The biased-competition concept lacks a precise anatomical realization.",
+    "Developmental and associative claims for layer 5-to-6 and top-down wiring are proposals, not simulated results.",
+    "FACADE constraints not yet modelled in a laminar context remain to be fitted to 3D LAMINART circuitry.",
+    "Whether ART-like mechanisms specialize within other cortical areas remains to be seen."
+  ],
+  "open_points": [
+    "Volume and page numbers of the venue are not stated in the extracted text.",
+    "The layer of the V2 disparity filter is given as possibly layer 4 (PDF 35) and possibly layer 3B (PDF 34).",
+    "The line that the five principles on PDF 44 refer to the five constraints on PDF 31 to 34 is an inference and was left unverified against the page.",
+    "The Figure 3 caption's conditional phrase about a hypothetical attended distractor conflicts in wording with the legend; the note reads the caption as describing a hypothetical case.",
+    "Figure 3e, Figure 4 and the Figure 5 contrast range were read from plots and are approximate.",
+    "Figure 15 caption says the cells are black, but the image shows open white circles.",
+    "Simulation 5 gives no stimulus counts; the Venetian blind simulation has no figure.",
+    "The Grossberg and Swaminathan bistability and slanted filling-in simulations are described in prose only, with no protocol or result.",
+    "The count of pages viewed as images differs between the segment page logs and the master; the master count of 37 of 82 is used here.",
+    "The extracted text has duplicated passages and damaged reference fragments; the note does not settle which copy is the printed one in every case."
+  ],
+  "lamina": [
+    "layer: layer 6-to-4 on-center off-surround, layer 4 to 3B binocular matching with obligate balance, layer 2/3 bipole grouping, and the proposed layer 5-to-6 loop (PDF 10, 31 to 32, 47 to 48).",
+    "pathway: habituative transmitter reset and bistable switch are described in words only (PDF 54 to 55); development of horizontal and 5-to-6 connections is proposed, with no law printed (PDF 47 to 48).",
+    "match: the layer 6-to-4 on-center off-surround is the ART matching and priming circuit, and the pre-attentive grouping as its own attentional prime (PDF 12, 21 to 23).",
+    "fillingin: boundary-gated filling-in across depth with weaker barriers at nearby depths, shown as a schematic with no equation (PDF 55 to 56).",
+    "laminart: the LAMINART circuit of Figure 2 and its 3D extension with the V2 pale-stripe disparity filter and V4 filling-in (PDF 10, 31 to 34, 36).",
+    "kernel: none; the shunting rate and signal functions do not appear, and sign and kernel of the connections are given in words only (PDF 10).",
+    "cartword, listparse, kg14, lightness: none."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line. The Merge repair check samples 26 statements, all matching the page image, with 0 wrong, 0 unsupported and 0 corrected.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Page views (image-view count conflicts with segment page logs)",
+      "Merge repair (five-principles line on PDF 44 left unverified)"
+    ]
+  }
+}

@@ -1,0 +1,349 @@
+{
+ "tumbler": "1.89.34",
+ "verdict_note": "Kind model stands and the port verdict stays partly: the FLETE equations 1 to 27 (PDF 26 to 42) and the VITE equations of Fig. 2 (PDF 11) are printed, but no page states an integration method or step, so every reported simulation, including the equilibrium runs of figs. 9 and 10 (PDF 33), needs a procedure chosen from outside, and fig. 9 also needs initial conditions the paper does not print.",
+ "title": "Adaptive neural networks for control of movement trajectories invariant under speed and force rescaling",
+ "authors": [
+  "Bullock, D.",
+  "Grossberg, S."
+ ],
+ "year": 1991,
+ "venue": "Human Movement Science 10, 3-53",
+ "kind": "model",
+ "family": [
+  "learning-laws",
+  "motor-control"
+ ],
+ "tags": [
+  "vite",
+  "flete",
+  "position-code-invariance",
+  "go-signal",
+  "co-contraction",
+  "size-principle",
+  "renshaw-inhibition",
+  "moment-arm-compensation",
+  "cerebellar-gain",
+  "synchrony-staggered-onsets",
+  "velocity-asymmetry",
+  "nonspecific-signals"
+ ],
+ "summary": "Bullock and Grossberg present two motor-control modules. VITE generates multi-joint trajectories whose speed is set by a nonspecific GO signal that multiplies a difference vector between target and present position; the paper argues this explains Fitts' and Woodworth's laws and gives synchronous offsets under staggered onsets. FLETE models opponent spino-muscular control so that muscle length and tension are factored: a co-contractive signal added to both channels is kept from rotating the joint by Renshaw competition. Simulations show joint angle generally under 1 degree outside the saturation range while force varies widely, learned gains compensate moment-arm variation, and more co-contraction lowers joint compliance. Transients and tri-phasic bursts are deferred.",
+ "named_models": [
+  "VITE",
+  "FLETE",
+  "Renshaw-IaIN pathway",
+  "cerebellar adaptive gain model"
+ ],
+ "mechanisms": [
+  {
+   "name": "VITE difference vector gated by GO",
+   "what_it_does": "d/dt V_i = alpha(-V_i + T_i - P_i) and d/dt P_i = [V_i]^+ G: the present position command moves toward the target at a rate set by the nonspecific GO signal.",
+   "page": "11"
+  },
+  {
+   "name": "Multiplicative DV-times-GO rule",
+   "what_it_does": "GO scales every difference-vector component at the outflow gate, so staggered onsets give synchronous offsets; adding G to each V_i would not do this, per the text.",
+   "page": "13 to 14"
+  },
+  {
+   "name": "Co-contraction threat under the size principle",
+   "what_it_does": "A signal P added to both opponent channels leaves the limb at the same position only when the two channel gains match; the size principle makes them differ.",
+   "page": "28 to 29"
+  },
+  {
+   "name": "Renshaw-IaIN predicted-error compensation",
+   "what_it_does": "Opponent Renshaw populations compute a predicted error from unequal amplification of co-contractive input; it inhibits alpha MN1 directly and disinhibits alpha MN2 through IaIN1, so the error is zeroed before a rotation error occurs.",
+   "page": "30 to 33"
+  },
+  {
+   "name": "Mutual Renshaw inhibition (R_i R_j term)",
+   "what_it_does": "Opponent Renshaw populations compete, making motoneuron force approximately linear in P; without it the returns diminish.",
+   "page": "32 to 33"
+  },
+  {
+   "name": "Spindle error gate chi E_i",
+   "what_it_does": "Spindle output E_i = W_i enters the alpha and Ia equations when chi is nonzero; the first Renshaw simulations set chi = 0.",
+   "page": "32, 40, 42"
+  },
+  {
+   "name": "Learned cerebellar gain g(A1, A2)",
+   "what_it_does": "Scales the two descending signals with opposite signs, S1 = (1 - g)(A1 + P) and S2 = (1 + g)(A2 + P); dg/dt = eps(E2 - E1) raises g when E2 > E1, which compensates moment-arm variation.",
+   "page": "39 to 40"
+  },
+  {
+   "name": "Reactive plus predictive compensation",
+   "what_it_does": "Fast spindle-driven reactive correction is kept partial to avoid tremor; length-error feedback also trains slow predictive gains, so compensation can be nearly complete before a disturbance.",
+   "page": "43 to 44"
+  }
+ ],
+ "equations": {
+  "numbered_count": 27,
+  "state_variables": [
+   "V_i",
+   "P_i",
+   "C_i",
+   "M_i",
+   "R_i",
+   "I_i",
+   "N_i",
+   "U_i",
+   "W_i",
+   "X_i",
+   "g",
+   "theta"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 21,
+  "not_printed": [
+   "mass m and damping n of eqs. 8 and 14",
+   "learning rate epsilon of eq. 20",
+   "relaxation rate delta of eq. 2",
+   "VITE averaging rate alpha",
+   "constant k of eq. 26",
+   "phi for eqs. 21 and 27 beyond the statement after eq. 10",
+   "initial values of A1, A2 and P for fig. 9",
+   "GO time course beyond the drawn ramp",
+   "TPM-to-TPC mapping"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Synchrony under staggered onsets",
+   "figure": "Fig. 4",
+   "shows": "Contraction offsets stay near-synchronous as GO grows; the spread across onsets goes from about 20 ms to about 100 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Velocity profiles for equal GO",
+   "figure": "Fig. 5 a, b",
+   "shows": "Bell-shaped dP/dt for 20 and 60 unit movements of 500 ms superimpose after rescaling.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Symmetry ratios for small, medium and large GO",
+   "figure": "Fig. 5 c to f",
+   "shows": "Symmetry ratios .40, .45 and .49; symmetrisation rises with speed.",
+   "inputs_printed": null
+  },
+  {
+   "name": "FLETE equilibrium with Renshaw feedback",
+   "figure": "Fig. 9",
+   "shows": "Without Renshaw feedback, changing P gives large rotations; with it, joint excursions are generally under 1 degree outside the saturation range while force varies widely.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Mutual Renshaw inhibition",
+   "figure": "Fig. 10",
+   "shows": "With mutual inhibition force rises roughly linearly in P; without it returns diminish, and without force feedback the range widens and shifts off centre.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Moment-arm compensation by learned gains",
+   "figure": "Fig. 11",
+   "shows": "Learned gains g keep joint angle and muscle length invariant as A1 - A2 varies, with angle-dependent moment arms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Compliance under imposed torque",
+   "figure": "Fig. 13",
+   "shows": "Angular displacement falls as P rises; higher co-contraction reduces compliance, and full load compensation is not reached at any P.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Tri-phasic bursts",
+   "figure": null,
+   "shows": "A rapid, reciprocal, ramp-like change in A1 and A2 produces a transient agonist-then-antagonist burst; the paper reports this without numbers and defers it to in-press work.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Fitts' and Woodworth's laws, as emergent speed-accuracy trade-offs",
+   "source_cited": "Bullock and Grossberg 1988a (proof cited there)"
+  },
+  {
+   "finding": "Velocity-profile asymmetry that changes with movement duration (left tail short, right tail long)",
+   "source_cited": "Beggs and Howarth 1972; Zelaznik et al. 1986; Moore and Marteniuk 1986; Ostry et al. 1987; Nagasaki 1989"
+  },
+  {
+   "finding": "Velocity amplification when the target switches during a movement",
+   "source_cited": "Georgopoulos et al. 1981 (monkeys); Goodale et al. 1986 (humans)"
+  },
+  {
+   "finding": "Vector cell activity in area 4 as analogues of the difference vector",
+   "source_cited": "Georgopoulos et al. 1984a; Schwartz et al. 1988"
+  },
+  {
+   "finding": "Pallidal firing that leads movement onset, read as a gradually growing GO signal",
+   "source_cited": "Anderson and Horak 1985"
+  },
+  {
+   "finding": "Rate, nonspecific, accuracy and conjunction effects of a GO pathway",
+   "source_cited": "Horak and Anderson 1984a, 1984b"
+  },
+  {
+   "finding": "Premotor cells correlated with residual distance; reaches to visual targets made without on-line vision",
+   "source_cited": "Ebner 1989; Soechting and Flanders 1989"
+  },
+  {
+   "finding": "Tonic nonselective co-contraction under high-frequency alternating torque",
+   "source_cited": "Humphrey and Reed 1983"
+  },
+  {
+   "finding": "Peak acceleration, isotonic movement after deafferentation, central error correction, profile invariance across distances, and peak-to-average velocity ratio",
+   "source_cited": "Bullock and Grossberg 1988a, 1988b (listed; the paper gives no new comparison)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "VITE alpha (averaging rate) is printed in Fig. 2 but its value is not",
+   "The TPM-to-TPC mapping is not specified",
+   "The GO time course shape and scale are not stated beyond the drawn ramp in Fig. 5 a, b",
+   "Mass m and damping n of eqs. 8 and 14 are not printed",
+   "Learning rate epsilon of eq. 20 is not printed",
+   "Relaxation rate delta of eq. 2 is not printed",
+   "Constant k of eq. 26 is not printed",
+   "phi for eqs. 21 and 27 has no printed value on those pages",
+   "Integration method and step size are not stated",
+   "Initial conditions and the A1, A2, P sweep ranges for fig. 9 are not fully given"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The adaptive TPM-to-TPC mapping, which the paper cites to Gaudiano and Grossberg (1990, 1991, in press) as the planned extension",
+   "An integration method and step size, since the FLETE simulations are equilibrium runs and the paper does not state one",
+   "Values for the unprinted constants (alpha, m, n, epsilon, delta, k, phi for eqs. 21 and 27); the note does not say where they come from"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Bullock and Grossberg 1986, 1988a, 1988b, 1988c, 1989",
+   "relation": "extends"
+  },
+  {
+   "work": "Bullock and Grossberg 1988d, 1989",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg 1970, 1973, 1982",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Kuperstein 1986, 1989",
+   "relation": "uses"
+  },
+  {
+   "work": "Hennemann 1957, 1985",
+   "relation": "uses"
+  },
+  {
+   "work": "Hodgkin and Huxley 1952",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Humphrey and Reed 1983",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Hounsgaard et al. 1986",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Cooke 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Feldman 1986",
+   "relation": "compares"
+  },
+  {
+   "work": "Hogan 1984; Nelson 1983",
+   "relation": "compares"
+  },
+  {
+   "work": "Nagasaki 1989",
+   "relation": "compares"
+  },
+  {
+   "work": "Miller and Scott 1977",
+   "relation": "compares"
+  },
+  {
+   "work": "Kuperstein 1988; Ritter et al. 1989",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Gaudiano and Grossberg (1990, 1991, in press) for the TPM-to-TPC mapping, which the paper does not model",
+  "Grossberg and Kuperstein (1986, 1989) for the cerebellar circuit that would hold the gains (fig. 12 is a simplified design reprinted from them)"
+ ],
+ "key_claims": [
+  {
+   "claim": "VITE explains Fitts' and Woodworth's laws as emergent properties of a network that generates synchronous trajectories at variable speed.",
+   "page": "11 to 13"
+  },
+  {
+   "claim": "The multiplicative DV-times-GO rule gives offset synchrony under staggered onsets across the GO range.",
+   "page": "13 to 14"
+  },
+  {
+   "claim": "With Renshaw feedback and mutual Renshaw inhibition, joint excursions are generally under 1 degree outside the saturation range while force varies widely with co-contraction.",
+   "page": "32 to 33"
+  },
+  {
+   "claim": "Learned gains can compensate moment-arm variation with factorization of length and tension intact.",
+   "page": "41"
+  },
+  {
+   "claim": "Higher co-contraction reduces joint compliance.",
+   "page": "43"
+  }
+ ],
+ "limits_stated": [
+  "The VITE position-code invariance is approximate, with Fitts' law errors that depend on speed.",
+  "The TPM-to-TPC mapping is not modelled; vector associative maps are offered as the way to close it.",
+  "The FLETE simulations concern equilibrium joint angle and ignore force-velocity effects.",
+  "Full load compensation is not reached at any P because the stretch-reflex gain is below unity.",
+  "Continuous reactive feedback must stay small to avoid tremor, so reactive compensation is partial and learned compensation is needed.",
+  "The Renshaw-Ia network cannot compensate moment-arm variation; learned gains are needed.",
+  "Renshaw inhibition from spindle II fibres is not yet in the simulations.",
+  "The simulations gate spindle feedback off, so they test the Renshaw-IaIN circuit without stretch reflexes.",
+  "The lumped model absorbs Renshaw recruitment into the single variable z_i, approximated by A_i + P.",
+  "The first simulations use forces rather than torques in eq. 8, and a simplified force law.",
+  "Transients, tri-phasic bursts and muscle operating characteristics are deferred to later papers.",
+  "The Anderson and Horak (1985) timing data do not rule out GPi as the output stage of a GO generator.",
+  "The authors' A and P do not correspond to Feldman's stretch-reflex parameter lambda.",
+  "The cerebellar circuit that would hold the gains is only a simplified design."
+ ],
+ "open_points": [
+  "Fig. 4 offset times were read from printed labels at 130 dpi.",
+  "Fig. 5 a, b peak values (dP/dt about 69 and 208) and the c to e peaks (about 41, 56, 112) are read from the figure and approximate; the GO scale and shape beyond the drawn ramp are not stated.",
+  "Fig. 9: solid theta ends near 78 degrees; dashed L_1 falls from about 20 to about 19. Read at 200 dpi.",
+  "Fig. 10: upper endpoint near 3.3 and lower near 1.9, read by eye at 170 dpi.",
+  "Fig. 11: solid curve is theta, rising to about 70 degrees; dashed curve is also on the theta axis, from about 90 to about 8; the L_1 scale is a bar with no curve.",
+  "Fig. 13 starting values are read from the figure. The note's statement that all four curves approach zero is a loose reading and was not corrected against the page.",
+  "The paper does not state the integrator, step size, or the values of the unprinted constants listed above."
+ ],
+ "lamina": [
+  "kernel: the alpha, Renshaw, IaIN, gamma and Ib equations (eqs. 10 to 13, 21 to 27) use the shunting competitive form of Grossberg 1973, 1982; eq. 10 is a membrane form.",
+  "pathway: eqs. 12 and 13 carry the Renshaw mutual term R_i R_j, the Omega and rho switches, and the chi-gated spindle input; eq. 25 replaces eq. 9 when chi E_i is nonzero.",
+  "pathway: eq. 20, dg/dt = eps(E2 - E1), is a learning law for the cerebellar gain g, and the gain acts through eqs. 18 and 19.",
+  "match: the Renshaw predicted-error mechanism is a comparison of opponent populations that is zeroed before rotation; it is not ART search or reset.",
+  "layer: none. The paper uses spinal motoneuron, Renshaw and Ia populations, not cortical layers 6, 4 or 2/3."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Parameters (unprinted list)",
+   "Simulations 2, 3, 4, 5, 6 and 7 (figure readings)"
+  ]
+ }
+}

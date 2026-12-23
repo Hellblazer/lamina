@@ -1,0 +1,47 @@
+{
+  "tumbler": "1.89.35",
+  "headline": "Circle-in-the-square classification: one epoch of fuzzy ARTMAP over 100,000 random points reaches 98.0 percent test accuracy (Fig. 5(d), PDF p. 8).",
+  "headline_page": "PDF p. 8 (Fig. 5(d) and the circle-task inputs, Eqs. 40 to 42; checked on the page image); the abstract (p. 1) names the four simulation classes, with the circle task first",
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "Supervised fuzzy ARTMAP classifier; one epoch over 100,000 random points of the circle-in-the-square task reaches 98.0 percent test accuracy on 1000 test points.",
+  "equations_complete": true,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "printed_items": 17,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 0,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 2,
+  "items": [
+    {
+      "item": "Choice parameter alpha for the circle run: p. 8 gives only alpha approximately 0 (the conservative limit) for ART_a and ART_b, and p. 3 gives alpha >= 0.001 for all simulations; no value is printed for this run",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": "none",
+      "where": "Page 8 text, checked on the page image. The Table IV alpha values (0.001, 0.1, 1.0) belong to the letter task, not this run. Not in titles.tsv or aliases.tsv as a source."
+    },
+    {
+      "item": "Circle radius and centre (the target geometry of the inside/outside label): p. 8 says only inside the circle, and cites the DARPA ANNT benchmark",
+      "class": "input",
+      "page": 8,
+      "status": "named_source_not_held",
+      "source": "DARPA ANNT program (named on p. 8; not held). Wilensky (1990) is named for back-propagation results, not for the geometry, and is not held either (grep of titles.tsv and aliases.tsv returns nothing for DARPA, ANNT or Wilensky).",
+      "where": "Page 8 image; Fig. 5 caption and the circle-task text give no radius or centre. The note's Phenomena item that the circle has half the square's area is not on p. 8 and fixes a size only, not a centre."
+    },
+    {
+      "item": "Sampling distribution of the 100,000 training points and the 1000-point test set: p. 8 says randomly chosen points in the unit square, with no distribution stated",
+      "class": "input",
+      "page": 8,
+      "status": "no_source",
+      "source": "none",
+      "where": "Page 8 text, checked on the page image. Strictly not printed; the uniform reading is assumed, not stated."
+    }
+  ]
+}

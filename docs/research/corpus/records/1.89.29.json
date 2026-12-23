@@ -1,0 +1,91 @@
+{
+  "tumbler": "1.89.29",
+  "verdict_note": "Equations (1) to (5) for fusion ART are printed (pages 4 and 5), but the only reported simulation, the minefield task in Fig. 2 (page 8), needs the ART alpha, beta, gamma and rho values, the TD alpha in Table 1 step 5 (page 7, undefined), and an action selection policy, none of which the paper prints.",
+  "title": "Intelligence Through Interaction: Towards a Unified Theory for Learning",
+  "authors": ["A.-H. Tan", "G. A. Carpenter", "S. Grossberg"],
+  "year": 2007,
+  "venue": "Advances in Neural Networks: ISNN 2007, Nanjing, June 3-7, Proceedings, LNCS 4491 (Part 1), pp. 1094-1103",
+  "kind": "model",
+  "family": ["art-unsupervised", "artmap-supervised", "reinforcement-cogem"],
+  "tags": ["fusion-art", "multi-channel-art", "art-match-reset", "template-learning", "aram", "rule-insertion", "falcon", "td-falcon", "minefield-navigation", "vigilance-one", "q-learning", "bp-q"],
+  "summary": "Tan, Carpenter and Grossberg (2007) propose fusion ART, a multi-channel extension of ART in which K pattern channels share one category field, as a single learning architecture for similarity-based clustering, association, IF-THEN rule instruction and reinforcement. The one quantitative result is a minefield navigation task on a 16 by 16 field with 10 mines. Under delayed rewards, TD-FALCON reaches 90 percent success within about 1000 trials, against more than 40,000 for a BP-Q learner. The paper gives the choice, match and learning equations but no values for the ART constants or the TD alpha. It has no neural data and no cortical model.",
+  "named_models": ["Fusion ART", "ART", "Fuzzy ART", "ARAM", "Cascade ARTMAP (cited for rule insertion)", "FALCON", "TD-FALCON", "BP-Q learner"],
+  "mechanisms": [
+    {"name": "Multi-channel category field (fusion ART)", "what_it_does": "K pattern channels connect bidirectionally to one F2 category field; each channel has its own choice, learning rate, contribution and vigilance.", "page": 4},
+    {"name": "Choice function and winner-take-all competition", "what_it_does": "Each F2 node gets a summed choice value over channels (eq. 1); the node with the largest value wins (eq. 2).", "page": 4},
+    {"name": "Activity readout", "what_it_does": "Copies the fuzzy AND of input and winner weight into each channel (eq. 3).", "page": 4},
+    {"name": "Match test and vigilance", "what_it_does": "The winner must pass a per-channel match test m >= rho (eq. 4).", "page": 4},
+    {"name": "Mismatch reset and match tracking", "what_it_does": "A failed winner's choice is set to 0 for the presentation; vigilance is raised across all channels together until one channel resets.", "page": 5},
+    {"name": "Template learning", "what_it_does": "Winner weights move toward the fuzzy AND of input and weight at rate beta (eq. 5).", "page": 5},
+    {"name": "Commitment and growth", "what_it_does": "An uncommitted node that learns becomes committed and a new uncommitted node is added, so the category field grows with input.", "page": 3},
+    {"name": "Rule insertion with vigilance 1", "what_it_does": "An IF-THEN rule is turned into antecedent and consequent vectors A and B and trained with vigilance 1, giving each rule its own category node.", "page": 6},
+    {"name": "FALCON three-channel architecture", "what_it_does": "Sensory, motor and feedback channels share one category field, for state, action and reward.", "page": 7},
+    {"name": "TD-FALCON temporal-difference estimate", "what_it_does": "Updates a Q(s,a) estimate by a TD error term (Table 1, step 5); alpha and the TD error are not defined in the paper.", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 5,
+    "state_variables": ["w_j^ck (channel weight of F2 node j)", "I^ck (complement-coded input)", "T_j (choice)", "J (winner index)", "x^ck (channel activity)", "m_J^ck (match)", "y_J (F2 activity)", "Q(s,a) (TD estimate, page 7)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["alpha^ck (choice)", "beta^ck (learning rate)", "gamma^ck (contribution)", "rho^ck (vigilance) values", "baseline vigilance", "TD alpha", "discount factor", "BP learning rate and momentum", "action selection policy", "match-tracking step size", "sensor and state encoding in full", "number of input dimensions n"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Minefield navigation, delayed rewards, TD-FALCON versus BP-Q learner", "figure": "Fig. 2a (0 to 3000 trials) and Fig. 2b (0 to 100,000 trials), page 8", "shows": "Success, hit-mine and out-of-time rates against trials. TD-FALCON reaches about 90 percent at 800 to 1000 trials. The BP-Q curve crosses 90 percent near 32,000 trials on the figure, while the text says more than 40,000. Protocol: random start and target, stationary mines within a trial, field regenerated across trials, 30-cycle limit, five sonar inputs and five actions.", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["Fusion ART constants alpha, beta, gamma and rho have no printed values outside rule insertion (vigilance 1)", "TD alpha and TD error are named in Table 1 step 5 but not defined", "Action selection policy is not stated", "Full BP-Q network configuration and learning rates are not printed", "Trial protocol behind the 40,000-trial figure is not given", "Pathway signs and kernels are not printed in Fig. 1", "No rule for choosing the unprinted constants"],
+    "what_a_port_needs_from_elsewhere": ["Values for alpha, beta, gamma and rho, chosen within the printed ranges", "A TD alpha and discount factor", "An action selection rule", "BP-Q network configuration and learning rates", "Per-channel complement and encoding choices for the minefield state"]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "uses"},
+    {"work": "Tan 1995 (ARAM)", "relation": "extends"},
+    {"work": "Tan 1997 (Cascade ARTMAP rule insertion)", "relation": "uses"},
+    {"work": "Tan 2004 (FALCON)", "relation": "extends"},
+    {"work": "Tan 2006 (self-organizing architecture for reinforcement learning)", "relation": "extends"},
+    {"work": "Tan, Lu and Xiao (TD-FALCON with delayed evaluative feedback; no year, 'to appear')", "relation": "extends"},
+    {"work": "Sutton and Barto 1998", "relation": "cites-for-equations"},
+    {"work": "Gordan and Subramanian 1997", "relation": "compares"},
+    {"work": "Sun, Merrill and Peterson 2001", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "One architecture unifies learning by similarity matching, association, instruction and reinforcement.", "page": 2},
+    {"claim": "The learning is online and incremental, and the category field grows with the input.", "page": 4},
+    {"claim": "Rule insertion with vigilance 1 gives each IF-THEN rule its own category node.", "page": 6},
+    {"claim": "Under delayed rewards, TD-FALCON learns at least an order of magnitude faster than the BP-Q learner on the minefield task.", "page": 9},
+    {"claim": "The framework may serve as a foundation model for developing high-level cognitive information processing.", "page": 10}
+  ],
+  "limits_stated": [],
+  "open_points": [
+    "TD alpha and TD error in the Table 1 update are named but not defined.",
+    "Whether the 1000-trial and 40,000-trial figures come from Fig. 2 or from separate runs is not stated; Fig. 2b reads near 32,000 trials for the 90 percent crossing.",
+    "The immediate-reward runs are described but no results are shown.",
+    "The 200 category node comparison is qualified with 'say' and is approximate.",
+    "The ART constants used in the minefield run are not stated.",
+    "The volume is LNCS 4491 on the cover citation and LNCS 4492 in the page 2 footer.",
+    "The catalog year 2023 is wrong; the paper is dated 2007."
+  ],
+  "lamina": [
+    {"area": "match", "how": "Fuzzy ART choice (eq. 1-2), match test (eq. 4), mismatch reset of the winner and match tracking across channels are the ART search and reset cycle."},
+    {"area": "learning", "how": "Template learning (eq. 5) and rule insertion with vigilance 1 are learning laws for the category field."},
+    {"area": "pathway", "how": "Template learning is a convex-combination weight update; the note labels it instar-type, but the paper does not use that term, and no pathway sign or kernel is printed."},
+    {"area": "kernel", "how": "none: the paper uses fuzzy AND and norm, with no shunting rate or signal function."},
+    {"area": "layer", "how": "none: the paper models no laminar circuit or cortical layer."},
+    {"area": "cartword, listparse, kg14, laminart, lightness, fillingin", "how": "none."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (source of the 1000 and 40,000 trial figures; Fig. 2b reading)", "Phenomena and data (immediate-reward results)", "Parameters (ART constants used in the minefield run)"]
+  }
+}

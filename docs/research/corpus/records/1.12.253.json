@@ -1,0 +1,217 @@
+{
+  "tumbler": "1.12.253",
+  "title": "Biologically Inspired Approaches to Automated Feature Extraction and Target Recognition",
+  "authors": [
+    "Gail A. Carpenter",
+    "Siegfried Martens",
+    "Ennio Mingolla",
+    "Ogi J. Ogas",
+    "Chaitanya Sai"
+  ],
+  "year": 2004,
+  "venue": "AIPR 2004: 33rd Workshop on Applied Imagery Pattern Recognition (Piscataway, NJ: IEEE); Technical Report CAS/CNS TR-2004-008, Boston University",
+  "kind": "model-application",
+  "family": [
+    "artmap-supervised",
+    "boundary-surface-vision",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "bcs",
+    "fcs",
+    "artmap",
+    "bipole-completion",
+    "filling-in",
+    "road-completion",
+    "information-fusion",
+    "class-hierarchy",
+    "cross-validation-strips",
+    "remote-sensing",
+    "classer",
+    "boston-testbed"
+  ],
+  "summary": "The paper proposes combining default BCS/FCS boundary-and-filling-in vision with default ARTMAP recognition for remote-sensing image understanding. It gives two qualitative simulation demonstrations. In the first, an ARTMAP road classification of an aerial image is completed by BCS across gaps caused by overhanging trees and filled in by FCS (Figures 1 and 2). In the second, distributed ARTMAP outputs from inconsistent but accurate labels on Boston Landsat pixels yield a class hierarchy and a per-pixel number of classes (Figures 3 and 4). It also describes CLASSER, a beta batch simulation manager. No accuracy figures, printed equations or parameter values are given.",
+  "named_models": [
+    "default ARTMAP",
+    "default BCS",
+    "default FCS",
+    "BCS/FCS",
+    "ART",
+    "ARTMAP",
+    "CLASSER",
+    "Neural Fusion Module"
+  ],
+  "mechanisms": [
+    {
+      "name": "BCS bipole cooperation with short-range competition",
+      "what_it_does": "Long-range cooperation among orientation-sensitive units, balanced by short-range competition among units of different orientation at nearby positions, completes boundaries across gaps.",
+      "page": 3
+    },
+    {
+      "name": "FCS filling-in",
+      "what_it_does": "Signals diffuse through image areas not blocked by BCS boundary signals.",
+      "page": 3
+    },
+    {
+      "name": "Default ARTMAP recognition",
+      "what_it_does": "Winner-take-all coding in training and distributed coding in testing, applied to feature vectors.",
+      "page": 3
+    },
+    {
+      "name": "Feedback to early vision",
+      "what_it_does": "The labelled recognition map is fed back to the early-vision stage, and FCS returns reconstructed featural information to the recognizer.",
+      "page": 3
+    },
+    {
+      "name": "ART matching rule",
+      "what_it_does": "Interaction of top-down expectation and bottom-up input, named in the Section 2 opening.",
+      "page": 2
+    },
+    {
+      "name": "One-to-many ARTMAP learning",
+      "what_it_does": "Training gives one-to-many and many-to-one label associations on pixels carrying several class labels.",
+      "page": 5
+    },
+    {
+      "name": "Rule production for a class hierarchy",
+      "what_it_does": "Each test pixel gives a set of predicted classes; rules x implies y carry confidence values that place classes on hierarchy levels, antecedents lower and consequents higher. Described, not measured.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "BCS bipole kernel constants",
+      "FCS diffusion constants",
+      "ARTMAP vigilance",
+      "ARTMAP learning rate and choice, match and learning rules",
+      "BCS scale count used in the demonstration",
+      "integration step size"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Road completion",
+      "figure": "Figures 1 and 2",
+      "shows": "Visual result only: ARTMAP labelled map of an aerial image (eight classes) with road gaps from overhanging trees, BCS road boundary completion, and FCS filling-in shown as an arrow back to the map. Figure 2 shows bipole completion for a diagonal orientation over iterations, with the first-iteration panel and a converged panel; the caption says the process converges quickly. No accuracy reported.",
+      "inputs_printed": false
+    },
+    {
+      "name": "Information fusion on Boston testbed",
+      "figure": "Figures 3 and 4",
+      "shows": "Described, not measured: ARTMAP training on Boston pixel features with 13 class labels yields a rule list with confidence values and a class hierarchy; Figure 4 is a schematic of the hierarchy. No rule list, confidence values, rule count or accuracy is printed. Figure 3 is a conceptual illustration, not data.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The BCS bipole kernel, FCS diffusion and ARTMAP choice, match and learning rules are not printed in the text.",
+      "No numerical results are given for either simulation to check a port against.",
+      "The paper prints no numbered or displayed equations and no parameter table."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Grossberg and Mingolla 1985 for the BCS/FCS equations",
+      "Carpenter, Grossberg and Reynolds 1991 for the ARTMAP equations",
+      "Parsons and Carpenter 2003 for map-production procedures",
+      "Simulation parameters and results from a source other than this paper"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg and Mingolla 1985",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg 1987",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Reynolds 1991",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Parsons and Carpenter 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Waxman and colleagues 2000 and 2001",
+      "relation": "uses"
+    },
+    {
+      "work": "Waxman and colleagues 2002 and 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Martens and Ogas 2004",
+      "relation": "extends"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Mingolla 1985",
+    "Carpenter, Grossberg and Reynolds 1991"
+  ],
+  "key_claims": [
+    {
+      "claim": "Default BCS/FCS defines a clean, systematically analysed core algorithm for boundary finding, long-range grouping and filling-in.",
+      "page": 3
+    },
+    {
+      "claim": "Default ARTMAP has simplicity of design and robust performance in many application domains.",
+      "page": null
+    },
+    {
+      "claim": "Feeding recognition results back to early vision is presented as a way to improve image understanding; FCS filling-in gives a more meaningful labeling than local computations.",
+      "page": 3
+    },
+    {
+      "claim": "Inconsistent but accurate labels can yield a consistent class hierarchy and layered maps.",
+      "page": 6
+    },
+    {
+      "claim": "The per-pixel number-of-classes method improves upon the global validated method of Carpenter, Martens and Ogas 2004; no comparison is shown.",
+      "page": 6
+    }
+  ],
+  "limits_stated": [
+    "The text says the global method of Carpenter, Martens and Ogas 2004 would deteriorate if the correct number of output classes varies widely across test pixels; no comparison is shown.",
+    "The paper names no limits of the BCS/FCS core.",
+    "Stated future work is the planned CLASSER family of interconnected open-source tools; CLASSER is in beta."
+  ],
+  "open_points": [
+    "Exact ARTMAP, BCS and FCS equations, parameter values and step sizes are not printed.",
+    "Quantitative results of the fusion method and of the cross-validation strip protocol are not reported.",
+    "Rule count and confidence values of the Figure 4 hierarchy are not given.",
+    "Whether the 20-dimensional Figure 1 vector and the 41-dimensional Neural Fusion Module vector are one vector is not stated.",
+    "CLASSER status beyond the beta statement is not stated."
+  ],
+  "lamina": [
+    "fillingin: FCS diffuses through areas not blocked by BCS boundaries (p. 3); no FCS equation is printed.",
+    "match: the ART matching rule is named as top-down expectation interacting with bottom-up input (Section 2 opening, p. 2); no equation is printed.",
+    "learning: winner-take-all training, distributed testing and one-to-many ARTMAP learning are described in prose (pp. 3, 5); no learning law is printed."
+  ],
+  "note_quality": {
+    "verification_verdict": "Note records Audit A (corrections, no equation rows), Audit B (14 corrections, 7 additions, 2 doubts with no change) and a Codex reconciliation (1 disagree row, codex-wrong; 7 corrections, 2 material). No single verdict label is recorded.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality (catalog metadata wrong; duplicated and spliced text)"
+    ]
+  },
+  "verdict_note": "The paper prints no numbered or displayed model equations (Equations section; the only mathematics is the inline rule x ⇒ y on PDF p. 6), so not-a-model holds although BCS/FCS and ARTMAP are its subject and the note's cited sources hold their equations."
+}

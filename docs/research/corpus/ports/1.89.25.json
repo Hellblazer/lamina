@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.89.25",
+  "headline": "Fig. 1: fifty analog input patterns, each presented once, form thirty-four stable ART 2 categories.",
+  "headline_page": "PDF page 2",
+  "equations_complete": false,
+  "state_variables": 10,
+  "missing_constants": 6,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 8,
+  "one_line": "ART 2 model of stable category learning from analog inputs; its headline simulation groups fifty analog inputs into thirty-four categories after one presentation each.",
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Vigilance value for the Fig. 1 run (not printed on any page)",
+      "class": "constant",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Time-scale ratio epsilon in eq. (1); only 0 < epsilon << 1 is given",
+      "class": "constant",
+      "page": 7,
+      "status": "named_source_not_held",
+      "source": "Hodgkin and Huxley 1952 (Ref. 10), not in the collection; the paper cites it for the membrane form of eq. (1) only",
+      "where": ""
+    },
+    {
+      "item": "Constant A in eq. (1), no value",
+      "class": "constant",
+      "page": 7,
+      "status": "named_source_not_held",
+      "source": "Hodgkin and Huxley 1952 (Ref. 10), not in the collection; the paper cites it for the membrane form of eq. (1) only",
+      "where": ""
+    },
+    {
+      "item": "Constant D in eq. (1), no value",
+      "class": "constant",
+      "page": 7,
+      "status": "named_source_not_held",
+      "source": "Hodgkin and Huxley 1952 (Ref. 10), not in the collection; the paper cites it for the membrane form of eq. (1) only",
+      "where": ""
+    },
+    {
+      "item": "N, the upper index of the F2 nodes (j = M+1 ... N); the number of F2 nodes is not stated",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Fig. 1 settings of a, b, theta, M, c, d and z_ij(0); the paper prints these only for Fig. 8a and in the Fig. 7 caption",
+      "class": "constant",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "The fifty analog input patterns: no numerical values and no generation method; Fig. 1 shows them as plots only",
+      "class": "input",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial bottom-up traces z_ij(0) for the Fig. 1 run; only the bounds of eqs. (28) and (29) are printed, and the paper says random or trained values could be used",
+      "class": "initial-condition",
+      "page": 9,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Composition of the excitatory and inhibitory inputs J+_i and J-_i at each F1 level (eq. 1)",
+      "class": "function-or-kernel",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Gated dipole field dynamics for F2 normalization and reset; eq. (14) gives only a characterization",
+      "class": "function-or-kernel",
+      "page": 8,
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg 1987, ART 1 (Ref. 3), tumbler 1.89.21, is held; its note shows the gated dipole dynamics are cited to Grossberg [10, 27] and not printed",
+      "where": "1.89.21 PDF p. 10: gated dipole field cited, not printed"
+    },
+    {
+      "item": "Integration method and time step for the STM and LTM equations; the paper gives only fast learning",
+      "class": "numerical-procedure",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stopping rule and equilibrium solver for the presentation loop; the paper gives one presentation per input and no stopping rule",
+      "class": "numerical-procedure",
+      "page": 2,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

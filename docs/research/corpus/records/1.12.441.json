@@ -1,0 +1,315 @@
+{
+  "tumbler": "1.12.441",
+  "title": "Laminar Development of Receptive Fields, Maps, and Columns in Visual Cortex: The Coordinating Role of the Subplate",
+  "authors": [
+    "Grossberg, S.",
+    "Seitz, A."
+  ],
+  "year": 2003,
+  "venue": "CAS/CNS Tech Report #02-006 (Boston University); dated August 2002, revised February 2003",
+  "kind": "model",
+  "family": [
+    "laminar-vision",
+    "learning-laws"
+  ],
+  "tags": [
+    "subplate",
+    "orientation-map",
+    "ocular-dominance",
+    "bdnf-multiplier",
+    "habituative-transmitter",
+    "instar-outstar",
+    "weight-conservation",
+    "interlaminar-instar",
+    "layer-6-stability",
+    "horizontal-clusters",
+    "on-off-segregation",
+    "patterned-vision"
+  ],
+  "summary": "Grossberg and Seitz present a developmental model of V1 in which the cortical subplate learns orientation and ocular dominance maps and teaches them to layers 4 and 6, and guides the early clustering of layer 2/3 horizontal connections. The stages run in developmental order: a monocular OFF-only retina-LGN-subplate circuit, a binocular subplate, layer 4, layer 2/3, interlaminar connections, subplate removal, then patterned vision that segregates ON and OFF subfields in layer 4. Reported results: layer 4 copies 80% of subplate peak orientations, layer 6 reaches 93% receptive-field correlation with layer 4 and stays stable after subplate removal, and BDNF changes disrupt ocular dominance columns in the simulations.",
+  "named_models": [
+    "FACADE",
+    "Linsker-type map models",
+    "Grossberg and Williamson (2001) layer 2/3 model"
+  ],
+  "mechanisms": [
+    {
+      "name": "shunting on-center off-surround network",
+      "what_it_does": "Retinal, LGN, subplate and cortical activities obey shunting on-center off-surround equations with Gaussian kernels.",
+      "page": "PDF 43 (eq 1, 2); PDF 45 (eq 8); PDF 46 (eq 12)"
+    },
+    {
+      "name": "threshold-linear and sigmoid signal functions",
+      "what_it_does": "LGN input passes a threshold-linear signal; subplate and cortical outputs pass a sigmoid F = T^n/(T^n + f^n).",
+      "page": "PDF 44 (eq 5, 6)"
+    },
+    {
+      "name": "top-down subplate feedback to LGN",
+      "what_it_does": "Subplate activity feeds back to LGN through outstar-law weights that multiplicatively modulate LGN shunting activity.",
+      "page": "PDF 44 (eq 3, 4, 7)"
+    },
+    {
+      "name": "habituative transmitter gates",
+      "what_it_does": "Each subplate and cortical cell has a transmitter between 0 and 1 whose habituation rate depends on the square of its gated input.",
+      "page": "PDF 45 (eq 10); PDF 47 (eq 13); PDF 48 (eq 17); PDF 49 (eq 21)"
+    },
+    {
+      "name": "instar learning of LGN-to-subplate and LGN-to-layer 4 weights with conservation",
+      "what_it_does": "Feedforward weights follow an instar law gated by the postsynaptic signal, with a term intended to conserve total weight per cell.",
+      "page": "PDF 46 (eq 11); PDF 47 (eq 15); PDF 49 (eq 23)"
+    },
+    {
+      "name": "subplate teaching of interlaminar connections",
+      "what_it_does": "Layer 6-to-4 and layer 4-to-2/3 weights learn by instar laws driven by the subplate-supported signals, so the maps are copied vertically.",
+      "page": "PDF 49 (eq 25); PDF 50 (eq 26 and two-stage substitutions)"
+    },
+    {
+      "name": "BDNF multiplier J(4)",
+      "what_it_does": "A multiplier on layer 4 excitation and inhibition, set to 1 by default and varied to 1.5, 0.5 and 0.1; the authors' inverted-U account of BDNF is not simulated beyond these values.",
+      "page": "PDF 47 (eq 12 with J(4)); PDF 20 to 22"
+    },
+    {
+      "name": "horizontal instar learning in layer 2/3",
+      "what_it_does": "Layer 2/3 horizontal weights learn by an instar law from subplate-driven activity, producing clustered connections.",
+      "page": "PDF 48 (eq 16 to 19)"
+    }
+  ],
+  "equations": {
+    "numbered_count": 26,
+    "state_variables": [
+      "x^(R)",
+      "x^(L)",
+      "x^(S)",
+      "x^(4)",
+      "x^(3)",
+      "x^(6)",
+      "z^(S)",
+      "z^(4)",
+      "z^(3)",
+      "z^(6)",
+      "w^(LS)",
+      "w^(L4)",
+      "w^(L6)",
+      "w^(SL)",
+      "w^(6L)",
+      "w^(3)",
+      "w^(64)",
+      "w^(43)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 67,
+    "not_printed": [
+      "fixed integration time step",
+      "mean and standard deviation of the normal distribution generating retinal input",
+      "form of the luminance distribution for patterned-vision inputs",
+      "spatial limit of the layer 2/3 habituative transmitter",
+      "stopping rule for weight convergence"
+    ],
+    "table_page": "PDF 43-50 (parameter lists after each stage's equations; Appendix A)"
+  },
+  "integration": {
+    "method": "adaptive step-size Runge-Kutta 4,5 for continuous cell activities; Euler for weight learning on a slower time scale; retinal activity computed at steady state",
+    "step": null,
+    "stated_on_page": "PDF 15; PDF 42"
+  },
+  "simulations": [
+    {
+      "name": "orientation tuning in monocular subplate circuit",
+      "figure": "Figure 2 (PDF 16)",
+      "shows": "Orientation map over a 9 by 9 subset and tuning curves for four cells with indices 0.79, 1.00, 0.54 and 0.48.",
+      "inputs_printed": false
+    },
+    {
+      "name": "LGN-subplate weights before and after learning",
+      "figure": "Figure 3 (PDF 17)",
+      "shows": "Initial white-noise LGN-to-subplate weights and uniform subplate-to-LGN weights; oriented weight fields after learning.",
+      "inputs_printed": false
+    },
+    {
+      "name": "ocular dominance and orientation in subplate and layer 4",
+      "figure": "Figure 4 (PDF 19)",
+      "shows": "Ocular dominance and orientation maps for subplate and layer 4 on a 26 by 26 grid; layer 4 copies the subplate map.",
+      "inputs_printed": false
+    },
+    {
+      "name": "subplate ablation with BDNF variation",
+      "figure": "Figure 5 (PDF 21)",
+      "shows": "Ocular dominance and receptive fields at J = 1 and at J = 0.1; the J = 0.1 case has no columns and fainter, less oriented fields.",
+      "inputs_printed": false
+    },
+    {
+      "name": "weight stability against iteration",
+      "figure": "Figure 6 (PDF 22)",
+      "shows": "Correlation of weights with iteration 40,000 over 0 to 80,000 iterations for J = 1.0, 0.5, 0.1 and 1.5.",
+      "inputs_printed": false
+    },
+    {
+      "name": "ON and OFF receptive fields under patterned vision",
+      "figure": "Figure 7 (PDF 23)",
+      "shows": "Connection strengths from ON and OFF LGN layers to four layer 4 cells; ON and OFF subfields occupy different regions. No labelled axes.",
+      "inputs_printed": false
+    },
+    {
+      "name": "layer 2/3 clustered horizontal connections and layer 4-to-2/3 connections",
+      "figure": "Figure 8 (PDF 25)",
+      "shows": "Layer 2/3 horizontal patterns as 5 by 5 blocks, and layer 4-to-2/3 connections as a small spot near the centre of most blocks.",
+      "inputs_printed": null
+    },
+    {
+      "name": "layer 6 development and subplate removal",
+      "figure": "Figure 9 (PDF 27)",
+      "shows": "Intact layer 6-to-4 connections with one central spot per block; after subplate ablation, scattered off-centre spots.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Clustered layer 2/3 horizontal connections present by postnatal day 8, refined at eye opening by growth of existing clusters, and later connecting iso-oriented regions",
+      "source_cited": "Callaway and Katz 1990, 1992; Bosking et al. 1997; Yoshioka et al. 1996"
+    },
+    {
+      "finding": "ON and OFF subfields segregate in layer 4 under patterned vision",
+      "source_cited": "Albus and Wolf 1984; Akerman et al. 2002"
+    },
+    {
+      "finding": "Subplate ablation and BDNF level changes affect ocular dominance column formation",
+      "source_cited": "Ghosh and Shatz 1992, 1994; Kanold et al. 2001; Cabelli et al. 1995, 1997; Berardi and Maffei 1999"
+    },
+    {
+      "finding": "Layers 4 and 6 gain light responsiveness and tuning a week or two before layers 2/3 and 5",
+      "source_cited": "Albus and Wolf 1984"
+    },
+    {
+      "finding": "Ocular dominance columns present by the second postnatal week in cat",
+      "source_cited": "Crair et al. 2001"
+    },
+    {
+      "finding": "Subplate feedforward and feedback connections share an axis of elongation after development",
+      "source_cited": "Murphy et al. 1999"
+    },
+    {
+      "finding": "Monocular, OFF-biased early cortical and retinal activity before eye opening, used to motivate the first model stage",
+      "source_cited": "Albus and Wolf 1984; Weliky and Katz 1999; Wong and Oakley 1996"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "fixed integration time step is not printed anywhere in the paper",
+      "mean and standard deviation of the retinal normal distribution are not printed",
+      "convergence test for 'until the weights converge' is not stated",
+      "eq 26 presynaptic term F(x^(4)) conflicts with the PDF 50 substitution, which sums F(x^(3)) w^(43)",
+      "PDF 49 says the LGN-to-layer 6 instar law conserves total output per LGN cell, but eq 23 sums over LGN inputs at each cortical cell",
+      "PDF 50 Stage 2 removes the subplate term from eqs 4, 12, 13 and 16 but not from eqs 20 and 21",
+      "Figure 10 is cited on PDF 24 but does not exist in the paper"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a fixed time step (not in the paper)",
+      "the retinal input distribution parameters (not in the paper)",
+      "a convergence criterion for weight learning (not in the paper)",
+      "a decision on how to resolve the equation conflicts listed under blockers"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1994, 1997; Grossberg and McLoughlin 1997; Grossberg et al. 2002 (FACADE)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Olson 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Olson and Grossberg 1998",
+      "relation": "compares"
+    },
+    {
+      "work": "Grossberg and Williamson 2001",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg and Raizada 2000",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1968, 1976, 1980; Carpenter and Grossberg 1987",
+      "relation": "uses"
+    },
+    {
+      "work": "Seitz and Grossberg 2001, 2002",
+      "relation": "extends"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The subplate learns orientation and ocular dominance maps and teaches them to layers 4, 6 and 2/3 through known anatomical connections, coordinating columns across layers",
+      "page": "PDF 2; PDF 31"
+    },
+    {
+      "claim": "Layer 4 copies the subplate orientation map: 80% of layer 4 cells share the peak orientation of the underlying subplate cell, and LGN-to-layer 4 fields correlate with LGN-to-subplate fields at 96%",
+      "page": "PDF 20"
+    },
+    {
+      "claim": "Layer 6 develops a map nearly identical to layer 4 (93% receptive-field correlation), and the circuit stays stable after the subplate is removed",
+      "page": "PDF 26"
+    },
+    {
+      "claim": "Clustered layer 2/3 horizontal connections coexist with precise vertical layer 4-to-2/3 connections",
+      "page": "PDF 25 to 26"
+    },
+    {
+      "claim": "ON and OFF subfields segregate in layer 4 under patterned vision, and both even and odd symmetric cells develop",
+      "page": "PDF 23"
+    },
+    {
+      "claim": "BDNF acts as a multiplier with an inverted-U effect: changes in either direction disrupt ocular dominance column formation",
+      "page": "PDF 14; PDF 20 to 22"
+    }
+  ],
+  "limits_stated": [
+    "26 by 26 grid is small: the orientation map is not very smooth and some angles are overrepresented (aliasing toward 45 and 135 degrees)",
+    "ocular dominance columns are only a few cells wide, leaving no room for a full set of orientations",
+    "layer 2/3 clusters are more refined than in vivo because the Difference-of-Gaussian filters have no noise",
+    "each simulation took a day to a month and each iteration 4 seconds to 1 minute",
+    "the BDNF role in the model is only one of several roles BDNF plays",
+    "most test data come from cats and ferrets; species generality (macaque, human) would need model specialisations for species differences",
+    "layer 5 horizontal connections are not modelled explicitly",
+    "patterned-input stimuli model visual objects at small spatial scales (PDF 43)"
+  ],
+  "open_points": [
+    "fixed time step and retinal input distribution (mean and standard deviation) are not printed",
+    "the iteration at which the 80%, 96% and 93% results were measured is not stated",
+    "Gamma(4) is printed as 0.001 on the subplate list; its use in F(x^(4)) rests on the PDF 44 convention, and the layer 4 list does not repeat it",
+    "BDNF values disagree: the text calls J = 0.5 a 50% reduction, while the Figure 5 caption and panels use J = 0.1, which Figure 6 calls a 90% reduction; PDF 20 cites Figure 5 for J = 1.5, which Figure 5 does not show",
+    "whether layer 5 horizontal connections matter for the coordination claim",
+    "whether the ON and OFF coordination in the Conclusion is the same mechanism as map coordination",
+    "run time is given as many months (PDF 18) and as a day to a month (PDF 30)",
+    "the weight-conservation prose and the printed rules of eq 11, 15 and 23 do not give the stated invariant"
+  ],
+  "lamina": {
+    "kernel": "eqs 1, 3, 8, 12, 16, 20 are shunting on-center off-surround equations with the same shunting form (PDF 43 to 49)",
+    "pathway": "habituative transmitters (eqs 10, 13, 17, 21), instar and outstar laws (eqs 7, 11, 15, 19, 23 to 26), and the BDNF multiplier J(4) on layer 4 terms",
+    "layer": "layers 6, 4 and 2/3 are modelled as role kernels with subplate-driven inputs (eqs 12 to 13, 16 to 17, 20 to 21)",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none stated in the note; the V1 layer 6, 4 and 2/3 interlaminar links are not connected to LAMINART in the note",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "none",
+    "learning": "instar and outstar laws with weight conservation and interlaminar teaching (eqs 7, 11, 15, 23 to 26; PDF 46 to 50)"
+  },
+  "note_quality": {
+    "verification_verdict": "The note records no single overall verdict. Audit A confirmed all 27 equation rows and the parameter values with no change; Audit B corrected 23 sentences; the equation reconciliation against a second transcription found 0 differing rows and 0 differing constants; the Codex second pass found 0 disagreeing table rows and made 13 corrections to the note.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Parameters",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The equations and all 67 named constants are printed (PDF 43 to 50), but the fixed integration step (PDF 15, 42) and the mean and standard deviation of the retinal input distribution (PDF 42), which drive every reported simulation, are not printed anywhere in the paper."
+}

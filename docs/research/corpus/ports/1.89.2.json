@@ -1,0 +1,108 @@
+{
+  "tumbler": "1.89.2",
+  "headline": "Simulation I: visually guided reaches by the babbling-trained DIRECT arm, with trajectories matching linear interpolation in spherical coordinates (Figure 8a, with Figure 7b).",
+  "headline_page": "PDF p. 28",
+  "one_line": "DIRECT learns spatial-direction-to-joint-rotation maps by babbling; its headline simulation shows visually guided three-joint reaches following linear interpolation in spherical coordinates.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_total": 11,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 2,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 10,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "alpha and beta of equation (8), R = alpha v6 + beta (distance fit)",
+      "class": "constant",
+      "page": "33",
+      "status": "no_source",
+      "source": null,
+      "where": "Equation (8) on PDF p. 33; no values printed on the page image, and the paper names no source."
+    },
+    {
+      "item": "x_eye and y_eye, eye position in equations (27) and (28)",
+      "class": "constant",
+      "page": "54",
+      "status": "no_source",
+      "source": null,
+      "where": "Equations (27) and (28) on PDF p. 54; no values printed."
+    },
+    {
+      "item": "PDM_ms cell window bounds d_i^(k-) and d_i^(k+) (direction) and a_j^(k-) and a_j^(k+) (joint), equations (11) and (12)",
+      "class": "constant",
+      "page": "36",
+      "status": "no_source",
+      "source": null,
+      "where": "Equations (11) and (12) on PDF p. 36; the zone counts (30 direction zones of 12 degrees, 7 zones per joint) are printed, the window bounds are not."
+    },
+    {
+      "item": "PPM_m cell window bounds a_j^(k-) and a_j^(k+) (joint-space boxes), equation (17)",
+      "class": "constant",
+      "page": "40",
+      "status": "no_source",
+      "source": null,
+      "where": "Equation (17) on PDF p. 40; 25 zones per joint are printed, the bounds are not."
+    },
+    {
+      "item": "Self and other gate that routes visual input to PPV_s or TPV_s",
+      "class": "function-or-kernel",
+      "page": "25; Figure 5 on p. 71",
+      "status": "no_source",
+      "source": null,
+      "where": "PDF p. 25 and Figure 5 on p. 71 give the gate in outline only; no equations are printed for it."
+    },
+    {
+      "item": "Rule that sets the PDM_ms cell activity c_k from its input I_k",
+      "class": "function-or-kernel",
+      "page": "36-37",
+      "status": "no_source",
+      "source": null,
+      "where": "Equations (10) and (13) use c_k. PDF p. 37 prints c_max = 1.0 and next-largest values of 0.5 early and 0.2 late in training, but no mapping from I_k to c_k."
+    },
+    {
+      "item": "Target positions for the reaches (fingertip targets of Figure 7a, used as Figure 8 targets)",
+      "class": "input",
+      "page": "28; Figures 7a and 8 on PDF pp. 73-74",
+      "status": "named_source_not_held",
+      "source": null,
+      "where": "The targets are the fingertip data of Hollerbach, Moore and Atkeson (1986). That work is not in pipeline/titles.tsv or pipeline/aliases.tsv, so its target coordinates cannot be confirmed from a held note."
+    },
+    {
+      "item": "Distribution of random initial joint configurations for training trials",
+      "class": "initial-condition",
+      "page": "26",
+      "status": "no_source",
+      "source": null,
+      "where": "PDF p. 26 gives a new random configuration on trial 1 and on every tenth trial; no distribution is printed."
+    },
+    {
+      "item": "Joint configuration at the start of each performance reach",
+      "class": "initial-condition",
+      "page": "27-28",
+      "status": "no_source",
+      "source": null,
+      "where": "PDF p. 27 loads the target into TPV_s and holds it; the note records no start configuration for the reach."
+    },
+    {
+      "item": "Discretisation of the learning equations (14) and (21) and the map equations (18) to (20)",
+      "class": "numerical-procedure",
+      "page": "38, 41",
+      "status": "no_source",
+      "source": null,
+      "where": "The fourth-order Runge-Kutta step with dt = 0.4 on PDF p. 26 is stated for the arm only; the note records no other method or step for these equations."
+    },
+    {
+      "item": "Stopping rule for a performance reach: tolerance on DV_s and run length",
+      "class": "numerical-procedure",
+      "page": "15-17, 27-28",
+      "status": "no_source",
+      "source": null,
+      "where": "The text says movement self-terminates when DV_s reaches zero (PDF pp. 15-17). No numerical tolerance or step count is printed."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+ "tumbler": "1.12.566",
+ "title": "Lightness and Retinex theory",
+ "authors": [
+  "Edwin H. Land",
+  "John J. McCann"
+ ],
+ "year": 1971,
+ "venue": "Journal of the Optical Society of America, 61(1), 1-11",
+ "kind": "model",
+ "family": [
+  "boundary-surface-vision"
+ ],
+ "tags": [
+  "retinex",
+  "lightness",
+  "sequential-product",
+  "reset-rule",
+  "bridge-pairs",
+  "colour-sensation",
+  "ratio-of-integrals",
+  "path-averaging"
+ ],
+ "summary": "Land and McCann set out a retinex scheme for lightness. Lightness is computed from ratios of luminance at adjacent receptor pairs, multiplied along a path. A reset rule restarts the product at any area whose reflectance is higher than the running start, so the path finds the highest reflectance without a comparison standard. The authors argue that colour sensation involves at least three such systems, one per cone class. They report a built photocell machine, three equivalent sequential-product models, and worked examples whose outputs match reflectance ratios. Averaging two paths gives outputs closer to the reflectances than either path alone by squared error, though not by absolute error. Observer results on colour names under goggles and brief flashes are reported without figures. The paper has no numbered equations.",
+ "named_models": [
+  "Retinex",
+  "sequential product model"
+ ],
+ "mechanisms": [
+  {
+   "name": "retinex (one per cone class)",
+   "what_it_does": "Three systems, each served by one cone class with its own pigment absorption curve, each forming its own lightness image; colour sensation is set by the three lightnesses.",
+   "page": null
+  },
+  {
+   "name": "bridge pairs",
+   "what_it_does": "Receptors arranged in pairs; each pair takes the ratio of its two outputs. A pair straddling a boundary gives a ratio away from 1.0; a pair inside a uniform area gives a ratio near 1.0.",
+   "page": "6-7"
+  },
+  {
+   "name": "sequential product",
+   "what_it_does": "Product of edge ratios along a path from a start area to a target area, giving the reflectance ratio between the two areas.",
+   "page": "4-5"
+  },
+  {
+   "name": "reset rule",
+   "what_it_does": "When the continued product exceeds 1.0 it is set to 1.0, so the area where the reset occurs is taken as 100 percent, the highest reflectance on the path so far.",
+   "page": "6-7"
+  },
+  {
+   "name": "logarithmic reset",
+   "what_it_does": "Sums of log receptor outputs, with the log product reset to 0 when positive. The electrical version is negative only and resets any positive potential to 0 V.",
+   "page": "8-9"
+  },
+  {
+   "name": "synaptic inhibition reset",
+   "what_it_does": "An inhibitory signal larger than the chain signal blocks the chain and resets it (Figure 9c). Offered as a hypothesis, with no equation.",
+   "page": 8
+  },
+  {
+   "name": "path averaging",
+   "what_it_does": "The readout at a point can be the average of the sequential products along the paths through it. The paper presents this as optional.",
+   "page": "7-8, 10"
+  },
+  {
+   "name": "ratio of integrals",
+   "what_it_does": "For coloured papers, the sequential ratio across an edge is a ratio of integrals over each pigment's absorption band of absorbance times irradiance times reflectance.",
+   "page": 10
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "edge ratio",
+   "continued product",
+   "log of continued product"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 15,
+  "not_printed": [
+   "weighting of the three retinexes",
+   "photoreceptor noise (the paper introduces no noise term)",
+   "bridge spacing",
+   "synaptic inhibition thresholds",
+   "number of paths in a field-level average",
+   "numerical method for the spectral integral",
+   "wavelength increment and integration limits",
+   "source of the pigment maxima"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Figure 5 sequential product",
+   "figure": "Figure 5",
+   "shows": "Top-to-bottom product of reflectance ratios along one black, white and grey Mondrian path: 75/43 x 43/53 x 53/20 x 20/58 x 58/12 = 75/12 = 6.25.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Figure 7 luminance path",
+   "figure": "Figure 7",
+   "shows": "Luminance ratios along a path on a Mondrian lit from below multiply to 6.25 (factors give 6.2534), matching the reflectance ratio of the same two areas.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Figure 8 machine example",
+   "figure": "Figure 8",
+   "shows": "Path outputs 100, 33, 67, 100, 60, 80, 30 against reflectances 60, 20, 40, 100, 60, 80, 30. Outputs before the reset are proportionately but not absolutely correct; from the 100 percent area on they coincide with the reflectances.",
+   "inputs_printed": true
+  },
+  {
+   "name": "two-path average",
+   "figure": null,
+   "shows": "Averaged outputs 80, 27, 53, 100, 68, 90, 65 are more accurate than either path by sum of squared errors (2007, against 2498 and 5525) but not by sum of absolute errors (93, against 80 and 105). The paper gives no error metric.",
+   "inputs_printed": true
+  },
+  {
+   "name": "physical photocell machine",
+   "figure": "Figure 10",
+   "shows": "Camera, photocells and an electronic sequential-product unit driving a display. Output is said to be unchanged under a moved spotlight.",
+   "inputs_printed": null
+  },
+  {
+   "name": "computer correlation with observers",
+   "figure": null,
+   "shows": "A qualitative correlation between predicted lightnesses and observations. No coefficient, dataset or protocol is given.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Colour sensation is independent of the wavelength-luminance composition of the light; a patch keeps its colour when it sends the same three luminances as another patch.",
+   "source_cited": "authors' own experiment, PDF pages 2-3"
+  },
+  {
+   "finding": "Colour names are unchanged under deep-red dark-adaptation goggles on both eyes, and under a flash of less than 1/100 s.",
+   "source_cited": "goggles: Hecht and Hsia (1945), footnote 12; flash: authors' experiment, PDF page 3"
+  },
+  {
+   "finding": "Colour sensation involves at least three (or four) retinal-cortical systems.",
+   "source_cited": "authors' laboratory work, footnotes 13-17 (Land 1959, Land 1962, McCann and Benton 1969)"
+  },
+  {
+   "finding": "A luminance edge produces a lightness difference, which a pencil over the boundary removes.",
+   "source_cited": "authors' demonstration, Figures 2 and 3, PDF pages 3-4"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "verdict_note": "Figure 8 (PDF p. 7) is fully printed: its seven reflectances under 100 percent uniform illuminance, the second-over-first edge ratio (p. 6) and the reset of the whole chain product when it exceeds 1.0 (pp. 6-7) reproduce the outputs 100, 33, 67, 100, 60, 80, 30 with no outside choice.",
+  "blockers": [
+   "The neural reset is described only by a synaptic inhibition rule (Figure 9c), with no equation.",
+   "The threshold between ratios that approach 1.0 and ratios that are 1.0 is not given; the exact-1.0 assumption is stated for the first discussion only.",
+   "The three-retinex weighting and the composition of colour sensation from three lightnesses are not formalised.",
+   "The computer correlation with observations is reported only qualitatively.",
+   "Bridge spacing for a spatial or neural port is not printed.",
+   "No numerical comparison is given between the logarithmic model (Figure 9a) and the physical machine."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The later paper the authors defer the correlation details to, not named in the text.",
+   "Dartnall (1953) nomogram for the pigment curves, if the coloured case is ported."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Land 1959",
+   "relation": "uses"
+  },
+  {
+   "work": "Land 1962",
+   "relation": "uses"
+  },
+  {
+   "work": "McCann and Benton 1969",
+   "relation": "uses"
+  },
+  {
+   "work": "Land 1964",
+   "relation": "uses"
+  },
+  {
+   "work": "McCann, Land and Tatnall 1970",
+   "relation": "uses"
+  },
+  {
+   "work": "Hecht and Hsia 1945",
+   "relation": "uses"
+  },
+  {
+   "work": "Dartnall 1953",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Brown and Wald 1964",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Marks, Dobelle and MacNichol 1964",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Chevreul 1839",
+   "relation": "compares"
+  },
+  {
+   "work": "Mach 1865",
+   "relation": "compares"
+  },
+  {
+   "work": "Jameson and Hurvich 1961",
+   "relation": "compares"
+  },
+  {
+   "work": "Bartleson and Breneman 1967",
+   "relation": "compares"
+  },
+  {
+   "work": "Hess and Pretori 1884",
+   "relation": "compares"
+  },
+  {
+   "work": "Wallach 1948",
+   "relation": "compares"
+  },
+  {
+   "work": "Stevens and Galanter",
+   "relation": "compares"
+  },
+  {
+   "work": "Evans 1948",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Dartnall (1953), nomogram for the pigment absorption curves (Figure 12)",
+  "Brown and Wald (1964), broad pigment absorption curves",
+  "Marks, Dobelle and MacNichol (1964), broad pigment absorption curves"
+ ],
+ "key_claims": [
+  {
+   "claim": "Colour sensation is independent of the flux-wavelength distribution and depends on reflectance.",
+   "page": 2
+  },
+  {
+   "claim": "Colour sensation involves at least three retinal-cortical systems, each forming its own lightness image.",
+   "page": 2
+  },
+  {
+   "claim": "The sequential product gives reflectance ratios without a comparison standard.",
+   "page": 5
+  },
+  {
+   "claim": "The reset rule restarts each path at its highest reflectance, so the highest reflectance on a path is found without a separate scan.",
+   "page": "6-7"
+  },
+  {
+   "claim": "Averaging two paths is more accurate than either path alone.",
+   "page": 8
+  }
+ ],
+ "limits_stated": [
+  "The scheme is 'one of a number of approaches'; the authors say it is the first they found that meets their criteria.",
+  "The coloured Mondrian and the integral-based treatment shift lightness slightly with the wavelength composition of the illumination.",
+  "The full two-dimensional case is not given as a formal algorithm.",
+  "Small edge deviations accumulate along a tightly packed chain; the systematic part is lost at synaptic thresholds (page 9).",
+  "Before the reset rule, comparison of paths requires that all paths start from areas of equal reflectance (page 6).",
+  "The argument that the highest reflectance dominates a closed path at steady state is argued, not worked through (page 7).",
+  "The correlation with observers is reported only qualitatively."
+ ],
+ "open_points": [
+  "Whether the reset applies at exactly 1.0 or at a small tolerance in the neural model.",
+  "The threshold between ratios that approach 1.0 and ratios that are 1.0 is not given.",
+  "The size and sign of the colour effect for the coloured Mondrian ('slight changes') are not given numerically.",
+  "The averaging comparison gives no error metric; the squared and absolute error results disagree.",
+  "The footnote 22 number on the Figure 6 caption is read from the page view; the extracted text omits it.",
+  "The footnote 25 marker on PDF page 10 appears only in the page view."
+ ],
+ "lamina": [
+  {
+   "area": "lightness",
+   "how": "The paper computes lightness from ratios of adjacent receptor outputs multiplied along a path, with a reset to the highest reflectance; it names no Grossberg or ART model and uses no shunting form."
+  },
+  {
+   "area": "pathway",
+   "how": "The reset of a running product above 1.0 and the synaptic-inhibition reset of a chain (Figure 9c) are the only gate-like terms; neither is given as an equation."
+  },
+  {
+   "area": "fillingin",
+   "how": "The two-squares demonstration (Figures 2 and 3) shows an edge producing a lightness difference that a pencil over the boundary removes; the paper does not model filling-in."
+  },
+  {
+   "area": "match",
+   "how": "The reset rule resets a chain when its product exceeds 1.0; it is not an ART match-and-reset against a learned template, and the paper does not use that term."
+  },
+  {
+   "area": "kernel, layer, cartword, listparse, kg14, laminart, learning",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ },
+ "verdict_note": "Headline simulation is not fully specified on the page; one smaller worked example or closed-form curve is. "
+}

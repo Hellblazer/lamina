@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.585",
+  "headline": "Combined fit: one PHONET parameter set (Table 1, Combined column), fitted jointly to the Miller and Liberman (1979) and Schwab et al. (1981) data, gives rho-squared 0.988409 (Table 2, p. 16; Figures 6 and 7, pp. 14 and 15). The abstract's 'over 98%' claim rests on this fit.",
+  "headline_page": "14",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_total": 6,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 4,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 0,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 4,
+  "printed_items": 29,
+  "quantitative_target": true,
+  "one_line": "PHONET's combined-parameter fit (Table 1, Combined column) is computable from printed Eqs 9 to 12 and gives rho-squared 0.988 on both data sets; the build still needs the input unit map, the sign of Eq 12, the Schwab series counts and the target data, which sit in Figures of papers not held.",
+  "items": [
+    {
+      "item": "Map from stimulus values to model units (16 to 280) for transition rate R, extent E, duration D and vowel duration V. The paper states only a linear rescaling to 16 to 280 units; it gives the Schwab endpoints but not the map (which values set the two ends, per variable or pooled), and gives no endpoints for the Miller and Liberman set. Gamma depends on these units.",
+      "class": "input",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": "Appendix B, p. 24: 'all the input stimuli ... were linearly rescaled to the range of 16-280 units'"
+    },
+    {
+      "item": "Number of stimuli per Schwab et al. series. The three series are 'equally spaced' between printed endpoints, but no count per series is printed; only the total n = 21 is printed.",
+      "class": "input",
+      "page": "24",
+      "status": "no_source",
+      "source": null,
+      "where": "Appendix B, p. 24: endpoints given (rate constant duration 30-60 msec, extent constant duration 15-75 msec, duration constant extent 260-680 Hz); n = 21 total"
+    },
+    {
+      "item": "Target response data for the Miller and Liberman (1979) set (65 points, printed only as plotted curves in Figures 1B and 6, and never as a table of values). The r-squared check needs these values.",
+      "class": "input",
+      "page": "23",
+      "status": "named_source_not_held",
+      "source": "Miller and Liberman (1979), Figure 3 (named in Appendix B)",
+      "where": "Appendix B, p. 23: 'Response probabilities and ratings were obtained from Figure 3 of J. L. Miller and Liberman (1979)'; the source is not in titles.tsv or aliases.tsv"
+    },
+    {
+      "item": "Target rating data for the Schwab, Sawusch and Nusbaum (1981) set (21 points, plotted only), rescaled by p* = (r - 1)/5. The r-squared check needs these values.",
+      "class": "input",
+      "page": "24",
+      "status": "named_source_not_held",
+      "source": "Schwab, Sawusch and Nusbaum (1981), Figures 4-6 (named in Appendix B)",
+      "where": "Appendix B, p. 23 to 24: 'Figures 4-6 of Schwab et al. (1981)'; the source is not in titles.tsv or aliases.tsv"
+    },
+    {
+      "item": "Sign of the cumulative Gaussian Phi in Eq 12, which is printed with a leading minus that a cumulative Gaussian does not have. The sign flips P in Eq 11 and so changes every prediction; the paper does not say which sign the fits used.",
+      "class": "function-or-kernel",
+      "page": "11",
+      "status": "no_source",
+      "source": null,
+      "where": "Eq 12, p. 11 (checked on the page image)"
+    },
+    {
+      "item": "Meaning of the overlines on b and R in the second display of Eq 10. The page shows them; the paper does not define them, and the first display has none.",
+      "class": "function-or-kernel",
+      "page": "11",
+      "status": "no_source",
+      "source": null,
+      "where": "Eq 10, second display, p. 11 (checked on the page image)"
+    }
+  ]
+}

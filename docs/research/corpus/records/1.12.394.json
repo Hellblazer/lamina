@@ -1,0 +1,478 @@
+{
+  "tumbler": "1.12.394",
+  "verdict_note": "The chapter prints model equations (the VITE outflow dP/dt = [D]+G on p. 5 and the closed-form algebraic working memory on p. 39), but it gives no value for w, u_i, M, phi, u_inf or theta_k, no integration method, and no inputs for most simulations, so every reported simulation needs choices from outside the paper.",
+  "title": "From Seeing and Reaching to Hearing and Speaking (Chapter 12 of Conscious MIND Resonant BRAIN)",
+  "authors": ["Grossberg, S."],
+  "year": 2021,
+  "venue": "Conscious MIND Resonant BRAIN",
+  "kind": "model-application",
+  "family": [
+    "speech-and-language",
+    "sequence-working-memory",
+    "list-chunking-masking-field",
+    "motor-control",
+    "art-unsupervised"
+  ],
+  "tags": [
+    "artstream",
+    "spectral-pitch-resonance",
+    "stream-shroud",
+    "phonet",
+    "artphonet",
+    "artword",
+    "cartword",
+    "list-parse",
+    "listelos",
+    "item-order-rank",
+    "masking-field",
+    "vam"
+  ],
+  "summary": "A survey chapter in Grossberg's Conscious MIND Resonant BRAIN. It argues that the What and Where streams of audition are homologous to vision's, and that the ART and laminar principles used for vision also explain conscious sound, speech and song learning, and number. It joins ARTSTREAM, SPINET, NormNet, PHONET, ARTPHONE, ARTWORD, cARTWORD, LIST PARSE and lisTELOS into one architecture, with the VITE model for movement. Its main claims are that conscious percepts are resonances, and that working memories allow only primacy, recency or bowed gradients. It prints no numbered equations, no parameter table and no integration method. Its one fit statistic is 99.3 percent of variance for PHONET.",
+  "named_models": [
+    "ARTSTREAM",
+    "SPINET",
+    "NormNet",
+    "Masking Field",
+    "Item-and-Order working memory",
+    "Item-Order-Rank working memory",
+    "LIST PARSE",
+    "lisTELOS",
+    "TELOS",
+    "PHONET",
+    "ARTPHONE",
+    "ARTWORD",
+    "cARTWORD",
+    "ARTSPEECH",
+    "VITE",
+    "VAM",
+    "FLETE",
+    "DIRECT",
+    "DIVA",
+    "SpaN",
+    "ESpaN"
+  ],
+  "mechanisms": [
+    {
+      "name": "Shunting on-center off-surround with rehearsal wave and self-inhibition",
+      "what_it_does": "Recurrent network with self-excitation, broad lateral inhibition, a nonspecific rehearsal wave and inhibition of return; the canonical circuit for each processing level.",
+      "page": 36
+    },
+    {
+      "name": "Strip map and asymmetric competition",
+      "what_it_does": "Each frequency activates a strip of cells; competition runs from strip 1 to strips 2 and 3, so strip 1 forms first and the inhibited frequencies can form a second stream.",
+      "page": 21
+    },
+    {
+      "name": "SPINET harmonic sieve",
+      "what_it_does": "Maps the spectrum to log-frequency space and a pitch layer through a harmonic sieve learned by an adaptive filter.",
+      "page": 20
+    },
+    {
+      "name": "Stream-shroud resonance",
+      "what_it_does": "Conscious hearing resonance triggered where streams complete, tied to ITD and ILD cues and to spatial attention; proposed as the auditory analogue of the surface-shroud resonance.",
+      "page": 24
+    },
+    {
+      "name": "Spectral-pitch-and-timbre resonance",
+      "what_it_does": "Feature-category resonance in the What stream; the chapter predicts auditory agnosia when it is lesioned.",
+      "page": 24
+    },
+    {
+      "name": "T-to-S gain control (PHONET)",
+      "what_it_does": "Transient working memory gain-controls sustained working memory integration, giving within-syllable rate invariance.",
+      "page": 64
+    },
+    {
+      "name": "Rate-dependent gain control (ARTPHONE)",
+      "what_it_does": "Gain on working memory and list-chunk integration rates depends on average speech rate, giving across-word rate invariance.",
+      "page": 65
+    },
+    {
+      "name": "Habituative transmitter gate and MTM",
+      "what_it_does": "Gates in the bottom-up and top-down pathways reduce net signal through time, so a resonance collapses habituatively.",
+      "page": 68
+    },
+    {
+      "name": "Masking Field",
+      "what_it_does": "Multiple-scale, self-similar recurrent network of list chunks; larger cells inhibit smaller ones asymmetrically, and top-down priming is excitatory.",
+      "page": 45
+    },
+    {
+      "name": "LTM Invariance Principle and Normalization Rule",
+      "what_it_does": "A new item changes total activity but not ratios of stored activity; total activity is normalized, so only primacy, recency or bowed gradients form.",
+      "page": 35
+    },
+    {
+      "name": "LIST PARSE laminar layers",
+      "what_it_does": "Deep layers 6 to 4 store and normalize items; superficial layers 2/3 learn list chunks; a B minus A difference gates the rehearsal wave.",
+      "page": 41
+    },
+    {
+      "name": "ARTWORD resonant transfer",
+      "what_it_does": "The item-list resonance transfers between list chunks as habituation proceeds, so a resonance collapses and another forms.",
+      "page": 50
+    },
+    {
+      "name": "Item-Order-Rank working memory",
+      "what_it_does": "Adds rank-selective hypercolumns from a parietal number map so that repeated items can be stored by rank coding.",
+      "page": 56
+    },
+    {
+      "name": "lisTELOS basal ganglia gates",
+      "what_it_does": "Three basal ganglia loops gate flows from PFC working memory to SEF, FEF plan to output, and SC output, with GO (direct) and STOP (indirect) pathways.",
+      "page": 57
+    },
+    {
+      "name": "VITE with GO gating",
+      "what_it_does": "Difference vector D = T - P is rectified and multiplied by the GO signal G, so speed scales with G and direction does not; dP/dt = [D]+ G.",
+      "page": 5
+    },
+    {
+      "name": "VAM mismatch learning",
+      "what_it_does": "Calibrates the T-to-D pathways by mismatch learning with D as the teaching signal, using an endogenous random generator and a Now Print gate.",
+      "page": 9
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "P",
+      "D",
+      "G",
+      "x_i",
+      "T_j",
+      "S_i",
+      "u_m",
+      "w"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "w (shunt factor; only 0 < w <= 1 and the bow threshold w > 1/2 are printed)",
+      "u_1 and u_i (attention to item i)",
+      "phi (attention decay ratio)",
+      "u_inf (asymptotic attention)",
+      "M (normalized total-activity bound)",
+      "theta_k (shunt term; boundary conditions only)",
+      "w_r and w_j (STM inhibition due to an item)",
+      "z_ij (learned LTM weights)",
+      "rehearsal wave and self-inhibition constants",
+      "LIST PARSE, Masking Field, IOR, PHONET, ARTPHONE, ARTWORD, cARTWORD and lisTELOS constants",
+      "fast (A) and slow (B) integration rates of LIST PARSE deceleration cells"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "VITE single movement",
+      "figure": "Figure 12.4",
+      "shows": "V, G, P and dP/dt shapes for one movement; dP/dt more symmetric than V.",
+      "inputs_printed": false
+    },
+    {
+      "name": "VITE velocity invariance",
+      "figure": "Figure 12.5",
+      "shows": "Same velocity-profile shape at matched size; the larger movement is faster. Peak dP/dt about 69 and about 208 read from axes.",
+      "inputs_printed": false
+    },
+    {
+      "name": "VITE target switching",
+      "figure": "Figures 12.6 and 12.7",
+      "shows": "Peak velocity 2.3 times larger when the second GO begins positive (text); peak dP/dt about 235 against about 102 for a single target.",
+      "inputs_printed": null
+    },
+    {
+      "name": "VAM calibration",
+      "figure": "Figure 12.9",
+      "shows": "D approaches zero after mismatch training with ERG+ babbling; qualitative only.",
+      "inputs_printed": false
+    },
+    {
+      "name": "ARTSTREAM continuity illusion and streaming variants",
+      "figure": "Figures 12.17, 12.18, 12.23",
+      "shows": "A tone continues through noise in stream 1 while the rest goes to stream 2; nine variants including bounce and scale illusions; no parameter values.",
+      "inputs_printed": false
+    },
+    {
+      "name": "SPINET pitch shift",
+      "figure": "Figure 12.21",
+      "shows": "Pitch against lowest harmonic number for harmonic and shifted series, beside Patterson and Wightman 1976 and Schouten 1962 data; visually similar; no fit statistic.",
+      "inputs_printed": true
+    },
+    {
+      "name": "NormNet speaker normalization on vowels",
+      "figure": "Figure 12.26c",
+      "shows": "Steady-state vowels classified by an ART classifier with accuracy described as similar to human listeners; no numeric value on the page; a proof of principle.",
+      "inputs_printed": false
+    },
+    {
+      "name": "SpaN and ESpaN numerosity",
+      "figure": "Figures 12.28, 12.29",
+      "shows": "Node positions on the spatial number map for lever-press counts 1, 4, 8 and 16 against behavioral data; place-value categories emerge in the number strip; no fit statistics.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Item-and-Order primacy to bowed gradient",
+      "figure": "Figure 12.37",
+      "shows": "Six-item list gives a primacy gradient; twenty-item list gives a bowed gradient with smaller activities.",
+      "inputs_printed": false
+    },
+    {
+      "name": "LIST PARSE motor plan field",
+      "figure": "Figure 12.42",
+      "shows": "Sequential performance of motor acts matching Averbeck et al. 2002 and 2003 copying data.",
+      "inputs_printed": false
+    },
+    {
+      "name": "LIST PARSE human data fits",
+      "figure": "Figure 12.44",
+      "shows": "Error-type distributions, bowing, list length and limited temporal extent fit to cited human data with the same parameters across tasks.",
+      "inputs_printed": false
+    },
+    {
+      "name": "LIST PARSE order-error and free-recall simulations",
+      "figure": "Figure 12.45",
+      "shows": "Order errors by serial position for six-item lists with 7 STU and 5 and 10 STU pauses; immediate free recall of twenty-item lists with overt rehearsal.",
+      "inputs_printed": true
+    },
+    {
+      "name": "ARTWORD resonant transfer GRAY to GREAT",
+      "figure": "Figure 12.51",
+      "shows": "GRAY wins at short silence; GREAT at intermediate silences; GRAY again at long silence. Axis scales not readable.",
+      "inputs_printed": false
+    },
+    {
+      "name": "cARTWORD normal sequence, silence gap and noise restoration",
+      "figures": "Figures 12.52 to 12.55",
+      "shows": "List chunks select the most predictive code; a gap in resonant activity matches perceived silence; noise between /1/ and /3/ restores /2/.",
+      "inputs_printed": false
+    },
+    {
+      "name": "PHONET fit to category data",
+      "figure": "Figure 12.66",
+      "shows": "Fit to Miller and Liberman 1979 and Schwab, Sawusch and Nusbaum 1981 data; 99.3 percent of variance with the same parameters for both data sets; no model curves printed.",
+      "inputs_printed": false
+    },
+    {
+      "name": "ARTPHONE Repp 1980 category boundaries",
+      "figure": "Figure 12.65 right",
+      "shows": "Six VC-CV category-boundary curves over silent intervals of 0 to 350 ms as emergent properties of the dynamics.",
+      "inputs_printed": true
+    },
+    {
+      "name": "lisTELOS microstimulation of SEF",
+      "figures": "Figures 12.61 to 12.63",
+      "shows": "Saccade trajectories converge to one location and the order of performance changes; model latencies 52 to 265 ms as plotted.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Lexical decision explanation (Grossberg and Stone 1986)",
+      "figure": "Figure 12.69",
+      "shows": "Prose argument only; the list-item error trade-off is said to explain the error and reaction time data. No simulated curve is printed.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Phonemic restoration of noise-occluded speech sounds",
+      "source_cited": "Warren and Sherman 1974; Kashino 2006"
+    },
+    {
+      "finding": "Gray chip and great ship category shifts with noise and silence duration",
+      "source_cited": "Repp et al. 1978"
+    },
+    {
+      "finding": "VC-CV category boundary shifts with silent interval and anchor conditions",
+      "source_cited": "Repp 1980"
+    },
+    {
+      "finding": "Bowed serial position and free recall curves",
+      "source_cited": "Murdock 1962"
+    },
+    {
+      "finding": "Primacy gradient across cells in serial copying, with self-inhibition after each performed item",
+      "source_cited": "Averbeck et al. 2002, 2003"
+    },
+    {
+      "finding": "Error-type distributions, bowing and list length in human serial recall",
+      "source_cited": "Henson et al. 1996; Cowan et al. 1999; Crannell and Parrish 1968; Baddeley and Hitch 1975; Murdoch 1961"
+    },
+    {
+      "finding": "Pitch of shifted harmonic series",
+      "source_cited": "Patterson and Wightman 1976; Schouten 1962"
+    },
+    {
+      "finding": "Speaker-normalized vowel classification",
+      "source_cited": "Peterson and Barney 1952"
+    },
+    {
+      "finding": "Number estimation and numerical distance effects",
+      "source_cited": "Washburn and Rumbaugh 1991"
+    },
+    {
+      "finding": "Lexical decision error rate and reaction time with semantic primes",
+      "source_cited": "Schvaneveldt and McDonald 1981; Grossberg and Stone 1986"
+    },
+    {
+      "finding": "Word frequency effects on recognition errors",
+      "source_cited": "Underwood and Freund 1970; Grossberg and Stone 1986"
+    },
+    {
+      "finding": "Saccade sequences and order change under SEF microstimulation",
+      "source_cited": "Histed and Miller 2006"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The chapter is a survey of cited models, not a model paper, so it has no single equation set to port.",
+      "The shunt factor w, attention values u_i and u_inf, decay ratio phi, bound M and shunt sequence theta_k have boundary conditions or symbols only, no values.",
+      "No numerical method, integration scheme, step size or initial condition is stated on any page.",
+      "No parameter values are printed for LIST PARSE, Masking Field, IOR, PHONET, ARTPHONE, ARTWORD, cARTWORD, lisTELOS or TELOS."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Grossberg and Pearson 2008 for LIST PARSE equations and parameters",
+      "Silver et al. 2011 for lisTELOS",
+      "Brown, Bullock and Grossberg 1999, 2004 for TELOS",
+      "Boardman et al. 1999 for PHONET",
+      "Grossberg, Boardman and Cohen 1997 for ARTPHONE",
+      "Grossberg and Myers 2000 for ARTWORD",
+      "Grossberg and Kazerounian 2011, 2016 and Kazerounian and Grossberg 2014 for cARTWORD and Masking Field learning",
+      "Bradski, Carpenter and Grossberg 1994 for how parameters set the item span",
+      "Cohen, Grossberg and Wyse 1995 for SPINET and Grossberg et al. 2004 for ARTSTREAM",
+      "The time step and numerical method for every simulation, which no page states"
+    ]
+  },
+  "builds_on": [
+    {"work": "Bullock and Grossberg 1988", "relation": "uses"},
+    {"work": "Gaudiano and Grossberg 1991, 1992", "relation": "uses"},
+    {"work": "Bullock, Grossberg and Guenther 1993", "relation": "uses"},
+    {"work": "Guenther 1995; Guenther, Hampson and Johnson 1998; Guenther, Ghosh and Tourville 2006", "relation": "uses"},
+    {"work": "Cohen, Grossberg and Wyse 1995", "relation": "uses"},
+    {"work": "Grossberg, Govindarajan, Wyse and Cohen 2004", "relation": "uses"},
+    {"work": "Ames and Grossberg 2008", "relation": "uses"},
+    {"work": "Grossberg and Repin 2003", "relation": "uses"},
+    {"work": "Grossberg and Pearson 2008", "relation": "uses"},
+    {"work": "Silver et al. 2011", "relation": "uses"},
+    {"work": "Brown, Bullock and Grossberg 1999, 2004", "relation": "uses"},
+    {"work": "Grossberg and Myers 2000", "relation": "uses"},
+    {"work": "Grossberg and Kazerounian 2011, 2016", "relation": "uses"},
+    {"work": "Kazerounian and Grossberg 2014", "relation": "uses"},
+    {"work": "Boardman et al. 1999", "relation": "uses"},
+    {"work": "Grossberg, Boardman and Cohen 1997", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1986, 1987", "relation": "uses"},
+    {"work": "Grossberg 1978a, 1978b", "relation": "extends"},
+    {"work": "Grossberg and Stone 1986", "relation": "uses"},
+    {"work": "Bradski, Carpenter and Grossberg 1992, 1994", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Pearson 2008 (LIST PARSE)",
+    "Silver et al. 2011 (lisTELOS)",
+    "Brown, Bullock and Grossberg 1999, 2004 (TELOS)",
+    "Boardman et al. 1999 (PHONET)",
+    "Grossberg, Boardman and Cohen 1997 (ARTPHONE)",
+    "Grossberg and Myers 2000 (ARTWORD)",
+    "Grossberg and Kazerounian 2011, 2016 (cARTWORD)",
+    "Kazerounian and Grossberg 2014 (Masking Field learning)",
+    "Cohen and Grossberg 1986, 1987 (Masking Field and self-similar growth)",
+    "Bradski, Carpenter and Grossberg 1994 (parameter setting for the span)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Conscious percepts are resonances of three kinds: stream-shroud, spectral-pitch-and-timbre, and item-list.",
+      "page": 24
+    },
+    {
+      "claim": "Perceived silence is a discontinuity in the rate at which the resonant wave evolves.",
+      "page": 49
+    },
+    {
+      "claim": "The LTM Invariance Principle and Normalization Rule allow only primacy, recency or bowed serial-position gradients in working memory.",
+      "page": 39
+    },
+    {
+      "claim": "Place-value number systems arise from learned What-to-Where fusion of number-word categories with strip-map positions.",
+      "page": 30
+    },
+    {
+      "claim": "Auditory and visual streams are built from homologous circuit designs, so 3D LAMINART figure-ground separation and auditory streaming may share one design.",
+      "page": 1
+    }
+  ],
+  "limits_stated": [
+    "VITE is a first step, and the models state only necessary conditions (p. 7).",
+    "ARTSTREAM is not yet a complete theory (p. 21).",
+    "The NormNet result is a proof of principle for steady-state vowels; variable-rate multi-speaker speech needs more research (p. 27).",
+    "cARTWORD uses simple item inputs and should use more realistic auditory features (pp. 49, 54).",
+    "The interaction of transient and sustained channels in streaming is not modeled (pp. 22 to 23).",
+    "The spectral-pitch-and-timbre resonance is not sufficient for conscious hearing (p. 54).",
+    "The spatial number map has a finite upper bound on the numbers it represents (p. 30).",
+    "lisTELOS includes no volitional control of performance speed (p. 75).",
+    "The chapter gives no comprehensive analysis of rhythm; the rhythm working memory and the three-memory singing account are proposed, not simulated (pp. 75 to 76).",
+    "Psychophysical data on audition are scarcer than visual data (pp. 16, 24)."
+  ],
+  "open_points": [
+    "The printed t = 4 entry (1-w)^2 in the algebraic table conflicts with the printed shunt rule (p. 39); the note keeps the printed form.",
+    "The printed S_i product runs from r = m, but the LTM table and the prose on p. 38 imply r = m+1 (p. 39); not settled.",
+    "theta_k and M have boundary conditions and an asymptote but no values; w, u_i, phi, u_inf and w_r have no values.",
+    "The Figure 12.49 caption cites Figure 12.68 as the source of the Repp 1978 data; the cited figure is a mismatch figure, so the cross-reference is unresolved.",
+    "Equation numbers cited in the text for Figure 12.39 and the phrase (1) and (2) are not resolvable from the extracted text.",
+    "Figure 12.51 tick labels are unreadable at the rendered resolution; Figure 12.31 vertical axis is unlabelled.",
+    "The Figure 12.6 delay values differ between text (300, 100 and 30 ms) and caption (50 or 100 ms).",
+    "The lexical decision and word frequency explanations are prose only; no simulated curve is printed.",
+    "The edition is not stated; the publisher appears only in the PDF text layer."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "The shunting on-center off-surround rate is the level circuit (p. 36, 39), and the rectified difference [D]+ with the GO product [D]+ G is the VITE outflow (p. 5)."
+    },
+    {
+      "area": "pathway",
+      "how": "Habituative transmitter gates and the MTM law (p. 68), T-to-S and rate-dependent gain control in PHONET and ARTPHONE (pp. 64 to 65), and the ratio-preserving LTM Invariance Principle (p. 35)."
+    },
+    {
+      "area": "layer",
+      "how": "LIST PARSE places item storage in layers 6 to 4 and list-chunk learning in layers 2/3 (pp. 41 to 42)."
+    },
+    {
+      "area": "cartword",
+      "how": "The cARTWORD hierarchy with a prefrontal list-chunk layer and its restoration and silence-gap simulations (pp. 52 to 54)."
+    },
+    {
+      "area": "listparse",
+      "how": "LIST PARSE is the laminar model of variable-rate performance of variable-length sequences (pp. 40 to 44)."
+    },
+    {
+      "area": "laminart",
+      "how": "LIST PARSE is described as a variant of the 3D LAMINART circuit of Chapter 11 and as homologous to LAMINART (pp. 40 to 42)."
+    },
+    {
+      "area": "match",
+      "how": "The ART Matching Rule explains phonemic restoration and the completion of occluded sounds, but not creation of sound from silence (pp. 16 to 18, 48)."
+    },
+    {
+      "area": "learning",
+      "how": "VAM mismatch learning with D as the teaching signal calibrates the T-to-D pathways (p. 9); adaptive filters learn the harmonic sieve and list chunks (pp. 21, 38)."
+    },
+    {
+      "area": "fillingin",
+      "how": "The stream-shroud resonance is proposed as the auditory analogue of the surface-shroud resonance (p. 16); the chapter gives no filling-in model."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict word in the note. The merge repair check records 'Material errors: 0', with 27 of 28 sampled statements correct and one wrong that is not material.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equation reconciliation",
+      "Index quality"
+    ]
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "tumbler": "1.89.6",
+  "title": "Neural modeling of sequential inferences and learning over episodic memory",
+  "authors": [
+    "Subagdja",
+    "Tan"
+  ],
+  "year": 2015,
+  "venue": "Neurocomputing 161 (2015) 229-242",
+  "kind": "model",
+  "family": [
+    "art-unsupervised",
+    "sequence-working-memory",
+    "reinforcement-cogem"
+  ],
+  "tags": [
+    "fusion-art",
+    "episodic-memory",
+    "decaying-activation-profile",
+    "transitive-inference",
+    "complement-coding",
+    "contextualization",
+    "decaying-search",
+    "procedural-direct-access",
+    "theorem-1-resonance",
+    "node-duplication",
+    "vigilance-neuromodulator",
+    "frank-2005-design"
+  ],
+  "summary": "Subagdja and Tan propose a two-layer episodic memory built from fusion ART. Each event selects an F2 node, and a decaying activation profile across the sequence carries order in activation magnitude, so no transition links are needed. The profile is learned as one episode in a second ART layer, and a partial cue resonates with a stored episode when its events sit at or before the matching events (Theorem 1). A procedural fusion ART network learns by direct-access reinforcement. In a transitive inference simulation on the design of Frank et al. (2005), the model's percent correct over 57 runs follows the unaware human pattern, and adding a continuous decaying search matches the aware data. The paper calls the model a proof of concept and reports no accuracy benchmark on other data.",
+  "named_models": [
+    "Fusion ART",
+    "Fuzzy ART",
+    "ART",
+    "EM (episodic memory of this paper)",
+    "HMM (comparison model)"
+  ],
+  "mechanisms": [
+    {
+      "name": "ART category choice and vigilance matching",
+      "what_it_does": "Chooses the F2 node with the maximal choice function among nodes whose template match passes vigilance, in each input field (Eqs 2 to 4).",
+      "page": 5
+    },
+    {
+      "name": "Template learning",
+      "what_it_does": "Moves the selected node's weights toward the fuzzy AND of input and weights with rate beta (Eq 5).",
+      "page": 5
+    },
+    {
+      "name": "Complement coding",
+      "what_it_does": "Codes each input with its complement as an augmented vector (Definition 7).",
+      "page": 6
+    },
+    {
+      "name": "Decaying activation profile",
+      "what_it_does": "Sets the selected node to I at selection and updates active nodes by delta(y) = y(1 - tau y) only while (1 - I) <= y <= I; other values are set to 0 (Eqs 7 and 8).",
+      "page": 11
+    },
+    {
+      "name": "Episode storage in F3",
+      "what_it_does": "Learns the F2 activation profile as an episode category in the upper ART layer, with choice and match from Eq 6 and the template rule without a complement bar.",
+      "page": 7
+    },
+    {
+      "name": "Partial-cue resonance (Theorem 1)",
+      "what_it_does": "A cue resonates with a stored episode when each of its events is in the stored episode and precedes or equals the matching event in time.",
+      "page": 7
+    },
+    {
+      "name": "Node duplication for repeated events",
+      "what_it_does": "Allocates a new node for a repeated event rather than overwriting the existing one.",
+      "page": null
+    },
+    {
+      "name": "Decay ordering lemma",
+      "what_it_does": "Iterated decay gives earlier events smaller or equal activation than later ones (Lemma 2).",
+      "page": 7
+    },
+    {
+      "name": "Procedural direct-access reinforcement",
+      "what_it_does": "A fusion ART network with state, action and reward fields trained with immediate reward; the reward field codes (1,0) or (0,1). Described in prose only.",
+      "page": 10
+    },
+    {
+      "name": "Contextualization by merging",
+      "what_it_does": "Merges a new event into a retrieved episode, illustrated with an AB/BC example; no equation.",
+      "page": 9
+    },
+    {
+      "name": "Reverse replay",
+      "what_it_does": "Discussed as a phenomenon the model could follow, citing Foster and Wilson (2006); no simulation.",
+      "page": "8-9"
+    },
+    {
+      "name": "Decaying search",
+      "what_it_does": "Iterates the decay function without input during retrieval, which the paper uses for the aware-condition results; iteration count not printed.",
+      "page": 12
+    }
+  ],
+  "equations": {
+    "numbered_count": 8,
+    "state_variables": [
+      "y (F2 activation profile)",
+      "w_j^k (weights of node j in field k)",
+      "T_j (choice value)",
+      "m_j^k (template match)",
+      "rho (vigilance)",
+      "L (cue likelihood)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "maximum activation level I in Eq 7",
+      "beta_2 (inferred as 1 from the general assignment, not printed by name)",
+      "decaying-search iteration count",
+      "numerical integration method and step size (none stated)"
+    ],
+    "table_page": 11
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {
+      "name": "Transitive inference, unaware condition",
+      "figure": "Fig. 10(i), p. 12",
+      "shows": "Model percent correct on test pairs BD, CE, BE and AF, averaged over 57 runs, beside 57 human subjects from Frank et al. (2005); values read from figure, approximate.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Transitive inference, aware condition",
+      "figure": "Fig. 10(ii), p. 12",
+      "shows": "Retrieval with continuous decaying search against the aware human data.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Procedural-memory lesion",
+      "figure": "Fig. 10(i) EM (lesioned) series, p. 12",
+      "shows": "Procedural memory alone at about chance on internal pairs and better on the anchor pair; values read from figure, approximate.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Weight pattern after training",
+      "figure": "Fig. 9(ii), p. 11",
+      "shows": "Trained weight values by item category; values read from figure, approximate.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Unaware transitive inference, with distance effects on test pairs",
+      "source_cited": "Frank et al. (2005) [17]"
+    },
+    {
+      "finding": "Recency effect in test pairs, argued from the Fig. 6 competition between episodes",
+      "source_cited": null
+    },
+    {
+      "finding": "Aware transitive inference, with nearly all test pairs solved under decaying search",
+      "source_cited": "Frank et al. (2005) [17]"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Value of the maximum activation level I in Eq 7 is not printed on any page",
+      "Number of decaying-search iterations is not printed",
+      "Procedural reinforcement rule is given in prose only (p. 10) and has no equation",
+      "Contextualization by merging (Section 3.6, Fig. 7) has no equation"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A value for I, which the paper does not supply",
+      "The decaying-search iteration count",
+      "Procedural reinforcement equations, from the direct-access procedure of Tan (2007) [51] if that source gives them",
+      "An equation for contextualization by merging"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Tan, Carpenter and Grossberg 2007",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Rosen 1991",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Carpenter and Grossberg 2003",
+      "relation": "uses"
+    },
+    {
+      "work": "Tan 2007",
+      "relation": "uses"
+    },
+    {
+      "work": "Wang, Subagdja, Tan and Starzyk 2010",
+      "relation": "extends"
+    },
+    {
+      "work": "Wang et al. 2012",
+      "relation": "extends"
+    },
+    {
+      "work": "Subagdja et al. 2012",
+      "relation": "extends"
+    },
+    {
+      "work": "Frank et al. 2005",
+      "relation": "compares"
+    },
+    {
+      "work": "Frank, Rudy and O'Reilly 2003",
+      "relation": "compares"
+    },
+    {
+      "work": "Fox and Prescott 2010",
+      "relation": "compares"
+    },
+    {
+      "work": "Howard et al. 2005",
+      "relation": "compares"
+    },
+    {
+      "work": "George and Hawkins 2009",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Tan (2007), direct-access procedure [51], cited for the procedural network, which the paper describes in prose without an equation"
+  ],
+  "key_claims": [
+    {
+      "claim": "Order is carried by activation magnitude, so no transition links are needed",
+      "page": 7
+    },
+    {
+      "claim": "Partial cues, cues whose events are far apart, and drifted cues still retrieve the stored episode",
+      "page": 7
+    },
+    {
+      "claim": "Storage cost is O(mE) against O(m^2 N) for the HMM",
+      "page": 7
+    },
+    {
+      "claim": "Unaware transitive results match human and cortical/hippocampal model data, with distance and recency effects",
+      "page": 12
+    },
+    {
+      "claim": "Aware results match the human data when decaying search is added",
+      "page": 12
+    },
+    {
+      "claim": "The Fig. 6 flaw, where equal-activation episodes compete for one cue, is a possible source of natural recency effects",
+      "page": 9
+    }
+  ],
+  "limits_stated": [
+    "The model simplifies the hippocampus and is not offered as an accurate neural model",
+    "Fuzzy ART was used because the aim is practicality",
+    "Contextualization is described in general terms and evaluated only in the transitive domain (p. 9); the conclusion asks for a more generic process (p. 13)",
+    "Planning, navigation, reverse replay, neuromodulators and an embedded agent architecture are left for later work",
+    "The space-cost comparisons are analytic, with no empirical benchmark",
+    "No accuracy benchmark on other data is reported"
+  ],
+  "open_points": [
+    "Number of premise pairs in the Frank et al. (2005) design: the text says five-problem and lists four pairs (A+B, B+C, C+D, E+F); the D+E example on p. 9 is not in the training list",
+    "Value of the maximum activation level I in Eq 7: not printed",
+    "beta_2 = 1 is inferred from the p. 11 general assignment",
+    "Number of decaying-search iterations: not printed",
+    "Whether the Gaussian spreads for the testing stage were chosen or fitted: not stated",
+    "Model bars in Fig. 10 and the lesion values are read from the figure, approximate"
+  ],
+  "lamina": [
+    {
+      "area": "match",
+      "how": "Fusion ART choice, template match and vigilance test (Eqs 2 to 4) and the F3 choice and match (Eq 6) are the ART search and reset the paper uses for episode retrieval."
+    },
+    {
+      "area": "learning",
+      "how": "Template learning (Eq 5) and the F3 learning law, printed without a complement bar, are learning laws of the same form as the learning kit."
+    },
+    {
+      "area": "pathway",
+      "how": "The decaying activation profile, delta(y) = y(1 - tau y) gated to the band (1 - I) <= y <= I (Eqs 7, 8), is a gated term of the pathway kind."
+    },
+    {
+      "area": "none",
+      "how": "kernel: no shunting form appears; the activation update is the decay delta (Eq 8). layer: the two layers are ART F2 and F3, not cortical layers 6, 4 or 2/3. cartword, listparse, kg14, laminart, lightness and fillingin: not addressed by the paper."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Parameters",
+      "Simulations"
+    ]
+  },
+  "verdict_note": "Equation (7) on p. 11 sets the activation to the maximum level I, which no page prints, and every episodic simulation runs through that update; the decaying-search iteration count (p. 12) is also unprinted."
+}

@@ -1,0 +1,132 @@
+{
+  "tumbler": "1.12.303",
+  "verdict_note": "The masking-field equations and constants are printed (Eqs. 3, 6 to 10 and 20 to 21; Appendix constants and inputs on p. 21), but no integration method or step is stated on pp. 1 to 21, and the complete F2 population allocation per set J is missing (pp. 10 and 11 give only counts), so every reported simulation needs choices from outside the paper.",
+  "title": "Neural dynamics of speech and language coding: developmental programs, perceptual grouping, and competition for short-term memory",
+  "authors": ["M. Cohen", "S. Grossberg"],
+  "year": 1986,
+  "venue": "Human Neurobiology 5:1-22",
+  "kind": "model",
+  "family": ["list-chunking-masking-field", "speech-and-language", "sequence-working-memory"],
+  "tags": [
+    "masking-field",
+    "sequence-masking-principle",
+    "temporal-chunking",
+    "list-chunking",
+    "random-growth",
+    "self-similar-growth",
+    "conservation-of-synaptic-sites",
+    "shunting-on-center-off-surround",
+    "sigmoid-signal",
+    "word-length-effect",
+    "stm-sharpening",
+    "ltm-invariance"
+  ],
+  "summary": "Cohen and Grossberg propose a masking field, a shunting on-center off-surround list stage (F2, level A4) that reads the short-term memory pattern across an item field (F1, level A3) and selects which sublist groupings are stored, so that a novel list of familiar items is chunked. Longer sublists get stronger prewired masking parameters, which the paper ties to developmental rules: random growth from item to list nodes, self-similar cell growth and conservation of synaptic sites. Computer simulations with fixed parameters and no learning show that under total-choice parameters single items and ordered two- and three-item lists each select an appropriate list node, and that under partial-choice parameters the STM pattern is distributed and sharpens as items accumulate.",
+  "named_models": ["masking field"],
+  "mechanisms": [
+    {"name": "Masking field (A4 / F2)", "what_it_does": "Reads the STM pattern across the item field and selects which sublist groupings are stored in STM; longer sublists receive stronger masking parameters up to a maximal length.", "page": 2},
+    {"name": "Sequence masking principle", "what_it_does": "A node for a sequence can mask nodes for its subsequences; the paper states it with Grossberg (1984a, 1985) as its source.", "page": 7},
+    {"name": "Random growth along positional gradients", "what_it_does": "Poisson (Eq. 1) or hypergeometric count of A3-to-A4 pathways per list node, so that sequences up to length K are represented.", "page": 8},
+    {"name": "Self-similar growth (principle and activity-dependent cell growth)", "what_it_does": "Long-list nodes need axon range that grows with the list length they inhibit; activity-dependent growth is proposed to be triggered by abnormal internal Na+/K+ ratios.", "page": 8},
+    {"name": "Conservation of synaptic sites", "what_it_does": "Two proposed mechanisms, volume-dependent membrane receptors and activity-dependent cell growth, keep internal excitation bounded; neither is experimentally tested according to the paper.", "page": 8},
+    {"name": "Shunting on-center off-surround recurrence", "what_it_does": "Membrane and rate equations of the masking field (Eqs. 2 to 3 and the population form Eq. 10) with inhibitory coupling that grows with set size and overlap.", "page": 13},
+    {"name": "Sigmoid signal functions", "what_it_does": "Excitatory signal f(w) and inhibitory signal g(w) with threshold zero and saturation at 1, denominator constants f0 and g0.", "page": 20},
+    {"name": "Expanding patterns and temporal order recoding", "what_it_does": "Temporal order is recoded as a succession of expanding spatial patterns across A3, so that spatial mechanisms can drive the masking field.", "page": 9},
+    {"name": "LTM invariance principle", "what_it_does": "STM activities of a sequentially presented list leave the LTM codes of past groupings invariant.", "page": 5},
+    {"name": "Recall wave, output gate and top-down template", "what_it_does": "A nonspecific rehearsal wave opens an output gate for recall of the most active items; a list chunk in A4 reads a learned order back into A3 through the A4-to-A3 template.", "page": 6}
+  ],
+  "equations": {
+    "numbered_count": 23,
+    "state_variables": ["x_i", "x_i^(J)", "V"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 8,
+    "not_printed": ["V+", "V-", "V^P", "capacitance C in Eq. (2)", "developmental contact probability p (pp. 7-8)", "number of random connection realizations", "random seed", "initial activities", "convergence test", "complete F2 population allocation per set J"],
+    "table_page": 21
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {"name": "Single-item list coding", "figure": "Figs. 6 to 8", "shows": "Single items send input to F2 nodes, but only the nodes for the single item are active in STM (total-choice parameters; 44 F2 nodes receive input from {0}).", "inputs_printed": true},
+    {"name": "Two-item primacy and recency", "figure": "Figs. 9 and 10", "shows": "Primacy and recency input gradients over items 0 and 1 each select a different {0,1} node (total-choice parameters).", "inputs_printed": true},
+    {"name": "Three-item orderings", "figure": "Figs. 11 to 13", "shows": "Orderings 0,1,2; 1,2,0; and 2,1,0 each select a different node in the {0,1,2} subfield (total-choice parameters).", "inputs_printed": true},
+    {"name": "Partial-choice predictive grouping", "figure": "Figs. 14 to 16", "shows": "Distributed STM activity that favors the total-choice nodes and sharpens toward the {0,1,2} node as items accumulate (C = 0.125, F = 8704).", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Word length effect: a letter is better recognized inside longer words", "source_cited": "Samuel et al. (1982, 1983); prediction in Grossberg (1978a, Section 41)"},
+    {"finding": "Wheeler (1970): letters that are also words (A, I) are not recognized more easily than letters that are not (E, F)", "source_cited": "Wheeler (1970)"},
+    {"finding": "Free recall, serial verbal learning and intensity-time tradeoffs; the text says the broader theory covers them but this paper does not simulate them", "source_cited": "Grossberg (1978a, 1978b, 1982b, 1985); Grossberg and Stone (1986b)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Integration method and time step are not stated; the port must choose an integrator and check the equilibrium",
+      "Complete allocation of F2 populations per set J is not given, and it enters the normalization F_|J| in Eq. (19)",
+      "Number of random connection draws, seed, initial activities and convergence test are not stated",
+      "Membrane constants V+, V- and V^P in Eq. (2) have no values (not needed for Eq. (10))"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "An integrator and step chosen by the port, checked against the paper's equilibria in Figs. 6 to 16",
+      "A reconstructed F2 population allocation consistent with the simulation counts on pp. 10 and 11"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1978a)", "relation": "extends"},
+    {"work": "Grossberg (1984a)", "relation": "extends"},
+    {"work": "Grossberg (1985)", "relation": "extends"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Ellias and Grossberg (1975)", "relation": "uses"},
+    {"work": "Grossberg and Levine (1975)", "relation": "uses"},
+    {"work": "Grossberg (1978c, 1978d, 1980b)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1983)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1973), Ellias and Grossberg (1975), Grossberg and Levine (1975), Grossberg (1978c, 1978d, 1980b) and Cohen and Grossberg (1983) for the shunting on-center off-surround class the network is built from",
+    "Knuth (1981) for numbers uniform over the n-cube, which the paper maps to the simplex by its own linear transformation (Appendix, Eq. A1)"
+  ],
+  "key_claims": [
+    {"claim": "Context-sensitive list chunks arise from neuronal development and cell interaction, with no serial algorithm, rule structure or search", "page": null},
+    {"claim": "Longer sublists, up to a maximal length, gain a competitive STM advantage, which the paper says explains the word length effect", "page": 3},
+    {"claim": "Sharpening of STM as items accumulate measures decreasing informational uncertainty in A4, not only contrast enhancement", "page": 9},
+    {"claim": "Wheeler (1970) is explained by the paper's dual item and list representations of familiar letters", "page": 4},
+    {"claim": "The self-similar cell growth rule is activity-contingent, so only item sequences occurring in the speaker's language during a critical growth period may be well represented", "page": null},
+    {"claim": "The desired properties can be obtained when some critical numerical parameters are altered by a factor of 10", "page": null}
+  ],
+  "limits_stated": [
+    "The simulations use fixed parameters and include no learning, no LTM trace and no match or memory search",
+    "The paper says the results do not show how the initial encoding can be refined by learning and memory search",
+    "The growth rules are one choice among the developmental rules",
+    "The results place harsher demands on the network than the authors believe in vivo requires",
+    "A full model needs ART matching and memory search for learning",
+    "Figs. 14 to 16 use parameters outside the total-choice range, as the Fig. 14 caption says",
+    "The two conservation-of-synaptic-sites mechanisms have not yet been experimentally tested"
+  ],
+  "open_points": [
+    "Integration method, step size, random seed, number of realizations and initial activities are not in the extracted text or on pp. 1 to 21",
+    "Membrane constants V+, V- and V^P and the capacitance in Eq. (2) are not printed",
+    "Fig. 14 panel labels read 0.130, 0.067, 0.017 against text maxima 0.163, 0.07, 0.007; the difference is not reconciled",
+    "Fig. 15 panel labels read approximately 0.072 and 0.187 against text values 0.246 and 0.04",
+    "Fig. 6 I1 = 1.5 is printed under Fig. 6, while the page places item {1} at 1.50 in Fig. 7; attribution open",
+    "Reuse of the random connection realization across Figs. 14 to 16 is not established",
+    "The text cites an Eq. (14) for the F normalization that the page does not print; the normalization display on p. 17 is unnumbered",
+    "Year and venue come only from the page 1 running head; the catalog author form differs from the printed form",
+    "Figure-level and page-level extraction was damaged; page views settle the equations as recorded"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eqs. 3 and 10 give the shunting rate; Eqs. 20 and 21 give the sigmoid excitatory and inhibitory signal functions with denominators f0 = 1 and g0 = 0.16."},
+    {"area": "pathway", "how": "Eqs. 4 and 5 give the excitatory and inhibitory input terms; Eqs. 11, 15, 17 to 19 give the coefficients D, the connection rule, G, H and F. The LTM trace z is set to 1, so the learning law is not part of the port."},
+    {"area": "layer", "how": "The masking field is a single list-field stage (F2 / A4), not one of the layer 6, 4 or 2/3 role kernels."},
+    {"area": "listparse", "how": "The paper's masking field is the origin of the sublist and list-chunk selection that the listparse assembly is built on."},
+    {"area": "kg14", "how": "The chunk field of KG14 is the list-chunk field of this paper; its learned template and ART search are outside the paper's simulations."},
+    {"area": "match", "how": "The paper names ART matching and memory search as the missing parts of a full model and does not simulate them."},
+    {"area": "learning", "how": "Learning is absent from the simulations: the LTM trace is fixed at 1 and the item learning in the A2-to-A3 pathway is described but not simulated."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters (integration, seed, membrane constants)", "Simulations (Fig. 14 and Fig. 15 panel labels versus text maxima)", "Equation reconciliation (F normalization label)"]
+  }
+}

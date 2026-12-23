@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.565",
+  "title": "Optimal Approximations by Piecewise Smooth Functions and Associated Variational Problems",
+  "authors": ["David Mumford", "Jayant Shah"],
+  "year": 1989,
+  "venue": "Communications on Pure and Applied Mathematics, Vol. XLII, pp. 577-685",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "piecewise-smooth-segmentation",
+    "edge-balance",
+    "neumann-edge-condition",
+    "triple-point-120",
+    "crack-tip-law",
+    "cusp-crack-tip",
+    "cacciopoli-sets",
+    "ising-lattice-energy",
+    "finsler-edge-functional",
+    "large-mu-limit",
+    "k0-green-kernel",
+    "brownian-neumann-bound"
+  ],
+  "summary": "The paper studies how to approximate an image g by a function f that is smooth on each region of a planar domain and has edges Gamma between regions. It minimises E(f,Gamma) = mu^2 times the integral of (f-g)^2, plus the integral of |grad f|^2 off the edges, plus nu times the edge length. It derives the Euler-Lagrange equations, classifies the singular points of minimising edges (boundary contacts, 120-degree triple points, crack-tips), and gives a crack-tip law and a cusp calculation. It proves existence for the small-mu limit on a rectangle and for a relaxed functional over Cacciopoli sets. For large mu it gives an expansion with a Finsler-type edge functional. It computes no segmentations.",
+  "named_models": [
+    "segmentation functional E(f,Gamma)",
+    "E0 (Plateau-type length functional with pressure term)",
+    "E-infinity (Finsler-type edge functional)",
+    "E0* (lattice Ising energy)",
+    "E_n (relaxed Cacciopoli functional)"
+  ],
+  "mechanisms": [
+    {"name": "segmentation functional", "what_it_does": "Trades fidelity mu^2 times the integral of (f-g)^2 against smoothness of f off the edges and total edge length nu times |Gamma|; the paper says dropping any term makes the infimum zero.", "page": 3},
+    {"name": "Euler-Lagrange equation for f", "what_it_does": "Delta f = mu^2 (f - g) on each region, with zero normal derivative on the edges and on the outer boundary.", "page": 14},
+    {"name": "edge balance", "what_it_does": "Gives the condition for a free edge: e+ - e- + nu curv(Gamma) = 0, where e = mu^2 (f-g)^2 + |grad f|^2 is the edge energy density.", "page": 7},
+    {"name": "E0 (small mu)", "what_it_does": "Limit with f piecewise constant: a Plateau-type length functional with a pressure term that keeps regions from collapsing.", "page": 4},
+    {"name": "lattice Ising energy", "what_it_does": "Discrete version on a lattice with f = plus or minus 1; the paper relates E0 to it.", "page": 5},
+    {"name": "E-infinity (large mu)", "what_it_does": "Finsler-type integral of nu-infinity minus (dg/dn)^2 along the edges, the limit of the scaled functional as mu goes to infinity.", "page": 5},
+    {"name": "corner map and singular points", "what_it_does": "Conformal map w = z^(pi/alpha) classifies corners; the cut-off argument removes kinks, four-fold points and cuspidal corners.", "page": 18},
+    {"name": "cusp ansatz for crack-tip", "what_it_does": "Builds a cusp-shaped crack-tip from sinh and cosh of mu r, with edge y = x^(3/2) + lambda1 x^2 + lambda2 x^(5/2).", "page": 25},
+    {"name": "crack-tip law", "what_it_does": "Griffiths-type law pi a1^2 = 2 nu for the square-root term at a crack-tip.", "page": 28},
+    {"name": "isoperimetric (Cheeger) constant", "what_it_does": "Bounds the small-mu energy through the isoperimetric constant of each region of R minus Gamma.", "page": 33},
+    {"name": "Cacciopoli sets and reduced boundary", "what_it_does": "Relaxes the edge problem to labelled regions with reduced boundaries; gives existence and regularity of minimisers.", "page": 38},
+    {"name": "modified Bessel kernel K0", "what_it_does": "Green's function of mu^2 minus the Laplacian, used for the large-mu approximation g_mu.", "page": 56},
+    {"name": "reflected Brownian motion", "what_it_does": "Gives the Neumann-problem bound sup |f_mu - g| <= C_D sup |grad g| / mu by a probabilistic representation.", "page": 78}
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["f", "Gamma"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": ["C_Gamma", "C1", "C2", "C3", "C", "C_D", "beta", "r0", "lambda2", "lambda_Gamma", "mu0", "c1", "c2", "c3", "alpha (general, with no value in Section 6)"],
+    "table_page": 27
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Section 7 ODE integral curve",
+      "figure": "24",
+      "shows": "Two branches crossing the vertical axis near height 0.3 and rising to the top of the frame, with two cusp-shaped ends near x = plus or minus 0.2 joined by an arc below the horizontal line. Described as computer-generated for g = e^y and nu-infinity = 0; the solver, step and tolerance are not stated.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No algorithm, discretisation, step size or solver is printed for minimising E, E0 or E_n on any page.",
+      "The existence proofs are not constructive.",
+      "The large-mu results are asymptotic and their constants are not identified.",
+      "The cusp solution's higher-order coefficients are not written out.",
+      "The cusp regularity of the Neumann solution at the inner corner is left open (Appendix 1 J, PDF 77)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A discretisation and a minimiser for E, E0 or E_n.",
+      "An initial state to select a trajectory of the Section 7 ODE, which the paper does not give for Figure 24."
+    ]
+  },
+  "verdict_note": "The paper prints its own functional E(f,Gamma) and the Euler-Lagrange and edge equations (pp. 3, 14, 24), so it is not not-a-model, but its only reported simulation, the Figure 24 integral curve (p. 68), needs a solver, step and initial state that the paper does not print, so the verdict is partly.",
+  "builds_on": [
+    {"work": "Kondratiev 1967", "relation": "uses"},
+    {"work": "Grisvard 1985", "relation": "uses"},
+    {"work": "Simon 1983", "relation": "uses"},
+    {"work": "Rice 1968", "relation": "uses"},
+    {"work": "Buser 1980", "relation": "uses"},
+    {"work": "Allard and Almgren 1976", "relation": "uses"},
+    {"work": "McKean 1969", "relation": "uses"},
+    {"work": "Freidlin 1985", "relation": "uses"},
+    {"work": "Whittaker and Watson 1952", "relation": "cites-for-equations"},
+    {"work": "Abramowitz and Stegun 1965", "relation": "cites-for-equations"},
+    {"work": "John Myers (year not given in the note)", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Whittaker and Watson 1952 (Bessel function K0, Section 17.71; PDF 14)",
+    "Abramowitz and Stegun 1965 (Bessel formulas and polynomial approximations of K0; PDF 94)",
+    "John Myers (closed form for the half-line h_Gamma; PDF 55)"
+  ],
+  "key_claims": [
+    {"claim": "A minimising pair (f, Gamma) of E0 exists when R is a rectangle and g is continuous.", "page": 38},
+    {"claim": "The vertices of a minimising edge set are boundary points where an arc meets the boundary perpendicularly, 120-degree triple points, and crack-tips.", "page": 23},
+    {"claim": "At a crack-tip of a critical point, the square-root coefficient a1 satisfies pi a1^2 = 2 nu, a Griffiths-type law.", "page": 28},
+    {"claim": "For large mu, E(f_Gamma, Gamma) = E(g_mu, empty) + (2/mu) E-infinity(Gamma) + O(log mu / mu^2), for g in C^(1,1) and Gamma a finite union of C^(1,1) arcs.", "page": 55},
+    {"claim": "The Neumann solution satisfies sup |f_mu - g| <= C_D sup |grad g| / mu, with C_D given in printed form.", "page": 78},
+    {"claim": "Time-like pieces of the Section 7 ODE locally maximise E-infinity and space-like pieces locally minimise it. The authors say this can be shown and give no proof.", "page": 67}
+  ],
+  "limits_stated": [
+    "Existence for E itself is not proved; the authors conjecture it for continuous g (p. 4).",
+    "The authors do not prove that minimisers have a cuspidal crack-tip; the cusp calculation shows only that such a tip is consistent with the equations (pp. 25-27).",
+    "Minimising E-infinity over all Gamma is ill-posed when |grad g|^2 > nu-infinity on a non-empty open set (p. 6).",
+    "The asymptotic expansion of h_Gamma near crack-tips is in closed form only for the half-line case (p. 55).",
+    "The authors had to exclude cusps on Gamma and say the asymptotic analysis near singularities seems harder (p. 54).",
+    "The Neumann solution's cusp regularity at the inner corner is not proved (Appendix 1 J, p. 77).",
+    "Appendix 3 proves Part B only; Part A is asserted to follow from the same argument (p. 88).",
+    "Existence for the Section 7 ODE is postponed to a later paper (p. 67)."
+  ],
+  "open_points": [
+    "The edge balance is printed twice and not reconciled: (*) on p. 24 puts mu^2 on the f- term only with right side nu curv, while (***) on p. 17 puts mu^2 on both terms with right side 0 and +nu curv.",
+    "The component-count denominator on p. 53 is printed with nu, while the key inequality on p. 51 uses nu0. Read as printed in both places.",
+    "The constant 10 on p. 85 in the expected-displacement bound; the integral as written gives 20.",
+    "The two-piece integral on p. 86 reads as a sum in the display and is treated as a misprint for the product.",
+    "The Part C dv/dr row on p. 88 prints 1/mu, which is treated as a misprint; the row is not used in the paper.",
+    "The Myers upper limit Re[(1+i) sqrt(mu z)] on p. 55 uses z, which is not defined on that page or the next.",
+    "The solver for Figure 24 is not named, so it is not known whether the figure was computed from the ODE as printed; the tick marks are read approximately.",
+    "Whether Theorem 3.1 holds beyond its stated hypotheses is not settled.",
+    "The higher coefficients of the cusp construction are not written out, and the inner-corner boundary condition is open."
+  ],
+  "lamina": [
+    "fillingin: the Neumann condition (zero normal derivative on edges) with Delta f = mu^2 (f - g) inside regions gates smoothing across boundaries, the same idea as boundary-gated filling-in; the paper gives no filling-in dynamics or time evolution (PDF 7, 14).",
+    "none: no shunting rate, signal function, layer, cartword, listparse, kg14, laminart, lightness, match or learning content. The K0 kernel is the Green's function of mu^2 minus the Laplacian, not the shunting kernel (PDF 14, 56)."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note gives no single verdict. Its Row check verification reports 60 of 60 sampled ledger verdicts right and one page-image correction (PDF 104). The Merge record says the merge gate still fails on whole-document counts.",
+    "sections_flagged_uncertain": ["Uncertain", "Simulations", "Pages to view", "Merge record"]
+  }
+}

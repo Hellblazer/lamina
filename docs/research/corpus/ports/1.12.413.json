@@ -1,0 +1,44 @@
+{
+  "tumbler": "1.12.413",
+  "headline": "Fig. 4 (PDF p. 5): pitch activation for a 1 kHz tone with equal harmonic weights (h = 1) versus a fall of 0.15 per octave, where the falling weight gives a unique peak at 1 kHz.",
+  "headline_page": "5",
+  "one_line": "SPINET: gammatone filters, on-center off-surround interaction and a falling-weight harmonic sum. Fig. 4 shows a unique peak for a 1 kHz tone.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 2,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Coefficients of the four cascaded first-order digital filters that realize the 512-channel gammatone bank at 16 kHz",
+      "class": "constant",
+      "page": 2,
+      "status": "named_source_not_held",
+      "source": "Holdsworth et al. (1988), gammatone filter; not in the collection",
+      "where": null
+    },
+    {
+      "item": "Inner variable f_j of the lateral sum in eq (7): used in the kernel but bound by no sum on the page; the text implies the channel frequencies",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Pitch-candidate grid of the 200 pitch channels: spacing and range not printed (only the count is given)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "tumbler": "1.12.276",
+  "headline": "Real-time one-step prediction of the Bc-Octext traffic trace by the ART2/EKF network (Fig. 4), NMSE 0.4077 in the text and 0.4057 in Table 1.",
+  "headline_page": "PDF p. 11",
+  "one_line": "ART2/EKF routes traffic inputs to small recurrent networks trained by extended Kalman filter; Fig. 4 shows Bc-Octext prediction at NMSE 0.41.",
+  "equations_complete": false,
+  "state_variables": 8,
+  "quantitative_target": true,
+  "missing_total": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 3,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 2,
+  "items": [
+    {
+      "item": "Slope and saturation limits of the recurrent output function phi (a linear ramp with no formula)",
+      "class": "function-or-kernel",
+      "page": 7,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "ART2 branch for the cycle counter when it is zero and there is no reset (step 10 sends the counter to zero only on reset)",
+      "class": "numerical-procedure",
+      "page": 6,
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987), 1.89.25",
+      "where": "The held note gives the reset condition (eq. 21) and no cycle-counter branch"
+    },
+    {
+      "item": "Preprocessing of the Bc-Octext trace before prediction",
+      "class": "input",
+      "page": 10,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Training window for the Bc-Octext run and the training stopping rule (the paper gives no global stop; step 8 is a layer stability test)",
+      "class": "numerical-procedure",
+      "page": 9,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

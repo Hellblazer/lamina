@@ -1,0 +1,272 @@
+{
+ "tumbler": "1.12.315",
+ "verdict_note": "Partly: the equations are printed, but the mushroom simulations (Table 2, PDF p. 8; Tables 3 and 4, PDF p. 11) need the Weber constant beta, initial weights alpha, match-tracking gain gamma, ART_b and Map Field vigilances and the Map Field threshold, which the paper gives only as \"small\", as bounds, or not at all (PDF pp. 15, 18, 20, 21, 23).",
+ "title": "ARTMAP: Supervised Real-Time Learning and Classification of Nonstationary Data by a Self-Organizing Neural Network",
+ "authors": [
+  "Gail A. Carpenter",
+  "Stephen Grossberg",
+  "John H. Reynolds"
+ ],
+ "year": 1991,
+ "venue": "Neural Networks, Vol. 4, pp. 565-588",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised"
+ ],
+ "tags": [
+  "artmap",
+  "match-tracking",
+  "map-field",
+  "inter-art-reset",
+  "two-thirds-rule",
+  "weber-law",
+  "complement-coding",
+  "outstar",
+  "fast-learning",
+  "vigilance",
+  "orienting-subsystem",
+  "mushroom-database"
+ ],
+ "summary": "The paper introduces ARTMAP, a supervised self-organizing network built from two ART 1 modules joined by a Map Field. When the Map Field predicts a wrong category, match tracking raises the ART_a vigilance until a new ART_a category is recruited, and vigilance relaxes between inputs. On the UCI mushroom database (8,124 exemplars, 22 features) the system reaches 95% correct on-line predictions before trial 400 in every condition and over 99% by trial 1,400 at vigilance 0 or trial 800 at vigilance 0.7. Off-line, 100% test accuracy occurs in some runs at 1,000 and 2,000 training samples and in all runs at 4,000. The paper reports training efficiency an order of magnitude above STAGGER and HILLARY.",
+ "named_models": [
+  "ARTMAP",
+  "Predictive ART",
+  "ART 1",
+  "ART_a",
+  "ART_b",
+  "Map Field"
+ ],
+ "mechanisms": [
+  {
+   "name": "2/3 rule for F1 activation",
+   "what_it_does": "An F1 node is active when at least two of three inputs are large: bottom-up input, F2 top-down expectation, and nonspecific gain g1, with threshold 1 plus z-bar.",
+   "page": "14 (eqs 1 to 5)"
+  },
+  {
+   "name": "F2 choice by maximal input",
+   "what_it_does": "The F2 node with the largest input T_J is chosen; tied nodes share activity in Section 4.2, while Appendix A1.1 uses random choice.",
+   "page": "14 (eq 7); 23 (A7)"
+  },
+  {
+   "name": "Orienting subsystem and nonspecific reset",
+   "what_it_does": "Resets the active F2 node when the match |I and z_J| falls below vigilance times |I|; reset shuts the node off while the input stays on.",
+   "page": "16 (eqs 23 to 25)"
+  },
+  {
+   "name": "Fast learning of top-down and bottom-up weights",
+   "what_it_does": "Top-down weights move to the intersection I and z_J in one presentation; bottom-up weights follow the Weber law rule x_i/(beta + |x|).",
+   "page": "15 (eqs 15, 16, 19, 20)"
+  },
+  {
+   "name": "Map Field",
+   "what_it_does": "Combines the ART_b output, a binary gain G and the outstar weights from the active ART_a node to give the inter-ART prediction.",
+   "page": "18 (eqs 28 to 32)"
+  },
+  {
+   "name": "Outstar Map Field learning",
+   "what_it_does": "Updates the ART_a-to-Map Field weights w_jk toward the Map Field output, gated by the active ART_a node.",
+   "page": "19 (eq 35)"
+  },
+  {
+   "name": "Inter-ART reset",
+   "what_it_does": "Resets the ART_a node when the Map Field output does not match the ART_b category.",
+   "page": "19 (eq 36)"
+  },
+  {
+   "name": "Match tracking",
+   "what_it_does": "Raises the ART_a vigilance rho_a by a VITE-like rate law until the active ART_a node fails the match, then relaxes to the baseline vigilance.",
+   "page": "19 to 20 (eqs 37 to 41)"
+  },
+  {
+   "name": "Complement coding",
+   "what_it_does": "Optional preprocessing that appends the complement of the ART_a input, giving equal-norm inputs.",
+   "page": "18 (eqs 26, 27); 21 to 22 (Section 5.12)"
+  }
+ ],
+ "equations": {
+  "numbered_count": 65,
+  "state_variables": [
+   "x_i (F1 activity)",
+   "y_j (F2 output)",
+   "z_ji (top-down weights)",
+   "Z_ij (bottom-up weights)",
+   "w_jk (Map Field outstar weights)",
+   "rho_a (ART_a vigilance)",
+   "T_j (F2 input)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 2,
+  "not_printed": [
+   "alpha (initial bottom-up weights)",
+   "beta (Weber constant)",
+   "gamma (match tracking gain)",
+   "rho_b (ART_b vigilance)",
+   "rho (Map Field vigilance)",
+   "w-bar (Map Field threshold)",
+   "z-bar (F1 threshold)",
+   "F2 gain thresholds",
+   "N_a and N_b (category capacities)",
+   "match-tracking increment"
+  ],
+  "table_page": "8 (Table 2); 11 (Tables 3 and 4)"
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "On-line learning, forced choice and vigilance 0.7",
+   "figure": "Table 2 (PDF p. 8)",
+   "shows": "Correct predictions over the previous 100 trials across 8,100 trials, 10 runs per condition; 95% before trial 400 and 99% by trial 1,400 (vigilance 0) or 800 (vigilance 0.7).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Off-line learning, forced choice",
+   "figure": "Figure 4a to 4d (PDF p. 10); Table 3 (PDF p. 11)",
+   "shows": "Average correct test performance from 65.8% at 3 samples to 100% at 4,000 samples; 3 of 10 runs reach 100% at 1,000 samples, 8 of 10 at 2,000, all 10 at 4,000.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Off-line conservative learning at vigilance 0.7",
+   "figure": "Table 4 (PDF p. 11)",
+   "shows": "Correct, incorrect and no-response percentages, from 25.6% correct at 3 samples to 100% at 2,000 samples; incorrect responses almost always below 1%.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Category structure of learned prototypes",
+   "figure": "Tables 5 and 6 (PDF pp. 12 to 13)",
+   "shows": "Nine prototypes give 96.4% on 7,999 test samples; four prototypes from another 125-sample run give 96.0%.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Nested match-tracking worked example",
+   "figure": "Table 7 (PDF p. 21)",
+   "shows": "Without match tracking a(3) does not learn its correct prediction; with match tracking J = 2 and then J = 1 are reset and a(3) recruits J = 3. No simulation results are reported.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Complement coding worked example",
+   "figure": "Section 5.12 (PDF pp. 21 to 22)",
+   "shows": "With complement coding the correct map is learned on line for any positive baseline vigilance below 0.5. No simulation results are reported.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Numeric values of alpha, beta, gamma, rho_b, the Map Field vigilance, w-bar and z-bar are not printed",
+   "Eq (5) right-hand condition is unresolved on the page images",
+   "Step size and integration method for the differential forms (eqs 12, 35, 40) are not given",
+   "F2 gain thresholds are not given (Section 4.6)",
+   "Tie-breaking rule differs between Section 4.2 (shared activity) and Appendix A1.1 (random choice)",
+   "The mushroom data file is not in the text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The full ART 1 differential system, referred to Carpenter and Grossberg (1987a)",
+   "The data file and encoding of the mushroom database (Lincoff field guide, Schlimmer database)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg 1987a (ART 1)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1990 (ART 3)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg 1988 (VITE)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1969 (outstar)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Rosen 1991 (Fuzzy ART)",
+   "relation": "uses"
+  },
+  {
+   "work": "Schlimmer 1987b (STAGGER)",
+   "relation": "compares"
+  },
+  {
+   "work": "Iba, Wogulis and Langley 1988 (HILLARY)",
+   "relation": "compares"
+  },
+  {
+   "work": "Parker 1982; Rumelhart and McClelland 1986; Werbos 1974, 1982 (back propagation)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter and Grossberg 1987a (full ART 1 differential system)"
+ ],
+ "key_claims": [
+  {
+   "claim": "ARTMAP conjointly maximizes predictive generalization and minimizes predictive error on a trial-by-trial basis, using local operations",
+   "page": "4 (Sections 1.6, 1.7); 19 (Section 5.8)"
+  },
+  {
+   "claim": "The system learns rare events that resemble frequent events with different consequences",
+   "page": "2 (Section 1.1)"
+  },
+  {
+   "claim": "ARTMAP is an order of magnitude more efficient than STAGGER and HILLARY, reaching 95% accuracy after 300 to 400 on-line samples",
+   "page": "7 (Section 3.1)"
+  },
+  {
+   "claim": "100% accuracy is reached after training on fewer than half the patterns",
+   "page": "1 (Abstract)"
+  },
+  {
+   "claim": "The system can be extended to new databases without eroding prior memories",
+   "page": "4 (Section 1.6)"
+  }
+ ],
+ "limits_stated": [
+  "Vigilance trades code compression against 'I don't know' responses (Sections 1.7, 3.2, 3.5)",
+  "Under fast learning and choice, an ART_a node is permanently committed to the first ART_b node it predicts (Section 5.10)",
+  "With unequal norms a prototype-exact exemplar can fail to learn a new prediction; equal-norm inputs or complement coding remove this case (Sections 5.9, 5.10)",
+  "Training sets of 5 samples give early success from 51.8% to 94.2% (Section 3.4)",
+  "Category structure depends on which exemplars are selected early (Section 3.4) and varies with fast learning (Section 3.6)",
+  "The paper gives no separate limitations section"
+ ],
+ "open_points": [
+  "No numeric values for the printed-as-small constants alpha and beta, nor for gamma, rho_b, the Map Field vigilance, w-bar and z-bar (confirmed absent on all 24 pages)",
+  "Eq (5) right-hand condition is not resolved on the page images at 200 or 300 dpi",
+  "Tie-breaking conflict between Section 4.2 and Appendix A1.1 is not reconciled by the paper",
+  "The note's Table 4 page view and the second Codex pass did not settle which row (2,000 or 4,000 samples) carries the 100% correct value; the page image settles it and was not checked",
+  "The integration method and step size for the differential forms are not stated",
+  "The conceptual predictions in the banana example (Section 1.3) are not tested by the paper"
+ ],
+ "lamina": [
+  "kernel: none; the paper uses a threshold 2/3 rule and no shunting rate",
+  "pathway: outstar Map Field learning (eq 35) and Weber-law bottom-up learning (eqs 19, 20) are learning laws of the kind the pathway module holds",
+  "layer: none; F1 and F2 are ART 1 fields, not the layer 6, 4 and 2/3 roles",
+  "cartword: none",
+  "listparse: none",
+  "kg14: none",
+  "laminart: none",
+  "lightness: none",
+  "fillingin: none",
+  "match: ART_a search and reset (eqs 23 to 25, 37 to 39), inter-ART reset (eq 36) and match tracking (eqs 38 to 41) are the search and reset the match module describes",
+  "learning: fast-learn top-down and bottom-up laws (eqs 15, 16, 19, 20) and the outstar law (eq 35) bear on the learning module"
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. It records Audit A (25 equation rows corrected, 28 damage flags cleared), Audit B (13 sentences corrected), and two Codex reconciliation passes that agree with the equation table except eq (5), which stays unresolved. The note's own port verdict is partial.",
+  "sections_flagged_uncertain": [
+   "Equations: eq (5) on PDF p. 14 remains unresolved",
+   "Parameters: values for alpha, beta, gamma, rho_b, Map Field vigilance, w-bar and z-bar are not printed",
+   "Uncertain: tie-breaking rule differs between Section 4.2 and Appendix A1.1",
+   "Equation or value doubts: Table 4 row alignment in the text layer was not checked"
+  ]
+ }
+}

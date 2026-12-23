@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.258",
+  "headline": "Feature-adaptive fuzzy ART with a Gabor front end classifies 50 Brodatz textures at 0.90 to 0.93 accuracy at 50 groups (Tables 2 and 3, PDF p. 7).",
+  "headline_page": "7",
+  "equations_complete": true,
+  "missing_total": 10,
+  "resolved_by_held": 1,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 4,
+  "quantitative_target": true,
+  "state_variables": 8,
+  "one_line": "Feature-adaptive fuzzy ART texture classifier on a Gabor front end; its headline test classifies 50 Brodatz textures at 0.90 to 0.93 accuracy.",
+  "items": [
+    {
+      "item": "alpha, the choice parameter in Eq 3 (T_j = |I and w_j| / (alpha + |w_j|)); the text gives only alpha > 0",
+      "class": "constant",
+      "page": "3",
+      "status": "named_source_not_held",
+      "source": "1.12.275 (Carpenter, Grossberg and Rosen 1991, ref 10, named as the source of the fuzzy ART rules)",
+      "where": "Held note gives alpha ~ 0 only in the captions of its own Figures 8 and 10 (pp. 9, 11), for a different simulation; no value for this paper's texture runs"
+    },
+    {
+      "item": "vigilance rho used in the experiments; the paper prints only 'more than 0.95 normally'",
+      "class": "constant",
+      "page": "3, 5",
+      "status": "named_source_not_held",
+      "source": "1.12.275 (ref 10)",
+      "where": "Held note gives rho = .4 in the captions of its own Figures 8 and 10 (pp. 9, 11), for a different simulation; not this paper's value"
+    },
+    {
+      "item": "scope of beta = 0.5: whether it applies to committed nodes only, since beta is 1.0 for uncommitted nodes",
+      "class": "constant",
+      "page": "3, 5",
+      "status": "resolved_by_held",
+      "source": "1.12.275 (ref 10; fast-commit rule reused per this paper's Relations)",
+      "where": "p. 6: beta = 1 on first commitment and beta < 1 after the category is committed"
+    },
+    {
+      "item": "initial weights of the input nodes added at each self-organizing step ('increased accordingly')",
+      "class": "initial-condition",
+      "page": "5",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "positions of the 100 pixels sampled per image (random or fixed not stated)",
+      "class": "input",
+      "page": "4",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "number of initial feature vectors per texture presented to set the initial weights",
+      "class": "input",
+      "page": "5",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "whether the old weights are retrained when the feature set grows, and how the samples are presented in the new system",
+      "class": "numerical-procedure",
+      "page": "5",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "counter reset after a growth step (the text resets the input and error counters only when Er is below 92%)",
+      "class": "numerical-procedure",
+      "page": "5",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "growth trigger: Eq 16 error ratio against 92% (p. 5) versus the threshold of 1.0 that expands after 200 samples (p. 6); the paper does not reconcile the two",
+      "class": "numerical-procedure",
+      "page": "5, 6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "integration method and time step; the model is a discrete procedure and no step is stated",
+      "class": "numerical-procedure",
+      "page": "1-7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

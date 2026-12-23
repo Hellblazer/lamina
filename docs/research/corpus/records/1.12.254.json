@@ -1,0 +1,204 @@
+{
+  "tumbler": "1.12.254",
+  "verdict_note": "The Fuzzy ART choice, search and learning equations, the exact match-tracking update of rho_a and the map field learning law are not printed in this paper (p. 3 and p. 5 text; p. 4 figure, which gives only the complement-coding vectors and match ratio as labels); the note says they are cited to Carpenter, Grossberg and Rosen 1991 and Carpenter, Grossberg and Reynolds 1991, so the model cannot be built from this paper.",
+  "title": "Fuzzy ARTMAP: An adaptive resonance architecture for incremental learning of analog maps",
+  "authors": ["Carpenter, G. A.", "Grossberg, S.", "Markuzon, N.", "Reynolds, J. H.", "Rosen, D. B."],
+  "year": 1992,
+  "venue": "Conference Paper, July 1992 (conference name not printed; DOI 10.1109/IJCNN.1992.227156)",
+  "kind": "theory-no-equations",
+  "family": ["artmap-supervised", "art-unsupervised"],
+  "tags": [
+    "fuzzy-artmap",
+    "fuzzy-art",
+    "match-tracking",
+    "complement-coding",
+    "map-field",
+    "vigilance",
+    "voting",
+    "incremental-learning",
+    "circle-task",
+    "letter-recognition",
+    "minimax-rule",
+    "category-proliferation"
+  ],
+  "summary": "Introduces Fuzzy ARTMAP, a supervised architecture that pairs two Fuzzy ART modules through a map field to learn recognition categories and analog maps incrementally. Fuzzy ART replaces the ART 1 modules of binary ARTMAP. After a disconfirmed prediction, match tracking raises the ART_a vigilance by the smallest amount that forces a search, and complement coding keeps categories from proliferating. Voting over several input orderings takes the most frequent prediction. On the circle inside/outside task, on-line test accuracy rises from 88.6% to 98.0% over 100 to 100,000 training points. On the Frey and Slate letter task the paper reports an error rate under one third of the three best genetic classifiers, and voting lowers error from 8.2% to 4.7% after one epoch.",
+  "named_models": ["Fuzzy ARTMAP", "Fuzzy ART", "ART 1", "ARTMAP"],
+  "mechanisms": [
+    {
+      "name": "Match tracking",
+      "what_it_does": "When ART_b disconfirms a prediction made by ART_a, inhibition of map field activation raises rho_a to just above |x^a|/|A|, forcing an ART_a search for a category that predicts b or for an uncommitted node. The exact update rule is not printed.",
+      "page": 3
+    },
+    {
+      "name": "Complement coding",
+      "what_it_does": "Maps the M_a-vector a to the 2M_a-vector A = (a, a^c) at F_1^a, and likewise b to B = (b, b^c) at F_1^b; the paper says it prevents category proliferation through on-cell and off-cell responses.",
+      "page": 4
+    },
+    {
+      "name": "Fuzzy AND and OR in choice, search and learning",
+      "what_it_does": "The fuzzy AND (minimum) replaces the set-theoretic intersection of ART 1 in choice, search and learning; the fuzzy OR (maximum) enters through complement coding. Fuzzy ART reduces to ART 1 for binary inputs.",
+      "page": 5
+    },
+    {
+      "name": "Map field associative learning",
+      "what_it_does": "An associative network links the ART_a and ART_b categories; an internal controller keeps operation autonomous. The map field learning law is not printed.",
+      "page": 4
+    },
+    {
+      "name": "Minimax learning rule",
+      "what_it_does": "Named in the text as a shared mechanism of the ARTMAP line; the page describes it in words only.",
+      "page": 3
+    },
+    {
+      "name": "Voting over input orderings",
+      "what_it_does": "Trains several copies on different orderings of one training set and takes the prediction made by the largest number of simulations.",
+      "page": 3
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "x^a, F_1^a activity (match ratio |x^a|/|A| in the Figure 1 caption)",
+      "A = (a, a^c), complement-coded ART_a input at F_1^a",
+      "B = (b, b^c), complement-coded ART_b input at F_1^b",
+      "rho_a, ART_a vigilance (named; no value printed)"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "vigilance rho_a value",
+      "match-tracking update rule for rho_a",
+      "learning rates",
+      "map field learning law",
+      "values fitted, chosen or taken from data",
+      "circle task radius, sampling distribution and input scaling"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Circle inside/outside classification, on-line and offline learning, voting",
+      "figure": null,
+      "shows": "On-line test accuracy 88.6% to 98.0% over 100 to 100,000 random points; offline 89.0% to 99.5%, 2 to 13 epochs to full training accuracy. Voting over 5 runs of 1,000 items for one epoch: average single run 90.5%, voting 93.9%. Text only (p. 5).",
+      "inputs_printed": false
+    },
+    {
+      "name": "Frey and Slate letter image recognition, with voting",
+      "figure": "Table 1 (p. 6)",
+      "shows": "Average test accuracy 91.8% after 1 epoch (786 ART_a categories) and 93.9% after 5 epochs (1,021 categories); voting 95.3% and 96.0%. Voting cuts error from 8.2% to 4.7% after one epoch and from 6.1% to 4.0% after five. Each simulation created fewer than 1,070 ART_a categories (p. 6).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Comparison with Frey and Slate genetic classifiers",
+      "figure": "Text and Table 1 comparison (p. 6)",
+      "shows": "GA classifier accuracies from 24.5% to 80.8% on the 4,000-item test set; the best case used 1,302 rules. Alternative algorithms reached 81.6% (best case) and 82.7% (maximum, after over 100,000 rules created). Fuzzy ARTMAP created fewer than 1,070 categories.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Comparison with Wilensky (1990) back propagation",
+      "figure": null,
+      "shows": "Back propagation runs needed at least 5,000 epochs to reach 90%. Text only (p. 5).",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Genetic-algorithm letter classifiers reached 24.5% to 80.8% test accuracy, the best case with 1,302 rules; the paper uses this as the comparison baseline",
+      "source_cited": "Frey and Slate (1991), p. 6"
+    },
+    {
+      "finding": "Back propagation needed at least 5,000 epochs to reach 90% accuracy",
+      "source_cited": "Wilensky (1990), p. 5"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Fuzzy ART choice, search and learning equations are not printed; the paper cites Fuzzy ART (Carpenter, Grossberg and Rosen 1991) for them",
+      "The exact match-tracking update of rho_a is not printed",
+      "The map field learning law is not printed",
+      "Vigilance and learning rate values are not printed",
+      "The architecture is given in words and one figure (Figure 1, p. 4); no numbered or displayed equations"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Fuzzy ART equations and parameters from Carpenter, Grossberg and Rosen (1991)",
+      "ARTMAP match-tracking and map field equations from Carpenter, Grossberg and Reynolds (1991)",
+      "Circle task definition (radius, sampling, input scaling) from another source",
+      "Letter task is specified enough to rerun the voting protocol in a test harness"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1987)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen (1991)", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Reynolds (1991)", "relation": "extends"},
+    {"work": "Zadeh (1965)", "relation": "uses"},
+    {"work": "Kosko (1986)", "relation": "uses"},
+    {"work": "Frey and Slate (1991)", "relation": "compares"},
+    {"work": "Wilensky (1990)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter, Grossberg and Rosen (1991), Fuzzy ART choice, search and learning",
+    "Carpenter, Grossberg and Reynolds (1991), ARTMAP and match tracking"
+  ],
+  "key_claims": [
+    {
+      "claim": "Fuzzy ARTMAP learns predictive categories incrementally and automatically learns a minimal number of recognition categories to meet accuracy criteria",
+      "page": 2
+    },
+    {
+      "claim": "Match tracking gives up the least generalization needed to correct a predictive error, by raising the ART_a vigilance only as far as forces a search",
+      "page": 3
+    },
+    {
+      "claim": "Voting performed significantly better than any individual simulation in its group in all cases tested",
+      "page": 7
+    },
+    {
+      "claim": "On the letter task Fuzzy ARTMAP has an error rate less than one third of the three best Frey-Slate genetic classifiers",
+      "page": 6
+    },
+    {
+      "claim": "Learning always converges because all adaptive weights are monotone nonincreasing, and complement coding prevents category proliferation",
+      "page": 5
+    }
+  ],
+  "limits_stated": [
+    "Spiral, continuous-function and medical-database tasks are named in the abstract, and no page gives results for them (p. 2, p. 5)",
+    "Most letter-task learning occurs in the first epoch; one-epoch test performance is typically over 97% of the five-epoch performance (p. 6)"
+  ],
+  "open_points": [
+    "Conference name is not printed on any page; the cover gives 'Conference Paper, July 1992'",
+    "Vigilance value, match-tracking update of rho_a, learning rates and map field learning law are not printed on any page",
+    "Spiral, function and medical results are not printed on any page",
+    "The paper's own reference [2] gives a different title and venue (IEEE Transactions on Neural Networks, in press), so the citation version is not settled by the page",
+    "Circle task radius, sampling distribution and input scaling are not printed"
+  ],
+  "lamina": [
+    "kernel: no shunting rate or signal function; the fuzzy AND (minimum) and OR (maximum) replace set intersection in choice, search and learning (p. 5)",
+    "pathway: complement coding of the ART_a and ART_b inputs (p. 4); the map field learning law is not printed",
+    "layer: none stated",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: match tracking raises rho_a to just above |x^a|/|A| after a disconfirmed prediction, starting an ART_a search or an uncommitted node (p. 4)",
+    "learning: adaptive weights are monotone nonincreasing and learning is fast; the learning rates and map field law are not printed (p. 5)"
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. It records Audit A, Audit B, and two Codex reconciliation passes; the first had 2 disagree rows, both resolved as note-wrong and corrected, and the second had 0 disagree rows and no corrections.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality",
+      "Equation reconciliation (5 rows only in the note, kept as Figure 1 labels and caption text)"
+    ]
+  }
+}

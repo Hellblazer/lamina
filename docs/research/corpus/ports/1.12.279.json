@@ -1,0 +1,144 @@
+{
+  "tumbler": "1.12.279",
+  "headline": "Stationary classification benchmark (Table 5 p. 9, Fig. 1 p. 8): CAEA and HCAEA are ranked against GHNG, GH-EXIN and HFTCA on five synthetic and nine real datasets, with HCAEA second (mean rank 2.564) behind GH-EXIN (2.179) and not significantly different from it (critical distance 0.729).",
+  "headline_page": "Table 5 p. 9; Fig. 1 p. 8",
+  "headline_changed": false,
+  "has_simulation": true,
+  "page_checked": true,
+  "one_line": "ART-based clustering model (CAEA) with a divisive hierarchy (HCAEA). The CAEA and HCAEA equations and parameters are printed; the benchmark ranking also needs GHNG, GH-EXIN and HFTCA, whose update rules this paper does not print.",
+  "equations_complete": false,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "printed_items": 53,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 5,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 5,
+  "missing_total": 15,
+  "resolved_by_held": 0,
+  "named_source_not_held": 8,
+  "no_source": 7,
+  "items": [
+    {
+      "item": "Rescale vector Gamma used for the first bandwidth estimates, before N = lambda/2 points have arrived (Eq. 8 uses Gamma as the std of each attribute over N points, p. 3; Algorithm 1 line 5 applies Eq. 8 to each initial node, p. 6)",
+      "class": "initial-condition",
+      "page": "3, 4, 6",
+      "status": "named_source_not_held",
+      "source": "Henderson and Parmeter 2012 (reference 30), named on p. 3 for the derivation of Eq. 5; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Edge-count and counter state of the lambda/2 initial nodes: counter M for the initial nodes is not printed (the text gives M = 1 only for a Case I node, p. 5; Eq. 18 divides by M_k1)",
+      "class": "initial-condition",
+      "page": "4, 5",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Bandwidth used in the V_threshold sum of Eq. 7 (p. 4 says the initial nodes share a common bandwidth, but Algorithm 1 line 5 gives each initial node its own sigma_k from Eqs. 8 and 9, p. 6)",
+      "class": "constant",
+      "page": "4, 6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Which rule governs training of the next layer: stop at K = 2 (page 5) or recurse when K >= 2 (Algorithm 2, line 3, p. 6)",
+      "class": "numerical-procedure",
+      "page": "5, 6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Whether edge aging (Eq. 17) runs only in Cases II and III (page 5) or on every input after initialization, including Case I (Algorithm 1, lines 8 to 12, page 6)",
+      "class": "numerical-procedure",
+      "page": "5, 6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Class label of a prototype node (the text gives no rule for how a node gets its class when it absorbs points) and the distance used to find the nearest node for prediction on unknown points (p. 5, p. 6; the metric is not stated)",
+      "class": "numerical-procedure",
+      "page": "5, 6, 7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Which points are used for training and which for evaluation in the 2 x 10-fold cross validation of the stationary protocol (p. 7 says training points are drawn at random from the whole dataset and the evaluation is repeated 20 times)",
+      "class": "numerical-procedure",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Definitions of accuracy and macro-F1 (Table 5 reports both; neither is defined or cited)",
+      "class": "function-or-kernel",
+      "page": "7, 9",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Definitions of NMI and ARI (Table 5 and the grid search use NMI)",
+      "class": "function-or-kernel",
+      "page": "7",
+      "status": "named_source_not_held",
+      "source": "NMI cited to reference 34 and ARI to reference 35 (p. 7); not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Friedman test and Nemenyi post-hoc procedure that produce the average ranks and critical distance 0.729 (Fig. 1)",
+      "class": "numerical-procedure",
+      "page": "7, 8",
+      "status": "named_source_not_held",
+      "source": "Friedman and Nemenyi cited to reference 36 (p. 7); not in the collection",
+      "where": ""
+    },
+    {
+      "item": "The benchmark datasets as data files (Table 2 gives counts and dimensions; the files are not in the paper)",
+      "class": "input",
+      "page": "7",
+      "status": "named_source_not_held",
+      "source": "Clustering benchmarks (reference 31) and public repositories (references 32, 33), p. 7; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "GHNG update rules, initial nodes and growth rule (only its parameter values are printed, Table 3 p. 8)",
+      "class": "function-or-kernel",
+      "page": "2, 6, 8",
+      "status": "named_source_not_held",
+      "source": "Palomo and Lopez-Rubio 2016 (reference 2); source code at the page 6 footnote URL; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "GH-EXIN update rules and its H_max stopping rule (only its parameter values are printed, Table 3 p. 8)",
+      "class": "function-or-kernel",
+      "page": "2, 6, 8",
+      "status": "named_source_not_held",
+      "source": "Cirrincione et al. 2020 (reference 29); source code at the page 6 footnote URL; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "HFTCA update rules, layer creation and per-layer vigilance test (only its V grid and lambda are printed, Table 3 p. 8)",
+      "class": "function-or-kernel",
+      "page": "2, 6, 8",
+      "status": "named_source_not_held",
+      "source": "Yamada et al. 2020 (reference 14); source code at the page 6 footnote URL; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "HFTCA age_max (edge age limit): not printed in Table 3 or on any page; the same value 50 appears under GHNG and GH-EXIN",
+      "class": "constant",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "HFTCA source code (page 6 footnote) and Yamada et al. 2020 (reference 14); not in the collection",
+      "where": ""
+    }
+  ]
+}

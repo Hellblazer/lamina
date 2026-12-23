@@ -1,0 +1,178 @@
+{
+  "tumbler": "1.12.375",
+  "verdict_note": "Partly, not yes: for the Boston simulation (Section 8.1, pp. 29-30; Appendix A.5, pp. 47-48) the scaling that maps raw features to 0 to 1 is not printed (p. 6 gives only the range), the five blue-related features among the 38 are named in words without a list (p. 29; Table 3, p. 33), and the four strip cut positions appear only in Figure 12a (p. 30).",
+  "title": "Self-Supervised ARTMAP",
+  "authors": ["Gregory P. Amis", "Gail A. Carpenter"],
+  "year": 2009,
+  "venue": "CAS/CNS Technical Report TR-2009-006; title page gives Neural Networks, in press",
+  "kind": "model",
+  "family": ["artmap-supervised", "learning-laws"],
+  "tags": [
+    "self-supervised-learning",
+    "distributed-artmap",
+    "complement-coding",
+    "undercommitment",
+    "signal-function",
+    "winner-take-all-stage1",
+    "distributed-stage2",
+    "ig-cam-rule",
+    "match-tracking",
+    "top-down-weights",
+    "boston-imagery",
+    "medical-diagnosis"
+  ],
+  "summary": "The paper defines self-supervised ARTMAP, a two-stage protocol on distributed ARTMAP. Stage 1 learns from labelled inputs that specify only some features, with winner-take-all coding and fast learning. Stage 2 learns from unlabelled inputs that specify all features, with distributed coding and slow instar learning; top-down weights are not updated there. A new signal function lets undercommitted nodes compete with committed ones. On a two-feature medical example, test accuracy rises from about 65 percent after Stage 1 to 100 percent after Stage 2. On the Boston satellite benchmark, class-averaged accuracy rises from a Stage 1 mean of 52 percent to a Stage 2 mean of 90 percent over 500 trials. The signal function is supported by analysis of a hypothetical case only.",
+  "named_models": [
+    "Self-Supervised ARTMAP",
+    "distributed ARTMAP",
+    "fuzzy ARTMAP",
+    "fuzzy ART",
+    "ART 1",
+    "ART 3",
+    "ARTMAP-IC",
+    "Gaussian ARTMAP",
+    "ART-EMAP",
+    "default ARTMAP"
+  ],
+  "mechanisms": [
+    {"name": "complement coding", "what_it_does": "Pairs each feature a_i in [0,1] with 1 - a_i, so the input has 2M components; features not specified in Stage 1 are set to 1 in both channels.", "page": "6-7, 24, 44"},
+    {"name": "match tracking and Next Input Test", "what_it_does": "Raises vigilance above its baseline of 0 only after a predictive error, using epsilon = -0.01; the Next Input Test is described in the text.", "page": "8-9, 45"},
+    {"name": "committed and uncommitted nodes", "what_it_does": "An uncommitted node has weights equal to 1 in every component, has box size -M, and does not reset when vigilance is at most 1.", "page": "9-11, 14"},
+    {"name": "undercommitment Phi_J", "what_it_does": "Average over features of how far a node's ON and OFF corners are apart, giving the degree to which features are still unspecified; 1 for uncommitted, 0 for committed nodes.", "page": "15, 17-18"},
+    {"name": "Stage 1 winner-take-all learning", "what_it_does": "One node wins each input: the largest-signal candidate above alpha M, or a new uncommitted node. Fast learning with beta-bar = 1 makes top-down and bottom-up weights equal.", "page": "19, 44-45"},
+    {"name": "Stage 2 distributed coding", "what_it_does": "F2 activation is a contrast-enhanced, normalised version of the signal, using the IG CAM rule with power p = 2; activation is shared among overlapping boxes.", "page": "20, 46-47"},
+    {"name": "Stage 2 slow instar learning", "what_it_does": "Bottom-up weights of all active nodes move slowly toward the input, weighted by the distributed activation, with beta-double-bar = 0.01 on Boston.", "page": "19, 46"},
+    {"name": "signal function with undercommitment factor", "what_it_does": "Choice signal T_j divides the feature-count distance by 1 - gamma Phi_j and subtracts alpha times box size; eq. 11 combines Stage 1 and Stage 2 by the feature count 2M - |A|.", "page": "21-25"},
+    {"name": "top-down weights", "what_it_does": "Outstar weights learned in Stage 1 under fast learning; not updated in Stage 2 or testing, where vigilance is 0.", "page": "18-19, 44-45"},
+    {"name": "mapping field and voting", "what_it_does": "Sums distributed activation of coding nodes by class to predict; an ensemble of V = 5 voting systems is used in the Boston test.", "page": "47"}
+  ],
+  "equations": {
+    "numbered_count": 13,
+    "state_variables": [
+      "A complement-coded input",
+      "a feature vector",
+      "w_ij bottom-up weights",
+      "w_ji top-down weights",
+      "u_iJ and v_iJ box corners",
+      "Phi_J undercommitment",
+      "T_j choice signal",
+      "y_j coding activation",
+      "tau_ij and tau_ji adaptive thresholds"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "ODE solver, integration step and time constant for the rate forms (the paper gives the dInstar solution in closed form, p. 19)",
+      "random number generator and seed for the draws and the 500 trials",
+      "tie-breaking rule beyond ties broken randomly",
+      "magnitude of the initial weight variation for uncommitted nodes (described as small, p. 10)",
+      "alpha and gamma values used in the Boston run (body text says small and 0 < gamma < 1; Table 5 gives 0.01 and 1 - alpha)"
+    ],
+    "table_page": 43
+  },
+  "integration": {
+    "method": "Discrete on-line one-step updates with learning fractions beta-bar and beta-double-bar, looped over the training set E-bar or E-double-bar times; the competitive coding-field dynamics are approximated by the algebraic IG CAM rule.",
+    "step": null,
+    "stated_on_page": "19, 20, 43-46"
+  },
+  "simulations": [
+    {"name": "Medical example, Stage 1 and Stage 2", "figure": "Figure 1", "shows": "Test accuracy about 65 percent after 28 Stage 1 points, 78 percent after 350 unlabelled Stage 2 points, 100 percent after 5,000. No run count, seed or variance is given; described as a typical trial.", "inputs_printed": true},
+    {"name": "Medical example, distributed Stage 2 updates", "figure": "Figure 10", "shows": "Five boxes after Stage 1; an input inside one box reduces distributed activation to winner-take-all learning on that box; an ambiguous input shared between two boxes receives small updates. beta-double-bar = 0.5, which the paper calls uncharacteristically high.", "inputs_printed": true},
+    {"name": "Medical example, long Stage 2 run", "figure": "Figure 11", "shows": "After 10,000 Stage 2 points with beta-double-bar = 0.01, test accuracy reaches 100 percent; coding nodes are almost fully committed and undercommitment falls to 0.", "inputs_printed": true},
+    {"name": "Boston satellite benchmark", "figure": "Figures 12, 13 and 14", "shows": "Over 500 trials with four-fold strip cross-validation: Stage 1 class-averaged accuracy 50 to 58 percent (mean 52); Stage 2 above 70 percent on every trial (mean 90). One run: 35.7 percent after Stage 1 and 91.7 percent after Stage 2 (Figure 14). Stage 2 improved accuracy in all 500 simulations.", "inputs_printed": true},
+    {"name": "Feature-subset study", "figure": "Table 3 and Figure 15", "shows": "Seven Stage 1 feature subsets on 50 training sets, approximate values read from the bar chart. Full and Visible are near 98 percent at Stage 1; Raw, Blue and Red-green rise from about 50 percent to 84 to 90 percent; Raw blue (1 feature) and Raw red-green (2 features) do not improve enough.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Human aging effects on learning, read as support for the paper's noise hypothesis (b)", "source_cited": "Healey, Campbell and Hasher (2008); Kim, Hasher and Zacks (2007)"},
+    {"finding": "Inferotemporal neuron responses, cited as consistent with the self-supervised hypothesis", "source_cited": "Li and DiCarlo (2008)"},
+    {"finding": "Unlearning in human categorization, cited as consistent with the self-supervised hypothesis", "source_cited": "Smith and Minda (2000)"},
+    {"finding": "Forgetting, reproduced in ARTMAP simulations by the cited authors", "source_cited": "Amis, Carpenter, Ersoy and Grossberg (2009)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [],
+    "what_a_port_needs_from_elsewhere": [
+      "Random number generator and seed, which the paper does not print; needed only to reproduce trial numbers exactly",
+      "Phi_C for a newly committed node and the top-down assignment for new nodes, both left open in step A.1.2 step 8 (the paper gives the fast-learning rule on p. 19)",
+      "Ensemble vote tie-breaking rule, not given (A.4, p. 47)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter 1997", "relation": "extends"},
+    {"work": "Carpenter, Milenova and Noeske 1998", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "uses"},
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Reynolds 1991", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1990", "relation": "uses"},
+    {"work": "Carpenter and Gjaja 1994", "relation": "uses"},
+    {"work": "Carpenter 2003 and Amis and Carpenter 2007", "relation": "uses"},
+    {"work": "Carpenter 1994", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1976 and 1968", "relation": "uses"},
+    {"work": "Carpenter et al. 1998", "relation": "cites-for-equations"},
+    {"work": "Parsons and Carpenter 2003", "relation": "uses"},
+    {"work": "Carpenter, Martens and Ogas 2005", "relation": "uses"},
+    {"work": "Carpenter and Ross 1995", "relation": "compares"},
+    {"work": "Carpenter and Markuzon 1998", "relation": "compares"},
+    {"work": "Williamson 1998", "relation": "compares"},
+    {"work": "Chapelle, Scholkopf and Zien 2006", "relation": "compares"},
+    {"work": "Zhu 2005", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter et al. 1998 (distributed ARTMAP; cited for the IG CAM rule, p. 20, which the paper names but does not write out)",
+    "Carpenter 1994 (cited for the outstar sum sigma_i, p. 18)",
+    "Carpenter, Grossberg and Reynolds 1991 (match tracking, p. 9)",
+    "Amis and Carpenter 2007 (training step guaranteeing the Next Input Test for distributed prediction, p. 9)",
+    "Parsons and Carpenter 2003 (Boston protocol, p. 29)"
+  ],
+  "key_claims": [
+    {"claim": "The protocol learns novel features from unlabelled inputs without, in most cases, degrading what Stage 1 taught", "page": 4},
+    {"claim": "On the Boston benchmark, Stage 2 accuracy is above 70 percent on every trial, mean 90 percent, against a Stage 1 mean of 52 percent", "page": "30-31"},
+    {"claim": "Distributed Stage 2 activation focuses learning on confident predictions, so an ambiguous unlabelled input produces little weight change however often it is presented", "page": "26, 30, 32"},
+    {"claim": "The signal function of equation 11 lets undercommitted nodes compete without letting uncommitted nodes overwhelm the code; the support is analysis of a hypothetical case, with no simulation against equation 1", "page": "21-25"},
+    {"claim": "Winner-take-all ARTMAP would overpredict residential by an order of magnitude on the Boston benchmark; stated, not shown", "page": 29},
+    {"claim": "Accuracy on the medical example rises from about 65 percent after Stage 1 to 100 percent after Stage 2", "page": 5}
+  ],
+  "limits_stated": [
+    "For the Raw blue (1 feature) and Raw red-green (2 feature) subsets, Stage 1 did not provide a sufficient foundation for Stage 2 (p. 33)",
+    "Top-down weights are not computed in Stage 2 or testing, because vigilance is 0 there; alternating Stage 1 and Stage 2 learning, and computing bottom-up/top-down matching in Stage 2 or testing, would need distributed outstar learning in Stage 2 (pp. 19, 45)",
+    "The no-degradation claim holds in most cases, not all (p. 4)"
+  ],
+  "open_points": [
+    "Figure 9c: the printed T_2 = 2 - 2 delta_1 gives 0.8 at delta_1 = 0.6, but the printed expression M - delta_j/(1 - Phi_j) gives 1.0 for node 2; recorded as printed, not resolved (pp. 23-24)",
+    "Boston Stage 1 range: the text prints 50 to 58 percent, while the lowest histogram bar in Figure 13a is just under 50 percent (pp. 30-31)",
+    "Figure 15 values are read by eye from the bar chart and are approximate; error bars not read",
+    "Feature index conflict: temperature is index 1 on p. 26, shock is index i = 1 in the Figure 10 caption (p. 28); not resolved",
+    "The winner-take-all overprediction claim on Boston is stated but no winner-take-all result is shown (p. 29)",
+    "The hypothesis that Stage 1 winner-take-all activation corresponds to a large contrast parameter p is stated and not tested (p. 20)",
+    "Phi_C and the top-down assignment for a new node are not written in A.1.2 step 8 (p. 45)",
+    "Ensemble vote tie rule not given (A.4, p. 47)"
+  ],
+  "lamina": [
+    "kernel: the paper's signal function (eqs. 9-13) is an ART choice signal over box geometry, not the shunting rate or Grossberg's signal function; the name is shared, the content is not",
+    "pathway: instar and outstar learning laws in weight form (pp. 18-19), with the Stage 2 distributed activation (A.2 step 7) and the IG CAM rule",
+    "layer: none; the model has coding, match and mapping fields, with no layer 6, 4 or 2/3 role",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: ART search and reset: match tracking with epsilon = -0.01, vigilance at baseline 0 rising only after predictive error, the reset test, and the no-reset rule for uncommitted nodes (pp. 8-11, 44-45)",
+    "learning: fast Stage 1 learning with beta-bar = 1, slow Stage 2 distributed learning with beta-double-bar = 0.01, and the top-down rule learned in Stage 1 and frozen in Stage 2 (pp. 19, 43-46)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain: Boston Stage 1 range (text 50 to 58 versus histogram lowest bar just under 50)",
+      "Uncertain: alpha and gamma values for the body text, which gives only small and 0 < gamma < 1",
+      "Uncertain: Figure 15 values read by eye",
+      "Uncertain: Figure 9c worked value T_2 (Audit B doubt 1, kept as printed)",
+      "Uncertain: winner-take-all overprediction claim stated and not checked",
+      "Uncertain: the d(R_j, a) no-point-box case, named in words on p. 46, defined on p. 12",
+      "Audit B doubt 2: medical M = 2 and M-bar = 1 are stated in the Figure 8 caption (p. 16), not inferred"
+    ]
+  }
+}

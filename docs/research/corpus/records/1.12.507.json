@@ -1,0 +1,351 @@
+{
+ "tumbler": "1.12.507",
+ "title": "Beyond Bouma's window: How to explain global aspects of crowding?",
+ "authors": [
+  "Doerig",
+  "Bornet",
+  "Rosenholtz",
+  "Francis",
+  "Clarke",
+  "Herzog"
+ ],
+ "year": 2019,
+ "venue": "PLoS Computational Biology 15(5): e1006580",
+ "kind": "model-application",
+ "family": [
+  "boundary-surface-vision",
+  "deep-learning-or-transformer",
+  "laminar-vision",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "crowding",
+  "uncrowding",
+  "bouma-window",
+  "vernier",
+  "laminart",
+  "wilson-cowan",
+  "zhaoping-v1",
+  "texture-tiling",
+  "deep-textures",
+  "epitomes",
+  "alexnet",
+  "fourier-model"
+ ],
+ "summary": "The paper runs nine models on a database of 40 vernier stimuli in 11 categories and restates a tenth, the Fourier model. The question is whether each model reproduces crowding (flankers make the vernier harder) and uncrowding (more flankers, in some arrangements, make it easier again). The texture-statistics models, Deep Textures, Zhaoping's V1 model, the Wilson and Cowan network, AlexNet and Hierarchical Sparse Selection all produce crowding without consistent uncrowding. Only a LAMINART variant with illusory-contour grouping produces uncrowding across categories. The authors conclude that crowding models need a mid-level grouping stage, and that feedback from grouping to the target may be needed.",
+ "named_models": [
+  "LAMINART variant (Cao & Grossberg 2005; Francis, Manassi & Herzog 2017)",
+  "Wilson and Cowan network",
+  "Zhaoping V1 recurrent model",
+  "Epitomes",
+  "Portilla and Simoncelli single-region texture model",
+  "Texture Tiling Model",
+  "Deep Textures",
+  "AlexNet",
+  "Hierarchical Sparse Selection",
+  "Fourier model"
+ ],
+ "mechanisms": [
+  {
+   "name": "Illusory-contour linking and selection-signal segmentation",
+   "what_it_does": "Selection signals with a Gaussian location distribution start segmentation, which spreads along connected illusory or real contours. Each group is represented by its own neural population.",
+   "page": "16"
+  },
+  {
+   "name": "End-stopped receptive fields with on-centre off-surround LGN filtering",
+   "what_it_does": "The input is convolved with an on-centre off-surround filter, then passed to reciprocally connected excitatory and inhibitory layers. The end-stopped fields come in three sizes, not given numerically. The network is read out after 40 time steps.",
+   "page": "12-13"
+  },
+  {
+   "name": "Orientation-aligned lateral excitation and inhibition",
+   "what_it_does": "A grid of neurons tuned to 12 orientations excites aligned neighbours and inhibits non-aligned ones, with the same pattern rotated and translated for each neuron.",
+   "page": "12, 14"
+  },
+  {
+   "name": "Summary-statistics texture synthesis",
+   "what_it_does": "Portilla and Simoncelli statistics are computed over the whole stimulus. The Texture Tiling Model computes them over overlapping local patches that grow with eccentricity.",
+   "page": "7, 10"
+  },
+  {
+   "name": "Substitution with local pooling",
+   "what_it_does": "Epitomes replace repeated patterns with small representative exemplars, and the output is an image.",
+   "page": "7-8"
+  },
+  {
+   "name": "Correlation matching across network layers",
+   "what_it_does": "Deep Textures starts from noise and matches correlations between unit activities in a set of network layers.",
+   "page": "10-11"
+  },
+  {
+   "name": "Linear probe on CNN layers",
+   "what_it_does": "A softmax probe with one hidden layer of 512 units is trained on each ReLU layer after a convolution and on the last fully connected layer, to read vernier offset direction.",
+   "page": "17-18"
+  },
+  {
+   "name": "Sparse readout",
+   "what_it_does": "Dense, large receptive fields at every stage, with crowding produced by a sparse readout. The readout was changed to vernier orientation, then 75% of its neurons were dropped.",
+   "page": "18-19"
+  },
+  {
+   "name": "Fourier bandpass filtering",
+   "what_it_does": "Each stimulus is bandpass-filtered over a finite set of pass-bands, Fourier-transformed, and cross-correlated with the vernier-alone output. The pass-band that best matches the human data is selected.",
+   "page": "19, 22"
+  },
+  {
+   "name": "Template matching with monotone readout",
+   "what_it_does": "Performance is read out by template matching, followed by a monotone transform to a threshold-like measure.",
+   "page": "16"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "leftStim(x,y)",
+   "rightStim(x,y)"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 9,
+  "not_printed": [
+   "Wilson and Cowan end-stopped field sizes (given only as three sizes, not numerically)",
+   "Wilson and Cowan psychometric function parameters (fitted)",
+   "Zhaoping model parameters beyond 12 orientations (referred to the original paper, values not in the extracted text)",
+   "LAMINART selection-signal standard deviation",
+   "LAMINART selection-signal centre (tuned per condition)",
+   "Deep Textures layer set and parameter values (referred to the authors' code)",
+   "Epitome parameter values (original code parameters, not listed)",
+   "Texture Tiling Model and Portilla and Simoncelli parameter settings",
+   "Fourier pass-band values (fitted, not listed)",
+   "AlexNet layer parameters (referred to the original architecture)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": "Wilson and Cowan output read after 40 time steps; no step size printed",
+  "stated_on_page": "12"
+ },
+ "simulations": [
+  {
+   "name": "Epitome model",
+   "figure": "Fig 5, p. 8",
+   "shows": "Vernier alone, one square and seven squares. Crowding, no uncrowding, also with a low-pass noisy seed.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Portilla and Simoncelli single-region texture model",
+   "figure": "Fig 6c, p. 9",
+   "shows": "Synthesized textures for vernier, one square and seven squares. Crowding, no uncrowding.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Texture Tiling Model",
+   "figure": "Fig 6d, p. 9",
+   "shows": "One-square and seven-square cases, for three categories in total (circles, squares, irregular1). Crowding, no uncrowding.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Deep Textures, with a human observer test",
+   "figure": "Fig 7, p. 11",
+   "shows": "Five naive observers judged 100 textures (Gestalts, squares, circles) for vernier offset direction, at chance for all categories. The model comparison does not count Deep Textures as producing crowding (p. 23), though Fig 15 lists it as Yes.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Wilson and Cowan network with end-stopped fields",
+   "figure": "Fig 8b to 8e, p. 13",
+   "shows": "Psychometric fit on squares, then tested on other categories. Uncrowding for squares and marginally for irregular1, none for stars. Fitted quantities, so the result is partly fitted.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Zhaoping V1 recurrent model",
+   "figure": "Fig 9c and 9d, p. 14",
+   "shows": "Cross-correlation with the vernier-alone output for every category. Crowding, no uncrowding.",
+   "inputs_printed": false
+  },
+  {
+   "name": "LAMINART variant with illusory-contour segmentation",
+   "figure": "Fig 10, p. 15 (caption p. 16)",
+   "shows": "Template-matching performance on circles, Gestalts, lines, octagons, squares and hexagons agrees with human data. Irregular1, irregular2 and stars are not explained, and patternStars and patternIrregular were not run. Failures are attributed to grouping errors.",
+   "inputs_printed": false
+  },
+  {
+   "name": "AlexNet linear probe",
+   "figure": "Fig 11b, p. 17",
+   "shows": "On squares, seven-square accuracy is at or below one-square accuracy in every layer. Crowding, no uncrowding. Percent-correct only, no output image.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Hierarchical Sparse Selection",
+   "figure": "Fig 12b, p. 18",
+   "shows": "Crowding with sparse readout, no uncrowding. Sparse readout lowers accuracy for every category, and more flankers lower it too.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Fourier model (restated from earlier work)",
+   "figure": "Fig 13, p. 19; results pp. 22-23",
+   "shows": "Uncrowding for Gestalts with one filter set and for lines with another. Neither generalizes to other categories, which the authors read as overfitting. The Fig 13 caption says the model failed on most stimuli.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Crowding: flankers make a vernier offset harder to discriminate (75% correct threshold with one flanking square)",
+   "source_cited": "Sayim, Westheimer & Herzog (2010), Manassi et al. (2012), Manassi, Sayim & Herzog (2013), Manassi et al. (2016), Malania, Herzog & Westheimer (2007), Herzog & Manassi (2015) (Fig 14, p. 20)"
+  },
+  {
+   "finding": "Uncrowding: adding more flanking squares improves performance again, in some arrangements",
+   "source_cited": "Manassi, Sayim & Herzog (2013) (Fig 2B, p. 4)"
+  },
+  {
+   "finding": "Vernier threshold depends on elements as far as 8.5 degrees away, against a Bouma window of about half the eccentricity",
+   "source_cited": null
+  },
+  {
+   "finding": "Performance depends on configuration: shifting the central row of a 3 by 7 display changes performance strongly",
+   "source_cited": "Herzog & Manassi (2015) (Fig 2C, p. 4)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The paper gives no layer equations, weights or kernel shapes for the LAMINART variant; its stages are stated in words only",
+   "Selection-signal standard deviation is given as constant, with no numeric value",
+   "Orientation count is eight in the simulation, but the irregular and star categories contain bars at more orientations",
+   "The template-matching readout and its monotone transform are not given as equations",
+   "The selection-signal centre is tuned per condition, so a port would need an optimization rather than a fixed rule",
+   "Wilson and Cowan end-stopped field sizes and psychometric fit are not numeric",
+   "Stimulus sizes and spacings for each category are not in the extracted text"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Layer and gating equations of the LAMINART variant from Cao & Grossberg (2005) and Francis, Manassi & Herzog (2017)",
+   "Wilson and Cowan filter and parameters from Hermens et al. (2008) and Panis & Hermens (2014)",
+   "The authors' public code (github.com/adriendoerig/beyond-boumas-window-code, cited on p. 5), to read the implementation directly"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Cao & Grossberg (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Francis, Manassi & Herzog (2017)",
+   "relation": "extends"
+  },
+  {
+   "work": "Hermens et al. (2008)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Panis & Hermens (2014)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Clarke, Herzog & Francis (2014)",
+   "relation": "extends"
+  },
+  {
+   "work": "Balas et al. (2009)",
+   "relation": "uses"
+  },
+  {
+   "work": "Portilla & Simoncelli (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Jojic et al. (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gatys et al. (2015)",
+   "relation": "uses"
+  },
+  {
+   "work": "Li (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Chaney, Fischer & Whitney (2014)",
+   "relation": "uses"
+  },
+  {
+   "work": "Krizhevsky et al. (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Manassi et al. (2016)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Cao & Grossberg (2005)",
+  "Francis, Manassi & Herzog (2017)",
+  "Hermens et al. (2008)",
+  "Panis & Hermens (2014)",
+  "Li (1999)",
+  "Manassi et al. (2016)",
+  "Jojic et al. (2003)",
+  "Portilla & Simoncelli (2000)",
+  "Gatys et al. (2015)"
+ ],
+ "key_claims": [
+  {
+   "claim": "All models except Deep Textures produce crowding, and only the LAMINART variant produces uncrowding consistently across categories",
+   "page": "23"
+  },
+  {
+   "claim": "Local models cannot explain the global aspects of crowding",
+   "page": "2, 23"
+  },
+  {
+   "claim": "Configuration of the stimulus, not summary statistics or pooling over fixed regions, decides which elements interfere; grouping explains why the LAMINART variant produces uncrowding",
+   "page": "16, 23"
+  },
+  {
+   "claim": "Readout functions are monotonic in model output, so they cannot turn a monotonic crowding curve into a U-shaped uncrowding curve",
+   "page": "6"
+  },
+  {
+   "claim": "Crowding models need a mid-level grouping-like stage, and feedback from grouping to the target may be needed",
+   "page": "24-25"
+  }
+ ],
+ "limits_stated": [
+  "The LAMINART variant handles eight orientations and so does not explain categories with bars at many orientations",
+  "patternStars and patternIrregular were not run for LAMINART because they are too large",
+  "Where parameters were not taken from the original models, the authors searched the parameter space and cannot exclude better-fitting combinations",
+  "The models use different performance measures, so no single goodness-of-fit score is given",
+  "The grouping process has no objective measure, which the authors say risks circular explanations",
+  "Whether LAMINART grouping suffices for face crowding or for irregular shapes is left open",
+  "Uncrowding for letters, Gabors, audition, haptics and masking is cited from other work and not simulated"
+ ],
+ "open_points": [
+  "The LAMINART orientation count is stated both as improved and as eight in the simulation; the note reads these as consistent (eight in the current simulation, from the improved model)",
+  "Whether LAMINART with more orientations explains irregular1, irregular2 and stars is not settled by the text",
+  "Deep-network layers used in Deep Textures and in the AlexNet probe are not fully stated",
+  "Number of observers and trials in the Deep Textures test beyond the counts given is not stated",
+  "Stimulus sizes, spacings and the normalization of the threshold integral are not stated",
+  "Deep Textures is excluded from the crowding claim in the text (p. 23) but listed as Yes for crowding in Fig 15 (p. 21); the paper does not reconcile the two",
+  "The year of the Fourier model source is 2016 in the reference list and 2015 only in the Fig 15 entry",
+  "The Zhaoping model is cited as Li (1999) in the reference list and as Zhaoping (1999) in the figures",
+  "Parameter values for the Zhaoping model are referred to the original paper and are not in the extracted text"
+ ],
+ "lamina": [
+  "kernel: the Wilson and Cowan on-centre off-surround LGN filter and end-stopped fields are described in prose, with no kernel shapes or weights printed",
+  "pathway: the reciprocal excitatory and inhibitory layers of the Wilson and Cowan network bear on the pathway terms, but no equations are given",
+  "layer: the LAMINART variant's layer structure is not given in the paper; only its grouping stages are stated in words",
+  "laminart: the illusory-contour linking and selection-signal grouping stages of the LAMINART variant, with the missing items listed under port",
+  "fillingin: the spread of the selection signal along connected illusory or real contours resembles boundary-based spreading, but the paper does not use the name filling-in",
+  "match: the template-matching readout with a monotone transform is a readout, not the ART search and reset rule, which the paper does not use",
+  "none for cartword, listparse, kg14, lightness and learning: the paper does not address these"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Audit B: Epitome 'absolute difference' phrase not confirmed in the text layer",
+   "Codex reconciliation: equation E1 (p. 7) not resolved at 170 dpi"
+  ]
+ },
+ "verdict_note": "The verdict stays partly because the Fourier schematic (p. 19) and the Epitome threshold integral (p. 7) are printed, but every simulation needs a constant or input that is not printed, such as the Epitome parameters taken from the authors' code (p. 7) and the Fourier pass-band, fitted and not listed (p. 22)."
+}

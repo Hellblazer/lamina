@@ -1,0 +1,123 @@
+{
+  "tumbler": "1.12.349",
+  "title": "A neural network model of adaptively timed reinforcement learning and hippocampal dynamics",
+  "authors": ["S. Grossberg", "J.W.L. Merrill"],
+  "year": 1992,
+  "venue": "Cognitive Brain Research 1 (1992) 3-38",
+  "kind": "model",
+  "family": ["timing", "reinforcement-cogem"],
+  "tags": ["spectral-timing", "start-circuit", "now-print", "weber-law", "inverted-u", "habituating-transmitter", "secondary-conditioning", "isi-shift", "hippocampal-timing", "nictitating-membrane", "art-orienting-reset", "self-printing"],
+  "summary": "Grossberg and Merrill (1992) add a spectral timing circuit, START, to the Grossberg and Schmajuk (1989) reinforcement network so that the network learns a fixed CS-US delay, does not self-print on expected non-occurrences, and times its response. A population of rate-tuned channels, each gated by a habituating transmitter and a learned weight, sums to an output that peaks near the interstimulus interval. Simulations with a single parameter set, apart from robustness tests and figure-specific settings, reproduce Weber-law timing, the inverted U of output against ISI, double-peak responding in mixed-ISI training, ISI shifts and partial reinforcement effects. The paper maps the circuit onto dentate spines and CA3 cells. Part II places it in an ART-based system in prose only, with no equations.",
+  "named_models": ["START", "Grossberg and Schmajuk (1989) reinforcement network", "ART"],
+  "mechanisms": [
+    {"name": "Shunting on-center off-surround STM for sensory representations s_i", "what_it_does": "Holds each CS representation in short-term memory with recurrent feedback and competition (eq. 1, with the inhibition sum over k != i).", "page": 8},
+    {"name": "Rectified signal function f(w) = [w - mu]^+", "what_it_does": "Thresholds the feedback signal in eq. 1; mu is not printed in the paper.", "page": 8},
+    {"name": "Drive representation D", "what_it_does": "Receives signals from the CS pathways, weighted by C_i, and the US through s_0 with a large coefficient (eq. 3).", "page": 8},
+    {"name": "Conditioned reinforcer weight C_i", "what_it_does": "Adaptive signal from each sensory representation to D, gated by S_i (eq. 4).", "page": 9},
+    {"name": "Spectral activity x_ij at rate r_j", "what_it_does": "One spectral cell per rate r_j, driven by each sensory representation (eq. 5).", "page": 9},
+    {"name": "Habituating transmitter y_ij", "what_it_does": "Gates each spectral signal f(x_ij) and habituates with use (eq. 7).", "page": 9},
+    {"name": "Gated steepest-descent spectral trace z_ij", "what_it_does": "Learns z_ij toward the Now Print signal N, gated by f(x_ij) y_ij (eq. 8).", "page": 10},
+    {"name": "Now Print signal N", "what_it_does": "Transient detector: fast excitatory path from f_C(D) minus a slow inhibitory interneuron, so a conditioned reinforcer does not self-print a zero-ISI spectrum (eq. 9).", "page": 11},
+    {"name": "Inhibitory interneuron E", "what_it_does": "Time average of f_C(D) that subtracts from the fast path in N (eq. 10).", "page": 11},
+    {"name": "Output R(t)", "what_it_does": "Sum over i and j of f(x_ij) y_ij z_ij; peaks near the ISI (eq. 11).", "page": 12},
+    {"name": "ART orienting subsystem A and vigilance", "what_it_does": "D and F1 inhibit A, which resets STM on a mismatch; the vigilance parameter may be raised by punishing events. Described in prose only.", "page": 28}
+  ],
+  "equations": {
+    "numbered_count": 11,
+    "state_variables": ["S_i", "I_i", "D", "C_i", "x_ij", "y_ij", "z_ij", "N", "E", "R"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 19,
+    "not_printed": ["mu (eq. 2)", "numerical value of C_0 (given only as large)", "threshold of f_s (eq. 1)", "step size and tolerance of LSODA"],
+    "table_page": 10
+  },
+  "integration": {
+    "method": "LSODA (Hindmarsh, ODEPACK), with automatic switching between stiff and non-stiff methods; double-precision arithmetic",
+    "step": null,
+    "stated_on_page": 36
+  },
+  "simulations": [
+    {"name": "STM storage of a brief CS", "figure": "Fig. 6", "shows": "Input and STM activities of CS and US representations after a brief CS followed by the US.", "inputs_printed": null},
+    {"name": "Single-spectrum dynamics and timing", "figure": "Figs. 9, 10, 11", "shows": "D, N, spectral signals, transmitters, z_ij and R(t) with ISI 0.5; output peaks near the ISI on the CS-alone trial.", "inputs_printed": true},
+    {"name": "Secondary conditioning and self-printing", "figure": "Figs. 12, 13", "shows": "R(t) with high and low Now Print thresholds; with a low threshold secondary conditioning occurs and R(t) is larger; CS2 peaks near the CS1 arrival time.", "inputs_printed": true},
+    {"name": "Stability over trials", "figure": "Fig. 14", "shows": "R(t) after trials 1 to 4, a CS-alone trial 5, and after 50 and 100 trials; asymptote reached before trial 25 (text).", "inputs_printed": true},
+    {"name": "Parameter robustness", "figure": "Figs. 15, 16", "shows": "Output peaks near the expected US time under varied alpha_z, A-gate, D and E constants; in Fig. 16 singly gated signals change strongly while the output still peaks near the US time.", "inputs_printed": true},
+    {"name": "Inverted U and Weber law", "figure": "Fig. 17", "shows": "R(t) peak time and breadth against ISI 0.125 to 1.0; peaks occur later and are lower and broader at longer ISIs.", "inputs_printed": true},
+    {"name": "Double-peak mixed-ISI condition", "figure": "Fig. 19", "shows": "Two output peaks for a 50/50 mix of ISIs 0.2 and 0.7; both peaks obey the Weber law.", "inputs_printed": true},
+    {"name": "ISI shifts", "figure": "Fig. 21", "shows": "Gradual and abrupt shifts between 0.2 and 0.7 in both directions; the peak moves to the new ISI over trial blocks.", "inputs_printed": true},
+    {"name": "Partial reinforcement", "figure": "Fig. 23", "shows": "Reinforcement probability 0.8 or 0.2 changes output level only, not peak time.", "inputs_printed": true},
+    {"name": "Time averaging over two CSs", "figure": "Fig. 24", "shows": "Two CSs presented separately and together; the combined output peaks between the two expected times.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Weber law of peak time and breadth in nictitating membrane conditioning", "source_cited": "Smith 1968 (Fig. 1 NM data); the source of the pigeon data in Fig. 4 is not named in the note"},
+    {"finding": "Inverted U of output against ISI", "source_cited": "not named in the note"},
+    {"finding": "Double-peak NM responding in mixed 200 and 700 ms ISI training", "source_cited": "Millenson et al. (Fig. 18)"},
+    {"finding": "Gradual and abrupt ISI shifts", "source_cited": "Coleman and Gormezano 1971 (Fig. 20)"},
+    {"finding": "Partial reinforcement changes output level but not peak time", "source_cited": "Roberts 1981 (Figs. 22, 23)"},
+    {"finding": "Time averaging over sequential tone and light CSs", "source_cited": "Holder and Roberts 1985 (Fig. 24)"},
+    {"finding": "Medial temporal amnesia after an orienting-system lesion", "source_cited": "Carpenter and Grossberg (Section 28, prose)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "mu in eq. 2 is not printed anywhere in the paper",
+      "identity of the unindexed delta in the Fig. 9 caption with delta_ij in eq. 6 is not stated; as printed, delta = 0 makes eq. 6 equal 1 for every x > 0 and undefined at x = 0",
+      "rate formula r_j = 10.125/(0.0125 + j) gives about 0.127 at j = 80, not the stated slowest rate of 0.0025",
+      "80 versus 81 spectral populations in the text and Fig. 11",
+      "f_A and F_X are printed in the Fig. 9 caption but do not appear in eqs. 1 to 11; the meaning of gamma in the caption is not defined",
+      "LSODA step size and tolerance are not printed",
+      "Part II (Sections 23 to 31) has no equations and no constants"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a value for mu in eq. 2",
+      "the parameter values of Grossberg and Schmajuk (1989), which the Appendix says are kept with the time scale multiplied by 1000",
+      "a formal specification of the ART match and reset circuits, if Part II is to be ported"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Schmajuk 1989", "relation": "extends"},
+    {"work": "Grossberg and Schmajuk 1989", "relation": "cites-for-parameters"},
+    {"work": "Grossberg 1968", "relation": "cites-for-equations"},
+    {"work": "Grossberg 1969", "relation": "cites-for-equations"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "cites-for-parameters"},
+    {"work": "Gibbon 1977", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Schmajuk 1989 (ref. 94), for the parameters the Appendix keeps"],
+  "key_claims": [
+    {"claim": "Spectral timing explains the Weber law and the inverted U of output against ISI", "page": 16},
+    {"claim": "A transient Now Print signal avoids self-printing and so allows secondary conditioning to be modelled", "page": 13},
+    {"claim": "The same circuit with one parameter set reproduces double-peak mixed-ISI responding and ISI shifts", "page": 18},
+    {"claim": "The circuit maps onto dentate granule cell spines and CA3 pyramidal cells, and the mapping can be tested", "page": 21},
+    {"claim": "The Part II synthesis explains blocking, amnesia, cerebellar motor learning and extinction, argued from data in prose", "page": 24}
+  ],
+  "limits_stated": [
+    "The model is lumped and represents only the processes that are rate-limiting for the targeted data (Section 1)",
+    "The transmitter model omits finer processes such as mobilization (Section 4.6)",
+    "Other drive representations are not simulated (Section 4.2)",
+    "Timing for multiple drives is discussed only in prose (Section 9)",
+    "Part II claims are argued from data in prose and have no formal analysis",
+    "The claim that qualitative properties hold when the number of spectral populations changes by a factor of 4 rests on simulations the paper says are unreported (Section 21)"
+  ],
+  "open_points": [
+    "mu in eq. 2 is not printed",
+    "delta in eq. 6 may or may not be delta_ij; as printed it is degenerate at delta = 0",
+    "rate formula and stated minimum rate do not agree at j = 80",
+    "80 or 81 spectral populations",
+    "f_A, F_X and gamma from the Fig. 9 caption are not used in eqs. 1 to 11",
+    "relation between the CS/US intensity of 10 and I_i = 2 is not stated",
+    "LSODA step size and tolerance are not stated",
+    "Simulation results in Figs. 14 to 24 are images; their quantitative content is not measured in the note"
+  ],
+  "lamina": [
+    "kernel: eq. 1 shunting on-center off-surround STM and eq. 2 rectified signal function bear on the shunting rate and signal functions",
+    "pathway: habituating transmitter (eq. 7), gated steepest-descent trace (eq. 8) and conditioned-reinforcer gate (eq. 4) bear on terms and learning laws",
+    "match: ART orienting reset and vigilance (Section 27) bear on match and reset, described in prose only",
+    "none for layer, cartword, listparse, kg14, laminart, lightness, fillingin and learning, as the note records no bearing beyond the pathway laws"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "Eq. 2, the rectified signal function f(w) = [w - mu]^+ that every spectral simulation uses, has its threshold mu printed nowhere in the paper (p. 8; all pages but the references checked), so every reported simulation needs a value chosen from outside the paper."
+}

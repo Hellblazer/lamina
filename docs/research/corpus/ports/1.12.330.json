@@ -1,0 +1,108 @@
+{
+  "tumbler": "1.12.330",
+  "headline": "Selectivity simulation of the Masking Field with fixed initial weights: Figure 6 (PDF page 13), with Figures 7 and 8 on pages 14 and 15, for the input sequences 1, 1-2, 1-2-3 and 1-2-3-4 at four to nine items (64 to 3609 chunks). The note takes this run as headline because the abstract and Section 7 report it first; the unsupervised learning run (Figures 9 to 12, pages 16 to 19) is the paper's new contribution and is the alternative if the main claim is learning.",
+  "headline_page": "13",
+  "one_line": "Masking Field list-chunk network on working memory; with fixed weights it selects the chunk matching each input's length across four to nine items.",
+  "equations_complete": true,
+  "missing_constants": 4,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 3,
+  "missing_total": 11,
+  "resolved_by_held": 1,
+  "named_source_not_held": 5,
+  "no_source": 5,
+  "quantitative_target": true,
+  "state_variables": 5,
+  "items": [
+    {
+      "item": "E: shunt constant on the inhibitory term of the list-chunk equation (eq 6)",
+      "class": "constant",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "1.12.322 (Cohen and Grossberg 1987, Masking fields; the paper names Cohen and Grossberg 1986, 1987 as the source of the Masking Field)",
+      "where": "Printed in eq 6 with no value; the paper says only that E and F shunt the inhibition. The 1987 note gives F = 1088 and 8704, C, D = 4 and L = 10 for its own equations (its p. 24-25); it does not give a value for this E."
+    },
+    {
+      "item": "F: offset constant in the shunt of the inhibitory term (eq 6)",
+      "class": "constant",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "1.12.322 (Cohen and Grossberg 1987)",
+      "where": "Printed in eq 6 with no value. The 1987 note's F = 1088 and 8704 belong to its own normalisation and are not shown to be this F."
+    },
+    {
+      "item": "L: gain on the feedforward inhibitory term (eq 6)",
+      "class": "constant",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "1.12.322 (Cohen and Grossberg 1987)",
+      "where": "Printed in eq 6 with no value; the paper calls L an inhibitory gain. The 1987 note's L = 10 is the LTM input scale of its own model (its p. 24), not shown to be this L."
+    },
+    {
+      "item": "H: gain on the normalised inhibitory term (eq 6)",
+      "class": "constant",
+      "page": "10",
+      "status": "named_source_not_held",
+      "source": "1.12.322 (Cohen and Grossberg 1987)",
+      "where": "Printed in eq 6 with no value; the paper calls H an inhibitory gain. The 1987 note gives no value for a term of this form."
+    },
+    {
+      "item": "Initial value of the Layer 1 and Layer 2 activities x_i(0) and y_i(0)",
+      "class": "initial-condition",
+      "page": "9",
+      "status": "resolved_by_held",
+      "source": "1.12.271 (Bradski, Carpenter and Grossberg 1994, STORE working memory networks)",
+      "where": "Bradski 1994 prints x_i(0) = y_i(0) = 0 on its p. 4 for STORE 1. Its note says STORE 2 reduces to STORE 1 at B = 0, so the zero start is taken over from that statement, not printed for STORE 2 itself. The paper does not state its own initial values."
+    },
+    {
+      "item": "Initial values of the list-chunk activities c_j(0) and the habituative gates Z_i(0)",
+      "class": "initial-condition",
+      "page": "10",
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed in the paper, and the paper names no source for them."
+    },
+    {
+      "item": "Value of p_|J| for singleton chunks (J = 1) in the initial-weight formula (eq 8 and the fluctuation formula)",
+      "class": "function-or-kernel",
+      "page": "11",
+      "status": "named_source_not_held",
+      "source": "1.12.322 (Cohen and Grossberg 1987)",
+      "where": "p_|J| = p sqrt((J+1)/(J-1)) is undefined at J = 1 as printed. The 1987 note leaves the singleton case open (its pp. 22-23), so the held work does not resolve it."
+    },
+    {
+      "item": "Which items the feedforward sum over k != i in eq 6 covers",
+      "class": "function-or-kernel",
+      "page": "10, 11",
+      "status": "no_source",
+      "source": "",
+      "where": "The page prints the sum with k != i but does not say which items are excluded; the text says only that the term arrives from all working memory cells (p. 11)."
+    },
+    {
+      "item": "Integration method",
+      "class": "numerical-procedure",
+      "page": "9",
+      "status": "no_source",
+      "source": "",
+      "where": "The text speaks of simulation time steps and a fixed rate but names no integrator, and no page gives one."
+    },
+    {
+      "item": "Step size, and the relation between simulation time steps and time units",
+      "class": "numerical-procedure",
+      "page": "9",
+      "status": "no_source",
+      "source": "",
+      "where": "No dt is printed. The paper does not equate a time step with a time unit (p. 9), and gives no step for the selectivity runs."
+    },
+    {
+      "item": "Choice (stopping) rule for a selectivity trial",
+      "class": "numerical-procedure",
+      "page": "12",
+      "status": "no_source",
+      "source": "",
+      "where": "The paper says each trial runs until a choice is made in the Masking Field (p. 12). It does not state the test that counts as a choice; the 0.2 firing threshold is printed on p. 9 and in eq 11 but is not stated as this test."
+    }
+  ]
+}

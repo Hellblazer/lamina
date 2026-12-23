@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.268",
+  "headline": "Three-pattern picture recall under 0 to 50 percent bit noise, ARAM against three BAM learning rules (Figure 9, PDF p. 8).",
+  "headline_page": "8",
+  "equations_complete": false,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 1,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 1,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "one_line": "ARAM is an ART-based associative memory; its headline recall run shows picture recall surviving more noise than three BAM rules.",
+  "items": [
+    {
+      "item": "Learning settings of the BPSL and BPHSL comparison rules (rates, epochs) used for the Figure 9 curves",
+      "class": "constant",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "Kosko's BAM rule (weight form) and the bidirectional recall dynamics used for the BAM comparison curves",
+      "class": "function-or-kernel",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Kosko 1987, 1988, 1992 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "BPSL rule form (weight update)",
+      "class": "function-or-kernel",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "BPHSL rule form (weight update)",
+      "class": "function-or-kernel",
+      "page": "8",
+      "status": "named_source_not_held",
+      "source": "Zhuang, Huang and Chen 1993 (not in collection)",
+      "where": ""
+    },
+    {
+      "item": "ARAM recall readout order for the complete pair and the recall stopping rule",
+      "class": "numerical-procedure",
+      "page": "4, 5",
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 4 is the only printed readout; no equation gives the order beyond the x^a and x^b rules (note, Port assessment)"
+    }
+  ]
+}

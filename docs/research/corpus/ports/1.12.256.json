@@ -1,0 +1,25 @@
+{
+  "tumbler": "1.12.256",
+  "headline": "Figure 5 (p. 7): step-by-step entry of BABBCA and final activity patterns for four repeated-item sequences, run with equations 1 and 2 at A = 0.01, B = 0.7.",
+  "headline_page": "p. 7",
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 5,
+  "quantitative_target": false,
+  "one_line": "A STORE working-memory network with a decay term, storing sequences with repeated items. The headline simulation shows final activity patterns for four such sequences.",
+  "items": [
+    {"item": "Input duration alpha_i for each item presentation in the Figure 5 sequences", "class": "input", "page": "p. 4", "status": "no_source", "source": null, "where": null},
+    {"item": "Interstimulus interval beta_i and input timing t_i for the Figure 5 sequences", "class": "input", "page": "p. 4", "status": "no_source", "source": null, "where": null},
+    {"item": "Numerical integration method for equations 1 and 2", "class": "numerical-procedure", "page": "p. 8", "status": "no_source", "source": null, "where": null},
+    {"item": "Integration step size", "class": "numerical-procedure", "page": "p. 8", "status": "no_source", "source": null, "where": null},
+    {"item": "Equilibration criterion, run length and stopping rule for the equilibrated X-node activations in Figure 5b", "class": "numerical-procedure", "page": "p. 7-8", "status": "no_source", "source": null, "where": null}
+  ]
+}

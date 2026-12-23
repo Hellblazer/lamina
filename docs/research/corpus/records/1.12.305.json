@@ -1,0 +1,121 @@
+{
+  "tumbler": "1.12.305",
+  "title": "How Prefrontal Cortex Works",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Conscious MIND Resonant BRAIN (book), Chapter 14, Oxford University Press",
+  "kind": "theory-no-equations",
+  "family": ["reinforcement-cogem", "sequence-working-memory", "list-chunking-masking-field", "attention-and-search"],
+  "tags": ["part", "cogem", "motivator", "list-chunks", "masking-field", "now-print", "feature-based-attention", "vpa", "vps", "artscene-search", "desirability", "credit-assignment"],
+  "summary": "The chapter reassembles earlier models into one macrocircuit for prefrontal cortex, the predictive ART (pART) architecture. It argues that OFC computes outcome desirability through amygdala value categories, that VLPFC holds availability as reinforcement-amplified list chunks, that DLPFC performs credit assignment by selective sustained storage, and that VPS and VPA carry feature-based top-down attention embodying the ART matching rule. The chapter reports no new numerical results. Its simulations are quoted or described rather than shown, and the text prints no equations and no model parameter values. It is a qualitative guide to the modules, not a model that can be rebuilt from its text.",
+  "named_models": ["pART", "CogEM", "MOTIVATOR", "nSTART", "START", "LIST PARSE", "Masking Field", "TELOS", "lisTELOS", "ARTSCAN Search", "ARTSCENE", "ARTSCENE Search", "3D LAMINART", "FACADE"],
+  "mechanisms": [
+    {"name": "cognitive-emotional resonance", "what_it_does": "Object and value categories resonate across ITa, orbitofrontal and amygdala regions; the text links this resonance to conscious feeling, with the hippocampus required.", "page": "5"},
+    {"name": "value and object-value categories", "what_it_does": "AMYG value categories are learned from taste-drive cells in LH and sum drive-weighted tastes; ORB and MORB object-value categories receive ITa object categories and rhinal gustatory categories.", "page": "7"},
+    {"name": "polyvalent constraint", "what_it_does": "Each value category receives both a reinforcing input and a drive input.", "page": "7"},
+    {"name": "ART matching rule", "what_it_does": "Adaptive top-down pathways from value categories back to LH follow the ART matching rule; VPS and VPA learn their primes with the same rule.", "page": "7; 19-20"},
+    {"name": "nonspecific arousal reset", "what_it_does": "An ART mismatch between bottom-up input and an expected event triggers an arousal burst that resets the categories causing the mismatch and starts a search for a more predictive category.", "page": "10"},
+    {"name": "gated dipole opponent processing", "what_it_does": "Opponent gated dipoles in the LH-AMYG pathways produce antagonistic rebounds when a reward or punishment changes or an expected event fails.", "page": "11"},
+    {"name": "reward expectation filter", "what_it_does": "LH reward excites PPTN and trains the ventral striatum; the striatum inhibits the ventral pallidum, which releases PPTN, which excites SNc above threshold.", "page": "8"},
+    {"name": "adaptively timed striosomal inhibition", "what_it_does": "Learned, adaptively timed striosomal inhibition of SNc; a mismatch between excitation and inhibition emits a dopamine burst or dip (Now Print signal).", "page": "8"},
+    {"name": "list chunks and Masking Field", "what_it_does": "VLPFC holds cognitive working memory of item sequences coded as list chunks by a Masking Field; a list chunk can be amplified by learned feedback from reinforcement-sensitive midbrain structures, with area 12o given as one example.", "page": "11-12"},
+    {"name": "motor working memory and SNr gate", "what_it_does": "DLPFC holds a motor working memory that turns stored sequences into timed behavior; an SNr gate opens to store a list and closes to reset it.", "page": null},
+    {"name": "selective storage in PFC", "what_it_does": "PFC stores selectively and sustains storage, blacklisting distractors before storage; this is the chapter's account of DLPFC credit assignment.", "page": "13"},
+    {"name": "feature-based attention (VPS and VPA)", "what_it_does": "ITp projects to VPA, which is sensitive to extrafoveal positions; VLPFC sends top-down primes to VPS and VPA; a VPA match drives a positional output to FEF and a VPS match stores the object in VLPFC.", "page": "19-20"},
+    {"name": "ARTSCENE Search anatomy", "what_it_does": "Winning VLPFC activity primes ITa through an open SNr gate, and the primed ITa cells prime the ITp positional categories they were learned with, which drive LIP and FEF. The text says this anatomy does not solve selective filtering of targets from distractors.", "page": null},
+    {"name": "folded feedback and gamma synchrony", "what_it_does": "A top-down task prime from PFC passes through layer 6 of lower areas and primes their hierarchy, so a matched bottom-up target can bring several stages into gamma synchrony.", "page": "21"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": ["W_iS (cortex to ventral striatum, adaptive)", "W_SP (striatum to PPTN through pallidum)", "W_PD (PPTN to SNc)", "W_RP (reward to PPTN)", "W_RS (reward training of ventral striatum)", "G_P (threshold on PPTN activity)", "striosome timing variables x_ij, G_ij, Y_ij, Z_ij", "time constants of striosome timing and adaptive weights", "gains", "connection signs and kernels beyond excitatory/inhibitory and adaptive/non-adaptive"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "MOTIVATOR food-specific satiety (devaluation)", "figure": "Quoted on p. 6 from a 2008 Figure 8 caption; chapter Figure 14.3 on p. 7", "shows": "Choice of a food-associated cue, read from FEF, shifts away from the devalued food in the intact model; the shift is lost after AMYG or ORB lesions. Quoted from 2008, not shown in this chapter.", "inputs_printed": true},
+    {"name": "Basal ganglia Now Print signals", "figure": "Figure 14.4b and 14.4c, p. 8", "shows": "Dopamine bursts for unexpected rewards and dips for unexpected omissions; the figure sets spike rasters beside model membrane-potential traces. The text gives no account of the model traces and defers it to Chapter 15.", "inputs_printed": false},
+    {"name": "nSTART memory consolidation", "figure": null, "shows": "Pattern of consolidation disruption after early versus late lesions of thalamus, amygdala, hippocampus and orbitofrontal cortex (text, p. 5). Not shown in this chapter; deferred to Chapter 15.", "inputs_printed": false},
+    {"name": "MOTIVATOR hypothalamic opposite cells", "figure": null, "shows": "Opponent and rebound properties of hypothalamic opposite cells, simulated with MOTIVATOR gated dipoles (p. 11).", "inputs_printed": false},
+    {"name": "ARTSCENE scene classification", "figure": "Figures 14.6 and 14.7 (architecture schematics with no numbers, p. 15)", "shows": "Text claims ARTSCENE reduced the error rate of popular scene classification models by 16.15%. No comparison set, error values or simulation output are shown.", "inputs_printed": null},
+    {"name": "ARTSCENE Search contextual cueing", "figure": "Figure 14.9 panels a to f, pp. 17-18", "shows": "Subject search RT per epoch beside simulated fixation counts (simulation axis: locations checked) for positive and negative, spatial and object, local and distant cueing. Figure 14.9a: fixed target, Old versus New distractor configurations. No RT is simulated; the RT-per-fixation fit is stated as remaining to be done.", "inputs_printed": true},
+    {"name": "3D LAMINART McCollough effect", "figure": "Illustrative induction, p. 20; fit to thirteen experiments, p. 21", "shows": "Alternating red horizontal and green vertical gratings followed by achromatic gratings produce the orientation-dependent chromatic aftereffect. The fit to thirteen experiments is attributed to Grossberg, Hwang and Mingolla (2002) and is not shown here.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Choice shift after selective satiation; removed by OFC lesions and not by VLPFC lesions (desirability)", "source_cited": "Rudebeck et al. 2017, experiment 2; Malkova et al. 1997"},
+    {"finding": "Probabilistic three-choice learning; VLPFC lesions impair it except when one option is very likely rewarded; OFC-lesioned monkeys learn as controls; VLPFC-lesioned monkeys switch more after a rewarded choice", "source_cited": "Rudebeck et al. 2017, experiment 1"},
+    {"finding": "Feature-based attention in monkeys and humans; VPA activates about 20 ms before FEF", "source_cited": "Bichot et al. 2015; Baldauf and Desimone 2014"},
+    {"finding": "Positive and negative, spatial and object contextual cueing", "source_cited": "Chun and Jiang 1998 and others"},
+    {"finding": "McCollough effect, fitted across thirteen experiments", "source_cited": "Grossberg, Hwang and Mingolla 2002"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["No numbered or displayed equations printed", "No model parameter values printed", "Connection signs and kernels for most connections not given (Figure 14.2 arrows not indexed)", "Time constants of striosome timing and adaptive weights not given", "Threshold G_P and gains not given", "How reinforcement amplification combines with working memory in VLPFC is not stated", "How the VPA to FEF positional map is learned is not stated"],
+    "what_a_port_needs_from_elsewhere": ["Equations and parameters of CogEM, MOTIVATOR, nSTART, LIST PARSE, ARTSCENE and ARTSCENE Search, which the text does not reproduce", "Learning law and parameters of the boundary-surface map, from Grossberg, Hwang and Mingolla 2002", "Basal ganglia model equations, from Brown, Bullock and Grossberg 1999", "Chapter 15 for nSTART simulations and the explanation of Now Print traces"]
+  },
+  "builds_on": [
+    {"work": "Grossberg 2018", "relation": "uses"},
+    {"work": "Franklin and Grossberg 2017", "relation": "uses"},
+    {"work": "Dranias, Grossberg and Bullock 2008", "relation": "uses"},
+    {"work": "Grossberg, Bullock and Dranias 2008", "relation": "uses"},
+    {"work": "Brown, Bullock and Grossberg 1999", "relation": "uses"},
+    {"work": "Grossberg and Pearson 2008", "relation": "uses"},
+    {"work": "Grossberg and Huang 2009", "relation": "uses"},
+    {"work": "Huang and Grossberg 2010", "relation": "uses"},
+    {"work": "Grossberg, Hwang and Mingolla 2002", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg 2018 (pART)", "Franklin and Grossberg 2017 (nSTART)", "Dranias, Grossberg and Bullock 2008 and Grossberg, Bullock and Dranias 2008 (MOTIVATOR)", "Brown, Bullock and Grossberg 1999 (basal ganglia)", "Grossberg and Pearson 2008 (LIST PARSE)", "Grossberg and Huang 2009 (ARTSCENE)", "Huang and Grossberg 2010 (ARTSCENE Search)", "Grossberg, Hwang and Mingolla 2002 (boundary-surface learning law and parameters)"],
+  "key_claims": [
+    {"claim": "pART explains OFC desirability through amygdala and OFC value categories, VLPFC availability through reinforcement-amplified list chunks, and DLPFC credit assignment through selective sustained storage", "page": null},
+    {"claim": "MOTIVATOR predicted the 2017 desirability result in 2008 (p. 6 instead attributes the prediction to CogEM)", "page": "4"},
+    {"claim": "VPS and VPA implement feature-based top-down attention that embodies the ART matching rule", "page": "19-20"},
+    {"claim": "ARTSCENE reduced the error rate of popular scene classification models by 16.15%", "page": "15"},
+    {"claim": "3D LAMINART fits thirteen experiments on the McCollough effect", "page": "21"},
+    {"claim": "Conscious feeling emerges through cognitive-emotional resonance", "page": null}
+  ],
+  "limits_stated": [
+    "The CogEM circuit alone cannot keep motivated attention up over an adaptively timed interval long enough for trace conditioning and delayed match-to-sample; the hippocampus is needed (p. 5)",
+    "Excitotoxic and aspiration lesions can give different results, and the OFC definition changes which areas carry which property",
+    "Species differences, such as marmoset impairment on reversal tasks, are noted and not discussed",
+    "The efficient-versus-inefficient search dichotomy, based on RT slopes, is called inadequate (p. 14)",
+    "Several links are assumed learned rather than shown, notably the VPA to FEF positional map (p. 20)",
+    "The cited studies did not record from PRC or PRC-VLPFC interactions, and the RT-per-fixation study remains to be done (p. 18)",
+    "The ARTSCENE Search anatomy does not solve how targets are selectively filtered from distractors",
+    "nSTART simulations are not shown in this chapter (p. 5)"
+  ],
+  "open_points": [
+    "The 2008 MOTIVATOR food-satiety result is quoted from a caption; the original 2008 figure is not in the text",
+    "The prediction is attributed to MOTIVATOR on p. 4 and to CogEM on p. 6; p. 7 names MOTIVATOR without a prediction, and the text does not reconcile them",
+    "Values of the named Figure 14.4 weights, threshold and timing variables cannot be determined from the text",
+    "Figure 14.2 arrows were not traced one by one; their adaptive status is taken from the caption",
+    "Figure 14.3a legend arrow classes (p. 7) were not re-viewed in the Codex reconciliation",
+    "Comparison sets and error values behind the 16.15% ARTSCENE figure are not given",
+    "The nSTART expansion on p. 5 is recorded as clean on the page image in Audit A, but the Audit B note says that page was not re-rendered"
+  ],
+  "lamina": {
+    "kernel": "none; the text gives only excitatory and inhibitory connections, with no kernel",
+    "pathway": "Gated dipole opponent rebound (p. 11) and the adaptive pathways of the reward expectation filter (p. 8) bear on the pathway terms; no equations are given",
+    "layer": "Folded feedback from layer 6 of lower areas to their hierarchy (p. 21); no layer-level equations or assignments are given for VLPFC or DLPFC",
+    "cartword": "none",
+    "listparse": "List chunks coded by a Masking Field in VLPFC, amplified by reinforcement feedback (pp. 11-12); the chapter builds on LIST PARSE (Grossberg and Pearson 2008)",
+    "kg14": "none",
+    "laminart": "3D LAMINART boundary-surface map and McCollough fit (pp. 20-21), with its learning law referred to Grossberg, Hwang and Mingolla (2002)",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "ART matching rule for top-down value and attentional primes (pp. 7, 19-20) and the mismatch-triggered arousal reset that starts a search (p. 10)",
+    "learning": "Dopamine-modulated learning from PRC to VLPFC and from PHC to DLPFC (p. 19 to 21); the learned VPA to FEF map is not specified"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Pages to view", "Audit B (equation or value doubts)"]
+  },
+  "verdict_note": "The chapter prints no numbered or displayed equation on any of its 22 pages (Equations section, Audit A page views), so it prints no model equations to build and the port verdict is not-a-model."
+}

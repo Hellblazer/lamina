@@ -1,0 +1,146 @@
+{
+  "tumbler": "1.12.438",
+  "verdict_note": "The paper prints all 45 equations and the simulation inputs, but the integration scheme (only a 0.001 step, p. 15 and p. 34), the value of eps (only \"<<1\", p. 41) and the normalising constants N (no values) must be chosen outside the paper for the filling-in and LGN stages that every surface simulation uses, so the verdict stays partly.",
+  "title": "Stereopsis and 3D surface perception by spiking neurons in laminar cortical circuits: A method for converting neural rate models into spiking models",
+  "authors": ["Cao", "Grossberg"],
+  "year": null,
+  "venue": "Neural Networks (in press)",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "spiking-and-oscillation"],
+  "tags": ["3d-slaminart", "slaminart", "integrate-and-fire", "da-vinci-stereopsis", "dichoptic-masking", "habituating-gate", "disparity-filter", "obligate-cell", "surface-to-boundary-feedback", "bipole-grouping", "venetian-blind", "polarity-reversal"],
+  "summary": "Cao and Grossberg convert the rate-based 3D LAMINART model of stereopsis and 3D surface perception into spiking neurons, giving the 3D sLAMINART model. Integrate-and-fire cells replace the shunting stages, and a habituating gate replaces the steady-state filling-in coefficients. The model runs on a 30 by 60 grid with five depth planes, horizontal and vertical contours, and achromatic lightness. Across the simulated figures it gives qualitative matches to the outcomes of 18 psychophysical experiments. The paper gives no quantitative fits to data.",
+  "named_models": ["3D sLAMINART", "3D LAMINART (rate, Cao and Grossberg 2005)", "FACADE", "SMART (cited)"],
+  "mechanisms": [
+    {"name": "Integrate-and-fire membrane with reversal potentials", "what_it_does": "Conductance-based membrane equation with reset to E_leak at v_fire; reset-zero and additive simplifications given.", "page": "34"},
+    {"name": "Binary and exponential-decay spikes", "what_it_does": "Binary spike of width 0.001 with threshold 0.2; exponential-decay spike with alpha 500 used for graded inputs.", "page": "34"},
+    {"name": "LGN on-center off-surround", "what_it_does": "ON and OFF LGN cells per eye with a 5 by 5 Gaussian off-surround, discounting the illuminant.", "page": "36"},
+    {"name": "Oriented simple cells with contrast polarity", "what_it_does": "Layer 4 oriented 4 by 4 filters with dark-light (+) or light-dark (-) polarity and lateral kernel.", "page": "36 to 37"},
+    {"name": "Same-sign hypothesis", "what_it_does": "Binocular simple cells respond to one contrast polarity only.", "page": "6"},
+    {"name": "Obligate cells and two-against-one normalisation", "what_it_does": "Layer 3B binocular cells inhibited by interneurons that receive layer 4 excitation and recurrent inhibition, so a binocular match needs both eyes.", "page": "37 to 38"},
+    {"name": "Allelotropic shift", "what_it_does": "Positional shift s for each disparity (-8, -4, 0, +4, +8) applied to left and right inputs.", "page": "37"},
+    {"name": "Contrast-invariant boundaries by complex cells", "what_it_does": "V1 layer 2/3 complex cells pool like-oriented simple cells of both polarities.", "page": "38"},
+    {"name": "Monocular-binocular interface", "what_it_does": "Monocular boundaries are added to all depth planes along the line of sight.", "page": "8, 38"},
+    {"name": "Bipole grouping", "what_it_does": "Collinear long-range excitation in two rectified branches (11 by 11 kernels), with disynaptic inhibitory interneurons Q.", "page": "39 to 40"},
+    {"name": "Disparity filter with line-of-sight inhibition", "what_it_does": "Cells at other disparities sharing a monocular input are inhibited, using the Table 2 coefficients; encourages rather than enforces unique matches.", "page": "9, 40"},
+    {"name": "Refractory term", "what_it_does": "Refractory variable R driven by bipole spikes with alpha_R 50.", "page": "40"},
+    {"name": "Habituating boundary gate", "what_it_does": "Gate Psi that recovers at rate rho and is depressed by nearby boundary spikes, gating surface diffusion; generates no spike.", "page": "42"},
+    {"name": "Boundary-gated filling-in", "what_it_does": "Thin-stripe ON and OFF surface cells diffuse among 4-neighbours, gated by Psi; V4 sums the two eyes and fills in the same way.", "page": "41, 43"},
+    {"name": "Surface-to-boundary feedback and surface contours", "what_it_does": "On-center off-surround filters over filled-in surfaces feed back to V2 layer 4.", "page": "42 to 43"},
+    {"name": "3D surface capture", "what_it_does": "Percept w is the integral of ON minus OFF V4 firing from t0 500 to T 2000.", "page": "43"},
+    {"name": "Figure-ground separation by connected boundaries", "what_it_does": "A boundary connected in only one depth plane gives a visible surface only in that plane.", "page": "10"}
+  ],
+  "equations": {
+    "numbered_count": 45,
+    "state_variables": ["v (membrane potential)", "x (LGN and reset-zero form)", "r (layer 4 polarity cells)", "s (layer 4 membrane)", "b (layer 3B binocular simple)", "q (layer 3B interneuron)", "c (layer 2/3 complex)", "v (V2 layer 4)", "g (bipole)", "Q (disynaptic interneuron)", "R (refractory)", "F (thin-stripe ON surface)", "Psi (habituating gate)", "f (surface contour)", "w (V4 surface)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 42,
+    "not_printed": ["E_leak", "E_excit", "E_inhib (reversal potentials, eq 1)", "membrane capacitance tau in eq 1", "leakage conductance g_leak", "absolute v_fire", "value of eps in eqs 31, 32, 44 (only << 1)", "normalising constants N", "x_fire for eq 3 beyond the LGN value 0.02", "integration scheme (only a 0.001 step is printed)", "layer 3B and bipole firing thresholds other than the default 0.2"],
+    "table_page": "37 (Table 1, shifts); 40 (Table 2, line-of-sight coefficients)"
+  },
+  "integration": {
+    "method": null,
+    "step": "0.001",
+    "stated_on_page": "15, 34"
+  },
+  "simulations": [
+    {"name": "da Vinci stereopsis, thick bar in both eyes, thin bar in right eye", "figure": "5", "shows": "Thick bar in near column, thin bar in far column (V4 row shows gray surfaces; percept read from text)", "inputs_printed": true},
+    {"name": "da Vinci variant, right thin bar moved closer", "figure": "6", "shows": "Thin bar in fixation column; surface-to-boundary feedback frees left edge at fixation", "inputs_printed": true},
+    {"name": "Spike trains of two V2 layer 2/3 cells for Figure 6 left edge", "figure": "7", "shows": "Far cell spikes near iterations 50 and 240 then silent; fixation cell silent to about 365, then sparse spikes from about 495", "inputs_printed": true},
+    {"name": "Basic dichoptic masking", "figure": "8", "shows": "Single bar in near plane", "inputs_printed": true},
+    {"name": "Release from dichoptic masking", "figure": "9", "shows": "Two dark bars in far column", "inputs_printed": true},
+    {"name": "Spike trains for low-contrast bar in Figure 9", "figure": "10", "shows": "Far cell fires from about 310 to 320 and repeatedly to 1000; near cell fires about 310, 390, 440 then silent", "inputs_printed": true},
+    {"name": "Variation of release, low contrast in both eyes", "figure": "11", "shows": "Two dark bars in near column as drawn", "inputs_printed": true},
+    {"name": "Return to masking", "figure": "12", "shows": "Two dark bars in fixation column", "inputs_printed": true},
+    {"name": "Panum's limiting case, three equal-contrast bars", "figure": "13", "shows": "One dark bar in near plane and one in far plane as drawn", "inputs_printed": true},
+    {"name": "Control of correspondence problem, two equal high-contrast bars", "figure": "14", "shows": "Two dark bars in far column", "inputs_printed": true},
+    {"name": "Three identical bars per eye", "figure": "15", "shows": "Three dark bars in far column as drawn; explanation omitted in text; grid 30 by 70", "inputs_printed": true},
+    {"name": "First contrast variation of correspondence problem", "figure": "16", "shows": "Fixation-plane bar with high-contrast bars at near and far", "inputs_printed": true},
+    {"name": "Spike trains for Figure 16 right-edge midpoint", "figure": "17", "shows": "Fixation cell fires from about 310 to 320 and repeatedly to 1000; near cell fires once then silent", "inputs_printed": true},
+    {"name": "Second contrast variation of correspondence problem", "figure": "18", "shows": "Bars in near, fixation and far columns; explanation omitted", "inputs_printed": true},
+    {"name": "Venetian blind stereogram (Howard and Rogers 1995)", "figure": "19", "shows": "Bars in three central columns; explanation omitted; grid 30 by 115", "inputs_printed": true},
+    {"name": "Gillam, Blackburn and Nakayama (1999) display", "figure": "20", "shows": "One dark bar near and one far, none at fixation", "inputs_printed": true},
+    {"name": "Gillam et al. variant, one left and three right bars", "figure": "21", "shows": "One bar in each of near, fixation and far; explanation omitted", "inputs_printed": true},
+    {"name": "Perceptual closure", "figure": "22", "shows": "Framed rectangle in near column and bar at fixation", "inputs_printed": true},
+    {"name": "Polarity-reversed stereogram of Grossberg and Howe (2003)", "figure": "23", "shows": "Black bar beside white bar in far column", "inputs_printed": true},
+    {"name": "Polarity-reversed variant with corresponding positions", "figure": "24", "shows": "V4 panels empty; no stable surface in any plane", "inputs_printed": null},
+    {"name": "Polarity-reversed da Vinci display (Nakayama and Shimojo 1990)", "figure": "25", "shows": "Light thick bar near and dark thin bar far", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Da Vinci stereopsis with thick and thin bars", "source_cited": "Nakayama and Shimojo 1990"},
+    {"finding": "Dichoptic masking of a low-contrast bar by a high-contrast bar", "source_cited": "McKee et al. 1994"},
+    {"finding": "Release from dichoptic masking and return to masking", "source_cited": "McKee et al. 1995"},
+    {"finding": "Dichoptic masking in Panum's limiting case", "source_cited": "McKee et al. 1995"},
+    {"finding": "Control and contrast variations of the correspondence problem", "source_cited": "Smallman and McKee 1995"},
+    {"finding": "Venetian blind effect", "source_cited": "Howard and Rogers 1995"},
+    {"finding": "Da Vinci stereopsis with monocular gaps", "source_cited": "Gillam, Blackburn and Nakayama 1999"},
+    {"finding": "Perceptual closure", "source_cited": "Cao and Grossberg 2005"},
+    {"finding": "Stereopsis with opposite-contrast stimuli", "source_cited": "Grossberg and Howe 2003"},
+    {"finding": "Polarity-reversed da Vinci stereopsis", "source_cited": "Nakayama and Shimojo 1990"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["Reversal potentials and membrane capacitance in eq 1 have no values in the text", "Integration scheme is not named; only a 0.001 step", "eps in the filling-in equations is given only as << 1", "Normalising constants N are stated as conditions with no values", "Index inconsistency between eq 39 (f_ijk) and eq 40 (f_ijkd) cannot be settled from the page", "Layer 3B and bipole thresholds are not overridden, so the default 0.2 is assumed"],
+    "what_a_port_needs_from_elsewhere": ["A choice of integration scheme", "Ratios of reversal potentials for the normalised form in eq 3, or the additive form in eq 4 with g_leak and threshold", "The binocular simple cell circuit analysis of Cao and Grossberg 2011 (cited as submitted)"]
+  },
+  "builds_on": [
+    {"work": "Cao and Grossberg 2005", "relation": "extends"},
+    {"work": "Grossberg 1994", "relation": "extends"},
+    {"work": "Grossberg and Howe 2003", "relation": "uses"},
+    {"work": "Grossberg and McLoughlin 1997", "relation": "uses"},
+    {"work": "McLoughlin and Grossberg 1998", "relation": "uses"},
+    {"work": "Grossberg and Raizada 2000", "relation": "uses"},
+    {"work": "Grossberg and Williamson 2001", "relation": "uses"},
+    {"work": "Grossberg and Todorovic 1988", "relation": "uses"},
+    {"work": "Fang and Grossberg 2009", "relation": "uses"},
+    {"work": "Cao and Grossberg 2011", "relation": "uses"},
+    {"work": "Grossberg and Versace 2008", "relation": "compares"},
+    {"work": "Poggio 1991", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": ["Cao and Grossberg 2011 (binocular simple cell circuit, cited as analysed there; submitted)"],
+  "key_claims": [
+    {"claim": "The spiking model reproduces the qualitative outcomes reported for 18 psychophysical experiments in 3D surface perception.", "page": "2, 15"},
+    {"claim": "Rate shunting equations can be unlumped into spiking neurons that keep the analog properties of the rate model.", "page": "3"},
+    {"claim": "A habituating gate in place of steady-state boundary-gated diffusion coefficients makes filling-in realisable with discrete spikes.", "page": "42, 43"},
+    {"claim": "The disparity filter encourages unique matches rather than enforcing them, which lets the model handle Panum's limiting case.", "page": "8"},
+    {"claim": "V2 layer 2/3 cells at other depths are depressed after the near or far plane wins, and a boundary connected in one depth gives a surface only in that plane.", "page": "10, 17"}
+  ],
+  "limits_stated": [
+    "Only horizontal and vertical contours and five depth planes are simulated, for reduced computational load.",
+    "Only achromatic lightness is filled in; colour is deferred to Grossberg and Hong 2006.",
+    "The obligate property is hard to realise with spikes, because left and right spikes do not always arrive together.",
+    "The paper does not claim a check against data beyond the qualitative match.",
+    "The spiking binocular matching property is analysed in Cao and Grossberg 2011, cited as submitted.",
+    "Several simulations have explanations omitted because they follow earlier ones (Figures 15, 18, 19, 21, 22, 24).",
+    "The abstract lists the effect of interocular contrast differences on stereoacuity, but no section, figure or equation simulates it."
+  ],
+  "open_points": [
+    "Year of publication: the catalog says 2012; the text gives in press after a revision dated October 2011.",
+    "Whether the parameter values were fitted, chosen or taken from data is not stated.",
+    "Reversal potentials and membrane capacitance have no values.",
+    "The index inconsistency between eqs 39 and 40 cannot be settled from the page.",
+    "The integration scheme is not named.",
+    "Whether the same parameters were used for each simulation is implied but not stated for each.",
+    "Onset times in Figures 10 and 17 (about 310 to 320) were read from the figures and are not exact.",
+    "Eq 45 is printed as an integral, while the prose calls it a time-average.",
+    "The cross-reference to equations (27) and (38) on p. 40 is a printed inconsistency."
+  ],
+  "lamina": {
+    "kernel": "Bears on it. The paper rewrites the shunting membrane equations as integrate-and-fire neurons (eqs 1 to 4), so the kernel line would need the additive and reset-zero forms.",
+    "pathway": "Bears on it. LGN, oriented, bipole and long-range terms (eqs 7 to 13, 23 to 26) and the habituating gate (eq 36) are described.",
+    "layer": "Bears on it. Layer 4, layer 3B obligate cells, layer 2/3 complex and bipole cells, and V2 layer 4 are given with their equations.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "Bears on it only as the spiking counterpart of the rate-based 3D LAMINART model of Cao and Grossberg 2005.",
+    "lightness": "Partly. The surface stream fills in achromatic lightness through V2 thin stripes and V4, and the LGN discounts the illuminant, but no lightness front end is built.",
+    "fillingin": "Bears directly. Boundary-gated diffusion with the habituating gate Psi (eqs 31, 36) replaces the steady-state coefficients of the rate model.",
+    "match": "none",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment", "Equations (eq 39 index, eq 45 form)", "Parameters (fitting and reversal potentials)"]
+  }
+}

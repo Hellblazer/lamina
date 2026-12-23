@@ -1,0 +1,106 @@
+{
+  "tumbler": "1.12.468",
+  "title": "Modelling the perception of musical sequences with self-organizing neural networks",
+  "authors": ["Michael P. A. Page"],
+  "year": 1994,
+  "venue": "Connection Science 6:2-3, 223-246",
+  "kind": "model",
+  "family": ["list-chunking-masking-field", "sequence-working-memory"],
+  "tags": ["sonnet-1", "masking-field", "melody-chunking", "phrase-expectation", "item-field", "chunking-out", "stm-overload-reset", "top-down-expectation", "repeated-items", "plan-cell-hierarchy", "bootstrapping", "unsupervised-sequence-learning"],
+  "summary": "Page builds a self-organizing network for melody perception from Nigrin's SONNET 1 and the Cohen-Grossberg masking field. An item field F1 holds notes with an activity ratio of about two. A masking-type classifying field F2 commits cells to phrases without supervision and feeds top-down expectations back to F1. Simulations with 29 phrases from twelve nursery-rhyme melodies show the phrases learned in typically fewer than five presentations under incremental, cyclic and melody-by-melody regimes. Expectations match inspection of the phrase set, and a two-module hierarchy with a plan cell recalls each melody. The paper criticises supervised connectionist melody models as poor models of perception. It names the bootstrapping problem of across-phrase groupings as a limit.",
+  "named_models": ["SONNET 1", "masking field (Cohen and Grossberg 1987)", "two-module masking-field hierarchy with plan cell"],
+  "mechanisms": [
+    {"name": "masking-field cell dynamics", "what_it_does": "On-centre off-surround cells with receptive-field dilution; equation (1) gives the masking-field form.", "page": 7},
+    {"name": "F1 item field", "what_it_does": "Item cells follow equation (2); successive items keep an activity ratio of about 2 under an attentional beat gate.", "page": 8},
+    {"name": "F2 classifying field with commitment", "what_it_does": "Each F2 cell reads a subset T_i of F1 through learned weights and commits when its input reaches 1.0, after which learning stops.", "page": 9},
+    {"name": "learned lateral inhibition", "what_it_does": "Inhibition between F2 cells through learned weights z- with vigilance rho; the paper says the vigilance mechanism sends no reset signal.", "page": 12},
+    {"name": "chunking out", "what_it_does": "A committed cell that stays above threshold K11 for time K12 is removed from short-term memory.", "page": 12},
+    {"name": "STM overload reset", "what_it_does": "F1 overload, at about seven beats, zeroes the F1 cells above a threshold.", "page": 9},
+    {"name": "top-down expectation", "what_it_does": "Expectations are read from the set P of committed, on-target F2 cells, and the feedback to F1 is a maximum over P, not a sum.", "page": 17},
+    {"name": "repeated-item scheme", "what_it_does": "Each item gets several F1 cells, with at most one receiving external input at a time; the scheme is taken from Nigrin 1990.", "page": 13},
+    {"name": "hierarchy with plan cell", "what_it_does": "A top-down priming signal from an upper-module F1 cell boosts the lower F2 cell's d_i and I^x and shortens its chunking time K12; a plan cell recalls a whole melody.", "page": 20}
+  ],
+  "equations": {
+    "numbered_count": 28,
+    "state_variables": ["x_i", "s_i", "c_i", "D_i", "d_i", "e_i", "b_i", "z+_ji", "z-_ji", "z^f_ij", "w_ji"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 20,
+    "not_printed": ["rho (vigilance, equations 17 and 18)", "K16 (equation 26)", "K9, K10, K13, K14, K15 (in no printed equation)", "t_c (time window related to K12)", "overload threshold and F1 reset threshold", "M (repeated-item multiplicity)", "tolerance of the I^x against W^x on-target test", "B and C and the functions f and g (equation 1)", "r_ji (learning modulator, equations 9 and 11)", "initial value of D_i", "role of q"],
+    "table_page": 23
+  },
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "incremental regime", "figure": null, "shows": "29 distinct phrases from twelve melodies learned ideally, each in typically fewer than five presentations, with 7 F1 cells and 65 F2 cells over five random orderings; no spurious commitment", "inputs_printed": true},
+    {"name": "cyclic regime", "figure": null, "shows": "70 to 80 percent of phrases learned within 20 presentations and about 80 presentations for all; ideal learning reported in two complete runs", "inputs_printed": true},
+    {"name": "melody-by-melody regime", "figure": null, "shows": "typically fewer than five presentations per melody with no phrase-boundary cue; success attributed to threshold settings and to the bootstrapping order of (5,4,3) and (5,4,3,2)", "inputs_printed": true},
+    {"name": "modified I^x example", "figure": null, "shows": "cells (1,2,3,4) and (1,2,5,3) get I^x of 4.0 under the unmodified rule and 4.0 and 2.5 under equations (20) and (21)", "inputs_printed": true},
+    {"name": "expectation probes", "figure": null, "shows": "one-, two- and three-note probes give expectations that the paper says correspond exactly to inspection of the phrase set; ambiguity appears as near-equal expectations", "inputs_printed": true},
+    {"name": "hierarchical melody recall", "figure": null, "shows": "plan cell for melody 9 steps through its notes with the most expected note taken as performed; perfect recall of all melodies reported", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Phrasing effects: pauses at phrase boundaries aid recall and pauses inside a phrase disrupt it; the paper says these are modelled well by the network", "source_cited": "Deutsch 1980; Dowling 1973; Tan, Aiello and Bever 1981 (cited in Section 1)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": ["rho (vigilance, equations 17 and 18) is not valued", "K16 (equation 26) is not valued", "the learning modulator r_ji of equations 9 and 11 is not defined", "integration method and step size are not stated", "initial value of D_i is not stated", "time window t_c is not valued", "role of q is not stated"],
+    "what_a_port_needs_from_elsewhere": ["Nigrin 1990 and 1992 for the feedback stability constraints the paper does not give", "Page 1993 for the beat-tracker that gates F1 activity, which the paper assumes and does not describe"]
+  },
+  "builds_on": [
+    {"work": "Cohen and Grossberg 1987", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Nigrin 1990", "relation": "extends"},
+    {"work": "Nigrin 1992", "relation": "extends"},
+    {"work": "Page 1993", "relation": "extends"},
+    {"work": "Gjerdingen 1989, 1990, 1991, 1992", "relation": "compares"},
+    {"work": "Bharucha and Todd 1989; Todd 1989; Mozer 1991", "relation": "compares"},
+    {"work": "Todd 1991", "relation": "compares"},
+    {"work": "Deutsch and Feroe 1981; Restle 1970, 1972; Restle and Brown 1970", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Nigrin 1990 and 1992 (feedback stability constraints, not given in the paper)", "Page 1993 (beat-tracker that gates F1; the paper leaves r_ji for further work and suggests omitting it)", "Cohen and Grossberg 1987 (masking-field form behind equation 1)"],
+  "key_claims": [
+    {"claim": "The network is self-organizing, with no separate training and testing phases and no arbitrary time delays", "page": 22},
+    {"claim": "The 29 phrases from the twelve melodies are learned ideally, each in typically fewer than five presentations, under the incremental regime", "page": 15},
+    {"claim": "The expectations match those suggested by inspection of the phrase set", "page": 18},
+    {"claim": "A two-module hierarchy recalls the melodies from plan cells, with perfect recall reported", "page": 21},
+    {"claim": "Earlier connectionist melody models are not self-organizing, learn non-incrementally, need many epochs and do not fit perception", "page": 5}
+  ],
+  "limits_stated": [
+    "Bootstrapping problem of across-phrase groupings, which the author thinks metrical cues might solve; the mechanism is left for further work (page 16)",
+    "Reset problems and combinatorial explosion of the masking-field plus ART combination in Section 3, which the paper replaced with SONNET 1 (page 8)",
+    "Interference in expectations for sub-phrases (page 17)",
+    "Cyclic regime tested in only two complete runs (page 16)",
+    "Rhythm and beat-tracking mechanisms are referred to Page 1993 and are not in the text (page 16)",
+    "Nigrin's 1993 extensions are not analysed (page 23)",
+    "Melodies simplified to structural notes, a data choice by the author (page 14)",
+    "Reset settings in the melody-by-melody regime may not be possible for a more varied input set (page 16)",
+    "No three-module run is reported, though three modules would be needed for the longest melodies (page 21)"
+  ],
+  "open_points": [
+    "Whether equation (1) is the form simulated; the paper gives it as the masking-field form and gives equations (9) to (12) for SONNET 1 without saying which is used",
+    "Value and role of q = 2 in the footnote",
+    "Values of rho and K16, which the paper does not print",
+    "Integration method and step size, not printed on any page",
+    "Whether the subscript on the left of equation (24) should read i (the note leaves this open)",
+    "Bootstrapping of across-phrase groupings, unresolved in the paper"
+  ],
+  "lamina": [
+    "kernel: equation (1) masking-field cell and equation (2) F1 item cell, with the activity ratio of about 2 set by the parameters",
+    "pathway: masking-field input terms (equations 3 to 8, with I^x as a product over T_i), dilution D_i (equation 14), lateral inhibition (equations 13 and 17) and the maximum top-down rule (equation 28)",
+    "layer: none",
+    "cartword: none",
+    "listparse: chunking out of a phrase after sustained activity (pages 12 to 13) is a list-chunking mechanism, though the paper's data are melodies",
+    "kg14: none stated",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: vigilance without a reset signal (page 12) contrasted with the F1 overload reset (page 9) and the ART reset of the combined network (page 8)",
+    "learning: laws of equations 9, 11, 14, 17 and 19 for z+, w, D, z- and z^f; r_ji is undefined"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain: whether equation (1) is simulated, the value and role of q, and the values of rho and K16", "Port assessment: integration method, step size and initial D_i", "Index quality: duplicated extracted text and a twice-printed Todd 1991 entry"]
+  },
+  "verdict_note": "The integration method and step size are printed on no page, and rho (eqs 17 and 18), K16 (eq 26) and r_ji (eqs 9 and 11) are unvalued or undefined, so every simulation needs a procedure and constants chosen from outside the paper (note, Parameters and Port assessment; footnote p. 23)."
+}

@@ -1,0 +1,150 @@
+{
+  "tumbler": "1.12.588",
+  "title": "Visual brain and visual perception: how does the cortex do perceptual grouping?",
+  "authors": ["Grossberg, S.", "Mingolla, E.", "Ross, W. D."],
+  "year": 1996,
+  "venue": "Trends in Neurosciences, in press (technical report CAS/CNS-TR-96-018)",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper prints only one equation, the generic single-compartment membrane equation in the Figure 3 caption (PDF p. 8), with no constant values and no circuit equations; the layer interactions are given in words and wiring, so the model cannot be built from this paper and the kind is theory-no-equations, not model.",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": [
+    "bcs",
+    "facade",
+    "bipole",
+    "endstopping",
+    "layer-6-feedback",
+    "kanizsa-illusory-contours",
+    "corticogeniculate-feedback",
+    "hypercolumn-competition",
+    "v1-v2-homology",
+    "horizontal-vertical-competition",
+    "feedforward-vs-feedback",
+    "synchronous-binding"
+  ],
+  "summary": "The paper proposes a laminar model of boundary grouping in V1 and V2 with LGN feedback, the Boundary Contour System (BCS) of the FACADE theory. Long-range cooperation in layer 3, short-range competition from layer 6 onto layer 4, and a loop from layer 3 to layer 6 to layer 4 generate context-sensitive grouping. The model is stated in words and wiring diagrams. Only one membrane equation is printed, with no parameter values and no integration details. Simulations of Kanizsa-square illusory contours, support-ratio and line-end density effects, V1 and V2 contrasts, horizontal-vertical competition and an ambiguous figure are shown as images. The authors claim feedback is needed for grouping timing and synchronous binding.",
+  "named_models": ["Boundary Contour System (BCS)", "FACADE"],
+  "mechanisms": [
+    {"name": "bipole property", "what_it_does": "Layer 3 pyramidal cells excite one another along colinear or slightly curved horizontal connections, primarily onto apical dendrites.", "page": 7},
+    {"name": "disynaptic inhibition via smooth stellate cells", "what_it_does": "The same horizontal connections drive smooth stellate cells that inhibit nearby pyramidal cells, with a common stellate pool near each target.", "page": 7},
+    {"name": "layer 6 to layer 4 on-center off-surround", "what_it_does": "Layer 6 excites layer 4 with a narrow on-center and inhibits it through layer 4 interneurons with a broader off-surround.", "page": 6},
+    {"name": "cooperative-competitive feedback loop", "what_it_does": "Layer 3 excites layer 6, which feeds layer 4; the interlaminar order is 4 to 3 to 5 to 6 to 4.", "page": 7},
+    {"name": "hypercolumn map competition", "what_it_does": "Layer 6 to layer 4 inhibition spread across a hypercolumn map produces short-range competition, distinct from layer 3 disynaptic inhibition. Each LGN input is inhibited more as line-end inducers crowd together, which gives the inverted U in contour strength.", "page": 6},
+    {"name": "opposite-polarity mutual inhibition in layer 4", "what_it_does": "Like-oriented layer 4 cells of opposite contrast polarity compete before half-wave rectified outputs go to layer 3. The text says this competition is not shown in Figure 3.", "page": 6},
+    {"name": "rectification", "what_it_does": "Layer 4 outputs are half-wave rectified; layer 3 complex cells pool both polarities and full-wave rectify.", "page": 6},
+    {"name": "LGN feedback from layer 6", "what_it_does": "Layer 6 gives topographic excitation to LGN and broader inhibition through LGN interneurons, selecting, gain-controlling and synchronizing LGN cells. The caption calls this an automatic attentional focus. It enhances LGN responses near line ends.", "page": 7},
+    {"name": "endstopping", "what_it_does": "Layer 6 to layer 4 inhibition, and layer 6 to LGN inhibition, contribute to length-sensitive responses. Layer 6 connectivity raises excitability of non-length-tuned cells in layers 3 and 4.", "page": 9},
+    {"name": "conductance-based membrane equation", "what_it_does": "Single-compartment membrane potential driven by excitatory and inhibitory conductances and a leak. It is the only printed equation.", "page": 8},
+    {"name": "V1 and V2 homologous replication", "what_it_does": "V2 replicates the V1 circuit at a larger spatial scale, with longer horizontal interactions.", "page": 9}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["V(t)", "g_EXCIT(t)", "g_INHIB(t)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "C_m",
+      "E_EXCIT",
+      "E_INHIB",
+      "E_LEAK",
+      "g_LEAK",
+      "conductance time courses g_EXCIT(t) and g_INHIB(t)",
+      "kernels",
+      "stellate pool width",
+      "feedback loop strengths"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "perpendicular line-end Kanizsa square", "figure": "Figure 1c", "shows": "Model output for the line-end Kanizsa square of Figure 1b; an image.", "inputs_printed": true},
+    {"name": "support-ratio and line-end density curves", "figure": "Figure 2a and 2b", "shows": "Contour strength rises with support ratio and is an inverted U in line-end density. Axes have no numeric ticks.", "inputs_printed": true},
+    {"name": "offset gratings display (Grosof et al. 1993)", "figure": "Figure 4a", "shows": "Illusory contours in both V1 and V2.", "inputs_printed": true},
+    {"name": "von der Heydt et al. (1984) display", "figure": "Figure 4b", "shows": "Contours group line ends in V2 but not in V1.", "inputs_printed": true},
+    {"name": "Kapadia et al. (1995) display", "figure": "Figure 4c", "shows": "Horizontal orientations compete with vertical grouping.", "inputs_printed": true},
+    {"name": "ambiguous vertical and horizontal grouping", "figure": "Figure 6a and 6b", "shows": "Adding horizontal lines makes the grouping horizontal, in perception and in the model.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Kanizsa-square illusory contours induced by edge inducers and by line-end inducers", "source_cited": null},
+    {"finding": "Illusory contour strength rises with support ratio", "source_cited": "Shipley and Kellman 1992"},
+    {"finding": "Inverted-U dependence of contour strength on line-end density", "source_cited": "Lesher and Mingolla 1993"},
+    {"finding": "Illusory contours spanning closely spaced line ends in V1 and V2, and large distances in V2 only", "source_cited": "von der Heydt et al. 1984; Grosof et al. 1993"},
+    {"finding": "Horizontal orientations competing with vertical grouping in monkey V1", "source_cited": "Kapadia et al. 1995"},
+    {"finding": "Endstopping, and its loss after layer 6 inactivation", "source_cited": "Bolz and Gilbert 1986; Bolz et al. 1989"},
+    {"finding": "Patch-suppressed cell responses in cat and macaque", "source_cited": "Born and Tootell 1991; Sillito et al. 1995"},
+    {"finding": "Ambiguous and horizontal-vertical Gestalt groupings", "source_cited": null},
+    {"finding": "Visual persistence and bistable percepts, cited as needing feedback; no simulation", "source_cited": null},
+    {"finding": "Corticogeniculate feedback and LGN length tuning", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "No numerical value is printed for any population, kernel, weight, rate or threshold.",
+      "The membrane constants C_m, E_EXCIT, E_INHIB, E_LEAK and g_LEAK have no values, and the conductance time courses are not given.",
+      "The integrator and step size are not stated.",
+      "Connection signs and widths are given for some connections only, and layer 5 is incompletely described.",
+      "The paper refers to earlier BCS versions without giving their equations or parameters."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Parameter values and conductance time courses for the membrane equation",
+      "Kernel and stellate pool widths and feedback strengths",
+      "Equations and parameters of the earlier BCS and FACADE versions the paper refers to",
+      "A numerical integration scheme and step size",
+      "A description of the layer 5 stage"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1984", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1984", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1985", "relation": "uses"},
+    {"work": "Grossberg 1994", "relation": "uses"},
+    {"work": "Grossberg and Todorovic 1988", "relation": "uses"},
+    {"work": "Grossberg and Rudd 1992", "relation": "uses"},
+    {"work": "Grossberg and Mingolla 1993", "relation": "uses"},
+    {"work": "Gove, Mingolla and Grossberg 1995", "relation": "uses"},
+    {"work": "Kisvarday et al. 1995", "relation": "uses"},
+    {"work": "Grossberg 1980", "relation": "uses"},
+    {"work": "Grossberg 1995", "relation": "uses"},
+    {"work": "Heitger et al. 1992", "relation": "compares"},
+    {"work": "Heitger and von der Heydt 1993", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Long-range cooperation, short-range competition, the hypercolumn map, laminar organization, interlaminar feedback and hierarchical replication together explain context-sensitive boundary grouping that earlier BCS versions found difficult to explain.", "page": 12},
+    {"claim": "Grouping formation and reset times in the hundreds of milliseconds seem to require feedback. Feedforward models cannot create coherent representations, including fast synchronous binding.", "page": 12},
+    {"claim": "The refined grouping mechanisms do better on radar imagery than earlier model versions. No radar simulation appears in the paper.", "page": 12},
+    {"claim": "Layer 6 to layer 4 inhibition may contribute to endstopping.", "page": 9},
+    {"claim": "Feedback amplifies cell responses without losing sensitivity to stimulus strength, and layer 6 to layer 4 excitation and inhibition keep layer 4 cells analog-sensitive.", "page": 6}
+  ],
+  "limits_stated": [
+    "The paper models the boundary circuits (BCS) only; surface processes belong to FACADE theory and are not modeled here.",
+    "Layer 6 to layer 4 inhibition is not the only role in endstopping.",
+    "The Figure 6 grouping is simulated, but its mechanism is stated only in general terms.",
+    "The paper states a single voltage compartment per neuron, omitted AHP terms and steady-state operation.",
+    "The paper states no limitations section."
+  ],
+  "open_points": [
+    "Whether layer 5 is a separate population or part of layer 6. The loop names layer 5, but the text does not describe it.",
+    "The radar-imagery claim. The text says the refined mechanisms are reported herein, yet no radar comparison is shown.",
+    "Figure outputs for Figures 1c, 2, 4 and 6 are drawings. Figure 2 has no numeric ticks, so magnitudes cannot be checked.",
+    "Reference numbers 33 to 36 were not checked one by one against the list.",
+    "Earlier BCS versions are not cited by name, so the predecessor works for their equations are not identified.",
+    "Predictions: none is stated explicitly."
+  ],
+  "lamina": [
+    {"option": "kernel", "how": "The one printed membrane equation is conductance-based with reversal potentials; the paper gives no kernel values."},
+    {"option": "pathway", "how": "Wiring of excitatory and inhibitory connections between layers 3, 4, 6 and LGN, with signs stated for some connections; no weights are printed."},
+    {"option": "layer", "how": "Layers 6, 4 and 3 (the 2/3 role) form the V1 boundary circuit, with a layer 5 stage the text does not describe; V2 replicates it at larger scale."},
+    {"option": "laminart", "how": "The V1 and V2 laminar grouping circuit with LGN feedback is the same kind of structure, but the paper prints no values to port."},
+    {"option": "learning", "how": "Corticogeniculate feedback is suggested as helping stabilize V1 perceptual learning; no learning law is printed."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment (layer 5)", "Key claims (radar claim)"]
+  }
+}

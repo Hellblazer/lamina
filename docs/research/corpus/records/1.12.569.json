@@ -1,0 +1,232 @@
+{
+ "tumbler": "1.12.569",
+ "title": "Edge co-occurrence in natural images predicts contour grouping performance",
+ "authors": [
+  "W.S. Geisler",
+  "J.S. Perry",
+  "B.J. Super",
+  "D.P. Gallogly"
+ ],
+ "year": 2001,
+ "venue": "Vision Research 41 (2001) 711-724",
+ "kind": "experimental-data",
+ "family": [
+  "boundary-surface-vision",
+  "neuroscience-data"
+ ],
+ "tags": [
+  "edge-co-occurrence",
+  "good-continuation",
+  "contour-grouping",
+  "transitivity",
+  "natural-image-statistics",
+  "bayesian-likelihood-ratio",
+  "log-gabor",
+  "zero-crossing",
+  "two-interval-detection",
+  "naturalistic-contours",
+  "parallel-structure",
+  "binding-criterion"
+ ],
+ "summary": "Geisler, Perry, Super and Gallogly ask whether the rule that binds local edge elements into contours matches the statistics of edge co-occurrence in natural images. They measure an absolute co-occurrence density over 20 images and a Bayesian likelihood ratio from two observers who traced contours. Both show good-continuation structure, with the absolute statistics also showing parallel structure. Thresholding either statistic into a local binding rule, adding transitivity and choosing the interval with the longest group predicts observed accuracy in a two-interval detection task with 216 classes of naturalistic random contour (r = 0.87 with two free parameters for the absolute statistics; r = 0.89 with one for the Bayesian statistics).",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "Oriented log-Gabor zero-crossing filter pair",
+   "what_it_does": "Extracts zero-crossing edge elements in cosine and sine phase, with orientation fitted from the response distribution.",
+   "page": 12
+  },
+  {
+   "name": "Normalized contrast energy across orientation",
+   "what_it_does": "Divides each orientation's contrast energy by E50 plus the sum over orientations (Eq. A4).",
+   "page": 12
+  },
+  {
+   "name": "Local grouping function as a thresholded co-occurrence",
+   "what_it_does": "Binds an element pair when its co-occurrence probability (absolute route, tolerance sigma = 20 deg, binding criterion beta = 0.05) or likelihood ratio (Bayesian route, criterion 0.38) passes a threshold.",
+   "page": 8
+  },
+  {
+   "name": "Transitivity rule",
+   "what_it_does": "Links bound pairs into groups: if a binds b and b binds c, then a binds c.",
+   "page": 8
+  },
+  {
+   "name": "Longest-group decision",
+   "what_it_does": "Chooses the interval that contains the longest group consistent with the possible contour locations.",
+   "page": 8
+  },
+  {
+   "name": "Bayesian likelihood-ratio grouping from observer tracing",
+   "what_it_does": "Estimates the likelihood ratio of same-contour versus different-contour co-occurrence from mouse-traced contours, giving a maximum-likelihood local grouping function.",
+   "page": 5
+  }
+ ],
+ "equations": {
+  "numbered_count": 18,
+  "state_variables": [
+   "d",
+   "theta",
+   "phi",
+   "p(d, theta, phi) co-occurrence density",
+   "N(d, theta, phi) pair count",
+   "C(d) aperture count",
+   "L(d, theta, phi) likelihood ratio",
+   "E_theta contrast energy",
+   "R_theta normalized response",
+   "E50",
+   "alpha",
+   "L_c contour length",
+   "A_c contour area",
+   "A_b background area"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 24,
+  "not_printed": [
+   "E50 numeric value (set by a calibration rule: 40% half-saturation contrast of an optimal sine grating)",
+   "exclusion radius r of the display generator",
+   "display radius R (not printed; 200 px follows from the 400 px diameter)",
+   "tolerance function behind sigma (described in words only)",
+   "number of contour sample points K (computed per contour)",
+   "single numeric value of the prior ratio beta (depends on analysis area)",
+   "element density"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "none; no ODE or integration step. Edge extraction is a Fourier transform, multiplication by the transfer function and an inverse transform.",
+  "step": null,
+  "stated_on_page": 12
+ },
+ "simulations": [
+  {
+   "name": "Absolute-statistics prediction",
+   "figure": "Fig. 6 (open circles), Fig. 3E",
+   "shows": "Predicted accuracy against observed accuracy, r = 0.87, for sigma = 20 deg and beta = 0.05",
+   "inputs_printed": false
+  },
+  {
+   "name": "Bayesian-statistics prediction",
+   "figure": "Fig. 3F",
+   "shows": "Thresholded likelihood-ratio rule at beta = 0.38; r = 0.89. The psychophysical predictions for this rule are not shown.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Worked example",
+   "figure": "Fig. 7",
+   "shows": "A single stimulus and the groups the model forms; the longest group matches the target contour.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Human accuracy in a two-interval contour detection task in random-element backgrounds, factorial over 1/f exponent, RMS amplitude, contour axis length and orientation jitter; contours like the middle example in Fig. 5A are detected with better than 90% accuracy",
+   "source_cited": "Own two-interval psychophysics with two subjects (Section 4, PDF pages 6 to 7)"
+  },
+  {
+   "finding": "Good continuation and parallel structure in the absolute co-occurrence of edge-element pairs in natural images",
+   "source_cited": "Own analysis of 20 natural images (Section 2.2, PDF page 3)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Not a circuit: a one-step local grouping rule, a transitivity rule and a longest-group decision, with no laminar or shunting form",
+   "The local grouping function is a thresholded three-dimensional histogram whose values are shown only in colour (Fig. 3C to 3F); no numeric bin values are printed",
+   "The tolerance function behind sigma is described in words only",
+   "E50 has no printed numeric value",
+   "The exclusion radius r is not printed",
+   "The psychophysical data appear only as symbols in Fig. 6, with no table"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "The co-occurrence histograms as numeric tables",
+   "The 20-image set or a reconstruction of the statistics",
+   "The tolerance-window formula",
+   "The psychophysical data table"
+  ]
+ },
+ "verdict_note": "Equations A1 to A7 and the stimulus generator are printed, but the tolerance function behind sigma is described only in words (PDF p. 8), and the co-occurrence histograms that the grouping rule thresholds are shown only as colour with no numeric values and their 20 source images are not given (PDF p. 5 and p. 8), so the absolute-statistics simulation needs inputs chosen from outside the paper.",
+ "builds_on": [
+  {
+   "work": "Geisler and Super (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Geisler and Albrecht (1997)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Geisler et al. (2000)",
+   "relation": "compares"
+  },
+  {
+   "work": "Brunswick and Kamiya (1953)",
+   "relation": "compares"
+  },
+  {
+   "work": "Elder and Goldberg (1998)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Geisler and Albrecht (1997)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Good continuation (co-circular, nearly collinear pairs most likely) and parallel structure appear in the absolute co-occurrence statistics of edge elements in natural images",
+   "page": 3
+  },
+  {
+   "claim": "The Bayesian likelihood ratio from observer contour tracing has a structure similar to the good-continuation property",
+   "page": 5
+  },
+  {
+   "claim": "A local grouping rule thresholded from image statistics, with a transitivity rule, predicts observed detection accuracy of naturalistic contours (r = 0.87 with two free parameters; r = 0.89 with one)",
+   "page": 8
+  },
+  {
+   "claim": "The grouping is a one-step local process with no feedback loop, unlike the iterative models it cites",
+   "page": 10
+  },
+  {
+   "claim": "Closed contours should be detected better than open ones, because breaking a closed contour decreases the mean length of the longest group (a prediction)",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "The model is deterministic; a probabilistic version with variance in beta has little effect on the fits",
+  "The transitivity rule is probably too simple",
+  "The neural population that would implement the local grouping function is not identified and, on current evidence, is not in primary visual cortex",
+  "The Bayesian prior ratio depends on the area of the analysis region",
+  "Image statistics differ between the images analysed, and the differences could matter for visual systems in constrained environments",
+  "The effect of the junction instruction given to tracing observers remains to be tested",
+  "Whether the predicted closure effect is large enough to account for the measured effect remains to be seen",
+  "The psychophysical predictions for the Bayesian rule are not shown"
+ ],
+ "open_points": [
+  "The factorial count does not reconcile: the stated 216 classes match neither 4 x 4 x 4 x 4 = 256 nor 4 x 4 x 4 x 5 = 320; the page does not reconcile them",
+  "The jitter list is 0, plus or minus 27, 45 and 63 degrees as printed; the figure's panel set may not test the highest level in every panel (Fig. 6 caption)",
+  "The tolerance sigma has no formula",
+  "beta is printed for three quantities (binding criterion 0.05, likelihood-ratio criterion 0.38, prior ratio of Eq. 2)",
+  "Subject names differ across sections: WSG and CAF for tracing, WSG and JSP in Fig. 6",
+  "No numeric viewing distance for the natural images; footnote 2 gives 0.03 deg per pixel",
+  "The prior ratio has no single value in the text",
+  "The harmonics of 0.5 cycles per display diameter (page 6) and the i/(2R) form in Eq. A9 are not reconciled by the paper",
+  "The sign of alpha in Eq. A1 is open as printed (taken literally, the Gaussian would grow)",
+  "E50 and the exclusion radius r have no printed numbers"
+ ],
+ "lamina": [
+  "kernel: normalized contrast energy R = E / (E50 + sum E) (Eq. A4) has a divisive form; the paper does not call it shunting",
+  "match: none stated; the grouping is a one-step local rule with no ART search or reset",
+  "laminart: none stated; the paper names no bipole grouping and states no LAMINART link"
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

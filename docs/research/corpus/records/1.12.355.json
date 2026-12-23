@@ -1,0 +1,378 @@
+{
+ "tumbler": "1.12.355",
+ "title": "From Knowing to Feeling: How emotion regulates motivation, attention, decision, and action",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Oxford University Press, Conscious MIND Resonant BRAIN (book chapter 13; year is the book copyright year)",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "attention-and-search",
+  "learning-laws",
+  "motor-control",
+  "reinforcement-cogem",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "cogem",
+  "gated-dipole",
+  "read-circuit",
+  "avalanche",
+  "polyvalent-cell",
+  "habituative-transmitter",
+  "outstar-sampling",
+  "isi-inverted-u",
+  "blocking",
+  "antagonistic-rebound",
+  "arousal-inverted-u",
+  "novelty-reset"
+ ],
+ "summary": "The chapter states the Cognitive-Emotional-Motor (CogEM) model of how emotion and cognition interact so that a stimulus becomes a felt, motivating, action-releasing resonance. It derives CogEM from two hypotheses about learning, variable stimulus delays and the possibility of learning, and adds polyvalent sampling cells and an arousal burst on expectation mismatch. The gated dipole with habituative transmitter gates gives antagonistic rebounds, and the READ circuit gives lifelong affective learning without saturation. The results are qualitative and analytic: an inverted-U of conditioning in the interstimulus interval, attentional blocking, rebounds, and an arousal inverted-U linked to clinical conditions. One simulation, of the interstimulus-interval inverted-U, is drawn, with no parameters printed.",
+ "named_models": [
+  "CogEM",
+  "READ circuit (REcurrent Associative Dipole)",
+  "avalanche",
+  "gated dipole",
+  "MOTIVATOR",
+  "ART matching rule",
+  "MAVIN robot"
+ ],
+ "mechanisms": [
+  {
+   "name": "CogEM circuit",
+   "what_it_does": "From hypotheses (3) and (4), derives an arousal signal sent ahead of the CS-US pattern, polyvalent sampling cells, and a conditioned reinforcer; the Figure 13.11 blocking circuit realizes these properties.",
+   "page": "8, 12 to 14"
+  },
+  {
+   "name": "Polyvalent sampling cell",
+   "what_it_does": "Fires only when a specific CS signal and a nonspecific arousal signal converge.",
+   "page": "13"
+  },
+  {
+   "name": "Conditioned reinforcer",
+   "what_it_does": "A CS learns to arouse its own sampling signal at a drive representation; the US activates the drive representation (amygdala value category) and a CS can be associated with it.",
+   "page": "14"
+  },
+  {
+   "name": "Polyvalent object-value cell",
+   "what_it_does": "Object-value cells fire only when a specific sensory input and a nonspecific incentive input converge.",
+   "page": "4"
+  },
+  {
+   "name": "ART matching rule",
+   "what_it_does": "Top-down feedback from the object-value category to the sensory object category amplifies the motivationally consistent category and suppresses others in its off-surround.",
+   "page": "4"
+  },
+  {
+   "name": "Habituative transmitter gate and gated dipole",
+   "what_it_does": "Each channel's output is T = Sy, with y accumulating toward B at rate A and released by S; the ON and OFF channels are differenced, so an offset gives an antagonistic rebound.",
+   "page": "21 to 25"
+  },
+  {
+   "name": "Minor Mathematical Miracle",
+   "what_it_does": "The chapter's name for the gated output Sy rising with S while the transmitter y falls.",
+   "page": "22 to 23"
+  },
+  {
+   "name": "Novelty-triggered arousal reset of a dipole field",
+   "what_it_does": "An arousal increase DeltaI resets the dipole field; the rebound grows with J and DeltaI and is zero unless DeltaI is greater than A.",
+   "page": "26 to 27"
+  },
+  {
+   "name": "READ circuit",
+   "what_it_does": "Recurrent excitatory feedback (x7 to x1 in the ON channel, x8 to x2 in the OFF channel) holds activity in STM against small distractions; habituative gates z1, z2 and LTM traces w_k7, w_k8 sampled by S_k; read-out of old LTM passes through opponent competition.",
+   "page": "29 to 31"
+  },
+  {
+   "name": "Teaching by back-propagating dendritic spikes with opponent extinction",
+   "what_it_does": "Only normalized net activities after competition teach the traces, with informational noise suppression, so affective learning continues without LTM saturation.",
+   "page": "30 to 31, 33 to 34"
+  },
+  {
+   "name": "Avalanche",
+   "what_it_does": "A chain of outstars, one per branch, learns a space-time pattern; each sampling cell is gated by a nonspecific arousal input that acts as both GO and STOP and sets speed.",
+   "page": "17 to 18"
+  },
+  {
+   "name": "Instar adaptive filter and conditioned arousal",
+   "what_it_does": "Stops command cells from firing in the wrong context, leading to competitive learning and adaptive resonance.",
+   "page": "19"
+  },
+  {
+   "name": "Sensory-drive heterarchy",
+   "what_it_does": "The most active combination of cues and drives supplies incentive motivation, avoiding the inaction of a drive hierarchy.",
+   "page": "19 to 20"
+  },
+  {
+   "name": "Limited-capacity competition for blocking",
+   "what_it_does": "Motivational feedback and competition of sensory representations let one stimulus suppress another from acquiring conditioned-reinforcer properties.",
+   "page": "8 to 9"
+  },
+  {
+   "name": "Arousal inverted-U of dipole responsiveness",
+   "what_it_does": "Small arousal gives high thresholds and hyperexcitability above threshold; large arousal gives low thresholds and hypoexcitability.",
+   "page": "27 to 28"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "y (habituative transmitter)",
+   "S (signal; S1, S2 channel signals)",
+   "T (gated output; T1, T2 channel outputs)",
+   "I (tonic arousal)",
+   "I* (raised arousal, I + DeltaI)",
+   "J (phasic input)",
+   "x1, x2, x7, x8 (STM activities)",
+   "z1, z2 (habituative gates)",
+   "w_k7, w_k8 (LTM traces)",
+   "S_k (sampling signals)"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A (transmitter accumulation rate)",
+   "B (target transmitter level and gain)",
+   "C (slope of the linear signal function f(w) = Cw)",
+   "f (signal function; the text gives only shape requirements)",
+   "values of I, J and DeltaI",
+   "constant transmission delay from sampling cell S_i to border B_i"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Interstimulus-interval inverted-U",
+   "figure": "13.13 (bottom row)",
+   "shows": "CogEM speed of conditioning as a function of ISI: near zero at ISI 0 and 1, about 48 at ISI 6 to 8, zero by ISI 14 (read from the figure, approximate). Simulation published in Grossberg and Levine (1987).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Blocking and unblocking",
+   "figure": "13.12 (schematic; text on pages 7 to 9)",
+   "shows": "Two sensory representations activated at once by matched CSs; the amplified one suppresses the other enough to stop the blocked stimulus acquiring conditioned-reinforcer properties. Simulation attributed to Grossberg and Levine (1987). No quantitative results printed.",
+   "inputs_printed": false
+  },
+  {
+   "name": "READ simulations (Grossberg and Schmajuk 1987)",
+   "figure": null,
+   "shows": "Stable motivation under small distractions; rapid switching when a large input or arousal-burst reset overcomes recurrent hysteresis; affective learning without LTM saturation. No protocol or numerical result printed.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Depressing and dynamic synapse models (Abbott et al. 1997; Tsodyks and Markram 1997)",
+   "figure": null,
+   "shows": "Cited as simulating visual and somatosensory cortex data with the medium-term transmitter mechanism. No protocol or result reproduced.",
+   "inputs_printed": false
+  },
+  {
+   "name": "MAVIN robot (Baloch and Waxman 1991)",
+   "figure": null,
+   "shows": "End-to-end simulation on a mobile robot, including registration of sensory events, demonstrating classical conditioning properties. No numerical result given.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Earlier CogEM simulations",
+   "figure": null,
+   "shows": "Primary and secondary excitatory and inhibitory conditioning and extinction (Grossberg and Schmajuk 1987); adaptively timed conditioning (Grossberg and Schmajuk 1989; Grossberg and Merrill 1992, 1996); decision making under risk (Grossberg and Gutowski 1987). Cited on page 5; no protocol or result printed.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Interstimulus-interval inverted-U in classical conditioning (Figure 13.6)",
+   "source_cited": "Smith et al. (1969); Schneiderman and Gormezano (1964)"
+  },
+  {
+   "finding": "Conditioned reinforcement and incentive motivation (Figures 13.1 to 13.3)",
+   "source_cited": "Barbas (1995) for anatomy (Figure 13.3)"
+  },
+  {
+   "finding": "Aplysia gill and siphon withdrawal conditioning (Figure 13.15)",
+   "source_cited": "Buonomano, Baxter and Byrne (1990)"
+  },
+  {
+   "finding": "Operant suppression and rebound with shock level (Figure 13.32), published data, not a simulation",
+   "source_cited": "Reynolds (1968)"
+  },
+  {
+   "finding": "Crayfish swimmeret and songbird HVC avalanche (Figure 13.21)",
+   "source_cited": "Stein (1971); Fee et al. (2002) (page view, p. 18)"
+  },
+  {
+   "finding": "Reconsolidation of fear memories and PTSD (pages 31 to 32)",
+   "source_cited": "Nader, Schafe and LeDoux (2000); Schiller et al. (2010)"
+  },
+  {
+   "finding": "Autism, schizophrenia and arousal inverted-U of dipole responsiveness (pages 27 to 28)",
+   "source_cited": "Grossberg and Seidman (2006); Grossberg (2000c)"
+  },
+  {
+   "finding": "Relief after shock offset, frustration after food omission, MacKay and waterfall aftereffects, red-green aftereffect (Figures 13.24, 8.3)",
+   "source_cited": null
+  },
+  {
+   "finding": "Attentional blocking, unblocking, secondary conditioning and the ISI inverted-U (Figures 13.7 to 13.10)",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The signal function f has no printed form; the text requires only that it increase with its input and be faster-than-linear at small activity (pages 24, 27), with a positive threshold as an assumption (page 28).",
+   "The constants A, B and C, and the arousal and input values I, J and DeltaI, are not printed on any of the 37 pages.",
+   "The READ learning laws have no printed equations; LTM traces, sampling signals and teaching signals are described in words (pages 29 to 31).",
+   "The full CogEM circuit is given only as images (Figures 13.1, 13.11, 13.14, 13.18, 13.19) and prose, so the connection signs are not stated as equations.",
+   "The ISI simulation (Figure 13.13) has no printed parameters, and the shock-operant data (Figure 13.32) have no numeric response scale.",
+   "The printed OFF line of Figure 13.33 (page 26) does not follow from its own setup (S2 = f(I*)); the swapped-order form does reduce to Figure 13.34 at C = 1. Open item."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Grossberg and Levine (1987): parameters of the blocking and ISI simulations.",
+   "Grossberg and Schmajuk (1987): READ equations, learning laws and simulation protocol.",
+   "Grossberg (1968d, 1969b): transmitter equations.",
+   "Chapter 5 and Figure 5.14: outstar sampling law.",
+   "A stated choice of f, A, B and C by the implementer, since the text gives none."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1968d), (1969b)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1971a, 1972a, 1972b, 1975a, 1982, 1984c)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Schmajuk (1987)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine (1987)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Grossberg (1976a, 1976b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Schmajuk (1989); Grossberg and Merrill (1992, 1996)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Gutowski (1987)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Seidman (2006); Grossberg (2000c)",
+   "relation": "uses"
+  },
+  {
+   "work": "Skinner (1938)",
+   "relation": "compares"
+  },
+  {
+   "work": "Chomsky (1957, 1959)",
+   "relation": "compares"
+  },
+  {
+   "work": "Damasio (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Tamietto and de Gelder (2010)",
+   "relation": "compares"
+  },
+  {
+   "work": "Pessoa (2009); LeDoux (2012)",
+   "relation": "compares"
+  },
+  {
+   "work": "Abbott et al. (1997); Tsodyks and Markram (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Baloch and Waxman (1991)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1968d), (1969b) for transmitter equations",
+  "Grossberg (1972a, 1972b) for the gated dipole",
+  "Grossberg and Schmajuk (1987) for READ",
+  "Chapter 5, Figure 5.14 for the outstar learning law",
+  "Grossberg and Levine (1987) for the ISI simulation parameters"
+ ],
+ "key_claims": [
+  {
+   "claim": "CogEM explains the ISI inverted-U, secondary conditioning, attentional blocking and unblocking, non-extinction of conditioned inhibitors, and the Turkey-Lover problem, from hypotheses (3) and (4) and the two stated properties of outstar learning.",
+   "page": "12 to 14"
+  },
+  {
+   "claim": "Feedforward circuits, including back propagation and Deep Learning, are insufficient for autonomous learning; the Turkey-Lover Fiasco shows a learned meaning passing to incompatible responses.",
+   "page": "12"
+  },
+  {
+   "claim": "The gated dipole's antagonistic rebounds and inverted-U explain relief, frustration and behavioral contrast; underarousal is linked to autism and ADHD, and overarousal to schizophrenia and flat affect.",
+   "page": "27 to 28"
+  },
+  {
+   "claim": "The READ circuit gives lifelong affective learning without LTM saturation, through informational noise suppression and opponent extinction with back-propagating dendritic spikes.",
+   "page": "29 to 31"
+  },
+  {
+   "claim": "The arousal-modulated avalanche is a conserved design from crustacea to songbirds.",
+   "page": "18"
+  },
+  {
+   "claim": "Stimulation that does not cause a sustained cognitive-emotional resonance may lead to a non-conscious outcome.",
+   "page": "37"
+  }
+ ],
+ "limits_stated": [
+  "The feedforward failure needs feedback (page 12); secondary inhibitory conditioning needs recurrent connections (page 29).",
+  "The Figure 13.11 circuit cannot work well without refinement (page 10), and it identifies object-value categories with invariant object categories, a simplification to be revised (page 8).",
+  "Theory of Mind deficits do not fully explain autistic behavior (page 36).",
+  "The homology of orbitofrontal and amygdala representations needs additional experiments (page 16).",
+  "Further experiments on the LTM-STM-LTM read-out and read-in cycle at the dendrite are needed (page 33).",
+  "How the hippocampus bridges CS-US gaps and how sleep consolidates memory are deferred to Chapter 15 (page 33); ARTSCAN Search and pART solutions to Where's Waldo are deferred to Chapter 14 (page 36)."
+ ],
+ "open_points": [
+  "The printed Figure 13.33 OFF line, f(I*+J) y2 - f(I*) y1, does not follow from the page's own setup S2 = f(I*); the swapped-order form reduces to Figure 13.34 at C = 1 (page 26). Left as printed in the note; check the page image before a port uses it.",
+  "No numeric values for f, A, B, C, I, J, DeltaI or the transmission delay on any page.",
+  "No numerical method or step size for any simulation or integration.",
+  "The READ learning laws are stated in words only; reconstructing them would be a guess.",
+  "Figure 13.13 curve values are read from the figure and approximate; its parameters are published elsewhere.",
+  "The Figure 13.32 response axis has no numeric scale on page 26.",
+  "The extraction omits the displayed equations of Figures 13.29 and 13.34 and gives damaged fragments of Figures 13.30 and 13.33; these were read from the page images."
+ ],
+ "lamina": [
+  "kernel: the gated dipole ON and OFF forms (Figures 13.29, 13.30) and the signal function f, which the text constrains only by shape; shunting on-center off-surround competition with conserved total activity (pages 19, 22, 24, 25).",
+  "pathway: the habituative transmitter gate y with T = Sy and dy/dt = A(B - y) - Sy (pages 21 to 23); READ habituative gates z1, z2 and recurrent feedback (pages 29 to 30); outstar sampling and avalanche chains (pages 17 to 18).",
+  "layer: none; the chapter does not discuss layers 6, 4 or 2/3, and gives the two-stage sensory representation only at the level of a circuit (page 11).",
+  "listparse: serial list learning in a self-organizing avalanche (Figure 13.23, page 20); list chunks unitized by masking fields feeding working memory (page 36).",
+  "match: ART matching rule with top-down feedback (page 4); mismatch arousal burst as novelty reset of the dipole field (pages 26 to 27); expectation match placed in the substantia nigra pars compacta (Figure 13.35, page 27).",
+  "learning: outstar sampling law and READ teaching by back-propagating dendritic spikes with opponent extinction (pages 30 to 31, 33 to 34); conditioned reinforcer learning (page 14).",
+  "cartword: none. kg14: none. laminart: none. lightness: none. fillingin: none."
+ ],
+ "note_quality": {
+  "verification_verdict": "No single verdict line in the note. Last pass (Codex reconciliation, second pass): 46 cross-check rows, 0 disagree, 14 cannot tell; one open item on the Figure 13.33 OFF line stands.",
+  "sections_flagged_uncertain": [
+   "Equations (Figure 13.33 OFF line, open item)",
+   "Parameters (no numeric values printed)",
+   "Simulations (Figure 13.13 values read approximately)",
+   "Uncertain (year and author from the PDF text layer; the displayed-forms and Figure 13.32 items)",
+   "Index quality (extraction damage)"
+  ]
+ },
+ "verdict_note": "The gated dipole and its habituative transmitter gate are printed as equations (Figures 13.26 to 13.30, pages 22 to 25), but no constant A, B, C or signal function f is printed, and the only reported simulation (Figure 13.13, page 10) has no printed parameters, so the port needs choices from outside the paper."
+}

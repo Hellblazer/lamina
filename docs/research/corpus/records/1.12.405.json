@@ -1,0 +1,324 @@
+{
+ "tumbler": "1.12.405",
+ "title": "Spiking Neural Models of Neurons and Networks for Perception, Learning, Cognition, and Navigation: A Review",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2025,
+ "venue": "Brain Sciences, 15, 870",
+ "kind": "review",
+ "family": [
+  "learning-laws",
+  "sequence-working-memory",
+  "shunting-network-theory",
+  "spatial-navigation",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "shunting-equation",
+  "spiking-conversion",
+  "avalanche",
+  "smart-model",
+  "gridplacemap",
+  "sigmoid-signal",
+  "habituative-gate",
+  "gated-steepest-descent",
+  "hodgkin-huxley",
+  "gamma-beta-oscillation",
+  "place-cell-inverted-u",
+  "self-similarity"
+ ],
+ "summary": "Grossberg argues that the rate-based shunting networks of his earlier work can be converted into spiking models without loss of explanatory power, and that the functional units of processing are spatial patterns of short-term memory traces and long-term memory weights. The paper prints five rate-model equations (additive and shunting short-term memory, and the transmitter-gate and gated steepest-descent memory laws) and one Hodgkin-Huxley membrane equation, with no parameter values, no numerical method and no new simulation. It reviews the avalanche, the SMART model's gamma and beta predictions, the GridPlaceMap model and the sigmoid signal function, and restates the authors' accounts of cited experiments.",
+ "named_models": [
+  "Additive Model",
+  "Shunting Model",
+  "avalanche network",
+  "SMART",
+  "GridPlaceMap",
+  "FACADE",
+  "Hodgkin-Huxley model",
+  "Carpenter's generalized Hodgkin-Huxley model",
+  "ART"
+ ],
+ "mechanisms": [
+  {
+   "name": "additive STM model",
+   "what_it_does": "Basic short-term memory equation with decay, excitatory and inhibitory sums gated by long-term traces, and input; no upper or lower bound on activity under large inputs.",
+   "page": "10"
+  },
+  {
+   "name": "shunting on-center off-surround network",
+   "what_it_does": "Recurrent shunting competition in which excitatory and inhibitory signals are gated by transmitter gates and long-term traces, with bounded gain terms.",
+   "page": "11"
+  },
+  {
+   "name": "automatic gain control",
+   "what_it_does": "Bounded gain terms B_i, C_i, E_i, F_i in the shunting equation that keep activity bounded.",
+   "page": "11"
+  },
+  {
+   "name": "habituative transmitter gate",
+   "what_it_does": "Gate y_ki that recovers toward a ceiling K at rate H and is depleted at rate L by the presynaptic signal.",
+   "page": "12"
+  },
+  {
+   "name": "gated steepest descent LTM learning",
+   "what_it_does": "Long-term trace z_ki moves toward the sampled postsynaptic signal only while the presynaptic gate is positive.",
+   "page": "12"
+  },
+  {
+   "name": "avalanche and outstar sampling",
+   "what_it_does": "A sampling cell with a series of outstars learns a space-time pattern as a sequence of spatial patterns; the text says a single cell can learn an arbitrarily complicated pattern.",
+   "page": "8"
+  },
+  {
+   "name": "spiking frequency approximation",
+   "what_it_does": "Averages individual spikes into a firing frequency, justified as plausible when the postsynaptic response is slower than the presynaptic spike rate.",
+   "page": null
+  },
+  {
+   "name": "Hodgkin-Huxley spike generation",
+   "what_it_does": "Membrane equation for spike propagation along the squid giant axon, with ionic conductance terms.",
+   "page": "13"
+  },
+  {
+   "name": "Carpenter's generalized Hodgkin-Huxley model",
+   "what_it_does": "Extends the Hodgkin-Huxley model with burst and chaotic dynamics.",
+   "page": "13-14"
+  },
+  {
+   "name": "signal functions and winner-take-all",
+   "what_it_does": "Linear and slower-than-linear signals amplify noise; a faster-than-linear signal gives winner-take-all.",
+   "page": "19"
+  },
+  {
+   "name": "sigmoid signal and quenching threshold",
+   "what_it_does": "Combines noise suppression with contrast enhancement above a quenching threshold; constructed in the spiking model from afterhyperpolarization currents modulated by acetylcholine.",
+   "page": "19-21"
+  },
+  {
+   "name": "gamma and beta oscillations in SMART",
+   "what_it_does": "Bottom-up and top-down matches produce gamma and supports learning; mismatches produce beta during reset. Predicts gamma in superficial and beta in deep cortical layers.",
+   "page": "16-17"
+  },
+  {
+   "name": "ART matching and mismatch reset",
+   "what_it_does": "Matches between bottom-up and top-down patterns drive learning; mismatches trigger reset and inhibit learning.",
+   "page": "17"
+  },
+  {
+   "name": "spike-timing-dependent plasticity",
+   "what_it_does": "The SMART abstract says synchronized spiking triggers it; no STDP equation is given.",
+   "page": "17"
+  },
+  {
+   "name": "GridPlaceMap grid and place cells",
+   "what_it_does": "Hierarchy of spiking self-organizing maps that learns hexagonal grid cells and place cells from rat navigational trajectories (cited, not shown).",
+   "page": "15-16"
+  },
+  {
+   "name": "spatiotemporal self-similarity",
+   "what_it_does": "Spatial patterns learned by spiking neurons survive growth through self-similar change in axon diameter and conduction velocity.",
+   "page": "21-22"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x_i (STM activity)",
+   "y_ki (transmitter gate)",
+   "z_ki (LTM trace)",
+   "V (membrane voltage)",
+   "m, h, n (ionic processes, labelled in the figure only)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A_i (decay)",
+   "B_i, C_i, E_i, F_i (gain bounds)",
+   "B_ji, C_ji (additive weights)",
+   "D_ji, G_ji (shunting weights)",
+   "H, K, L (transmitter gate constants)",
+   "M_k (learning rate)",
+   "I_i, J_i (inputs)",
+   "network size n",
+   "membrane constants C, alpha, V+, V-, V^p",
+   "conductance constant g^p (printed as 'const')",
+   "signal functions f_j, g_j, h_i (no closed form)",
+   "conductance functions G+(m,h), G-(n) (no closed form)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "serial learning model (refs 10-12)",
+   "figure": "Figure 3 (page 5)",
+   "shows": "Error curves against list position for four interval settings; the text calls the figure a schematic and the caption calls it data. The model results are summarized: longer rests reduce middle-list errors, slower presentation reduces overall errors.",
+   "inputs_printed": false
+  },
+  {
+   "name": "SMART model (Grossberg and Versace 2008)",
+   "figure": "Figure 11 (page 16), reprinted diagram",
+   "shows": "Gamma and beta oscillation predictions and synchronization of spiking within and across regions; cited, not simulated here.",
+   "inputs_printed": false
+  },
+  {
+   "name": "GridPlaceMap spiking model (Pilly and Grossberg 2013)",
+   "figure": null,
+   "shows": "Hexagonal grid fields at several scales, place fields matching juvenile-rat data, theta band modulation; cited, not shown.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Bowed serial position curve in serial list learning of human verbal lists",
+   "source_cited": "Hovland (1938), cited as Hovland [5-7]"
+  },
+  {
+   "finding": "Gamma in superficial layers and beta-range rhythms in deep layers of V1, V2 and V4",
+   "source_cited": "Buffalo et al. (2011)"
+  },
+  {
+   "finding": "Beta during attention shifts in frontal eye fields",
+   "source_cited": "Buschman and Miller (2009)"
+  },
+  {
+   "finding": "Beta power during learning of place cells in a novel environment, with an inverted-U over learning",
+   "source_cited": "Berke et al. (2008)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The paper is a review and presents no circuit to rebuild.",
+   "No numeric parameter values are printed for any constant in the rate or membrane equations.",
+   "The signal functions and conductance functions are named but not given in closed form.",
+   "The numerical method and step size are not printed anywhere in the paper.",
+   "The sign and size of weights D_ji, G_ji, B_ji, C_ji are not stated."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Cao and Grossberg (2012) for the rate-to-spiking conversion method",
+   "Grossberg (1968) for the membrane equation (cited as equation (12), not printed here)",
+   "Grossberg (1973) for the signal-function theorems (section 14)",
+   "Grossberg (1971) for spatiotemporal self-similarity",
+   "Palma et al. (2012) and Pilly and Grossberg (2013) for spiking details"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Cao and Grossberg (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao and Grossberg (2005)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1968)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1971)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg (1980)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Versace (2008)",
+   "relation": "extends"
+  },
+  {
+   "work": "Palma, Grossberg and Versace (2012)",
+   "relation": "extends"
+  },
+  {
+   "work": "Palma, Versace and Grossberg (2012)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pilly and Grossberg (2013)",
+   "relation": "extends"
+  },
+  {
+   "work": "Hodgkin and Huxley (1952)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter (year not given in note)",
+   "relation": "extends"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1968): membrane equation, cited as equation (12), not printed in this paper",
+  "Grossberg (1971): spatiotemporal self-similarity",
+  "Grossberg (1973): signal-function theorems",
+  "Cao and Grossberg (2012): rate-to-spiking conversion",
+  "Palma, Versace and Grossberg (2012): spiking construction of the sigmoid signal"
+ ],
+ "key_claims": [
+  {
+   "claim": "Every earlier model that used the shunting equation to describe its neurons can be translated into a spiking model with at least the same explanatory range.",
+   "page": "14-15"
+  },
+  {
+   "claim": "The SMART model predicted gamma oscillations in superficial and beta oscillations in deep cortical layers, which several labs confirmed soon after.",
+   "page": "17"
+  },
+  {
+   "claim": "Low beta power on the first lap of place cell learning can be explained by broadly distributed initial top-down weights, and an inverted-U in beta power over time is a signature of ART category learning.",
+   "page": "18"
+  },
+  {
+   "claim": "Spatiotemporal self-similarity lets spiking neurons keep learned spatial patterns through childhood growth.",
+   "page": "21-22"
+  },
+  {
+   "claim": "A single avalanche cell can learn and perform an arbitrarily complicated space-time pattern.",
+   "page": "8"
+  }
+ ],
+ "limits_stated": [
+  "The Hodgkin-Huxley model is a curve fit to data from one cell type.",
+  "The avalanche has no sensitivity to environmental feedback; the text illustrates this with a pianist who must finish a sonata while a fire burns.",
+  "The Berke et al. inverted-U explanation restates the author's 2009 account and does not test it.",
+  "The sigmoid question leads to a need to study cholinergic modulation of interacting afterhyperpolarization currents."
+ ],
+ "open_points": [
+  "The meaning of H, K and L in the MTM law is not stated on the page, and it is unclear whether they match the 1968 and 1973 articles.",
+  "The sign and size of D_ji, G_ji, B_ji, C_ji are not stated, and the y_ji and Y_ji forms in Figure 7 are not reconciled with y_ki in Figure 8.",
+  "Whether the GridPlaceMap and SMART results were produced with the parameters the cited papers used cannot be determined from this text.",
+  "Figure 3 is a schematic in the text and data in its caption.",
+  "The Buschman and Miller report is dated 2009 in the text and 2007 in reference 56.",
+  "Reference 29 gives the Hodgkin and Huxley journal as J. Psychol.; the note says this is probably a printing error for J. Physiol., and the text does not say so.",
+  "The paper gives no network size n and no list of dependencies for a run."
+ ],
+ "lamina": {
+  "kernel": "The additive and shunting short-term memory forms (Figures 6 and 7, pages 10-11) are printed clean; the signal functions are classed (page 19) but have no closed form.",
+  "pathway": "The habituative transmitter gate and gated steepest-descent LTM law (Figure 8, page 12) are printed clean, with H, K, L and M_k unvalued.",
+  "layer": "SMART is described as a laminar cortical hierarchy with spiking neurons, and its gamma and beta predictions are assigned to superficial and deep layers (pages 16-17).",
+  "laminart": "The text describes SMART as an unlumping of LAMINART (page 16).",
+  "match": "ART matching and mismatch reset, with beta during reset and gamma during match (page 17).",
+  "learning": "Outstar sampling in the avalanche and the gated steepest-descent LTM law (pages 8 and 12)."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ },
+ "verdict_note": "The paper prints five rate-model equations and the Hodgkin-Huxley membrane equation (pp. 10-13), but the signal and conductance functions and every constant are unprinted, and each reported simulation (serial learning p. 5, GridPlaceMap and SMART pp. 15-17) is cited with its inputs not printed, so the verdict is partly."
+}

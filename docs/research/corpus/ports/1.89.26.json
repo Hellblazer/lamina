@@ -1,0 +1,116 @@
+{
+  "tumbler": "1.89.26",
+  "headline": "Direct code access in a TD-FALCON-style fuzzy ART Q-learner matches action enumeration's success rate on the 16 by 16 minefield task over 3000 trials (Figure 3), with a backprop comparator.",
+  "headline_page": "PDF p. 5 (Figure 3)",
+  "one_line": "A three-channel fuzzy ART Q-learner picks actions by direct code access; on a 16 by 16 minefield its success rate matches enumeration, and backprop lags.",
+  "equations_complete": false,
+  "state_variables": 11,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "missing_total": 12,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 8,
+  "items": [
+    {
+      "item": "Tie rule when two cognitive nodes or two actions share the maximal value in direct access and action selection",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Procedure for the maximum over next-state Q-values in eq. 10 when direct access is used (the text says only that the same network computes it)",
+      "class": "numerical-procedure",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial activation of an uncommitted cognitive node (weights start at 1; the activation is not stated)",
+      "class": "initial-condition",
+      "page": 2,
+      "status": "named_source_not_held",
+      "source": "1.12.275 (Fuzzy ART, Carpenter, Grossberg and Rosen 1991); the paper names fuzzy ART for its choice and match operations",
+      "where": "Held note gives initial weights 1 (eqs 1 and 14, pp. 5 to 6) and no activation value for an uncommitted node"
+    },
+    {
+      "item": "Amount by which match tracking raises the state-channel vigilance above the match value ('slightly larger', no amount)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "named_source_not_held",
+      "source": "1.12.275 (Fuzzy ART, Carpenter, Grossberg and Rosen 1991); the paper names fuzzy ART for its match operations",
+      "where": "Held note has no match-tracking vigilance increment; its search resets the choice value (p. 6 to 7)"
+    },
+    {
+      "item": "Zero-distance handling of the sonar signal s_i = 1/d_i",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Encoding of the eight target-bearing input values (number of bins, one-hot or graded)",
+      "class": "input",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Distance geometry by which the minefield boundary is measured as a sonar obstacle",
+      "class": "input",
+      "page": 4,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Hidden-node activation and output nonlinearity of the backprop comparator (no equations printed)",
+      "class": "function-or-kernel",
+      "page": 5,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Bias terms of the backprop comparator",
+      "class": "constant",
+      "page": 5,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Weight initialization of the backprop comparator",
+      "class": "initial-condition",
+      "page": 5,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Backprop comparator's gradient-descent Q-learning update equations (the paper cites Sun et al. 2001 for gradient-descent Q-learning)",
+      "class": "equation",
+      "page": 5,
+      "status": "named_source_not_held",
+      "source": "Sun et al. 2001 (gradient-descent Q-learning); not in the collection",
+      "where": ""
+    },
+    {
+      "item": "Epsilon-greedy exploration mechanics: how a random action is drawn and when the decay is applied (the paper says the policy is as described in Perez-Uribe 2002)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "named_source_not_held",
+      "source": "Perez-Uribe 2002; not in the collection",
+      "where": ""
+    }
+  ]
+}

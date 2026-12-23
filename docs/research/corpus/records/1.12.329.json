@@ -1,0 +1,114 @@
+{
+  "tumbler": "1.12.329",
+  "title": "ARTSCENE: A neural system for natural scene classification",
+  "authors": ["S. Grossberg", "T.-R. Huang"],
+  "year": 2008,
+  "venue": "Technical Report CAS/CNS-TR-07-017, Boston University (no journal stated)",
+  "kind": "model",
+  "family": ["artmap-supervised", "boundary-surface-vision", "machine-learning-application"],
+  "tags": ["artscene", "default-artmap-2", "gist", "texture", "attentional-shroud", "shunting-on-center-off-surround", "orientation-energy", "complement-coding", "match-tracking", "distributed-prediction", "scene-classification", "boundary-surface"],
+  "summary": "ARTSCENE classifies natural landscape photographs into four categories (coast, forest, mountain, countryside) using the Oliva and Torralba set of 1472 images. A gist stream computes multiscale oriented boundary energy and patch-averaged RGB on a 4 by 4 grid, giving a 304-dimensional vector. A texture stream describes the three largest annotated regions as 22-dimensional vectors, in polygon, shroud and box forms. Two Default ARTMAP 2 classifiers, one for gist and one for texture, have their predictions combined to pick the scene label. Over 100 random splits, grid gist plus three shroud textures gives 86.60% mean accuracy (91.85% peak), above the 90.28% benchmark the authors cite. Texture improves on gist alone, and shroud and box textures beat pure polygons.",
+  "named_models": ["ARTSCENE", "Default ARTMAP 2"],
+  "mechanisms": [
+    {"name": "LGN ON and OFF channels", "what_it_does": "Shunting on-center off-surround normalization at four Gaussian scales, followed by half-wave rectification into ON and OFF signals.", "page": 7},
+    {"name": "V1 simple cells", "what_it_does": "Elongated, spatially offset oriented kernels sample the ON channel with excitation and the OFF channel with inhibition, in shunting form.", "page": 8},
+    {"name": "Complex-cell energy", "what_it_does": "Pools opposite-polarity simple-cell outputs into an oriented energy.", "page": 8},
+    {"name": "Orientation competition", "what_it_does": "Shunting on-center off-surround competition across orientation at each position.", "page": 9},
+    {"name": "Gist vector", "what_it_does": "Patch averages of orientation energy and RGB over a 4 by 4 grid, 304 dimensions.", "page": 11},
+    {"name": "Texture vector", "what_it_does": "22 values per region: normalized RGB means, orientation energies, centroid and area.", "page": 14},
+    {"name": "Attentional shroud texture", "what_it_does": "Polygon whose vertices are scaled by 1.3 in distance from the centroid, as printed in the form of Equation 26.", "page": 13},
+    {"name": "Texture size ranking", "what_it_does": "Processes the largest texture first; the paper hypothesizes that attention runs from largest to smallest principal textures.", "page": null},
+    {"name": "Complement coding and choice-by-difference", "what_it_does": "Default ARTMAP 2 input complement and category choice function with alpha = 0.01.", "page": 20},
+    {"name": "Match tracking", "what_it_does": "Raises vigilance to the match value plus epsilon after a predictive failure.", "page": 21},
+    {"name": "Distributed category prediction", "what_it_does": "Activity over perfectly matching or near-matching categories, giving a distributed class prediction.", "page": 22},
+    {"name": "Gist and texture output combination", "what_it_does": "Texture prediction is the average of the three principal textures; the output class is the argmax of gist plus texture predictions.", "page": 15}
+  ],
+  "equations": {
+    "numbered_count": 50,
+    "state_variables": ["x^g_ij (contrast-normalized LGN activity, Eq. 2)", "y^g_ijk (simple-cell activity, Eq. 6)", "Z^g_ijk (orientation-competition activity, Eq. 12)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": ["ODE integration method", "ODE time step", "time to steady state for Eqs. 2, 6 and 12", "ODE initial conditions", "convergence tolerance", "random seed"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Overall classification, grid gist plus three shroud textures", "figure": "Table 2", "shows": "86.60 +/- 1.54% mean and 91.85% peak over 100 random three-quarter/one-quarter splits of 1472 images.", "inputs_printed": true},
+    {"name": "Texture representation comparison", "figure": "Table 1", "shows": "Pure, shroud and box textures for the first, second and third largest texture, alone and in combination; shroud and box beat pure. Single-texture accuracy falls with rank (71-75%, 62-68%, 55-62%).", "inputs_printed": true},
+    {"name": "Gist versus gist plus texture", "figure": "Table 2", "shows": "Frame gist 77.14% alone and 82.43% with shroud textures; grid gist 85.08% alone and 86.60% with shroud textures. Integration gain is larger for frame gist.", "inputs_printed": true},
+    {"name": "Confusion matrix", "figure": "Table 3", "shows": "Four-class confusion for gist alone and gist plus three shroud textures; all diagonal entries rise with texture. Main confusions are coast to countryside and forest to mountain.", "inputs_printed": true},
+    {"name": "Misclassified images", "figure": "Figure 7", "shows": "Ambiguous countryside and coast test images from the best run; photographs with no axes or plotted values.", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The integration method, time step, steady-state treatment and initial conditions for the differential equations of Eqs. 2, 6 and 12 are not printed.",
+      "No random seed is stated, and the paper says results depend on presentation order.",
+      "Equation 27 carries an undefined index b in the color term.",
+      "Equation 19 sums over pi while the region is delta.",
+      "The fourth surround scale is printed as sigma_s2 on p. 7 where sigma_s4 is probably meant."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "An integration scheme and step size for the shunting equations, from outside this paper.",
+      "The Oliva and Torralba (2001) image set and the LabelMe region annotations used for textures.",
+      "Default ARTMAP 2 as specified by Amis and Carpenter (2007), which the paper cites for the classifier."
+    ]
+  },
+  "builds_on": [
+    {"work": "Bhatt, Carpenter and Grossberg (2007)", "relation": "uses"},
+    {"work": "Grossberg and Williamson (1999)", "relation": "extends"},
+    {"work": "Fazl, Grossberg and Mingolla (2009)", "relation": "uses"},
+    {"work": "Amis and Carpenter (2007)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1991)", "relation": "uses"},
+    {"work": "Grossberg (1990, 1994)", "relation": "uses"},
+    {"work": "Grossberg (2000)", "relation": "uses"},
+    {"work": "Carpenter (1997)", "relation": "uses"},
+    {"work": "Carpenter, Milenova and Noeske (1998)", "relation": "cites-for-equations"},
+    {"work": "Renninger and Malik (2004)", "relation": "uses"},
+    {"work": "Hubel and Wiesel (1959, 1962)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": ["Bhatt, Carpenter and Grossberg (2007)", "Carpenter, Milenova and Noeske (1998)"],
+  "key_claims": [
+    {"claim": "Grid gist plus three shroud textures classifies the four-category set at 86.60% mean and 91.85% peak, above the 90.28% benchmark the authors cite for Bosch et al. (2006).", "page": 16},
+    {"claim": "Gist plus texture beats gist alone or texture alone for every texture representation.", "page": 16},
+    {"claim": "Shroud and box textures outperform pure polygon textures (one-tailed pairwise t-test, p < 0.01).", "page": 15},
+    {"claim": "Attention shifts to principal textures refine a gist hypothesis; the first three textures cover 92.7% of image area in this dataset.", "page": null},
+    {"claim": "ARTMAP learning is incremental and stable, and the scene classifier does not suffer combinatorial explosion as categories are added, unlike pairwise SVM methods.", "page": null}
+  ],
+  "limits_stated": [
+    "The texture regions come from LabelMe polygons, which are imperfect segmentations; machine segmentation is proposed as future work and is not tested.",
+    "The gist vector averages orientation and color over regions, which implicitly leaves out fine-scale image content.",
+    "The model has no object system; the authors say its extension is being pursued.",
+    "Results vary across the 100 runs in part because ARTMAP depends on presentation order.",
+    "The authors do not compare alternative boundary kernels such as Gabor or steerable pyramid filters."
+  ],
+  "open_points": [
+    "The fourth surround scale is printed as sigma_s2 on p. 7; the label sigma_s4 is probable but not settled by the page.",
+    "The index b in the color term of Eq. 27 is not defined or given a range.",
+    "Eq. 19 sums over pi while the region index is delta.",
+    "The integration method, time step and steady-state treatment of Eqs. 2, 6 and 12 are not stated.",
+    "No random seed is stated.",
+    "The catalog year is 2009; the text shows acceptance on 2 March 2008, and the record uses 2008. The text names no journal.",
+    "The shroud border construction beyond Eq. 26 is described in words only.",
+    "Whether the three texture predictions share classifier weights is not settled; p. 15 says Default ARTMAP 2 modules."
+  ],
+  "lamina": [
+    "kernel: Eqs. 2, 6 and 12 are shunting on-center off-surround equations with unit decay and saturation coefficients, matching the shunting rate form; the half-rectified LGN signals (Eqs. 4, 5, 9, 10) match the signal functions.",
+    "pathway: the oriented offset kernels G+ and G- (Eqs. 7, 8) enter the excitatory and inhibitory sums of Eq. 6, a term structure the pathway package could express.",
+    "match: the ART search, choice-by-difference function, vigilance and match tracking (A7 to A10, A16 to A21) are the match-and-reset process.",
+    "layer: the paper names V1 interblobs and V2 pale stripes but gives no layer 6, 4 or 2/3 roles.",
+    "cartword, listparse, kg14, laminart, lightness, fillingin, learning: none; the ARTMAP weight commitment and learning rule (A3, A4, A12) are an ART learning law, not an RDR-099 learning run."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Codex reconciliation, second pass"]
+  },
+  "verdict_note": "The ARTSCENE equations (2, 6, 12) are printed on pp. 7 to 9, but no page gives an integration method, time step, steady-state rule, initial condition or random seed needed for the reported runs (notes: Parameters, Port assessment, pp. 1 to 22 viewed)."
+}

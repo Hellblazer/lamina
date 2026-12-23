@@ -1,0 +1,122 @@
+{
+  "tumbler": "1.12.523",
+  "verdict_note": "The readout and measure equations are printed (pp. 26 to 32), but the SVM regularisation strength lambda is printed on no page (p. 29) and the PLS offset and weights are fitted (p. 32), so the decoder and encoding simulations need values chosen from outside the paper.",
+  "title": "Evidence that recurrent circuits are critical to the ventral stream's execution of core object recognition behavior",
+  "authors": ["Kohitij Kar", "Jonas Kubilius", "Kailyn Schmidt", "Elias B. Issa", "James J. DiCarlo"],
+  "year": null,
+  "venue": null,
+  "kind": "experimental-data",
+  "family": ["neuroscience-data", "deep-learning-or-transformer"],
+  "tags": ["recurrent-processing", "object-solution-time", "core-object-recognition", "delta-d-prime", "dcnn-predictivity", "cornet", "backward-masking", "it-population-decoding", "alexnet-fc7", "shine-control"],
+  "summary": "The paper asks whether recurrent processing is needed for core object recognition in the primate ventral stream. Humans and two monkeys were compared with AlexNet fc7 on a ten-category binary task with 1320 images, giving 266 challenge images (primates beat the DCNN) and 149 control images. Recordings from 424 IT sites show that challenge images reach monkey-level decoding about 30 ms later (median 145 vs 115 ms). Feedforward DCNN features explain under 20 percent of late IT variance; deeper feedforward networks and the recurrent CORnet predict it somewhat better. Backward masking hurts challenge images at short durations, and delta d' predicts object solution time. The authors argue recurrence is critical for these fast identifications, but no experiment perturbs recurrence directly.",
+  "named_models": ["AlexNet", "CORnet", "VGG-S", "Inception-v3", "Inception-v4", "ResNet-50", "ResNet-101", "Zeiler and Fergus network", "linear SVM decoder", "partial least squares encoding model"],
+  "mechanisms": [
+    {"name": "feedforward and recurrent processing", "what_it_does": "Frames the question: DCNNs are feedforward, so images that primates solve and DCNNs do not, and that need extra IT time, would point to recurrence.", "page": 6},
+    {"name": "object solution time (OST)", "what_it_does": "Per-image time at which the 10 ms decoder accuracy first reaches the pooled monkey behavioural level, found by linear interpolation and a Levenberg-Marquardt crossing.", "page": 30},
+    {"name": "within-area recurrence with shared weights (CORnet)", "what_it_does": "Shallow four-layer network with recurrent connections at each layer, unrolled over five time steps; the IT layer's recurrence is the one the authors compare with deeper feedforward nets.", "page": 22},
+    {"name": "cortico-cortical and top-down feedback as recurrent source", "what_it_does": "Lists V4, V2 and V1 feedback, prefrontal and perirhinal cortex, and IT or subcortical loops as candidate sources of the recurrent signal; not tested.", "page": 14},
+    {"name": "backward masking as disruption of recurrent input", "what_it_does": "A 500 ms phase-scrambled mask after the test image; the authors note masking was previously associated with selective disruption of recurrent input but run no direct suppression.", "page": 15},
+    {"name": "linear L2-regularised SVM readout of IT population", "what_it_does": "One-versus-all decoder over 424 sites in 10 ms bins, softmax over ten class scores to give per-image probability.", "page": 29},
+    {"name": "partial least squares encoding of IT from DCNN features", "what_it_does": "Maps the first 1000 principal components of DCNN features onto each IT site with 20 PLS components and scores held-out predictivity per 10 ms bin.", "page": 32}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 27,
+    "not_printed": ["lambda (SVM regularisation strength)", "PLS offset and PLS weights", "CORnet synaptic signs, kernel sizes, layer sizes and recurrence weights", "Levenberg-Marquardt settings for the OST crossing", "OST margin width", "layer names used for the deeper networks", "integration step size (no ODE model)"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "behavioural screening of 1320 images", "figure": "Figure 1D and 1E", "shows": "Image-by-image agreement of monkeys, humans and AlexNet fc7; selection of 266 challenge and 149 control images", "inputs_printed": true},
+    {"name": "IT object solution times", "figure": "Figure 2A to 2C", "shows": "Median OST about 145 ms for challenge and 115 ms for control images from 424 IT sites with linear SVM decoders", "inputs_printed": true},
+    {"name": "onset and peak latency", "figure": "Figure 3A to 3D", "shows": "Onset latency difference 0.17 ms; no correlation between onset latency and OST; firing rate 17.3 percent higher for challenge images at 150 ms", "inputs_printed": true},
+    {"name": "latency-group decoding", "figure": null, "shows": "Low and high onset-latency site groups (67 each) show lags of about 22 and 18 ms at decoding threshold 1.0", "inputs_printed": true},
+    {"name": "passive viewing", "figure": "Figure S9A and S9B", "shows": "Challenge images evoke 13.2 percent higher rate at 150 ms and an OST lag of about 28 ms", "inputs_printed": true},
+    {"name": "untrained monkeys", "figure": "Figure S10", "shows": "Lag of about 34 ms at decoding threshold 1.8 with 640 common images and 168 sites", "inputs_printed": true},
+    {"name": "AlexNet predictivity across time", "figure": "Figure 4A", "shows": "Predictivity of AlexNet fc7 is 44.3 percent in the 90 to 110 ms window and falls below 20 percent in the late window", "inputs_printed": true},
+    {"name": "deeper feedforward networks and CORnet", "figure": "Figure 4B and 4C", "shows": "Deeper networks predict late IT 5.8 percent better than AlexNet; CORnet pass comparison; OST of challenge images left unsolved by each network", "inputs_printed": false},
+    {"name": "backward masking", "figure": "Figure 5A and 5B", "shows": "Median delta d' of 0.5, 0.81, 0.33, 0.40 and -0.02 at the five durations; effect vanishes near 267 ms", "inputs_printed": true},
+    {"name": "image-property predictors of OST", "figure": "Figure 6", "shows": "Object size, eccentricity, occlusion, all factors and delta d' as predictors of OST; delta d' strongest (Spearman 0.44 with OST)", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Challenge images take about 30 ms longer to reach monkey-level decoding in IT (median OST 145 vs 115 ms), with reaction times of 11.9 ms (monkeys) and 25 ms (humans) longer for challenge images", "source_cited": null},
+    {"finding": "Late-phase IT predictivity of feedforward AlexNet falls below 20 percent at the time challenge-image solutions emerge", "source_cited": null},
+    {"finding": "The lag survives low-level SHINE matching, latency sorting, object selectivity, passive viewing and untrained monkeys", "source_cited": null},
+    {"finding": "Delta d' predicts each image's OST (Spearman 0.44), better than object size, eccentricity, occlusion or their combination", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "No complete recurrent circuit is printed; CORnet's equations, layer sizes, recurrence weights and nonlinearity are absent",
+      "Regularisation strength lambda is not printed on any page and is optimised per training set",
+      "PLS offset and weights are fitted values the paper does not give",
+      "Levenberg-Marquardt settings for the OST crossing are not given",
+      "Masking durations conflict (167 ms in the text, 134 ms in the Figure 5 legend and axis)",
+      "Layer used for each deeper network is not named beyond the behavioural-consistency rule"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "CORnet model details from Kubilius et al. (2018), which the paper cites without reproducing",
+      "The image set and behavioural and OST data at the kohitij-kar/image_metrics repository, as the paper states",
+      "The modelling results the paper says will be hosted at brain-score.org"
+    ]
+  },
+  "builds_on": [
+    {"work": "Kubilius et al. (2018)", "relation": "uses"},
+    {"work": "Krizhevsky et al. (2012)", "relation": "uses"},
+    {"work": "Majaj et al. (2015)", "relation": "uses"},
+    {"work": "Guclu and van Gerven (2015)", "relation": "uses"},
+    {"work": "Rajalingham et al. (2015, 2018)", "relation": "compares"},
+    {"work": "Cadieu et al. (2014)", "relation": "compares"},
+    {"work": "Yamins et al. (2014)", "relation": "compares"},
+    {"work": "Liao and Poggio (2016)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Kubilius et al. (2018), for CORnet, whose model equations and weights the paper does not reproduce"],
+  "key_claims": [
+    {"claim": "Challenge images are solved in the IT population about 30 ms later than control images, and the lag holds across the controls the authors ran", "page": 6},
+    {"claim": "Feedforward DCNN features explain about 44 percent of explainable IT variance early and under 20 percent late, when challenge-image solutions emerge", "page": 11},
+    {"claim": "Deeper feedforward networks and the shallow recurrent CORnet both predict the late IT phase better than AlexNet, which the authors read as depth and recurrence standing in for each other", "page": 11},
+    {"claim": "Delta d' predicts each image's OST better than object size, eccentricity or occlusion", "page": 13},
+    {"claim": "Backward masking impairs challenge images more than control images at short durations, with the difference vanishing near 267 ms", "page": 12},
+    {"claim": "Automatically evoked recurrent computation is critical for these fast object identifications", "page": 17}
+  ],
+  "limits_stated": [
+    "The direction of recurrence (V1, V2, V4 and IT; prefrontal and perirhinal cortex; or subcortical loops) is not settled, and perturbation studies are needed for each",
+    "The 30 ms lag equals at least two stages, an estimate taken from Tovee (1994)",
+    "The evidence is correlational; no experiment suppresses a recurrent circuit directly (p. 15)",
+    "The image-property predictors are very weak; delta d' is offered as a better guide without being claimed as the underlying variable",
+    "The site inclusion criterion is not critical, by the authors' own account, and was applied to reduce computation time",
+    "The OST compares the decoder with pooled monkey behaviour, not with individual animals",
+    "Multiunit activity was the main data",
+    "The untrained monkeys show a small overall decoding decrease of 0.23 d', though the lag appears in both groups"
+  ],
+  "open_points": [
+    "Mask duration: 167 ms in the text, 134 ms in the Figure 5 legend and axis",
+    "Array count: the 960-electrode total covers five IT arrays per monkey; the surgical section gives six per monkey, and the Figure 2 legend says 2 or 3 per hemisphere",
+    "Figure 4B y-axis reads late OST above 145 ms; the legend and text say above 150 ms",
+    "Figure 6 plots rotation, contrast, blur and clutter as well as the properties the text lists; the text gives no F values for them",
+    "The Zeiler and Fergus network has no reference entry, and whether it is separate from the other 8-layer models is unsettled",
+    "Supplementary figures S1 to S15 are not in the extracted text",
+    "No publication year or venue in the extracted text; the catalog year is 2019",
+    "Untrained-monkey sample is a subset (640 images, 168 sites); the full data are not described",
+    "Passive-viewing sequence length is 5 in Results and 5 to 10 in Methods"
+  ],
+  "lamina": [
+    "kernel: none; the paper has no ODE model and names no shunting rate or signal function",
+    "pathway: the OST vector and the late-phase predictivity drop are constraints a dynamic recurrent pathway could be tested against, though no pathway term is printed",
+    "layer: the recurrence it proposes spans V1, V2, V4 and IT, but the paper gives no laminar structure for these areas",
+    "match: the paper names no ART search or reset; late recurrence is a possible but unmodelled counterpart",
+    "none for cartword, listparse, kg14, laminart, lightness, fillingin and learning"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Audit B: equation and value doubts"]
+  }
+}

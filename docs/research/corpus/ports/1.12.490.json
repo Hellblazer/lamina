@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.490",
+  "headline": "The noisy-square simulation (Figures 4-5) shows the recurrent long-range circuit enhancing weak contour activity and suppressing noise at 100 percent edge contrast, with corners keeping multiple orientations.",
+  "headline_page": "PDF p. 8 (Figures 4-5); readout PDF p. 12 (Figure 12)",
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 3,
+  "quantitative_target": true,
+  "one_line": "A recurrent V1 contour circuit of LGN, simple, complex, shunting combination and gated bipole stages; its noisy-square run enhances contours and suppresses noise.",
+  "items": [
+    {
+      "item": "Absolute luminance of the square and background, and the mapping of the stimulus onto the [0, 1] input range",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": null,
+      "where": "p. 8 gives only that the noise SD is 100% of the luminance difference at the edge. Figure 4 has no scale and no values. The constants in eqs 5 and 7 (beta_V = 10, alpha_V = 0.2) are absolute, so the input scale changes the result."
+    },
+    {
+      "item": "Side length and position of the square in the 256 x 256 image",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": null,
+      "where": "Figure 4 caption gives the image size only. The square sits near the centre at roughly a quarter of the image width, read by eye from Figure 4. No value is printed."
+    },
+    {
+      "item": "Noise realization (seed or draw of the additive Gaussian noise) for the single run of Figures 4 and 12",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": null,
+      "where": "p. 8 gives the noise SD only. p. 11 says results were checked over several realizations, but none is named for Figures 4 and 12."
+    },
+    {
+      "item": "Order of updates within a cycle: whether V, net+, net-, W are updated in place or from the previous cycle's values, across positions and orientations",
+      "class": "numerical-procedure",
+      "page": "5-6, 8",
+      "status": "named_source_not_held",
+      "source": "Matlab m-files in the paper's Supplementary Material, p. 6 (not held in the collection)",
+      "where": "Printed: equilibrium forms (eqs 7, 14), W set to C on the first step (p. 5), 12 cycles (p. 8). Not printed: the update order. No integration scheme is needed because the equations are solved at equilibrium."
+    },
+    {
+      "item": "Discretization of the spatial kernels on the pixel grid: truncation of the DoG (eq 1), the Gaussians (eqs 2, 4, 12) and the long-range filter (eq 8); treatment of the image border in the correlations",
+      "class": "numerical-procedure",
+      "page": "4-6",
+      "status": "named_source_not_held",
+      "source": "Matlab m-files in the paper's Supplementary Material, p. 6 (not held in the collection)",
+      "where": "Sigmas and filter sizes are printed in pixels (pp. 4-6). The 2 sigma cut-off appears only for relative receptive-field size estimates (p. 6). Truncation and border handling are not stated."
+    },
+    {
+      "item": "Normalization of the DoG (eq 1), the anisotropic Gaussians (eqs 2, 4) and the isotropic inhibitory Gaussian G_sur (eq 12)",
+      "class": "function-or-kernel",
+      "page": "4-6",
+      "status": "named_source_not_held",
+      "source": "Matlab m-files in the paper's Supplementary Material, p. 6 (not held in the collection)",
+      "where": "pp. 5-6 state normalization only for the long-range filter B and the orientation weighting g. The scale of every activity depends on these normalizations."
+    }
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 46
+}

@@ -1,0 +1,172 @@
+{
+  "tumbler": "1.12.400",
+  "headline": "Section 3.1 motivated choice experiment: under hunger and thirst the animat learns different routes to one goal, shown in Figure 26 as conditioned reinforcement and incentive over eleven trials (thirst conditioned reinforcement zero until trial 5, about 2.8 at trial 7).",
+  "headline_page": "PDF pp. 56 to 64; Figure 26 on p. 63, caption p. 64",
+  "one_line": "Neural controller for a simulated animat in a 3D plus-maze; its motivated choice run shows hunger and thirst learning different routes to one goal.",
+  "equations_complete": false,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "missing_constants": 8,
+  "missing_functions_or_kernels": 7,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 1,
+  "missing_total": 19,
+  "resolved_by_held": 0,
+  "named_source_not_held": 10,
+  "no_source": 9,
+  "items": [
+    {
+      "item": "Membrane constants C_m, gamma_leak, A, B and E in eqs (1) to (4)",
+      "class": "constant",
+      "page": 73,
+      "status": "named_source_not_held",
+      "source": "Grossberg 1973, named for the membrane equation (not in the collection)",
+      "where": ""
+    },
+    {
+      "item": "K, the doublet interval in eq (20)",
+      "class": "constant",
+      "page": 80,
+      "status": "named_source_not_held",
+      "source": "1.12.382 (Grossberg, Mingolla and Viswanathan 2000, rev. 2001), named as the source of eqs 20 to 25",
+      "where": "The 1.12.382 note has no doublet interval."
+    },
+    {
+      "item": "epsilon in eq (113), the push-pull normalization",
+      "class": "constant",
+      "page": 102,
+      "status": "named_source_not_held",
+      "source": "1.89.2 (Bullock, Grossberg and Guenther 1992, the DIRECT model that p. 32 names as the base of the NET module)",
+      "where": "The 1.89.2 note has no normalization with an epsilon term; its epsilon (eq 15, p. 39) belongs to another equation."
+    },
+    {
+      "item": "A_2 in eq (120), the NET ON-channel decay (eq 58 prints A_2 = 1 for a different equation)",
+      "class": "constant",
+      "page": 103,
+      "status": "named_source_not_held",
+      "source": "1.89.2 (DIRECT, as above)",
+      "where": "The 1.89.2 note has no A_2 term."
+    },
+    {
+      "item": "Magnitudes of drive inputs D_k and reward inputs U_k in eq (67)",
+      "class": "input",
+      "page": "91 to 92",
+      "status": "named_source_not_held",
+      "source": "1.12.349 (Grossberg and Merrill 1992) and 1.12.323 (Grossberg 2000, CogEM), both named for CogEM",
+      "where": "Neither note gives a D_k or U_k magnitude."
+    },
+    {
+      "item": "Phi, the magnitude of the head-orienting burst in eq (98), stated only as much greater than 1",
+      "class": "constant",
+      "page": 99,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Slow long-term memory learning rate used in the Section 3.1 trials",
+      "class": "constant",
+      "page": "56 to 62",
+      "status": "no_source",
+      "source": "",
+      "where": "Text says the rate is slow and gives no value."
+    },
+    {
+      "item": "ERG noise amplitude",
+      "class": "constant",
+      "page": "40 to 41, 100",
+      "status": "named_source_not_held",
+      "source": "Gaudiano and Grossberg 1991 (not in the collection); Pribe, Grossberg and Cohen 1997 (1.12.410) and Grossberg, Pribe and Cohen 1997 (1.12.411)",
+      "where": "Neither Pribe note gives an ERG noise amplitude."
+    },
+    {
+      "item": "Speed after the first DV_M drop at 750 units",
+      "class": "constant",
+      "page": "74 to 75",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 74 does not say which speed the first drop gives; p. 75 gives 140 units per step as the slow speed without linking it to this drop."
+    },
+    {
+      "item": "DODOG vector-to-map transform for the motor memory",
+      "class": "function-or-kernel",
+      "page": "45, 93",
+      "status": "named_source_not_held",
+      "source": "Gaudiano and Grossberg 1991 (not in the collection)",
+      "where": ""
+    },
+    {
+      "item": "A7 motor-memory self-organizing map that turns NET displacement into a map position",
+      "class": "function-or-kernel",
+      "page": 93,
+      "status": "no_source",
+      "source": "",
+      "where": "Described in words, with no equations or parameters."
+    },
+    {
+      "item": "Motor Plant (A3): heuristic step counter and motor command",
+      "class": "function-or-kernel",
+      "page": "82 to 83",
+      "status": "no_source",
+      "source": "",
+      "where": "Given in words; its counter constants are printed (Gamma_M = 2 nominal, 1 motivated)."
+    },
+    {
+      "item": "Motor integrators (A10.1) giving PPV_V and PPV_M",
+      "class": "function-or-kernel",
+      "page": "100 to 104",
+      "status": "no_source",
+      "source": "",
+      "where": "Heuristic counters with no equations."
+    },
+    {
+      "item": "A4.1 view-invariant category rule: a new object category is created when attention shifts away from the target",
+      "class": "function-or-kernel",
+      "page": 83,
+      "status": "named_source_not_held",
+      "source": "1.12.392 (Fazl, Grossberg and Mingolla 2008) and 1.12.362 (Carpenter and Ross 1993), both cited for dynamics the paper does not implement",
+      "where": "Neither note gives this list rule."
+    },
+    {
+      "item": "ERG noise model, the form of the endogenous random burst",
+      "class": "function-or-kernel",
+      "page": "40 to 41, 100",
+      "status": "named_source_not_held",
+      "source": "Gaudiano and Grossberg 1991 (not in the collection); Pribe et al. 1997 (1.12.410, 1.12.411)",
+      "where": "Neither Pribe note gives a noise term."
+    },
+    {
+      "item": "LAMINART and FORMOTION wiring into the visual front end",
+      "class": "function-or-kernel",
+      "page": "8 to 11",
+      "status": "named_source_not_held",
+      "source": "1.12.384 (Berzhanskaya, Grossberg and Mingolla 2007)",
+      "where": "The 1.12.384 note gives the FORMOTION equations (A1 to A43); it does not map a SOVEREIGN layer or option."
+    },
+    {
+      "item": "3D scene renderer settings beyond flat-shaded OpenGL polygons (colour, lighting, texture)",
+      "class": "input",
+      "page": "74, 76",
+      "status": "no_source",
+      "source": "",
+      "where": "The paper names OpenGL in Matlab; it gives no settings source."
+    },
+    {
+      "item": "Starting pose of the animat for the Section 3.1 trials (the paper gives only a starting shift that sets the Magno signal)",
+      "class": "initial-condition",
+      "page": 56,
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "ODE integration step size, and which printed method (Runge-Kutta 4th order, iteration to steady state, or direct steady-state evaluation) applies in each case",
+      "class": "numerical-procedure",
+      "page": 73,
+      "status": "no_source",
+      "source": "",
+      "where": "Method is printed on p. 73 as chosen per case; no step and no rule for the choice."
+    }
+  ]
+}

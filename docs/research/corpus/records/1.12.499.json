@@ -1,0 +1,137 @@
+{
+  "tumbler": "1.12.499",
+  "verdict_note": "Equations 1 to 42 are printed (pp. 28 to 34), but the integration scheme and time step are not stated and the RT threshold is chosen for best fit (Section 5.9), so every reported simulation needs a choice from outside the paper.",
+  "title": "Neural dynamics of object-based multifocal visual spatial attention and priming: Object cueing, useful-field-of-view, and crowding",
+  "authors": ["Foley", "Grossberg", "Mingolla"],
+  "year": 2012,
+  "venue": "Cognitive Psychology 65 (2012) 77-117",
+  "kind": "model",
+  "family": ["attention-and-search", "boundary-surface-vision", "shunting-network-theory"],
+  "tags": ["dartscan", "artscan", "object-shroud", "spatial-shroud", "habituative-gate", "multifocal-attention", "two-object-cueing", "useful-field-of-view", "crowding", "filling-in", "transient-cells", "basal-ganglia-gain"],
+  "summary": "Foley, Grossberg and Mingolla extend the ARTSCAN model of where-stream spatial attention to distributed ARTSCAN (dARTSCAN). Transient inputs drive a fast spatial shroud placed in prefrontal cortex, an object shroud is driven by surface activity, and basal-ganglia-mediated inhibitory gain sets how many objects can be shrouded at once. The model is a set of shunting on-center off-surround layers with habituative gates, simulated on static displays. It reproduces the nine reaction-time cases of Brown and Denney (2007), shifts the simulated preference from different-object to same-object responses across Roggeveen et al. (2009) by varying the rate parameter alpha, reproduces the video game player advantage in a useful-field-of-view task by lowering inhibitory gain, and gives a qualitative account of crowding.",
+  "named_models": ["dARTSCAN", "ARTSCAN", "FACADE", "ART"],
+  "mechanisms": [
+    {"name": "Radial symmetric log compression (cortical magnification)", "what_it_does": "Samples the input with symmetric log compression in place of a log-polar map; hemifield independence via separate kernels with boundary normalization.", "page": 12},
+    {"name": "Single-opponent ON and OFF cells", "what_it_does": "Shunting on-center off-surround networks with tonic bias factors Q+ = 5 and Q- = 1 (as printed).", "page": 30},
+    {"name": "Double-opponent ON and OFF cells and complex cells", "what_it_does": "Rectified differences of single-opponent cells (Eqs. 18 and 19) and polarity-insensitive complex cells Z (Eq. 20) that feed the boundary layer.", "page": 30},
+    {"name": "Object boundary with surface-contour feedback", "what_it_does": "Boundary B driven by Z and amplified by surface-contour feedback F+ from filled-in surfaces.", "page": 31},
+    {"name": "Boundary-gated diffusive filling-in", "what_it_does": "Surface S fills in by diffusion through permeability P, which falls as boundary activity rises (Eqs. 26 and 28).", "page": 31},
+    {"name": "Attentional feedback to surface", "what_it_does": "Object shroud raises the contrast gain of the surface and spills over its boundary (Eq. 27).", "page": 31},
+    {"name": "Transient cells", "what_it_does": "Respond to contrast increments between displays over a 30-step window, through a contrast-ratio signal function f_C (Eqs. 30 to 32).", "page": 32},
+    {"name": "Object shroud (parietal)", "what_it_does": "Recurrent shunting on-center off-surround driven by surface input V, transient modulation R, and recurrent inhibition T (Eqs. 33 to 36).", "page": 32},
+    {"name": "Spatial shroud (prefrontal)", "what_it_does": "Driven mostly by transient cells R and Gaussian input G, with its own recurrent excitation U and inhibition W; no habituation (Eqs. 39 to 42).", "page": 33},
+    {"name": "Habituative gates", "what_it_does": "Gates y^S, y^O and y^A weaken the surface, object-shroud and spatial-to-object feedback loops over time (Eqs. 29, 37, 38).", "page": 32},
+    {"name": "Basal-ganglia inhibitory gain as volition", "what_it_does": "Volitional control of inhibitory gain T and T^C sets how many objects can be shrouded; Section 4 says it acts in both shroud layers, but no separate equation gives W or W^C.", "page": 11},
+    {"name": "Surface-shroud resonance and (object shroud)-(spatial shroud) loop", "what_it_does": "Named feedback resonances; their relative gain is offered as the source of individual differences in two-object cueing.", "page": 13},
+    {"name": "Reset signal", "what_it_does": "Named in the paper as part of the shroud collapse sequence; no equation is printed for it.", "page": null},
+    {"name": "Boundary-normalized Gaussian connections", "what_it_does": "Connection strengths Gamma(W, sigma, Psi) normalized over neighbourhoods, with hemifield independence and a meridian term (Eqs. 5 to 13).", "page": 29}
+  ],
+  "equations": {
+    "numbered_count": 42,
+    "state_variables": ["B", "S", "R", "A^O", "A^S", "y^S", "y^O", "y^A"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 39,
+    "not_printed": ["C_m", "gamma_leak", "E_excite", "E_inhib", "sigma", "sigma_LR", "sigma_C", "W_LR", "W_C", "V_M", "log-polar alpha, m and k", "RT threshold", "motor delay", "UFOV Weber-fraction criterion"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Eqs. 1, 14, 15 and 26 are solved at equilibrium; the other rate equations are not said to be integrated by any stated scheme",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Two-object and one-object cueing (Brown and Denney 2007)", "figure": "Figs. 3, 4, 5", "shows": "Simulated RT for nine cases against the mean of 30 subjects (Fig. 3); surface and shroud traces for one-object and two-object cases (Figs. 4, 5). Panels A, B, C use alpha = 5, 3, 7.", "inputs_printed": null},
+    {"name": "Individual differences in two-object cueing (Roggeveen et al. 2009)", "figure": "Fig. 6", "shows": "RT for 2Val, 2InvS, 2InvD at alpha = 3, 5, 7, and RT(2InvS) minus RT(2InvD) across the sweep. The right panel's sign is the negative of the left panel's difference under its stated label.", "inputs_printed": true},
+    {"name": "Useful-field-of-view detection (Green and Bavelier)", "figure": "Fig. 7", "shows": "Simulated detection rate at 10 degrees for video game players and non-players; VGP run has 20 per cent lower inhibitory gain. VGP bar about 86 per cent, NVGP about 22 per cent (read by eye).", "inputs_printed": null},
+    {"name": "Crowding with three peripheral objects", "figure": "Fig. 8", "shows": "Object shrouds at three decreasing target-flanker gaps; at the smallest gap one shroud covers all objects. Qualitative, no threshold computed.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Reaction-time ordering of the nine one-object and two-object cueing cases, including invalid off-object cues detected faster than cues on an uncued visible object", "source_cited": "Brown and Denney 2007; Egly, Driver and Rafal 1994"},
+    {"finding": "Individual differences: about 18 per cent faster for InvS, about 18 per cent faster for InvD, 96 per cent faster for valid cues, with a smooth distribution between", "source_cited": "Roggeveen et al. 2009"},
+    {"finding": "Video game player advantage in the useful-field-of-view oddball task", "source_cited": "Green and Bavelier 2003; Green and Bavelier 2007"},
+    {"finding": "Crowding when several similar peripheral objects are close", "source_cited": "Bouma; Levi 2008; Green and Bavelier 2007"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "C_m, gamma_leak, E_excite and E_inhib have no printed values",
+      "Numerical integrator and time step are not stated",
+      "RT threshold, motor delay and UFOV Weber-fraction criterion are not printed",
+      "Q+ = 5 and Q- = 1 conflict with the text's Q- > Q+ statement (p. 30)",
+      "Eq. 6 prints no minus sign in its exponent; Eq. 8 prints q as (0128)",
+      "VGP spatial-shroud W is .004 in Eq. 42 and .04 in the Fig. 7 caption",
+      "Habituation order is stated two ways (Section 5.7 against Appendix A.7)",
+      "Sign of the Fig. 6 right panel disagrees with the left panel under its label"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for the membrane constants C_m and gamma_leak and the excitatory and inhibitory reversal potentials",
+      "The integration scheme and time step, and the RT threshold, motor delay and UFOV criterion",
+      "Whether the note's sources settle the VGP W value and the Q+ or Q- value; the note names no other work for these"
+    ]
+  },
+  "builds_on": [
+    {"work": "Fazl, Grossberg and Mingolla 2009", "relation": "extends"},
+    {"work": "Cao, Grossberg and Markowitz 2011", "relation": "extends"},
+    {"work": "Grossberg 2007", "relation": "extends"},
+    {"work": "Grossberg 2009", "relation": "extends"},
+    {"work": "Grossberg 1994, 1997", "relation": "uses"},
+    {"work": "Grossberg and Todorovic 1988", "relation": "uses"},
+    {"work": "Hong and Grossberg 2004", "relation": "uses"},
+    {"work": "Grossberg and Hong 2006", "relation": "uses"},
+    {"work": "Reynolds and Heeger 2009", "relation": "uses"},
+    {"work": "Bhatt, Carpenter and Grossberg 2007", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987, 1991, 1993", "relation": "uses"},
+    {"work": "Grossberg 1972, 1973, 1980a, 1980b", "relation": "uses"},
+    {"work": "Treisman and Gelade 1980", "relation": "compares"},
+    {"work": "Wolfe et al. 1989", "relation": "compares"},
+    {"work": "Itti and Koch 2001", "relation": "compares"},
+    {"work": "Grossberg and Huang 2009; Huang and Grossberg 2010", "relation": "compares"},
+    {"work": "Lee and Maunsell 2009; Ghose 2009", "relation": "compares"},
+    {"work": "Logan 1996", "relation": "compares"},
+    {"work": "Pylyshyn 1989, 2001; Cavanagh et al. 2001", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The same circuit reproduces the reaction-time ordering of the nine Brown and Denney (2007) cueing cases", "page": 9},
+    {"claim": "Varying the rate parameter alpha of Eq. 33 shifts the simulated preference from InvD to InvS across the Roggeveen et al. (2009) data", "page": 19},
+    {"claim": "Lower inhibitory gain in the shroud layers reproduces the video game player advantage in the useful-field-of-view task", "page": 20},
+    {"claim": "A single object shroud spreading over several nearby peripheral objects gives a qualitative account of crowding", "page": 22},
+    {"claim": "The results are emergent properties of the interacting shroud, transient and gain mechanisms operating on several time scales", "page": 23}
+  ],
+  "limits_stated": [
+    "No remapping, because the data are from fixation (Section 7.6)",
+    "No oriented simple cells and no motion processing (Section 5.4)",
+    "Endogenous central cues with orientation are beyond the model (Section 6.1.3)",
+    "The spatial shroud has no volitional input from planning areas (Section 5.8)",
+    "Boundary and surface computation is simplified; no 3D laminar boundary processing (Section 5.4)",
+    "Static displays only; no simulation uses motion (Appendix A.6)",
+    "Spatial-shroud dynamics would need more sensitivity for multiple-object tracking or endogenous attention (Appendix A.9)",
+    "Surface contours are computed at all object boundaries because the simulated inputs have connected boundaries (Section 5.4)",
+    "Diffusion filling-in is slower than the long-range connections of Grossberg and Hong (2006) (Section 5.5)"
+  ],
+  "open_points": [
+    "Q+ = 5 and Q- = 1 (Eqs. 14, 15) against the text's 'Q- > Q+' sentence on p. 30; not determined from the text",
+    "Eq. 6 exponent has no minus sign while Eq. 7 has one (p. 29); page does not say which was intended",
+    "VGP spatial-shroud W: .004 in Eq. 42 (p. 34) and .04 in the Fig. 7 caption (p. 20); the simulation's value is not stated",
+    "VGP W^C printed as .00016 against .002, a 92 per cent reduction, while the text says 20 per cent lower gain (pp. 20, 21, 34)",
+    "Habituation order: Section 5.7 and Appendix A.7 disagree; not reconciled",
+    "Fig. 6 right-panel sign against the left panel; the page does not show whether the label or the left bars are wrong",
+    "Integration scheme and time step not stated; RT threshold and motor delay not printed",
+    "Eq. 6 and Eq. 8 printed as they appear; no correction made"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround form in the shroud and LGN layers (Eqs. 14 to 17, 33 to 42), with sigmoid signal functions f_S, f_V, f_O, f_U and f_C (unnumbered row, pp. 31 to 34); the membrane equation (Eqs. 1 to 3) is printed with its constants unvalued."},
+    {"area": "pathway", "how": "Habituative gates (Eqs. 29, 37, 38) and boundary-normalized Gaussian connections (Eqs. 5 to 13) are pathway-level terms."},
+    {"area": "layer", "how": "The object and spatial shroud layers are parietal and prefrontal, not layers 6, 4 or 2/3; the paper says it is not a full laminar model (Section 5.4)."},
+    {"area": "fillingin", "how": "Boundary-gated diffusion of surface S with permeability P (Eqs. 26 to 28), fed by boundary B and surface-contour feedback (Eqs. 21 to 25)."},
+    {"area": "match", "how": "The shroud collapse and reset signal are the paper's analogue of ART search, but no match or reset equation is printed; the reset signal is named only."},
+    {"area": "laminart", "how": "Cited for boundary attention (Grossberg and Raizada 2000; Raizada and Grossberg 2001) and crowding flanker interactions, not built on; the paper's own front end is LGN and double-opponent, not LAMINART."},
+    {"area": "lightness", "how": "Builds on the boundary normalization of Hong and Grossberg 2004; the paper's front end (Eqs. 14 to 20) is not the lightness solver."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Equations (rows for Eqs. 6 and 8)", "Parameters (VGP W and W^C)", "Simulations (Fig. 6 sign)", "Port assessment"]
+  }
+}

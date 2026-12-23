@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.525",
+  "headline": "Fig. 4a screens each architecture on the Pathfinder and cABC difficulty sets: the horizontal-only H-CNN strains on cABC and the top-down-only TD-CNN strains on Pathfinder, while only the full TD+H-CNN solves every level of both tasks.",
+  "headline_page": "PDF p. 7, Fig. 4a",
+  "equations_complete": false,
+  "state_variables": 8,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 4,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 2,
+  "missing_total": 15,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 12,
+  "quantitative_target": true,
+  "one_line": "Recurrent CNN with fGRU units, lesioned into horizontal-only and top-down-only variants, trained on two synthetic grouping tasks; only the full model solves both.",
+  "items": [
+    {
+      "item": "eta, the batch-norm constant in BN(r; delta, nu)",
+      "class": "constant",
+      "page": 20,
+      "status": "no_source",
+      "source": "",
+      "where": "E7 (p. 20). No value printed; the note names no source for batch norm."
+    },
+    {
+      "item": "Learned values of the fGRU coefficients, kernels, gates and biases",
+      "class": "constant",
+      "page": 21,
+      "status": "no_source",
+      "source": "",
+      "where": "p. 21 gives initial values only (delta 0.1, mu 0, kappa 0, alpha 0.1, omega 0.1, beta 0). The trained values come from training."
+    },
+    {
+      "item": "Proportionality constant of the cABC warp displacement",
+      "class": "constant",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": "Appendix A (p. 15). Vecera and Farah 1997 is named only as the task's inspiration, not as the source of this constant."
+    },
+    {
+      "item": "Loss function",
+      "class": "function-or-kernel",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": "Training paragraph (p. 7). No loss equation is printed in the paper."
+    },
+    {
+      "item": "cABC marker construction",
+      "class": "function-or-kernel",
+      "page": 16,
+      "status": "no_source",
+      "source": "",
+      "where": "Fig. S1 (p. 16) names the step 'Place markers' with no marker dimensions or rendering."
+    },
+    {
+      "item": "Operator in the omega term of the candidate state H-tilde (convolution or elementwise)",
+      "class": "function-or-kernel",
+      "page": 20,
+      "status": "named_source_not_held",
+      "source": "Linsley et al. 2018a (fGRU), not in the collection. Held Linsley et al. 2020 (1.12.522) prints the same convolution sign and leaves the reading open.",
+      "where": "H-tilde line of the C.1 display (p. 20). The paper's own text calls the term multiplicative; the note's open points leave it unsettled."
+    },
+    {
+      "item": "Output shape of the upsampling pathway feeding fGRU(3): 12 channels against 20, and three spatial reductions against two expansions",
+      "class": "function-or-kernel",
+      "page": 21,
+      "status": "no_source",
+      "source": "",
+      "where": "Architecture text (p. 21). The paper states the US output matches the initial fGRU shape; the stated channels and pooling counts do not reconcile."
+    },
+    {
+      "item": "Input resolution and normalization of the networks",
+      "class": "input",
+      "page": 22,
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed. The 256 x 256 size on p. 24 is the stimulus video size, not the network input."
+    },
+    {
+      "item": "Which cABC transformation ranges generated the datasets: Appendix A and Table S1 conflict on r and Delta-theta",
+      "class": "input",
+      "page": 15,
+      "status": "no_source",
+      "source": "",
+      "where": "Appendix A (p. 15) gives r as U(50,60) for easy and different ranges for R and Delta-theta; Table S1 (p. 17) gives r as U(25,30), U(20,35), U(15,40). The text does not say which source was used."
+    },
+    {
+      "item": "Number of training images per cABC difficulty level as printed",
+      "class": "input",
+      "page": 7,
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed. The 45K budget with 10% held out gives 40,500 nominal per difficulty (p. 7), a derived count."
+    },
+    {
+      "item": "Initial recurrent state H[0]",
+      "class": "initial-condition",
+      "page": 21,
+      "status": "no_source",
+      "source": "",
+      "where": "Not given on pp. 20 to 21."
+    },
+    {
+      "item": "Initial value of the normalization bias nu",
+      "class": "initial-condition",
+      "page": 21,
+      "status": "no_source",
+      "source": "",
+      "where": "Not given on p. 21."
+    },
+    {
+      "item": "Initial values of the Chronos gate biases",
+      "class": "initial-condition",
+      "page": 21,
+      "status": "named_source_not_held",
+      "source": "Chronos initialization, named on p. 21. No entry for its source in titles.tsv or aliases.tsv.",
+      "where": "p. 21 says the gate biases use Chronos initialization with no values stated."
+    },
+    {
+      "item": "Adam beta and epsilon",
+      "class": "numerical-procedure",
+      "page": 7,
+      "status": "named_source_not_held",
+      "source": "Adam optimizer, named on p. 7. No entry in titles.tsv or aliases.tsv.",
+      "where": "Learning-rate grid {1e-3, 1e-4, 1e-5, 1e-6} is given on p. 7; beta and epsilon are not."
+    },
+    {
+      "item": "fGRU integration method (the update is discrete, one update per timestep)",
+      "class": "numerical-procedure",
+      "page": 21,
+      "status": "no_source",
+      "source": "",
+      "where": "Step is given (8 timesteps for the TD+H-CNN, pp. 21-22); the method is not stated."
+    }
+  ]
+}

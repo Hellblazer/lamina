@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.375",
+  "headline": "Boston satellite benchmark: Stage 1 on five blue features (M-bar = 5), then Stage 2 on all 38 features, over 500 random trials; mean class-averaged test accuracy rises from 52 to 90 percent (Figure 13a).",
+  "headline_page": "PDF p. 31 (Figure 13a); method on pp. 29-30, parameters in Table 5 (p. 43), Appendix A, pp. 44-48",
+  "one_line": "Self-supervised ARTMAP learns from unlabelled inputs after labelled Stage 1; on the Boston satellite benchmark, mean class accuracy rises from 52 to 90 percent. The equations and Table 5 parameters are printed; the Boston inputs, strip boundaries, vote tie rule and random seeds are not, and the input sources are not held.",
+  "equations_complete": true,
+  "state_variables": 6,
+  "quantitative_target": true,
+  "missing_total": 6,
+  "missing_inputs": 4,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 2,
+  "items": [
+    {
+      "item": "Scaling map from raw Boston band values to a_i in [0,1]",
+      "class": "input",
+      "page": "6, 29",
+      "status": "named_source_not_held",
+      "source": "Carpenter, Martens and Ogas (2005), 1.12.263 (held; its note gives no scaling map); Parsons and Carpenter (2003) (not held)",
+      "where": "p. 6 gives 0 <= a_i <= 1 generically, not the Boston map; p. 29 cites the testbed and protocol only. 1.12.263 note, p. 4 and Limits: Boston inputs come from the Neural Fusion Module, definitions not in the text"
+    },
+    {
+      "item": "Identity of the 38 features and of the five blue-related features used in Stage 1",
+      "class": "input",
+      "page": "29, 33 (Table 3)",
+      "status": "named_source_not_held",
+      "source": "Neural Fusion Module inputs: Fay et al. (2003) and Waxman et al. (2002) (neither held); Carpenter, Martens and Ogas (2005), 1.12.263 (held; its note gives 41 Boston inputs, not 38, and no feature list)",
+      "where": "Table 3 (p. 33) gives counts and categories only (Blue 5, Full 38, Raw 9); 1.12.263 note, p. 4 and p. 5"
+    },
+    {
+      "item": "Pixel coordinates of the four vertical cross-validation strips",
+      "class": "input",
+      "page": "29-30 (Figure 12a)",
+      "status": "named_source_not_held",
+      "source": "Parsons and Carpenter (2003) (not held)",
+      "where": "Figure 12a draws four strips with no pixel boundaries; p. 29 cites Parsons and Carpenter (2003) for the protocol"
+    },
+    {
+      "item": "Boston testbed pixel data (216,000 pixels, 28,735 labelled) and class labels",
+      "class": "input",
+      "page": "30 (Figure 12 caption)",
+      "status": "named_source_not_held",
+      "source": "Testbed at http://techlab.bu.edu/classer/data_sets (cited on p. 30); not in the collection",
+      "where": "Figure 12 caption, p. 30; the data are external and no copy is held"
+    },
+    {
+      "item": "Tie rule for the ensemble vote (A.4 takes the class with most votes; V = 5 voters can tie)",
+      "class": "numerical-procedure",
+      "page": "47",
+      "status": "no_source",
+      "source": "",
+      "where": "A.4 step 2 states 'predict the class with the most votes' with no tie rule; Table 5 gives V = 5 (p. 43)"
+    },
+    {
+      "item": "Random number generator and seeds for the labelled-pixel draws, Stage 2 presentation order and the 500 trials",
+      "class": "numerical-procedure",
+      "page": "29, 47-48",
+      "status": "no_source",
+      "source": "",
+      "where": "p. 29 gives 500 random trials and random selection/ordering; no generator or seed is printed"
+    }
+  ],
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 44
+}

@@ -1,0 +1,144 @@
+{
+  "tumbler": "1.12.445",
+  "title": "Neuronal responses to static texture patterns in area V1 of the alert macaque monkey",
+  "authors": ["Knierim, J. J.", "Van Essen, D. C."],
+  "year": 1992,
+  "venue": "Journal of Neurophysiology",
+  "kind": "experimental-data",
+  "family": ["neuroscience-data", "boundary-surface-vision"],
+  "tags": [
+    "orientation-contrast",
+    "general-suppression",
+    "differential-suppression",
+    "pop-out",
+    "texture-segregation",
+    "end-stopping",
+    "side-band-suppression",
+    "classical-receptive-field",
+    "surround-suppression",
+    "hot-spot-attention",
+    "v1-macaque"
+  ],
+  "summary": "The paper records single cells in area V1 of two alert macaques, each with a centre bar inside its classical receptive field and rings of uniform, orthogonal or randomly oriented bars outside it. Texture surrounds suppressed the centre response by about 34% on average (GSI -0.34), and almost 80% of 122 cells were suppressed by at least one surround. In 39 cells (32%) an orientation-contrast surround gave a larger response than a uniform surround for at least one centre orientation. This advantage appeared about 18 to 20 ms after response onset, after general suppression at 5 to 7 ms. The authors suggest the signal could underlie the involuntary attention shift in pop-out and texture-border segregation and call that link tentative. The paper defines only measurement indices and gives no model equations or simulations.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "general (orientation-independent) surround suppression", "what_it_does": "Texture surround lowers the centre cell's response regardless of surround orientation; GSI averages about -0.34.", "page": 4},
+    {"name": "orientation contrast effect", "what_it_does": "The response with an orientation-contrast surround exceeds the response with a uniform-orientation surround, measured by DF and DSI.", "page": 5},
+    {"name": "end-stopping", "what_it_does": "Response falls as bar length grows past the optimal length; tested as ESI on 10 cells, correlated with GSI (r = .65) and not with DSI.", "page": 11},
+    {"name": "side-band suppression", "what_it_does": "Suppression by surround elements flanking the centre bar; discussed under interlaminar connections.", "page": 17},
+    {"name": "interlaminar connections within V1", "what_it_does": "One candidate substrate for the surround effect, proposed by Bolz and Gilbert (1986) for end-inhibition in cat.", "page": 17},
+    {"name": "long-range horizontal connections within V1", "what_it_does": "One candidate substrate for the surround effect; about 95% of cat horizontal connections are excitatory, and the monkey evidence is less clear.", "page": 17},
+    {"name": "feedback from V2", "what_it_does": "One candidate substrate for the surround effect, consistent with the 18 to 20 ms delay the authors measured.", "page": 18},
+    {"name": "subcortical origin (retina, LGN, V1-to-LGN feedback)", "what_it_does": "One candidate substrate for the surround effect, with the mean luminance of the surround as one possible contributor to general suppression.", "page": 17},
+    {"name": "texture segregation and pop-out", "what_it_does": "The phenomenon the orientation-contrast response is proposed to relate to; the link is stated as tentative.", "page": 16},
+    {"name": "hot-spot attention control mechanism with winner-take-all threshold", "what_it_does": "Verbal model: an attention mechanism sensitive to hot spots of V1 activity could direct attention to orientation contrast through a common set of projections. No equations or specification given.", "page": 16}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["R_C", "R_C'", "R_{C=S}", "R_{C≠S}", "R_R"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "surround spatial kernel",
+      "surround weighting",
+      "form of the surround-to-centre signal",
+      "numerical integration method and step size",
+      "fitted values"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "Orientation-contrast surround response is large enough, and early enough, to fit the 50 to 100 ms masked-presentation pop-out data",
+      "source_cited": null
+    },
+    {
+      "finding": "Involuntary attention shift that accompanies pop-out and texture-border segregation (offered as a tentative physiological basis)",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The paper defines no model equations, only the measurement indices ASI, GSI, DF, DSI, RODSI, ESI, orientation index and transiency index",
+      "The surround spatial kernel is not given on any page",
+      "The surround weighting and the surround-to-centre signal form are not given",
+      "The anatomical substrate of the surround effect is not determined",
+      "The hot-spot attention mechanism has no equations or specification"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A surround spatial kernel and surround-to-centre signal form, which the paper does not supply",
+      "Population curves used as fitting constraints: GSI and DSI distributions (Figs. 3, 5), normalised population responses (Fig. 13), density series (Fig. 14), time course (Fig. 15, Table 1) and latency distribution (Fig. 17)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Felleman and Van Essen (1987)", "relation": "uses"},
+    {"work": "Maunsell and Van Essen (1983)", "relation": "uses"},
+    {"work": "Olavarria et al. (1992)", "relation": "uses"},
+    {"work": "Seal et al. (1983)", "relation": "uses"},
+    {"work": "Julesz et al. (1976)", "relation": "uses"},
+    {"work": "Sagi and Julesz (1985)", "relation": "uses"},
+    {"work": "Bolz and Gilbert (1986)", "relation": "compares"},
+    {"work": "Bishop et al. (1973)", "relation": "compares"},
+    {"work": "DeYoe et al. (1986)", "relation": "compares"},
+    {"work": "Van Essen et al. (1989)", "relation": "compares"},
+    {"work": "Grinvald et al. (1989)", "relation": "compares"},
+    {"work": "Maffei and Fiorentini (1976)", "relation": "compares"},
+    {"work": "Gilbert and Wiesel (1990)", "relation": "compares"},
+    {"work": "Dinse et al. (1990)", "relation": "compares"},
+    {"work": "Marrocco et al. (1986)", "relation": "compares"},
+    {"work": "Fiorani et al. (1990)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Texture surrounds suppress the centre response on average (general suppression, GSI -0.34), and almost 80% of the 122 analysed cells are suppressed by at least one surround", "page": 4},
+    {"claim": "In 39 cells (32%) the response to an orientation-contrast surround exceeds the response to a uniform surround for at least one centre orientation", "page": 6},
+    {"claim": "The orientation-contrast advantage appears about 18 to 20 ms after response onset, after general suppression, which appears about 5 to 7 ms after onset", "page": 18},
+    {"claim": "The orientation-contrast response could give a physiological basis for the involuntary attention shift that accompanies pop-out and texture-border segregation; the authors state this link is tentative", "page": 16},
+    {"claim": "A hot-spot attention mechanism could direct attention to orientation contrast through a common set of projections, without separate connections for each stimulus domain", "page": 16}
+  ],
+  "limits_stated": [
+    "The link to perception is tentative",
+    "Single cells are noisy, and the population effect is small (about 35% general suppression and 10% orientation contrast on average)",
+    "The anatomical origin of the surround effect is not settled; the results do not distinguish among the candidate routes",
+    "The mean luminance of the surround could explain part of the general suppression",
+    "The end-stopping correlation covers only 10 cells",
+    "The density result shows no orientation-dependent suppression at any spacing",
+    "Information one cell carries about orientation contrast in a single trial is probably small, so reliable decisions may need a population",
+    "Open questions listed by the authors: spatial extent of surround effects, orientation tuning of the surround, other stimulus modalities, effect of texture density on the orientation contrast effect, and attentional effects on surround suppression"
+  ],
+  "open_points": [
+    "Count of suppressed cells: the Summary says almost 80% of 122, while the category counts on p. 6 and p. 7 give 93 cells (76%) outside the no-effect class. That class includes orientation-contrast cells without suppression, and the page does not reconcile the two figures.",
+    "Size of the orientation-contrast population effect: about 10% of the centre-alone response (p. 9) against 15% larger than the uniform-texture response (p. 16). The two statements use different baselines, both printed.",
+    "Density test cell count: 23 cells in the text (p. 12) against n = 29 on the Fig. 14 graph (p. 13). The caption gives no count.",
+    "Random-orientation comparison: the difference between random and contrast textures is t = 2.00 (P < 0.10, p. 9); the paper gives no sign or direction for it.",
+    "Sidedness of the sign tests is not stated (p. 3).",
+    "Whether the random-orientation texture used a uniform orientation distribution is not stated beyond one of six orientations at random (p. 7)."
+  ],
+  "lamina": [
+    "kernel: none; the paper gives measured suppression indices, not a shunting rate or signal function",
+    "pathway: bears on surround-to-centre suppression as population data (GSI, DSI, Figs. 3, 5, 13); the surround weighting and signal form are not given, so no term can be taken from it",
+    "layer: interlaminar connections are one candidate substrate (p. 17); the paper assigns no activity to layers 6, 4 or 2/3",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: the hot-spot winner-take-all attention mechanism is verbal and unspecified (p. 16); it bears on ART search only as a loose analogy, not as a specification",
+    "learning: none"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  },
+  "verdict_note": "The paper is an electrophysiology study that prints only measurement indices (ASI, GSI, DF, DSI, ESI and others) and no model equations, with no simulations of its own (p. 4 to 15, Equations and Simulations sections), so kind stays experimental-data and the port verdict stays not-a-model."
+}

@@ -1,0 +1,71 @@
+{
+  "tumbler": "1.12.454",
+  "headline": "Human immediate serial recall: the LIST PARSE cognitive working-memory circuit (layers 4 and 6) reproduces the bowed serial-position curves of Cowan et al. (1999), Figure 6a, and the six-letter Henson et al. (1996) error data, Figure 7.",
+  "headline_page": "PDF p. 24 to 25 (Figures 6a and 7; protocol Table 3 on PDF p. 58; procedure text PDF p. 53 to 54; appendix PDF p. 97 to 100)",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 17,
+  "equations_complete": true,
+  "missing_total": 6,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 4,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "one_line": "The serial-recall simulation (Figs 6a and 7) is built from eqs 2, 3 and 12 with printed e, F, decay, threshold, input and trial settings, but the layer 6 gain b, the noise magnitude, the volitional reset gain, the echoic last-item rule for Fig 6a, the initial state and the integration step are not settled by the text.",
+  "items": [
+    {
+      "item": "Integration step size (fourth-order Runge-Kutta is named on PDF p. 97; the step is not printed)",
+      "class": "numerical-procedure",
+      "page": 97,
+      "status": "no_source",
+      "source": null,
+      "where": "A.1, PDF p. 97"
+    },
+    {
+      "item": "Initial state of layer 4 (X_i) and layer 6 (Y_i) before the first item; no initial value is printed",
+      "class": "initial-condition",
+      "page": 97,
+      "status": "no_source",
+      "source": null,
+      "where": "A.3 eqs 2 and 3, PDF p. 97; the only printed initial value is the list-chunk weight .001 (A.5, PDF p. 100), which the Fig 6a and 7 runs do not use"
+    },
+    {
+      "item": "Layer 6 feedback gain b: 0.2 in Table 3 (serial recall column), 0.7 in the text of A.3 for human data; not settled by the text",
+      "class": "constant",
+      "page": 58,
+      "status": "named_source_not_held",
+      "source": "Henson, Norris, Page and Baddeley 1996 (b, e, F and the noise were grid-searched against its Experiment 1, PDF p. 53; not in the collection, see pipeline/titles.tsv)",
+      "where": "Table 3, PDF p. 58 (b = .2); A.3, PDF p. 97 (b = .7 for human cognitive data)"
+    },
+    {
+      "item": "Noise on layer 6 activities Y_i: variance .015 (PDF p. 53 and 54, Section 5.1), standard deviation .015 (A.2, PDF p. 97), or variance .23 (Table 3 recall protocol, PDF p. 58); not settled by the text",
+      "class": "input",
+      "page": 54,
+      "status": "named_source_not_held",
+      "source": "Henson, Norris, Page and Baddeley 1996 (noise variance fitted to its Experiment 1, PDF p. 53; not in the collection)",
+      "where": "Section 5.1, PDF p. 53 to 54; A.2, PDF p. 97; Table 3, PDF p. 58"
+    },
+    {
+      "item": "Cognitive volition reset after motor loading: the F value during reset and its timing; Table 3 says only 'reducing Vc (increasing F)'",
+      "class": "constant",
+      "page": 58,
+      "status": "no_source",
+      "source": null,
+      "where": "Table 3, PDF p. 58; it is not stated whether the reset is applied in the Fig 6a and 7 runs"
+    },
+    {
+      "item": "Echoic read-out of the last list item for the auditory Fig 6a runs: the text says it is 'recalled nearly perfectly' and kept out of the competitive network, but gives no value or rule",
+      "class": "input",
+      "page": 53,
+      "status": "no_source",
+      "source": null,
+      "where": "Section 5.3, PDF p. 53 ('assumed to be recalled nearly perfectly'); Section 5.2, PDF p. 54 ('read-out from echoic memory is performed algorithmically')"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.377",
+  "title": "References (catalog title \"21_References\")",
+  "authors": [],
+  "year": null,
+  "venue": null,
+  "kind": "other",
+  "family": ["other"],
+  "tags": ["reference-list", "adaptive-resonance-theory", "artmap", "vite-flete", "sovereign", "store-working-memory", "masking-fields", "laminar-v1-v2", "grid-cells", "grossberg-school"],
+  "summary": "This is the References section of an unidentified work, probably from the Grossberg school and dated 2021 or later. It runs over PDF pp. 1-48 (printed pp. 667-714) and lists about 2,100 entry lines in alphabetical order, from Aad (2012) to Zola-Morgan and Squire (1990). The text has no model, equation, constant, figure, simulation or stated result, so it reports no findings of its own. The entries name the ART and ARTMAP family, VITE and FLETE, SOVEREIGN, STORE, masking fields and laminar V1 and V2 circuits, but only as titles.",
+  "named_models": [],
+  "mechanisms": [],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "The text contains no model, equation, constant, figure, simulation or numerical method",
+      "The text does not say which work it belongs to"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The cited papers for the printed equations and parameter values, for example the ART, ARTMAP, VITE/FLETE and SOVEREIGN papers named in titles"
+    ]
+  },
+  "verdict_note": "The paper is a bare reference list (PDF pp. 1-48) that prints no model equations, constants, figures or simulations, so the port verdict is not-a-model.",
+  "builds_on": [],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [],
+  "limits_stated": [],
+  "open_points": [
+    "The source work is not identified: no title page, no author, no year and no venue in the extracted text",
+    "The school classification rests on the list's content, not on a statement in the text",
+    "Model names in entry titles (ART 2, STORE, ARTSCENE, ARTSTREAM, VIEWNET, SOVEREIGN2 and others) are title references only; the text gives no circuit for any of them",
+    "Printed years and spellings that look damaged are printed so in the source: Tsuchiya et al. \"(201)\" on p. 43, van der Waals and Roelofs \"(193)\" on p. 44, \"Sensors and Acuators\" on p. 47, and Schultz et al. (1993) \"Scmati\" on p. 38 kept as printed",
+    "Repeated lines were compared with the page for one entry only (van der Werf, 2002)",
+    "Page-view status is not settled: the segment checks disagree on pp. 16-32, and the verify2 report rendered page 1 only"
+  ],
+  "lamina": [
+    "none: the paper contains no model, equation or stated numerical method; the cited works, which this text does not contain, name ART, ARTMAP, laminar V1/V2 circuits and masking fields, which would bear on layer, learning and match only through those works"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Page views", "Index quality"]
+  }
+}

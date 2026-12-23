@@ -1,0 +1,367 @@
+{
+ "tumbler": "1.12.323",
+ "title": "The complementary brain: Unifying brain dynamics and modularity",
+ "authors": [
+  "Grossberg, S."
+ ],
+ "year": 2000,
+ "venue": "Trends in Cognitive Sciences (in press); Boston University technical report CAS/CNS-TR-98-003",
+ "kind": "theory-no-equations",
+ "verdict_note": "The paper proposes the complementary-stream mechanisms and prints no numbered or displayed equation and no parameter value on pp. 1 to 21 (all viewed, per the note's Equations and Parameters sections), so nothing can be built from it.",
+ "family": [
+  "art-unsupervised",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "motor-control",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "spatial-navigation",
+  "speech-and-language"
+ ],
+ "tags": [
+  "complementary-streams",
+  "facade",
+  "laminart",
+  "art-search",
+  "vite",
+  "folded-feedback",
+  "noise-saturation",
+  "blocking",
+  "rate-invariant-wm",
+  "mst",
+  "formotion",
+  "mismatch-learning"
+ ],
+ "summary": "A review article arguing that the brain's processing streams come in complementary pairs, each computing properties the other cannot, with hierarchical interactions within a stream and parallel interactions between streams resolving the uncertainty each stage leaves. It surveys boundary and surface processing (FACADE), form and motion (formotion), what and where learning (ART), noise-saturation normalization, motor expectation and volition (VITE), cognitive-emotional blocking and rate-invariant speech, citing experiments and the author's earlier models. It contains no new equations and no new simulations. Its claims are qualitative.",
+ "named_models": [
+  "FACADE",
+  "formotion",
+  "LAMINART",
+  "ART",
+  "VITE",
+  "STORE working memory",
+  "MST navigation and tracking models",
+  "variable-rate speech categorization model"
+ ],
+ "mechanisms": [
+  {
+   "name": "Complementary pairs of processing streams",
+   "what_it_does": "Each stream computes properties the other cannot; hierarchical interaction within a stream and parallel interaction between streams resolve stage uncertainty.",
+   "page": 3
+  },
+  {
+   "name": "Boundary completion and surface filling-in",
+   "what_it_does": "Boundary completion is oriented, inward and polarity-insensitive; surface filling-in is unoriented, outward and polarity-sensitive.",
+   "page": 6
+  },
+  {
+   "name": "LAMINART folded feedback",
+   "what_it_does": "Layer 6 of V2 feeds layer 6 of V1; layer 6 of V1 drives an on-center off-surround onto layer 4, predicted to be modulatory; a direct LGN-to-layer-4 pathway drives layer 4 to suprathreshold activity.",
+   "page": 10
+  },
+  {
+   "name": "ART search with match and reset",
+   "what_it_does": "Short-term memory at F1 gated by long-term traces to F2; top-down prototype at F1; mismatch drives an orienting subsystem that resets F2; search continues until resonance or recruitment of an uncommitted population.",
+   "page": 12
+  },
+  {
+   "name": "VITE volitional gating",
+   "what_it_does": "Difference vector between target and present position vectors is gated multiplicatively by a volitional GO signal to give the desired velocity vector.",
+   "page": 11
+  },
+  {
+   "name": "Conditioning circuit with three learning types",
+   "what_it_does": "Conditioned reinforcer learning (S to D), incentive motivational learning (D to S) and habit learning (S to M), with attentional blocking.",
+   "page": 17
+  },
+  {
+   "name": "Rate-invariant working memory with energy gain control",
+   "what_it_does": "Working memory interacts with a categorization network; energy information from speech rate and rhythm gain-controls the working memory's processing rate.",
+   "page": "19-20"
+  },
+  {
+   "name": "On-center off-surround normalization",
+   "what_it_does": "Factorizes pattern and energy and solves the noise-saturation dilemma.",
+   "page": null
+  },
+  {
+   "name": "Additive and subtractive stream arithmetic",
+   "what_it_does": "Adding and subtracting corollary discharges gives spherical angle and vergence; luminance is L plus M and color is L minus M; ventral MST subtracts background motion and dorsal MST adds it.",
+   "page": "14-15"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "all model parameter values (none printed for any model)",
+   "the symbol rho at the orienting subsystem in Figure 7 (no value or definition)",
+   "LAMINART and VITE connection weights",
+   "gains and time constants"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "formotion (cited)",
+   "figure": null,
+   "shows": "Simulated motion-perception data, cited to Baloch and Grossberg 1997, Francis and Grossberg 1996, Chey et al. 1997, Grossberg and Rudd 1992; not reproduced in this paper.",
+   "inputs_printed": null
+  },
+  {
+   "name": "VITE arm model (cited)",
+   "figure": "Figure 6",
+   "shows": "Temporal responses of six identified cortical cell types across behavioral tasks, cited to Bullock, Cisek and Grossberg 1998 and Cisek, Bullock and Grossberg 1998.",
+   "inputs_printed": null
+  },
+  {
+   "name": "MST navigation and tracking models (cited)",
+   "figure": null,
+   "shows": "Cited for the MST account; no simulation reported here.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Variable-rate speech categorization model (cited)",
+   "figure": null,
+   "shows": "Cited to Grossberg, Boardman and Cohen 1997; no simulation reported here.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Illusory contours and the Kanizsa square; reverse-contrast version recognized but not seen",
+   "source_cited": null
+  },
+  {
+   "finding": "Neon color spreading",
+   "source_cited": null
+  },
+  {
+   "finding": "Apparent motion of illusory squares between pac-man and line-end displays (double illusion)",
+   "source_cited": "Ramachandran 1985 (figure source)"
+  },
+  {
+   "finding": "Learned expectation and excitatory matching (yellow-ball priming)",
+   "source_cited": null
+  },
+  {
+   "finding": "Motor expectation and volitional GO signals in arm movement",
+   "source_cited": null
+  },
+  {
+   "finding": "Cognitive-emotional conditioning and attentional blocking",
+   "source_cited": null
+  },
+  {
+   "finding": "Variable-rate speech categorization",
+   "source_cited": null
+  },
+  {
+   "finding": "Macaque MST and owl monkey MT band and interband cells",
+   "source_cited": null
+  },
+  {
+   "finding": "Color and luminance as parallel channels; illuminant discounting in the color channel",
+   "source_cited": null
+  },
+  {
+   "finding": "Spherical angle and vergence from addition and subtraction of ocular corollary discharges",
+   "source_cited": null
+  },
+  {
+   "finding": "Ventral and dorsal MST roles in object tracking and navigation",
+   "source_cited": null
+  },
+  {
+   "finding": "Temporal-order judgments during perceptual grouping (synchrony)",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The paper gives no equations, no parameter values and no simulation protocol, so no circuit can be rebuilt from it."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "FACADE (Grossberg 1994)",
+   "LAMINART (Grossberg 1999; Grossberg and Raizada 2000)",
+   "VITE (Bullock, Cisek and Grossberg 1998)",
+   "ART (Carpenter and Grossberg 1991)",
+   "formotion (Baloch and Grossberg 1997; Francis and Grossberg 1996)",
+   "STORE working memory (Bradski, Carpenter and Grossberg 1994)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Carpenter and Grossberg (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Todorovic (1988)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Raizada (2000)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock, Cisek and Grossberg (1998)",
+   "relation": "uses"
+  },
+  {
+   "work": "Baloch and Grossberg (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Francis and Grossberg (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Mingolla and Pack (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski, Carpenter and Grossberg (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Boardman and Cohen (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Boardman et al. (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Myers (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ramachandran (1985)",
+   "relation": "uses"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Carpenter and Grossberg (1991)",
+  "Grossberg (1994)",
+  "Grossberg (1999)",
+  "Grossberg and Raizada (2000)",
+  "Bullock, Cisek and Grossberg (1998)",
+  "Baloch and Grossberg (1997)",
+  "Francis and Grossberg (1996)",
+  "Grossberg, Mingolla and Pack (1999)",
+  "Bradski, Carpenter and Grossberg (1994)",
+  "Grossberg, Boardman and Cohen (1997)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Processing streams are proposed to come in complementary pairs, each computing properties the other cannot.",
+   "page": 3
+  },
+  {
+   "claim": "Hierarchical resolution of uncertainty within a stream, plus interstream interaction, is proposed to yield coherent behavior and unitary conscious experience.",
+   "page": null
+  },
+  {
+   "claim": "Learning in the what domain is often match learning; learning in the where domain is proposed to be mismatch learning.",
+   "page": null
+  },
+  {
+   "claim": "Catastrophic forgetting is a good property for spatial and motor learning, where old maps and gains need not be kept, while sensory and cognitive memories must be stable.",
+   "page": 9
+  },
+  {
+   "claim": "Pattern and energy are proposed to factorize, and on-center off-surround pattern networks can solve the noise-saturation dilemma.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "How streams are determined, and how they interact to produce behavior, is still under active research (p. 20).",
+  "The complementary pairing of processes has become clear only gradually, through neural modeling (p. 3).",
+  "The account of how complementary pairs arise is a hypothesis (symmetry breaking during development), for which little direct experimental evidence is yet available (p. 21).",
+  "Information maximization is defined for stationary channels, whereas brains self-organize on nonstationary statistics (p. 20)."
+ ],
+ "open_points": [
+  "The value of the symbol rho at the orienting subsystem in Figure 7 is not given in the caption or text (p. 12).",
+  "LAMINART and VITE connection weights are not printed; no figure prints a weight, gain or time constant.",
+  "Whether the Figure 4 apparent-motion account draws on formotion, as the text suggests, or on a separate model is not settled by the page.",
+  "Four predictions are labelled not yet tested (boundary invisibility, filling-in restriction, apparent motion through occlusion, amygdala drive representations); the LGN-to-layer-4 and MST spiral-tuning predictions are not so labelled."
+ ],
+ "lamina": [
+  {
+   "component": "kernel",
+   "how": "On-center off-surround normalization and the factorization of pattern and energy are proposed to solve the noise-saturation dilemma (page not given)."
+  },
+  {
+   "component": "pathway",
+   "how": "Multiplicative GO gating of the difference vector in VITE (p. 11); incentive motivational and conditioned reinforcer learning (p. 17)."
+  },
+  {
+   "component": "layer",
+   "how": "LAMINART layer 6 of V2 to V1, V1 layer 6 to layer 4 on-center off-surround predicted modulatory, direct LGN to layer 4 (p. 10)."
+  },
+  {
+   "component": "laminart",
+   "how": "Figure 5 gives the LAMINART top-down and folded-feedback topology; no weights or simulation are printed."
+  },
+  {
+   "component": "fillingin",
+   "how": "Boundary-gated surface filling-in: oriented inward boundary completion and outward polarity-sensitive filling-in (p. 6)."
+  },
+  {
+   "component": "match",
+   "how": "ART search with match, reset and orienting subsystem; excitatory matching for sensory and cognitive, inhibitory for spatial and motor (p. 12, p. 9)."
+  },
+  {
+   "component": "learning",
+   "how": "Match learning for what, mismatch learning for where, and catastrophic forgetting as acceptable for spatial and motor learning (p. 9)."
+  },
+  {
+   "component": "lightness",
+   "how": "The color channel is said to compute reflectances by discounting the illuminant (p. 14); the paper gives no lightness model."
+  },
+  {
+   "component": "cartword",
+   "how": "none"
+  },
+  {
+   "component": "listparse",
+   "how": "Rate-invariant speech working memory with energy gain control (pp. 19-20); a speech model, not a list parser."
+  },
+  {
+   "component": "kg14",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ }
+}

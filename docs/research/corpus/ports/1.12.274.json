@@ -1,0 +1,33 @@
+{
+  "tumbler": "1.12.274",
+  "headline": "The zebra-sequence simulation (Figure 5, PDF p. 8): the full FIART cuts attention-focus change over seven Flickr zebra photographs from 48% to 3%, while a single ART1 module stays between 66% and 115%.",
+  "headline_page": "PDF p. 8",
+  "one_line": "A multifeature ART1 extension (FIART) that groups seven zebra photos into one proto-object; its attention-focus change falls from 48% to 3%.",
+  "equations_complete": false,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "missing_total": 13,
+  "missing_constants": 7,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 1,
+  "named_source_not_held": 4,
+  "no_source": 8,
+  "items": [
+    {"item": "Receptive-field size Delta X and Delta Y of the FIART1 filters", "class": "constant", "page": 4, "status": "no_source", "source": null, "where": null},
+    {"item": "Phi step of the Fourier feature set", "class": "constant", "page": 5, "status": "no_source", "source": null, "where": null},
+    {"item": "Vigilance rho used in the zebra runs", "class": "constant", "page": 11, "status": "named_source_not_held", "source": "Meng, Tan and Wunsch (2013), cited for future vigilance tuning; not in collection", "where": null},
+    {"item": "Association strength A_ij between recognition neurons of different modules (closed form and constant)", "class": "function-or-kernel", "page": 5, "status": "no_source", "source": null, "where": null},
+    {"item": "Feature activation thresholds that binarize the presence maps (rule gives no value)", "class": "constant", "page": 6, "status": "no_source", "source": null, "where": null},
+    {"item": "Feature-prominence threshold that decides whether a presented pattern changes the memory", "class": "constant", "page": 6, "status": "no_source", "source": null, "where": null},
+    {"item": "N_pixels, the number of input pixels for the zebra images", "class": "constant", "page": 12, "status": "no_source", "source": null, "where": null},
+    {"item": "Value of the ART1 learning constant L used in the zebra runs (paper gives only L > 1, usually 2)", "class": "constant", "page": 12, "status": "named_source_not_held", "source": "Carpenter and Grossberg (1987a), 1.89.21, cited for ART1 details; its note gives L > 1 only and no simulation value", "where": "1.89.21 note, line 357"},
+    {"item": "The seven Flickr zebra photographs: which images, their order and preprocessing", "class": "input", "page": 8, "status": "named_source_not_held", "source": "Flickr (named as the photograph source); not in collection", "where": null},
+    {"item": "Attended-region map: how the attended region is derived from the feature maps for the attention-focus and proto-object measures", "class": "function-or-kernel", "page": 8, "status": "named_source_not_held", "source": "Rensink (2000a, 2000b), cited for coherence theory and proto-objects; not in collection", "where": null},
+    {"item": "Initial weights of an uncommitted neuron (W_up within its bound, W_down = 1)", "class": "initial-condition", "page": 12, "status": "resolved_by_held", "source": "1.89.21 (Carpenter and Grossberg 1987a, ART 1), eq. 71: z_ij(0) = L / (L - 1 + M), z_ji(0) approx. 1", "where": "1.89.21 note, eq. 71, PDF p. 34"},
+    {"item": "Integration method and time step for the simulation (paper states no scheme)", "class": "numerical-procedure", "page": 5, "status": "no_source", "source": null, "where": null},
+    {"item": "Run length and stopping rule for the image sequence and the attention-focus stabilization", "class": "numerical-procedure", "page": 8, "status": "no_source", "source": null, "where": null}
+  ]
+}

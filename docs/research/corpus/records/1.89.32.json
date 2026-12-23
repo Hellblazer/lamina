@@ -1,0 +1,152 @@
+{
+  "tumbler": "1.89.32",
+  "title": "Cortical Interactions Underlying the Production of Speech Sounds",
+  "authors": ["Guenther, F. H."],
+  "year": null,
+  "venue": "Journal of Communication Disorders (in press)",
+  "kind": "theory-no-equations",
+  "family": ["speech-and-language", "motor-control"],
+  "tags": [
+    "diva",
+    "speech-motor-control",
+    "speech-sound-map",
+    "feedforward-command",
+    "auditory-error-map",
+    "somatosensory-error-map",
+    "cerebellum",
+    "mirror-neurons",
+    "f1-perturbation",
+    "jaw-perturbation",
+    "sensorimotor-adaptation",
+    "bold-convolution"
+  ],
+  "summary": "The paper describes the DIVA model of speech production, a set of cortical maps and a cerebellar role that act as three interacting control subsystems: feedforward, auditory feedback and somatosensory feedback. It gives the stages by which new sounds are learned, with feedback corrections stored into feedforward commands. It reports two fMRI studies (auditory F1 perturbation and jaw block) and one adaptation experiment, and states that the model's simulations reproduce the compensation latency and the adaptation after-effect. The mathematics are not printed and are referred to a companion paper.",
+  "named_models": ["DIVA"],
+  "mechanisms": [
+    {"name": "speech sound map", "what_it_does": "Cells, hypothesized to lie in the inferior and posterior Broca's area (left frontal operculum), start production; each phoneme, syllable or word has its own cell. Outgoing projections encode the auditory target region.", "page": 2},
+    {"name": "auditory target region", "what_it_does": "A time-varying range of allowable auditory signal through the syllable, not a point target; inhibits auditory error cells.", "page": 2},
+    {"name": "auditory error map", "what_it_does": "Cells in posterior superior temporal gyrus and planum temporale that project to motor cortex as corrective commands.", "page": 2},
+    {"name": "somatosensory state map", "what_it_does": "Cells in postcentral and supramarginal gyri encoding tactile and proprioceptive state.", "page": 2},
+    {"name": "somatosensory error map", "what_it_does": "Hypothesized in the supramarginal gyrus; projects to motor cortex through synapses tuned during babbling.", "page": 6},
+    {"name": "feedforward command tuning", "what_it_does": "Feedback corrective commands are stored into the feedforward commands on each production attempt, so feedforward control takes over as articulators grow.", "page": 6},
+    {"name": "cerebellar storage of corrective commands", "what_it_does": "The superior paravermal region of the cerebellum is hypothesized to be involved in storing corrective commands into the feedforward command.", "page": 8},
+    {"name": "mirror-neuron-like sound map cells", "what_it_does": "Speech sound map cells fire both when a sound is heard and when it is produced; the paper links them to monkey premotor area F5.", "page": null},
+    {"name": "rate-unit output rule", "what_it_does": "Cell output equals net input when positive and zero otherwise.", "page": 4},
+    {"name": "BOLD convolution", "what_it_does": "Simulated fMRI is the convolution of each cell's total synaptic input (not its output rate) with a hemodynamic response function taken from SPM.", "page": 4}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "feedforward and feedback gains",
+      "connection weights and kernels",
+      "connection signs beyond qualitative roles",
+      "cell time constants",
+      "target-region widths and shape",
+      "error gains",
+      "feedforward learning rule constants",
+      "hemodynamic response function parameters",
+      "articulatory synthesizer inputs",
+      "MNI coordinates of the regions"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "syllable production", "figure": "Figure 2 (PDF p. 4)", "shows": "Simulated fMRI activation for the syllables produced through an articulatory synthesizer (Maeda, 1990), compared with the measured activation. The paper says the model qualitatively accounts for most of the activation, except the supplementary motor area, which the model does not include.", "inputs_printed": null},
+    {"name": "auditory perturbation", "figure": "Figure 5 (PDF p. 7)", "shows": "F1 trajectories for upward and downward 30 percent shifts over 300 ms from vocalization onset, within the subjects' 95 percent intervals. Model end values read from the axes are about 1.02 (upward) and 0.985 (downward).", "inputs_printed": true},
+    {"name": "sensorimotor adaptation", "figure": "Figure 7 (PDF p. 9)", "shows": "Four-phase experiment (15 baseline, 5 ramp, 25 training and 20 post-test epochs at a 30 percent F1 shift); the model's 95 percent band against the subjects' adaptive response. One ramp-phase epoch differs significantly; the others do not.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Syllable production activation (measured speech minus baseline fMRI contrast)", "source_cited": null},
+    {"finding": "Left posterior planum temporale activation for an auditory F1 perturbation, with compensation about 100 to 130 ms into the vowel in the subjects' body-text figure", "source_cited": "Tourville et al. (2005)"},
+    {"finding": "Bilateral supramarginal gyrus and left frontal operculum activation under a jaw block", "source_cited": "Tourville et al. (2005)"},
+    {"finding": "F1 after-effect after removal of a sustained 30 percent perturbation", "source_cited": "Villacorta, Perkell, & Guenther (2004); Villacorta (2005)"},
+    {"finding": "Ataxic dysarthria after damage to the superior paravermal cerebellum, taken as support for a cerebellar role in feedforward timing", "source_cited": "Ackermann et al. (1992)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "no equations printed; the mathematics are referred to a companion paper",
+      "no numerical constants printed, including gains, weights, time constants and target widths",
+      "no numerical method or step size printed",
+      "cell dynamics and connection kernels not given beyond qualitative roles",
+      "connection signs stated only for the auditory target projection (inhibitory) and auditory input (excitatory)",
+      "shape of the auditory target region not given",
+      "feedforward learning rule not given",
+      "articulatory synthesizer inputs not given",
+      "hemodynamic response parameters not given"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Guenther, Ghosh, & Tourville (2005) for the mathematical implementation",
+      "Guenther (1995) for details of the target-region account"
+    ]
+  },
+  "verdict_note": "No model equations are printed on any of the 12 PDF pages (note, Equations section and Audit A); the paper sends the mathematics to Guenther, Ghosh, & Tourville (2005), so it is theory without equations and the port verdict is not-a-model.",
+  "builds_on": [
+    {"work": "Guenther (1995)", "relation": "cites-for-equations"},
+    {"work": "Guenther, Ghosh, & Tourville (2005)", "relation": "cites-for-equations"},
+    {"work": "Guenther, Hampson, & Johnson (1998)", "relation": "compares"},
+    {"work": "Guenther et al. (1999)", "relation": "compares"},
+    {"work": "Callan, Kent, Guenther, & Vorperian (2000)", "relation": "compares"},
+    {"work": "Perkell et al. (2004a, b)", "relation": "compares"},
+    {"work": "Nieto-Castanon et al. (2005)", "relation": "compares"},
+    {"work": "Tourville et al. (2005)", "relation": "uses"},
+    {"work": "Villacorta, Perkell, & Guenther (2004)", "relation": "uses"},
+    {"work": "Villacorta (2005)", "relation": "uses"},
+    {"work": "Houde & Jordan (1998)", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": ["Guenther, Ghosh, & Tourville (2005)"],
+  "key_claims": [
+    {"claim": "The model provides a unified account of a wide range of speech acoustic, kinematic and neuroimaging data.", "page": null},
+    {"claim": "The F1 perturbation study places auditory error cells in the posterior superior temporal gyrus and supratemporal plane, particularly the left planum temporale.", "page": 6},
+    {"claim": "Somatosensory error cells are hypothesized to reside in the supramarginal gyrus.", "page": 6},
+    {"claim": "The superior paravermal cerebellum is hypothesized to be involved in tuning feedforward commands from feedback corrections.", "page": 6},
+    {"claim": "Feedforward commands stay tuned as the articulators grow, because feedback corrections are continually subsumed into them.", "page": "8-9"}
+  ],
+  "limits_stated": [
+    "The model does not cover how the target sequence is selected, initiated or sequenced (anterior cingulate, supplementary motor area, basal ganglia, anterior insula).",
+    "The supplementary motor area is absent from the model.",
+    "The model takes the string of sounds from the modeler.",
+    "Parts of the model are called speculative in the abstract."
+  ],
+  "open_points": [
+    "Publication year is not in the text (it says in press); the catalog gives 2006.",
+    "MNI coordinates of the regions are said to exist but are not printed.",
+    "Exact cell dynamics, connection signs and target-region shape are not given.",
+    "Numerical method and step size are not printed on any page.",
+    "The paper does not say whether any reported parameter was fitted to the subjects.",
+    "The pilot articulometry study is mentioned (tongue raising) without data.",
+    "Babbling and early learning stages are described in prose without data.",
+    "Figure values for the model traces and the adaptation peak are read from axes and approximate; no after-effect magnitude is printed."
+  ],
+  "lamina": {
+    "kernel": "partly: the rate-unit output rule (net input when positive, else zero, p. 4) and the convolution of total input for BOLD; connection kernels are not given",
+    "pathway": "partly: feedforward tuning and babbling-tuned feedback synapses are stated as learning processes in words only, with no term or law",
+    "layer": "none",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "none; ART matching is not named in the text",
+    "learning": "verbal only: corrective commands are stored into feedforward commands (p. 6), with no instar or outstar law named"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Phenomena and data (pilot articulometry study)",
+      "Codex reconciliation (cannot-tell row A5, Figure 7 after-effect magnitude)"
+    ]
+  }
+}

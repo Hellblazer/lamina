@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.89.7",
+  "headline": "Posterior estimation for two overlapping 2-D Gaussians: FAM vs FAMR Brier scores and category counts from parameter scans (Table I, Fig. 2).",
+  "headline_page": "PDF p. 8 (Fig. 2 and Table I)",
+  "one_line": "Fuzzy ARTMAP with relevance factors learns posterior probabilities incrementally; on two overlapping Gaussians its Brier score slightly beats Fuzzy ARTMAP.",
+  "equations_complete": true,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 3,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 6,
+  "items": [
+    {
+      "item": "alpha_a, the ART_a choice parameter in eq (1); the text gives only alpha_a > 0 and 0 < alpha_a << 1, with no value for the Gaussian runs",
+      "class": "constant",
+      "page": 3,
+      "status": "no_source",
+      "source": "",
+      "where": "The paper points to no source for a value. Held Fuzzy ART (1.12.275) and Fuzzy ARTMAP (1.89.35) notes give only bounds or approx 0 in captions, no value"
+    },
+    {
+      "item": "delta, the match-tracking increment in eq (9); only 0 < delta < 1 is printed",
+      "class": "constant",
+      "page": 3,
+      "status": "no_source",
+      "source": "",
+      "where": "Needed only when match tracking is on; the paper gives no value or source for it"
+    },
+    {
+      "item": "q_0, the initial relevance and initial totals Q_j for the two-Gaussian runs; the paper sets q_0 = 0 only in the PROBART case and in the function tests",
+      "class": "constant",
+      "page": 6,
+      "status": "no_source",
+      "source": "",
+      "where": "Page 6 says Q_j starts at q_0 with no value; page 7 gives q_0 = 0 for PROBART, which is not this run"
+    },
+    {
+      "item": "Gaussian training sample size per run and class proportions of the two overlapping classes",
+      "class": "input",
+      "page": 8,
+      "status": "named_source_not_held",
+      "source": "Carpenter, Grossberg and Reynolds 1995 [20], the benchmark source named on page 8; not held (no match in titles.tsv or aliases.tsv)",
+      "where": "Page 8 cites [20] for the two-Gaussian task and says [20] did not give rho_a and beta_a; the 1995 note is not in the collection"
+    },
+    {
+      "item": "Rule for Gaussian draws that fall outside the unit square",
+      "class": "input",
+      "page": 8,
+      "status": "named_source_not_held",
+      "source": "Carpenter, Grossberg and Reynolds 1995 [20], the benchmark source named on page 8; not held",
+      "where": "Page 8 says the points are inside the unit square and does not state the handling of draws outside it"
+    },
+    {
+      "item": "Random seeds for the six training sets and the 10 000-point test set",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed on any page"
+    },
+    {
+      "item": "Winner tie-breaking rule for the argmax in eq (2)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": "",
+      "where": "Eq (2) gives J = argmax T_j with no tie rule; the paper points to no source for one"
+    },
+    {
+      "item": "Numerical procedure: integration method and step (none; the learner is discrete, one pattern at a time), stopping rule and run length per training set",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": "",
+      "where": "Online learning on six training sets is stated on page 8; no integration scheme, stopping rule or run length is printed"
+    }
+  ]
+}

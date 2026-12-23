@@ -1,0 +1,141 @@
+{
+  "tumbler": "1.12.308",
+  "title": "A Universal Developmental Code",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Conscious MIND Resonant BRAIN, Oxford University Press (final chapter, printed pp. 618-640)",
+  "kind": "model",
+  "verdict_note": "The chapter prints its own sea urchin STM/LTM law dw_ij/dt = -b_ij w_ij + c_ij p_1i p_2j (p. 15), so kind is model, but the constants b_ij and c_ij and the functions f, g and I of the reaction-diffusion pair (p. 12) are printed nowhere in the chapter, so the verdict is partly.",
+  "family": ["shunting-network-theory", "learning-laws", "other"],
+  "tags": [
+    "universal-developmental-code",
+    "stm-mtm-ltm-laws",
+    "shunting-on-center-off-surround",
+    "reaction-diffusion",
+    "gierer-meinhardt",
+    "hydra-regeneration",
+    "sea-urchin-gastrulation",
+    "rhodnius-folds",
+    "slime-mold-aggregation",
+    "gated-dipole",
+    "arrow-of-time",
+    "emergent-dimension"
+  ],
+  "summary": "Final chapter of Grossberg's 2021 book Conscious MIND Resonant BRAIN. It argues that the short-term, medium-term and long-term memory laws of shunting networks also govern non-neural developmental pattern formation. Table 17.1 compares term by term Gierer and Meinhardt's reaction-diffusion model of Hydra head regeneration with recurrent shunting on-center off-surround networks. The chapter gives a formal LTM account of sea urchin gastrulation and verbal accounts of Rhodnius cuticle folds and slime mold aggregation. It presents no new simulation and no parameter values. Its quantitative content is six displayed equations, and the functions f, g and I have no printed form.",
+  "named_models": [
+    "recurrent shunting on-center off-surround network",
+    "Gierer-Meinhardt reaction-diffusion model",
+    "sea urchin STM/LTM model",
+    "gated dipole",
+    "gated dipole field",
+    "FIDO filling-in network",
+    "CogEM"
+  ],
+  "mechanisms": [
+    {"name": "Recurrent shunting on-center off-surround network", "what_it_does": "Cells with excitatory and inhibitory activity, sigmoid signal functions, and inhibition spreading wider than excitation; compared term by term with the reaction-diffusion pair.", "page": 10},
+    {"name": "Reaction-diffusion activator-inhibitor pair", "what_it_does": "Activator x with positive feedback f(x) and inhibitor y driven by morphogen input I(w) and by f(x), with diffusion constants D_x and D_y.", "page": 12},
+    {"name": "Associative LTM law for connections", "what_it_does": "dw_ij/dt = -b_ij w_ij + c_ij p_1i p_2j, with pseudopod activity p_1i and adhesiveness p_2j as STM variables and c_ij a structural factor.", "page": 15},
+    {"name": "Contrast enhancement and normalization by automatic gain control", "what_it_does": "Named as the mechanism that the chapter says gives approximate normalization in the French Flag Problem and the Hydra gradient; the reaction-diffusion model is said to lack it.", "page": null},
+    {"name": "Gated dipole and gated dipole field", "what_it_does": "A recurrent gated dipole holds ON and OFF activities as an intracellular position memory; a field of dipoles renormalizes neighbouring activity.", "page": null},
+    {"name": "Backward learning and arrow of time", "what_it_does": "Recurrent STM and LTM interactions turn microscopic reversibility into a macroscopic arrow in time; forward association BC wins over BA in longer lists.", "page": 637},
+    {"name": "Top-down CogEM attentional feedback", "what_it_does": "Attentional feedback used in the fetish account; cited to Figure 13.2 of the book.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["x", "y", "w_ij", "p_1i", "p_2j"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["A_x", "A_y", "B_x(w)", "B_y(w)", "D_x", "D_y", "b_ij", "c_ij", "f(x)", "g(x)", "I(w)", "Gaussian threshold mean and variance (Figure 17.6)"],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Excitation spreads less than inhibition, and local self-excitation causes contrast enhancement, in Hydra head regeneration and grafting (H12 and H123 into 1234; distal-to-proximal head transplant)", "source_cited": "Wilby and Webster; Wolpert, Hicklin and Hornbruck (Figure 17.2)"},
+    {"finding": "A pattern keeps its shape as the field grows (French Flag Problem)", "source_cited": "Wolpert (1969) (Figure 17.4)"},
+    {"finding": "Blastula-to-gastrula transformation by three cell mechanisms: pseudopods over intraembryonic distances, adhesive cells, and contracting pseudopods", "source_cited": "Gustafson and Wolpert (1967) (Figure 17.5)"},
+    {"finding": "Folds in the adult epicuticle of Rhodnius, with cell-homeostasis and transplant results", "source_cited": "Locke; Lawrence, Crick and Munro (1972); Lawrence et al. (1972)"},
+    {"finding": "Slime mold aggregation into slugs through cAMP release and sigmoid population output", "source_cited": "Bonner; Keller and Segel (1970) (Figure 17.6)"},
+    {"finding": "Rats shocked in the runway did not stop running sooner than unshocked rats and resisted extinction longer; the chapter reads the goal-box relief rebound as motivating avoidance", "source_cited": "Brown, Martin and Morrow (1964); Renner and Tinsley (1976)"},
+    {"finding": "Backward learning for short lists and forward wins for longer lists (AB also learns BA; ABC forward BC wins); bowed serial position curve", "source_cited": "serial verbal learning data (Figures 2.5 and 2.8 of the book)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "A book chapter with speculative content, not a model paper",
+      "f(x) and g(x) have no printed form",
+      "Values for A_x, A_y, B_x, B_y, D_x, D_y and b_ij are not given",
+      "I(w), the morphogen input, has no closed form",
+      "Figure 17.6 threshold distribution has no stated mean or variance",
+      "No simulation is given to check a port against"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Closed forms for f, g and I",
+      "Values for A, B, D_x, D_y and b",
+      "The structural factor c_ij and the S_ij definition for the sea urchin LTM law, which the chapter's displayed equations do not supply on their own",
+      "The shunting network equations of Table 17.1, which the chapter points to in earlier chapters of the book"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Grossberg 1975a", "relation": "uses"},
+    {"work": "Grossberg 1975b", "relation": "uses"},
+    {"work": "Grossberg 1976a, 1976b and 1978a", "relation": "uses"},
+    {"work": "Grossberg 1978c", "relation": "uses"},
+    {"work": "Gierer and Meinhardt 1972", "relation": "compares"},
+    {"work": "Meinhardt and Gierer 1974", "relation": "compares"},
+    {"work": "Meinhardt and Gierer 2000", "relation": "compares"},
+    {"work": "Hebb 1949", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Earlier chapters of the same book, for the shunting network equations that Table 17.1 compares with (not printed in this chapter)"
+  ],
+  "key_claims": [
+    {"claim": "The STM, MTM and LTM laws describe both neural and non-neural developmental pattern formation, so they form part of a universal developmental code", "page": null},
+    {"claim": "The French Flag Problem is solved by recurrent shunting networks through their noise-saturation property, which a reaction-diffusion model lacks because it has no cellular boundedness or automatic gain control", "page": null},
+    {"claim": "Slime mold aggregation is contrast enhancement with sigmoid signals and pulsatile cAMP release", "page": null},
+    {"claim": "A global arrow in time is an emergent property of associative and competitive interactions in a recurrent network, which turns microscopic reversibility into a macroscopic arrow", "page": 637},
+    {"claim": "The perceived three dimensions of space are an emergent construct of the visual and motor systems, not a direct reflection of Euclidean axioms", "page": null}
+  ],
+  "limits_stated": [
+    "The details of how genes respond to the shared mechanisms are left unaddressed",
+    "The reaction-diffusion analysis of Gierer and Meinhardt does not explain why sigmoid positive feedback yields approximate normalization",
+    "The physical extrapolations, including mass as a bound state, are speculative and not presented as results",
+    "Whether the developmental constraints are variations on a shared design theme is left open, and the book will not address it",
+    "The curriculum goals stalled on funding"
+  ],
+  "open_points": [
+    "The inhibitor equation on p. 12 prints the decay term as -A_y x, not -A_y y; the note records this as possibly a printing error in the book, checked and not settled",
+    "f(x) and g(x) have no printed form; the text calls f a faster-than-linear feedback signal that is a suitable sigmoid for approximate normalization",
+    "The Gaussian threshold population in Figure 17.6 is given only as an image, with unlabelled axes and no mean or variance",
+    "Parameters n and m are named as cell counts of the two populations on p. 15 and are not listed as constants (note's outside observation)",
+    "Whether the sea urchin LTM law is portable in isolation is not settled by the page"
+  ],
+  "lamina": {
+    "kernel": "The chapter's central mechanism is the recurrent shunting on-center off-surround network with sigmoid signal functions, compared with the reaction-diffusion pair; no kernel equation is printed here.",
+    "pathway": "The sea urchin LTM law dw_ij/dt = -b_ij w_ij + c_ij p_1i p_2j is a learning-law term; the gated dipole and gated dipole field are named as pathway structures.",
+    "layer": "none",
+    "cartword": "none",
+    "listparse": "The serial-learning backward and forward association account is read in the chapter, but no list-chunking equation is printed.",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "Surface filling-in is named as a shared mechanism through the FIDO chromatic filling-in network of Chapter 4; no equation is given here.",
+    "match": "The ART matching rule is named as a shared mechanism, cited to Chapter 1; no equation is given here.",
+    "learning": "Instar and outstar learning and the sea urchin LTM law bear on the learning laws; the chapter treats the LTM trace as gating signals multiplicatively."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations (inhibitor decay term -A_y x, Audit B doubt)",
+      "Parameters (Figure 17.6 threshold mean and variance)"
+    ]
+  }
+}

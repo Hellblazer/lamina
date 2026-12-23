@@ -1,0 +1,165 @@
+{
+  "tumbler": "1.12.331",
+  "title": "Kinematic Coordinates in which Motor Cortical Cells Encode Movement Direction",
+  "authors": ["Robert Ajemian", "Daniel Bullock", "Stephen Grossberg"],
+  "year": null,
+  "venue": "Journal of Neurophysiology, 84, 2191-2203",
+  "kind": "model",
+  "family": ["motor-control"],
+  "tags": [
+    "joint-angle-coordinates",
+    "shoulder-centred-coordinates",
+    "cartesian-spatial-coordinates",
+    "spatial-pd",
+    "internal-pd",
+    "vector-field-curl",
+    "trajectory-selectivity",
+    "curved-movement",
+    "population-vector",
+    "cosine-tuning",
+    "indirect-sampling",
+    "motor-cortex-mi"
+  ],
+  "summary": "The paper asks which internal coordinate system a primary motor cortex cell uses to encode movement direction. It builds a kinematic model of a two-joint planar arm, derives the field of spatial preferred directions and its curl under Cartesian, shoulder-centred and joint-angle coordinates, and simulates the Hocherman and Wise (1991) curved-movement experiment on 360 model cells. Joint-angle coordinates reproduce the preponderance of curved-trajectory-selective cells, and the other two hypotheses do not. Target selectivity and a population vector check do not separate the hypotheses. The model works at the single-cell level and is not a circuit.",
+  "named_models": [
+    "Cartesian spatial coordinate hypothesis",
+    "shoulder-centred coordinate hypothesis",
+    "joint-angle coordinate hypothesis",
+    "composite model (Appendix C)"
+  ],
+  "mechanisms": [
+    {"name": "cosine directional tuning", "what_it_does": "Firing rate v = b0 + b1 cos(w - w_pd) against hand direction w.", "page": 3},
+    {"name": "spatial pd versus internal pd", "what_it_does": "Internal pd is a joint velocity vector (synergy); mapped through the arm Jacobian to a spatial pd at each posture.", "page": 7},
+    {"name": "vector field of spatial pds and its curl", "what_it_does": "Spatial pd at every hand position for each coordinate hypothesis; the curl summarises how the field differs across hypotheses.", "page": 7},
+    {"name": "Jacobian coordinate transform", "what_it_does": "Forward and inverse arm kinematics and Jacobians (A1 to A6) map between joint and hand coordinates.", "page": 21},
+    {"name": "Gaussian response envelope and bin-sum trajectory response", "what_it_does": "Trajectory response is a duration-weighted sum over bins of the cosine model weighted by a Gaussian envelope (eq 5).", "page": 9},
+    {"name": "trajectory selectivity classification", "what_it_does": "Modulation index (eq 6) and separation index (eq 7) with strict and relaxed rules classify cells as clockwise, straight or counter-clockwise selective.", "page": 10},
+    {"name": "speed-scaled cosine model", "what_it_does": "Firing rate scaled by instantaneous hand speed |v| (A7).", "page": 25},
+    {"name": "positional composite model", "what_it_does": "Adds a baseline, a direction term and a positional term alpha x + beta y (A8), after Georgopoulos et al. (1984).", "page": 26}
+  ],
+  "equations": {
+    "numbered_count": 27,
+    "state_variables": [
+      "v (firing rate)",
+      "w (hand direction)",
+      "w_pd (spatial preferred direction)",
+      "theta, phi (joint angles)",
+      "theta*, phi* (normalized joint synergy)",
+      "x, y, r (hand position and distance)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 31,
+    "not_printed": [
+      "positional coefficients alpha and beta",
+      "form of the Gaussian envelope G(i)",
+      "sampling of the envelope within a bin",
+      "mean movement times used in speed scaling",
+      "random seed values for positional pds",
+      "allowable joint-angle ranges",
+      "robustness perturbation ranges",
+      "positional randomization distribution"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "Discrete sum over bins of the trajectory integral (eq 5), with the paper's stated bin counts",
+    "step": "20 bins of 25 ms for trajectories; 25 bins of 20 ms for the population vector check",
+    "stated_on_page": 24
+  },
+  "simulations": [
+    {"name": "Hocherman and Wise (1991) curved-movement simulation", "figure": "Figure 3 (p. 11)", "shows": "Task-related counts (181, 156, 135 of 360) and cw/str/xcw trajectory-selectivity percentages under each hypothesis, strict and relaxed", "inputs_printed": true},
+    {"name": "Sample-cell temporal response profiles", "figure": "Figure 5 (p. 13)", "shows": "Clockwise peaks later than counter-clockwise for a 36 degree cell under joint-angle coordinates; predicted lag, not a data result", "inputs_printed": true},
+    {"name": "Separation index for curvature", "figure": "Figure 6 (p. 15)", "shows": "Model mean 0.35 against data mean 0.48; most indices between 0.3 and 0.5", "inputs_printed": true},
+    {"name": "Target selectivity", "figure": "Text p. 17", "shows": "Model rows 33/31/36, 38/16/46, 46/16/38 against data 42/29/29; does not distinguish hypotheses", "inputs_printed": true},
+    {"name": "Population vector check", "figure": "Text p. 18", "shows": "Mean rotation under 10 degrees and mean absolute error under 5 degrees under joint-angle coordinates; insensitive to coordinate choice", "inputs_printed": true},
+    {"name": "Speed-scaled selectivity", "figure": "Text p. 25", "shows": "Trajectory-selectivity percentages after dividing path length by mean movement time; joint-angle result survives", "inputs_printed": false},
+    {"name": "Positional composite model", "figure": "Text p. 26", "shows": "Trajectory-selectivity percentages with a positional term; joint-angle strict 53.7/14.8/31.5", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Most MI cells with trajectory selectivity prefer curved over straight movements (cw about 67 percent strict, data panel of Figure 3)", "source_cited": "Hocherman and Wise (1991)"},
+    {"finding": "Graded response to curvature, separation index distribution of 19 curved-selective data cells", "source_cited": null},
+    {"finding": "Mean activity ordered clockwise above straight above counter-clockwise for 17 of 19 data cells", "source_cited": null},
+    {"finding": "Target selectivity of 42/29/29 percent", "source_cited": "Hocherman and Wise (1991), Table 3 and Figure 12b"},
+    {"finding": "Spatial pd differs between postures for 48 percent of 422 cells", "source_cited": "Scott and Kalaska (1997)"},
+    {"finding": "Spatial pd shifts with posture consistent with shoulder-centred coordinates", "source_cited": "Caminiti et al. (1990)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Inverse shoulder angle (A3) as printed gives no real value whenever k2 is nonzero",
+      "Form of the Gaussian envelope G(i) and its sampling within a bin are not printed",
+      "Positional coefficients alpha and beta are not printed",
+      "Mean movement times for speed scaling are not printed",
+      "Link lengths 13.5 and 16.2 cm (p. 24) conflict with 15 and 17 cm in Figure 1 (p. 5)",
+      "Seed values and randomization distribution for positional pds are not printed",
+      "Model is a cell-level kinematic model, not a circuit, so it does not map to layers and projections"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Hocherman and Wise (1991) trial data and Table 3, which are cited but not in the source",
+      "Scott and Kalaska (1997) data, which the paper's fit claim rests on and which is not in the source",
+      "A corrected form of (A3) and a reconciled link length set"
+    ]
+  },
+  "builds_on": [
+    {"work": "Georgopoulos, Kalaska, Caminiti and Massey (1982)", "relation": "cites-for-equations"},
+    {"work": "Mussa-Ivaldi (1988)", "relation": "uses"},
+    {"work": "Zhang and Sejnowski (1999)", "relation": "uses"},
+    {"work": "Bullock et al. (1988, 1998)", "relation": "uses"},
+    {"work": "Moran and Schwartz (1999)", "relation": "uses"},
+    {"work": "Scott and Kalaska (1997)", "relation": "compares"},
+    {"work": "Caminiti et al. (1990)", "relation": "compares"},
+    {"work": "Hocherman and Wise (1991)", "relation": "uses"},
+    {"work": "Schwartz (1992)", "relation": "compares"},
+    {"work": "Moran and Schwartz (1999b)", "relation": "uses"},
+    {"work": "Lacquaniti et al. (1995)", "relation": "uses"},
+    {"work": "Georgopoulos and Massey (1985)", "relation": "cites-for-parameters"},
+    {"work": "Georgopoulos et al. (1984)", "relation": "cites-for-equations"},
+    {"work": "Kakei et al. (1999)", "relation": "compares"},
+    {"work": "Fu et al. (1993, 1995)", "relation": "compares"},
+    {"work": "Tanaka (1994)", "relation": "compares"},
+    {"work": "Sanger (1994)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Georgopoulos, Kalaska, Caminiti and Massey (1982), for the cosine tuning model (eq 1)",
+    "Georgopoulos et al. (1984), for the positional model (A8)",
+    "Georgopoulos and Massey (1985), for the coefficient k = 1.51"
+  ],
+  "key_claims": [
+    {"claim": "Joint-angle coordinates best explain the curved-trajectory selectivity of MI cells in Hocherman and Wise (1991)", "page": 19},
+    {"claim": "Cartesian spatial coordinates are inconsistent with all three tested experiments; shoulder-centred coordinates fit Caminiti et al. (1990) only; joint-angle coordinates fit Scott and Kalaska (1997) and Hocherman and Wise (1991)", "page": 19},
+    {"claim": "Target selectivity data cannot distinguish the three coordinate hypotheses", "page": 17},
+    {"claim": "Under joint-angle coordinates a cell's reference spatial pd predicts its trajectory selectivity (Table 1), an untested prediction", "page": 17},
+    {"claim": "The population vector check under joint-angle coordinates gives errors within the range of prior population vector reports, and does not separate the hypotheses", "page": 18}
+  ],
+  "limits_stated": [
+    "Only three coordinate systems were tested; a different system may fit better",
+    "Coordinates may differ across cells within one region",
+    "MI may reorganize during adaptation, so the coordinate system may be task dependent",
+    "The analysis covers direction only; amplitude, speed and position may also matter",
+    "Muscle-length and muscle-force coordinates were not modelled",
+    "The Hocherman and Wise kinematic parameters were not precisely measured; values were taken from specifications and then varied systematically",
+    "Target selectivity cannot distinguish the hypotheses",
+    "No experiment has yet directly sampled the 2-D workspace as proposed",
+    "Caminiti et al. (1990) was not simulated under joint-angle coordinates, because the unconstrained 3-D arm is motor redundant and its joint-space trajectories were not available"
+  ],
+  "open_points": [
+    "The year is not printed on the paper; the catalog gives 2000",
+    "The Gaussian envelope equation and its sampling within bins are not printed",
+    "The sign in the inverse kinematic formula (A3) conflicts with (A4); the note did not repair either",
+    "Magnitudes of positional coefficients alpha and beta are not printed",
+    "Link lengths 13.5 and 16.2 cm (p. 24) versus 15 and 17 cm (p. 5) are not reconciled",
+    "The joint-angle speed-scaling pair is not labelled in the text; the first triple is read as strict",
+    "The Scott and Kalaska fit is the paper's claim only, since that paper is not in the source"
+  ],
+  "lamina": [
+    "pathway: the bin-weighted sum of a cosine term with a Gaussian envelope (eq 5) is a weighted-sum term; the paper prints no habituative gate, rate gate or learning law",
+    "none: kernel (no shunting rate or signal function is used; the tuning is the linear cosine of eq 1), layer, cartword, listparse, kg14, laminart, lightness, fillingin, match, learning"
+  ],
+  "verdict_note": "The equations are printed (eqs 1 to 7, A1 to A8), but the inverse shoulder angle (A3) gives no real value whenever k2 is nonzero (p. 21), and the Gaussian envelope's sampling within bins and the mapping of the speed profile onto the path are not stated (pp. 24-25), so every reported simulation needs inputs chosen from outside the paper; no simulation has all inputs printed, so the verdict stays partly.",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "tumbler": "1.12.474",
+  "title": "Contour Integration Across Polarities and Spatial Gaps: From Local Contrast Filtering to Global Grouping",
+  "authors": ["Birgitta Dresp", "Stephen Grossberg"],
+  "year": 1997,
+  "venue": "Vision Research, Vol. 37, No. 7, pp. 913-924",
+  "kind": "experimental-data",
+  "family": ["boundary-surface-vision", "neuroscience-data"],
+  "tags": [
+    "boundary-contour-system",
+    "bipole-grouping",
+    "endcuts",
+    "polarity-sensitivity",
+    "contour-integration",
+    "illusory-contour",
+    "subthreshold-summation",
+    "pedestal-effect",
+    "filling-in",
+    "attentional-priming",
+    "simple-cells",
+    "ehrenstein-figure"
+  ],
+  "summary": "Dresp and Grossberg test a two-stage account of contour integration across contrast polarity, tied to the Boundary Contour System: a short-range polarity-sensitive filter followed by a long-range grouping stage that pools either polarity. A subthreshold line is flashed in the gap between collinear inducers, and observers judge which contour looks stronger. Facilitation appears only where the line half matches the nearest inducer's polarity, grows with line luminance, and survives a 1 deg gap with longer inducers but not a 2.5 deg gap. Alternating-polarity inducers give none. The paper reports no model equations or simulations, and the circuit is described verbally in a schematic.",
+  "named_models": ["Boundary Contour System (BCS)", "Feature Contour System (FCS)"],
+  "mechanisms": [
+    {"name": "short-range polarity-sensitive filtering by simple cells", "what_it_does": "Computes oriented local contrast, sensitive to contrast polarity, with half-wave rectified outputs.", "page": 9},
+    {"name": "full-wave rectification at complex cells", "what_it_does": "Adds oppositely polarized simple-cell outputs, making complex cells polarity-insensitive.", "page": 9},
+    {"name": "endstopping and orientational competition", "what_it_does": "Spatial and orientational competition among endstopped (hypercomplex) cells.", "page": 9},
+    {"name": "bipole grouping", "what_it_does": "Bipole cells with two roughly collinear branches fire when both are active; hypercomplex cells excite similar orientations and inhibit nearly perpendicular ones. Coactivation of the branches feeds back to start long-range grouping.", "page": 9},
+    {"name": "endcuts", "what_it_does": "Short boundaries at line ends or sudden contrast changes; when perpendicular to a bipole's orientation they inhibit it. Proposed as one cause of the unexplained inhibition by mismatched lines.", "page": 10},
+    {"name": "BCS-FCS feedback and filling-in", "what_it_does": "Boundaries regulate filling-in in the feature contour system. Described in the discussion only, with no equations.", "page": 10},
+    {"name": "top-down attentional priming", "what_it_does": "Color-specific priming from temporal or parietal areas proposed to alter effective Weber contrast and create endcuts through FCS-to-BCS feedback. Discussion only.", "page": 10},
+    {"name": "pedestal effect", "what_it_does": "Presented, following Morgan and Dresp (1995), as the explanation for the same-polarity advantage in detection.", "page": 2}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "oriented kernel width and orientation tuning",
+      "simple-cell and complex-cell weights",
+      "half-wave and full-wave rectification gains",
+      "endstopping strength",
+      "orientational and spatial competition strength",
+      "bipole threshold",
+      "connection magnitudes (Figure 8 gives signs only)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Facilitation of contour discrimination by a subthreshold line on an illusory contour, absent for perpendicular-line and v-ending controls (Experiment 1)", "source_cited": "Boundary Contour System predictions about simple and bipole cells, Grossberg and Mingolla (1985a,b), as the paper states"},
+    {"finding": "Same-polarity advantage: facilitation only where the line half matches the nearest inducer (Experiment 2)", "source_cited": "Morgan and Dresp (1995) pedestal effect, presented as the explanation"},
+    {"finding": "Length effect: longer inducers help at a 1 deg gap and not at 2.5 deg (Experiment 4)", "source_cited": "this paper's Experiment 4; Shipley and Kellman (1992) cited for a possible length dependence"},
+    {"finding": "No facilitation from inducers of alternating-polarity segments (Experiment 3)", "source_cited": "this paper's Experiment 3"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "No kernel, weight, magnitude, gain or threshold is printed for any stage",
+      "No time step, integration method or numerical solution is given",
+      "The paper refers the model's values to Grossberg and Mingolla (1985a,b) and Cohen and Grossberg (1984)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Circuit equations and parameter values from Grossberg and Mingolla (1985a,b) and Cohen and Grossberg (1984)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985a,b)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "cites-for-parameters"},
+    {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "Morgan and Dresp (1995)", "relation": "uses"},
+    {"work": "Dresp and Bonnet (1995)", "relation": "extends"},
+    {"work": "Dresp and Grossberg (1995)", "relation": "extends"},
+    {"work": "Dresp (1993)", "relation": "extends"},
+    {"work": "Dresp, Salvano-Pardieu and Bonnet (1996)", "relation": "extends"},
+    {"work": "Tassi et al. (1995)", "relation": "extends"},
+    {"work": "Elder and Zucker (1993)", "relation": "corrects"},
+    {"work": "Kapadia et al. (1995)", "relation": "compares"},
+    {"work": "Shipley and Kellman (1992)", "relation": "compares"},
+    {"work": "Lesher and Mingolla (1993)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg and Mingolla (1985a,b)",
+    "Cohen and Grossberg (1984)"
+  ],
+  "key_claims": [
+    {"claim": "Local polarity-matched filtering of collinear contrast is a first critical step; mismatched halves give no facilitation", "page": 6},
+    {"claim": "A second stage groups contrasts of either sign, provided the first stage is active", "page": 3},
+    {"claim": "The facilitation is criterion-free: slope differences between illusory-contour and control psychometric functions are nonsignificant", "page": 6},
+    {"claim": "Results match BCS predictions about simple cells and bipole cells", "page": 9},
+    {"claim": "Contour information may not be grouped across opposite-polarity inducers beyond 2.5 deg, and the limit may be smaller", "page": 8}
+  ],
+  "limits_stated": [
+    "Only two to four observers",
+    "Mismatched-polarity data are inconsistent: some sessions show a slight inhibition by the line that the authors do not explain",
+    "Sessions below 50 percent were repeated and excluded from analysis and are not reported",
+    "Whether a constant inducer-size to gap-size ratio can be assumed needs further research"
+  ],
+  "open_points": [
+    "The inhibition by mismatched lines is unexplained; endcuts, edge-driven perpendicular simple-cell activity and attentional priming are candidate causes the paper proposes but does not test",
+    "The statistical design behind F(1,3) = 21.5 and F(3,9) = 10.3 is not stated",
+    "Trials per data point: the Figure 2 caption says 100, the text says 100 or 120 per session; the note treats these as possibly the same",
+    "The observer for Figures 7a and 7b is not established, since the caption names both observers without mapping them to panels",
+    "Condition assignment of the fit lines in Figures 4b, 6b, 7a and 7b comes from legends in the note's reading; the Figure 4b and 6b panels were matched on value only",
+    "Whether the inhibition seen in some Experiment 2 sessions is real cannot be judged, since the excluded sessions are not reported"
+  ],
+  "lamina": [
+    "kernel: the paper names the signal functions (half-wave and full-wave rectification, endstopping) qualitatively, with no values",
+    "pathway: polarity-sensitive short-range filtering and bipole grouping are named as stages, with no terms or gains given",
+    "layer: none stated; the paper places simple cells in V1 and bipole cells in V2 without laminar assignment",
+    "fillingin: BCS-FCS feedback and surface filling-in appear in the discussion only, with no equations"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Statistical design behind F(1,3) and F(3,9)",
+      "Trials per data point (100 versus 100 or 120)",
+      "Whether the inhibition in some Experiment 2 sessions is real",
+      "Observer for Figures 7a and 7b",
+      "Fit-line condition assignment for Figures 4b, 6b, 7a and 7b",
+      "Port assessment and Figure 8 connection signs, revised in the Codex reconciliation"
+    ]
+  },
+  "verdict_note": "The paper prints no model equations to build: the only equation is the analysis logit formula on p. 5, and Figure 8 (p. 9) is a verbal schematic, so the port verdict is not-a-model."
+}

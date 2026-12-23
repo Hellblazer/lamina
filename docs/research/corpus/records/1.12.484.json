@@ -1,0 +1,127 @@
+{
+  "tumbler": "1.12.484",
+  "title": "A neural network for enhancing boundaries and surfaces in synthetic aperture radar images",
+  "authors": ["Mingolla", "Ross", "Grossberg"],
+  "year": 1999,
+  "venue": "Neural Networks 12 (1999) 499-511. Contributed article.",
+  "kind": "model",
+  "family": ["boundary-surface-vision"],
+  "tags": [
+    "boundary contour system",
+    "feature contour system",
+    "sar imagery",
+    "bipole cells",
+    "statistical and gate",
+    "boundary-gated filling-in",
+    "multi-scale combination",
+    "shunting on-off centre surround",
+    "cooperative-competitive loop",
+    "image enhancement"
+  ],
+  "summary": "Mingolla, Ross and Grossberg apply the Boundary Contour System and Feature Contour System to enhance synthetic aperture radar images of a bridge scene. A six-stage pipeline run at three spatial scales computes shunting ON and OFF contrast, oriented simple and complex cell responses, a bipole cooperative-competitive loop, boundary-gated filling-in, and a fixed-weight combination across scales. The results are visual only. The paper claims the output makes vehicles, roads and buildings more salient, is about three times faster than the authors' 1995 algorithm, and outperforms median, sigma and geometric filters. It gives no quantitative metric and no observer data, and the filter parameters were set by informal observation.",
+  "named_models": ["Boundary Contour System (BCS)", "Feature Contour System (FCS)"],
+  "mechanisms": [
+    {"name": "Stage 1 ON/OFF shunting centre-surround contrast", "what_it_does": "Feedforward on-centre off-surround (ON) and off-centre on-surround (OFF) shunting network at three surround scales with a shared centre, giving locally normalised contrast.", "page": "10"},
+    {"name": "Stage 2 oriented contrast in simple and complex cells", "what_it_does": "Oriented ON and OFF arrays compete with opposite-polarity arrays of the same orientation, the net is half-wave rectified, and like-oriented outputs of either polarity are summed in complex cells.", "page": "10"},
+    {"name": "Stage 3 shunting competition with endstopping", "what_it_does": "Shunting competition across space and orientation; it gives complex cells endstopping and takes bottom-up and top-down feedback in one excitatory term.", "page": "11"},
+    {"name": "Stage 4 bipole cooperation as a statistical AND gate", "what_it_does": "Each bipole cell needs suitably oriented input on both sides of its body; a saturating gate f(w) = w/(alpha+w) with threshold T = 2.0 fires only when both halves receive input.", "page": "11"},
+    {"name": "Stage 3-4 cooperative-competitive loop", "what_it_does": "Stages 3 and 4 form one loop, run for two iterations at each of three scales.", "page": "11"},
+    {"name": "Stage 5 boundary-gated diffusion (filling-in)", "what_it_does": "ON and OFF signals diffuse in regions bounded by completed boundaries; permeability is gated by summed Stage 3 boundary signals, so boundaries act as barriers.", "page": "11"},
+    {"name": "Boundary web", "what_it_does": "The mesh formed by the Stage 5 diffusion, which the paper says tracks edge, texture and shading statistics while smoothing statistically irrelevant noise.", "page": null},
+    {"name": "Stage 6 multi-scale and multi-channel combination", "what_it_does": "Combines equilibrated ON and OFF surfaces across scales with fixed weights 4, 2 and 1.", "page": "12"}
+  ],
+  "equations": {
+    "numbered_count": 31,
+    "state_variables": ["u_ij", "X^{g+}_ij", "X^{g-}_ij", "Y^g_ijk", "Z^g_ij", "F^{g+}_ij", "F^{g-}_ij"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 40,
+    "not_printed": ["sigma_E", "sigma_I", "K (orientation count in Eq. 24)", "image array size", "model grid spacing", "step size for the Stage 1 and Stage 3 steady-state equations and for Eqs. 25-26", "initial conditions", "convergence test for the Stage 3-4 loop"],
+    "table_page": "9"
+  },
+  "integration": {
+    "method": "Iteration of the right-hand side of the filling-in equations (27) and (28) for 800 iterations; the Stage 1 and Stage 3 steady-state equations are not given a solver.",
+    "step": null,
+    "stated_on_page": "12"
+  },
+  "simulations": [
+    {"name": "Bridge scene enhancement", "figure": "Fig. 1 (a)-(d)", "shows": "Log-compressed input, Stage 1 result and final enhancement of a highway bridge SAR image; the bridge and highway are more evident at the largest scale.", "inputs_printed": true},
+    {"name": "Stage 1, Stage 3 and Stage 5 outputs", "figure": "Fig. 4", "shows": "Stage 1 normalised contrast, Stage 3 BCS boundaries and Stage 5 diffused FCS surface for the bridge image.", "inputs_printed": true},
+    {"name": "Multi-scale surface filling-in", "figure": "Fig. 5 (a)-(f)", "shows": "Original and log-compressed images, filled-in surfaces at small, medium and large scale, and their multi-scale combination.", "inputs_printed": true},
+    {"name": "Complex cell, completed boundary and filling-in per scale", "figure": "Fig. 6", "shows": "Three rows (complex cell processing, completed boundaries, surface filling-in) at three scales; columns are not labelled in the caption.", "inputs_printed": true},
+    {"name": "Small-scale boundary comparison with the 1995 BCS", "figure": "Fig. 7 (a)-(b)", "shows": "Small-scale boundaries of the 1995 algorithm and of the new boundary stage.", "inputs_printed": true},
+    {"name": "Filling-in bounded by Stage 2 versus Stage 3 boundaries", "figure": "Fig. 8 (a)-(b)", "shows": "Filling-in bounded by Stage 2 complex cell boundaries and by Stage 3 bipole-completed boundaries.", "inputs_printed": true},
+    {"name": "Comparison with statistical filters", "figure": "Fig. 9 (a)-(f)", "shows": "New multi-scale result against a 3 x 3 median filter (three iterations), a 5 x 5 sigma filter and geometric filters (three and four iterations), on the input F(I) = I/(A+I) with A = 870. Visual comparison only.", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Eq. (7) uses S^s and S^cg, which Eq. (8) does not define, so the OFF channel cannot be built from the pages without guessing these terms",
+      "sigma_E and sigma_I (Eqs. 3-4, entering Eqs. 2 and 5) have no value anywhere in the paper",
+      "Orientation count K in Eq. (24) is not assigned; 12 is inferred from the index range",
+      "The neighbourhood N_ij in the filling-in sums of Eqs. (25)-(28) is not defined",
+      "Eq. (24) is undefined at m = 0, which the half-field domains of Eqs. (22)-(23) include",
+      "Eq. (14) as printed has no q dependence at k = 0 and is not a rotated elongated Gaussian as written",
+      "Pairing of the scale index g with sigma_vg and with the generic width sigma_d of Eq. (9) is inferred from subscripts",
+      "Step size, initial conditions, convergence test and grid spacing are not printed on any page"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Definitions of S^s and S^cg for Eq. (7)",
+      "Values of sigma_E and sigma_I",
+      "Assigned value of K for Eq. (24) and the m = 0 convention",
+      "Definition of the neighbourhood N_ij",
+      "Corrected form of Eq. (14)",
+      "Time-integration step, initial state, convergence test and grid spacing"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "uses"},
+    {"work": "Grossberg and Mingolla (1985a, b)", "relation": "uses"},
+    {"work": "Grossberg, Mingolla and Williamson (1995)", "relation": "extends"},
+    {"work": "Grossberg (1984)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1984)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic (1988)", "relation": "uses"},
+    {"work": "Grossberg (1973)", "relation": "uses"},
+    {"work": "Grossberg and Wyse (1991)", "relation": "uses"},
+    {"work": "Lee (1983)", "relation": "compares"},
+    {"work": "Crimmins (1985)", "relation": "compares"},
+    {"work": "Scollar, Weidner and Huang (1984)", "relation": "compares"},
+    {"work": "Fischl and Schwartz (1997)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "BCS/FCS processing normalises input dynamic range, reduces noise and makes motor vehicles, roads and buildings more salient.", "page": "1"},
+    {"claim": "The new boundary stage is about three times faster overall, about five times faster for long-range completion and about fifteen times faster at small scale than the 1995 algorithm, with two loop iterations instead of five and six stages instead of nine.", "page": null},
+    {"claim": "The method outperforms median, sigma and geometric filters on the SAR bridge image.", "page": "8"},
+    {"claim": "The iterated BCS/FCS converges to a stable image appearance that continued iteration does not degrade.", "page": "8"},
+    {"claim": "Unlike most anisotropic diffusion approaches, BCS/FCS does not require diffusion rates to be limited by initial image data or by iterative updates influenced by diffusion.", "page": "5"}
+  ],
+  "limits_stated": [
+    "The comparison filters and the fixed weights of Eq. (31) were set by informal observation, not by a quantitative criterion.",
+    "No quantitative image quality metric is given; the comparison is visual.",
+    "Speed-up factors are reported in the text; no timing table is given.",
+    "BCS/FCS is more complex than the statistical filters in processing time and memory.",
+    "The constants that set the Stage 3 bounds and T = 2.0 are called choices of constants, with no account of how they were chosen."
+  ],
+  "open_points": [
+    "The meaning of lambda = 90 in the bipole kernel is not settled; no unit is printed.",
+    "The value of K is inferred, not stated.",
+    "Whether the Eq. (7) symbols S^s and S^cg are an authors' error or an intended term cannot be settled from the paper.",
+    "The initial state and convergence test of the Stage 3-4 loop are not printed.",
+    "The Fig. 9 comparison is visual only.",
+    "All figures show one bridge scene, although the text refers to SAR images in the plural.",
+    "The Table 1 kernel blur row cites Eq. (25), while beta, mu and lambda belong to the bipole kernel of Eq. (24)."
+  ],
+  "lamina": [
+    "kernel: Eq. (2) shunting rate, Eqs. (3)-(5) Gaussian excitatory and inhibitory sums and equilibrium, and Eqs. (6)-(7) Stage 1 ON/OFF shunting centre-surround activations.",
+    "pathway: Eqs. (19)-(24) bipole gate with saturating f(w) = w/(alpha+w) and threshold T; Eqs. (25)-(30) boundary-gated permeability of the diffusion.",
+    "fillingin: Stage 5 boundary-gated ON/OFF filling-in, Eqs. (25)-(28), with the boundary set by the Stage 3-4 loop."
+  ],
+  "verdict_note": "Eq. (7), p. 10, prints the OFF-channel terms S^s and S^cg, which Eq. (8) does not define and no other page defines, and the Stage 1 OFF channel feeds every reported simulation, so at least one needed term must be chosen from outside the paper.",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Equations", "Parameters", "Simulations", "Port assessment", "Index quality", "Uncertain"]
+  }
+}

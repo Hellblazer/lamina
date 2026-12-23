@@ -1,0 +1,31 @@
+{
+  "tumbler": "1.12.329",
+  "headline": "ARTSCENE with grid gist plus three shroud textures classifies 1472 natural landscape images into four classes at 86.60% mean accuracy over 100 random splits (peak 91.85%).",
+  "headline_page": "Table 2, PDF p. 16",
+  "equations_complete": true,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 5,
+  "missing_total": 11,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 9,
+  "state_variables": 3,
+  "quantitative_target": true,
+  "one_line": "ARTSCENE classifies natural landscape photos into four classes from gist and texture features, reaching 86.60% mean accuracy over 100 random splits.",
+  "items": [
+    {"item": "ODE integration method for the shunting equations of Eqs. 2, 6 and 12", "class": "numerical-procedure", "page": "7-9", "status": "no_source", "source": null, "where": ""},
+    {"item": "ODE time step for Eqs. 2, 6 and 12", "class": "numerical-procedure", "page": "7-9", "status": "no_source", "source": null, "where": ""},
+    {"item": "Run length and steady-state rule for Eqs. 2, 6 and 12, including whether activities are taken at steady state before the classifier", "class": "numerical-procedure", "page": "7-9", "status": "no_source", "source": null, "where": ""},
+    {"item": "Convergence tolerance or stopping rule for the ODE solution", "class": "numerical-procedure", "page": "7-9", "status": "no_source", "source": null, "where": ""},
+    {"item": "Initial conditions for the state variables x, y and Z", "class": "initial-condition", "page": "7-9", "status": "no_source", "source": null, "where": ""},
+    {"item": "Random seed for the 100 train/test splits and for the randomized presentation order", "class": "numerical-procedure", "page": "15, 20-22", "status": "no_source", "source": null, "where": ""},
+    {"item": "Oliva and Torralba (2001) image set: 1472 chromatic 256 by 256 images in four classes", "class": "input", "page": "4", "status": "named_source_not_held", "source": "Oliva and Torralba (2001)", "where": ""},
+    {"item": "LabelMe polygon annotations of the three largest regions per image", "class": "input", "page": "4", "status": "named_source_not_held", "source": "LabelMe (named, no work held)", "where": ""},
+    {"item": "Shroud texture construction: Eq. 26 as printed has no centroid add-back, the prose says scale about the centroid, and the border choice is described in words only", "class": "function-or-kernel", "page": "13", "status": "no_source", "source": null, "where": ""},
+    {"item": "Eq. 19 color average over region delta is summed over index pi, so the summation index does not match the region", "class": "equation", "page": "12", "status": "no_source", "source": null, "where": ""},
+    {"item": "Index b in the color term of the texture vector Eq. 27, summed over omega and b, undefined with no range", "class": "equation", "page": "14", "status": "no_source", "source": null, "where": ""}
+  ]
+}

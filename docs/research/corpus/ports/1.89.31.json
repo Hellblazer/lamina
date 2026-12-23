@@ -1,0 +1,27 @@
+{
+  "tumbler": "1.89.31",
+  "headline": "The sustained-channel simulation of the word /stop/ (Figs. 6 and 7, PDF pages 9 and 10) shows the /p/ burst and /s/ frication attenuated while vowel formants are kept.",
+  "headline_page": "PDF pages 9 and 10 (Figs. 6 and 7)",
+  "one_line": "Speech front end with sustained and transient channels; its qualitative /stop/ simulation suppresses the /p/ burst and /s/ frication while keeping vowel formants.",
+  "equations_complete": true,
+  "state_variables": 2,
+  "quantitative_target": true,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 2,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 6,
+  "items": [
+    {"item": "Cochlear filter kernels (length 512 per channel) built from the cat basilar membrane attenuation curve", "class": "function-or-kernel", "page": "5", "status": "named_source_not_held", "source": "Cat basilar membrane attenuation data, unpublished, communicated by B. Delgutte 1988 (ref. [45]); no work of that description is in the collection", "where": "p. 5 (section III); attenuation curve shown only as Fig. 3; per-filter coefficients not printed on any page"},
+    {"item": "Minimal-phase construction of the filters (Durbin algorithm)", "class": "function-or-kernel", "page": "5", "status": "no_source", "source": "", "where": "p. 5 names the Durbin algorithm with no reference and no procedure"},
+    {"item": "Number of cochlear channels N, and the channel pool summed in equation (4) for Figs. 6 and 7", "class": "constant", "page": "6", "status": "no_source", "source": "", "where": "Equation (4), p. 6, sums i = 1 to N; no value of N on any page"},
+    {"item": "Center-frequency spacing of the filterbank beyond the three filters in Fig. 3", "class": "constant", "page": "5", "status": "no_source", "source": "", "where": "Fig. 2 caption (p. 5) gives a 600 Hz to 12 kHz range; the step between filters is not printed; Fig. 3 gives 834, 2350 and 8444 Hz only"},
+    {"item": "Speech input for /stop/ (the recording: speaker, token and sampling)", "class": "input", "page": "9", "status": "no_source", "source": "", "where": "p. 5 gives the 20 kHz recording rate; the note records no source for the /stop/ token"},
+    {"item": "Sampling period p of the discrete sums in equations (2) and (3)", "class": "numerical-procedure", "page": "6", "status": "no_source", "source": "", "where": "Equation (3), p. 6, uses p; p is not printed on any page, and the 20 kHz filter output rate (p. 5) is not stated to equal it"},
+    {"item": "Run length and stopping rule for the /stop/ simulation", "class": "numerical-procedure", "page": "n/a", "status": "no_source", "source": "", "where": "The note records no run length or stopping rule on any page"}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "tumbler": "1.12.387",
+  "headline": "Figure 6 (PDF 16 to 17): the original da Vinci display, with the thin bar appearing behind the thick bar and no surface at fixation, read out from the V4 row of the model.",
+  "headline_page": "PDF 16 to 17",
+  "equations_complete": true,
+  "missing_total": 5,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "state_variables": 13,
+  "quantitative_target": false,
+  "one_line": "A 3D laminar stereopsis model; its headline Figure 6 places a thin bar behind a thick one in a da Vinci display, qualitatively.",
+  "items": [
+    {"item": "delta_I, the V1 and V2 interneuron rate constant in A19 and A34 (no value; A34 is given no steady state)", "class": "constant", "page": "PDF 52, 54", "status": "no_source", "source": null, "where": null},
+    {"item": "beta_2 in the B10 case condition (printed without a definition)", "class": "constant", "page": "PDF 58", "status": "no_source", "source": null, "where": null},
+    {"item": "Bar coordinates and sizes for the Figure 6 stimulus (the display is described in words only)", "class": "input", "page": "PDF 16 to 17", "status": "named_source_not_held", "source": "Nakayama and Shimojo (1990), named as the display source; not in the collection", "where": null},
+    {"item": "Time step of the boundary grouping (\"each time step\", no value)", "class": "numerical-procedure", "page": "PDF 56", "status": "no_source", "source": null, "where": null},
+    {"item": "Update order, run length and stopping rule for the boundary grouping (not stated; the steady states A20, A21 and A45 are used but no loop is described)", "class": "numerical-procedure", "page": "PDF 56", "status": "no_source", "source": null, "where": null}
+  ]
+}

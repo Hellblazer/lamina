@@ -1,0 +1,336 @@
+{
+ "tumbler": "1.12.271",
+ "title": "STORE working memory networks for storage and recall of arbitrary temporal sequences",
+ "authors": [
+  "Bradski, G.",
+  "Carpenter, G. A.",
+  "Grossberg, S."
+ ],
+ "year": 1994,
+ "venue": "Biological Cybernetics 71, 469-480 (1994)",
+ "kind": "model",
+ "family": [
+  "artmap-supervised",
+  "list-chunking-masking-field",
+  "sequence-working-memory"
+ ],
+ "tags": [
+  "store-model",
+  "sequence-working-memory",
+  "primacy",
+  "recency",
+  "bowing",
+  "invariance-principle",
+  "normalization",
+  "repeated-items",
+  "winner-take-all-preprocessor",
+  "positional-gradient-shift",
+  "decay-term",
+  "artstore"
+ ],
+ "summary": "The paper defines a family of sustained temporal order recurrent (STORE) working-memory networks that store the order of a sequence as relative activation levels. Under the STORE 1 and STORE 2 equations, the short-term memory pattern is shown analytically to be invariant and normalized, and a bow position is given by the first position whose total activity reaches 1 minus B. STORE 0 is a one-layer reduction whose behaviour depends on input duration. STORE 2 adds a decay term; STORE 2A, 2B and 2C are variants; STORE 3 handles repeated items with a winner-take-all preprocessor or a positional gradient shift. Simulations in Figs. 3 to 14 show primacy, bowing and recency. The authors say the data are consistent with the theory, but no quantitative fit is reported.",
+ "named_models": [
+  "STORE 0",
+  "STORE 1",
+  "STORE 2",
+  "STORE 2A",
+  "STORE 2B",
+  "STORE 2C",
+  "STORE 3",
+  "STORE 3 WTA",
+  "STORE 3 PGS",
+  "ARTSTORE",
+  "ARTMAP"
+ ],
+ "mechanisms": [
+  {
+   "name": "invariance principle",
+   "what_it_does": "Storing a new item multiplies the prior F1 pattern by a common factor, so ratios of earlier activities are preserved when new items arrive.",
+   "page": 3
+  },
+  {
+   "name": "normalization rule",
+   "what_it_does": "Total activity approaches a bound S, a limited-capacity short-term memory rule from Grossberg 1978a,b. For STORE 0 and STORE 1, S is fixed by A through eq (6).",
+   "page": 3
+  },
+  {
+   "name": "input gate I and complementary gate I^c",
+   "what_it_does": "I turns on F1 responses while an input is on; I^c = 1 - I turns on F2 storage while no input is on.",
+   "page": 4
+  },
+  {
+   "name": "F1 to F2 to F1 positive feedback loop (STORE 1)",
+   "what_it_does": "F2 holds stored activities y_i that track F1 while inputs are off and feed back positively on x_i; total activity x inhibits every x_j.",
+   "page": 4
+  },
+  {
+   "name": "direct F1 self-feedback (STORE 0)",
+   "what_it_does": "Positive feedback x_i to x_i replaces the F1 to F2 to F1 loop; the gate holds x_i constant when no input is present.",
+   "page": 4
+  },
+  {
+   "name": "nonspecific decay term (STORE 2)",
+   "what_it_does": "Adds -B x_i to the F1 equation; reduces to STORE 1 at B = 0.",
+   "page": 5
+  },
+  {
+   "name": "bow position",
+   "what_it_does": "Gives the bow at the first position j with S_j >= 1 - B for 0 <= B < 1; recency for B >= 1.",
+   "page": 6
+  },
+  {
+   "name": "STORE 3 winner-take-all preprocessor",
+   "what_it_does": "One competitive node per item wins by largest random strength; inhibitory feedback from F2 suppresses it after storage, so a repeat wins a different node.",
+   "page": 7
+  },
+  {
+   "name": "STORE 3 positional gradient shift (PGS)",
+   "what_it_does": "An integrator grows with each repeat and excitatory and inhibitory position gradients shift the maximum of F0 by one node per repeat; needs no feedback from F1 or F2.",
+   "page": 9
+  },
+  {
+   "name": "STORE 2A, 2B, 2C variants",
+   "what_it_does": "2A replaces the F1 equation with a form using F = A + B y - x; 2B symmetrizes the F1 and F2 feedback; 2C uses a decreasing excitatory feedback f(y) = K - epsilon y.",
+   "page": 10
+  }
+ ],
+ "equations": {
+  "numbered_count": 37,
+  "state_variables": [
+   "x_i (F1 working-memory activity)",
+   "y_i (F2 stored activity)",
+   "S_i (total F1 activity)",
+   "w_j^sigma (STORE 3 F0 nodes)",
+   "A_sigma (PGS integrator)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 13,
+  "not_printed": [
+   "numerical integrator, step size and tolerance",
+   "normalization constant S for STORE 2 and STORE 3",
+   "WTA random strengths r_j (printed only as an interval that is probably (0, 1))",
+   "WTA threshold T (no value on any page)",
+   "reset rule for the PGS integrator A_sigma",
+   "reset of the whole network between sequences (described in words, no equation)",
+   "numeric parameter set for STORE 2B (only Fig. 13 labels)",
+   "K and epsilon for STORE 2C (only Fig. 14 labels)"
+  ],
+  "table_page": 9
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "STORE 0 input sequence",
+   "figure": "Fig. 3a",
+   "shows": "Recency at A = 1.3, bowing at position 4 at A = 0.3, primacy at A = 0.04, with alpha = beta = 0.75.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 0 duration sensitivity",
+   "figure": "Fig. 3b",
+   "shows": "With A = 0.3, the bow moves from position 7 (alpha = 0.3, beta = 1.2) to position 2 (alpha = 1.2, beta = 0.3).",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 2 steady-state pattern",
+   "figure": "Fig. 4",
+   "shows": "Seven inputs in sequence; steady-state x_1 to x_7 normalized by total activity at t_7, varying A and B; B moderates the primacy gradient.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 3 WTA preprocessor",
+   "figure": "Fig. 7",
+   "shows": "One item fans out to seven WTA nodes with random strengths; node J = 5 wins and is the only node above threshold T; seven repeats activate seven different nodes.",
+   "inputs_printed": null
+  },
+  {
+   "name": "STORE 3 WTA working memory",
+   "figure": "Fig. 8",
+   "shows": "Response to the sequence BABBCA step by step, and to other sequences with repeats; the equilibrated bars encode the correct input order; small A gives primacy.",
+   "inputs_printed": null
+  },
+  {
+   "name": "STORE 3 PGS",
+   "figure": "Fig. 11",
+   "shows": "Repeat five of an item makes node 5 win; seven repeats of one item fill seven F1 nodes in order.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 2A duration variation",
+   "figure": "Fig. 12",
+   "shows": "Bowing at any position; primacy and recency gradients are gradual; storage order is unchanged when input durations vary from 10 to 40.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 2B patterns",
+   "figure": "Fig. 13",
+   "shows": "Primacy over eight presentations with inputs given singly, in pairs, and in the patterns 2, 1, 3, 2 and 3, 1, 3, 1; stored order invariant; simultaneous inputs get identical activation.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 2C bow positions",
+   "figure": "Fig. 14",
+   "shows": "Bowing at various positions; the bow is where f(y) falls below 1.",
+   "inputs_printed": true
+  },
+  {
+   "name": "STORE 1 random input durations",
+   "figure": null,
+   "shows": "Text only: input durations randomly varied between 10 and 40 with input intervals of 50; the paper claims STORE 1 is robust to input durations. No figure is given for it.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Primacy, recency and bowed serial-position gradients of STM storage in free recall (analysed by the theory, not fitted)",
+   "source_cited": "Atkinson and Shiffrin 1971; Healy 1975; Lee and Estes 1981"
+  },
+  {
+   "finding": "Reaction-time data for sequential performance",
+   "source_cited": "Boardman and Bullock 1991"
+  },
+  {
+   "finding": "Errors in serial recall from attention shifts",
+   "source_cited": "Grossberg and Stone 1986a"
+  },
+  {
+   "finding": "Lexical priming and episodic memory",
+   "source_cited": "Grossberg and Stone 1986b"
+  },
+  {
+   "finding": "Word superiority, phonemic restoration and backward effects in speech",
+   "source_cited": "Cohen and Grossberg 1986; Grossberg 1986"
+  },
+  {
+   "finding": "Limit on presentation rate: successive events cannot be resolved beyond a fastest rate (cited in Section 4)",
+   "source_cited": "Miller 1981; Miller and Liberman 1979; Repp et al. 1978; Tartter et al. 1983"
+  },
+  {
+   "finding": "Variable-rate speech perception (simulated by automatic gain control on the storage rate in Boardman et al. 1993, cited in Section 4)",
+   "source_cited": "Repp 1980, 1983"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "PGS integrator reset rule is not stated; the equations give only dA/dt = Theta",
+   "network reset between sequences is described in words with no equation",
+   "WTA threshold T has no value on any page",
+   "WTA random strengths r_j are described only as random, interval unclear",
+   "eq (26) prints I^c = -I, conflicting with I^c = 1 - I in eqs (3) and (14); sign not settled by the page",
+   "STORE 2B and 2C have equations but no full parameter set (K and epsilon only in Fig. 14 labels)",
+   "normalization constant S is free for STORE 2 and STORE 3"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "a choice of numerical integrator, step size and tolerance",
+   "simulation inputs: Fig. 3 values for STORE 0, durations 10 to 40 and intervals 50 for STORE 1, Fig. 4 labels for STORE 2",
+   "a resolved sign for I^c in eq (26)",
+   "values for the WTA random strengths and threshold T",
+   "a reset rule for the PGS integrator and the network"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1978a,b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski et al. 1992",
+   "relation": "extends"
+  },
+  {
+   "work": "Bradski et al. 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973, 1982",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Kuperstein 1989",
+   "relation": "uses"
+  },
+  {
+   "work": "Gaudiano and Grossberg 1991",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1991, 1992; Carpenter et al. 1991, 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Boardman et al. 1993",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "STORE 1 and STORE 2 give an invariant and normalized short-term memory pattern under the printed equations",
+   "page": 5
+  },
+  {
+   "claim": "Primacy, bowing or recency depend on input strength A and decay B; the bow lies at the first position j with S_j >= 1 - B for 0 <= B < 1",
+   "page": 6
+  },
+  {
+   "claim": "Repeated items can be stored when each repeat is sent to a separate channel by the WTA or PGS preprocessor",
+   "page": 8
+  },
+  {
+   "claim": "The formal properties are also properties of free-recall and related working-memory data; the paper calls this converging evidence, not a fit",
+   "page": 3
+  },
+  {
+   "claim": "A STORE model can serve as the input level of an ARTMAP categorizer (ARTSTORE), which can learn which stored sequences predict an outcome",
+   "page": 12
+  }
+ ],
+ "limits_stated": [
+  "STORE 0 does not keep the robustness to input timing that STORE 1 has",
+  "Input durations must be short enough for STORE 0 to avoid reaching zero steady state",
+  "Fast presentation is limited by the rates of the nodes",
+  "The STORE 1 conclusions hold only if F1 relaxes to steady state during each input and F2 relaxes to steady state during each inter-input interval",
+  "The STORE 3 WTA variant needs inhibition from F2 to F0",
+  "The paper states no quantitative fit to data; its data explanations are converging evidence"
+ ],
+ "open_points": [
+  "Sign of I^c in eq (26): printed as -I, other F2 equations use 1 - I",
+  "Random-strength interval for the WTA nodes, printed as (0.1) on p. 7, probably (0, 1)",
+  "Reset rule for the PGS integrator A_sigma and for the STORE network between sequences",
+  "Equations (35) and (36) are absent from the extraction; whether the STORE 2 variant set is complete is not settled",
+  "Whether the symbol F in eq (34) is the same as the Table 2 parameter F = 40 in eq (24) is not stated",
+  "Numerical integrator and step size are not printed on any page",
+  "Eq (1) printed lower bound alpha_i - t_i conflicts with the prose and eqs (27) and (28)",
+  "Eqs (30) and (31): printed sign on j read as a distance term from the text and the p. 10 expression, not as printed",
+  "Eq (21) and eq (20) tags are clipped at the page margin in print"
+ ],
+ "lamina": [
+  "kernel: eq (2) is a shunting F1 equation with total activity x; the STORE 2C signal f(y) = K - epsilon y and the STORE 3 f(w) = F w^2 are signal functions",
+  "pathway: input gate I and complementary gate I^c (eqs 2, 3, 14) and the decay term -B x_i (eq 7) are pathway terms of the same form",
+  "learning: F1 to F2 storage tracks F1 while inputs are off (eq 3), described by the paper as adaptive filter and competitive learning",
+  "match: the paper links STORE output to an ARTMAP categorizer (ARTSTORE, Section 9) but gives no ART search or reset equation",
+  "kg14: the paper builds a chunk hierarchy by stacking STORE layers W1 to Wn (Section 4) without an equation for the stacking"
+ ],
+ "note_quality": {
+  "verification_verdict": "No single verdict word in the note. It records a basis of indexed text read in full plus page views of all twelve pages, audit A and audit B corrections, an equation reconciliation against a second transcription, and two Codex reconciliation passes. Port status recorded as partly integrable.",
+  "sections_flagged_uncertain": [
+   "Equations (eq 26 I^c sign; eqs 35 and 36 absent; clipped tags)",
+   "Parameters (WTA random strengths; WTA threshold T; no integrator)",
+   "Port assessment",
+   "Index quality (duplicated text in extraction)",
+   "Uncertain"
+  ]
+ },
+ "verdict_note": "The equations of STORE 0 to 3 and the 2A to 2C variants are printed (pp. 4 to 11), but no numerical integrator, step size or tolerance is printed on any of the twelve pages, and every reported simulation needs one, so the verdict is partly, not yes (note Parameters and Port assessment; page views pp. 1 to 12)."
+}

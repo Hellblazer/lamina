@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.304",
+  "headline": "Developmental simulation: projection range of the layer 2/3 horizontal network roughly doubles after structured input begins (Figure 3, with the iso-orientation cluster bias in Figure 4).",
+  "headline_page": "6",
+  "equations_complete": true,
+  "state_variables": 13,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "missing_total": 7,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 7,
+  "quantitative_target": true,
+  "one_line": "Laminar model in which horizontal and inhibitory kernels develop from noise and rectangles; the developed network roughly doubles projection range after eye opening.",
+  "items": [
+    {
+      "item": "Contrast distribution of the seven structured rectangles per image (only the range 0 to 2 is printed)",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Amplitude interval of the uniformly distributed unstructured noise before Gaussian filtering (sigma = 0.5 is printed)",
+      "class": "input",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial activity of the activation variables (v, x, y, m, z, s) at the start of each image's integration",
+      "class": "initial-condition",
+      "page": "18, 22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Integration step size of the fourth-order Runge-Kutta scheme for the activation equations",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Update schedule of the developmental laws for U, V, T+, T- and W+, W- (only equations 36 and 37 are named for the per-image RK4 developmental step)",
+      "class": "numerical-procedure",
+      "page": "22",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Formula for the projection range readout in hypercolumns (Figure 3 simulation panel)",
+      "class": "function-or-kernel",
+      "page": "6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Formula for the iso-orientation bias readout as a fraction of total horizontal strength (Figure 4 simulation panel)",
+      "class": "function-or-kernel",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

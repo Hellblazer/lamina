@@ -1,0 +1,111 @@
+{
+  "tumbler": "1.12.358",
+  "title": "Learning inflection classes using Adaptive Resonance Theory",
+  "authors": ["Peter Dekker", "Heikki Rasilo", "Bart de Boer"],
+  "year": 2025,
+  "venue": "arXiv preprint arXiv:2512.15551v1 [cs.CL], 17 December 2025",
+  "kind": "model-application",
+  "family": ["art-unsupervised", "speech-and-language"],
+  "tags": ["art1", "inflection-classes", "vigilance", "trigram-features", "top-down-template", "winner-take-all", "dynamic-categories", "adjusted-rand-index", "kmeans-baseline", "cross-validation", "latin", "portuguese", "estonian"],
+  "summary": "The paper applies ART1, a discrete adaptive resonance procedure with binary top-down templates and a vigilance match, to unsupervised clustering of verbs into inflection classes. Each verb is a binary vector of character trigrams taken from a selected set of paradigm cells. The authors test Latin (227 verbs), Portuguese (4991) and Estonian (5076). Latin clusters well at vigilance 0.06 (ARI 0.94, 7 clusters against 5 classes). Portuguese reaches an ARI of about 0.27 and Estonian almost 0.4, and lexemes of one attested class are often spread over several clusters. Ten-fold train-test runs give test ARI similar to or above training ARI. The agent-based language-change extension is a proposal with no simulation.",
+  "named_models": ["ART1", "k-means (baseline)"],
+  "mechanisms": [
+    {"name": "bottom-up activation and winner", "what_it_does": "Ranks categories by inner product of the input with bottom-up weights and takes the argmax as the hypothesis.", "page": 6},
+    {"name": "template intersection and match", "what_it_does": "Intersects the input with the winner's binary top-down template (logical AND) and compares the L1 match ratio with vigilance rho.", "page": 8},
+    {"name": "top-down template update", "what_it_does": "Sets the winner's template to the intersection on resonance.", "page": 8},
+    {"name": "bottom-up normalisation", "what_it_does": "Recomputes bottom-up weights from the template, scaled by L and template size.", "page": 8},
+    {"name": "winner-take-all learning", "what_it_does": "Only the winning category's weights change.", "page": 8},
+    {"name": "dynamic category creation and ordered candidate list", "what_it_does": "Adds a category when every candidate fails vigilance, and tests candidates in bottom-up order; a modification of the neupy implementation.", "page": 14},
+    {"name": "test mode", "what_it_does": "Runs the search with no weight change and no new category; a datapoint failing vigilance goes to the highest-match category. The paper says this is not part of ART1 as specified.", "page": 15}
+  ],
+  "equations": {
+    "numbered_count": 6,
+    "state_variables": ["x", "T_j", "J", "M_J", "z_{x,J}", "w^bu_j", "w^td_J"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": ["initial weights of a newly created category", "tie-breaking rule for equal activations or matches", "random seed or ordering of the permutations beyond the count of 10"],
+    "table_page": 13
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Latin vigilance sweep", "figure": "Figure 2 (page 17)", "shows": "ARI peaks at 0.94 at rho 0.06 with 7 clusters; AMI and cluster count recorded against k-means baseline", "inputs_printed": true},
+    {"name": "Latin single run at rho 0.06", "figure": "Figure 3 (page 19); Table 4 (page 18)", "shows": "Attested classes per cluster and distinctive trigrams per cluster; special class spread over several clusters", "inputs_printed": true},
+    {"name": "Portuguese vigilance sweep", "figure": "Figure 4 (page 20)", "shows": "Best ARI about 0.27 at rho 0.020 with 5 to 10 clusters against 58 labels; clusters 0, 1 and 3 carry -ar, -er, -ir", "inputs_printed": true},
+    {"name": "Portuguese single run at rho 0.020", "figure": "Figure 5 (page 21); Table 5 (page 22)", "shows": "Classes with more than 10 lexemes per cluster; cluster 5 matches the pôr microclass with 29 lexemes", "inputs_printed": true},
+    {"name": "Estonian vigilance sweep", "figure": "Figure 6 (page 23)", "shows": "ARI almost 0.4 at rho 0.060, above Portuguese and below Latin; ART1 above k-means", "inputs_printed": true},
+    {"name": "Estonian single run at rho 0.060", "figure": "Figure 7 (page 24); Table 6 (page 25)", "shows": "Clusters fairly pure but one class spread over several clusters; clusters 7 to 16 almost unused; consonant gradation not discerned from trigrams", "inputs_printed": true},
+    {"name": "10-fold train-test run, three languages", "figure": "Figure 8 (page 26)", "shows": "Test ARI similar to or higher than training ARI for all three languages; curve values are plotted only, approximate readings in the note", "inputs_printed": false},
+    {"name": "preliminary higher-vigilance runs", "figure": null, "shows": "Higher vigilance gave too many classes and longer runtime; no numbers given", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Latin verbal inflection macroclasses (theme-vowel classes, with a special irregular class) are recovered from surface trigrams, ARI 0.94", "source_cited": "Beniamine, Maiden and Round 2020"},
+    {"finding": "Portuguese -ar, -er and -ir theme-vowel groups are recovered by the first three clusters; the pôr microclass by one small cluster", "source_cited": "Beniamine, Bonami and Luís 2021; Perdigão et al. 2021"},
+    {"finding": "Estonian clusters are fairly pure but do not isolate the consonant-gradation classes", "source_cited": "Blevins 2007; Beniamine et al. 2024a, 2024b"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "initial weights of a newly created category are not given",
+      "tie-breaking for equal activations and equal matches is not given, including among categories that all fail vigilance",
+      "whether the ordered candidate list changes results or only runtime is not stated, so exactness is unverified",
+      "Latin preprocessing (lingpy ipa2tokens) and handling of defective forms are described only in outline"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the code: a Zenodo record and a GitHub repository cited in Section 6, not read for this note",
+      "the datasets: Romance Verbal Inflection Dataset 2.0.4, European Portuguese Paralex data, Eesthetic (cited in Section 2.1, not included in the text)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987", "relation": "uses"},
+    {"work": "Grossberg 1976a, 1976b, 1980, 2013", "relation": "uses"},
+    {"work": "Brito da Silva et al. 2019", "relation": "cites-for-parameters"},
+    {"work": "Pellegrini 2020", "relation": "cites-for-parameters"},
+    {"work": "Beniamine et al. 2021, Table 18", "relation": "cites-for-parameters"},
+    {"work": "Blevins 2007", "relation": "cites-for-parameters"},
+    {"work": "neupy ART1 implementation", "relation": "extends"},
+    {"work": "Sculley 2010", "relation": "compares"},
+    {"work": "Guzmán Naranjo 2019", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter and Grossberg 1987", "Brito da Silva et al. 2019"],
+  "key_claims": [
+    {"claim": "ART1 on trigram features learns the Latin verbal class system well, with ARI 0.94 at vigilance 0.06", "page": 16},
+    {"claim": "ART1 learns Portuguese and Estonian reasonably; the limits in those two are set by the current model, task setting and data representation", "page": 28},
+    {"claim": "The cluster into which an unseen form falls predicts how that form inflects; test ARI is similar to or higher than training ARI", "page": 28},
+    {"claim": "The templates make the learned features interpretable, and for Latin and Portuguese they are the stem patterns characterising the classes", "page": 6},
+    {"claim": "ART1 is cognitively plausible relative to backpropagation, citing Grossberg 2020", "page": null}
+  ],
+  "limits_stated": [
+    "Portuguese is harder: the theme vowel is neutralised in some cells and the prethematic vowel alternates with stress, which adds noise to the trigram features (pages 19, 28, 29)",
+    "Estonian is harder: consonant gradation depends on context, and the class is a distribution over cells that a similarity measure between datapoints cannot represent (page 29)",
+    "The best vigilance depends on task, class count and representation; the authors do not tune it automatically (pages 28 to 30)",
+    "The concatenation representation does not capture stress and vowel co-variation across cells",
+    "Latin results are not filtered for irregular forms",
+    "Cognitive plausibility is motivated by design and not tested against human data"
+  ],
+  "open_points": [
+    "Latin vigilance range is printed as between 0.05 and 0.010 in Section 3.1 (page 16), and as 0.02 to 0.06 in Section 3.4 (page 24) and the conclusion (page 29); the intended span is unsettled",
+    "Estonian 0.040 is named alongside 0.060 as a cluster-count match; the choice of rho uses the same labels that score the clustering",
+    "Figure values for the sweeps and the train-test curves are plotted, not printed; train-test readings are approximate",
+    "Line-style captions and legends disagree in Figures 2, 4 and 6 (captions: solid = AMI; legends: solid = ARI); the note follows the legends",
+    "Estonian claim that the model infers classes without information about consonant gradation is recorded as printed; the cited table shows mainly vowel features",
+    "Section 4 agent-based diachronic extension is described without simulation",
+    "Initial weights of new categories, tie-breaking and permutation seed are not in the text"
+  ],
+  "lamina": {
+    "match": "ART search and reset in its discrete form: rank by bottom-up activation, test the top candidate by template intersection against vigilance, try the next candidate, create a category when all fail (equations 1 to 4 and page 8 prose). The test-mode rule (page 15) is a separate procedure the paper says is not part of ART1.",
+    "learning": "Template update is intersection with the input (equation 5), and bottom-up weights are a normalised copy of the template (equation 6). The paper does not call equation 6 an instar or outstar law, so the record does not treat it as one.",
+    "pathway": "Equation 1 is a plain weighted sum of the binary input and the bottom-up weights; no shunting, habituative gate or signed term appears.",
+    "none": ["kernel", "layer", "cartword", "listparse", "kg14", "laminart", "lightness", "fillingin"]
+  },
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict. It records Audit A (6 equation rows checked, 0 corrected), Audit B (12 sentences corrected) and two Codex reconciliation passes (2 material corrections in the first, 0 in the second).",
+    "sections_flagged_uncertain": ["Uncertain", "Simulations (train-test values read from figure, approximate)", "Parameters (Latin vigilance range conflict)", "Index quality (catalog author field wrong)"]
+  },
+  "verdict_note": "Equations (1) to (6) are printed (pages 6 and 8) and L = 2 and rho per language are printed (page 14, pages 16, 19, 23), but the initial weights of a newly created category and the tie-breaking rule are not printed (pages 8 and 14), so every reported simulation needs them chosen from outside the paper."
+}

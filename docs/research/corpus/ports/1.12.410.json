@@ -1,0 +1,47 @@
+{
+  "tumbler": "1.12.410",
+  "headline": "Four-channel shunting CPG with arousal-dependent inhibition (Table 1) and GO arrival lags gives walk, trot, pace and gallop in that order from one circuit: Fig. 8A (p. 8), at I = 0.150, 0.250, 0.300 and 0.360.",
+  "headline_page": "8",
+  "one_line": "Four-channel shunting CPG with Table 1 arousal-dependent inhibition and GO arrival lags; Fig. 8A (p. 8) gives walk, trot, pace and gallop in order at I = 0.150, 0.250, 0.300 and 0.360.",
+  "equations_complete": true,
+  "state_variables": 8,
+  "quantitative_target": false,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 2,
+  "missing_total": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 3,
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 24,
+  "items": [
+    {
+      "item": "Integration method for the ODE system (eqs. 1, 2, 5 and 6 as used for Fig. 8A); no integration method is printed on any page viewed",
+      "class": "numerical-procedure",
+      "page": null,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Whether Delta t = 0.25 (Fig. 7 and Fig. 8 captions, p. 8) is the integration step or a sampling interval; the paper does not say",
+      "class": "numerical-procedure",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Display threshold for the thresholded black and white bars of Fig. 8A; the Fig. 8 caption gives none (0.33 is printed only for Figs. 4 and 10)",
+      "class": "constant",
+      "page": 8,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

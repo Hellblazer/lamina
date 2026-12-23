@@ -1,0 +1,138 @@
+{
+  "tumbler": "1.89.31",
+  "verdict_note": "Kind stays model: the paper prints its own sustained-channel equations (1 to 4) and transient-circuit equations (5 to 9) (pp. 6 to 10). Verdict stays partly: every reported simulation needs the cochlear filter coefficients, which the paper gives only by reference to unpublished data and a figure (p. 5), and the transient rates delta, zeta and epsilon are not printed on any page (p. 7).",
+  "title": "Parallel Auditory Filtering by Sustained and Transient Channels Separates Coarticulated Vowels and Consonants",
+  "authors": ["Michael A. Cohen", "Stephen Grossberg"],
+  "year": 1997,
+  "venue": "IEEE Transactions on Speech and Audio Processing, vol. 5, no. 4, July 1997, pp. 301-316",
+  "kind": "model",
+  "family": ["speech-and-language"],
+  "tags": [
+    "sustained-channel",
+    "transient-channel",
+    "coincidence-detection",
+    "delayed-product",
+    "coarticulation",
+    "opponent-processing",
+    "cochlear-filterbank",
+    "stop-bursts",
+    "fricatives",
+    "vowel-onset"
+  ],
+  "summary": "Proposes a peripheral auditory front end for speech that splits cochlear filter outputs into a sustained channel and a transient channel, to separate coarticulated vowel and consonant features. The sustained channel is a delayed-product coincidence detector with time averaging and pooling over filters; the transient channel is a feedforward fast-excitation, slow-inhibition circuit with rectified, opponent-pooled detectors. Results are qualitative simulations on the words and syllables /stop/, /aepae/ and /ael/ against a CMU spectrogram control. The sustained channel attenuates the /p/ burst and /s/ frication while keeping vowel formants, and the transient detectors respond to vowel and stop onsets and offsets and to fricatives. The filter is stated not to recognize speech alone; it is the front end of a larger ART-based architecture.",
+  "named_models": ["sustained-transient auditory filter", "Adaptive Resonance Theory (ART) as the higher architecture, not modeled here"],
+  "mechanisms": [
+    {"name": "sustained channel delayed product", "what_it_does": "Coincidence detection: the signal function of each filter output, multiplied by its delayed copy and exponentially time-averaged, scaled by omega^gamma.", "page": 6},
+    {"name": "signal function with rectification", "what_it_does": "Power-law compression f(x) = (x+)^alpha or (x*)^alpha applied to filter outputs before the delayed product.", "page": 6},
+    {"name": "pooling of sustained channels", "what_it_does": "Sums the per-filter sustained outputs over N channels to give the pooled sustained output S(t).", "page": 6},
+    {"name": "preemphasis", "what_it_does": "Frequency scaling applied before the sustained channel.", "page": 6},
+    {"name": "transient feedforward circuit", "what_it_does": "A fast excitatory cell x inhibited by a slow interneuron y, both driven by the input I; the impulse response is a band-pass differentiator, lowpass at high frequency.", "page": 7},
+    {"name": "transient detector rectification and pooling", "what_it_does": "Discrete convolution of halfwave-rectified cochlear output with the circuit kernel, rectified as positive, negative or composite detectors, and pooled over channels i to j.", "page": 10},
+    {"name": "opponent processing of high and low frequency pools", "what_it_does": "Halfwave differences of high- and low-frequency detector pools signal stop and vowel offsets, and fricatives and vowel onsets; the product of positive pools signals stop onsets.", "page": 11},
+    {"name": "channel-count normalization", "what_it_does": "Normalizes pooled transient detector output; printed as (i-j)^-1 while the text says normalization by the number of filters.", "page": 10}
+  ],
+  "equations": {
+    "numbered_count": 34,
+    "state_variables": ["x (fast excitatory transient cell)", "y (slow inhibitory interneuron)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 11,
+    "not_printed": [
+      "delta (fast transient rate)",
+      "zeta (slow interneuron rate)",
+      "epsilon (inhibitory gain)",
+      "transient detector threshold T",
+      "sampling period p",
+      "constants e and f of (A13)",
+      "cochlear filter coefficients"
+    ],
+    "table_page": 7
+  },
+  "integration": {
+    "method": "discrete simulation with sampling period p; no ODE integrator (Euler, Runge-Kutta or other) named",
+    "step": null,
+    "stated_on_page": 6
+  },
+  "simulations": [
+    {"name": "sustained spectrogram of /ael/", "figure": "Fig. 4", "shows": "CMU spectrogram against the sustained channel spectrogram; formants kept to about 3 to 4 kHz", "inputs_printed": true},
+    {"name": "sustained spectrogram of /aepael/", "figure": "Fig. 5", "shows": "Onset burst of stop /p/ strongly attenuated by the sustained channel", "inputs_printed": false},
+    {"name": "sustained detector responses to /stop/", "figure": "Figs. 6 and 7", "shows": "Individual sustained detectors and the pooled output; initial /st/ frication and final /p/ burst attenuated, vowel energy kept", "inputs_printed": true},
+    {"name": "composite transient detector pooled over all filters", "figure": "Fig. 10", "shows": "Peaks at onsets and offsets of consonant bursts in /stop/, mainly /t/ release and /p/ onset, with a vowel offset response", "inputs_printed": true},
+    {"name": "negative transient detector pools", "figure": "Fig. 11", "shows": "High-frequency pool shows /t/ release offset; low-frequency pool shows vowel offset", "inputs_printed": true},
+    {"name": "positive transient detector pools", "figure": "Fig. 13", "shows": "High-frequency pool responds to frication at about 0 to 0.15 s; low-frequency pool to vowel onset at 0.19 to 0.21 s; both to the /p/ burst near 0.6 s. The halfwave difference is not plotted.", "inputs_printed": null},
+    {"name": "transient detector schematics", "figure": "Figs. 8, 9 and 12", "shows": "Schematics of detector operations and products, with no simulated output", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Vowel and consonant order asymmetries in context effects", "source_cited": "Mann and Soli 1991"},
+    {"finding": "Vowel context effects on consonant identity", "source_cited": "Miller and Liberman 1979; Boardman, Grossberg and Cohen 1994 (cited, not simulated)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "delta, zeta and epsilon of the transient circuit are not printed; the text gives only qualitative rules",
+      "cochlear filter coefficients are not printed; the attenuation curves appear only as figures",
+      "sampling period p is not printed",
+      "constants e and f of (A13) are not printed",
+      "threshold T of the transient channel is not given for the transient figures"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "cochlear filter coefficients built from cat basilar membrane attenuation by the Durbin minimal-phase algorithm (ref. 45, unpublished data from B. Delgutte, 1988)",
+      "transient circuit rate constants and inhibitory gain, from Grossberg 1970 or a fitting rule",
+      "the larger ART architecture the paper says is being assembled (Carpenter and Grossberg 1991)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1970", "relation": "uses"},
+    {"work": "Sachs and Young 1979; Young and Sachs 1979", "relation": "compares"},
+    {"work": "Delgutte and Kiang 1984a-e", "relation": "compares"},
+    {"work": "Delgutte 1988 (unpublished cat cell response data)", "relation": "cites-for-parameters"},
+    {"work": "Carpenter and Grossberg 1991", "relation": "uses"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1970 (transient circuit, equations 5 and 6)",
+    "Delgutte 1988 (unpublished cat data for the cochlear filter attenuation)"
+  ],
+  "key_claims": [
+    {"claim": "The sustained channel discriminates synchronous vocalic quality while suppressing transient information.", "page": 7},
+    {"claim": "The sustained channel obliterates the /p/ burst independent of the vocalic environment.", "page": 8},
+    {"claim": "The transient channel discriminates onsets and offsets of stops and fricatives, and vowel onsets and offsets.", "page": 10},
+    {"claim": "The two channels together suggest how listeners separate coarticulated segments.", "page": null}
+  ],
+  "limits_stated": [
+    "The sustained-transient filter does not by itself accomplish speech recognition.",
+    "The interaction with attentional factors is yet to be addressed.",
+    "Higher-level effects, including preceding and following consonants and speaking rate, are not modeled by such peripheral mechanisms.",
+    "Eighth nerve adaptation influences the short time response.",
+    "The periodicity detection in equations (2) and (3) has little physiological evidence.",
+    "Spectrograms do not by themselves provide a natural or complete representation of speech information.",
+    "No quantitative error measure or comparison with data is given; comparisons are to the CMU control spectrogram and to visual features."
+  ],
+  "open_points": [
+    "The ordering condition for the transient kernel: (A10) assumes zeta > delta and (A18) states zeta < delta; both are unchanged under a swap, so the pages do not say whether continuous and discrete rates are the same parameters.",
+    "The normalization in equation (7) is printed as (i-j)^-1 while the text says normalized by the number of filters.",
+    "The amplitude in (A10) at t = 0 gives sqrt(2(delta+zeta)), which conflicts with (A5) a + b = 1 unless delta + zeta = 1/2; the page does not reconcile this.",
+    "Whether the transient figure parameters alpha = 0.01, gamma = 0.001, beta = 0.4 apply to the transient circuit or only to detector pooling.",
+    "The threshold T: T = 0 in the Fig. 6 caption and T = 2000 in Fig. 4, both sustained; neither is tied to the transient circuit.",
+    "Frequency range of filters 9 to 18: 400 to 850 Hz in the Fig. 11 caption and 700 to 850 Hz in the Fig. 13 caption.",
+    "The first case's condition in (A25) prints as a bare delta bracket with no operator, so the boundary between the two omega_max cases is not settled.",
+    "The sampling period p is not stated to equal the 20 kHz filter output rate."
+  ],
+  "lamina": {
+    "kernel": "bears on the signal functions: equation (1) f(x) = (x+)^alpha is a power-law signal function, though not the shunting rate itself",
+    "pathway": "bears on terms: the sustained delayed product (eq. 2 to 4) and the first-order transient ODEs (eq. 5 and 6) with their closed-form kernel",
+    "layer": "none",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none",
+    "match": "the paper names ART search and reset as the higher architecture but does not model it",
+    "learning": "none"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  }
+}

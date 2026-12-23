@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.404",
+  "headline": "Figure 5 (PDF p. 16): simulated saccade latencies of 137, 64, 137 and 256 ms across four basic oculomotor tasks (saccade, gap, overlap, memory-guided).",
+  "headline_page": "16",
+  "one_line": "Silver et al. model of spatial working memory and SEF saccade selection; its four oculomotor task simulations give latencies of 64 to 256 ms.",
+  "equations_complete": true,
+  "state_variables": 31,
+  "missing_total": 9,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 8,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Coefficient on f3(P^L) in eq 9 (LIP cells); the image does not print it and the note reads it as 1",
+      "class": "constant",
+      "page": "37",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Task-level setting of mu (WM gate) for each of the four basic oculomotor simulations; the text gives mu = 1 for WM tasks and 0 otherwise but does not say which tasks are which",
+      "class": "constant",
+      "page": "9",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Noise seed and sampling convention for the multiplicative feedback noise upsilon (distribution is printed as normal, mean 1, SD 1, redrawn each step)",
+      "class": "constant",
+      "page": "41",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Target position(s) on the 9 by 9 grid for the four basic tasks (only the fixation cue at i = 41 is given)",
+      "class": "input",
+      "page": "16",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Stimulus timing for the four basic tasks (fixation and target on and off times); the text gives them only as axis readings from Figure 5, not as numbers",
+      "class": "input",
+      "page": "16",
+      "status": "named_source_not_held",
+      "source": "Hikosaka, Sakamoto and Usui (1989), named as the basis of the tasks; no matching entry in pipeline/titles.tsv or pipeline/aliases.tsv",
+      "where": "not held"
+    },
+    {
+      "item": "Initial state of the free populations (the paper gives only epsilon = 40 and the equilibrium of the FEF indirect pathway)",
+      "class": "initial-condition",
+      "page": "50",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Integration step size (the paper states fourth-order Runge-Kutta in MATLAB and no step)",
+      "class": "numerical-procedure",
+      "page": "35",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Run length of each simulated trial (traces are shown to 2000 ms; the run length and stopping rule for each task are not stated)",
+      "class": "numerical-procedure",
+      "page": "17",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    },
+    {
+      "item": "Number of trials or simulation runs behind each figure (the text says several runs estimate probabilities, with no count)",
+      "class": "numerical-procedure",
+      "page": "41",
+      "status": "no_source",
+      "source": "none",
+      "where": "not printed in the paper"
+    }
+  ]
+}

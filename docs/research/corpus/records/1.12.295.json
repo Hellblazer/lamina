@@ -1,0 +1,105 @@
+{
+  "tumbler": "1.12.295",
+  "title": "Salience-aware adaptive resonance theory for large-scale sparse data clustering",
+  "authors": ["Lei Meng", "Ah-Hwee Tan", "Chunyan Miao"],
+  "year": 2019,
+  "venue": "Neural Networks",
+  "kind": "model",
+  "family": ["art-unsupervised"],
+  "tags": ["sa-art", "fuzzy-art", "salience", "vigilance", "activation-maximization", "complement-coding", "sparse-clustering", "prototype-learning", "welford-update"],
+  "summary": "The paper proposes salience-aware ART (SA-ART), an unsupervised clustering algorithm built on Fuzzy ART for high-dimensional sparse data. Per-feature salience scores from frequency and variance restrict the choice and match numerators to shared salient features. A Gaussian-based feature learning rate and a pull toward min(x, mu) replace Fuzzy ART's learning rule, and an activation maximization rule adapts vigilance per cluster. On an ImageNet bag-of-words subset and the BlogCatalog data, the paper reports higher weighted precision and F1 than Fuzzy ART and six other clustering algorithms, with run time close to Fuzzy ART's. Recall is lower than the best baseline, and high vigilance over-generates small clusters.",
+  "named_models": ["SA-ART", "Fuzzy ART", "BARTMAP", "SSC", "TRR", "EWKM", "FGKM", "DSC-Nets"],
+  "mechanisms": [
+    {"name": "Salience score", "what_it_does": "Per-feature salience s_jm from feature frequency f_jm and standard deviation sigma_jm, weighted by lambda; zero when f_jm is zero.", "page": 9},
+    {"name": "Feature learning rate", "what_it_does": "Per-feature rate theta_jm from a Gaussian likelihood of the input feature given the running mean and variance; a separate branch when the variance is zero.", "page": 9},
+    {"name": "Salience-weighted category choice", "what_it_does": "Choice numerator restricted to the cluster's non-zero entries and weighted by salience; denominator over the full weighted weight vector.", "page": 9},
+    {"name": "Salience-weighted template match", "what_it_does": "Vigilance match computed as salience-weighted overlap of the shared features over the weighted input, compared with rho.", "page": 10},
+    {"name": "Prototype learning toward min(x, mu)", "what_it_does": "Weight update w_hat = v ∘ theta + w ∘ (1 - theta), with v = min(x, mu), so weights can recover toward their statistics as well as decay.", "page": 10},
+    {"name": "Activation maximization rule (AMR)", "what_it_does": "Per-cluster vigilance raised by a factor (1 + delta) on resonance and lowered by (1 - delta) on reset, with delta = 0.1.", "page": 11},
+    {"name": "Incremental feature statistics", "what_it_does": "Frequency, mean, scatter and variance updated incrementally as each input is assigned to a cluster (Welford's online algorithm).", "page": 12}
+  ],
+  "equations": {
+    "numbered_count": 15,
+    "state_variables": ["w_j (weight, complement-coded, length 2M)", "s_j (salience)", "f_j (feature frequency)", "mu_j (mean)", "sigma_j (standard deviation)", "theta_j (feature learning rate)", "rho (vigilance)", "Z (scatter sum)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": ["epsilon (termination threshold)", "t_max (maximum iterations)", "rho_0 (initial vigilance)"],
+    "table_page": "14 (Table 1 ablation); 16 (Table 2 comparison and baseline settings)"
+  },
+  "integration": {
+    "method": "none; discrete incremental procedure (Algorithm 1), with Welford's online update for feature statistics",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Parameter sensitivity", "figure": "Figure 4, p. 13", "shows": "Weighted precision rises with rho up to 0.99; F1 peaks at an elbow and falls sharply after; curves are flat across lambda in [0.6, 0.9].", "inputs_printed": true},
+    {"name": "Ablation", "figure": "Table 1, p. 14", "shows": "Weighted precision, cluster count and intra-cluster distance on ImageNet for Fuzzy ART (0.291), each SA-ART component, and full SA-ART (0.418).", "inputs_printed": true},
+    {"name": "Clustering comparison", "figure": "Table 2, p. 16", "shows": "Weighted precision, recall and F1 on ImageNet and BlogCatalog for SA-ART against seven algorithms, ten runs each; SA-ART F1 0.252 and 0.337 against Fuzzy ART 0.166 and 0.285.", "inputs_printed": true},
+    {"name": "Sensitivity to number of categories", "figure": "Figure 5, p. 16", "shows": "Average precision on ImageNet from 10 to 50 categories; SA-ART stated to stay best with a smoother drop.", "inputs_printed": true},
+    {"name": "Time cost and convergence", "figure": "Figure 6, p. 17", "shows": "Run time and intra-cluster distance on ImageNet over 20 iterations, 200 clusters; SA-ART run time near Fuzzy ART and stabilises after about 16 iterations.", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "rho_0 is not printed and the paper tunes rho per data set",
+      "epsilon and t_max are not printed",
+      "the zero-variance branch of Eq. 5 is 0/0 at mu = 1 and x = 1, with no guard printed",
+      "Algorithm 1 line 10 is a bare Return with no destination",
+      "no continuous-time form, so the lamina ODE and shunting kit does not apply"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a value or rule for rho_0 on a new data set",
+      "a stopping criterion (epsilon and t_max) chosen outside the paper",
+      "the ImageNet SIFT bag-of-words subset and BlogCatalog data for the comparison"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "extends"},
+    {"work": "Meng, Tan and Wunsch 2016", "relation": "uses"},
+    {"work": "Welford 1962", "relation": "uses"},
+    {"work": "Jing et al. 2007 (EWKM)", "relation": "compares"},
+    {"work": "Chen et al. 2012 (FGKM)", "relation": "compares"},
+    {"work": "Xu and Wunsch II 2011 (BARTMAP)", "relation": "compares"},
+    {"work": "Elhamifar and Vidal 2013 (SSC)", "relation": "compares"},
+    {"work": "Peng et al. 2015 (TRR)", "relation": "compares"},
+    {"work": "Ji et al. 2017 (DSC-Nets)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "SA-ART gives higher precision and F1 than six baselines and Fuzzy ART on both data sets.", "page": 3},
+    {"claim": "Salience-weighted choice and match over shared features address the vigilance-region, over-splitting and noise-erosion problems of Fuzzy ART.", "page": 8},
+    {"claim": "The learning rule can recover salient features that have low or zero values in some members, and can suppress noisy feature values.", "page": 11},
+    {"claim": "SA-ART is robust to its one remaining tuned parameter rho and to lambda.", "page": 13},
+    {"claim": "SA-ART run time is nearly that of Fuzzy ART and it converges faster.", "page": 17}
+  ],
+  "limits_stated": [
+    "Recall is significantly lower than the best performance; ImageNet recall is below DSC-Nets.",
+    "High vigilance over-generates small clusters.",
+    "Robustness to noise costs generalisation, shown as lower recall.",
+    "Adaptive merging of clusters would significantly improve performance, and smarter rho tuning in the first epochs would help (conclusion).",
+    "Deep subspace baselines need GPU training and two stages."
+  ],
+  "open_points": [
+    "rho_0, epsilon and t_max are not printed numerically on any page.",
+    "The zero-variance branch of Eq. 5 has no guard at mu = 1.",
+    "Algorithm 1 line 10 is a bare Return with no destination.",
+    "Section 6.5.2 gives 20 epochs for EWKM and FGKM; Section 6.5.3 gives 100 epochs for the other baselines; the paper conflicts with itself on those two.",
+    "Section 6.2 says five runs and Section 6.5.3 says ten runs; the Table 2 statement is taken as the comparison's setting.",
+    "Table 2 caption gives the DSC-Nets architecture as 4096-4096-512; Section 6.5.1 gives 4096-4096-2048 with a 512-unit layer.",
+    "The significance test is not named.",
+    "The Table 1 intra-cluster distance is the hyper-rectangle distance of Figure 2, not Eq. 15.",
+    "Bold marks in Table 2 were not checked against the page image."
+  ],
+  "lamina": [
+    {"area": "match", "how": "Salience-weighted choice (Eq. 6) and template match against vigilance rho (Eq. 8), with AMR raising or lowering rho on resonance or reset (Eq. 10): an ART search and reset cycle."},
+    {"area": "learning", "how": "Prototype learning w_hat = v ∘ theta + w ∘ (1 - theta), v = min(x, mu), with a Gaussian-derived per-feature rate (Eqs. 5, 9); a discrete rule, not the instar or outstar law of cortical.pathway."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "Every equation (1) to (15) and Algorithm 1 is printed, but the initial vigilance rho_0 and the stopping constants epsilon and t_max are not printed for any run (pp. 7 to 17, Algorithm 1 input p. 11), so each reported simulation needs a constant chosen outside the paper."
+}

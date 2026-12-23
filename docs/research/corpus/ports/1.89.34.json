@@ -1,0 +1,113 @@
+{
+ "tumbler": "1.89.34",
+ "headline": "Fig. 9 equilibrium runs of the FLETE opponent model with Renshaw feedback (eqs. 6 to 13, chi = 0): muscle length L1 and joint angle theta against A1 - A2 for co-contraction P in 0 to 0.8.",
+ "headline_page": "PDF p. 33 (Fig. 9; eqs. 6 to 13 on PDF pp. 31 to 32; journal p. 35)",
+ "one_line": "FLETE opponent model with Renshaw feedback. Fig. 9 shows muscle length L1 varying little as co-contraction P rises, while the joint angle is set by A1 - A2; the under-1-degree excursions in the text are the P-induced residual within the saturation range, not the joint-angle curve. The run is not reproducible from the paper: rho, the individual A1 and A2 levels, initial values and the equilibrium method are unstated.",
+ "equations_complete": true,
+ "state_variables": 10,
+ "quantitative_target": true,
+ "missing_constants": 1,
+ "missing_functions_or_kernels": 0,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 1,
+ "missing_numerical_procedure": 1,
+ "missing_total": 4,
+ "resolved_by_held": 0,
+ "named_source_not_held": 0,
+ "no_source": 4,
+ "page_checked": true,
+ "has_simulation": true,
+ "printed_items": 11,
+ "items": [
+  {
+   "item": "Contractile state eq. (2) and its equilibrium eq. (3), Gamma_F = 1",
+   "class": "equation",
+   "page": 27,
+   "status": "printed"
+  },
+  {
+   "item": "Muscle length eq. (6) with 20-unit moment arm and theta = 0 at the midpoint",
+   "class": "equation",
+   "page": 31,
+   "status": "printed"
+  },
+  {
+   "item": "Linear force law eq. (7) with k = 0.5 and Gamma_i = 20.9",
+   "class": "constant",
+   "page": 31,
+   "status": "printed"
+  },
+  {
+   "item": "Limb dynamics eq. (8); equilibrium gives F1 = F2 (m and n drop out)",
+   "class": "equation",
+   "page": 31,
+   "status": "printed"
+  },
+  {
+   "item": "beta_i and B_i eq. (9)",
+   "class": "equation",
+   "page": 31,
+   "status": "printed"
+  },
+  {
+   "item": "Renshaw eqs. (10) and (11) with phi = 0.2, lambda = 5",
+   "class": "equation",
+   "page": 32,
+   "status": "printed"
+  },
+  {
+   "item": "alpha-MN eq. (12) with delta_i = 1 (same symbol as eq. 2), chi = 0, Omega = 1 with Renshaw present",
+   "class": "equation",
+   "page": 32,
+   "status": "printed"
+  },
+  {
+   "item": "IaIN eq. (13)",
+   "class": "equation",
+   "page": 32,
+   "status": "printed"
+  },
+  {
+   "item": "Equilibrium rule: force-velocity effects ignored, equilibrium joint angle studied",
+   "class": "numerical-procedure",
+   "page": 31,
+   "status": "printed"
+  },
+  {
+   "item": "Co-contraction sweep P in 0 to 0.8",
+   "class": "input",
+   "page": 33,
+   "status": "printed"
+  },
+  {
+   "item": "A1 - A2 range, axis ticks 0 to 0.30 on fig. 9",
+   "class": "input",
+   "page": 33,
+   "status": "printed"
+  },
+  {
+   "item": "Renshaw coefficient rho (eq. 12, rho F_i term) for the fig. 9 run: text gives rho = 0 or 1 only",
+   "class": "constant",
+   "page": 32,
+   "status": "no_source"
+  },
+  {
+   "item": "Individual values of A1 and A2 (or their sum) for the fig. 9 run: B_i, z_i and M_i depend on A_i + P separately, so A1 - A2 alone does not fix the run",
+   "class": "input",
+   "page": 33,
+   "status": "no_source"
+  },
+  {
+   "item": "Initial values of the state variables for the fig. 9 run (not stated; needed unless the equilibrium is shown unique)",
+   "class": "initial-condition",
+   "page": 33,
+   "status": "no_source"
+  },
+  {
+   "item": "Equilibrium solver or integration method, step, and stopping rule for the fig. 9 runs (none stated)",
+   "class": "numerical-procedure",
+   "page": 33,
+   "status": "no_source"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.12.475",
+  "headline": "Computational anatomy (Fig. 10): sampling 4 or 7 cells from the curve and texture connection fields, 5 curvature classes, 10-degree bins, gives a pooled orientation-difference distribution peaking near 11 percent and crossing the uniform level near plus or minus 40 degrees, matching Malach et al. (1993) and Bosking et al. (1997).",
+  "headline_page": "Fig. 10, PDF pp. 44-45 (Sec. 3.1, p. 13)",
+  "one_line": "Curvature-geometry model of horizontal connections; sampling 4 or 7 cells gives a pooled orientation distribution peaking near 11 percent, crossing uniform near 40 degrees.",
+  "equations_complete": false,
+  "state_variables": 0,
+  "quantitative_target": true,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "missing_total": 10,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 8,
+  "items": [
+    {
+      "item": "Numeric curvature values and range of the 5 curvature classes of the main case (labels only in footnote 4; uniform spacing not stated)",
+      "class": "constant",
+      "page": 14,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 14 gives the five labels (straight, slowly and rapidly curving left and right) and says 5 is a likely upper bound; no values"
+    },
+    {
+      "item": "Dilation amount of the compatible structure (helix and helicoid) for broad receptive-field tuning",
+      "class": "constant",
+      "page": 39,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 39 Fig. 7 caption says the structure must be dilated appropriately; p. 41 gives a 4 to 5 hypercolumn radius but no dilation value"
+    },
+    {
+      "item": "Pixel-to-hypercolumn scale linking the curvature unit (pixels^-1) and the mm and hypercolumn radii",
+      "class": "constant",
+      "page": 41,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 41 prints 1.5 mm hypercolumn diameter and 4 to 5 hypercolumn radius, and curvature in pixels^-1; no pixel scale"
+    },
+    {
+      "item": "Curve connection field: the osculating-circle (co-circularity) projection field evaluated over the grid, with its weighting",
+      "class": "function-or-kernel",
+      "page": 10,
+      "status": "named_source_not_held",
+      "source": "Parent and Zucker (1989); Zucker et al. (1989) Iverson implementation; neither is in the collection (no title match in titles.tsv or aliases.tsv)",
+      "where": "p. 10 gives eqs. (4) and (5) and the helix; p. 41 says the fields use the Iverson implementation of Zucker et al. (1989); the field values are not printed"
+    },
+    {
+      "item": "Texture connection field: right-helicoid flow and shading fields with covarying curvatures K_T and K_N, as sampled for the simulation",
+      "class": "function-or-kernel",
+      "page": 11,
+      "status": "named_source_not_held",
+      "source": "Ben-Shahar and Zucker (2003b); not in the collection (no title match)",
+      "where": "p. 11 gives eq. (6), the orientation function theta(x, y), in closed form; p. 41 says the texture fields are those of Ben-Shahar and Zucker (2003b); the field construction beyond eq. (6) is not printed"
+    },
+    {
+      "item": "Union over curvature classes that forms the association-field-like field and how the classes are combined",
+      "class": "function-or-kernel",
+      "page": 41,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 41 says the sum over curvatures gives an association-field-like field; the combining rule is not stated"
+    },
+    {
+      "item": "Spatial discretization of R^2 x S^1 (grid step or continuous evaluation) and the 10-degree orientation sampling of the fields",
+      "class": "numerical-procedure",
+      "page": 41,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 41 gives 10-degree quantization; no grid step, no continuous-versus-discrete statement, no integration scheme"
+    },
+    {
+      "item": "Procedure that turns sampled connection fields into the population histogram and its normalization across connections and cells beyond the stated normalized, quantized binning",
+      "class": "numerical-procedure",
+      "page": 20,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 20 and p. 19: histograms are normalized and quantized to 18 bins of 10 degrees; how each sampled cell's connections are weighted is not stated"
+    },
+    {
+      "item": "Random cell sampling procedure: how 4 or 7 cells are drawn from the field, and the random seed",
+      "class": "numerical-procedure",
+      "page": 13,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 13 and Fig. 10 caption (p. 45) say random sampling with 100 repetitions; no seed, no sampling rule, no computer or run time"
+    },
+    {
+      "item": "Positions and orientations (injection sites) of the 4 or 7 sampled cells for the individual-cell curves of Fig. 10c",
+      "class": "input",
+      "page": 45,
+      "status": "no_source",
+      "source": "none named",
+      "where": "p. 45 Fig. 10 caption gives sample sizes and repetitions; the sites are not specified; the Malach asymmetry is attributed to injection bias (their Fig. 4D), not modelled"
+    }
+  ]
+}

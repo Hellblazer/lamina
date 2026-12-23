@@ -1,0 +1,86 @@
+{
+  "tumbler": "1.12.443",
+  "title": "Collinear stimuli regulate visual responses depending on cell's contrast threshold",
+  "authors": ["Uri Polat", "Keiko Mizobe", "Mark W. Pettet", "Takuji Kasamatsu", "Anthony M. Norcia"],
+  "year": 1998,
+  "venue": "Nature 391, 580-583",
+  "kind": "experimental-data",
+  "family": ["neuroscience-data"],
+  "tags": ["collinear-facilitation", "surround-suppression", "contrast-threshold", "orthogonal-flanks", "lateral-masking", "v1-single-unit", "additivity-test", "contrast-response-function", "cat-striate-cortex"],
+  "summary": "Single-unit recordings from cat striate cortex with Gabor patches test how flanks outside the classical receptive field change a cell's contrast-response function. Collinear flanks facilitate responses to near-threshold targets and suppress responses to high-contrast targets, and the switch tracks each cell's own contrast threshold rather than absolute contrast. Orthogonal flanks produce mostly suppression. The authors suggest this may be the cellular basis of human perceived collinear facilitation. They propose mechanisms in words only, with no quantitative model.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "collinear facilitation", "what_it_does": "Collinear flanks raise the response to a near-threshold target; facilitation dominates at or below about twice threshold.", "page": "2-3"},
+    {"name": "surround suppression", "what_it_does": "Collinear flanks lower the response to a high-contrast target; suppression dominates above about nine times threshold. Orthogonal flanks produce mostly suppression.", "page": "3"},
+    {"name": "subthreshold summation with an accelerating nonlinearity", "what_it_does": "Proposed, without a quantitative model, as the source of near-threshold facilitation from subthreshold flank inputs combined with weak CRF input.", "page": "4"},
+    {"name": "excitation-inhibition balance", "what_it_does": "Proposed as the source of high-contrast suppression, through the rising inhibitory share of the conductance; no values given.", "page": "4"},
+    {"name": "additivity test", "what_it_does": "Linear prediction of the target-alone response plus the flanks-alone response, compared with the three-patch response.", "page": "3-4"}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 14,
+    "not_printed": ["integration step size", "peristimulus histogram bin width", "significance level of the additivity test"],
+    "table_page": "4 (Methods; stimulus and analysis values also on pages 2 and 4)"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Collinear flanks facilitate near-threshold target responses and suppress high-contrast target responses in single V1 cells, with the switch relative to each cell's threshold.", "source_cited": "this paper, Figs 2-3"},
+    {"finding": "Collinear flanks give more facilitation than orthogonal flanks, and orthogonal flanks give mostly suppression (collinear versus orthogonal asymmetry).", "source_cited": "this paper, Table 1"},
+    {"finding": "Facilitation of near-threshold responses may be the cellular basis of perceptual collinear facilitation in humans.", "source_cited": "human perceptual work; the note names Polat and Sagi (1993, 1994) for psychophysics with comparable stimuli"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["No circuit, equation or quantitative model; the paper gives only qualitative and statistical constraints.", "The nonlinearity, inhibitory share and connection pattern are proposed in words without values."],
+    "what_a_port_needs_from_elsewhere": ["Circuit parameters and connection pattern from the authors or another group's model."]
+  },
+  "builds_on": [
+    {"work": "Mizobe et al. (1996)", "relation": "uses"},
+    {"work": "Polat and Sagi (1993, 1994)", "relation": "uses"},
+    {"work": "Hubel and Wiesel (1962)", "relation": "uses"},
+    {"work": "Norcia et al. (1985)", "relation": "cites-for-equations"},
+    {"work": "Victor and Mast (1991)", "relation": "cites-for-equations"},
+    {"work": "Levitt and Lund (1997)", "relation": "compares"},
+    {"work": "Cannon and Fullenkamp (1991, 1993)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Victor and Mast (1991), T2circ statistic", "Norcia et al. (1985), sweep method"],
+  "key_claims": [
+    {"claim": "Collinear flanks facilitate near-threshold responses and suppress high-contrast responses in single cat V1 cells.", "page": "2-3"},
+    {"claim": "The contrast dependence is relative to each cell's threshold; the trend across absolute target contrast is not significant.", "page": "3"},
+    {"claim": "Suppression appears to be a more general phenomenon than facilitation, since suppression increases under orthogonal flanks while facilitation decreases.", "page": "3-4"},
+    {"claim": "The cellular facilitation may be the basis of human perceived collinear enhancement.", "page": "4"}
+  ],
+  "limits_stated": [
+    "The trend across absolute target contrast is not significant, because facilitation still occurs at relatively high target contrasts.",
+    "The neural basis is open; the authors name two candidates (intrinsic horizontal connections or feedback, or both) without deciding.",
+    "The result differs from Levitt and Lund's annulus data; the authors' stimuli mainly gave facilitation just above threshold, and it is unclear whether Levitt and Lund's range was near threshold.",
+    "The simple and complex populations behaved similarly, but this rests on data not shown.",
+    "The paper gives no quantitative prediction."
+  ],
+  "open_points": [
+    "Flank contrast: the Results say 80% flanks; the Methods say 50% or 80% by threshold. Whether any Results cell used 50% is not stated.",
+    "Cell count: the Results give 83 cells with three or more contrasts; the Fig. 3 caption gives 128 of 304 threshold cases. The text does not define a case.",
+    "Fig. 3a bar heights at four or eight percent are about 23 and 46 by reading the figure, one below the printed n of 24 and 47.",
+    "Simple and complex similarity is asserted with the data not shown.",
+    "The Sengpiel et al. (1997) note added in proof gives one clause and no more detail.",
+    "The bibliographic end page 580-583 is not established by the supplied pages (page 584 carries references 11 to 30 and acknowledgements)."
+  ],
+  "lamina": {
+    "kernel": "The proposed accelerating nonlinearity for subthreshold summation is named in words only; no signal function or value is given.",
+    "pathway": "Excitation-inhibition balance with a rising inhibitory share at high contrast is a qualitative claim; no term, kernel or learning law is stated.",
+    "layer": "none; the paper names no cortical layer and no layer 6, 4 or 2/3 mechanism."
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Index quality", "Uncertain"]
+  },
+  "verdict_note": "The paper prints no model equations (none on PDF pages 1 to 5; only inline statistics), and it reports single-unit experimental data with its own qualitative mechanisms in words (PDF pages 2 to 4), so the verdict is not-a-model."
+}

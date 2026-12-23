@@ -1,0 +1,221 @@
+{
+  "tumbler": "1.12.411",
+  "title": "Neural control of interlimb oscillations I. Human bimanual coordination",
+  "authors": ["Grossberg", "Pribe", "Cohen"],
+  "year": 1997,
+  "venue": "Biological Cybernetics 77, 131-140 (technical report CAS/CNS-TR-94-021 in the page 1 footnote)",
+  "kind": "model",
+  "family": ["motor-control", "shunting-network-theory"],
+  "tags": [
+    "bimanual-coordination",
+    "cpg",
+    "on-center-off-surround",
+    "ellias-grossberg-oscillator",
+    "go-signal",
+    "seagull-effect",
+    "phase-transition",
+    "symmetry-breaking",
+    "shunting",
+    "g3-model",
+    "anti-phase",
+    "in-phase"
+  ],
+  "summary": "The paper builds a two-channel central pattern generator from shunting membrane cells with fast excitatory feedback and slow inhibitory feedback, coupled in a recurrent on-center off-surround network. Pulsed inputs drive the network in the four-property simulations. The authors report that it reproduces four properties of human bimanual coordination: the seagull effect with slips toward in-phase and anti-phase (Fig. 1B), anti-phase at low frequency switching to in-phase at high frequency (Fig. 2), no reverse switch (Fig. 3), and fluctuation during the switch. Figs. 5 to 8 show transitions in both directions under tonic arousal, depending on the inhibitory coefficients. The authors say the phase patterns emerge from the mechanisms and are not wired in.",
+  "named_models": [
+    "two-channel CPG model",
+    "one-channel Ellias-Grossberg-type oscillator (eqs. 11 and 12)",
+    "G3 model (GO gait generator, when one GO signal realizes the volitional input)"
+  ],
+  "mechanisms": [
+    {
+      "name": "shunting membrane cell with on-center off-surround coupling",
+      "what_it_does": "Each cell x_i has shunting excitation f(x_i) + I_i and recurrent inhibition through D_ij g(y_j); each cell excites only itself and inhibition acts through the lateral couplings D_ij.",
+      "page": 5
+    },
+    {
+      "name": "fast excitatory feedback with slow inhibitory gate",
+      "what_it_does": "Excitatory feedback f is fast. Inhibitory feedback g acts through a slow variable y that tracks the rectified x at rate E; oscillation needs E small.",
+      "page": 5
+    },
+    {
+      "name": "GO (arousal) input",
+      "what_it_does": "A scalar GO signal sets every cell's input I_i = I. It controls frequency and gait in the single-signal runs.",
+      "page": null
+    },
+    {
+      "name": "voltage-dependent gate term",
+      "what_it_does": "The term -y_i[x_i]^+ in eq. (2) makes alpha(x_i) voltage-dependent. The authors say it is needed for some gait transitions, such as walk-to-run in bipeds (Pribe et al. 1997).",
+      "page": 5
+    },
+    {
+      "name": "Hodgkin-Huxley form of the excitatory equation",
+      "what_it_does": "Eq. (5) rewrites eq. (1) as a membrane equation with conductances f(x_i) + I_i (excitatory) and sum_j D_ij g(y_j) (inhibitory), with reversal potentials B and -C.",
+      "page": 5
+    },
+    {
+      "name": "symmetry breaking for anti-phase",
+      "what_it_does": "Anti-phase at GO values too small or too large for symmetric in-phase oscillation comes from asymmetric D_ij, a stronger GO input to channel 2 (I_2 = I + delta), or a delayed GO onset (I_2(t) = I(t - delta)).",
+      "page": 9
+    }
+  ],
+  "equations": {
+    "numbered_count": 11,
+    "state_variables": ["x_1", "x_2", "y_1", "y_2", "x", "y"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 14,
+    "not_printed": [
+      "pulse input on-level (Figs. 2 and 3; text says only constant input level when on)",
+      "phase-detection threshold for Figs. 1B and 2 (0.35 is printed for Fig. 5 only)",
+      "spatial offset delta in I_2 = I + delta",
+      "left-side C in eq. (5), which the page does not define",
+      "one-channel D, defined only as the row sum of D_ij"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "LSODA (Petzold and Hindmarsh 1987), which switches between Adams and BDF methods, starting with Adams",
+    "step": "0.001",
+    "stated_on_page": "3 (step, in the Fig. 2 caption); 9 (lag delta = 0.001)"
+  },
+  "simulations": [
+    {
+      "name": "bimanual finger-tapping phase error",
+      "figure": "Fig. 1B",
+      "shows": "Seagull effect (larger phase error at intermediate phases) and slips toward in-phase and anti-phase, from the SD and mean-error plots against required relative phase (145 points per mean).",
+      "inputs_printed": false
+    },
+    {
+      "name": "anti-phase pulsed input at three frequencies",
+      "figure": "Fig. 2A to D",
+      "shows": "Anti-phase output at low frequency (0.1), fluctuation with no fixed phase at intermediate (0.65), in-phase output at high (0.85). Pulse duration 2.0.",
+      "inputs_printed": false
+    },
+    {
+      "name": "in-phase pulsed input at increasing frequency",
+      "figure": "Fig. 3",
+      "shows": "Output stays in-phase at all frequencies; no reverse bifurcation.",
+      "inputs_printed": false
+    },
+    {
+      "name": "two-channel phase transitions, tonic GO",
+      "figure": "Fig. 5",
+      "shows": "Three-dimensional map of oscillatory regions over D_ii, D_ij and I, with regions labelled anti-phase then in-phase and in-phase then anti-phase.",
+      "inputs_printed": true
+    },
+    {
+      "name": "frequency against GO for two coefficient sets",
+      "figure": "Fig. 6A and 6B",
+      "shows": "Panel A (D_ii = 0.8, D_ij = 0.45): in-phase then approach to an equilibrium between regimes. Panel B (D_ii = 1.3, D_ij = 0.55): anti-phase at low I, then in-phase. Values read by eye from the figure.",
+      "inputs_printed": true
+    },
+    {
+      "name": "traces at five GO values, first coefficient set",
+      "figure": "Fig. 7A to E",
+      "shows": "In-phase at I = 0.1, 0.25, 0.5; anti-phase with broad plateau-like humps at 0.95 and 1.15. In-phase precedes anti-phase as GO increases.",
+      "inputs_printed": true
+    },
+    {
+      "name": "traces at five GO values, second coefficient set",
+      "figure": "Fig. 8A to E",
+      "shows": "Anti-phase with sharp bimodal waveforms at the two lowest I, in-phase at the three highest. Anti-phase precedes in-phase; the text proposes waveform shape as an index of parameter position.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Seagull effect and slips toward in-phase and anti-phase in bimanual finger tapping",
+      "source_cited": "Yamanishi et al. 1980; Schoner and Kelso 1988; Tuller and Kelso 1989"
+    },
+    {
+      "finding": "In-phase movement at high and low frequency",
+      "source_cited": "Kelso 1984 (wrist); Tuller and Kelso 1989 (finger)"
+    },
+    {
+      "finding": "Anti-phase to in-phase transition at high frequency, with phase fluctuation, and no reverse switch",
+      "source_cited": "Kelso 1984; Kelso and Scholz 1985"
+    },
+    {
+      "finding": "Spinal-cat hind limbs moving from anti-phase to in-phase with increasing stimulation",
+      "source_cited": "Grillner and Zangger 1979"
+    },
+    {
+      "finding": "Quadruped trot-to-pace switch, which goes the other way",
+      "source_cited": "Pribe, Grossberg and Cohen 1997"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "pulse input on-level is not printed, so the Fig. 2 and Fig. 3 runs need a guessed value",
+      "phase-detection threshold for Figs. 1B and 2 is not printed (0.35 is printed for Fig. 5 only)",
+      "spatial offset delta in I_2 = I + delta has no numerical value (page 9)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a pulse on-level for the pulsed runs (Figs. 2 and 3)",
+      "a phase-detection threshold for Figs. 1B and 2",
+      "figure-only region boundaries of Figs. 5 and 6, matched by eye against the qualitative text targets on page 6"
+    ]
+  },
+  "builds_on": [
+    {"work": "Ellias and Grossberg 1975", "relation": "extends"},
+    {"work": "Grossberg 1982", "relation": "uses"},
+    {"work": "Hodgkin 1964", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1983", "relation": "cites-for-equations"},
+    {"work": "Hirsch 1989", "relation": "cites-for-equations"},
+    {"work": "Bullock and Grossberg 1988, 1991", "relation": "uses"},
+    {"work": "Pribe, Grossberg and Cohen 1997", "relation": "cites-for-equations"},
+    {"work": "Yamanishi, Kawato and Suzuki 1980", "relation": "compares"},
+    {"work": "Kelso, Scholz and Schoner 1988", "relation": "compares"},
+    {"work": "Schoner, Jiang and Kelso 1990", "relation": "compares"},
+    {"work": "Yuasa and Ito 1990", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Ellias and Grossberg 1975"
+  ],
+  "key_claims": [
+    {
+      "claim": "The four human bimanual properties emerge from shunting on-center off-surround dynamics driven by volitional inputs; the patterns are not explicitly represented or programmed in the network.",
+      "page": 1
+    },
+    {
+      "claim": "The same two-channel network produces both in-phase to anti-phase and anti-phase to in-phase transitions, in either direction.",
+      "page": 6
+    },
+    {
+      "claim": "The opponent CPG acts as a nonlinear low-pass filter, so at high input frequency its output converges to the response to a constant GO input.",
+      "page": "3-4"
+    },
+    {
+      "claim": "Parameters can be chosen so that the system locks into the anti-phase pattern whatever the phase of the pulsed input.",
+      "page": 9
+    }
+  ],
+  "limits_stated": [
+    "The anatomical site of the rate-limiting network is not established; it could lie anywhere from motor cortex to spinal cord (page 9).",
+    "Afferent feedback may not improve phase-locking to a time-varying input; the argument rests on the authors' simulations and on the claim that GO amplitude, not input phase, sets the rhythm (pages 3-4).",
+    "Shorter pulses did not reliably produce oscillations in both channels; all pulsed runs used duration 2.0 (page 2).",
+    "Figs. 5 to 8 use a tonic GO input with no pulses.",
+    "The model's ability to resolve a temporally changing input falls as the input frequency rises (page 3).",
+    "Gait simulations for walk, run, trot and pace are cited to Pribe, Grossberg and Cohen (1997) and not reproduced."
+  ],
+  "open_points": [
+    "The left-side C in eq. (5) is not defined on page 5; it appears there and as V^- = -C.",
+    "The one-channel x equation (cited as eq. 11) carries no visible tag on page 6. The text numbers twelve equations; tags are printed on eleven.",
+    "The pulse on-level and the phase threshold for Figs. 1B and 2 are not printed on any page.",
+    "The spatial offset delta in I_2 = I + delta has no numerical value.",
+    "Parameter values are chosen by hand as in Fig. 2; the paper names no fitting procedure and does not say which values come from data.",
+    "The boundaries of the Fig. 5 and Fig. 6 regions are figure-only; values read from Fig. 6 and the Fig. 2A peak (about 0.4) are approximate.",
+    "The GO level implied by a pulse train of given frequency is not given."
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Eq. (1) is the shunting rate form with constants A, B, C; eq. (4) gives the squared-rectified signal functions f and g."},
+    {"area": "pathway", "how": "Fast excitatory feedback and a slow inhibitory gate y (eq. 2) with a (1 - y) term; the authors add the voltage-dependent -y[x]^+ term to the gate."}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. It records Audit A, Audit B, an equation reconciliation (0 rows different, 0 values different), and two Codex reconciliation passes (3 material corrections in the first, 0 in the second after items were settled), with page views of all ten pages.",
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Equations"]
+  },
+  "verdict_note": "Fig. 7 (page 7) is the most completely specified run, but no page prints its run length: the traces run past t = 25 on an axis labelled only to 20, so the end time is missing and the verdict is partly, not yes."
+}

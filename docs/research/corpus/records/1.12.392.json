@@ -1,0 +1,386 @@
+{
+ "tumbler": "1.12.392",
+ "title": "View-Invariant Object Category Learning, Recognition, and Search: How Spatial and Object Attention are Coordinated Using Surface-Based Attentional Shrouds",
+ "authors": [
+  "Fazl, A.",
+  "Grossberg, S.",
+  "Mingolla, E."
+ ],
+ "year": 2008,
+ "venue": "Cognitive Psychology, in press (Boston University Technical Report CAS/CNS-TR-07-011, April 2007, revised April 2008)",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision"
+ ],
+ "tags": [
+  "artscan",
+  "attentional-shroud",
+  "category-reset",
+  "gain-field",
+  "log-polar-map",
+  "habituative-transmitter",
+  "inhibition-of-return",
+  "fuzzy-art",
+  "mismatch-reset",
+  "object-based-attention",
+  "supervised-name-learning",
+  "surface-contour-hotspots"
+ ],
+ "summary": "ARTSCAN is a model in which a Where stream (parietal) and a What stream (inferotemporal) cooperate during saccadic scanning to learn a view-invariant object category without a teacher. A surface-fitting attentional shroud, built from boundary-gated filling-in, keeps a category active while views of one object are learned; shroud collapse resets it. The two simulations reproduce the ordering of cued object-based reaction times from Brown and Denney (2007), and reach about 98% test accuracy on a 10-letter scene at full supervision, using about 1022 view neurons and 12 object neurons. The stimuli are planar, black-and-white and at one depth, and the two streams were simulated separately.",
+ "named_models": [
+  "ARTSCAN",
+  "Fuzzy ART",
+  "Fuzzy ARTMAP",
+  "FACADE",
+  "BCS/FCS",
+  "SOS"
+ ],
+ "mechanisms": [
+  {
+   "name": "Log-polar cortical magnification",
+   "what_it_does": "Maps retina to V1 by W = b log(Z + a) with b = 7 and a = 0.3; receptive fields from a Voronoi tessellation normalised by area.",
+   "page": 42
+  },
+  {
+   "name": "LGN on and off cells",
+   "what_it_does": "Shunting on-centre off-surround and off-centre on-surround cells with Gaussian kernels; polarity-insensitive cells rectify and threshold at 0.2.",
+   "page": 43
+  },
+  {
+   "name": "Boundary-gated filling-in",
+   "what_it_does": "Surface activity diffuses with permeability set by boundary activity (P = 10^4 / (1 + 40(B_pq + B_ij))); attentional input spreads over the closed surface.",
+   "page": 45
+  },
+  {
+   "name": "Surface-contour feedback to boundaries",
+   "what_it_does": "Rectified on-centre and off-centre Gaussian networks on filled-in surface activity feed back to boundaries, multiplicatively boosting the attended surface.",
+   "page": 44
+  },
+  {
+   "name": "Head-centric attentional shroud",
+   "what_it_does": "A gain field maps retinotopic surface input and eye position into head-centric attention; shunting attention cells with lateral excitation and long-range inhibition form a shroud over one surface.",
+   "page": 23
+  },
+  {
+   "name": "Habituative transmitter gates",
+   "what_it_does": "Depleting transmitters on the attention, eye-movement and object pathways; they give inhibition of return, shroud habituation and saccade target habituation.",
+   "page": 49
+  },
+  {
+   "name": "Eye-movement map",
+   "what_it_does": "Winner-take-all over surface-contour output sends saccades to hotspots on the attended surface.",
+   "page": 25
+  },
+  {
+   "name": "Category reset (Where stream)",
+   "what_it_does": "A tonic reset population is inhibited by total spatial attention; it fires when shroud activity falls below threshold, so shroud collapse resets the category.",
+   "page": 49
+  },
+  {
+   "name": "View categories by Fuzzy ART",
+   "what_it_does": "Complement-coded, attention-modulated boundary inputs are classified by fuzzy overlap with vigilance; the fuzzy ART update uses beta = 1.",
+   "page": 50
+  },
+  {
+   "name": "Object categories and integrators",
+   "what_it_does": "Object category neurons receive view input and name feedback; integrators accumulate habituatively gated pulses from their category.",
+   "page": 51
+  },
+  {
+   "name": "Name categories and teaching signal",
+   "what_it_does": "Shunting centre-surround competition among name neurons with a teaching signal that is 0 or 1 for each category.",
+   "page": 52
+  },
+  {
+   "name": "Mismatch reset",
+   "what_it_does": "Fires when the teaching signal is not suppressed by active name neurons; raises vigilance (eq. 38). Without a teaching signal it does not fire.",
+   "page": 52
+  },
+  {
+   "name": "Double-gated instar learning",
+   "what_it_does": "View-to-object, object-to-name and name-to-object weights learn by instar rules gated by activity, at rates 50, 50 and 24.",
+   "page": 53
+  },
+  {
+   "name": "Name priming",
+   "what_it_does": "Active name neurons bias object categories through top-down attentional feedback, argued to compress view memory during supervised learning; not simulated as a separate result.",
+   "page": 29
+  },
+  {
+   "name": "Inhibition of return (two mechanisms)",
+   "what_it_does": "Habituation of the shroud and inhibition of the fixated location on the eye-movement map.",
+   "page": 36
+  }
+ ],
+ "equations": {
+  "numbered_count": 48,
+  "state_variables": [
+   "X (membrane potential)",
+   "z, Z (polarity-insensitive and thresholded cells)",
+   "S (filled-in surface)",
+   "B (object boundary)",
+   "C (surface contour)",
+   "I (gain-field cells)",
+   "A^I (attention interneurons)",
+   "A (spatial attention cells)",
+   "y^A (attention transmitter)",
+   "E (eye-movement map)",
+   "y^E (eye-movement transmitter)",
+   "V_i (view categories)",
+   "O_i (object categories)",
+   "y^O (object transmitter)",
+   "Q_i (object integrators)",
+   "N_i (name categories)",
+   "R_WHERE, R_WHAT (reset signals)",
+   "W^BV, W^VO, W^ON, W^NO (adaptive weights)"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": null,
+  "not_printed": [
+   "C_m",
+   "E_excit",
+   "E_inhib (equations 1 to 3, used only by the generic membrane form)",
+   "gamma_leak (constant with no printed value)",
+   "role and value of the K^- factor in equation (19)",
+   "numerical time step",
+   "eta (hemi-retina radius, Appendix 2)",
+   "beta (V1 padding, Appendix 2)"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": false
+ },
+ "simulations": [
+  {
+   "name": "Cued object-based reaction-time simulation",
+   "figure": "13 and 14",
+   "shows": "Reaction-time ordering for valid, intra-object, inter-object and object-to-location shifts, following Brown and Denney (2007); the same parameters as the letter database; simulated RT scaled so valid RT equals the data.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Letter learning in a cluttered scene",
+   "figure": "15",
+   "shows": "With 100% supervision about 98% test accuracy, 1022 view neurons and 12 object neurons from about 6600 views; accuracy falls with less supervision; with category reset off, accuracy is at chance (10%).",
+   "inputs_printed": true
+  },
+  {
+   "name": "Where and What stream dynamics",
+   "figure": "10, 11, 12",
+   "shows": "Boundary feedback sharpening the foveated letter (Fig. 10); shroud moving from E to L as the transmitter depletes (Fig. 11); mismatch reset firing after 0.20 s in a three-view, two-object What-stream run (Fig. 12).",
+   "inputs_printed": null
+  },
+  {
+   "name": "Small-scene check of the Where stream (C7)",
+   "figure": null,
+   "shows": "Shroud forms on one letter, breaks and moves to another in scenes of two to four letters; hotspots visited serially; reset active only when shroud breaks. The paper says this checks the equations and is not one of the two simulations.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Valid shifts are fastest; among invalid cued shifts, intra-object shifts are earliest and the two between-object conditions are similar (inter-object 369 +/- 10 ms, object-to-location 376 +/- 9 ms, p > .87).",
+   "source_cited": "Brown and Denney (2007)"
+  },
+  {
+   "finding": "Engagement is not the time-limiting step; the intra-object advantage comes from not having to disengage when attention moves within an object.",
+   "source_cited": "Brown and Denney (2007)"
+  },
+  {
+   "finding": "Posner's move, engage and disengage operations of visual attention.",
+   "source_cited": "Posner (1980); Posner, Walker, Friedrich and Rafal (1984, 1987)"
+  },
+  {
+   "finding": "Inhibition of return. The paper says the model explains it through two mechanisms but does not test it by simulation.",
+   "source_cited": "Grossberg and Kuperstein (1986); Grossberg (1978a, 1978b)"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "No numerical integration scheme, solver or time step is stated on any page.",
+   "C_m, E_excit and E_inhib are not printed; the generic membrane form (1) to (3) needs them.",
+   "Gain-field weights are fixed, and the training that the paper says produced them is not described (p. 47).",
+   "The index convention for W^ON conflicts between eq. (47), eq. (43) and the C6 text (p. 53).",
+   "Appendix 2 radius eta and padding beta have no printed values; the role of the K^- factor in eq. (19) is not stated.",
+   "Teaching-signal timing is given only for the Figure 12 run; eye-position timing only for the separated What-stream run (p. 54).",
+   "The What-stream hotspot rule substitutes for the Where-stream dynamics, so a port running the full Where stream would have to reproduce the figure results without it."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "An integration scheme and time step, not supplied by the paper.",
+   "Values for C_m, E_excit and E_inhib, or a decision to use only the specialised equations (7) to (48), which carry their own coefficients.",
+   "The training procedure behind the fixed gain-field weights, or a fixed-weight port that takes weights from eqs. (21) to (23).",
+   "A resolved index convention for W^ON.",
+   "Values for the Appendix 2 radius and padding."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg, Mingolla and Ross (1994)",
+   "relation": "extends"
+  },
+  {
+   "work": "Fazl, Grossberg and Mingolla (2004, 2005, 2006)",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Grossberg (1987, 1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter, Grossberg and Reynolds (1991)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg, Hwang and Mingolla (2002)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1972, 1980b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1994, 2003); Grossberg and Mingolla (1985c); Grossberg and Yazdanbakhsh (2005); Kelly and Grossberg (2000); Fang and Grossberg (2008); Raizada and Grossberg (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Schwartz (1980)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Todorovic (1988)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Egly, Driver and Rafal (1994)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown and Denney (2007)",
+   "relation": "compares"
+  },
+  {
+   "work": "Mingolla, Ross and Grossberg (1999)",
+   "relation": "compares"
+  },
+  {
+   "work": "Itti and Koch (2001)",
+   "relation": "compares"
+  },
+  {
+   "work": "Riesenhuber and Poggio (1999)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1973), membrane equation (p. 42)",
+  "Schwartz (1980), log-polar form (p. 42)",
+  "Grossberg and Todorovic (1988), boundary equations (p. 44; the authors say they are similar to eqs. 7 to 12)",
+  "Carpenter et al. (1992), Fuzzy ART form used for view categories (p. 50)",
+  "Grossberg, Hwang and Mingolla (2002), double-gated instar learning (p. 53)"
+ ],
+ "key_claims": [
+  {
+   "claim": "A surface-fitting attentional shroud, formed in head-centric attention from pre-attentive surface filling-in, keeps an object category active while its views are associated with it, and is released to start another object.",
+   "page": 13
+  },
+  {
+   "claim": "Shroud collapse resets the object category, and a mismatch between the predicted name and the teaching signal resets it too.",
+   "page": 49
+  },
+  {
+   "claim": "Surface-contour hotspots direct saccades to informative features of the attended surface.",
+   "page": 25
+  },
+  {
+   "claim": "The same mechanisms account for attention moving, engaging and disengaging.",
+   "page": 25
+  },
+  {
+   "claim": "Inhibition of return has two contributing mechanisms: shroud habituation and inhibition of the fixated location on the eye-movement map.",
+   "page": 36
+  },
+  {
+   "claim": "The model combines four known mechanisms: compressive space-variant representation, boundary-surface interaction, spatial attention with scanning eye movements, and view-based learning and recognition.",
+   "page": 35
+  }
+ ],
+ "limits_stated": [
+  "Simulates one depth plane of planar stimuli; 3D shrouds and multiple shrouds are left to future work (pp. 8, 38-39).",
+  "No 3D boundary completion, oriented simple cells, ocularity, disparity or colour (pp. 21, 40).",
+  "The database has no illusory or missing contours and no occlusion (p. 21).",
+  "No top-down control of eye movements from FEF (p. 16).",
+  "The Where and What streams were simulated separately (p. 53).",
+  "Overlapping-figure and figure-ground cases are not simulated (pp. 38-39).",
+  "Lacks a temporal-order working memory and list chunking, which the authors judge needed for the Prinzmetal and Keysar (1989) effect, and a surface representation that codes colour and depth (p. 40).",
+  "The text calls the model \"undoubtedly incomplete\" (p. 41)."
+ ],
+ "open_points": [
+  "Abstract gives a compression of 430; the body does not state how it was computed.",
+  "Abstract gives 98.1% accuracy; the body gives 98%. The decimal is not settled by the page.",
+  "Figure 15 values for the other supervision regimens, and Figure 14 bars, are read by eye against unlabelled axes.",
+  "Eq. (47) uses i for both Q and N, which conflicts with eq. (43) and the C6 text.",
+  "Appendix 2 cites Equation (3) for the log-polar map, which is printed as eq. (4); Section 7.1 cites eqs. (4) to (6).",
+  "Section 7.3 names the view classifier Fuzzy ARTMAP; Appendix C1 gives the Fuzzy ART equations. The text does not reconcile them.",
+  "Psi(0) = 1 in eq. (38) at zero reset activity, against the text's baseline vigilance; both kept as printed.",
+  "Text gives -45 to +45 degrees in 5-degree steps (19 settings) but describes 20 rotations.",
+  "The RT criterion is a threshold on summed activity with no numerical value.",
+  "Page 38 says only Egly et al. (1994) data were quantitatively simulated; page 31 names Brown and Denney (2007).",
+  "The authors call K_E much larger than K_A (p. 49); the printed values give a ratio of about 1.4.",
+  "Eq. (19) prints a K^- factor whose role is not given.",
+  "Integration scheme, step size and solver are not stated.",
+  "Venue lacks volume and pages; the extracted text gives only \"in press\"."
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "Shunting attention cells (eq. 29), the threshold-linear signal h (eq. 27) and the sigmoid f (eq. 28), and the shunting object and name dynamics (eqs. 40, 43)."
+  },
+  {
+   "area": "pathway",
+   "how": "Habituative transmitter gates (eqs. 32, 34, 42), double-gated instar learning (eqs. 46 to 48) and the Gaussian lateral excitation and inhibition kernels (eqs. 30, 31)."
+  },
+  {
+   "area": "match",
+   "how": "Fuzzy ART choice and vigilance with mismatch reset (eqs. 36 to 38, 45) and category reset (eq. 35), the ART search-and-reset pattern the paper calls its What-stream classifier."
+  },
+  {
+   "area": "learning",
+   "how": "Fuzzy ART boundary-to-view update (eq. 39, beta = 1), instar rules for view-to-object, object-to-name and name-to-object weights (eqs. 46 to 48), and the teaching signal for supervised name learning (eq. 44)."
+  },
+  {
+   "area": "fillingin",
+   "how": "Boundary-gated surface diffusion (eqs. 15, 16) and the surface-contour feedback to boundaries (eqs. 13, 14, 17 to 19)."
+  },
+  {
+   "area": "layer",
+   "how": "None. The paper names no layer 6, 4 or 2/3 role in its equations; layer 4 appears only as a predicted target for volitional inhibition (pp. 39 to 40)."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equations (eq. 47 index; Appendix 2 citation of Equation (3))",
+   "Simulations (Figure 14 and Figure 15 values read by eye)",
+   "Claims (K_E against K_A ratio, p. 49)",
+   "Parameters (fitted, chosen or taken from data: the origin of b = 7, a = 0.3 and the Where-stream selection)"
+  ]
+ },
+ "verdict_note": "The equations (1 to 48) are printed, but no integration scheme or time step is stated on any page viewed, and the reaction-time threshold has no numerical value (pp. 31, 33), so every reported simulation needs a procedure chosen from outside the paper."
+}

@@ -1,0 +1,218 @@
+{
+  "tumbler": "1.12.367",
+  "title": "Nonlinear Neural Networks: Principles, Mechanisms, and Architectures",
+  "authors": ["Grossberg, S."],
+  "year": 1988,
+  "venue": "Neural Networks, Vol. 1, pp. 17-61 (Pergamon Journals Ltd.)",
+  "kind": "model",
+  "verdict_note": "No reported simulation has every constant and procedure printed: the ART 1 equations are absent (Figure 7, cited to Carpenter and Grossberg 1987a), the VITE and PUP constants are unvalued and no integration method or step is stated (Figure 10, p. 31 printed 47), and the Figure 12 muscle plant is not given (Figure 15, p. 36 printed 52).",
+  "family": [
+    "shunting-network-theory",
+    "art-unsupervised",
+    "motor-control",
+    "learning-laws",
+    "list-chunking-masking-field"
+  ],
+  "tags": [
+    "cohen-grossberg",
+    "liapunov-function",
+    "shunting-network",
+    "automatic-gain-control",
+    "noise-saturation-dilemma",
+    "quenching-threshold",
+    "masking-field",
+    "bsb-model",
+    "art-1",
+    "vite",
+    "pup",
+    "hmi-avc"
+  ],
+  "summary": "A review by Grossberg of his own continuous nonlinear network work and of related binary and linear models. It gives a general short-term-memory class (Cohen-Grossberg) with a Liapunov function, and shows that the additive, shunting, BSB, McCulloch-Pitts, Boltzmann, Hartline-Ratliff-Miller, masking field, BAM and Volterra-Lotka models are special cases. It treats ignition and jump sets for competitive systems, shunting automatic gain control and the noise-saturation dilemma, and ART 1 as a stable learning architecture contrasted with back propagation. It also covers sensory-motor circuits (VITE, PUP, HMI, push-pull learning). The paper reports no new simulation; its figures are reprints from earlier work or schematics.",
+  "named_models": [
+    "Cohen-Grossberg model",
+    "additive model",
+    "shunting network",
+    "brain-state-in-a-box (BSB) model",
+    "McCulloch-Pitts model",
+    "Boltzmann machine",
+    "Hartline-Ratliff-Miller model",
+    "shunting cooperative-competitive network",
+    "masking field",
+    "bidirectional associative memory (BAM)",
+    "Volterra-Lotka, Gilpin-Ayala and Eigen-Schuster equations",
+    "May-Leonard voting model",
+    "ART 1",
+    "VITE",
+    "PUP",
+    "HMI (adaptive vector encoder)",
+    "push-pull opponent learning",
+    "back propagation (contrast case)"
+  ],
+  "mechanisms": [
+    {"name": "Cohen-Grossberg general STM model with Liapunov function", "what_it_does": "Gives one STM equation class, d/dt x_i = a_i(x_i)[b_i(x_i) - sum_j c_ij d_j(x_j)], with a Liapunov function (eqs 13 to 18) that covers the content-addressable memory models listed in Section 9.", "page": 25},
+    {"name": "Shunting on-center off-surround interaction", "what_it_does": "Feedforward and feedback shunting networks in which excitation and inhibition multiply the bounded activity by a gain term (eqs 9, 92 to 96, 101 to 106).", "page": 34},
+    {"name": "Automatic gain control and total activity normalization", "what_it_does": "Steady-state activity x_i = theta_i B I/(A+I) with total activity BI/(A+I), so activity stays bounded as input load varies (Section 13).", "page": 33},
+    {"name": "Noise-saturation dilemma and shift property of response curves", "what_it_does": "Log-coordinate response x_i(K_i, J_i) that shifts by a fixed amount with background intensity (eqs 97 to 99).", "page": 35},
+    {"name": "Membrane equation interpretation of shunting", "what_it_does": "Rewrites the shunting equation as a membrane equation with conductances g+, g-, g^P and reversal potentials (eq 100); the reduction sets C = 1 and V^- = V^P = 0.", "page": 35},
+    {"name": "Sigmoid feedback with quenching threshold", "what_it_does": "Feedback signal f(w) = C w g(w) with a threshold QT below which noise is suppressed and total activity is quantized (eqs 101 to 108).", "page": 38},
+    {"name": "Ignition, jump sets and jump cycles for competitive systems", "what_it_does": "Liapunov functional L(x_t) = integral of M+ (eq 76) with jump sets J_ij (eq 78); finite integral gives convergence, infinite integral gives a jump cycle and sustained oscillation (eqs 79 to 81).", "page": 30},
+    {"name": "Masking field", "what_it_does": "Multiple-scale, self-similar field with an inhibitory coefficient |K|(1 + |K intersect J|) that depends on set sizes (eqs 52 to 61, Figure 3).", "page": 28},
+    {"name": "Bidirectional associative symmetrisation", "what_it_does": "Closes a top-down loop with the same weights so the joint augmented system is symmetric (eqs 62 and 63).", "page": 29},
+    {"name": "ART matching rule with reset and hypothesis testing", "what_it_does": "F1 and F2 stages with bottom-up and top-down LTM, gain control and an orienting subsystem that resets F2 after mismatch; described in prose, with no ART 1 equations printed (Section 17, Figures 5 and 6).", "page": 39},
+    {"name": "Top-down expectation and approximate-match learning", "what_it_does": "Learns top-down expectations and tunes bottom-up filters at a slower rate than STM; vigilance controls discrimination (Section 17 items I, P).", "page": 43},
+    {"name": "LTM learning laws", "what_it_does": "Passive-decay and gated-decay trace equations (eqs 10 and 11), and the autoreceptive associative law (eq 122).", "page": 23},
+    {"name": "VITE difference vector and present position command", "what_it_does": "V_i driven by target minus present position, and P_i integrated from the GO signal G(t) (eqs 109 and 110, Figure 9).", "page": 46},
+    {"name": "PUP passive update", "what_it_does": "Pauser-gated present position command and an adaptive gain z_i with an outflow-inflow match (eqs 111 to 113, Figure 13); the text calls it a hypothesis.", "page": 50},
+    {"name": "HMI adaptive vector encoder", "what_it_does": "Matches a light-activated target S_j with a corollary discharge I_i through LTM traces z_ji, with a gate G (eqs 114 to 117).", "page": 50},
+    {"name": "Push-pull opponent processing", "what_it_does": "Two opposed LTM traces z_R and z_L updated by an odd error function L(E_n) (eqs 118 to 121).", "page": 51},
+    {"name": "Presynaptic autoreceptor competition", "what_it_does": "Competition among LTM traces that converge on one target cell (eq 122).", "page": 55},
+    {"name": "Self-regulating target position map (match-invariants)", "what_it_does": "Learns a position map in head coordinates from correlated retinal and eye positions (Section 20, Figures 17 to 20).", "page": 51}
+  ],
+  "equations": {
+    "numbered_count": 118,
+    "state_variables": [
+      "x_i (STM activity)",
+      "z_ij (LTM trace)",
+      "y_i (exchange variable, BSB and masking forms)",
+      "V (Liapunov function)",
+      "V_i (VITE difference vector)",
+      "P_i (present position command)",
+      "M_i (outflow-inflow match)",
+      "z_R and z_L (push-pull LTM traces)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F (masking and BSB bound)",
+      "G",
+      "H",
+      "alpha",
+      "beta",
+      "gamma",
+      "delta",
+      "epsilon",
+      "tau",
+      "theta_i",
+      "p",
+      "q",
+      "coefficients A_ij, B_ij, C_ij, D_ij, E_ij, F_ij, G_ij, T_ij, k_ij, r_ij",
+      "membrane saturation points V+ and V-, V^P",
+      "May-Leonard alpha and beta (constraints only)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "ART 1 alphabet learning", "figure": "Figure 7", "shows": "Learned critical feature patterns for the first 20 letters at two vigilance levels, rho = .5 and rho = .8, each acting as a prototype for its exemplars. Reprinted from Carpenter and Grossberg 1987a.", "inputs_printed": true},
+    {"name": "Synchronous multijoint arm movement under a GO signal", "figure": "Figure 10", "shows": "20 and 60 unit movements with equal GO signals have equal duration (560 ms) and superimposable velocity profiles after rescaling. Reprinted from Bullock and Grossberg 1987a.", "inputs_printed": true},
+    {"name": "Saccadic error correction", "figure": "Figure 15", "shows": "Errors fall from a noisy negative band before learning to near zero after learning, over 100 trials before and 100 after, with undershoot and overshoot. From Grossberg and Kuperstein 1986.", "inputs_printed": null},
+    {"name": "Self-regulating target position map", "figures": "Figures 19 and 20", "shows": "LTM values against position for random initial traces (Figure 19) and zero initial traces (Figure 20); panel (f) is a V-shaped map in both. From Grossberg and Kuperstein 1986.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Synchronous multijoint arm trajectories and invariance of movement duration across movement sizes under equal GO signals", "source_cited": "Bullock and Grossberg 1987a (Figure 10); Bullock and Grossberg (in press-a) for VITE"},
+    {"finding": "Passive versus active movement and postural update", "source_cited": "Bullock and Grossberg (in press-b) for PUP"},
+    {"finding": "Saccadic error correction with undershoot and overshoot", "source_cited": "Grossberg and Kuperstein 1986"},
+    {"finding": "Self-regulating target position maps", "source_cited": "Grossberg and Kuperstein 1986"},
+    {"finding": "Alphabet learning under two vigilance levels", "source_cited": "Carpenter and Grossberg 1987a"},
+    {"finding": "Brightness constancy, brightness contrast, the Weber-Fechner law and the shift of response curves with background intensity", "source_cited": "Werblin 1971; Iverson and Pavel 1981"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "ART 1 dynamics are described in prose and cited, not printed as equations",
+      "Parameter values are absent for every model except the two figure conditions, the Figure 15 trial counts, the membrane reduction and the BSB specialisation",
+      "The output vector V and the HMI learning gain are untagged displays, and their constants are not given",
+      "Equation (3) decay sign is not legible",
+      "The muscle plant nonlinearity in Figure 12 is not stated",
+      "A masking field port must choose |J| and the family K, and the text does not say whether the asymmetric coefficient in eq 53 is realised by the F1 to F2 traces",
+      "The sigmoid signal function is a class of functions in eq 107, not one exact function"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "ART 1 STM and LTM equations from Carpenter and Grossberg 1987a",
+      "Parameter values and the masking field family from Cohen and Grossberg 1986, 1987",
+      "Muscle linearization plant and the HMI and Figure 15, 19, 20 simulation conditions from Grossberg and Kuperstein 1986",
+      "VITE and PUP constants from Bullock and Grossberg (in press-a, in press-b)",
+      "A numerical method and step size chosen by the port, since none is stated"
+    ]
+  },
+  "builds_on": [
+    {"work": "Cohen and Grossberg 1983", "relation": "extends"},
+    {"work": "Grossberg 1973", "relation": "uses"},
+    {"work": "Grossberg 1976a, 1976b", "relation": "uses"},
+    {"work": "Carpenter and Grossberg 1987a", "relation": "uses"},
+    {"work": "Grossberg and Kuperstein 1986", "relation": "uses"},
+    {"work": "Bullock and Grossberg (in press-a, in press-b)", "relation": "uses"},
+    {"work": "Bullock and Grossberg 1987a", "relation": "uses"},
+    {"work": "Cohen and Grossberg 1986, 1987", "relation": "uses"},
+    {"work": "Grossberg 1978d", "relation": "uses"},
+    {"work": "Hopfield 1984", "relation": "uses"},
+    {"work": "Golden 1986", "relation": "uses"},
+    {"work": "Kosko 1987; Kosko and Guest (in press)", "relation": "uses"},
+    {"work": "May and Leonard 1975", "relation": "uses"},
+    {"work": "Hartline and Ratliff 1963; Ratliff, Hartline and Miller 1963", "relation": "uses"},
+    {"work": "McCulloch and Pitts 1943", "relation": "uses"},
+    {"work": "Ackley, Hinton and Sejnowski 1985", "relation": "compares"},
+    {"work": "Rumelhart, Hinton and Williams 1986; Werbos 1974", "relation": "compares"},
+    {"work": "Amit, Gutfreund and Sompolinsky 1987", "relation": "compares"},
+    {"work": "Rescorla and Wagner 1972; Sutton and Barto 1981", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg 1987a (ART 1 equations, which this text does not print)",
+    "Grossberg and Kuperstein 1986 (muscle plant nonlinearity in Figure 12 and the conditions of Figures 15, 19 and 20)",
+    "Cohen and Grossberg 1986, 1987 (masking field simulations and parameter choice)"
+  ],
+  "key_claims": [
+    {"claim": "A single class of networks (Cohen-Grossberg) covers many content-addressable memory models, and its Liapunov function gives absolute stability of the memory under parameter change", "page": 25},
+    {"claim": "ART 1 avoids the capacity, noise and oscillation catastrophes that the text attributes to autoassociators and to back propagation", "page": 40},
+    {"claim": "Shunting networks solve the noise-saturation dilemma", "page": 33},
+    {"claim": "The VITE circuit quantitatively explains a large body of data on synchronous multijoint trajectories", "page": 46},
+    {"claim": "The PUP and HMI circuits account for passive posture updates and adaptive linearization of muscle plants; the text calls these mechanisms hypotheses", "page": 49}
+  ],
+  "limits_stated": [
+    "No global theorem has been proved for mixed cooperative-competitive networks used in visual segmentation",
+    "The quenching threshold of general cooperative-competitive networks is not computed",
+    "How a shunting module self-organises in vivo is called a profound open problem",
+    "The VITE circuit alone is not sufficient for variable-speed, variable-load arm movement and needs parallel circuits (Section 18)",
+    "The autoassociator capacity is about 0.15n (Section 17 item D)",
+    "The market result shows stable prices and break-even firms but does not say which firms will gain"
+  ],
+  "open_points": [
+    "Equation (3): the sign of the decay term is not legible at 200 or 300 dpi and stays unconfirmed",
+    "Labels (77), (90), (115) and (116) are not printed; the numbers are the note's assignment, and the market display and HMI displays are untagged",
+    "ART 1 equations are not in the paper",
+    "Whether the Figure 15 and Figure 19 simulation conditions match Grossberg and Kuperstein 1986 exactly cannot be checked from this text",
+    "Image views are disputed for pages 25, 27, 31 to 33, 36 to 38 and 40; pages 24, 28 and 29 had no image view"
+  ],
+  "lamina": [
+    "kernel: the shunting rate and signal functions (eqs 9, 92 to 96, 101 to 108, and the Cohen-Grossberg form eqs 13 to 14) bear directly on the kernel",
+    "pathway: LTM laws (eqs 10, 11, 122), push-pull learning (eqs 118 to 121) and the gated feedback signal families bear on pathway terms and learning laws",
+    "layer: none; the note records no layer 6, 4 or 2/3 assignment in this paper",
+    "cartword: none stated",
+    "listparse: the masking field (eqs 52 to 61) has an inhibitory coefficient that depends on set sizes |J| and |K|; the note does not link it to listparse",
+    "kg14: none stated",
+    "laminart: none stated",
+    "lightness: none",
+    "fillingin: none",
+    "match: ART matching rule with reset and hypothesis testing (Section 17), described in prose with no equations printed",
+    "learning: instar and outstar LTM laws and the ART learning phase (eqs 10, 11, 122; Section 17)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equations (equation 3 sign; labels 77, 90, 115, 116 not printed)",
+      "Page views (disputed pages 25, 27, 31 to 33, 36 to 38, 40)",
+      "Pages to view"
+    ]
+  }
+}

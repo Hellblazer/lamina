@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.530",
+  "headline": "Figure 3 exemplar trial (PDF p. 12): a 20-cell spiking ramp with interneuron-mediated inhibition leaves a partial contrast-enhanced pattern that persists after input offset, the basis of the abstract's 800 ms persistence claim.",
+  "headline_page": "12",
+  "equations_complete": true,
+  "missing_total": 5,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "one_line": "Recurrent spiking pyramidal-cell network whose AHP currents set the sigmoid; the headline run shows a partial ramp pattern persisting 800 ms or longer after input offset.",
+  "quantitative_target": true,
+  "state_variables": 8,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 2,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "items": [
+    {
+      "item": "Absolute fAHP, mAHP and sAHP conductances that realise threshold -1.5 and slope -4.0 in the Figure 3 cell; only per-unit changes are printed, and the page 5 and page 16 sign rules for AHP-driven threshold and slope disagree",
+      "class": "constant",
+      "page": "13, 16",
+      "status": "named_source_not_held",
+      "source": "Palma, Grossberg and Versace (2011), named in Relations as the source of the threshold and slope mapping; not in the collection (titles.tsv has no Palma 2011 entry)",
+      "where": "p. 13 gives the Figure 3 settings; p. 16 gives the unit changes"
+    },
+    {
+      "item": "Initial membrane potentials of the somatic, proximal and distal compartments, and initial values of the Na and K gates (m, h, n) for each spiking cell",
+      "class": "initial-condition",
+      "page": "6 to 11",
+      "status": "no_source",
+      "source": "none; the paper points nowhere for these starting values",
+      "where": "not printed on any page (note: initial compartment states counted and left)"
+    },
+    {
+      "item": "Initial values of the transmitter variable R and the saturating-differentials states g_SD for every synapse and every AHP current",
+      "class": "initial-condition",
+      "page": "8",
+      "status": "no_source",
+      "source": "none; the paper points nowhere for these starting values",
+      "where": "not stated on any page"
+    },
+    {
+      "item": "Phase of the regular spike trains that form the ramp input",
+      "class": "input",
+      "page": "11",
+      "status": "no_source",
+      "source": "none; the paper gives frequencies (up to 200 Hz in 10 Hz steps) but no phase",
+      "where": "p. 11 gives the frequency steps only"
+    },
+    {
+      "item": "Relative and absolute solver tolerances for the variable-step Dormand-Prince integration",
+      "class": "numerical-procedure",
+      "page": "13",
+      "status": "no_source",
+      "source": "none; the paper names Simulink and Dormand-Prince but prints no tolerance",
+      "where": "p. 13 prints the 0.02 ms maximum step only"
+    }
+  ]
+}

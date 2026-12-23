@@ -1,0 +1,204 @@
+{
+  "tumbler": "1.12.529",
+  "verdict_note": "The routing-by-agreement dynamics that define the CapsNet are described in words and cited to Sabour et al. 2017 with no equation printed (p. 4), and the margin constants m+, m- and lambda are referred to that paper (p. 13), so the equations needed to build the model are not in this paper, though its loss equations (1) to (7) are printed (pp. 13, 15).",
+  "title": "Capsule networks as recurrent models of grouping and segmentation",
+  "authors": ["Doerig A", "Schmittwilken L", "Sayim B", "Manassi M", "Herzog MH"],
+  "year": 2020,
+  "venue": "PLoS Computational Biology 16(7): e1008017",
+  "kind": "model",
+  "family": ["deep-learning-or-transformer", "boundary-surface-vision", "neuroscience-data"],
+  "tags": [
+    "capsule-network",
+    "routing-by-agreement",
+    "crowding",
+    "uncrowding",
+    "grouping-segmentation",
+    "margin-loss",
+    "vernier-offset",
+    "recurrent-routing",
+    "reconstruction-decoder"
+  ],
+  "summary": "Doerig and colleagues train capsule networks (CapsNets) with routing by agreement on verniers and on groups of one, three or five identical shapes, never on verniers presented with shapes, then test them on crowding stimuli. The CapsNets reproduce crowding, uncrowding and the failure of uncrowding with alternating flankers, with a few exceptions. Feedforward CNNs and CNNs with lateral or top-down recurrence, trained the same way, do not. Experiment 2 adds human psychophysics: vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms, and with line flankers it does not. CapsNets trained with 8 routing iterations reproduce this when tested with 1 to 8 iterations. The authors read recurrent routing as grouping and segmentation.",
+  "named_models": ["CapsNet", "ffCNN", "recurrent CNN"],
+  "mechanisms": [
+    {
+      "name": "routing by agreement",
+      "what_it_does": "Iterative coupling between primary and secondary capsule layers; the authors state it is equivalent to recurrent processing and read it as grouping and segmentation. The algorithm is cited to Sabour et al. 2017 and no dynamical equation is printed.",
+      "page": 4
+    },
+    {
+      "name": "primary capsule receptive field set to one shape",
+      "what_it_does": "Each primary capsule detects one shape, and the secondary capsules perform the grouping.",
+      "page": 11
+    },
+    {
+      "name": "margin loss over secondary capsules",
+      "what_it_does": "Shape-type loss on secondary capsule vector norms, with a present-class term and a lambda-weighted absent-class term.",
+      "page": 13
+    },
+    {
+      "name": "reconstruction decoder",
+      "what_it_does": "Two fully connected ELU hidden layers (512 and 1024 units) reconstruct the input; reconstructions from the most active secondary capsules show whether items are segmented.",
+      "page": 12
+    },
+    {
+      "name": "crowding as interference within one capsule",
+      "what_it_does": "Target and flanker information interfere within one capsule, which the paper says is similar to pooling.",
+      "page": null
+    },
+    {
+      "name": "lateral and top-down recurrence (control models)",
+      "what_it_does": "Fully connected layer with lateral or top-down recurrent connections, same neuron count as the CapsNet; these controls do not produce uncrowding.",
+      "page": 7
+    }
+  ],
+  "equations": {
+    "numbered_count": 7,
+    "state_variables": [
+      "alpha weights per loss term",
+      "L_shape type, L_vernier offset, L_shape repetitions, L_reconstruction, L_location",
+      "T_k (1 if class k present)",
+      "norm of secondary capsule vector v_k",
+      "true and predicted vernier offset direction",
+      "true and predicted shape repetition count",
+      "input and reconstructed pixels (i, j)",
+      "true and predicted coordinates x and y"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": [
+      "margin constants m+, m- and lambda (referred to Sabour et al. 2017)",
+      "number of primary capsule types m (text gives no value; Fig 6 example shows seven)",
+      "capsule dimension n",
+      "convolution filter counts, kernel sizes and strides",
+      "routing iteration count for Experiment 1",
+      "vernier decoder hidden width",
+      "repetition decoder hidden width",
+      "location decoder layer width",
+      "input noise standard deviation range",
+      "contrast multiplier range",
+      "Experiment 2 alpha values in Eq (7)",
+      "contents of Table A in S1 Appendix (not in the PDF)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Experiment 1 CapsNet crowding simulation",
+      "figure": "Fig 3A (p. 5)",
+      "shows": "Vernier offset discrimination minus central-flanker-alone performance for single, identical and alternating flankers: crowding, uncrowding and crowding with alternating flankers, with a few unexpected uncrowding exceptions. Error bars are standard errors across N = 10 networks.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 1 reconstructions",
+      "figure": "Fig 3B (p. 5)",
+      "shows": "Reconstructions from the three most active secondary capsules; poor segmentation can reconstruct the vernier with the wrong offset direction, and identical flankers restore segmentation.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 1 architecture comparison",
+      "figure": "Fig 4 (p. 7)",
+      "shows": "Feedforward fully connected layer and the lateral and top-down recurrent variants, trained and tested as the CapsNets; none produces uncrowding.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 2 human psychophysics",
+      "figure": "Fig 5 left (p. 8)",
+      "shows": "Vernier offset thresholds at 75% correct for line and cuboid flankers at durations 20 to 640 ms, five observers. Cuboid performance improves more with duration than line performance (p = 0.003, p. 7).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Experiment 2 CapsNet routing-iteration simulation",
+      "figure": "Fig 5 right (p. 8)",
+      "shows": "Error rates for CapsNets trained with 8 routing iterations on verniers and one of lines, cuboids or scrambled cuboids, tested with 1 to 8 iterations. Error falls with more iterations for cuboids and barely for lines (p = 0.002). N = 43 networks.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Crowding with one flanker, uncrowding with identical flankers, and crowding with alternating flankers (Experiment 1 human thresholds)",
+      "source_cited": "Manassi et al. 2016 (ref 28), Fig 1B, p. 3 and p. 11"
+    },
+    {
+      "finding": "Vernier discrimination with cuboid flankers improves with stimulus duration from 20 to 640 ms; with line flankers it does not",
+      "source_cited": "The authors' own Experiment 2 observers (Fig 5 left, p. 8); earlier results suggesting crowding varies little with duration cited as ref 41, with refs 42 and 43 (p. 7)"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "Not a neural-field or ODE model; the learned weights, training loop and routing iterations are not dynamical equations in the paper",
+      "Routing by agreement is described in words and cited to Sabour et al. 2017; no dynamical equation is printed",
+      "Margin constants m+, m- and lambda are not printed on any page",
+      "Table A of network parameters is in S1 Appendix, which is not in the PDF",
+      "Vernier and repetition decoder hidden widths and the location decoder width are not printed",
+      "Noise standard-deviation range and contrast multiplier range are not printed",
+      "Experiment 2 alpha values in Eq (7) are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "S1 Appendix Table A (parameter summary)",
+      "Sabour et al. 2017 (ref 39) for the margin constants and the routing algorithm",
+      "The authors' code repository named in the Data Availability statement (p. 1); not read for this note"
+    ]
+  },
+  "builds_on": [
+    {"work": "Sabour, Frosst and Hinton 2017 (ref 39)", "relation": "uses"},
+    {"work": "Sabour, Frosst and Hinton 2017 (ref 39)", "relation": "cites-for-parameters"},
+    {"work": "Manassi et al. 2016 (ref 28)", "relation": "uses"},
+    {"work": "Doerig et al. 2019 (ref 9)", "relation": "compares"},
+    {"work": "Doerig, Bornet, Choung and Herzog 2019 (ref 17)", "relation": "compares"},
+    {"work": "Pachai, Doerig and Herzog 2016 (ref 38)", "relation": "compares"},
+    {"work": "Francis, Manassi and Herzog 2017 (ref 63)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Sabour, Frosst and Hinton 2017 (ref 39): routing algorithm and margin constants m+, m- and lambda, which the paper gives as the same as in ref 39"
+  ],
+  "key_claims": [
+    {
+      "claim": "CapsNets trained on verniers and on groups of identical shapes, never on verniers with shapes, reproduce crowding, uncrowding and the failure of uncrowding with alternating flankers, with a few exceptions",
+      "page": 5
+    },
+    {
+      "claim": "Feedforward CNNs and CNNs with lateral or top-down recurrent connections, trained the same way, do not produce uncrowding, so training on identical-shape groups alone does not suffice",
+      "page": 7
+    },
+    {
+      "claim": "A time-consuming recurrent grouping and segmentation process is needed for global shape computations in both humans and networks, and recurrence separates crowding from uncrowding in the model",
+      "page": null
+    },
+    {
+      "claim": "Cuboid vernier discrimination improves with routing iterations and stimulus duration while line discrimination gains little, because lines are too strongly grouped with the vernier to be segmented",
+      "page": 8
+    }
+  ],
+  "limits_stated": [
+    "The authors chose the training stimuli that define which shapes form groups, so the grouping priors are supplied by the researchers",
+    "CapsNets cannot yet be trained on large tasks such as ImageNet because routing by agreement is computationally expensive; the authors expect naturalistic training may give human-like priors but have not tested it (p. 10)",
+    "The CapsNet is one possible implementation of grouping, not the only one; the brain's implementation remains open (p. 10)",
+    "Claims that CapsNets generalise better, resist adversarial attacks, generalise to new viewpoints and need less data are cited to refs 57 to 60 and are not tested here",
+    "Some Experiment 1 configurations (u, C and D of Fig 3A) show unexpected uncrowding; the reconstructions suggest the network could not tell diamonds from stars (p. 5)"
+  ],
+  "open_points": [
+    "Routing iteration count for Experiment 1 is not printed; p. 14 says it matches the recurrent controls, which are not given a number either",
+    "Experiment 2 line-flanker group sizes conflict: 2, 4 or 6 in the Methods (p. 15) and 2, 4, 6 or 8 in the Fig 8 caption (p. 13)",
+    "Experiment 2 network count is 43 in the Fig 5 caption (p. 8) and 50 trained minus exclusions in the Methods (p. 15)",
+    "The Methods say the networks at floor or ceiling make the result misleading, without explaining why (p. 15)",
+    "The Fig 6 caption gives seven capsule types for seven shape types, while the Methods and Fig 3 give six flanker shape types; the text does not state whether the count includes the vernier",
+    "Margin constants, Table A values, Eq (7) alpha values and the vernier decoder width are not printed on any page viewed",
+    "S1 Appendix (robustness checks, transparent-cuboid check) and S3 Appendix (vernier-outside control) are not in the extracted text"
+  ],
+  "lamina": [
+    "none: the paper names no Grossberg mechanism (shunting, masking field, STORE, bipole, filling-in, ART matching or instar/outstar do not appear on pp. 1 to 15)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  }
+}

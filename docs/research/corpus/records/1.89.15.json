@@ -1,0 +1,289 @@
+{
+ "tumbler": "1.89.15",
+ "title": "An Extended TopoART Network for the Stable On-Line Learning of Regression Functions",
+ "authors": [
+  "Marko Tscherepanow"
+ ],
+ "year": 2011,
+ "venue": "ICONIP 2011, Part II, LNCS 7063, pp. 562-571, Springer",
+ "kind": "model",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "machine-learning-application"
+ ],
+ "tags": [
+  "topoart",
+  "topoart-r",
+  "art",
+  "regression",
+  "stable-online-learning",
+  "complement-coding",
+  "match-test",
+  "mask-prediction",
+  "attention-network",
+  "partial-category",
+  "temporary-category",
+  "fuzzy-artmap"
+ ],
+ "summary": "Tscherepanow (2011) extends the TopoART clustering network into TopoART-R, an on-line regression method. Inputs and outputs are concatenated, complement-coded and clustered by two ART-style modules. The first module filters which samples reach the second, which learns with a higher vigilance and makes predictions by masking the outputs and reading them from a temporary category. A per-component match test replaces the ART ratio test. On five UCI regression sets with five-fold cross-validation, TopoART-R has the lowest error on three, is ahead of Fuzzy ARTMAP on all five, and is in the range of nu-SVR and CasCor. The claims about prediction from incomplete inputs and about topology are described in the text but not tested.",
+ "named_models": [
+  "TopoART-R",
+  "TopoART",
+  "Fuzzy ARTMAP",
+  "Fuzzy ART",
+  "Default ARTMAP",
+  "nu-SVR",
+  "CasCor"
+ ],
+ "mechanisms": [
+  {
+   "name": "complement coding of the joint input",
+   "what_it_does": "Stacks the independent variables i and dependent variables d into one vector and codes it into F1 as the vector followed by one minus the vector (eqs 2-3).",
+   "page": 4
+  },
+  {
+   "name": "ART choice function",
+   "what_it_does": "City-block choice ratio for F2a nodes with alpha greater than 0 (eq 6).",
+   "page": 5
+  },
+  {
+   "name": "per-component match test",
+   "what_it_does": "Applies the vigilance match test separately to the input index set I and the output index set D (eq 8), replacing the joint ratio test (eq 7).",
+   "page": 5
+  },
+  {
+   "name": "best- and second-best-match learning",
+   "what_it_does": "Moves the best node to the minimum of its weights and the input (eq 9); moves the second-best node at rate beta_sbm (eq 10).",
+   "page": 5
+  },
+  {
+   "name": "node counters with removal period and permanent nodes",
+   "what_it_does": "Each node counts the samples it has learnt; nodes below phi are removed every tau cycles, and a node reaching phi becomes permanent.",
+   "page": 6
+  },
+  {
+   "name": "attention-network gating between modules",
+   "what_it_does": "Module a is the attention network: input reaches module b only if the best node of module a is permanent or the mask is non-zero.",
+   "page": 6
+  },
+  {
+   "name": "vigilance heightening in module b",
+   "what_it_does": "Module b uses rho_b = (rho_a + 1)/2 (eq 11), giving a more detailed representation of the input distribution.",
+   "page": 6
+  },
+  {
+   "name": "mask inhibition of F1b nodes",
+   "what_it_does": "Mask value 1 marks a variable to predict and inhibits the matching F1b nodes (eqs 12-14), so the F2b activation uses only unmasked dimensions.",
+   "page": 6
+  },
+  {
+   "name": "partial-category activation",
+   "what_it_does": "F2b activation over the unmasked nodes M0, measuring similarity to a partial category (eq 15).",
+   "page": 7
+  },
+  {
+   "name": "temporary category",
+   "what_it_does": "Built as the element-wise maximum of the activated node weights (eq 16), or as the 1/(1-z)-weighted mean over the neighbourhood N (eq 18), where N is the nodes with activation at least mu + 1.28 sigma, capped at 10 (eq 19).",
+   "page": 8
+  },
+  {
+   "name": "prediction from the temporary category",
+   "what_it_does": "Unmasked outputs are set to -1; a masked output is the mean of its temporary lower bound and the upper bound 1 minus the complement value (eq 17).",
+   "page": 8
+  },
+  {
+   "name": "distributed activation during prediction",
+   "what_it_does": "Prediction activation is described as similar to Default ARTMAP (Carpenter 2003); the text gives no page for the sentence.",
+   "page": null
+  }
+ ],
+ "equations": {
+  "numbered_count": 19,
+  "state_variables": [
+   "i(t)",
+   "d(t)",
+   "x^F0",
+   "x^F1",
+   "w_j (F2a and F2b weights)",
+   "z_j (choice and partial-category activations)",
+   "rho_a",
+   "rho_b",
+   "alpha",
+   "beta_sbm",
+   "n_j (node counter)",
+   "m^F0 (mask)",
+   "tau(t) (temporary category)",
+   "N (neighbourhood set)",
+   "mu and sigma (over F2b nodes)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 5,
+  "not_printed": [
+   "alpha",
+   "rho_a, rho_b, beta_sbm, phi and tau for the UCI runs (only the Fig. 1 values are printed)",
+   "beta and beta_ab (Fuzzy ART comparison)",
+   "learning rates for the UCI runs",
+   "grid-search ranges and optimal values",
+   "number of presentations and convergence criterion for the on-line learners",
+   "whether the grid search was nested in cross-validation"
+  ],
+  "table_page": 3
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "two-dimensional clustering demonstration",
+   "figure": "Fig. 1 (p. 3)",
+   "shows": "Clusters formed by TopoART a (one cluster) and TopoART b (five clusters) on 20,000 two-dimensional samples with 10 percent uniform noise; shows filtering and finer detail in module b. No accuracy or noise-rejection metric.",
+   "inputs_printed": false
+  },
+  {
+   "name": "regression on five UCI data sets",
+   "figure": "Table 1 (p. 9)",
+   "shows": "Minimum five-fold cross-validated MSE after grid search for nu-SVR, CasCor, Fuzzy ARTMAP and TopoART-R on Concrete Compressive Strength, Concrete Slump Test, Forest Fires, and Wine Quality red and white. TopoART-R is lowest on Forest Fires, Wine red and Wine white; SVR on Concrete Compressive Strength; CasCor on Concrete Slump Test.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "alpha has no printed value",
+   "rho_a, phi, tau and beta_sbm for the UCI runs are not printed; only the Fig. 1 values are",
+   "the convergence rule and presentation count for the on-line learners are not stated",
+   "the rule for choosing the second-best node is given in words only",
+   "behaviour when N is empty is not stated, and eq 18's denominator is then zero",
+   "output denormalisation and outputs outside [0, 1] are not described",
+   "the grid-search ranges, optima and nesting in cross-validation are not given, so Table 1 cannot be reproduced"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Tscherepanow 2010 (TopoART), which the paper says supplies its principal structure and mechanisms",
+   "LibTopoART 0.20 (footnote 1, p. 3), the implementation the paper names",
+   "the UCI data sets (Yeh 1998, Yeh 2007, Cortez and Morais 2007, Cortez et al. 2009) for the Table 1 runs"
+  ]
+ },
+ "verdict_note": "Eq 6 needs alpha > 0 and no value for it is printed anywhere (p. 5; the Fig. 1 parameter panel on p. 3 omits it), and the UCI runs also lack rho_a, phi, tau, beta_sbm and the grid-search optima (p. 9), so no reported simulation is fully printed.",
+ "builds_on": [
+  {
+   "work": "Tscherepanow 2010",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter 2003",
+   "relation": "uses"
+  },
+  {
+   "work": "Fuzzy ARTMAP (no citation given in Section 5)",
+   "relation": "compares"
+  },
+  {
+   "work": "nu-SVR (Scholkopf et al. 2000)",
+   "relation": "compares"
+  },
+  {
+   "work": "CasCor (Fahlman and Lebiere 1989)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "TopoART-R is at least comparable to the two off-line methods SVR and CasCor on the five data sets",
+   "page": 1
+  },
+  {
+   "claim": "TopoART-R has a lower error than its supervised relative Fuzzy ARTMAP on all five data sets",
+   "page": 9
+  },
+  {
+   "claim": "TopoART-R has the lowest MSE on three of the five data sets (Forest Fires, Wine red and Wine white)",
+   "page": 9
+  },
+  {
+   "claim": "A single ratio over the joint input and output vector would let high output variance be offset by low input variance, so the match test is applied per component",
+   "page": 5
+  },
+  {
+   "claim": "TopoART-R can learn topological structure and predict from incomplete information; the paper describes both but does not test them",
+   "page": 9
+  }
+ ],
+ "limits_stated": [
+  "Topology is not used in TopoART-R, though it could be (Section 4.1).",
+  "The on-line learners need a sufficiently high number of training steps, which depends on the learning rates (Section 5).",
+  "Complement coding requires every input element to lie in [0, 1] (p. 4)."
+ ],
+ "open_points": [
+  "Whether the Fig. 1 parameter values (rho_a 0.92, beta_sbm 0.3, phi 5, tau 200) are also those of the UCI runs",
+  "Whether alpha took any value in the UCI runs, and whether the Fuzzy ART learning rates beta and beta_ab took any value",
+  "Whether the grid search was nested inside cross-validation, so that the reported minimum MSE is not optimistic",
+  "Whether the on-line learners were presented their training sets in a fixed order and how many times; 'until their weights converged' gives no criterion",
+  "What happens when N is empty",
+  "Whether the second-best node is chosen by the same ranking as the best node",
+  "The CasCor citation '[8,7]' on p. 2 may be a printing error; the text does not settle it",
+  "The catalog year 2012 conflicts with the 2011 footer and copyright line; the record uses 2011",
+  "The source of the non-noise samples in Fig. 1 is not stated"
+ ],
+ "lamina": [
+  {
+   "area": "kernel",
+   "how": "none: the paper has no shunting rate or signal function, only ART choice and match functions (eqs 6, 8)."
+  },
+  {
+   "area": "pathway",
+   "how": "mask inhibition of F1b nodes and the partial-category activation (eqs 12-15) are gating terms of an ART type, not shunting or habituative terms."
+  },
+  {
+   "area": "layer",
+   "how": "none: no layers 6, 4 or 2/3 are used; the two modules are ART-style clustering networks."
+  },
+  {
+   "area": "match",
+   "how": "ART choice function, per-component match test (eqs 6-8), resonance and reset with vigilance rho_a, and the module-b vigilance rho_b = (rho_a + 1)/2 (eq 11)."
+  },
+  {
+   "area": "learning",
+   "how": "best- and second-best-match updates (eqs 9-10) and node counters with a removal period; these are ART min-type updates, not instar or outstar laws."
+  },
+  {
+   "area": "cartword",
+   "how": "none"
+  },
+  {
+   "area": "listparse",
+   "how": "none"
+  },
+  {
+   "area": "kg14",
+   "how": "none"
+  },
+  {
+   "area": "laminart",
+   "how": "none"
+  },
+  {
+   "area": "lightness",
+   "how": "none"
+  },
+  {
+   "area": "fillingin",
+   "how": "none"
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Parameters",
+   "Port assessment"
+  ]
+ }
+}

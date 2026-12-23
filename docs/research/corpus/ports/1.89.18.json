@@ -1,0 +1,100 @@
+{
+  "tumbler": "1.89.18",
+  "headline": "Figure 6 alphabet run (first 20 letters, A to T, at vigilance .5 and .8), the paper's only simulation; the main Wheeler-data claim has none.",
+  "headline_page": "PDF p. 13",
+  "equations_complete": false,
+  "state_variables": 3,
+  "missing_total": 10,
+  "resolved_by_held": 0,
+  "named_source_not_held": 7,
+  "no_source": 3,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 4,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 2,
+  "quantitative_target": true,
+  "one_line": "Item-and-list competitive learning with ART vigilance; its only simulation, Figure 6, shows letter codes stabilising at vigilance 0.5 and 0.8.",
+  "items": [
+    {
+      "item": "Learning proportion g in the weight update (A1); no value printed",
+      "class": "constant",
+      "page": "17",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), the source the paper names for the Figure 6 run; not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "Gate function g(.) in G_j (A10); increasing with g(0)=0 and g(1)=1, form not printed",
+      "class": "function-or-kernel",
+      "page": "18",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Kernel K in the gate integral (A10); decreasing with K(0)=1 and K(inf)=0; only K(w)=e^-w is given, as an example",
+      "class": "function-or-kernel",
+      "page": "18",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "F1 and F2 circuit equations giving the STM activity of each layer and the F2 input S_j from input and traces; only equation (1), an activation sequence, is printed",
+      "class": "function-or-kernel",
+      "page": "11 (eq. 1 only); circuit wiring in Figs. 1 and 3, PDF pp. 7 and 10",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b); not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "Vigilance match and reset equation (the test of the F1 match against rho); the paper gives the 2/3 rule in prose only",
+      "class": "function-or-kernel",
+      "page": "11-12",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), which the paper credits with the 2/3 rule proof (PDF p. 12); not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "Letter input vectors for A to T at F1; drawn in Figure 6, not printed as numbers",
+      "class": "input",
+      "page": "13",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "F2 node count for the run: five template columns at rho .5 and ten at rho .8, as drawn; no number printed",
+      "class": "constant",
+      "page": "13",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "Initial LTM trace values z_ij(0) and the starting state of uncommitted F2 nodes; the note records no printed value",
+      "class": "initial-condition",
+      "page": "13 (run start); traces defined PDF p. 17",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
+      "where": ""
+    },
+    {
+      "item": "Integration method, step size and learning rates for the trace equations (A3, A1); none printed",
+      "class": "numerical-procedure",
+      "page": "17-18",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Run length and stopping rule for the alphabet run; the text gives code learning complete after 3 trials (PDF p. 12) but no stopping criterion, and the figure shows one presentation per letter",
+      "class": "numerical-procedure",
+      "page": "12-13",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg (1987b), the source of the Figure 6 reprint; not identified in any held note",
+      "where": ""
+    }
+  ]
+}

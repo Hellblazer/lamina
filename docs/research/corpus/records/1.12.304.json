@@ -1,0 +1,182 @@
+{
+  "tumbler": "1.12.304",
+  "title": "A Neural Model of how Horizontal and Interlaminar Connections of Visual Cortex Develop into Adult Circuits that Carry Out Perceptual Grouping and Learning",
+  "authors": ["Stephen Grossberg", "James R. Williamson"],
+  "year": 2001,
+  "venue": "Cerebral Cortex 11(1):37-58, January 2001",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "learning-laws", "shunting-network-theory"],
+  "tags": [
+    "bipole-grouping",
+    "folded-feedback",
+    "layer-6-to-4-modulation",
+    "instar-outstar-learning",
+    "axonal-competition",
+    "morphogenetic-gradient",
+    "disynaptic-inhibition",
+    "illusory-contours",
+    "spatial-impenetrability",
+    "sparse-sampling",
+    "developmental-stability",
+    "point-spread-function"
+  ],
+  "summary": "The paper gives a laminar model of how long-range horizontal connections in V1 and the layer 2/3 and layer 4 inhibitory kernels develop from zero. Development follows two rules: axons are attracted to active targets, and they compete for a finite axonal resource. Inhibitory kernels grow by outstar learning and excitatory synapses by instar learning. The network is trained first on filtered noise and then on random rectangles. The frozen network is then run on visual inputs, and the authors report that it reproduces developmental and grouping data for V1: the doubling of projection range after eye opening, rising cluster bias, projection anisotropy, cortical point spread, illusory contour clarity, flanking Gabor thresholds and spatial impenetrability. Perceptual learning is argued, not simulated.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "Shunting on-center off-surround retina and LGN", "what_it_does": "Retinal ON and OFF cells and LGN cells with on-center off-surround kernels, the LGN gain-controlled by layer 6 feedback", "page": "18"},
+    {"name": "Layer 6 feedback to LGN", "what_it_does": "On-center top-down feedback from layer 6 and an off-surround kernel sum over orientations that gain-control LGN cells", "page": "18"},
+    {"name": "Simple and complex cell pooling", "what_it_does": "Displaced ON and OFF LGN inputs pair at a given orientation and compete across opposite polarity; complex cells pool the two polarities in layer 4", "page": "19"},
+    {"name": "Sparse-sampling correction", "what_it_does": "Subtracts a fraction of the net ON minus OFF difference to correct spatially coarse simple and complex cell responses", "page": "19"},
+    {"name": "Layer 6 to layer 4 on-center off-surround", "what_it_does": "Narrow excitatory on-center and broader inhibitory off-surround from layer 6, balanced so layer 6 primes layer 4 without fully activating it", "page": "19"},
+    {"name": "Layer 4 inhibitory interneurons", "what_it_does": "Quadratic on-center term in the layer 4 interneuron equation, so layer 4 excitation dominates when layer 6 activity is low and inhibition when it is high", "page": "20"},
+    {"name": "Layer 2/3 bipole grouping", "what_it_does": "Monosynaptic excitatory horizontal connections between pyramidal cells with a thresholded feedback signal; cells flanked on both sides fire, cells on one side do not", "page": "20"},
+    {"name": "Disynaptic inhibition by layer 2/3 interneurons", "what_it_does": "Short-range inhibition through smooth stellate interneurons that lags direct excitation, so synchronous inputs summate before inhibition acts", "page": "20"},
+    {"name": "Folded feedback", "what_it_does": "Layer 2/3 to layer 5 to layer 6 to layer 4 loop, which the paper uses to bind cells in layers 2/3, 4, 5 and 6 and to carry attention", "page": "13"},
+    {"name": "Morphogenetic axonal growth and competition", "what_it_does": "Axonal growth driven by target activity A(E) and competition for a finite axonal resource U_total, with growth distance mapped through kappa", "page": "20"},
+    {"name": "Instar learning of excitatory horizontal weights", "what_it_does": "Excitatory weights V move toward the axonal-kernel product when the target is active, gated by a binary learning-onset rule B(E)", "page": "21"},
+    {"name": "Outstar learning of disynaptic kernels", "what_it_does": "Excitatory-tracking kernel T+ and inhibitory kernel T- learn by outstar rules driven by layer 2/3 activity", "page": "21"},
+    {"name": "Outstar learning of layer 4 kernels", "what_it_does": "Inhibitory kernel W- and excitatory kernel W+ learn by outstar rules, with W+ tracking the layer 4 excitatory activity", "page": "21"},
+    {"name": "Spatial impenetrability by cross-orientation inhibition", "what_it_does": "Horizontal squares in the gap of two aligned bars produce a horizontal grouping that suppresses the vertical one, attributed to cross-orientation inhibition in layers 2/3 and 4", "page": "9"}
+  ],
+  "equations": {
+    "numbered_count": 40,
+    "state_variables": [
+      "u+ and u- (retinal ON and OFF cells)",
+      "v+ and v- (LGN ON and OFF cells)",
+      "x (layer 6 cells)",
+      "y (layer 4 excitatory cells)",
+      "m (layer 4 inhibitory interneurons)",
+      "z (layer 2/3 pyramidal cells)",
+      "s (layer 2/3 disynaptic interneurons)",
+      "U, V, T+, T-, W+, W- (learned kernels)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 26,
+    "not_printed": [
+      "C_max (clarity scale endpoint, equation 1)",
+      "C_min (clarity scale endpoint, equation 1)",
+      "RK4 integration step size",
+      "grid size beyond N = 30 in training",
+      "Gabor patch parameters for Figure 10"
+    ],
+    "table_page": "20 and 22"
+  },
+  "integration": {
+    "method": "Fourth-order Runge-Kutta for the activation equations (3) to (28) and one developmental step per image; equilibrium forms (21) and (24) used for the activation equations; equilibrium declared when mean absolute change in layer 2/3 activity falls below 0.002",
+    "step": null,
+    "stated_on_page": "18, 22"
+  },
+  "simulations": [
+    {"name": "Developmental training", "figure": "Figure 2 and text (page 22)", "shows": "Training on 20,000 unstructured images then 30,000 structured images; learning stabilizes after about 10,000 and 15,000 images respectively", "inputs_printed": true},
+    {"name": "Projection range over development", "figure": "Figure 3", "shows": "Projection range roughly doubles after structured input begins, compared with Galuske and Singer (1996) data", "inputs_printed": true},
+    {"name": "Iso-orientation cluster bias", "figure": "Figure 4", "shows": "Orientation bias rises from about 0.7 before eye opening to 1.0 after; compared qualitatively with Ruthazer and Stryker (1996) cluster index", "inputs_printed": true},
+    {"name": "Projection field anisotropy", "figure": "Figure 5", "shows": "Layer 2/3 projection field of a horizontally tuned column is elongated along its preferred orientation, compared with Fitzpatrick (1996)", "inputs_printed": null},
+    {"name": "Cortical point spread function", "figure": "Figure 6", "shows": "Horizontal strength falls off with hypercolumn distance and agrees with an exponential fit to Grinvald et al. (1994) out to four hypercolumns", "inputs_printed": null},
+    {"name": "Illusory contour formation", "figure": "Figure 7", "shows": "5 by 5 square and 5 by 3 rectangle with a 5-pixel gap; layer 2/3 groups colinear tops (case 2) and not noncolinear bottoms (case 3)", "inputs_printed": true},
+    {"name": "Spatial impenetrability", "figure": "Figure 8", "shows": "Two aligned 8-pixel bars with a 6-pixel gap group vertically; adding five 2-pixel squares in the gap produces horizontal grouping that suppresses the vertical one", "inputs_printed": true},
+    {"name": "Illusory contour clarity versus support ratio", "figure": "Figure 9", "shows": "Top: clarity rises roughly linearly, compared with Shipley and Kellman (1992). Bottom: inverted-U, shifted right of Lesher and Mingolla (1993) data", "inputs_printed": true},
+    {"name": "Flanking Gabor detection threshold", "figure": "Figure 10", "shows": "Threshold reduction largest at 5-pixel separation and gone by 9 pixels; similar to Polat and Sagi (1993) with discrepancy at large separations", "inputs_printed": false},
+    {"name": "Layer 4 and layer 2/3 time courses", "figure": "Figure 11", "shows": "Early layer 4 burst largely cut by layer 6-driven inhibition; activities rise with input level 0.75, 1.5 and 10.0", "inputs_printed": true},
+    {"name": "Colinear and single-edge gap time courses", "figure": "Figure 12", "shows": "Case 2 settles above threshold Gamma = 0.1 for all three inputs, so grouping forms; case 3 settles below threshold", "inputs_printed": true},
+    {"name": "Kernel reduction and destabilization", "figure": "Figure 13", "shows": "Reducing W+ by 50% keeps the bipole rule and by 60% loses it; reducing T+ by 30%, 50% and 60% gives subthreshold, partly retained, and lost bipole property", "inputs_printed": true},
+    {"name": "Learned kernels", "figure": "Figure 14", "shows": "Learned vertical-to-vertical kernels before eye opening and after structured training, beside prescribed Gaussian and simple-cell kernels", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Projection range of horizontal connections doubles after eye opening", "source_cited": "Galuske and Singer (1996)"},
+    {"finding": "Early horizontal projections are unclustered, then cluster after eye opening", "source_cited": "Callaway and Katz (1990)"},
+    {"finding": "Rising cluster index in ferret development", "source_cited": "Ruthazer and Stryker (1996)"},
+    {"finding": "Elongated projection field along the preferred orientation", "source_cited": "Fitzpatrick (1996)"},
+    {"finding": "Projection field larger than the classical receptive field", "source_cited": "Fitzpatrick (1996); Das and Gilbert (1995)"},
+    {"finding": "Cortical point spread function", "source_cited": "Grinvald et al. (1994)"},
+    {"finding": "Illusory contour clarity as a function of support ratio", "source_cited": "Shipley and Kellman (1992); Lesher and Mingolla (1993)"},
+    {"finding": "Spatial impenetrability of aligned bars", "source_cited": "Kapadia et al. (1995); von der Heydt et al. (1984)"},
+    {"finding": "Detection threshold for a central patch with flanking patches", "source_cited": "Polat and Sagi (1993)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Clarity scale endpoints C_max and C_min are not printed, so equation (1) cannot be run as printed",
+      "RK4 step size is not stated",
+      "Grid size beyond N = 30 during training is not stated",
+      "Gabor patch parameters for Figure 10 are not given",
+      "Input protocol for Figures 7 to 13 is only partly described",
+      "Whether the appendix values are the ones used in Figures 7 to 13 or only defaults is not settled"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values for C_max and C_min, from the paper's text or by a stated guess",
+      "RK4 step size",
+      "Grid size beyond N = 30",
+      "Gabor patch size and contrast for Figure 10",
+      "Varied parameter values used for the Figure 13 robustness runs"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Mingolla (1985, 1987)", "relation": "extends"},
+    {"work": "Gove et al. (1995)", "relation": "uses"},
+    {"work": "Grossberg et al. (1997)", "relation": "extends"},
+    {"work": "Grossberg (1999)", "relation": "uses"},
+    {"work": "Carpenter and Grossberg (1991)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (1968, 1976a, 1980b)", "relation": "uses"},
+    {"work": "Kohonen (1989)", "relation": "uses"},
+    {"work": "Olson and Grossberg (1998)", "relation": "uses"},
+    {"work": "Li (1998)", "relation": "compares"},
+    {"work": "Stemmler et al. (1995)", "relation": "compares"},
+    {"work": "Somers et al. (1998)", "relation": "compares"},
+    {"work": "Yen and Finkel (1998)", "relation": "compares"},
+    {"work": "Crick and Koch (1998)", "relation": "compares"},
+    {"work": "Peterhans and von der Heydt (1991)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carpenter and Grossberg (1991), for the activity-dependent synaptic strength equations",
+    "Grossberg (1968, 1976a, 1980b), for the instar and outstar learning laws",
+    "Kohonen (1989), for the instar and outstar learning laws"
+  ],
+  "key_claims": [
+    {"claim": "Excitatory growth must be balanced by inhibitory growth; the parameters C3 and tau guarantee the stability of development, and the same balance gives adult grouping, attention and perceptual learning", "page": "13"},
+    {"claim": "The layer 6 to layer 4 on-center off-surround is modulatory and balanced so that layer 6 primes layer 4 without fully activating it", "page": "3"},
+    {"claim": "Direct LGN input is needed to activate layer 4 cells, because indirect 6-to-4 input cannot do so by itself", "page": "3"},
+    {"claim": "Folded feedback binds cells in layers 2/3, 4, 5 and 6 into functional columns", "page": "13"},
+    {"claim": "Strong excitatory feedback does not necessarily oscillate, against the no-strong-loops hypothesis of Crick and Koch (1998)", "page": "14"},
+    {"claim": "The grown network reproduces the doubling of projection range after eye opening", "page": "6"}
+  ],
+  "limits_stated": [
+    "Only vertical and horizontal orientations; rectangles rather than natural images",
+    "Models V1 only, not the V2 extension",
+    "Horizontal projections stop at four hypercolumns for tractability, through a parameter the text does not name",
+    "Cannot form illusory contours below a support ratio of 0.5",
+    "Omits the cortical magnification factor",
+    "Sparse cell sampling creates sparse-sampling artifacts, corrected by equation (17); the authors say these terms can be dropped with faster computers",
+    "Opposite-polarity simple cells pooled in layer 4 as a deliberate simplification that halves the simulated cells",
+    "One generic layer 4; does not model all cortical connections or species variation",
+    "Intermediate orientations would reduce the relative iso-orientation bias",
+    "Changing the parameters that let convergent horizontal inputs fire a cell without bottom-up input would allow only modulatory bipole influences in V1"
+  ],
+  "open_points": [
+    "Clarity scale endpoints C_max and C_min are not printed on pages 1 to 22",
+    "RK4 integration step size is not stated",
+    "Grid size beyond N = 30 is not stated",
+    "Gabor patch parameters for Figure 10 and the exact input protocol for Figures 7 to 13",
+    "Whether the appendix values are the values used in Figures 7 to 13 or defaults; the text varied them for robustness without giving the values beyond percentages",
+    "Figure 13 caption reductions (40% and 50% for W+; 30, 40 and 50% for T+) disagree with the text and with the legend coefficients (W+ 1.0, 0.5, 0.4; T+ 1.0, 0.7, 0.5, 0.4); the text matches the legend",
+    "Equation (1) and (2) refer to input levels I_ij that neither equation defines; the Figure 11 caption does not mention I_ij",
+    "Whether nine iso-orientation columns of horizontal growth (page 20) and the four-hypercolumn PSF limit (page 8) describe the same extent is not reconciled",
+    "Schedule for the developmental laws other than (36) and (37) is not stated",
+    "Figure 9 bar widths and Figure 13 legend values were read from images; the note records the readings as checked at 170 dpi",
+    "The Figure 8 and Figure 10 simulation outcomes are read from images only; the curves are compared by eye and the text gives approximate numbers"
+  ],
+  "lamina": [
+    {"area": "kernel", "how": "Shunting on-center off-surround forms in retina and LGN (eqs 6, 7), layer 4 (eqs 20, 21) and layer 2/3 (eq 26) use the shunting form the kernel covers"},
+    {"area": "pathway", "how": "Terms with habituative-type gating: F(z, Gamma) thresholded feedback (eq 23), the binary learning gate B(E) (eq 34), and the instar and outstar learning laws (eqs 33, 35 to 38)"},
+    {"area": "layer", "how": "Layer 6 (eqs 22 to 24), layer 4 excitatory y (eqs 20, 21) and inhibitory m (eq 25), layer 2/3 pyramidal z (eq 26) and disynaptic s (eq 28)"},
+    {"area": "learning", "how": "Developmental growth of the U, V, T and W kernels (eqs 29 to 40) over a 20,000 plus 30,000 image schedule, with stability set by C3 and tau"},
+    {"area": "laminart", "how": "Laminar V1 circuit over layers 2/3, 4 and 6 with bipole grouping; the paper does not name LAMINART and does not assemble it, so it bears on the circuit family rather than an assembly"},
+    {"area": "none", "how": "cartword, listparse, kg14, lightness, fillingin and match are not borne on by this paper"}
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Audit A checked all 40 equation rows against the page images, Audit B found no equation or value disagreement, and the two Codex reconciliations report 0 open disagreements after correction.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Parameters", "Simulations"]
+  },
+  "verdict_note": "The paper prints its own 40-equation model, so kind stays model; the RK4 step size for the developmental and activation integration is not printed (p. 22), and every reported simulation rests on the developmental training run, so a constant needed for every simulation must come from outside the paper, which keeps the verdict partly."
+}

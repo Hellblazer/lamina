@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.296",
+  "verdict_note": "Kept partly: the ART2 equations are printed (pp. 7, 19 and 20), but the bottom-up B:8 update contains an undefined symbol t (p. 19), the Step 10 stop condition is printed blank (p. 19), and the 50-client server data set behind the hit-rate results is not printed (p. 9), so no reported simulation can be built from the paper alone.",
+  "title": "ART2 Clustering of Multiple Web Objects for Qualitative Web Prefetching",
+  "authors": ["Chithra D. Gracia", "S. Sudha"],
+  "year": 2016,
+  "venue": "Applied Artificial Intelligence, 30:5, 475-493",
+  "kind": "model-application",
+  "family": ["art-unsupervised", "machine-learning-application"],
+  "tags": [
+    "art2",
+    "art1",
+    "web-prefetching",
+    "vigilance",
+    "silhouette-index",
+    "hit-rate",
+    "winner-take-all",
+    "noise-threshold",
+    "min-max-normalization",
+    "cluster-prefetch"
+  ],
+  "summary": "The paper applies the ART2 network, an adaptive resonance model for continuous-valued input, to cluster the access records of 50 clients over 100 URLs on a web server. At test time it prefetches the URLs of the cluster that best matches a client. Across training/test splits and vigilance settings, ART2 forms fewer clusters than ART1 and gives a higher prefetch hit rate, by about 1.2 to 5.4 points. On the Fisher iris data the paper reports a higher silhouette index for ART2 than for k-means and hierarchical linkage, but its Figure 7 shows the peak at two clusters, not three as the text says. The paper is not a laminar circuit model. Its Appendix B algorithm leaves some symbols and the stop rule undefined, and the server data set is not published with it.",
+  "named_models": [
+    "ART2",
+    "ART1",
+    "k-means",
+    "hierarchical single linkage",
+    "hierarchical complete linkage"
+  ],
+  "mechanisms": [
+    {"name": "ART2 min-max normalization of access counts", "what_it_does": "Scales each client's URL access counts to [0,1] per client (Equation 1).", "page": 7},
+    {"name": "F1 normalization and noise-suppression threshold", "what_it_does": "Normalizes the F1 vectors (B:1, B:4, B:5) and passes x only when it reaches theta, otherwise sets it to zero, f(x).", "page": 19},
+    {"name": "Bottom-up and top-down input sums", "what_it_does": "Forms w_i = s_i + a u_i (B:2) and p_i = u_i + d t_Ji (B:3); the sum to F2 is y_J (B:7).", "page": 19},
+    {"name": "Winner-take-all choice in F2", "what_it_does": "The F2 unit with the highest bottom-up activation is tested first; a unit that fails the match is inhibited and the next is tried.", "page": 5},
+    {"name": "Vigilance reset", "what_it_does": "Computes r_i = (u_i + c p_i)/(e + ||u|| + c||p||) and inhibits the F2 unit when ||r|| < rho - e.", "page": 19},
+    {"name": "New-node creation", "what_it_does": "Creates a new F2 node when every F2 unit has been inhibited; the initial weights are described in words only.", "page": 5},
+    {"name": "Weight learning laws", "what_it_does": "Updates top-down t_Ji (B:8) and bottom-up b_iJ (B:8) weights with a learning rate alpha; the bottom-up factor contains an undefined symbol t.", "page": 19},
+    {"name": "Cluster-based prefetch rule", "what_it_does": "Finds the cluster with the highest bottom-up weight, sets C to the midpoint of its min and max top-down weights, and prefetches uncached URLs whose weight exceeds C.", "page": 20}
+  ],
+  "equations": {
+    "numbered_count": 9,
+    "state_variables": ["u_i", "v_i", "w_i", "x_i", "p_i", "q_i", "y_J", "t_Ji", "b_iJ", "r_i"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 9,
+    "not_printed": [
+      "k in k-fold validation",
+      "number of F2 nodes created",
+      "initial weights of new F2 nodes",
+      "Step 10 weight-update stopping condition",
+      "data set feature vectors for the 50-client run",
+      "training order and epochs-per-split procedure"
+    ],
+    "table_page": "Initial values p. 18; hit-rate and cluster-count tables pp. 13-14"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Client clustering on server access log", "figure": "Figures 3 and 4 (weight matrices), p. 10", "shows": "ART2 and ART1 top-down weight matrices for 50 client vectors at rho = 0.9; only the top-left 21 rows and 17 columns are shown, and cluster membership is not labelled.", "inputs_printed": false},
+    {"name": "Top-down weight patterns", "figure": "Figures 5 and 6, p. 11", "shows": "ART2 weights vary within a cluster; ART1 weights sit at 0 or 1.", "inputs_printed": false},
+    {"name": "Silhouette index on iris data", "figure": "Figure 7, p. 12", "shows": "Silhouette index for 2 to 10 clusters for ART2, k-means, hierarchical single and hierarchical complete; ART2 and k-means both peak at two clusters, not three as the text says.", "inputs_printed": false},
+    {"name": "Hit rate and cluster count across training/test splits", "figure": "Tables 2, 3 and 4, pp. 13-14 (rho 0.9, 0.4, 0.7)", "shows": "ART2 hit rate 87.3 to 99.99 percent against ART1 85.1 to 96.98 percent; ART2 cluster counts fall as the training share rises; small reversals at the top of the range.", "inputs_printed": false},
+    {"name": "Hit rate and cluster count against vigilance", "figure": "Figures 8 and 9, p. 14", "shows": "Both rise with rho at six vigilance values, read from bar charts; the split is not named.", "inputs_printed": false},
+    {"name": "Hit rate against cache size", "figure": "Figure 10, p. 15", "shows": "ART2 hit rate above ART1 at every cache size from 10 to 100 percent, read from the plot.", "inputs_printed": false},
+    {"name": "Recall, precision and F-measure per request", "figure": "Figure 11, p. 16", "shows": "F-measure per request for ART2 and ART1 at 2 to 50 requests, read from the plot; recall at 25 requests is higher for ART1.", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "Clustered prefetching with ART2 gives a higher hit rate than ART1 at every split, vigilance value and cache size tested.", "source_cited": null},
+    {"finding": "Hit-rate ranges by file type: 98 to 100 percent for text-only pages and 91 to 97 percent for pages with audio and video, attributed to cache occupancy.", "source_cited": null}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The bottom-up B:8 factor uses an undefined symbol t in {1 + alpha d (td - 1)}.",
+      "The Step 10 stopping condition is printed with no condition.",
+      "New-node initialization is described in words only.",
+      "The sign and range of the top-down weights are not stated.",
+      "Appendix C uses u_j and b_Ji with an index the text does not define clearly.",
+      "The k in k-fold, the training order and the epochs-per-split procedure are not described.",
+      "The paper is not a laminar circuit: no shunting, on-center off-surround, gating or time-continuous rate terms."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The 50-client, 100-URL server data set, which is not in the paper or published with it, so the reported hit rates cannot be reproduced.",
+      "A primary ART2 source; the paper cites Laurence (2004) and Hourali and Montazer (2012) for the architecture and no Carpenter and Grossberg paper."
+    ]
+  },
+  "builds_on": [
+    {"work": "Laurence (2004)", "relation": "uses"},
+    {"work": "Hourali and Montazer (2012)", "relation": "uses"},
+    {"work": "Padmanabhan and Mogul (1996)", "relation": "compares"},
+    {"work": "Gu, Wang and Jiang (2010)", "relation": "compares"},
+    {"work": "Lam and Ngan (2006)", "relation": "compares"},
+    {"work": "Venketesh, Venkatesan and Arunprakash (2010)", "relation": "compares"},
+    {"work": "Pallis, Vakali and Pokorny (2008)", "relation": "compares"},
+    {"work": "Rangarajan et al. (2004)", "relation": "compares"},
+    {"work": "Gopalakrishnan Nair and Jayarekha (2011)", "relation": "compares"},
+    {"work": "Gracia and Sudha (2013)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "ART2 forms fewer clusters than ART1 on the client data (45 against 50 at rho = 0.9 in the text).", "page": 10},
+    {"claim": "ART2 accepts continuous-valued input and so avoids the discrete-input limitation of ART1.", "page": 11},
+    {"claim": "ART2 gives a higher silhouette index than k-means, hierarchical single and hierarchical complete on the iris data.", "page": 12},
+    {"claim": "ART2 gives a higher prefetch hit rate than ART1 at all splits, vigilance values and cache sizes tested.", "page": 13},
+    {"claim": "Clustered prefetching with ART2 beats ART1 on hit rate, precision, recall and F-measure.", "page": 16}
+  ],
+  "limits_stated": [
+    "A hit rate below 90 percent occurs at low training shares and low vigilance.",
+    "Larger audio and video objects reduce the hit rate.",
+    "The cache replacement strategy is not studied; the authors plan to improve it.",
+    "The experiments are in MATLAB on one 50-client, 100-URL server log.",
+    "The iris data are used only to check the clustering, not for the prefetch experiment."
+  ],
+  "open_points": [
+    "The B:8 bottom-up factor contains t, which the paper does not define; it may be the top-down weight or a typo for d - 1.",
+    "The text says the F-measure is a weighted average, but the printed formula has no weights.",
+    "Whether the 45 ART2 clusters in the text are the 10/90 row of Table 2 or the rho = 0.9 run as a whole is not settled.",
+    "The file-type hit-rate ranges are not backed by a table.",
+    "Figure 7 values, and the Figure 10 and 11 values, are read from plots and are approximate.",
+    "The text cites Figure 5 for a silhouette claim; Figure 5 is a weight plot, so the claim probably means Figure 7, where ART2 is not above k-means at every cluster count.",
+    "The text says the iris silhouette peak is at three clusters; the plot peaks at two.",
+    "The text says recall is higher for ART2 at all points; at 25 requests the plot shows ART1 higher.",
+    "The school classification is a judgment: the paper applies ART2 but cites no Carpenter and Grossberg primary paper.",
+    "The data set is not in the paper and its publication elsewhere is not established."
+  ],
+  "lamina": [
+    "kernel: B:1, B:4 and B:5 normalizations and the threshold f(x) are signal functions, but the paper has no shunting rate.",
+    "pathway: the B:8 top-down and bottom-up weight updates are learning laws of the ART2 type; the paper names no instar or outstar.",
+    "match: the reset test r_i against rho (Steps 5 and 7, p. 19) and the winner-take-all inhibition of F2 units (p. 5) are ART search and reset.",
+    "none: layer, cartword, listparse, kg14, laminart, lightness, fillingin and learning: the paper has no laminar layers and no bearing on these kit parts."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equations (B:8 bottom-up row)", "Simulations (figure values read from plots)"]
+  }
+}

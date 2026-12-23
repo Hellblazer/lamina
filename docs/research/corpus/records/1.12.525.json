@@ -1,0 +1,351 @@
+{
+  "tumbler": "1.12.525",
+  "title": "Disentangling neural mechanisms for perceptual grouping",
+  "authors": [
+    "Junkyung Kim",
+    "Drew Linsley",
+    "Kalpit Thakkar",
+    "Thomas Serre"
+  ],
+  "year": 2020,
+  "venue": "ICLR 2020",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "fgru",
+    "horizontal-connections",
+    "top-down-feedback",
+    "pathfinder",
+    "cabc",
+    "perceptual-grouping",
+    "recurrent-cnn",
+    "lesion-analysis",
+    "gated-recurrent-unit",
+    "explained-variance",
+    "object-level-grouping"
+  ],
+  "summary": "Kim, Linsley, Thakkar and Serre ask whether horizontal and top-down connections make different contributions to perceptual grouping. They build a convolutional recurrent network, TD+H-CNN, from fGRU units and lesion it into top-down-only, horizontal-only and feedforward variants. On two synthetic tasks, Pathfinder and a new cluttered ABC task, the horizontal-only model solves Pathfinder but strains on cABC, the top-down-only model shows the reverse, and only the full model solves both. In a psychophysics study, human decisions are matched more closely by the recurrent models than by ResNets and a U-Net.",
+  "named_models": [
+    "TD+H-CNN",
+    "TD-CNN",
+    "H-CNN",
+    "BU-CNN",
+    "fGRU",
+    "ResNet-18",
+    "ResNet-50",
+    "ResNet-152",
+    "U-Net",
+    "LSTM",
+    "GRU"
+  ],
+  "mechanisms": [
+    {
+      "name": "horizontal connections",
+      "what_it_does": "Within-layer spatial interaction carried by fGRU(1) with 15x15 kernels at the lowest feature level.",
+      "page": 21
+    },
+    {
+      "name": "top-down connections",
+      "what_it_does": "Downsampling and upsampling pathway that feeds the higher-level state back through fGRU(3) with 1x1 kernels.",
+      "page": 22
+    },
+    {
+      "name": "fGRU two-stage gated update",
+      "what_it_does": "Gain gate G^I suppresses the drive X by a rectified subtraction giving Z; the mix gate G^E blends the candidate H-tilde into the persistent state H[t-1].",
+      "page": 20
+    },
+    {
+      "name": "suppress then facilitate",
+      "what_it_does": "Top-down fGRU suppresses the low-level state with a local 1x1 kernel, then facilitates the residual; the text calls this sharpening or filling-in.",
+      "page": 6
+    },
+    {
+      "name": "top-down gate",
+      "what_it_does": "Learnable gate sigmoid(beta) mixes the top-down fGRU output with the layer's own state H(l), with no time index.",
+      "page": 21
+    },
+    {
+      "name": "recurrence across timesteps",
+      "what_it_does": "The bottom-up and top-down sweeps repeat at each timestep, with batch norm applied separately at each timestep; the TD+H-CNN runs 8 timesteps.",
+      "page": 21
+    },
+    {
+      "name": "batch normalization",
+      "what_it_does": "BN(r; delta, nu) = nu + delta (r - Ehat[r]) / sqrt(Vhat[r] + eta) applied within each fGRU update.",
+      "page": 20
+    },
+    {
+      "name": "incremental grouping",
+      "what_it_does": "Named by the paper as a grouping mechanism; the text does not give a separate equation or page for it.",
+      "page": null
+    },
+    {
+      "name": "object-based grouping",
+      "what_it_does": "Named by the paper as a grouping mechanism, which the paper argues cABC requires; no separate equation or page is given.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": [
+      "H[t]",
+      "H-tilde",
+      "Z",
+      "C^I",
+      "C^E",
+      "G^I",
+      "G^E",
+      "X"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 33,
+    "not_printed": [
+      "eta, the batch-norm constant",
+      "learned values of any coefficient, kernel or gate",
+      "parameter counts behind the order-of-magnitude comparison in Fig. 5b",
+      "loss function",
+      "input resolution of the networks",
+      "number of training images per cABC difficulty as printed",
+      "initial recurrent state H[0] and initial normalization bias nu",
+      "Adam beta and epsilon",
+      "Chronos initialization bias values",
+      "operator in the omega term (convolution or elementwise)"
+    ],
+    "table_page": 17
+  },
+  "integration": {
+    "method": null,
+    "step": "one state update per processing timestep, with 8 timesteps used for the TD+H-CNN",
+    "stated_on_page": 21
+  },
+  "simulations": [
+    {
+      "name": "screening of architectures on Pathfinder and cABC",
+      "figure": "Fig. 4a",
+      "shows": "Accuracy of each architecture on the three difficulty sets; TD-CNN strains on Pathfinder and H-CNN strains on cABC, most on the hard set.",
+      "inputs_printed": true
+    },
+    {
+      "name": "strategy visualization",
+      "figure": "Fig. 4b; Figs. S10, S11",
+      "shows": "Per-timestep L2 difference between hidden states of the fGRU responsible for the prediction on single-marker images, for H-CNN (Pathfinder) and TD-CNN (cABC); S10 and S11 show t = 1 to 7.",
+      "inputs_printed": true
+    },
+    {
+      "name": "recurrence check",
+      "figure": "Fig. S7",
+      "shows": "One timestep against eight: H-CNN with one timestep fails Pathfinder; TD-CNN with one timestep fails cABC.",
+      "inputs_printed": true
+    },
+    {
+      "name": "depth and capacity check",
+      "figure": "Fig. S8",
+      "shows": "A TD+H-CNN with 5 convolutional blocks performs similarly to the original; a ResNet-18 widened to ResNet-50's parameter count improves on Pathfinder but stays far below ResNet-50.",
+      "inputs_printed": true
+    },
+    {
+      "name": "data scaling",
+      "figure": "Section 5 text, p. 9",
+      "shows": "A dataset four times larger lets ResNet-50 solve cABC but not ResNet-152.",
+      "inputs_printed": null
+    },
+    {
+      "name": "position and luminance controls",
+      "figure": "Fig. S5",
+      "shows": "No straining for any network on the control cABC variants.",
+      "inputs_printed": true
+    },
+    {
+      "name": "recurrent unit comparison",
+      "figure": "Fig. S6",
+      "shows": "fGRU against LSTM and GRU in the same architecture; both alternatives do worse, most on Pathfinder.",
+      "inputs_printed": true
+    },
+    {
+      "name": "segmentation",
+      "figure": "Fig. S4",
+      "shows": "Per-pixel F1 on the marked object: H-CNN 0.79 on Pathfinder, TD-CNN 0.83 on cABC, with success meaning F1 above 0.6 (p. 19). Recurrent-unit F1 on p. 19: Pathfinder fGRU 0.79, GRU 0.72, LSTM 0.69; cABC fGRU 0.83, LSTM 0.64, GRU 0.62.",
+      "inputs_printed": true
+    },
+    {
+      "name": "human comparison",
+      "figure": "Fig. 5c",
+      "shows": "Explained variance of human decisions on the hard set as model over human ceiling; partial correlations in the text on p. 9.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Human decisions on Pathfinder are matched more closely by H-CNN and TD+H-CNN than by ResNets; on cABC, by TD-CNN and TD+H-CNN than by ResNet-18 and U-Net.",
+      "source_cited": "the paper's own psychophysics study with 648 Mechanical Turk participants (Fig. 5c, pp. 8-10)"
+    },
+    {
+      "finding": "Human accuracy shows no significant decline as difficulty rises.",
+      "source_cited": "the paper's own human study (p. 7)"
+    },
+    {
+      "finding": "Horizontal and top-down roles dissociate: H-CNN strains on cABC and TD-CNN strains on Pathfinder, and only TD+H-CNN solves every level of both tasks.",
+      "source_cited": "the paper's own model results (Fig. 4a, p. 7); the paper does not cite external data for this"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "value of eta in the batch norm, not printed",
+      "learned state of every parameter; only initial values are given (p. 21)",
+      "proportionality constant of the cABC warp displacement (p. 15)",
+      "marker construction for cABC, named only (Fig. S1, p. 16)",
+      "input resolution and normalization of the networks",
+      "loss function",
+      "Adam beta and epsilon values (the learning-rate grid is given, p. 7)",
+      "Chronos initialization parameters",
+      "operator in the omega term, convolution or elementwise",
+      "initial recurrent state H[0] and the initial value of nu"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for the unprinted constants listed in blockers, which the paper does not print on any viewed page",
+      "a resolution of the conflict between Appendix A and Table S1 on the cABC transformation ranges (p. 15, p. 17), since the note does not say which source generated the datasets"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Linsley et al. 2018a",
+      "relation": "uses"
+    },
+    {
+      "work": "Linsley et al. 2018b",
+      "relation": "extends"
+    },
+    {
+      "work": "Kim et al. 2018",
+      "relation": "uses"
+    },
+    {
+      "work": "Linsley et al. 2020",
+      "relation": "uses"
+    },
+    {
+      "work": "Ronneberger et al. 2015",
+      "relation": "compares"
+    },
+    {
+      "work": "Mely et al. 2018",
+      "relation": "uses"
+    },
+    {
+      "work": "Vecera & Farah 1997",
+      "relation": "uses"
+    },
+    {
+      "work": "He et al. 2016",
+      "relation": "compares"
+    },
+    {
+      "work": "Cho et al. 2014a",
+      "relation": "compares"
+    },
+    {
+      "work": "Hochreiter & Schmidhuber 1997",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Horizontal and top-down connections make different contributions: H-CNN solves Pathfinder but strains on cABC, TD-CNN solves cABC but strains on Pathfinder, and only TD+H-CNN solves every level of both tasks.",
+      "page": 7
+    },
+    {
+      "claim": "Human decisions are more closely matched by the H-CNN and TD+H-CNN than by ResNets on Pathfinder, and by TD-CNN and TD+H-CNN than by ResNet-18 and U-Net on cABC.",
+      "page": 9
+    },
+    {
+      "claim": "The dissociation between horizontal and top-down roles emerges from training for classification, with no role for feedback specified in advance.",
+      "page": 10
+    },
+    {
+      "claim": "Feedforward networks face a capacity-versus-efficiency trade-off on these two tasks.",
+      "page": 10
+    },
+    {
+      "claim": "The paper suggests that recurrent circuits are necessary to explain complex visual recognition processes.",
+      "page": 10
+    }
+  ],
+  "limits_stated": [
+    "The visualization does not reveal the full extent of the computations; it is a proxy.",
+    "Only the H-CNN and TD-CNN were visualized, and segmentation was run only on those two plus the LSTM and GRU variants.",
+    "Each human participant viewed only a subset of the images, for 800 to 1300 ms (Pathfinder) or 800 to 1600 ms (cABC).",
+    "The claim that human vision uses a single grouping routine is a conclusion from the two tasks and is not tested beyond them.",
+    "The text does not state whether the human-model comparison generalizes beyond the two synthetic tasks."
+  ],
+  "open_points": [
+    "The operator in the omega term of H-tilde is printed as the convolution symbol while the text calls the term multiplicative; the text does not settle it.",
+    "Appendix A (p. 15) and Table S1 (p. 17) conflict on r at all three difficulty levels and on Delta-theta; the text does not say which source generated the datasets. The main text's easy centre displacement of 25 to 30 pixels matches Table S1.",
+    "The Architecture text says the US output has the same shape as the initial fGRU output, but its 12 channels against 20 do not match, and the pathway has three spatial reductions against two expansions; the text does not reconcile these.",
+    "The human sample is given as 648 participants with 324 per challenge (Section 5, Appendix D), but Appendix D also gives 18 participants for 600 images per challenge; the two cannot describe the same study.",
+    "The paper writes H+TD-CNN in places and TD+H-CNN elsewhere for the same model.",
+    "The number of training images per cABC difficulty level as printed, the absolute parameter counts, and the learned values are not in the text. The human study used 200 images per difficulty, and the text does not establish whether these are disjoint from the network training sets.",
+    "The venue comes from the running header 'Published as a conference paper at ICLR 2020' on the page images; the extracted text does not print it. The catalog author field was empty.",
+    "The school field is set to machine-learning as a classification judgement; the paper cites visual neuroscience and has no Grossberg entry in its references."
+  ],
+  "lamina": [
+    {
+      "area": "pathway",
+      "how": "The fGRU update (E1 to E7, p. 20) is a gain gate, a rectified subtraction with learnable per-channel coefficients, and a mix gate; these are terms to compare with the pathway kit's gated and rectified forms, not an identical match."
+    },
+    {
+      "area": "layer",
+      "how": "The paper's levels are convolutional blocks with fGRU units, not cortical layers 6, 4 and 2/3; it bears on top-down feedback between levels only in the sense of the TD pathway."
+    },
+    {
+      "area": "fillingin",
+      "how": "The text calls its top-down suppress-then-facilitate step (p. 6) filling-in, but the operation is a 1x1 gated convolution, not a boundary-gated surface filling-in."
+    },
+    {
+      "area": "kernel",
+      "how": "none; the paper has no shunting-rate equation of the kit's form, and its gates are sigmoid gain and mix terms."
+    },
+    {
+      "area": "cartword",
+      "how": "none."
+    },
+    {
+      "area": "listparse",
+      "how": "none."
+    },
+    {
+      "area": "kg14",
+      "how": "none."
+    },
+    {
+      "area": "laminart",
+      "how": "none; the paper is a CNN comparison, not a LAMINART assembly."
+    },
+    {
+      "area": "lightness",
+      "how": "none."
+    },
+    {
+      "area": "match",
+      "how": "none."
+    },
+    {
+      "area": "learning",
+      "how": "none; training uses Adam with a learning-rate grid, and no learning law of the pathway kind is given."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict. Its last cross-check (Codex reconciliation, second pass) found 2 disagreements, both resolved as note-wrong and corrected, and 3 statements recorded as cannot-tell.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The fGRU equations E1 to E8 and the architecture are printed (pp. 20-22), but eta in the batch norm, the cABC warp proportionality constant (p. 15), the marker construction (p. 16), the Adam beta and epsilon, H[0] and the loss are not, and every simulation requires training, so each needs values from outside the paper."
+}

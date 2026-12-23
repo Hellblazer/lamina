@@ -1,0 +1,205 @@
+{
+  "tumbler": "1.12.289",
+  "title": "The Grossberg Code: Universal Neural Network Signatures of Perceptual Experience",
+  "authors": [
+    "Birgitta Dresp-Langley"
+  ],
+  "year": 2023,
+  "venue": "Information",
+  "kind": "position-or-commentary",
+  "family": [
+    "art-unsupervised"
+  ],
+  "tags": [
+    "adaptive-resonance",
+    "top-down-matching",
+    "bottom-up-activation",
+    "cohen-grossberg",
+    "resonance",
+    "contextual-modulation",
+    "prefrontal-control",
+    "winner-take-all",
+    "perceptual-learning",
+    "robot-place-recognition",
+    "non-stationary-learning",
+    "hebbian-learning"
+  ],
+  "summary": "Dresp-Langley's concept paper restates two ART principles, bottom-up automatic activation and top-down matching, and ties them to findings on contextual modulation in vision, hearing, touch, smell and prefrontal control. It writes the generic ART dynamics as one Cohen-Grossberg equation and sketches an ART-inspired event-coding architecture for robot control as a labelled schematic. It reports no simulations or data. Its equation has undefined coefficients, so the text alone cannot be run as a specific model.",
+  "named_models": [
+    "ART",
+    "Cohen-Grossberg model",
+    "ART-inspired event-coding architecture (Figure 3)"
+  ],
+  "mechanisms": [
+    {
+      "name": "bottom-up automatic activation",
+      "what_it_does": "Bottom-up signals activate short-term memory traces; described in words as a principle.",
+      "page": "6"
+    },
+    {
+      "name": "top-down matching (ART matching cycle)",
+      "what_it_does": "Bottom-up signals activate short-term memory; these are multiplied by long-term traces to give top-down expectations, which are matched against the selected representations, the match strength setting their weight (Figure 2 caption, in words). A top-down expectation alone can only sensitize, modulate or prime target cells, and fully activates them only when matched by consistent, sufficiently strong bottom-up input (Section 3.2).",
+      "page": "7"
+    },
+    {
+      "name": "resonance and resonant states",
+      "what_it_does": "A state produced by top-down matching with bottom-up activation; the paper says it drives biological learning and stabilizes learning in arbitrary input environments.",
+      "page": null
+    },
+    {
+      "name": "Cohen-Grossberg competitive system",
+      "what_it_does": "Eq. (1): short-term trace x_i evolves by an amplification term times a self-signal minus a sum of competitive interactions; winner and loser are set by the sign of the competitive balance.",
+      "page": "9"
+    },
+    {
+      "name": "long-term memory traces as adaptive weights",
+      "what_it_does": "Long-term traces multiply short-term activity to produce top-down expectation signals (Figure 2 caption, in words).",
+      "page": "7"
+    },
+    {
+      "name": "prefrontal top-down control",
+      "what_it_does": "Prefrontal control of conflicting multisensory input, shown as a schematic (Figure 1).",
+      "page": "5"
+    },
+    {
+      "name": "contextual modulation",
+      "what_it_does": "Context effects on sensory responses across vision, hearing, touch and olfaction, summarized from the literature without modelling.",
+      "page": null
+    },
+    {
+      "name": "Hebbian and reentrant signalling",
+      "what_it_does": "Named as shared mechanisms of learning and signalling; no law or circuit is printed.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 1,
+    "state_variables": [
+      "x_i (short-term memory trace)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "a_i (state-dependent amplification)",
+      "b_i (self-signalling function)",
+      "d_j (competitive interaction function)",
+      "c_ij (interaction coefficients)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {
+      "finding": "Non-conscious semantic priming, and suppression of a conscious representation in evaluative conditioning and contingency learning (said to be explained by top-down matching; 'could explain' for the suppression)",
+      "source_cited": "refs 57, 58 (for evaluative conditioning and contingency learning); none stated for priming"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "a_i, b_i, d_j and c_ij have no functional forms or values, so eq. (1) cannot run as a specific model",
+      "the ART matching rules are described in words and not printed as equations",
+      "the Figure 3 architecture is a labelled schematic with no weights, signs or functional forms",
+      "the paper names no experiment for a circuit to reproduce"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "functional forms and values for a_i, b_i, d_j and c_ij from a specific model paper",
+      "a rule from Euclidean distance to c_ij, if that reading is taken",
+      "the wiring of the event-coding architecture across time, from a source that prints it"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 2013 (ref 19)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1999 (ref 17)",
+      "relation": "uses"
+    },
+    {
+      "work": "Cohen and Grossberg 1983 (ref 67)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Cohen 1988 (ref 68)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Grossberg 2020 (ref 2)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Cohen and Grossberg 1983 (ref 67)",
+    "Cohen 1988 (ref 68)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Resonant states, produced by matching top-down expectations with bottom-up activation, drive biological learning and make learning stable in arbitrary input environments.",
+      "page": null
+    },
+    {
+      "claim": "Networks driven by the ART matching rules need no labeled data to learn, and Grossberg's universal coding rules enable learning in non-stationary environments.",
+      "page": null
+    },
+    {
+      "claim": "The Grossberg code overcomes many of the computational problems of back propagation and deep learning models.",
+      "page": null
+    },
+    {
+      "claim": "Cognitive robots built on these principles will interact with the environment more efficiently under sensory uncertainty.",
+      "page": null
+    },
+    {
+      "claim": "A resonant state persists long enough, at high enough activity, to activate long-term signatures of perceptual experience, which regulate fast processing without awareness.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "The neural mechanisms by which the auditory system modulates responses to behavioural context are not understood.",
+    "How the somatosensory system interacts with contextual modulation is not well understood.",
+    "Mismatch in data registration, dimensionality and timing between modalities remains a challenge for multisensory place recognition."
+  ],
+  "open_points": [
+    "The sum in eq. (1) prints no limits; the text gives i, j = 1 to n and does not say whether a subset is meant.",
+    "Coefficients a_i, b_i, d_j and c_ij, the distance rule for c_ij, and the numerical method and step size are not given.",
+    "Figure 3 gives no weights, signs or functional forms; Figure 3 labels were checked against the page 10 image.",
+    "Ref 77 (Gong, Wang and Fang 2022, configuration perceptual learning) is cited for the contrast with passive adaptive filters, which its topic does not match; the intended reference is not determined.",
+    "The back propagation and deep learning claims have no citation in the text.",
+    "The alertness result (Zhuang et al. 2014, ref 66) is taken as the author's summary and not checked against its source."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "Eq. (1), the Cohen-Grossberg competitive system, is a general printed form (p. 9); its functions and coefficients are undefined, so it bears on the shunting kernel only as a general form."
+    },
+    {
+      "area": "pathway",
+      "how": "Competitive interaction and long-term traces as adaptive weights are named in words; no term or learning law is printed."
+    },
+    {
+      "area": "layer",
+      "how": "Figure 3 labels an input layer, STM and LTM layers and a fully connected block (schematic only, p. 10); no layer 6, 4 or 2/3 is named."
+    },
+    {
+      "area": "match",
+      "how": "The ART matching cycle, with top-down expectation matched against bottom-up activity and match strength setting weight, is described in words (Figure 2 caption, p. 7). No reset rule is stated."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Index quality",
+      "Uncertain"
+    ]
+  },
+  "verdict_note": "The paper is a concept paper on ART that prints one general Cohen-Grossberg system (eq. 1, p. 9) whose coefficients a_i, b_i, d_j and c_ij are never given, with no simulations, and it sends the reader to Cohen and Grossberg 1983 and Cohen 1988 for the equations needed to build the model."
+}

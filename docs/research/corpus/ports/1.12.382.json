@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.382",
+  "headline": "Classic barber pole: rightward motion wins the MT-MST competition over the aperture-ambiguous grating at frame 15, shown as an arrow map (Figures 10A-B input, 11A output).",
+  "headline_page": "PDF p. 17 to 18 (Section 3.1; Figures 10A, 10B, 11A)",
+  "equations_complete": false,
+  "state_variables": 8,
+  "quantitative_target": false,
+  "one_line": "A six-level shunting model of directional motion cells and MT-MST competition; its barber-pole run shows the rightward motion winning over the aperture-ambiguous grating.",
+  "missing_total": 9,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_inputs": 2,
+  "missing_initial_conditions": 1,
+  "missing_numerical_procedure": 3,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "items": [
+    {
+      "item": "FACADE figure-ground boundary input I_ij, one boundary map per frame at the far depth: its value range, encoding and how T-junction end-gaps and boundary ownership enter it",
+      "class": "input",
+      "page": "PDF p. 7 to 10 (Section 2.1); p. 43 (Section 5.1)",
+      "status": "named_source_not_held",
+      "source": "1.12.487 (Grossberg 1994); also 1.12.482 (Grossberg and Pessoa), 1.12.491 (Grossberg 1997), 1.12.334 (Kelly and Grossberg)",
+      "where": "Held notes print no equation or input encoding for the boundary input: 1.12.487 prints no governing equations for its stages; 1.12.482 says the input encoding of its opponent inputs is not printed on any page; 1.12.491 prints no equations; 1.12.334 points to an external appendix that is not held."
+    },
+    {
+      "item": "Barber-pole stimulus geometry and speed: aperture size and position, bar and terminator coordinates, and grating speed in pixels per frame (the 60 by 30 grid and 15 frames are printed)",
+      "class": "input",
+      "page": "PDF p. 17 (Figures 10A, 10B); p. 43 (Table 2)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Scale index s for the one-scale run (sets sigma_Y = s + 0.5 in A8 and the threshold s/4 in A9); the paper says one scale is used in most simulations but gives no value for this one",
+      "class": "constant",
+      "page": "PDF p. 42 (Section 5)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Discrete form of the kernel-alignment rule for directions d = 3 to 8 (the d = 1 kernels A11 and A12 are printed, and d = 2 is given in words as a 45-degree rotation)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 46",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Same-direction top-down MST-to-MT excitation term (the winning MST direction excites MT cells tuned to it), with its weights and their learning rule; absent from A15 and A16",
+      "class": "function-or-kernel",
+      "page": "PDF p. 16 (Section 2.5); p. 47 (Section 5.5.1 prose); p. 46 (A15)",
+      "status": "named_source_not_held",
+      "source": "1.89.21 (Carpenter and Grossberg 1987)",
+      "where": "The held note prints the ART top-down template V_i = D_1 sum_j f(x_j) z_ji (PDF p. 20) and its top-down learning law (PDF p. 21). It does not show this model's same-direction term or its MST-MT weights, and the motion paper prints no learning equation for those weights."
+    },
+    {
+      "item": "Integration method and time step for the continuous-time equations A2 to A16",
+      "class": "numerical-procedure",
+      "page": "PDF p. 43 to 48 (Section 5); not printed on any page",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Frame-time mapping: how the 15 input frames map onto integration time (time per frame and any substeps per frame)",
+      "class": "numerical-procedure",
+      "page": "PDF p. 43 (Table 2 gives the frame count only)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Grid boundary condition at the edges of the 60 by 30 position grid for the spatial kernels J, K, L and G",
+      "class": "numerical-procedure",
+      "page": "PDF p. 43 to 48; not printed",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial conditions for the state variables x, z, c, e, f, h, m and n (including the initial habituative transmitter z)",
+      "class": "initial-condition",
+      "page": "PDF p. 43 to 48; not printed",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

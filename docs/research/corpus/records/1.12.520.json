@@ -1,0 +1,292 @@
+{
+ "tumbler": "1.12.520",
+ "title": "Towards a Mathematical Theory of Cortical Micro-circuits",
+ "authors": [
+  "Dileep George",
+  "Jeff Hawkins"
+ ],
+ "year": 2009,
+ "venue": "PLoS Comput Biol 5(10): e1000532",
+ "kind": "model",
+ "family": [
+  "boundary-surface-vision",
+  "laminar-vision",
+  "other"
+ ],
+ "tags": [
+  "htm",
+  "hierarchical-bayes",
+  "belief-propagation",
+  "coincidence-detection",
+  "markov-chain-sequence",
+  "laminar-assignment",
+  "layer-2-3-sequence-memory",
+  "layer-5-belief",
+  "layer-6-feedback",
+  "thalamic-timing-loop",
+  "subjective-contour",
+  "kanizsa"
+ ],
+ "summary": "The paper derives a laminar cortical circuit from the belief propagation equations of Hierarchical Temporal Memory (HTM). It writes the HTM node as ten probability recursions, implements them as abstract neurons, and assigns the neurons to five columns and to cortical layers 4, 2/3, 5 and 6. It claims the assignment is consistent with known anatomy and that the circuit explains a Kanizsa subjective contour through feedback alone. The object recognition and grayscale results are reported as text summaries, with no figures of them in the PDF text. The paper states that it has no learning rule, no inhibitory cells, no attention pathway and an unresolved duration mechanism.",
+ "named_models": [
+  "HTM (Hierarchical Temporal Memory)",
+  "Memory-Prediction Framework"
+ ],
+ "mechanisms": [
+  {
+   "name": "Coincidence detection",
+   "what_it_does": "Layer 4 stellate cells compute the bottom-up likelihood of a coincidence pattern as a product of child messages (Eq. 2).",
+   "page": 5
+  },
+  {
+   "name": "Forward sequence states",
+   "what_it_does": "Layer 2/3 green cells carry the forward Markov chain state, a bottom-up activation times a weighted sum of the chain's previous outputs, with weights equal to transition probabilities (Eq. 1, Eq. 4).",
+   "page": 6
+  },
+  {
+   "name": "Chain pooling",
+   "what_it_does": "Layer 2/3 blue cells pool the green cells of one chain and send the chain message to the parent (Eq. 3).",
+   "page": 7
+  },
+  {
+   "name": "Backward belief states",
+   "what_it_does": "Layer 2/3 yellow cells carry the backward belief-computation state; their apical dendrites in layer 1 receive feedback and multiply in the top-down factor (Eq. 7).",
+   "page": 7
+  },
+  {
+   "name": "Belief pooling",
+   "what_it_does": "Layer 5 light cyan pentagon cells pool yellow cells of one coincidence across chains to give the belief (Eq. 6).",
+   "page": 5
+  },
+  {
+   "name": "Timing loop",
+   "what_it_does": "Layer 5 IB cells project to non-specific thalamus (matrix), which implements a variable delay and projects back to layer 1.",
+   "page": 10
+  },
+  {
+   "name": "Feedback message",
+   "what_it_does": "Layer 6 hexagonal cells map the belief over coincidences onto the chains of each child (Eq. 9, Eq. 10).",
+   "page": 8
+  },
+  {
+   "name": "Layer 1 broadcast",
+   "what_it_does": "Layer 1 is the broadcast layer for feedback and timing.",
+   "page": 13
+  },
+  {
+   "name": "Top-down gating",
+   "what_it_does": "Layer 6 circuits to layer 4 and the LGN are said to be compatible with gating of feed-forward activation (attention control); the model does not include attention.",
+   "page": 16
+  }
+ ],
+ "equations": {
+  "numbered_count": 10,
+  "state_variables": [
+   "alpha_t(c_i,g_r)",
+   "beta_t(c_i,g_r)",
+   "lambda_t(g_r)",
+   "Bel_t(c_i)",
+   "pi^{m_i}(g_r)",
+   "y_t(i)",
+   "I(c_i)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "transition probabilities P(c_i(t) given c_j(t-1), g_r) and the lateral weights w(i,j) that equal them",
+   "priors P(c_i given g_r)",
+   "initial distribution pi_0(g_r)",
+   "number of stored coincidences per node",
+   "rate and form of the external timing signal",
+   "variable-duration mechanism"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": "discrete-time recursion (forward and belief dynamic programming steps)",
+  "step": "one time unit per step",
+  "stated_on_page": 6
+ },
+ "simulations": [
+  {
+   "name": "Pictures object recognition",
+   "figure": "none in PDF text; results in text on p. 17",
+   "shows": "Accuracy on distorted test set: 49% with temporal pooling at level 1 only, 72% with temporal pooling at higher levels, 35% for nearest neighbour; four levels best.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Caltech-101 grayscale",
+   "figure": "none in PDF text; text on p. 17",
+   "shows": "50% at 15 training images and 62% at 30, with a Gabor first level; networks not optimized.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Four-category grayscale",
+   "figure": "none in PDF text; pp. 17-18, 24-25",
+   "shows": "92% on a hold-out set after training on more than 10,000 images of 200 by 200 pixels.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Temporal inference on Pictures",
+   "figure": "none in PDF text; p. 18",
+   "shows": "Frame-by-frame accuracy on 4-frame translating sequences in noise, up to 30% above a 4-frame sliding average; level 1 only.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Top-down segmentation",
+   "figure": "Figure 11, p. 19",
+   "shows": "Feedback from the winning top-level category isolates a car's and a teddy bear's contours against clutter and occlusion.",
+   "inputs_printed": true
+  },
+  {
+   "name": "Subjective contour (Kanizsa)",
+   "figure": "Figures 15 and 16, p. 23",
+   "shows": "Kanizsa square is classified as a rectangle; feed-forward input is zero and feedback input nonzero at the subjective contour node; a corrupted figure gives lower certainty.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Subjective (Kanizsa) contour effect, which the paper says arises from feedback alone and contrasts with lateral-only completion models",
+   "source_cited": "Figure 12 (Kanizsa diagrams); Figures 15 and 16; contrast with Williams and Jacobs (1997), p. 20"
+  },
+  {
+   "finding": "Delayed onset of illusory-contour responses in V1 and V2",
+   "source_cited": "Lee and Nguyen (2001), latencies of 100 ms, 120 to 190 ms, 70 ms and 95 ms, used only as a qualitative check (p. 18); explanation by message delays proposed on p. 20"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "Transition probabilities, priors and pi_0 have no values in the text",
+   "Top-down factor P(g_k given +e_0) appears in the text on p. 7 but not in printed Equation 7, and its role in Equation 8 and Equation 9 is not stated",
+   "Variable-duration mechanism and external timing signal are described but not specified (pp. 9-10)",
+   "Sets C^k and G^k are not defined on any page viewed"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Probability tables supplied by the modeller for the static node",
+   "Variable-duration mechanism and timing signal, for a time-dependent port",
+   "Transition-matrix learning method from George (2008) and George and Jaros (2007), ref 27, for learned tables"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Hawkins and Blakeslee (2004)",
+   "relation": "extends"
+  },
+  {
+   "work": "George (2008)",
+   "relation": "uses"
+  },
+  {
+   "work": "George and Hawkins (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pearl (1988)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bellman (1957)",
+   "relation": "uses"
+  },
+  {
+   "work": "Howard (1960)",
+   "relation": "uses"
+  },
+  {
+   "work": "George and Jaros (2007)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Grossberg (2007)",
+   "relation": "compares"
+  },
+  {
+   "work": "Granger (2006)",
+   "relation": "compares"
+  },
+  {
+   "work": "Martin (2002)",
+   "relation": "compares"
+  },
+  {
+   "work": "Rao (2005)",
+   "relation": "compares"
+  },
+  {
+   "work": "Deneve (2005)",
+   "relation": "compares"
+  },
+  {
+   "work": "Williams and Jacobs (1997)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "George (2008)",
+  "George and Hawkins (2005)",
+  "George and Jaros (2007)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The laminar circuit implements HTM belief propagation, and the anatomy is consistent with the assignment of each layer",
+   "page": 9
+  },
+  {
+   "claim": "The subjective contour effect arises from feedback alone, in contrast with lateral-only completion models",
+   "page": 20
+  },
+  {
+   "claim": "The delayed onset of the Lee and Nguyen illusory-contour responses is proposed to result from message delays up and down the hierarchy",
+   "page": 20
+  },
+  {
+   "claim": "The response appears first in superficial layers and then in deep layers, because feedback reaches layer 2/3 before it is integrated into layer 5",
+   "page": 20
+  }
+ ],
+ "limits_stated": [
+  "No learning rule is modelled",
+  "Inhibitory cells, needed for learning and competition, are not modelled",
+  "Non-overlapping nodes only; overlapping fields create loops, with no theory given for them",
+  "No sparse distributed code within a node; real implementations use one (p. 3)",
+  "No attention control, which is said to need messages that instantiate variables at intermediate levels",
+  "Variable speed and duration mechanisms are sketched, not derived",
+  "No supporting recordings for the timing loop through non-specific thalamus",
+  "No cortical maps, no dendritic biophysics, synchronous child updates assumed",
+  "A second set of dynamic programming states is needed; mapping to biology is not unique",
+  "Singly connected networks only, per the paper's stated limits"
+ ],
+ "open_points": [
+  "Whether the top-down factor P(g_k given +e_0) belongs in Equation 7 or enters through Equation 8's pi_0 and Equation 9",
+  "Definitions of the sets C^k and G^k, which no page viewed defines",
+  "Numerical values of the transition probabilities, the number of stored coincidences, and the NuPIC experiment parameters",
+  "Grayscale and temporal results are text only, with no figure in the PDF",
+  "Whether excitatory-only signs are a modelling choice or a constraint; the Discussion states it as an assumption",
+  "Table 3 rows 4 and 5 describe layer 5 apical dendrites in different terms from the body text (p. 15)",
+  "Constants of the external timing signal are not given on any page viewed"
+ ],
+ "lamina": [
+  {
+   "area": "layer",
+   "how": "Assigns HTM roles to layer 4 (coincidence detection), layer 2/3 (sequence, chain pooling and backward states), layer 5 (belief pooling and timing loop) and layer 6 (feedback). Bears on the layer roles, not on shunting dynamics."
+  },
+  {
+   "area": "pathway",
+   "how": "Lateral sequence connections in layer 2/3 are weights equal to transition probabilities (Eq. 1, Eq. 4). Pathway terms are weighted sums of probability terms, not shunting terms."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Port assessment (fourth point)",
+   "Parameters (numerical method)"
+  ]
+ },
+ "verdict_note": "The printed equations (Table 1, pp. 5 to 6) are enough to build the node, but no simulation can run without values the text never prints: the transition probabilities, priors, pi_0 and the number of stored coincidences (pp. 3 and 5)."
+}

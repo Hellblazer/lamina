@@ -1,0 +1,149 @@
+{
+  "tumbler": "1.12.402",
+  "title": "Lifelong Machine Learning With Adaptive Resonance Theory",
+  "authors": ["Sasha Alexander Petrenko"],
+  "year": 2024,
+  "venue": "Doctoral dissertation (publication option), Missouri University of Science and Technology; Scholars' Mine release, Spring 2025",
+  "kind": "model",
+  "family": ["art-unsupervised", "artmap-supervised", "deep-learning-or-transformer", "machine-learning-application"],
+  "tags": ["start", "dv-start", "ddv-start", "ddvfa", "deepart", "fuzzyartmap", "sfam-label-map", "complement-coding", "lifelong-learning", "catastrophic-forgetting", "cmt-clustering", "shap"],
+  "summary": "Petrenko's 2024 publication dissertation reprints three ART model papers and two software appendices. Paper I, START, clusters parse-tree statements from a context-free grammar, with dual-vigilance and distributed variants, and is run on 81 Charcot-Marie-Tooth variants, giving nine clusters at vigilance 0.6. Paper II builds a drone context recognizer from YOLOv10 features clustered by DDVFA with a FuzzyARTMAP label map, on simulated AirSim data; its performance PM is negative (-0.927 in the condensed scenario). Paper III introduces DeepART, a gradient-free local rule for fixed deep networks with a FuzzyARTMAP head. CNN DeepART beats FuzzyARTMAP in all eight accuracy cells of Table 7, MLP DeepART loses in three, and PM is negative for both DeepART variants on every dataset.",
+  "named_models": ["START", "DV-START", "DDV-START", "DDVFA", "DeepART", "FuzzyARTMAP", "Simplified FuzzyARTMAP (SFAM)", "FuzzyART", "Gram-ART (cited as prior work)", "YOLOv10 (feature extractor, external)", "AdaptiveResonance.jl", "DFCCR (appendix comparison)"],
+  "mechanisms": [
+    {"name": "START fuzzy activation and match", "what_it_does": "Activation is the fuzzy intersection of input and prototype computed per ProtoNode; the match divides by the length of the unparsed statement.", "page": 35},
+    {"name": "Count-weighted PMF update", "what_it_does": "Updates the terminal distribution at each non-terminal position of the winning prototype tree using instance counts and a Kronecker delta on the observed terminal.", "page": 36},
+    {"name": "Dual-vigilance cascade (DV-START)", "what_it_does": "A match above the upper bound updates the winner; between the bounds a new prototype joins the same cluster; below the lower bound a new cluster starts.", "page": 38},
+    {"name": "Distributed dual vigilance (DDV-START)", "what_it_does": "Global activation is HAC linkage over local match values (single, complete, median, average, weighted).", "page": 41},
+    {"name": "Supervised label map", "what_it_does": "Maps internal category indices to supervised labels; many-to-one when labels exist, one-to-one (unsupervised) when they do not.", "page": 43},
+    {"name": "Scaled sigmoid with complement coding", "what_it_does": "Z-scores the 128-value pooled feature vector, applies a sigmoid limiter with scale c, then complement-codes the result before clustering.", "page": 91},
+    {"name": "DDVFA clustering", "what_it_does": "Distributed dual-vigilance FuzzyART clustering with rho_lb 0.45, rho_ub 0.7 and gamma 5.0; the update and match equations are deferred to Brito da Silva et al. (2020).", "page": 88},
+    {"name": "DeepART layer", "what_it_does": "Each layer applies a simplified FuzzyART match and winner-take-all update, a sigmoid transfer after LayerNorm, and complement coding to form the next layer's input.", "page": 131},
+    {"name": "Layer-scaled backbone rate", "what_it_does": "Sets the layer learning rate to beta_d times sqrt(n_i), with n_i the neuron count of layer i.", "page": 132},
+    {"name": "Fuzzy convolution", "what_it_does": "Replaces the inner product with a fuzzy convolution, complement-coded along channels, learning per convolution window.", "page": 133},
+    {"name": "Leader-neuron supervised indicator", "what_it_does": "Indicator of the leader neuron's label in the manner of Amato et al. (2019); the experiments use the SFAM head instead.", "page": 134},
+    {"name": "Shunting competitive stability by inheritance", "what_it_does": "Cites the shunting system of Cohen and Grossberg (1983) as the layer dynamics and argues ART stability is inherited; no proof or simulation given.", "page": 136}
+  ],
+  "equations": {
+    "numbered_count": 26,
+    "state_variables": ["prototype weights w_j", "terminal PMF weights w_i^T", "instance counts N", "DeepART layer weight matrices W_i", "layer outputs x_i and y_i", "shunting state x_i (Eq III 18, schematic)"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": ["eta (learning rate of the Table 1 rules)", "epsilon (match tracking, Paper III)", "LayerNorm gain and bias", "Z-score statistics (Paper II)", "DDVFA choice parameter alpha", "Paper I Monte Carlo shuffle count", "CNN stride and padding", "t-SNE settings (Paper II appendix)", "class-binning repetition count (Paper III)"],
+    "table_page": "PDF 30 (Paper I Table 1), PDF 92 (Paper II Table 3), PDF 140 (Paper III Table 5)"
+  },
+  "integration": {
+    "method": "none; discrete per-sample update rules",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "I-1 vigilance sweep", "figure": "Figure 3", "shows": "Maximum cluster size falls and cluster and singleton counts rise as rho goes from 0.0 to 1.0 over shuffled orders; no curve values given in text.", "inputs_printed": false},
+    {"name": "I-2 single-pass clustering at rho 0.6", "figure": "Figure 4, Table 7", "shows": "Nine clusters; cluster 4 largest with 53 members; singletons 6 and 9.", "inputs_printed": false},
+    {"name": "I-3 per-cluster feature composition", "figure": "Figures 5 to 11", "shows": "Dominant features per cluster in one run; descriptive only.", "inputs_printed": false},
+    {"name": "I-4 SHAP analysis", "figure": "Figure 12", "shows": "Mean absolute SHAP: protein length about 12.8, protein motif about 7.7, cognitive phenotype about 0.6, read by eye.", "inputs_printed": false},
+    {"name": "II-1 randomized sampling", "figure": "Figure 2a, Figure 6 left", "shows": "Per-context accuracy; EMAD and EMAM confused; PRD confused with PRM, not the reverse.", "inputs_printed": false},
+    {"name": "II-2 condensed lifelong scenario", "figure": "Figure 3, Table 4", "shows": "Performance PM -0.927, FTR 1.000, BTR 0.989; introducing EMAM sharply reduces EMAD accuracy.", "inputs_printed": false},
+    {"name": "II-3 context permutations (720 orders)", "figure": "Table 5", "shows": "Performance PM -0.552 plus or minus 0.063 over permutations; authors report order-invariant performance.", "inputs_printed": false},
+    {"name": "II-4 semi-supervised training", "figure": "Figure 4, Figure 6 right", "shows": "80 percent supervised then 20 percent unsupervised; categories created unsupervised count as errors; losses attributed to sparse splits.", "inputs_printed": false},
+    {"name": "II appendix Split MNIST comparison with DFCCR", "figure": "Table 6", "shows": "Top-1: DFCCR 0.74, iCaRL 0.84, GR 0.75, LwF 0.23, CoPE 0.94; authors call direct comparison ill-posed.", "inputs_printed": false},
+    {"name": "III single-task and multi-task accuracy and category counts", "figure": "Table 7, Table 8", "shows": "CNN DeepART above FuzzyARTMAP in all eight cells; MLP DeepART below in MNIST ST, MNIST MT and Fashion-MNIST MT; DeepART category counts far lower on MNIST.", "inputs_printed": false},
+    {"name": "III L2 metrics", "figure": "Table 9", "shows": "PM negative for both DeepART variants on every dataset (MNIST: MLP -2.7523, CNN -1.9563; CIFAR-10: MLP -6.8116, CNN -8.7170).", "inputs_printed": false}
+  ],
+  "data_explained": [
+    {"finding": "CMT variant clusters: small clusters with auditory, hypertonic or cognitive phenotypes and the inheritance differences are biologically plausible", "source_cited": "none; the authors' own reading, with no ground truth (PDF 63 to 64)"},
+    {"finding": "Negative condensed-scenario performance PM for DDVFA context recognition", "source_cited": "none; the authors tie it to EMAD and EMAM confusion (PDF 98 to 99)"},
+    {"finding": "Lower category proliferation for DeepART where it wins", "source_cited": "none; the authors' own result (PDF 144)"},
+    {"finding": "Less variation over orders than random order, and order-invariant performance, in the permutation study", "source_cited": "none; the authors' own result (PDF 98 to 100)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "START functions f_T, f_M, f_L, f_N and f_V are named in Algorithms 1 to 3 but not written as formulas; f_V is given only in prose for the variants (PDF 37 to 43)",
+      "Grammar inference and the handling of multi-category attributes are described but not specified as a procedure (PDF 33, 62)",
+      "Paper II DDVFA match, reset and update rules are not printed; alpha is not printed (PDF 88, 92)",
+      "Paper II sigmoid scale conflicts: c is 2.0 in Table 3 but the text says features lie in (0, 1) (PDF 91)",
+      "Paper III sign of the update: Eq III (9) prints plus and Algorithm 5 line 8 prints minus (PDF 130, 135)",
+      "Paper III complement coding after the layer: Eq III (10) applies it, Algorithm 5 line 9 does not (PDF 131, 135)",
+      "Paper III LayerNorm gain and bias, CNN stride and padding, epsilon and eta are not printed (PDF 131, 135, 123)",
+      "Eq III (18) has unspecified functions a_i, b_i, d_k and no integrator (PDF 136)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Supplementary Material of the Paper I article (benchmarks, Gram-ART contrast), not in the document",
+      "Brito da Silva et al. (2020) for the DDVFA equations",
+      "The 81-row CMT flat file, which is not printed in full",
+      "The simulated AirSim data and the COCO-trained YOLOv10 checkpoint",
+      "The AdaptiveResonance.jl source and the Zenodo code and data archive (Petrenko 2024)",
+      "Public MNIST, Fashion-MNIST, CIFAR-10 and USPS sets"
+    ]
+  },
+  "builds_on": [
+    {"work": "Meuth (2007)", "relation": "extends"},
+    {"work": "Brito da Silva et al. (2020)", "relation": "uses"},
+    {"work": "Brito da Silva et al. (2020)", "relation": "cites-for-equations"},
+    {"work": "Carpenter et al. (1991)", "relation": "uses"},
+    {"work": "Carpenter et al. (1992)", "relation": "uses"},
+    {"work": "Kasuba (1993)", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1983)", "relation": "cites-for-equations"},
+    {"work": "Amato et al. (2019)", "relation": "uses"},
+    {"work": "Petrenko and Wunsch (2022a)", "relation": "uses"},
+    {"work": "Journe et al. (2023)", "relation": "compares"},
+    {"work": "Rebuffi et al. (2017)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Brito da Silva et al. (2020), for the DDVFA update and match equations (PDF 88)",
+    "Cohen and Grossberg (1983), for the shunting system of Eq III (18) (PDF 136)"
+  ],
+  "key_claims": [
+    {"claim": "START clusters multi-categorical symbolic data directly, without a feature encoding, metric or fuzzy membership imposed on categories", "page": 62},
+    {"claim": "DeepART is a gradient-free, unsupervised, local learning rule for fixed deep architectures, with online learning and no vigilance search", "page": 137},
+    {"claim": "DeepART outperforms FuzzyARTMAP in each benchmark and scenario on average", "page": 143},
+    {"claim": "Context recognition with DDVFA learns sequential contexts without catastrophic forgetting and is robust to context order", "page": 102},
+    {"claim": "DeepART inference is constant-time and parallel per layer", "page": 137},
+    {"claim": "Category proliferation is much lower for DeepART where it wins", "page": 144}
+  ],
+  "limits_stated": [
+    "No ground truth for the CMT clusters, so cluster accuracy cannot be measured (PDF 64)",
+    "Generalisation is limited by the data format and by the method (PDF 64)",
+    "Length normalisation is one choice made for simplicity (PDF 35)",
+    "Two singleton clusters appear at rho 0.6; larger rho gives too many singletons, smaller rho too large a cluster (PDF 53)",
+    "Paper II: the YOLO network was not chosen for maximum detection accuracy; the DDVFA algorithm is not re-derived in the paper (PDF 87 to 88)",
+    "Paper II: no direct comparison to existing methods is possible; single-object classification does not test the multi-object design (PDF 104 to 106)",
+    "Paper III: shallow networks only, because Hebbian networks degrade in larger networks (PDF 138)",
+    "Paper III: Widrow-Hoff does not mitigate forgetting (PDF 134)",
+    "Paper III: some samples may get no node that meets vigilance (PDF 137)",
+    "Paper III: DeepART has more parameters and calculations than standalone FuzzyARTMAP until the FuzzyARTMAP module outgrows the DeepART module (PDF 146, 151)",
+    "Paper III: caveat of computational requirements on resource-limited platforms (PDF 151)"
+  ],
+  "open_points": [
+    "Sign of the Paper III update: Eq III (9) plus versus Algorithm 5 line 8 minus; which the experiments used is not on the pages (PDF 130, 135)",
+    "Paper II sigmoid: c = 2.0 in Table 3 gives output range (0, 2), against the text's (0, 1) (PDF 91)",
+    "Paper III Algorithm 5 line 9 omits complement coding that Eq III (10) applies (PDF 135)",
+    "Eq III (14): the text says the sqrt(n_i) scaling mitigates fast learning in lower layers, but as printed a larger layer gets a larger rate (PDF 132)",
+    "Eq III (6) gives an L1 norm of m, the paper prints 2m (PDF 130, 137)",
+    "Algorithm 5 caption says the layer update is scaled by softmax of outputs; lines 7 and 8 do not show it (PDF 135)",
+    "Paper III Table 9 PM values are negative while the text calls the ratios generally positive; not reconciled (PDF 149 to 151)",
+    "Paper II BTR sign: the text says BTR > 0 indicates both a benefit and a penalty; second should read BTR < 0 (PDF 97)",
+    "Paper I Monte Carlo shuffle count not stated (PDF 52)",
+    "Paper I algorithm functions f_T, f_M, f_L, f_N and f_V are not written as formulas on the pages read (PDF 37 to 43)",
+    "Paper III Table 6 totals: CIFAR-10 printed 70,000 against 60,000; USPS printed 9,298 against 9,288 (PDF 142)",
+    "Catalogue metadata names Marco Eckhoff and Markus Reiher as authors and 2023 as the year; the document is by Petrenko, degree 2024"
+  ],
+  "lamina": {
+    "kernel": "Eq III (18), the shunting competitive system, is cited for DeepART stability, but its functions a_i, b_i and d_k are unspecified, so it is a schema and not a kernel to port.",
+    "pathway": "DeepART per-neuron learning terms: the FuzzyART winner update (Eq III 9), the instar form (Eq III 5) and Widrow-Hoff (Eq III 17); the sigmoid transfer (Eq III 13) and complement coding (Eq III 6) as pathway-level transforms.",
+    "match": "ART match and vigilance test: START activation with dual vigilance bounds (Algorithms 1 and 2), DDVFA vigilance in Paper II, and the DeepART simplified match (Eqs III 11 and 12) that drops the vigilance search.",
+    "learning": "START count-weighted PMF update (I 3); DeepART layer rate beta_d times sqrt(n_i) (Eq III 14); FuzzyARTMAP head learning with SFAM label map.",
+    "none": ["layer", "cartword", "listparse", "kg14", "laminart", "lightness", "fillingin"]
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Audit B (sections not covered by its checks: What this paper is, Architecture, most of Relations and Port assessment)",
+      "Pages to view"
+    ]
+  },
+  "verdict_note": "Kind stays model because the START and DeepART equations are printed (Eqs I (1) to (4), III (6) to (14)), and the verdict stays partly because every reported simulation needs a choice from outside the paper, such as the sign of the DeepART update (Eq III (9) plus against Algorithm 5 line 8 minus, PDF 130 and 135) and the LayerNorm gain and bias, which are not printed (PDF 131)."
+}

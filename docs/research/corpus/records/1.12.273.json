@@ -1,0 +1,328 @@
+{
+  "tumbler": "1.12.273",
+  "title": "A Model of Movement Coordinates in the Motor Cortex: Posture-dependent Changes in the Gain and Direction of Single Cell Tuning Curves",
+  "authors": [
+    "Robert Ajemian",
+    "Daniel Bullock",
+    "Stephen Grossberg"
+  ],
+  "year": 2001,
+  "venue": "Cerebral Cortex 11:1124-1135 (Dec 2001); Boston University technical report CAS/CNS-2000-017 named in the Notes",
+  "kind": "model",
+  "family": [
+    "motor-control"
+  ],
+  "tags": [
+    "joint-angle-coordinates",
+    "spatial-pd-vector",
+    "gain-change",
+    "coordinate-inference",
+    "cosine-tuning",
+    "dot-product-rate",
+    "jacobian-transform",
+    "joint-synergy",
+    "elliptical-motion",
+    "population-vector",
+    "gain-field-contrast",
+    "posture-dependence"
+  ],
+  "summary": "The paper extends the vector field framework for coordinate inference from preferred directions to tuning-curve gain. It treats a cell's spatial preferred direction as a vector whose magnitude is proportional to the cell's gain, and derives the posture-dependent magnitude for a joint-synergy cell from the planar arm Jacobian. For joint angle coordinates the gain changes with posture; for Cartesian and shoulder-centred coordinates it does not. The paper predicts gain changes across the workspace and population preferred-direction distributions, and simulates elliptical traversals. Reversing traversal leaves mean firing unchanged under Cartesian coordinates and changes it under joint angle coordinates. The predictions are not compared with recorded data in the paper.",
+  "named_models": [
+    "spatial pd vector field model (extension of Ajemian et al. 2000 to gain)",
+    "cosine tuning model (Georgopoulos et al. 1982)"
+  ],
+  "mechanisms": [
+    {
+      "name": "cosine tuning with preferred direction and depth of modulation",
+      "what_it_does": "Gives a cell's rate as b0 plus b1 times the cosine of the stimulus direction minus the preferred direction (equation 1, with the display at page 7).",
+      "page": 2
+    },
+    {
+      "name": "posture-dependent spatial pd vector",
+      "what_it_does": "Replaces the constant gain with xi times the length of a spatial pd vector w_pd(theta, phi); the vector's direction is the preferred direction and its length is proportional to gain (equation 2).",
+      "page": 4
+    },
+    {
+      "name": "speed-weighted dot-product rate",
+      "what_it_does": "Makes the instantaneous rate b0 plus xi times the dot product of the spatial pd vector (at time t minus tau) and the hand velocity (equations 3 to 5).",
+      "page": 6
+    },
+    {
+      "name": "joint synergy mapped through the Jacobian",
+      "what_it_does": "Builds the spatial pd vector from a normalised joint synergy (theta*, phi*) as J(theta, phi) times the synergy (A3 to A5).",
+      "page": 12
+    },
+    {
+      "name": "posture-dependent gain magnitude",
+      "what_it_does": "Gives the magnitude of the spatial pd vector in hand distance r and synergy components, with a cross term, in forms A6, A7 and A8; A9 gives b1 as proportional to a square root of a quadratic form in the synergy rates.",
+      "page": 12
+    },
+    {
+      "name": "coordinate-hypothesis transforms",
+      "what_it_does": "Cartesian spatial uses the identity (constant pd, no gain change); shoulder-centred rotates the pd by the shoulder rotation (no gain change); joint angle uses the Jacobian (pd and gain both change).",
+      "page": 2
+    }
+  ],
+  "equations": {
+    "numbered_count": 13,
+    "state_variables": [
+      "u",
+      "w",
+      "b0",
+      "b1",
+      "xi",
+      "w_pd",
+      "v",
+      "tau",
+      "theta",
+      "phi",
+      "x",
+      "y",
+      "r",
+      "k1",
+      "k2",
+      "theta*",
+      "phi*"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 12,
+    "not_printed": [
+      "xi",
+      "tau",
+      "bin count and duration of the elliptical traversal",
+      "numerical method and step size",
+      "the two-thirds speed constant as a number (given only as the 87 cm in 1 s normalisation)"
+    ],
+    "table_page": 4
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "predicted spatial pd fields for a sample cell",
+      "figure": "Figure 1",
+      "shows": "Under Cartesian coordinates the spatial pd stays constant; under shoulder-centred coordinates it rotates with the shoulder; under joint angle coordinates it changes in a different pattern, with magnitude changes only there.",
+      "inputs_printed": true
+    },
+    {
+      "name": "predicted gain at three radii and gain change against spatial pd",
+      "figure": "Table 1 and Figure 2",
+      "shows": "Gain multiples at r = 10, 15 and 25 cm for four cells (1.50, 2.50; 1.26, 1.86; 0.92, 0.60 at the larger radii). Percent gain change against spatial pd, with large positive changes for horizontal pds and smaller negative changes for vertical pds. Zero under Cartesian and shoulder-centred coordinates.",
+      "inputs_printed": false
+    },
+    {
+      "name": "population gain-ratio distributions across the workspace",
+      "figure": "Figure 3",
+      "shows": "Gain-ratio distributions for 360 joint-synergy cells at four postures. Ratios would be uniformly 1.0 for Cartesian or shoulder-centred cells.",
+      "inputs_printed": true
+    },
+    {
+      "name": "elliptical traversal protocol",
+      "figure": "Figure 5",
+      "shows": "The ellipse, its curvature, and the tangential velocity profile over one traversal at an average of 87 cm/s.",
+      "inputs_printed": null
+    },
+    {
+      "name": "response profiles for one cell under two hypotheses, both directions",
+      "figure": "Figure 6",
+      "shows": "Roughly sinusoidal, in-phase responses under both hypotheses. Mean firing 21 imp/s counter-clockwise and 39 imp/s clockwise under joint angle; 30 imp/s in both directions under Cartesian.",
+      "inputs_printed": true
+    },
+    {
+      "name": "response profiles for a second cell, counter-clockwise",
+      "figure": "Figure 7",
+      "shows": "Joint angle response has greater modulation and sharper bursts than Cartesian, with roughly equal effective baselines.",
+      "inputs_printed": true
+    },
+    {
+      "name": "population preferred-direction distributions",
+      "figure": "Figures 8 and 9",
+      "shows": "Figure 8: uniform spatial distribution with the implied internal distribution, most prevalent synergies being equal shoulder extension with elbow flexion or the reverse. Figure 9: uniform internal distribution with the spatial distributions it implies, all more skewed than Figure 8 except near the shoulder.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "53 percent of cells showed significant gain change between natural and abducted postures",
+      "source_cited": "Scott and Kalaska (1997)"
+    },
+    {
+      "finding": "63.3 percent of wrist cells showed gain changes above 30 percent",
+      "source_cited": "Kakei et al. (1999)"
+    },
+    {
+      "finding": "25 percent of cells tuned in one or two of three locations but not all three, read as extreme gain attenuation",
+      "source_cited": "Caminiti et al. (1990)"
+    },
+    {
+      "finding": "Extrinsic-like, muscle-like and forearm muscle wrist cells showed significant gain shifts in 61, 66 and 74 percent of cases",
+      "source_cited": "Kakei et al. (1999)"
+    },
+    {
+      "finding": "Cell activity leads the movement path by about 100 ms on average, with direction tuning during arbitrary trajectories",
+      "source_cited": "Schwartz (1992); Ashe and Georgopoulos (1994); Moran and Schwartz (1999a)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "xi, the proportionality constant of equations 2 to 5, has no printed value",
+      "tau, the temporal offset in equations 4 and 5, has no printed value",
+      "bin count and duration of the elliptical traversal are not printed",
+      "the two-thirds speed constant is given only as a normalisation",
+      "the simulation appendix the text cites ends in a web pointer with no simulation details",
+      "the population vector analysis is cited to the appendix but not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values of xi and b0 for the elliptical protocol beyond the sample cells",
+      "tau",
+      "the simulation details from the appendix web pointer (cns.bu.edu/pub/ajemian) or an independent source",
+      "the inverse kinematic relation (A2) the text cites for A8 and A9 but does not print"
+    ],
+    "verdict_note": "Partly: the Table 1 gain multiples are the closest to a full simulation, but the cell synergy columns of Table 1 are blank on page 4, so the cell inputs are given only in words, and xi and tau have no printed value (page 4 eq. 2, page 6 eqs. 4 and 5)."
+  },
+  "builds_on": [
+    {
+      "work": "Ajemian et al. (2000)",
+      "relation": "extends"
+    },
+    {
+      "work": "Georgopoulos et al. (1982)",
+      "relation": "uses"
+    },
+    {
+      "work": "Mussa-Ivaldi (1988)",
+      "relation": "uses"
+    },
+    {
+      "work": "Zhang and Sejnowski (1999)",
+      "relation": "uses"
+    },
+    {
+      "work": "Bullock and Grossberg (1988)",
+      "relation": "uses"
+    },
+    {
+      "work": "Lacquaniti et al. (1983)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Scott and Kalaska (1997)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kakei et al. (1999)",
+      "relation": "compares"
+    },
+    {
+      "work": "Andersen et al. (1985)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Ajemian et al. (2000), 1.12.331, for the vector field framework that equations 2 to 5 extend",
+    "Georgopoulos et al. (1982) for the cosine tuning model (equation 1)",
+    "Lacquaniti et al. (1983) for the two-thirds power law used in the elliptical protocol"
+  ],
+  "key_claims": [
+    {
+      "claim": "A cell's spatial pd is a vector whose direction is the preferred direction and whose magnitude is proportional to gain, so coordinate inference can use gain as well as pd",
+      "page": 4
+    },
+    {
+      "claim": "Under joint angle coordinates the gain changes with posture; under Cartesian and shoulder-centred coordinates it does not",
+      "page": 4
+    },
+    {
+      "claim": "Gain changes may be a more robust indicator than pd shifts for many coordinate systems, with a 50 percent gain change against a 35 to 40 degree pd shift for moderate postural change",
+      "page": 5
+    },
+    {
+      "claim": "Reversing traversal leaves the mean firing of Cartesian cells unchanged and changes it under joint angle coordinates; shoulder-centred reversal is not reported",
+      "page": 8
+    },
+    {
+      "claim": "Population preferred-direction distributions are skewed under joint angle coordinates, and the framework can separate the coordinate hypotheses",
+      "page": 10
+    }
+  ],
+  "limits_stated": [
+    "The model is kinematic, with no biomechanical muscle model; a muscle-based or force-based analysis would need posture-dependent inertial, viscous and elastic forces (page 11)",
+    "The gain account is one of several; gain fields (Andersen et al. 1985) may describe a different sub-population (page 11)",
+    "The coordinate system may be task-dependent, citing representational plasticity (page 11)",
+    "Table 1, Figure 2 and Figure 3 cannot presently be compared with published data, since experimentalists have studied directional shifts rather than gain (pages 4 and 5)",
+    "The bimodal distributions in Figures 8 and 9 do not meet the criteria that guarantee the population vector is collinear with movement direction, though the algorithm still predicts direction well (page 10)",
+    "Todorov (2000) does not take skeletomuscular geometry into account and so cannot predict single-cell posture changes (page 11)"
+  ],
+  "open_points": [
+    "xi has no printed value (pages 4 and 6)",
+    "tau has no printed value (page 6)",
+    "The bin count and duration of the elliptical traversal are not printed; the simulation method and step size are not printed on any page (pages 7 and 8)",
+    "The population vector analysis is cited to the appendix but not printed (pages 10 and 12)",
+    "(A2) is cited on page 12 as the source of the inverse kinematic relation used for A8 and A9, but no (A2) is printed",
+    "Figure 2 percent gain changes are drawn, not tabulated",
+    "Table 1 reference pd, theta and phi columns are blank on the page; the 180 and 60 degree cells are named only in the paragraph beneath the table (page 4)",
+    "The text prints h0 for b0 in equation 2; the page shows b0, so h0 is an extraction error and not a paper point"
+  ],
+  "lamina": [
+    {
+      "bears_on": "kernel",
+      "how": "No shunting rate or signal function; the rate in equation 5 is a linear dot product with a speed term, so the kernel is not used."
+    },
+    {
+      "bears_on": "pathway",
+      "how": "Equations 2 and 5 are linear weighted sums of a posture-dependent vector; the gain term is closest to a weighted-sum pathway term. No habituative gates or learning laws."
+    },
+    {
+      "bears_on": "layer",
+      "how": "none"
+    },
+    {
+      "bears_on": "cartword",
+      "how": "none"
+    },
+    {
+      "bears_on": "listparse",
+      "how": "none"
+    },
+    {
+      "bears_on": "kg14",
+      "how": "none"
+    },
+    {
+      "bears_on": "laminart",
+      "how": "none"
+    },
+    {
+      "bears_on": "lightness",
+      "how": "none"
+    },
+    {
+      "bears_on": "fillingin",
+      "how": "none"
+    },
+    {
+      "bears_on": "match",
+      "how": "none"
+    },
+    {
+      "bears_on": "learning",
+      "how": "none"
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict line in the note. Audit A checked all 15 equation rows against the page images with 0 rows corrected; Audit B made 22 corrections with 0 equation or value doubts; the Codex reconciliation found 4 material corrections, all to the note and already applied.",
+    "sections_flagged_uncertain": [
+      "Uncertain: value of xi and the ellipse bin count (not printed)",
+      "Uncertain: Figure 2 percentages (drawn, not tabulated)",
+      "Uncertain: population vector result (cited, not printed)",
+      "Port assessment: A8 and A9 checkability relies on the unprinted (A2)"
+    ]
+  },
+  "verdict_note": "Figure 3 (p. 5) gain-ratio distributions are fully printed: the kinematics and magnitude expressions (A1, A6, A7; A8 from A1 per the Audit corrections, p. 12), k1 = k2 = 15 cm, radii 10 to 25 cm and 360 uniform joint-synergy cells are given, and xi cancels in the gain ratio, so the blockers listed apply only to the elliptical simulations."
+}

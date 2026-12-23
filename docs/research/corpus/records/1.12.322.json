@@ -1,0 +1,296 @@
+{
+ "tumbler": "1.12.322",
+ "title": "Masking fields: A massively parallel neural architecture for learning, recognizing, and predicting multiple groupings of patterned data",
+ "authors": [
+  "Michael A. Cohen",
+  "Stephen Grossberg"
+ ],
+ "year": 1987,
+ "venue": "Applied Optics, Vol. 26, No. 10, pp. 1866-1891",
+ "kind": "model",
+ "verdict_note": "Equations (1) to (A25) are printed, but no integration scheme, step size, initial STM or LTM state, or random seed is printed for any simulation (p. 13 and p. 25 give only the singular approximation and a derivative threshold), so every reported simulation needs a numerical procedure chosen from outside the paper.",
+ "family": [
+  "learning-laws",
+  "list-chunking-masking-field",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "masking-field",
+  "list-coding",
+  "predictive-codes",
+  "adaptive-sharpening",
+  "sigmoid-sampling",
+  "non-hebbian-ltm",
+  "phase-1-surge",
+  "structural-stabilization",
+  "readin-readout",
+  "self-similar-growth",
+  "shunting-on-center-off-surround",
+  "art-embedding"
+ ],
+ "summary": "Cohen and Grossberg define a masking field, a shunting on-center off-surround network F2 behind an adaptive filter from an item field F1, and study it by computer simulation rather than closed-form analysis. With one parameter set (Figs 3 to 5) the field picks one focal node per list pattern, and the node fed by the most F1 items masks nodes with smaller input sets. A second set (Figs 6 and 7) keeps weak predictive activation of larger groupings. A non-Hebbian LTM law with sigmoid sampling gives adaptive sharpening (Figs 9 and 10), and a fast learning rate lets a transient Phase 1 surge be learned (Figs 12 and 13). The paper proposes a three-stage design and says each masking field will be embedded in an ART module.",
+ "named_models": [
+  "masking field",
+  "Adaptive Resonance Theory (ART) module, as the future embedding"
+ ],
+ "mechanisms": [
+  {
+   "name": "shunting on-center off-surround feedback",
+   "what_it_does": "Recurrent shunting interaction among F2 populations, with inhibitory feedback g(x) sent to all other populations, strength E_KJ = F G H.",
+   "page": "3, 21"
+  },
+  {
+   "name": "automatic gain control",
+   "what_it_does": "Scales the field's sensitivity with overall pattern size through the self-excitation D|J| and normalization F.",
+   "page": "21"
+  },
+  {
+   "name": "masking",
+   "what_it_does": "Competitive inhibition in which the node with the most F1 pathways suppresses unpredictive codes with smaller input sets.",
+   "page": "5"
+  },
+  {
+   "name": "self-similar growth",
+   "what_it_does": "Axon count G_|K| = |K| and H = 1 + |K intersect J| set how far each population's connections reach.",
+   "page": "24"
+  },
+  {
+   "name": "conservation of synaptic sites",
+   "what_it_does": "Each node's total synaptic strength is fixed; F_|J| solves sum of F G H = F.",
+   "page": "23"
+  },
+  {
+   "name": "random normalized growth from F1",
+   "what_it_does": "F1-to-F2 connection values p_ji and r_ji are drawn by a random rule that sums to one.",
+   "page": "23"
+  },
+  {
+   "name": "adaptive sharpening",
+   "what_it_does": "With learning, a repeated input pattern is later chosen by the focal node that was favored before learning.",
+   "page": "11, 14"
+  },
+  {
+   "name": "sigmoid sampling signal",
+   "what_it_does": "Quadratic-above-threshold sampling f(x) = [x]+^2 / (f0 + [x]+^2) gates LTM learning, so learning is faster where F2 activity is high.",
+   "page": "12, 24"
+  },
+  {
+   "name": "associative non-Hebbian LTM law",
+   "what_it_does": "F1-to-F2 traces learn in proportion to the sampling signal of F2 activity (eq. 4, A24).",
+   "page": "12, 24"
+  },
+  {
+   "name": "STM and LTM interaction",
+   "what_it_does": "Feedback between fast STM and slow LTM; the authors state the system always approaches an equilibrium.",
+   "page": "13"
+  },
+  {
+   "name": "internal feedback as sampling signal (Stage 3)",
+   "what_it_does": "In the structurally stabilized design, Stage 3 cell activity is the LTM sampling signal (eq. 5).",
+   "page": "19"
+  },
+  {
+   "name": "dual-transmitter or structural dissociation of readin and readout",
+   "what_it_does": "Feedback acts through a different transmitter, or through local membrane channels, so learning and readout are separated.",
+   "page": "20"
+  },
+  {
+   "name": "ART matching and reset",
+   "what_it_does": "Named as the role of the ART module in which each masking field is to be embedded; shown in a schematic only.",
+   "page": "21"
+  }
+ ],
+ "equations": {
+  "numbered_count": 30,
+  "state_variables": [
+   "x_i^(J), STM activity of the F2 population indexed by item set J",
+   "z_ji^(J), F1-to-F2 LTM traces"
+  ],
+  "has_appendix_of_equations": true
+ },
+ "parameters": {
+  "printed_count": 10,
+  "not_printed": [
+   "alpha, the Weber-law constant of the p-variant (Appendix D, p. 23)",
+   "membrane capacitance C of eq. A1 (distinct from the inhibitory C of A2)",
+   "reversal potentials V+, V- and V^P of eq. A1",
+   "integration step size and scheme",
+   "initial STM and LTM state vectors and random seed"
+  ],
+  "table_page": 24
+ },
+ "integration": {
+  "method": "Singular approximation: epsilon set to zero until STM is near equilibrium, then epsilon switched on; the full system is integrated with a small epsilon to equilibrium. The integration scheme is not stated.",
+  "step": null,
+  "stated_on_page": "13, 25"
+ },
+ "simulations": [
+  {
+   "name": "list coding without learning",
+   "figure": "Figs 3 to 5",
+   "shows": "Single items and two- and three-item lists in different orders; each list picks one focal F2 node, with the node fed by the most F1 items masking smaller sets.",
+   "inputs_printed": true
+  },
+  {
+   "name": "predictive and part codes, second parameter set",
+   "figure": "Figs 6 and 7",
+   "shows": "Weakly activated predictive codes for larger groupings; part codes are weak; three-item patterns show strongly predictive codes that suppress part groupings.",
+   "inputs_printed": true
+  },
+  {
+   "name": "adaptive sharpening",
+   "figure": "Figs 9 and 10",
+   "shows": "Equilibrium list code after learning, compared with Figs 6 and 7.",
+   "inputs_printed": true
+  },
+  {
+   "name": "LTM traces through time",
+   "figure": "Fig. 11",
+   "shows": "LTM trace sizes at times 1, 2, 4, 8, 16, 32, 64, 96 with epsilon = 0.1.",
+   "inputs_printed": null
+  },
+  {
+   "name": "Phase 1 surge to Phase 2 contrast enhancement",
+   "figure": "Fig. 12",
+   "shows": "Broad early F2 burst narrowing over times 0.1 to 1.6; parameters are those of Fig. 4(c), C = 1, F = 1088.",
+   "inputs_printed": null
+  },
+  {
+   "name": "learning-rate comparison",
+   "figure": "Fig. 13",
+   "shows": "Stored list codes with epsilon = 1, 0.1 and 0.01: epsilon = 1 selects the {0} nodes, 0.1 selects {0} and {0,1}, 0.01 selects {0,1}.",
+   "inputs_printed": true
+  },
+  {
+   "name": "full-system run with epsilon = 0.01",
+   "figure": null,
+   "shows": "Stated in Sec. IX (p. 13) to confirm adaptive sharpening with STM decay rate 1; no figure shown.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Word segmentation with context: Myself into My, Self and Elf, and the whole word winning over its parts",
+   "source_cited": null
+  },
+  {
+   "finding": "Order sensitivity: Left and Felt use the same items in different orders",
+   "source_cited": null
+  },
+  {
+   "finding": "Primacy and recency gradients for two-item lists",
+   "source_cited": null
+  },
+  {
+   "finding": "A single item primes the larger groupings it forms part of, so the field anticipates them",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "A25 prints the overlap in its numerator as a union, (1 + |K union J|), while A21 and the denominator use intersection; the page does not settle which is intended",
+   "No integration scheme or step size is printed",
+   "Sample values of p_ji and r_ji are given only by their generating rule",
+   "The three-stage structurally stabilized design has no printed Stage 1 or Stage 2 equations or inter-stage gains",
+   "The dual-transmitter solution is described in prose only",
+   "Singleton sets |J| = 1 need a rule, since the coefficient of variation is defined only for |J| > 1"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A choice of integration scheme and step size, checked against the figures",
+   "Initial STM and LTM states and a random seed",
+   "A resolution of the A25 overlap",
+   "Stage 1 and Stage 2 interneuron equations if the three-stage design is to be ported",
+   "A value for alpha if the Weber-law variant is to be ported"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1978)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg (1973)",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Levine (1975)",
+   "relation": "extends"
+  },
+  {
+   "work": "Cohen and Grossberg (1983)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hopfield (1984)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hough transform (Duda and Hart 1972; Hough 1962; Brown 1983)",
+   "relation": "compares"
+  },
+  {
+   "work": "Hebb (1949)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "The masking field, with fixed parameters for each figure set, gives a focal choice per list pattern, with the node fed by the most F1 items masking nodes with smaller input sets.",
+   "page": 5
+  },
+  {
+   "claim": "A second parameter set gives predictive part and whole codes, with weak activation of larger groupings and strong predictive codes for three-item patterns.",
+   "page": 8
+  },
+  {
+   "claim": "Adaptive sharpening: with a learning law that is not Hebbian, a repeated pattern is later chosen by the focal node favored before learning.",
+   "page": 14
+  },
+  {
+   "claim": "The system always approaches equilibrium STM and LTM values, after a change of variables gives the Cohen-Grossberg form.",
+   "page": 2
+  },
+  {
+   "claim": "An absolutely stable masking-field design is disclosed through an analysis of the computer simulations.",
+   "page": 1
+  }
+ ],
+ "limits_stated": [
+  "A fast learning rate lets transient F2 surges be learned (Figs 12, 13).",
+  "LTM about 100 times slower than STM avoids the sampling problem (p. 16).",
+  "The dynamical threshold solution to readin and readout is not robust in the authors' simulations, and no figures are shown (Sec. XV).",
+  "Parameter sensitivity analyses 'will not be reported here' (p. 5).",
+  "Quantitative analysis of the structurally stabilized design is deferred (p. 21).",
+  "The paper does not show that the settings of Figs 9 and 10 meet the conditions of the singular-approximation theorems (p. 13).",
+  "Masking-field hierarchies remain future work.",
+  "The paper presents no experimental data of its own."
+ ],
+ "open_points": [
+  "A25 numerator: union printed on p. 24, intersection in A21 and the denominator; not settled by the page.",
+  "Integration scheme and step size: not printed on any viewed page.",
+  "alpha in the Weber-law variant: not valued.",
+  "Stage 1 and Stage 2 equations of the structurally stabilized design: not printed.",
+  "Fig. 7(b) and (c) print I3 where Fig. 10(b) and (c) print I1 in the same positions (p. 25); the page does not settle which is intended.",
+  "Membrane capacitance and reversal potentials of A1: not valued (p. 21).",
+  "Bar heights in the simulation panels are not legible at page resolution.",
+  "Sec. IX says the learning law confirms the STM choices of Figs 3 to 5, but those simulations are not displayed."
+ ],
+ "lamina": {
+  "kernel": "Eq. (1) is a shunting on-center off-surround STM equation, and A22 and A23 give quadratic sigmoid signal functions with zero signal threshold; both bear on the shunting rate and signal functions.",
+  "pathway": "Eq. (2) and A24 are LTM laws for F1-to-F2 traces, and eq. (4) is an associative law with sigmoid sampling; these bear on the learning-law terms.",
+  "learning": "Eqs (2), (4) and (5) give the trace-learning rules, with LTM about 100 times slower than STM (p. 16) and a sampling signal taken from F2 or Stage 3 activity.",
+  "listparse": "The list-coding simulations (Figs 3 to 7) and the item-list competition (masking, focal choice) bear on list chunking.",
+  "match": "The ART embedding and reset (Fig. 17, p. 21) bear on ART search and reset, but only as a schematic and future work."
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain: A25 overlap (union in the numerator, still open)",
+   "Uncertain: alpha and the integration step size (not printed)",
+   "Uncertain: Stage 1 and Stage 2 equations (not printed)",
+   "Uncertain: simulation outputs (per-bar values not legible)"
+  ]
+ }
+}

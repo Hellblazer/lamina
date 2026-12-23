@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.388",
+  "headline": "Headline simulation: after training on five oculomotor tasks (saccade, fixation, overlap, gap, delay), the final test gives reaction times of 79, 55, 163, 233 and 210 ms for saccade, overlap, gap, delay and choice, reported in Table 3 (PDF page 50); the table has no figure.",
+  "headline_page": "50",
+  "one_line": "TELOS is a laminar frontal-basal-ganglia saccade model; one parameter set performs five oculomotor tasks, with reaction times of 55 to 233 ms.",
+  "equations_complete": true,
+  "quantitative_target": true,
+  "state_variables": 33,
+  "missing_total": 5,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 2,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "items": [
+    {
+      "item": "Runge-Kutta integration step size",
+      "class": "numerical-procedure",
+      "page": "26",
+      "status": "no_source",
+      "source": "",
+      "where": "Fourth-order Runge-Kutta in a C++ program is named (PDF 26); the step is not stated, and the note cannot identify a source for it."
+    },
+    {
+      "item": "Initial state of every variable at the start of training",
+      "class": "initial-condition",
+      "page": "27",
+      "status": "no_source",
+      "source": "",
+      "where": "Not printed on PDF 13 to 63. The test phase starts from the state saved at the beginning of the first test trial (PDF 29), which is not an initial state for training."
+    },
+    {
+      "item": "Initial values of the second-messenger traces and adaptive weights (B-bar, F-bar, T-bar, W)",
+      "class": "initial-condition",
+      "page": "25",
+      "status": "no_source",
+      "source": "",
+      "where": "Trace equations on PDF 22 to 24 and weight equations on PDF 25 to 26 give no starting values; the reference list has no model values."
+    },
+    {
+      "item": "Value of N and N-bar outside their 100 ms reward pulses",
+      "class": "input",
+      "page": "28",
+      "status": "no_source",
+      "source": "",
+      "where": "N and N-bar are 1.0 for 100 ms after saccade initiation (PDF 27). The saccade example shuts N off at trial end (PDF 28) and N-bar is not listed there; no off-pulse convention is printed."
+    },
+    {
+      "item": "Parameters of the on-line Appendix cited by the Figure 2 caption",
+      "class": "constant",
+      "page": "44-45",
+      "status": "named_source_not_held",
+      "source": "On-line Appendix named in the Figure 2 caption; not part of the paper and not in the collection",
+      "where": "The paper has no Appendix pages; a text search for Appendix, parameter and Table found none (note, Parameters and Uncertain)."
+    }
+  ]
+}

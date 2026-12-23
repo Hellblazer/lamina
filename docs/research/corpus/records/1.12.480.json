@@ -1,0 +1,166 @@
+{
+  "tumbler": "1.12.480",
+  "title": "Salient Contour Extraction by Temporal Binding in a Cortically-Based Network",
+  "authors": ["Shih-Cheng Yen", "Leif H. Finkel"],
+  "year": null,
+  "venue": null,
+  "kind": "model",
+  "family": ["boundary-surface-vision", "spiking-and-oscillation"],
+  "tags": [
+    "salient-contour",
+    "temporal-binding",
+    "phase-averaging",
+    "co-circularity",
+    "association-field",
+    "closure-effect",
+    "steerable-filter",
+    "coupled-oscillators",
+    "synchronization",
+    "contour-salience",
+    "bursting-cells",
+    "pop-out"
+  ],
+  "summary": "Yen and Finkel build a network of V1-like oriented filter responses joined by excitatory long-range connections in co-axial and trans-axial zones that favour co-circular neighbours. Cells without strong support are inhibited, and bursting cells are coupled phase oscillators whose synchronized group forms a contour. Salience is the summed activity of that group, and the highest-salience chain wins. The authors test the model qualitatively on contour detection in noise after Field, Hayes and Hess (1993), on the closure effect of Kovacs and Julesz (1993), and on two real images, and report good qualitative agreement with the psychophysical data. The parameters are not fixed by data, and the paper says only a qualitative fit is attempted.",
+  "named_models": [],
+  "mechanisms": [
+    {
+      "name": "steerable filter stage",
+      "what_it_does": "A linear quadrature steerable filter pyramid (fourth derivative of a Gaussian and its Hilbert transform) models V1 cell responses; energy at each orientation and frequency is computed from basis filters.",
+      "page": null
+    },
+    {
+      "name": "co-axial and trans-axial excitatory connections",
+      "what_it_does": "Long-range excitatory connections between cells of preferred orientation theta; the co-axial region flares along the cell's orientation axis and the trans-axial region is a narrow zone orthogonal to it. Weights fall with angular deviation and distance; no formula is given.",
+      "page": 2
+    },
+    {
+      "name": "support constraint Gamma",
+      "what_it_does": "A 0 or 1 gate that admits a pre-synaptic cell as support only when its orientation lies within the co-axial bound kappa or the orthogonal band epsilon of the co-circular geometry.",
+      "page": 2
+    },
+    {
+      "name": "inhibition outside facilitatory zones",
+      "what_it_does": "Cells outside the facilitatory zones are inhibited so that only cells with strong support stay active. The text attributes this to disynaptic pathways, with no equation.",
+      "page": null
+    },
+    {
+      "name": "phase-averaging oscillators",
+      "what_it_does": "Cells in bursting mode are coupled phase oscillators that synchronize by averaging phase over strongly and reciprocally coupled neighbours, with w_ii = 1; synchrony is tested as abs(Theta_i - Theta_j) < delta up to t_max steps.",
+      "page": 3
+    },
+    {
+      "name": "salience as synchronized activity",
+      "what_it_does": "Salience of a chain is the sum of the activities of all synchronized elements in the group; the chain with the highest salience is the output. The sum is given in words only.",
+      "page": 3
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["Theta_i(t), oscillator phase of cell i"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 1,
+    "not_printed": ["kappa", "epsilon", "delta", "t_max", "connection weight formula w_ij", "psi (printed as an argument of Gamma, never defined)", "filter scale, width and frequency", "oscillator frequency", "time step and duration"],
+    "table_page": null
+  },
+  "integration": {
+    "method": "iterative phase averaging over discrete time steps",
+    "step": null,
+    "stated_on_page": 3
+  },
+  "simulations": [
+    {
+      "name": "contour detection in noise (Field et al. 1993 test)",
+      "figure": "Figure 2 (Section 3.1)",
+      "shows": "Percent correct against element angle along the contour, orthogonal alignment, random offset of plus or minus alpha, and element separation, for the model and two subjects (AH, DJF) from Field et al. (1993). 500 simulations per point, 256 Gabor patches with 12 aligned elements; panel d at 0.9 degrees separation. Both model and subjects decline as weights between consecutive elements decrease.",
+      "inputs_printed": true
+    },
+    {
+      "name": "closure effect (Kovacs and Julesz 1993 procedure)",
+      "figure": "Figure 3 (Section 3.2)",
+      "shows": "Panel a: performance against the ratio of background to contour separation, closed contours more salient than open. Panel b: salience as elements are added to an initial open or closed chain. Panel c re-plots the 1993 data. Stimuli: 2025 randomly oriented Gabor patches with 24 aligned elements, 500 trials, open chains from 7 elements and closed from 17. Measured thresholds phi_c = 0.6 and phi_o = 0.9, against 0.65 from Kovacs et al. (1996).",
+      "inputs_printed": true
+    },
+    {
+      "name": "salient contours in real images",
+      "figure": "Figures 4 and 5 (Section 3.3)",
+      "shows": "Grayscale plane image (Figure 4a) and satellite image of Bangkok (Figure 5a), each with steerable filter response (b) and model output (c). The model extracts some of the more salient contours and ignores other high-contrast edges. No quantitative measure is given.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Contour detection in noise as a function of element angle, orthogonal alignment, random offset and separation; qualitative agreement with the Field et al. data for two subjects",
+      "source_cited": "Field, Hayes and Hess (1993)"
+    },
+    {
+      "finding": "Closure effect: a closed contour at threshold separation is salient where an open one is not, with the closed contour not salient until its last element closes it",
+      "source_cited": "Kovacs and Julesz (1993)"
+    },
+    {
+      "finding": "Pop-out and contrast-threshold effects, which the Introduction says the simulations account for; Section 3 simulates only the Field et al. and Kovacs and Julesz experiments and two real images",
+      "source_cited": "Polat and Sagi (1993, 1994); Kapadia et al. (1995); Kovacs and Julesz (1994)"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "the cell activity equation is absent; facilitation, inhibition and the salience sum are described in words only",
+      "the connection weight formula is absent",
+      "the filter scale and normalization are absent",
+      "kappa, epsilon, delta and t_max have no printed values"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the cell activity equation",
+      "the weight formula",
+      "values for kappa, epsilon, delta and t_max",
+      "filter scale and normalization"
+    ]
+  },
+  "builds_on": [
+    {"work": "Parent and Zucker (1989)", "relation": "compares"},
+    {"work": "Field et al. (1993)", "relation": "uses"},
+    {"work": "Freeman and Adelson (1991)", "relation": "uses"},
+    {"work": "Kopell and Ermentrout (1986)", "relation": "uses"},
+    {"work": "Baldi and Meir (1990)", "relation": "uses"},
+    {"work": "Ermentrout (1985)", "relation": "uses"},
+    {"work": "Somers and Kopell (1993)", "relation": "uses"},
+    {"work": "Kovacs and Julesz (1993)", "relation": "uses"},
+    {"work": "Gray and McCormick (1996)", "relation": "compares"},
+    {"work": "Kovacs et al. (1996)", "relation": "compares"},
+    {"work": "Ghose and Freeman (1992)", "relation": "compares"},
+    {"work": "Bair et al. (1994)", "relation": "compares"},
+    {"work": "Singer and Gray (1995)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Perceptual salience is directly related to the degree of cell synchronization, and the salience of a contour is the synchronized activity of its group.", "page": 1},
+    {"claim": "The model agrees qualitatively with the Field et al. (1993) data; co-axial connections modulate performance for aligned elements and trans-axial connections mediate it for orthogonal elements.", "page": 4},
+    {"claim": "Closed chains synchronize more readily, and this may apply to the closure effect of Kovacs and Julesz (1993).", "page": null},
+    {"claim": "On real images the model extracts some of the more salient contours.", "page": 6}
+  ],
+  "limits_stated": [
+    "A number of model parameters remain to be defined, and all simulations use one unprinted parameter set (page 3).",
+    "Only a qualitative fit is attempted; the paper claims no fit to data.",
+    "The real-image runs use filters at one spatial scale and could be improved with interactions across several spatial frequencies (page 5 to 6).",
+    "The oscillator dynamics are a functional means of computing synchronization; the authors make no assumption about their role in cortex."
+  ],
+  "open_points": [
+    "Year and venue are not printed on any of the ten PDF pages; the catalog gives 1997 and the file name says NIPS 1996.",
+    "psi is printed as an argument of Gamma and defined nowhere; the co-axial case has no lower bound printed.",
+    "The cell activity equation and the salience sum are not printed as equations on any page.",
+    "The Figure 3 caption and text say open salience rises monotonically and closed salience changes only with the last element; the plotted points do not show that (open salience falls from about 83 to 77 at eight elements).",
+    "Pages 8 and 10 are blank and page 9 carries only a volume heading; none holds this paper's text.",
+    "The filter scale, the time step and the solver are not stated."
+  ],
+  "lamina": [
+    "pathway: the support constraint Gamma is a binary 0 or 1 gate on long-range connections (page 2); no weight formula is printed",
+    "none: kernel, layer, cartword, listparse, kg14, laminart, lightness, fillingin, match, learning (the paper has no shunting rate, no layer-specific circuit, no learning law and no ART search)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The cell activity equation, the connection weight formula and the salience sum are not printed (described in words only, pp. 2-3), so the equations needed to build the model are not in this paper; the printed phi, Gamma, phase-averaging and synchrony rules cover only the connectivity and synchrony part."
+}

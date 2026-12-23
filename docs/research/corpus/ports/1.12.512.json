@@ -1,0 +1,32 @@
+{
+  "tumbler": "1.12.512",
+  "headline": "No simulation is printed. The headline claim rests on the particle-filter belief update across the area chain, compared with recorded V2 and V1 shape-from-shading pop-out time courses.",
+  "headline_page": "Belief and weight updates p. 5; Fig. 7 population time courses p. 10",
+  "equations_complete": false,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 4,
+  "missing_total": 12,
+  "state_variables": 7,
+  "quantitative_target": true,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 11,
+  "one_line": "Lee and Mumford's Bayesian model of V1, V2, V4 and IT as a particle-filtered Markov chain; no simulation, and the headline shows recorded V1/V2 pop-out timing.",
+  "items": [
+    {"item": "Number of particles n per area", "class": "constant", "page": 4, "status": "no_source", "source": null, "where": null},
+    {"item": "Form of the pairwise potentials phi (the paper says they must be learned from experience)", "class": "function-or-kernel", "page": 3, "status": "no_source", "source": null, "where": null},
+    {"item": "Values of the pairwise potentials phi", "class": "constant", "page": 3, "status": "no_source", "source": null, "where": null},
+    {"item": "Normalizer values Z1, Z2, Z4, Z(xi, xj) and Zi", "class": "constant", "page": 2, "status": "no_source", "source": null, "where": null},
+    {"item": "Resampling and perturbation rule for particles (paper cites Isard and Blake 1998, Doucet et al. 2001 and Isard 2003 for particle filtering; none held)", "class": "numerical-procedure", "page": 4, "status": "named_source_not_held", "source": null, "where": null},
+    {"item": "Time scale or iteration count of the belief updates (paper gives only a conceivable 60 to 80 ms of interaction)", "class": "numerical-procedure", "page": 6, "status": "no_source", "source": null, "where": null},
+    {"item": "Convergence or stopping rule for the message passing", "class": "numerical-procedure", "page": 5, "status": "no_source", "source": null, "where": null},
+    {"item": "Integration method and step (none stated)", "class": "numerical-procedure", "page": 2, "status": "no_source", "source": null, "where": null},
+    {"item": "Initial particle set and initial beliefs per area", "class": "initial-condition", "page": 4, "status": "no_source", "source": null, "where": null},
+    {"item": "Top-down context xh supplied to the chain", "class": "input", "page": 2, "status": "no_source", "source": null, "where": null},
+    {"item": "Encoding of the stimulus as observation x0 for a simulated run (stimuli given only as figures)", "class": "input", "page": 10, "status": "no_source", "source": null, "where": null},
+    {"item": "Readout from beliefs to firing rate, needed to compare with the spikes/s time courses of Fig. 7", "class": "function-or-kernel", "page": 10, "status": "no_source", "source": null, "where": null}
+  ]
+}

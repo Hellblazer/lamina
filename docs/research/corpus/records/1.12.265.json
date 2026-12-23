@@ -1,0 +1,117 @@
+{
+  "tumbler": "1.12.265",
+  "title": "Fuzzy ARTMAP based neural networks on the GPU for high-performance pattern recognition",
+  "authors": [
+    "Martínez-Zarzuela",
+    "Díaz-Pernas",
+    "Tejero de Pablos",
+    "Perozo-Rondón",
+    "Antón-Rodríguez",
+    "González-Ortega"
+  ],
+  "year": 2011,
+  "venue": null,
+  "kind": "model-application",
+  "family": ["artmap-supervised", "machine-learning-application"],
+  "tags": [
+    "fuzzy-artmap",
+    "soon",
+    "gpu-cuda",
+    "choice-function",
+    "vigilance",
+    "match-reset",
+    "mapfield",
+    "ltm-trace",
+    "rotation-max",
+    "texture-classification",
+    "vistex",
+    "parallel-reduction"
+  ],
+  "summary": "The paper ports Fuzzy ARTMAP and the authors' SOON network to CUDA for classifying VisTex texture classes with 16, 64 and 167 classes. Patterns are processed in parallel at test time, while training stays sequential because each update can change weights used by the next pattern. SOON adds a maximum over O input rotations. Reported classification speed-ups reach about 100 times for Fuzzy ARTMAP and about 70 times for SOON. Fuzzy ARTMAP training gains on the GPU appear only when many categories are committed. Recognition success is 48% for Fuzzy ARTMAP and 82% for SOON.",
+  "named_models": ["Fuzzy ARTMAP", "SOON"],
+  "mechanisms": [
+    {"name": "Fuzzy ART choice function", "what_it_does": "Scores each committed F2 category j by |I ∧ w_j| / (α + |w_j|).", "page": 4},
+    {"name": "Vigilance (match) criterion", "what_it_does": "Accepts a category J only when |I ∧ w_J| / |I| ≥ ρ and its MapField class equals the supervision class.", "page": 4},
+    {"name": "ARTMAP match-reset with raised vigilance", "what_it_does": "After a class mismatch, sets ρ to the match value plus a small ε.", "page": 4},
+    {"name": "MapField", "what_it_does": "Maps each committed category to the class chosen by the expert.", "page": null},
+    {"name": "SOON rotation maximum", "what_it_does": "Takes the maximum choice activity over O rotations of the input.", "page": 4},
+    {"name": "SOON LTM update", "what_it_does": "Sets w_J new = β (I ∧ w_J old) + (1 − β) w_J old, with I the rotation that gave the activity.", "page": 4},
+    {"name": "SOON category commitment", "what_it_does": "Commits a new neuron when the highest activity is zero.", "page": 6},
+    {"name": "GPU parallel reduction", "what_it_does": "Computes norms and the winning activity by parallel reduction, with feature vectors zero-padded to a power of two.", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["I (input pattern)", "w_j (LTM trace of category j)", "T_j (choice activity)", "ρ (vigilance)", "α (choice constant)", "β (learning rate)", "ε (small vigilance increment)", "J (winning index)", "O (number of orientations)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": ["α", "β", "ε", "O (number of orientations)"],
+    "table_page": 8
+  },
+  "integration": {
+    "method": "none: the model is discrete (choice, vigilance, match-reset and learning rules)",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Training time, CPU vs GPU", "figure": "Figure 4", "shows": "Training time for 16, 64 and 167 textures, 30 patterns per texture; Fuzzy ARTMAP GPU about 2 times slower at 16 and about 2 times faster at 167", "inputs_printed": true},
+    {"name": "Testing time, CPU vs GPU", "figure": "Figure 5", "shows": "Testing time for the same set-ups; speed-ups up to about 70 times for SOON and about 100 times for Fuzzy ARTMAP", "inputs_printed": true},
+    {"name": "Classification error", "figure": "Figure 6", "shows": "Percent error for 16, 64 and 167 textures; Fuzzy ARTMAP about 4, 21 and 53, SOON about 1, 7 and 18.5 (read from the figure)", "inputs_printed": true},
+    {"name": "Texture recognition success", "figure": null, "shows": "Success rates on the texture set: 48% Fuzzy ARTMAP and 82% SOON, from the abstract", "inputs_printed": null}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The ART equations are discrete rules, not the shunting kinetics lamina ports",
+      "α, β and ε are not printed on any page",
+      "The number of orientations O is not given",
+      "The rotation operator is described in words only",
+      "Figures 1 and 2, which show the kernel steps, are images and not in the extracted text"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Values of α, β, ε and O, which would have to be guessed from this paper"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen 1992", "relation": "uses"},
+    {"work": "Antón-Rodríguez et al. 2009", "relation": "uses"},
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "uses"},
+    {"work": "Martínez-Zarzuela et al. 2007", "relation": "extends"},
+    {"work": "Martínez-Zarzuela et al. 2009", "relation": "extends"},
+    {"work": "Greenspan 1996", "relation": "compares"},
+    {"work": "Grossberg and Williamson 1999", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Antón-Rodríguez et al. 2009"],
+  "key_claims": [
+    {"claim": "The GPU classifiers run up to about 100 times faster than CPU for Fuzzy ARTMAP and about 70 times faster for SOON in testing.", "page": 9},
+    {"claim": "Recognition success is 48% for Fuzzy ARTMAP and 82% for SOON on the texture set.", "page": 2},
+    {"claim": "SOON's rotation step gives more accurate LTM traces and better classification precision than Fuzzy ARTMAP.", "page": null},
+    {"claim": "To the best of the authors' knowledge, this is the first GPU adaptation of Fuzzy ARTMAP.", "page": 2},
+    {"claim": "GPU training of Fuzzy ARTMAP pays off only when the committed neurons are very numerous, since otherwise many threads sit idle.", "page": 8}
+  ],
+  "limits_stated": [
+    "Lack of space, so the GPU techniques and experimental detail are thin",
+    "Every input is analysed in turn during Fuzzy ARTMAP training, because learning can change the weights of earlier categories (Section 2.2)",
+    "GPU training of SOON stays slower than CPU in the authors' comparison (Conclusions, page 10)"
+  ],
+  "open_points": [
+    "The venue name is not in the extracted text; the header reads only 'Conference Paper · January 2011'",
+    "ε has no numerical value; the text says only 'a very low value'",
+    "α, β and ε are not printed on any page, and O is not given",
+    "Figures 1 and 2 are images and their kernel steps are not in the extracted text",
+    "Figure 4 to 6 values are approximate readings from bars; only the stated ratios and success rates are exact",
+    "The rotation used in the SOON learning update follows one sentence on page 4 only"
+  ],
+  "verdict_note": "The equations are printed on page 4 (choice function, vigilance, rho raise, SOON LTM update), but alpha, beta, epsilon and the rotation count O appear on no page, and every reported simulation (Figures 4 to 6) needs alpha for the Fuzzy ARTMAP choice function, so a rebuild must choose them from outside the paper.",
+  "lamina": [
+    {"area": "match", "how": "The Fuzzy ART choice function, the vigilance test and the match-reset with raised vigilance are ART search and reset rules, in discrete form."},
+    {"area": "learning", "how": "The SOON LTM update w_J new = β (I ∧ w_J old) + (1 − β) w_J old is a discrete fast-learning rule with a rotation chosen by the activity."},
+    {"area": "kernel", "how": "none: the choice function is not the shunting rate or a signal function."}
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  }
+}

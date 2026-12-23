@@ -1,0 +1,351 @@
+{
+ "tumbler": "1.12.562",
+ "title": "A Statistical Analysis of Information-Processing Properties of Lamina-Specific Cortical Microcircuit Models",
+ "authors": [
+  "Stefan Haeusler",
+  "Wolfgang Maass"
+ ],
+ "year": 2006,
+ "venue": "Cerebral Cortex (doi:10.1093/cercor/bhj132)",
+ "kind": "model-application",
+ "family": [
+  "laminar-vision",
+  "sequence-working-memory",
+  "spiking-and-oscillation"
+ ],
+ "tags": [
+  "laminar-microcircuit",
+  "short-term-synapses",
+  "hodgkin-huxley-neurons",
+  "background-conductance",
+  "amorphous-control",
+  "small-world-control",
+  "degree-controlled-control",
+  "sign-constrained-readout",
+  "xor-task",
+  "in-class-variance",
+  "lyapunov-sensitivity",
+  "scaling-parameters"
+ ],
+ "summary": "The paper builds a microcircuit of 560 conductance-based neurons in layers 2/3, 4 and 5, wired with connection data from Thomson and others (2002), with Markram short-term synapses and a stochastic background conductance. Linear readouts with sign-constrained weights are trained on spike-pattern, delayed-classification, XOR and real-time rate tasks. The data-based laminar circuit outperforms amorphous circuits on the majority of spike-pattern tasks. The authors attribute the advantage mainly to the per-layer degree distribution and the synapse-type assignment, relate it to lower chaos and lower in-class variance, and report that it holds across most scaling settings.",
+ "named_models": [
+  "data-based laminar circuit",
+  "amorphous circuit",
+  "small-world circuit",
+  "degree-controlled circuit",
+  "Markram short-term synapse model",
+  "Destexhe background conductance model",
+  "sign-constrained linear readout",
+  "CSIM"
+ ],
+ "mechanisms": [
+  {
+   "name": "short-term synaptic dynamics",
+   "what_it_does": "Utilization u and recovery R give PSP amplitude w u R per spike, with cell-type-specific mean U, D, F (Markram-type model with the Maass and Markram 2002 correction).",
+   "page": 2
+  },
+  {
+   "name": "spike frequency adaptation",
+   "what_it_does": "A non-inactivating K+ current is added to excitatory cells.",
+   "page": 2
+  },
+  {
+   "name": "high-conductance background noise",
+   "what_it_does": "Each neuron receives a one-variable stochastic background conductance with excitatory and inhibitory means, variances and time constants, standing for the in vivo high-conductance state.",
+   "page": 3
+  },
+  {
+   "name": "laminar connectivity template",
+   "what_it_does": "Six populations (2/3, 4, 5 with E:I 4:1) wired with connection probabilities and PSP amplitudes taken from Thomson and others (2002).",
+   "page": 3
+  },
+  {
+   "name": "Poisson input streams with jitter",
+   "what_it_does": "Stream 1 targets layer 4 and some layer 2/3 and 5 cells; stream 2 targets layer 2/3 excitatory cells; spike times are jittered with SD 1 ms.",
+   "page": 4
+  },
+  {
+   "name": "sign-constrained linear readout",
+   "what_it_does": "Readout weights are constrained to the sign of the presynaptic cell and fitted by non-negative least squares on a 15 ms exponentially filtered presynaptic sum.",
+   "page": 5
+  },
+  {
+   "name": "control circuits",
+   "what_it_does": "Amorphous, small-world, degree-controlled and degree-controlled without input or output specificity circuits, plus shuffled and static synapse controls, keep some counts while scrambling layer structure.",
+   "page": 9
+  },
+  {
+   "name": "in-class variance and sensitivity",
+   "what_it_does": "Variance of readout inputs across repeated trials of one input class, and Euclidean distance of readout inputs after a 0.5 ms shift of one input spike, used to explain the advantage.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 1,
+  "state_variables": [
+   "u (utilization, in [0,1])",
+   "R (recovery, in [0,1])",
+   "w (synaptic weight)",
+   "U, D (seconds), F (seconds)",
+   "Delta (interspike interval)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 29,
+  "not_printed": [
+   "simulation time step",
+   "integration method",
+   "neuron membrane capacitance",
+   "reversal potentials",
+   "channel rate functions",
+   "spike threshold",
+   "numerical means of synaptic maximal conductances",
+   "background-process update equation",
+   "linear fit removed from nonlinear rate-task components"
+  ],
+  "table_page": 3
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": false
+ },
+ "simulations": [
+  {
+   "name": "input response",
+   "figure": "Figure 2",
+   "shows": "Raster of onsets across layers, exponential layer 5 rate distribution, layer 2/3 and 4 rates following Poisson input; population-rate correlations of 0.62, 0.65, 0.56.",
+   "inputs_printed": true
+  },
+  {
+   "name": "trial-to-trial variability",
+   "figure": "Figure 3",
+   "shows": "Reference trial compared with trials differing only in input jitter or only in background noise, 400 to 450 ms.",
+   "inputs_printed": true
+  },
+  {
+   "name": "spike-pattern templates",
+   "figure": "Figure 4",
+   "shows": "Generated input templates, two per 30 ms segment.",
+   "inputs_printed": true
+  },
+  {
+   "name": "task performance, data-based vs control circuits",
+   "figure": "Figure 5",
+   "shows": "Kappa for classification and correlation for analog targets across tcl1, tcl2, delayed classification, XOR and rate tasks, for layer 2/3 and layer 5 readouts.",
+   "inputs_printed": true
+  },
+  {
+   "name": "circuit size dependence",
+   "figure": "Figure 6",
+   "shows": "XOR performance for 160, 360, 560, 810 and 1000 neurons, data-based and amorphous, for layer 2/3 and layer 5 readouts.",
+   "inputs_printed": true
+  },
+  {
+   "name": "degree distributions",
+   "figure": "Figure 7",
+   "shows": "Averaged degree distributions of five circuit types over 100 circuits; Gaussian-sum fits correlate above 0.96, power-law fits below 0.08.",
+   "inputs_printed": true
+  },
+  {
+   "name": "training-set size",
+   "figure": "Figure 8",
+   "shows": "Training and test error against training-set size for retroactive classification of two 100 ms patterns after a 100 ms wait, layers 2/3 and 5.",
+   "inputs_printed": true
+  },
+  {
+   "name": "sensitivity to input perturbation",
+   "figure": "Figure 9",
+   "shows": "Distance between readout inputs after moving one spike at 100 ms by 0.5 ms, averaged over 400 circuits; about twice as large for amorphous circuits and lasting longer.",
+   "inputs_printed": true
+  },
+  {
+   "name": "in-class variance",
+   "figure": "Figure 10",
+   "shows": "Percentage change in in-class variance over 50 circuits, 30 parameter settings and 500 repeats; reductions of 38% (layer 2/3) and 41% (layer 5) at the standard setting.",
+   "inputs_printed": true
+  },
+  {
+   "name": "parameter robustness of XOR",
+   "figure": "Figure 11",
+   "shows": "XOR improvement of data-based over control circuits across 16 random settings of the three scaling parameters (2 x 4 input); 74% and 64% at the standard setting.",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Successive onset of responses across layers, a spread of excitation from layer 4 to superficial and deep layers",
+   "source_cited": "Armstrong-James and others (1992)"
+  },
+  {
+   "finding": "Trial-to-trial variability of responses to the same input",
+   "source_cited": null
+  },
+  {
+   "finding": "Exponential distribution of firing rates in layer 5, which emerges automatically",
+   "source_cited": null
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "The simulation time step and integrator are not printed on any page.",
+   "Neuron capacitance, reversal potentials, channel rate functions and spike threshold are not printed.",
+   "The background-process update equation is described in words only.",
+   "Numerical means of the synaptic maximal conductances are not printed; they must be recalibrated to the Figure 1 PSPs.",
+   "Figure 1 connection probabilities and PSP amplitudes are inside the figure and were read from it, with three question-marked entries.",
+   "Integer population sizes are not printed, and 168 neurons (30% of 560) do not split into whole 4:1 populations.",
+   "The linear fit removed from the nonlinear rate-task components is not printed."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Destexhe and others (2001) for the neuron equations and the background-process update",
+   "Destexhe and Pare (1999) for passive and active neuron properties",
+   "Traub and Miles (1991) for channel kinetics and neuron constants",
+   "Thomson and others (2002) for the full connection probability and PSP table if the figure values are not accepted"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Thomson and others (2002)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Markram and others (1998)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Maass and Markram (2002)",
+   "relation": "corrects"
+  },
+  {
+   "work": "Gupta and others (2000)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Destexhe and others (2001)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Destexhe and Pare (1999)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Destexhe and others (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Maass and others (2002)",
+   "relation": "extends"
+  },
+  {
+   "work": "Natschläger and others (2003)",
+   "relation": "uses"
+  },
+  {
+   "work": "Kaiser and Hilgetag (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Hilgetag and others (2000)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Legenstein and Maass (2005)",
+   "relation": "uses"
+  },
+  {
+   "work": "Lawson and Hanson (1974)",
+   "relation": "uses"
+  },
+  {
+   "work": "Mainen and others (1995)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Chung and Ferster (1998)",
+   "relation": "cites-for-parameters"
+  },
+  {
+   "work": "Traub and Miles (1991)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Treves (2003)",
+   "relation": "compares"
+  },
+  {
+   "work": "Raizada and Grossberg (2003)",
+   "relation": "compares"
+  },
+  {
+   "work": "Buonomano and Merzenich (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Douglas and others (1995)",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Destexhe and others (2001)",
+  "Destexhe and Pare (1999)",
+  "Traub and Miles (1991)"
+ ],
+ "key_claims": [
+  {
+   "claim": "The data-based laminar circuit gives layer 2/3 and layer 5 readouts better access to spike-pattern information than the scrambled controls, on the majority of tasks",
+   "page": 8
+  },
+  {
+   "claim": "The advantage comes mainly from the per-layer degree distribution and the synapse-type assignment, and less from small-world structure",
+   "page": 4
+  },
+  {
+   "claim": "Data-based circuits are less chaotic (trajectory divergence after a 0.5 ms spike shift), and this is not explained by synapse count, since all circuits in Figure 9 have the same number of synapses",
+   "page": 12
+  },
+  {
+   "claim": "Lower in-class variance of circuit states makes trained readouts fit and generalize better",
+   "page": 12
+  },
+  {
+   "claim": "The advantage holds across most scaling parameter settings",
+   "page": 13
+  }
+ ],
+ "limits_stated": [
+  "Readouts are not part of the circuit and do not feed back into it; feedback is deferred to Maass and others (2005), which the paper says requires a separate analysis.",
+  "Long-term plasticity is excluded.",
+  "The input neuron counts are biologically unrealistic and are compensated by scaling parameters.",
+  "Readouts are linear with sign-constrained weights; a typical readout has fewer than 40 nonzero weights.",
+  "Most circuits have 560 neurons.",
+  "The advantage is not significant for the layer 5 rate tasks or for tcl2(t-Dt) of layer 2/3 readouts.",
+  "Some Thomson connections are extrapolated or guessed (Figure 1 caption)."
+ ],
+ "open_points": [
+  "The simulation time step and integration method are not printed on any page.",
+  "Figure 1 values were read from the figure; the entries 1.5 (20%), 5.2 (20%) and 1.2 (60%) carry question marks.",
+  "Whether the readout presynaptic counts of 84 and 109 hold for the 1000-neuron circuits of Figure 6 is not stated.",
+  "Table 2 has six control columns, while page 9 says all 7 different types of control circuits; the paper does not reconcile them.",
+  "The rate-task window is a sliding 15 ms window in the Methods (page 7) and 30 ms in the Figure 5 caption (page 8); the paper does not settle which was used.",
+  "The numerator of the background excitatory-to-inhibitory contribution ratio of 5 is not named; the printed means give g_i/g_e = 4.75."
+ ],
+ "lamina": [
+  "layer: layer fractions 30/20/50 for 2/3, 4 and 5, E:I 4:1, and inputs into layers 4 and 2/3 bear on the layer roles, though the paper's cells are spiking neurons, not the Layer6/Layer4/Layer23 kernels.",
+  "pathway: the Markram short-term synapse term w u R, the sign constraint on readout weights and the 15 ms exponential readout filter are pathway-type terms.",
+  "kernel: the neuron model is conductance-based with equations not printed; no shunting rate or signal function is stated, so the kernel is not directly bearing.",
+  "laminart: the paper tests whether laminar connectivity gives a computational advantage over scrambled layers, which bears on the laminar question LAMINART addresses, but the model is spiking, not LAMINART.",
+  "learning: readout weights are fitted by non-negative least squares, not by an instar or outstar learning law.",
+  "none: cartword, listparse, kg14, lightness, fillingin, match."
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict word. It records two transcription passes and two Codex cross-checks; the second Codex pass found 2 disagreements, both corrected in the note, and 4 material corrections in all.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Equation or value doubts (Figure 1 question marks, Audit B)",
+   "Index quality (text-layer damage, Table 2 control count)"
+  ]
+ },
+ "verdict_note": "The neuron equations, channel rate functions, reversal potentials, capacitance, spike threshold and the background-process update are not printed on any of the 14 pages; the paper sends the reader to Destexhe and others (2001), Destexhe and Pare (1999) and Traub and Miles (1991) for them (p. 3, with Destexhe and Pare cited for the neuron properties), so the equations needed to build the circuit are not in this paper."
+}

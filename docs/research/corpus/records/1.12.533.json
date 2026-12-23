@@ -1,0 +1,354 @@
+{
+  "tumbler": "1.12.533",
+  "title": "Deep Predictive Coding Networks for Video Prediction and Unsupervised Learning",
+  "authors": [
+    "William Lotter",
+    "Gabriel Kreiman",
+    "David Cox"
+  ],
+  "year": 2017,
+  "venue": "ICLR 2017 (arXiv 1605.08104v5, 1 Mar 2017)",
+  "kind": "model",
+  "family": [
+    "deep-learning-or-transformer",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "prednet",
+    "predictive-coding",
+    "error-propagation",
+    "split-rectified-error",
+    "convlstm-representation",
+    "next-frame-prediction",
+    "unsupervised-representation",
+    "latent-decoding",
+    "steering-readout",
+    "loss-placement",
+    "extrapolation",
+    "cnn-lstm-control"
+  ],
+  "summary": "Lotter, Kreiman and Cox propose PredNet, a deep recurrent convolutional network trained to predict the next video frame. Each layer predicts its own input, subtracts the prediction, and passes the rectified positive and negative errors upward, with convolutional LSTM representation units carrying top-down predictions. Trained by Adam, it beats a CNN-LSTM control on rendered faces (MSE 0.0152 against 0.0180) and on KITTI-to-CalTech prediction (MSE 3.13e-3 against 3.67e-3). The paper reports that a linear readout of its representation decodes face pan and roll velocity and steering angle from few labels. It argues that prediction is a workable unsupervised signal. No neural data are compared.",
+  "named_models": [
+    "PredNet",
+    "PredNet L0",
+    "PredNet Lall",
+    "CNN-LSTM encoder-decoder control",
+    "Ladder Network (classification comparison)",
+    "DFN (Brabandere et al. 2016)",
+    "DNA (Finn et al. 2016)"
+  ],
+  "mechanisms": [
+    {
+      "name": "predictive error propagation",
+      "what_it_does": "Each module predicts its input through a convolution of its representation, subtracts the prediction from the actual input, and passes only the error to the next layer up. The lowest layer's target is the frame itself.",
+      "page": "2-3"
+    },
+    {
+      "name": "split rectified error units",
+      "what_it_does": "The error is E = [ReLU(A - Â); ReLU(Â - A)], positive and negative populations concatenated on the feature axis. The paper links the split to on-centre off-surround neurons, not to an explicit part of Rao and Ballard (1999).",
+      "page": "3"
+    },
+    {
+      "name": "convolutional LSTM representation unit",
+      "what_it_does": "R_l^t = ConvLSTM(E_l^{t-1}, R_l^{t-1}, Upsample(R_{l+1}^t)). The top-down input is the representation of the layer above, nearest-neighbour upsampled. The gate equations are not printed.",
+      "page": "3"
+    },
+    {
+      "name": "top-down prediction",
+      "what_it_does": "Â_l^t = ReLU(Conv(R_l^t)), a convolution of the representation followed by ReLU.",
+      "page": "3"
+    },
+    {
+      "name": "saturating output at layer 0",
+      "what_it_does": "The layer-0 prediction passes through SatLU(x; p_max) = min(p_max, x) in Algorithm 1. The value p_max is not printed; the paper sets it to the maximum pixel value.",
+      "page": "3-4"
+    },
+    {
+      "name": "max-pooling and nearest-neighbour upsampling",
+      "what_it_does": "Higher-layer targets come from convolution of the lower layer's errors, ReLU and max-pooling (stride 2 for the faces model). Representations are upsampled back to the lower layer.",
+      "page": "3-4"
+    },
+    {
+      "name": "layer-weighted L1 loss",
+      "what_it_does": "The training loss is a weighted sum of error-unit activity, sum over t and l of lambda_t (lambda_l / n_l) times the error units. With subtraction followed by ReLU this is an L1 error per layer. L0 uses lambda_0 = 1 and zero above; Lall uses 0.1 above.",
+      "page": "3-4"
+    },
+    {
+      "name": "zero initialisation",
+      "what_it_does": "R and E start at zero, so the first prediction is spatially uniform.",
+      "page": "4"
+    }
+  ],
+  "equations": {
+    "numbered_count": 5,
+    "state_variables": [
+      "A_l^t",
+      "Â_l^t",
+      "E_l^t",
+      "R_l^t",
+      "x_t",
+      "lambda_t",
+      "lambda_l",
+      "n_l"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 28,
+    "not_printed": [
+      "KITTI batch size",
+      "KITTI epoch count",
+      "p_max (SatLU maximum)",
+      "ridge regression regularisation constant",
+      "linear SVM regularisation constant",
+      "faces-model learning-rate schedule",
+      "random-search sample count",
+      "random-search value space for loss weights",
+      "ConvLSTM gate equations",
+      "padding, bias terms and weight initialisation",
+      "n_l (unit count per layer)"
+    ],
+    "table_page": "4 (faces model hyperparameters); 7 (KITTI model); 14 (external benchmarks)"
+  },
+  "integration": {
+    "method": null,
+    "step": "one video frame (discrete time step); no ODE integration. Training by Adam with default alpha 0.001, beta1 0.9, beta2 0.999 (KITTI, page 7); Adam is also used for the faces model (page 4)",
+    "stated_on_page": "4, 7"
+  },
+  "simulations": [
+    {
+      "name": "rendered-face next-frame prediction",
+      "figure": "Figure 2; Table 1 (p. 5)",
+      "shows": "MSE and SSIM on 64x64 rotating-face sequences: PredNet L0 0.0152 and 0.937; Lall 0.0157 and 0.921; CNN-LSTM 0.0180 and 0.907; copy last frame 0.125 and 0.631.",
+      "inputs_printed": true
+    },
+    {
+      "name": "latent face-parameter decoding",
+      "figure": "Figure 3 left (pp. 5-6)",
+      "shows": "Ridge decoding of pan and roll angular velocity, pan angle and first principal component from time steps 2 and 3, against an untrained network. The largest gap is in pan speed. Lall beats L0 on the first principal component.",
+      "inputs_printed": true
+    },
+    {
+      "name": "orientation-invariant identity classification",
+      "figure": "Figure 3 right (p. 6)",
+      "shows": "Linear SVM accuracy against training-set size (1 to 40 orientations), with both PredNets compared against an autoencoder and a Ladder Network.",
+      "inputs_printed": true
+    },
+    {
+      "name": "KITTI to CalTech next-frame prediction",
+      "figure": "Table 2, Figure 4 (pp. 7-8)",
+      "shows": "MSE and SSIM: PredNet L0 3.13e-3 and 0.884; Lall 3.33e-3 and 0.875; CNN-LSTM 3.67e-3 and 0.865; copy last frame 7.95e-3 and 0.762. A temporally scrambled control is shown.",
+      "inputs_printed": true
+    },
+    {
+      "name": "ablations and controls",
+      "figure": "Table 3 (p. 13)",
+      "shows": "MSE, PSNR and SSIM with the original hyperparameters, with five-set averages in parentheses. Covers the unsplit signed error, CNN-LSTM variants, a 2x-filter CNN-LSTM, passing only E_0, and the +/- split. PredNet 3.13 (3.33) x 1e-3; CNN-LSTM 3.67 (3.91); passing E_0 3.41 (3.61).",
+      "inputs_printed": true
+    },
+    {
+      "name": "direct comparisons with DFN, DNA and a multi-scale net",
+      "figure": "Tables 4 and 5 (p. 14)",
+      "shows": "Trained from scratch with KITTI L0 hyperparameters and L2 frame loss: car-cam MSE 1.16e-3 for PredNet against 1.71e-3 for DFN; Human3.6M PSNR 38.9 for PredNet against 42.1 for DNA and 26.7 for the multi-scale net. Hyperparameters were not re-optimised.",
+      "inputs_printed": true
+    },
+    {
+      "name": "steering-angle readout on Comma.ai",
+      "figure": "Figure 5 (p. 9); Figure 8 (p. 16)",
+      "shows": "A linear readout of the representation at the 10th step explains 74% of steering variance with 1K labels and gives MSE 2.14 deg^2 with 25K labels. The L0 readout beats the CNN-LSTM by 35%; Lall underperforms L0. Figure 8 gives steering MSE against the number of input frames.",
+      "inputs_printed": true
+    },
+    {
+      "name": "multi-step extrapolation",
+      "figure": "Figures 6 and 7 (pp. 14-15)",
+      "shows": "Predictions fed back as input. The t+5 fine-tuned model extrapolates a shadow and a car moving right. MSE against horizon rises roughly linearly from steps 2 to 10 and stays below copy-last-frame.",
+      "inputs_printed": true
+    },
+    {
+      "name": "L0 against Lall loss placement",
+      "figure": "Figures 9 and 10 (pp. 17-18)",
+      "shows": "Lall is about 3% and 6% worse in MSE on faces and CalTech, with blurrier high-variance regions. The paper describes this as a moderate upper-layer weighting, not equal weighting.",
+      "inputs_printed": true
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Latent face parameters (pan and roll velocity, pan angle, first principal component) are decodable from the representation, generally better than from an untrained network.",
+      "source_cited": null
+    },
+    {
+      "finding": "Orientation-invariant face identity is linearly classifiable from the representation, favourably against an autoencoder and a Ladder Network at all training-set sizes.",
+      "source_cited": "Ladder Network (Rasmus et al. 2015) and autoencoder as comparisons"
+    },
+    {
+      "finding": "Steering angle is linearly decodable from the representation with few labels (74% of variance with 1K labels).",
+      "source_cited": "Biasini et al. (2016) single-frame CNN as reference, MSE about 4 with 396K labels"
+    },
+    {
+      "finding": "Next frames of KITTI car-camera video, tested on CalTech Pedestrian, are predicted with lower error than a CNN-LSTM control and copy-last-frame.",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The ConvLSTM gate equations are not printed (page 3 names the operator only), so the forward computation of R is not fixed by the paper.",
+      "Algorithm 1 step 16 has no ReLU while eq. (1) includes one; a port must choose.",
+      "p_max is not printed; the paper says it is the maximum pixel value.",
+      "Padding, bias terms and weight initialisation are not stated.",
+      "Batch size, epoch count and the faces-model learning-rate schedule are not printed.",
+      "Ridge and SVM regularisation constants are not printed."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "ConvLSTM gate equations from Shi et al. (2015)",
+      "Hochreiter and Schmidhuber (1997) LSTM formulation as the base of the gate equations",
+      "Keras (Chollet 2016), the framework the paper names; the project page at coxlab.github.io/prednet has example videos and no separate code release is named in the text"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Ranzato et al. (2014)",
+      "relation": "extends"
+    },
+    {
+      "work": "Michalski et al. (2014)",
+      "relation": "extends"
+    },
+    {
+      "work": "Srivastava et al. (2015)",
+      "relation": "extends"
+    },
+    {
+      "work": "Mathieu et al. (2016)",
+      "relation": "extends"
+    },
+    {
+      "work": "Lotter et al. (2015)",
+      "relation": "extends"
+    },
+    {
+      "work": "Patraucean et al. (2015)",
+      "relation": "extends"
+    },
+    {
+      "work": "Oh et al. (2015)",
+      "relation": "extends"
+    },
+    {
+      "work": "Finn et al. (2016)",
+      "relation": "extends"
+    },
+    {
+      "work": "Xue et al. (2016)",
+      "relation": "extends"
+    },
+    {
+      "work": "Vondrick et al. (2016)",
+      "relation": "extends"
+    },
+    {
+      "work": "Brabandere et al. (2016)",
+      "relation": "extends"
+    },
+    {
+      "work": "Rao and Ballard (1999)",
+      "relation": "extends"
+    },
+    {
+      "work": "Shi et al. (2015)",
+      "relation": "uses"
+    },
+    {
+      "work": "Hochreiter and Schmidhuber (1997)",
+      "relation": "uses"
+    },
+    {
+      "work": "Kingma and Ba (2014)",
+      "relation": "uses"
+    },
+    {
+      "work": "Chalasani and Principe (2013)",
+      "relation": "compares"
+    },
+    {
+      "work": "Brabandere et al. (2016)",
+      "relation": "compares"
+    },
+    {
+      "work": "Finn et al. (2016)",
+      "relation": "compares"
+    },
+    {
+      "work": "Mathieu et al. (2016)",
+      "relation": "compares"
+    },
+    {
+      "work": "Rasmus et al. (2015) Ladder Network",
+      "relation": "compares"
+    },
+    {
+      "work": "Valpola (2015)",
+      "relation": "compares"
+    },
+    {
+      "work": "Biasini et al. (2016)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Shi et al. (2015)",
+    "Hochreiter and Schmidhuber (1997)"
+  ],
+  "key_claims": [
+    {
+      "claim": "Learning to predict the next frame produces representations that decode latent parameters, such as pan, roll, identity and steering angle, with few labels.",
+      "page": "5-6"
+    },
+    {
+      "claim": "The representation supports recognition from fewer views, and the architecture scales to natural car-camera video, capturing egocentric and object motion.",
+      "page": "6-9"
+    },
+    {
+      "claim": "Predictive training is a viable alternative to reconstructive or denoising losses.",
+      "page": null
+    },
+    {
+      "claim": "The layer loss weights matter for the end task: L0 is validation-selected and beats Lall on the steering readout.",
+      "page": "4, 9"
+    }
+  ],
+  "limits_stated": [
+    "Quantitative evaluation of generative models is hard (Theis et al. 2016).",
+    "Predictions are blurry in regions of high variance.",
+    "The model underperforms DNA on Human3.6M without hyperparameter tuning.",
+    "The Lall model does not always help; the steering result favours L0.",
+    "Extrapolation breaks down when predicting further ahead; fine-tuning on the model's own predictions helps.",
+    "Allowing sampling is listed among important future directions.",
+    "A deeper understanding of the representations the networks learn is listed as a future direction."
+  ],
+  "open_points": [
+    "Algorithm 1 step 16 (MaxPool(Conv(E)), no ReLU) disagrees with the Section 2 wording and eq. (1), which include a ReLU. The paper does not say which governs.",
+    "The text says PredNet beats DFN by 29% in MSE; Table 4 gives 1.16e-3 against 1.71e-3, about 32% lower. The text does not say where 29% comes from.",
+    "Figure 5's L0 bars read about 2.9 at 1K, 2.4 at 5K and 2.1 at 25K. The 5K point is not in the text, and the values are read from the figure, so they are approximate.",
+    "Ablation value ranges and the figure-read values in the Simulations entries are approximate.",
+    "The Comma.ai steering appendix is cited as Appendix 8, but is numbered 5.4 in the paper."
+  ],
+  "lamina": [
+    "kernel: the subtraction followed by ReLU and the SatLU clamp are signal functions of the same kind, but no shunting rate appears; none bear on the shunting form.",
+    "pathway: the positive and negative error split is a pair of ReLU terms, not a gated or habituative term; the rest is convolution and ConvLSTM gating.",
+    "layer: the stack is hierarchical predictive modules, not layers 6, 4 or 2/3 of a laminar circuit; none of the laminar roles is named.",
+    "learning: learning is end-to-end gradient descent with Adam, not an instar or outstar law.",
+    "none: the paper does not bear on cartword, listparse, kg14, laminart, lightness, fillingin or match."
+  ],
+  "note_quality": {
+    "verification_verdict": "The note records no single verdict word. Audit A (figure and equation check), Audit B (sentence check) and two Codex reconciliation passes are recorded; their corrections are applied in the note, and the Uncertain section records what stayed open.",
+    "sections_flagged_uncertain": [
+      "Uncertain: Algorithm 1 step 16 ReLU conflict with Section 2",
+      "Uncertain: DFN 29% against about 32% from Table 4",
+      "Uncertain: Figure 5 values read from the figure (2.9, 2.4, 2.1)",
+      "Uncertain: ConvLSTM gate equations, padding, bias and initialisation not printed",
+      "Uncertain: p_max, ridge and SVM constants, epoch count, batch size, faces learning-rate schedule not printed"
+    ]
+  },
+  "verdict_note": "Partly, not yes: every reported simulation needs the ConvLSTM gate equations, which the paper names but does not print (page 3), and the faces model also lacks a printed learning-rate schedule and batch size (page 4, with batch size and epochs absent on all 18 pages)."
+}

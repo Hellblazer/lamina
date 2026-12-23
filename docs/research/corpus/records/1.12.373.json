@@ -1,0 +1,525 @@
+{
+ "tumbler": "1.12.373",
+ "title": "Adaptive Resonance Theory: How a brain learns to consciously attend, learn, and recognize a changing world",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2013,
+ "venue": "Neural Networks 37 (2013) 1-47",
+ "kind": "review",
+ "family": [
+  "art-unsupervised",
+  "artmap-supervised",
+  "attention-and-search",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "learning-laws",
+  "list-chunking-masking-field",
+  "motor-control",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "shunting-network-theory",
+  "spatial-navigation",
+  "speech-and-language",
+  "spiking-and-oscillation",
+  "timing"
+ ],
+ "tags": [
+  "art",
+  "art-matching-rule",
+  "resonance",
+  "orienting-reset",
+  "vigilance",
+  "laminart",
+  "smart",
+  "start",
+  "cogem",
+  "list-parse",
+  "cartword",
+  "artscan"
+ ],
+ "summary": "A review of Adaptive Resonance Theory (ART) as one account of how a brain learns stably in a changing world. The paper states four general laws (Eqs. 1 to 4), the microcircuits built from them, and the modal architectures specialised from those circuits for vision, speech, working memory, timing and cognitive-emotional learning. Each model is covered in a sentence or two, with the data it is said to explain. It runs no new simulations. Its central claims are that learning and conscious attention follow from a top-down match that forms a resonance, and that a mismatch resets the system and starts a memory search.",
+ "named_models": [
+  "ART",
+  "ART 1",
+  "ART 2",
+  "ARTMAP",
+  "Fuzzy ART",
+  "Fuzzy ARTMAP",
+  "Default ARTMAP",
+  "LAMINART",
+  "SMART",
+  "START",
+  "CogEM",
+  "MOTIVATOR",
+  "TELOS",
+  "lisTELOS",
+  "LIST PARSE",
+  "ARTSCAN",
+  "pARTSCAN",
+  "ARTSCENE Search",
+  "cARTWORD",
+  "ARTWORD",
+  "ARTSTREAM",
+  "SPINET",
+  "NormNet",
+  "GridPlaceMap",
+  "Spectral Spacing",
+  "SpaN",
+  "dARTEX",
+  "3D FORMOTION",
+  "SACCART",
+  "FACADE",
+  "VAM",
+  "aVITE"
+ ],
+ "mechanisms": [
+  {
+   "name": "ART Matching Rule",
+   "what_it_does": "A top-down expectation from F2 is matched against bottom-up input; attention focuses and learning proceeds only when a resonance forms.",
+   "page": "6"
+  },
+  {
+   "name": "Orienting arousal, reset and search",
+   "what_it_does": "A mismatch below the vigilance ratio fires a nonspecific arousal burst that resets F2 and starts a memory search; an uncommitted population is recruited if no category matches.",
+   "page": "8"
+  },
+  {
+   "name": "Vigilance and match tracking",
+   "what_it_does": "Vigilance is raised by the least amount needed to trigger reset after a predictive error (a minimax rule).",
+   "page": "10-11"
+  },
+  {
+   "name": "Shunting on-center off-surround",
+   "what_it_does": "Gain control that solves the noise-saturation dilemma; the shunting form is Eq. (1).",
+   "page": "6"
+  },
+  {
+   "name": "Habituative transmitter gate",
+   "what_it_does": "A depressing synapse whose gate recovers toward a maximum and is depleted by the feedback signal (Eq. (2)).",
+   "page": "3"
+  },
+  {
+   "name": "Gated steepest descent learning (instar, outstar)",
+   "what_it_does": "Adaptive weights move toward the sampled activity, gated by a signal; outstar is Eq. (3) and instar Eq. (4).",
+   "page": "3"
+  },
+  {
+   "name": "Layer 6 to 4 folded feedback",
+   "what_it_does": "A layer 6 to 4 on-center off-surround modulates layer 4 without firing it and realises the ART Matching Rule within laminar cortex.",
+   "page": "15"
+  },
+  {
+   "name": "Bipole grouping",
+   "what_it_does": "A layer 2/3 cell fires on direct bottom-up input, on co-linear input from both sides, or on bottom-up input plus input from one or both sides.",
+   "page": "17"
+  },
+  {
+   "name": "Attentional shroud",
+   "what_it_does": "An active shroud in PPC inhibits the tonically active Category Reset inhibition in ARTSCAN, so surface-shroud resonance gates object categories.",
+   "page": "12"
+  },
+  {
+   "name": "Item-and-order working memory and list chunks",
+   "what_it_does": "Relative activities code temporal order, the largest rehearsed first; the evolving pattern is a primacy, recency or bowed gradient depending on parameters.",
+   "page": "30-31"
+  },
+  {
+   "name": "LTM Invariance Principle and Normalization Rule",
+   "what_it_does": "A superset chunk can be learned without forgetting its parts; total working memory activity is approximately constant.",
+   "page": "30"
+  },
+  {
+   "name": "Spectral timing",
+   "what_it_does": "A population of cells with different reaction rates bridges hundreds of milliseconds to seconds; the dentate-CA3 timing circuit inhibits the orienting system in START.",
+   "page": "27-29"
+  },
+  {
+   "name": "Gamma and beta oscillation with STDP in SMART",
+   "what_it_does": "Gamma (20 to 70 Hz) accompanies a match and beta (4 to 20 Hz) a mismatch, with STDP as the learning rule (a stated prediction, not a finding).",
+   "page": "19-20"
+  }
+ ],
+ "equations": {
+  "numbered_count": 4,
+  "state_variables": [
+   "x_i (STM activity)",
+   "y_i, Y_k (MTM habituative gates)",
+   "z_ij, z_ki, Z_ki (LTM adaptive weights)"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 3,
+  "not_printed": [
+   "A, B, D, G, H, K, L, M in Eqs. (1) to (4)",
+   "nonzero magnitudes of C, E, F in Eq. (1) (only the special-case settings are given)",
+   "vigilance rho (only the lesion setting of zero is printed)",
+   "network size n",
+   "spectral timing rates of START and CogEM",
+   "metabotropic glutamate receptor model rates",
+   "grid cell scales",
+   "kernels and strengths of the lateral and feedback connections in the source models",
+   "masking-field levels of cARTWORD and ARTWORD",
+   "rehearsal wave and self-inhibition constants of item-and-order working memory"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "ARTSCENE Search (Huang and Grossberg 2010)",
+   "figure": "Figs. 15, 16",
+   "shows": "Visual search with contextual cueing: positive and negative, spatial and object, local and distant cueing (p. 34).",
+   "inputs_printed": false
+  },
+  {
+   "name": "pARTSCAN swap simulation (Cao et al. 2011)",
+   "figure": null,
+   "shows": "Invariant object learning under the swap procedure, simulating Li and DiCarlo 2008 (p. 12).",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSCAN with prefrontal priming (Foley et al. 2012)",
+   "figure": null,
+   "shows": "Reaction times of covert shifts, useful field of view and crowding, with individual differences tied to video game players (pp. 12-13).",
+   "inputs_printed": false
+  },
+  {
+   "name": "TELOS (Brown et al. 2004)",
+   "figure": "Fig. 9 (schematic)",
+   "shows": "Saccade learning in fixation, single, overlap, gap and delay saccade tasks, with SNc reward signals and seventeen neuron types matched (pp. 25-26).",
+   "inputs_printed": false
+  },
+  {
+   "name": "MOTIVATOR (Dranias et al. 2008; Grossberg, Bullock et al. 2008)",
+   "figure": "Fig. 8 (schematic)",
+   "shows": "Food-specific satiety, Pavlovian conditioning, reinforcer devaluation and simultaneous visual discrimination, with saccadic reaction-time predictors and CS-dependent blood pressure changes (p. 25).",
+   "inputs_printed": false
+  },
+  {
+   "name": "LIST PARSE (Grossberg and Pearson 2008)",
+   "figure": "Fig. 13",
+   "shows": "Immediate serial recall, immediate, delayed and continuous-distractor free recall, and monkey sequential imitation and planned performance (pp. 14, 32).",
+   "inputs_printed": false
+  },
+  {
+   "name": "lisTELOS (Silver et al. 2011)",
+   "figure": "Fig. 14",
+   "shows": "Supplementary eye field microstimulation changing saccade order but not targets; single and sequential saccades (pp. 33-34).",
+   "inputs_printed": false
+  },
+  {
+   "name": "cARTWORD (Grossberg and Kazerounian 2011)",
+   "figure": "Fig. 17",
+   "shows": "Phonemic restoration with broadband noise and none with silence; dependence on later context (pp. 35-37).",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTWORD (Grossberg and Myers 2000)",
+   "figure": null,
+   "shows": "Quantitative simulation of the gray-great and chip-ship percepts; ARTWORD is the non-laminar precursor of cARTWORD (p. 37).",
+   "inputs_printed": false
+  },
+  {
+   "name": "ARTSTREAM (Grossberg et al. 2004)",
+   "figure": "Fig. 18",
+   "shows": "Auditory continuity, bounce and scale illusions; the paper calls these simulations only a beginning (pp. 38-39).",
+   "inputs_printed": false
+  },
+  {
+   "name": "NormNet (Ames and Grossberg 2008)",
+   "figure": null,
+   "shows": "Speaker-normalized vowel classification from the Peterson and Barney database, with accuracy similar to human listeners; no percentages given (pp. 39-40).",
+   "inputs_printed": false
+  },
+  {
+   "name": "GridPlaceMap (Pilly and Grossberg, in press; Gorchetchnikov and Grossberg 2007)",
+   "figure": null,
+   "shows": "Place fields formed from grid cells at multiple scales on realistic rat trajectories; fields are unimodal (p. 22).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Spectral Spacing (Grossberg and Pilly, in press)",
+   "figure": null,
+   "shows": "Dorsoventral gradient of grid cell scales, reported as a quantitative simulation of parametric grid cell data (p. 29).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Cerebellar spectral timing (Fiala et al. 1996; Perret, Ruiz and Mauk 1993)",
+   "figure": null,
+   "shows": "Normal timed conditioning, and premature responding after cerebellar cortex lesion (pp. 27-28).",
+   "inputs_printed": false
+  },
+  {
+   "name": "SMART gamma and beta dynamics",
+   "figure": null,
+   "shows": "Described in general terms with no protocol (pp. 20-21).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Spiking shunting networks with acetylcholine (Palma, Grossberg and Versace, submitted)",
+   "figure": null,
+   "shows": "Qualitative outcome: acetylcholine modulates transformation and STM storage in a manner compatible with vigilance control; no quantitative result (p. 21).",
+   "inputs_printed": false
+  },
+  {
+   "name": "ART invariant category learning in IT (Cao, Grossberg and Markowitz 2011; Grossberg, Markowitz and Cao 2011)",
+   "figure": null,
+   "shows": "Recent IT neurophysiology with object views varying in size and position (p. 5).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Exemplar model fit (Zaki et al. 2003)",
+   "figure": null,
+   "shows": "Normal and amnesic categorization, with a lower sensitivity parameter for amnesic subjects; the value is not given (p. 21).",
+   "inputs_printed": false
+  },
+  {
+   "name": "Primacy model fit (Page and Norris 1998)",
+   "figure": null,
+   "shows": "Immediate serial recall effects of word length, list length and phonological similarity (p. 31).",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Positive and negative, spatial and object, and local and distant contextual cueing in visual search",
+   "source_cited": "Huang and Grossberg 2010; Chun 2000; Chun and Jiang 1998"
+  },
+  {
+   "finding": "Invariant object learning under the swap procedure",
+   "source_cited": "Li and DiCarlo 2008; Cao et al. 2011"
+  },
+  {
+   "finding": "Reaction times to invalid cues, useful field of view and crowding",
+   "source_cited": "Foley et al. 2012; Green and Bavelier 2003"
+  },
+  {
+   "finding": "Saccade latency and performance across fixation, single, overlap, gap and delay saccade tasks",
+   "source_cited": "Brown et al. 2004"
+  },
+  {
+   "finding": "Blocking and unblocking in conditioning",
+   "source_cited": "Pavlov 1927; Kamin 1969"
+  },
+  {
+   "finding": "Inverted-U beta power across laps during place cell learning",
+   "source_cited": "Berke et al. 2008"
+  },
+  {
+   "finding": "Primacy, recency and bowed serial position gradients",
+   "source_cited": "Bradski, Carpenter and Grossberg 1992, 1994; Page and Norris 1998"
+  },
+  {
+   "finding": "Phonemic restoration, with noise but not silence restoring the phoneme",
+   "source_cited": "Warren and Sherman 1974; Warren and Warren 1970"
+  },
+  {
+   "finding": "Backward effects of later context on gray-great and chip-ship percepts with 100 ms of silence",
+   "source_cited": "Repp et al. 1978"
+  },
+  {
+   "finding": "Auditory continuity illusion",
+   "source_cited": "Bregman 1990"
+  },
+  {
+   "finding": "Hyperspecific categorization in autism and category learning in medial temporal amnesia",
+   "source_cited": "Church et al. 2010; Vladusich et al. 2010; Perry et al. 2001; Knowlton and Squire 1993; Zaki et al. 2003"
+  },
+  {
+   "finding": "Normal timed conditioning and premature responding after cerebellar lesion",
+   "source_cited": "Smith 1968; Thompson et al. 1987; Perret, Ruiz and Mauk 1993"
+  },
+  {
+   "finding": "Speaker-normalized vowel classification at accuracy similar to human listeners",
+   "source_cited": "Ames and Grossberg 2008; Peterson and Barney 1952"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "No named circuit has its full equations printed; most are verbal wiring descriptions, and the 18 figures are schematics with no weights.",
+   "The signal functions f_k, g_k, h_i and h_j are left unspecified beyond their general form.",
+   "The constants A, B, D, G, H, K, L, M of Eqs. (1) to (4) and the vigilance rho have no printed value.",
+   "No numerical method, step size or numerical initial conditions are stated; only qualitative initial settings are given.",
+   "Connection strengths and lateral kernels are given only as signs and qualitative descriptions.",
+   "NormNet, GridPlaceMap and Spectral Spacing have no figure in the paper.",
+   "Network size n is unspecified in Eq. (1)."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Raizada and Grossberg 2001 (LAMINART simulations and kernels)",
+   "Grossberg and Versace 2008 (SMART)",
+   "Brown et al. 2004 (TELOS)",
+   "Grossberg and Pearson 2008 (LIST PARSE)",
+   "Grossberg and Kazerounian 2011 (cARTWORD)",
+   "Huang and Grossberg 2010 (ARTSCENE Search)",
+   "Pilly and Grossberg (in press) (GridPlaceMap)",
+   "Ames and Grossberg 2008 (NormNet)",
+   "Grossberg et al. 2004 (ARTSTREAM)",
+   "Grossberg and Merrill 1992, 1996 (START)",
+   "Dranias et al. 2008 (MOTIVATOR)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1976a, 1976b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1978a, 1978b",
+   "relation": "extends"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter et al. 1992",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1999",
+   "relation": "uses"
+  },
+  {
+   "work": "Raizada and Grossberg 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Versace 2008",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Merrill 1992, 1996",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown et al. 2004",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Myers 2000",
+   "relation": "extends"
+  },
+  {
+   "work": "Grossberg and Kazerounian 2011",
+   "relation": "uses"
+  },
+  {
+   "work": "Cao et al. 2011",
+   "relation": "extends"
+  },
+  {
+   "work": "Foley et al. 2012",
+   "relation": "extends"
+  },
+  {
+   "work": "Silver et al. 2011",
+   "relation": "extends"
+  },
+  {
+   "work": "Bhatt, Carpenter and Grossberg 2007",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Zaki et al. 2003",
+   "relation": "compares"
+  },
+  {
+   "work": "Reynolds and Heeger 2009",
+   "relation": "compares"
+  },
+  {
+   "work": "Page and Norris 1998",
+   "relation": "compares"
+  },
+  {
+   "work": "Knowlton and Squire 1993",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Bhatt, Carpenter and Grossberg 2007 (dARTEX, Eq. (A5), cited as the source of the self-normalizing equation)",
+  "Zaki et al. 2003 (exemplar model and its sensitivity parameter c, not printed here)",
+  "Fiala et al. 1996 (cerebellar timing model that the text says builds on Eqs. (1) to (4))",
+  "Grossberg and Merrill 1992, 1996 (START adaptive timing)",
+  "Gaudiano and Grossberg 1991, 1992 (VAM and aVITE)",
+  "Grossberg and Pearson 2008 (LIST PARSE)",
+  "Grossberg and Kazerounian 2011 (cARTWORD)"
+ ],
+ "key_claims": [
+  {
+   "claim": "A top-down expectation that matches bottom-up input focuses attention and drives learning only when a resonance forms (the ART Matching Rule).",
+   "page": "6"
+  },
+  {
+   "claim": "A mismatch triggers a nonspecific arousal burst, reset and memory search.",
+   "page": "8"
+  },
+  {
+   "claim": "All conscious states are resonant states, though not all resonant states are conscious.",
+   "page": "6"
+  },
+  {
+   "claim": "Laminar cortical circuits (LAMINART, SMART) carry these processes across layers.",
+   "page": "14"
+  },
+  {
+   "claim": "The models reproduce psychophysical, neurophysiological and clinical data, each described in one or two sentences with no new simulation results.",
+   "page": "2"
+  },
+  {
+   "claim": "ART does not cover spatial and motor learning, which use complementary inhibitory matching (VAM and aVITE).",
+   "page": "5"
+  }
+ ],
+ "limits_stated": [
+  "ART does not describe spatial and motor learning, which use inhibitory matching and mismatch learning (Sections 3, 3.1, 60).",
+  "The paper is not a theory of everything (Section 60.1).",
+  "Some resonant states are not conscious, for example working-memory storage of sequences before rehearsal (Sections 50 to 52) and entorhinal-hippocampal resonance (Section 40).",
+  "The mismatch is not sensitive to task relevance (p. 28).",
+  "The START model is a simplified version of a more complex set of pathways (p. 29).",
+  "Long-term memory can be difficult to limit in the working memory span (p. 32).",
+  "Match learning does not describe the only kind of learning the brain needs (Section 3.1, p. 5)."
+ ],
+ "open_points": [
+  "The paper states no numerical method, step size or boundary conditions; it notes that fast STM activations are often solved at equilibrium in the algorithmic versions (p. 3).",
+  "Constants A, B, D, G, H, K, L, M and vigilance rho have no printed values; whether the cited source papers give values cannot be determined from this paper.",
+  "Whether the observed beta oscillation relates to the SMART reset prediction is untested (Section 32, p. 20).",
+  "Whether the mGluR system fails in some autistic individuals is asked, not answered (Section 47.3).",
+  "How the volitional basal ganglia signal changes the span of attention is asked, not answered (Section 17.5).",
+  "Figure 16 (p. 36, ARTSCENE search cycle) was not viewed as an image; its description rests on the caption.",
+  "The LIST PARSE layer labels differ between the Fig. 13 caption (layers 4 and 6) and the page image (X at layer 4, Y at layers 5 and 6, C at layer 2/3); the image reading is kept."
+ ],
+ "lamina": {
+  "kernel": "Eq. (1) gives the shunting on-center off-surround form and the shunting-versus-additive constraints on C, E and F (p. 3); the gain-control role is stated in Section 6.2 (p. 6). No constants printed.",
+  "pathway": "Eq. (1) terms, the habituative transmitter gate of Eq. (2) (p. 3), instar and outstar gated steepest descent of Eqs. (3) and (4) (p. 3), and the SMART STDP window of 10 to 20 ms (p. 19).",
+  "layer": "Layer 6 to 4 folded feedback, layer 2/3 bipole grouping and layer 4 contrast normalization (Sections 21, 22, 28; pp. 15 to 17); SMART's layer 5 to 6 routes (Section 33, p. 20).",
+  "cartword": "cARTWORD is a laminar hierarchy: item chunks at layer 2/3, E at 4, F at 5/6, working memory X at 4 and Y at 5/6, list chunks at 2/3 in a masking field (Section 55, p. 37, Fig. 17). Levels are not printed.",
+  "listparse": "LIST PARSE item-and-order working memory, list chunks, primacy and bowed gradients, and the LTM Invariance Principle and Normalization Rule (Sections 19, 50 to 52; pp. 30 to 32).",
+  "laminart": "LAMINART's four interactions (interlaminar filtering, horizontal grouping, pre-attentive feedback, attentive feedback) and the layer 6 to 4 on-center off-surround (Sections 18, 21, 27; pp. 14 to 17).",
+  "match": "The ART search cycle, the orienting system, vigilance, and match tracking with the minimax rule (Sections 8, 14; pp. 7 to 11).",
+  "learning": "Instar and outstar gated steepest descent (Eqs. (3), (4), p. 3); STDP in SMART (p. 19); LTM Invariance Principle (p. 30).",
+  "fillingin": "Boundaries are invisible and surface brightness and color are visible through surface-shroud resonance (Section 20, p. 14 to 15); no filling-in equations are printed.",
+  "lightness": "none",
+  "kg14": "none"
+ },
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Venue and year: the page 1 image prints the venue; the indexed text shows only the 2012 copyright line",
+   "Equation count: the fifth tag is a repeat of Eq. (1), so four numbered equations",
+   "LIST PARSE layers (Fig. 13 caption and image disagree; image reading kept)",
+   "Section page numbers for Sections 36, 38 to 40, 42, 44, 50 to 52, 55 and 56 came from text-layer positions, not checked on the image",
+   "Figure 16 (p. 36) rests on the caption",
+   "Pages 42 to 47 (bibliography) were read from the text layer only",
+   "Parameter values in the cited source papers cannot be determined from this paper"
+  ]
+ },
+ "verdict_note": "The paper prints the four general laws (Eqs. (1) to (4), p. 3) but no equations for any named circuit, which it sends to source papers (verbal wiring descriptions only, p. 29), so no reported simulation can be rebuilt from this paper alone."
+}

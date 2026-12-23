@@ -1,0 +1,111 @@
+{
+  "verdict_note": "The equations (1) to (5) are printed, but every simulation needs learning, which needs the baseline vigilance rho-bar (symbol only, page 2) and epsilon (page 3), and no simulation has a per-phoneme input encoding in the paper (page 4), so no simulation is fully printed.",
+  "tumbler": "1.12.249",
+  "title": "ARTMAP-DS: Pattern Discrimination by Discounting Similarities",
+  "authors": ["Carpenter, G. A.", "Wilson, F. D. M."],
+  "year": null,
+  "venue": null,
+  "kind": "model",
+  "family": ["artmap-supervised", "speech-and-language"],
+  "tags": [
+    "artmap-ds",
+    "fuzzy-artmap",
+    "contrast-enhancement",
+    "f1-f0-masking",
+    "match-tracking",
+    "complement-coding",
+    "similar-inputs",
+    "phoneme-sequences",
+    "noisy-recognition"
+  ],
+  "summary": "The paper defines ARTMAP-DS, a supervised network that extends fuzzy ARTMAP to separate inputs that share most of their features, such as the phoneme sequences STAR and START. Fuzzy ARTMAP needs high vigilance to make that separation, and high vigilance also hurts recognition of noisy inputs. ARTMAP-DS keeps fuzzy ARTMAP's learning unchanged. At recognition, when several category nodes are strongly active, it registers the features those templates share, inhibits them in the input, renormalizes, and repeats until one node wins clearly. In three simulations with Gaussian noise, on input or on the match field, it makes fewer recognition errors than fuzzy ARTMAP at most noise levels and the same number at the lowest levels. The results are error counts from 100 or 500 test inputs. The paper has no data figures, only two tables.",
+  "named_models": ["ARTMAP-DS", "fuzzy ARTMAP", "fuzzy ART"],
+  "mechanisms": [
+    {"name": "complement coding", "what_it_does": "Represents input a as the vector (a, a^c), with a^c = 1 - a, so the coded input has 2M components.", "page": 2},
+    {"name": "Weber-law choice function", "what_it_does": "Sends F1 to F2 input T_j = |I ∧ w_j| / (α + |w_j|) to each category node.", "page": 2},
+    {"name": "winner-take-all coding with power-law contrast enhancement", "what_it_does": "Fuzzy ARTMAP picks one F2 winner. ARTMAP-DS raises T_j to a power p and normalizes, leaving several nodes partly active until one reaches y_J >= θ.", "page": 4},
+    {"name": "vigilance and match tracking", "what_it_does": "Matching criterion |I ∧ w_J| / |I| > ρ; after a wrong class prediction, ρ is raised to |I ∧ w_J^a| / |I| + ε.", "page": 2},
+    {"name": "map field and supervised ARTMAP learning", "what_it_does": "Maps the active category node to a class label through map-field activity x^ab = b ∧ w_J^ab. The weight learning is given in prose only.", "page": 2},
+    {"name": "primacy gradient input", "what_it_does": "Gives the nth phoneme of a word amplitude 0.5^(n-1).", "page": 4},
+    {"name": "F1 to F0 inhibitory masking of shared features", "what_it_does": "Computes the features shared by the strongly active templates (y_j > φ) and removes them from the F0 input, I^(inh) = [I^(norm) - ∧ w_ji]^+. F0 renormalizes and the loop repeats.", "page": 4},
+    {"name": "endogenous noise in the match field", "what_it_does": "Adds Gaussian noise to F1 during recognition only, bounded to [0, 1] and renormalized to |x^(init)| = M.", "page": 5}
+  ],
+  "equations": {
+    "numbered_count": 5,
+    "state_variables": ["T_j Weber-law F2 input", "y_j contrast-enhanced F2 activity", "x_i matched F1 activity", "I_i masked F0 input", "ρ vigilance"],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": ["baseline vigilance ρ-bar", "ε in the match-tracking rule", "M (input size)", "L (class vector length)", "N (number of F2 nodes)"],
+    "table_page": 5
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Simulation A: five-word set with input noise", "figure": "Table 1 part A (p. 5)", "shows": "Recognition errors out of 100 at ten noise levels, σ 0.1 to 1.0, for ARTMAP-DS and fuzzy ARTMAP. Each word is tested 20 times per level. At σ 1.0: fuzzy ARTMAP 21, ARTMAP-DS 16.", "inputs_printed": true},
+    {"name": "Simulation B: 50-word lexicon with input noise", "figure": "Table 1 part B (p. 5)", "shows": "Recognition errors out of 500 at σ 0.1 to 1.0. Each word is tested 10 times per level. At σ 1.0: fuzzy ARTMAP 176, ARTMAP-DS 163.", "inputs_printed": true},
+    {"name": "Simulation C: 50-word lexicon with match-field noise at recognition", "figure": "Table 2 (p. 6)", "shows": "Recognition errors out of 500 at σ 0.05, 0.1, 0.15, 0.2. Fuzzy ARTMAP 8, 45, 103, 139; ARTMAP-DS 2, 27, 63, 121. The paper uses p = 400 here and tabulates no p sweep.", "inputs_printed": true}
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "ρ-bar, ε, M, L and N are not printed on any page",
+      "no per-phoneme feature encoding is given, only phoneme strings and the primacy gradient",
+      "no iteration limit is printed for the repeat-until-clear-winner loop",
+      "map-field weight learning is given in prose only"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "values for ρ-bar, ε, M, L and N chosen by the porter",
+      "a per-phoneme feature encoding for the 50-word transcriptions",
+      "a stopping rule for the clear-winner loop",
+      "the map-field weight update written out from the prose"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992)", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Rosen (1991)", "relation": "uses"},
+    {"work": "Grossberg (1978)", "relation": "uses"},
+    {"work": "Wilson (1996)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Carpenter, Grossberg, Markuzon, Reynolds and Rosen (1992), fuzzy ARTMAP: the paper says its training is identical to fuzzy ARTMAP (Section 4)"],
+  "key_claims": [
+    {"claim": "ARTMAP-DS makes fewer recognition errors than fuzzy ARTMAP at most noise levels in both Table 1 parts and in Table 2, and the same number at the lowest levels.", "page": 5},
+    {"claim": "Fuzzy ART needs a high vigilance to separate STAR from START, and the same high vigilance stops it classifying noisy inputs correctly.", "page": 1},
+    {"claim": "The discounting of shared features lets ARTMAP-DS separate similar inputs without the high vigilance fuzzy ART needs.", "page": 1},
+    {"claim": "ARTMAP-DS keeps fuzzy ARTMAP's learning unchanged; only the recognition stage differs.", "page": 4}
+  ],
+  "limits_stated": [
+    "The paper names no limitations of its own. It states that low p gives too little contrast enhancement and more errors (p. 5), and that for p above 400 the F2 dynamics approximate choice, so ARTMAP-DS reduces to fuzzy ARTMAP (p. 5). It also says the 50-word test uses the nonword forms /shark/ and /shirk/ in place of the English transcriptions, so the five-word set is a subset of the 50-word set."
+  ],
+  "open_points": [
+    "Year and venue are not stated in the text. The catalog gives 1997, which the text does not confirm. The self-citation reads 'in preparation'.",
+    "ρ-bar, ε, M, L and N are not printed on any page, and the number of F2 nodes is not stated.",
+    "The introduction's claim that the later part of a sequence is not much harder to detect is untested by any simulation.",
+    "The paper gives no iteration limit for the clear-winner loop.",
+    "The letter p is used for both the vigilance (introduction) and the contrast exponent (equation 3, Section 5). The values 20 and 400 are read as contrast exponents.",
+    "p = 20 and 400 are chosen per simulation. The paper does not say how they were chosen.",
+    "The text gives the 100 to 400 range for p, but Table 2 is tabulated at p = 400 only."
+  ],
+  "lamina": [
+    "kernel: the Weber-law choice function and the power-law contrast enhancement are signal-function forms; the shunting rate itself is not used.",
+    "pathway: the F1 to F0 inhibitory masking is a pathway term; the match-field weights are given in prose only.",
+    "layer: none",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: ART search and reset. Shared-feature inhibition and reselection among nodes that were active on the previous pass replace the reset-and-search of fuzzy ARTMAP. Match tracking raises ρ after a wrong prediction.",
+    "learning: training is identical to fuzzy ARTMAP, and the map-field weights are described in prose only."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality"]
+  }
+}

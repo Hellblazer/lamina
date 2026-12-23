@@ -1,0 +1,105 @@
+{
+  "tumbler": "1.12.301",
+  "title": "A Canonical Laminar Neocortical Circuit Whose Bottom-Up, Horizontal, and Top-Down Pathways Control Attention, Learning, and Prediction",
+  "authors": ["Stephen Grossberg"],
+  "year": 2021,
+  "venue": "Frontiers in Systems Neuroscience 15:650263",
+  "kind": "theory-no-equations",
+  "verdict_note": "The paper proposes its circuit mechanisms in prose and prints no numbered or displayed model equations on any of pp. 1 to 17 (Equations section), so the port verdict stays not-a-model.",
+  "family": ["laminar-vision", "boundary-surface-vision", "art-unsupervised", "speech-and-language", "list-chunking-masking-field", "sequence-working-memory", "attention-and-search"],
+  "tags": ["laminar-circuit", "art-matching-rule", "modulatory-on-center", "folded-feedback", "bipole-grouping", "binocular-fusion-3b", "list-parse", "masking-fields", "cartword", "part", "item-order-rank", "ltm-invariance"],
+  "summary": "Grossberg (2021) is a verbal review that argues one canonical six-layer laminar circuit, with bottom-up, horizontal and top-down pathways, underlies the FACADE and 3D LAMINART vision models, the ART Matching Rule, the cARTWORD speech model, LIST PARSE and Masking Fields working memory, and the pART macrocircuit. It reports no new simulations or data and prints no numbered equations or parameter values. Its claims are qualitative: top-down modulatory on-center signals stabilize learned categories, and a volitional signal can convert them into driving input.",
+  "named_models": ["FACADE", "3D LAMINART", "ART", "ART Matching Rule", "cARTWORD", "LIST PARSE", "Masking Fields", "pART", "3D FORMOTION", "3D ARTSCAN Search"],
+  "mechanisms": [
+    {"name": "Modulatory on-center off-surround from layer 6 to layer 4", "what_it_does": "Sensitizes a layer 4 cell so that it cannot fire to suprathreshold values without added excitatory input; the direct LGN input can still drive it.", "page": "Sec. 4.3, 4.4"},
+    {"name": "Contrast normalization at layer 4", "what_it_does": "Layer 4 responses track the ratios of direct LGN input and indirect input via layer 6.", "page": "Sec. 4.4, Fig. 6"},
+    {"name": "ART Matching Rule", "what_it_does": "Top-down attention acts as a modulatory on-center off-surround, which can become driving under volition; the rule stabilizes learned categories against catastrophic forgetting.", "page": null},
+    {"name": "Folded feedback", "what_it_does": "Carries top-down attention from layer 6 of V1 into the layer 6-to-4 network.", "page": "Fig. 6"},
+    {"name": "Bipole boundary grouping", "what_it_does": "Horizontal grouping in layers 2/3 of V1 and V2, using 2-against-1 excitation and recurrent inhibition.", "page": "Sec. 2.2, 5.4"},
+    {"name": "Binocular fusion in layer 3B", "what_it_does": "Fuses binocular inputs between layers 4 and 2/3 through a balance of excitation and recurrent inhibition, 2 against 1.", "page": "Sec. 5.2, Fig. 12"},
+    {"name": "Layer 5-to-6 horizontal closure", "what_it_does": "Feeds layer 2/3A feedback to layer 6 monocular sources.", "page": "Sec. 5.3, Fig. 12"},
+    {"name": "Volitional gating by the basal ganglia", "what_it_does": "A proposed volitional signal weakens the off-surround so that the modulatory on-center becomes driving.", "page": "Sec. 3.7"},
+    {"name": "Fast feedforward and slow self-normalizing feedback", "what_it_does": "Feedforward processing handles unambiguous input; slower feedback chooses among ambiguous alternatives.", "page": "Sec. 4.7"},
+    {"name": "LIST PARSE Item-Order-Rank working memory", "what_it_does": "A nonspecific rehearsal wave makes the most active self-inhibiting chunk fire first, and the next most active chunk follows.", "page": "Sec. 6.1"},
+    {"name": "LTM Invariance Principle", "what_it_does": "Storing a new item preserves the ratios of earlier stored activities, so learning a new item does not force forgetting of its substrings.", "page": "Sec. 6.2"},
+    {"name": "Masking Field self-similar shunting on-center off-surround", "what_it_does": "Recurrent shunting networks at multiple self-similar scales, with an activity-dependent growth rule.", "page": "Fig. 14, p. 16"},
+    {"name": "Complementary laws for boundaries and surfaces", "what_it_does": "Boundary completion and surface filling-in obey complementary laws.", "page": null},
+    {"name": "Feature-category resonance and surface-shroud resonance", "what_it_does": "Named as shared mechanisms; the text gives no further description.", "page": null}
+  ],
+  "equations": {"numbered_count": 0, "state_variables": [], "has_appendix_of_equations": null},
+  "parameters": {"printed_count": 0, "not_printed": ["kernel weights", "time constants", "rate constants", "step size", "growth-rule constants", "layer 5-to-6 selectivity rule"], "table_page": null},
+  "integration": {"method": null, "step": null, "stated_on_page": null},
+  "simulations": [
+    {"name": "cARTWORD phonemic restoration", "figure": "Fig. 13", "shows": "Phonemic restoration in conscious speech perception; a schematic of the circuit, not a data plot.", "inputs_printed": null},
+    {"name": "Masking Field list chunk learning", "figure": "Fig. 14", "shows": "Learning of list chunks in a Masking Field; a schematic, not a data plot.", "inputs_printed": null},
+    {"name": "LIST PARSE serial recall and speech perception", "figure": null, "shows": "Cited as simulating psychophysical speech perception, immediate and delayed serial recall, and motor and saccade sequences; not shown here.", "inputs_printed": null},
+    {"name": "3D FORMOTION", "figure": null, "shows": "Fusion of form and motion in MT for tracking; cited to earlier articles, not shown here.", "inputs_printed": null},
+    {"name": "3D ARTSCAN Search eye-movement remapping", "figure": null, "shows": "Eye-movement remapping in scanning; cited to McLoughlin and Grossberg (1998) through Grossberg et al. (2015), not shown here.", "inputs_printed": null},
+    {"name": "Developmental simulation of layer 2/3 and layer 6-to-4 connections", "figure": null, "shows": "Positionally aligned connections; cited to Grossberg and Williamson (2001) and Grossberg (2003), p. 14.", "inputs_printed": null},
+    {"name": "ART simulation of facilitatory on-center effects", "figure": null, "shows": "Facilitatory on-center experiments; the paper says ART explains and simulates them, p. 8.", "inputs_printed": null}
+  ],
+  "data_explained": [
+    {"finding": "Kanizsa squares and reverse-contrast Kanizsa squares", "source_cited": "Sec. 2.2, Figs. 3, 4"},
+    {"finding": "Amodal completion and depth percepts", "source_cited": "Sec. 2.2, Figs. 3, 4"},
+    {"finding": "Preattentive grouping versus attention in V1 and V2", "source_cited": "Sec. 4.1 to 4.3, Fig. 5"},
+    {"finding": "Binocular disparity in layer 3B", "source_cited": "Sec. 5.2, Fig. 12"},
+    {"finding": "Conscious speech perception and phonemic restoration", "source_cited": "Sec. 6.1, Fig. 13"},
+    {"finding": "Serial recall and saccade sequences", "source_cited": "Sec. 6.1, 6.2, Fig. 14"},
+    {"finding": "Mouse laminar recordings of Barzegaran and Plomp (2021), read as consistent with the model", "source_cited": "Sec. 1, 3.3"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": ["The paper gives no equations, constants, rate values or time steps.", "The paper gives no numerical method or step size.", "The circuit is described only qualitatively."],
+    "what_a_port_needs_from_elsewhere": ["Kernel weights", "Time constants and rate constants", "Growth-rule constants for Masking Fields (Cohen and Grossberg 1986; Grossberg 1987)", "Layer 5-to-6 selectivity rule", "Equations for the layer 6-to-4 and layer 2/3 circuits from the companion articles"]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg (1987a)", "relation": "uses"},
+    {"work": "Grossberg (1994, 1997) FACADE; Grossberg and Howe (2003); Cao and Grossberg (2005, 2012, 2019); Fang and Grossberg (2009)", "relation": "uses"},
+    {"work": "Grossberg and Pearson (2008) LIST PARSE", "relation": "uses"},
+    {"work": "Grossberg and Kazerounian (2011, 2016) cARTWORD", "relation": "uses"},
+    {"work": "Grossberg (2018, 2021) pART", "relation": "uses"},
+    {"work": "Cohen and Grossberg (1986, 1987) Masking Fields", "relation": "cites-for-equations"},
+    {"work": "Grossberg and Williamson (2001) developmental laws", "relation": "cites-for-equations"},
+    {"work": "Bayesian predictive coding models (Mumford 1992; Rao and Ballard 1999; Bastos et al. 2012)", "relation": "compares"},
+    {"work": "Grossberg (2020) deep learning and back propagation", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Cohen and Grossberg (1986)", "Grossberg (1987)"],
+  "key_claims": [
+    {"claim": "The ART Matching Rule dynamically stabilizes learned categories, and modulatory on-center top-down signals are what keep learning stable.", "page": "Sec. 4.10 and the Claims section"},
+    {"claim": "Top-down on-centers should be found to become driving with matched bottom-up input, a testable prediction.", "page": "Sec. 3.8"},
+    {"claim": "A volitional basal ganglia signal can convert the modulatory on-center into a driving one by weakening the off-surround signal.", "page": "Sec. 3.7"},
+    {"claim": "The LTM Invariance Principle is the main postulate behind Item-Order-Rank working memories.", "page": "Sec. 6.2"},
+    {"claim": "Visual form and motion obey complementary laws, so cross-stream interaction is needed.", "page": "Sec. 3.4"}
+  ],
+  "limits_stated": [
+    "The anatomy alone does not explain the functions.",
+    "The stationary-scene model does not cover scanning, which is left to 3D ARTSCAN Search.",
+    "The form and motion stream structure is hard to pin down experimentally."
+  ],
+  "open_points": [
+    "No equation, constant or numerical method is printed on any page; the paper's constants are qualitative only.",
+    "Growth-rule constants for Masking Fields are not given; the law is in the cited predecessor articles.",
+    "Directions of the V1-to-LGN and LGN-to-retina pathways are not stated; Fig. 5 leaves them out (Sec. 3.3, p. 6).",
+    "The Barzegaran and Plomp (2021) and Vezoli et al. (2021) claims are cited as support and were not checked in the note.",
+    "Whether the 3D ARTSCAN Search reference entries are complete is not settled, since several reference entries are duplicated or cut in the extracted text.",
+    "Journal page numbers are not stated in the extracted text."
+  ],
+  "lamina": {
+    "kernel": "Shunting on-center off-surround and shunting normalization, with the Hodgkin and Huxley membrane form cited as the basis (Grossberg 1973, 2013b).",
+    "pathway": "Modulatory on-center off-surround from layer 6 to layer 4, with the LTM Invariance Principle and developmental learning laws.",
+    "layer": "Layer 6 to 4 modulatory circuit, layer 4 contrast normalization, layer 2/3 bipole grouping, layer 3B binocular fusion and layer 5-to-6 closure.",
+    "cartword": "cARTWORD phonemic restoration and conscious speech perception (Fig. 13).",
+    "listparse": "LIST PARSE Item-Order-Rank working memory with self-inhibiting chunks (Sec. 6.1).",
+    "kg14": null,
+    "laminart": "3D LAMINART extends FACADE; bipole grouping and binocular fusion in layers 2/3 and 3B (Sec. 2.2, 5.2, 5.4).",
+    "lightness": null,
+    "fillingin": "Complementary laws for boundary completion and surface filling-in (Sec. 3.4 and the surface-shroud resonance account).",
+    "match": "The ART Matching Rule and the reset against catastrophic forgetting (Sec. 3.8).",
+    "learning": "LTM Invariance Principle for item storage, and top-down expectation learning that prunes to critical features (Sec. 3.2, 6.2, Fig. 7).",
+    "none": null
+  },
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. Audit A checked 14 absence claims and overturned none. Audit B corrected 6 sentences, cut 1 and added 9. The equation reconciliation found no rows. The Codex reconciliation found 1 disagreement, with the note wrong on it, and 4 corrections to note items, 2 of them material to the Port assessment and Simulations sections.",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment (growth-rule constants)"]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tumbler": "1.12.494",
+  "headline": "Figure 4 (PDF p. 14), temporal order judgment accuracy against SOA: model curve from the oscillator network (eqs 3 to 10, Delta t from Figure 5) through eq. (1), against Hirsch and Sherrick (1961).",
+  "headline_page": "14",
+  "headline_changed": true,
+  "previous_headline": "Figure 10 (PDF p. 20), the competition run at R = 1/9 on the 64-node ring.",
+  "page_checked": true,
+  "has_simulation": true,
+  "printed_items": 14,
+  "equations_complete": true,
+  "state_variables": 2,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_inputs": 1,
+  "missing_initial_conditions": 0,
+  "missing_numerical_procedure": 2,
+  "missing_total": 4,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 3,
+  "quantitative_target": true,
+  "one_line": "A 64-oscillator ring (two nodes each, eqs 3 to 10, all printed) driven by two inputs at nodes 31 and 34 at a range of SOAs; the Delta t from the simulated peaks gives the TOJ curve of Figure 4 through eq. (1), sigma = 6 ms. Missing: the SOA grid, the Delta t peak rule, the run length after the second onset, and the Runge-Kutta order.",
+  "items": [
+    {
+      "item": "SOA grid of the Figure 4 curve (x-axis tick values not legible; the SOA range of the simulated curve is not stated)",
+      "class": "input",
+      "page": "14",
+      "status": "named_source_not_held",
+      "source": "Hirsch and Sherrick (1961), named as the experimental comparison data for Figure 4; the paper does not say the simulated SOAs were taken from it. Not in titles.tsv or aliases.tsv.",
+      "where": ""
+    },
+    {
+      "item": "Delta t formula with peak detection, the choice when two peaks are near, and the tie rule (the selection is given in words only: last peak of x_i for stimulus one, peak closest in time for stimulus two)",
+      "class": "function-or-kernel",
+      "page": "23",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Run length and stopping or observation rule after the second input onset (input duration 250 ms is printed; the simulation end is not)",
+      "class": "numerical-procedure",
+      "page": "23",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Order of the fixed-step Runge-Kutta method (step H = 0.1 ms is printed)",
+      "class": "numerical-procedure",
+      "page": "21",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

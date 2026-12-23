@@ -1,0 +1,119 @@
+{
+  "tumbler": "1.12.514",
+  "title": "Layer-specificity in the effects of attention and working memory on activity in primary visual cortex",
+  "authors": ["Timo van Kerkoerle", "Matthew W. Self", "Pieter R. Roelfsema"],
+  "year": 2017,
+  "venue": "Nature Communications 8, 13804",
+  "kind": "experimental-data",
+  "family": ["neuroscience-data", "laminar-vision", "attention-and-search"],
+  "tags": [
+    "curve-tracing",
+    "working-memory-trace",
+    "v1-laminar-recording",
+    "csd",
+    "feedback-signature",
+    "mask-abolition",
+    "attention-vs-memory",
+    "layer-specificity",
+    "iconic-memory",
+    "gamma-alpha-lfp",
+    "eye-movement-control",
+    "capacity-two-configurations"
+  ],
+  "summary": "Laminar recordings in macaque V1 (24-contact linear probe, MUA, LFP and CSD) during a curve-tracing task, in an attention version (stimulus stays in view) and a memory version (150 ms presentation, 600 ms delay). Target curves enhance MUA relative to distractors in both tasks, strongest in superficial and deep layers and weaker in layer 4. CSD sinks in superficial layers and layer 5 are read as a feedback signature. The memory enhancement persists through the delay, is abolished by a mask over the receptive field and returns about 200 ms after the mask ends. The authors conclude that V1 spiking carries a working memory trace probably fed back from higher areas, not an iconic memory trace.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "object-based attention spreading along the target contour (curve tracing)", "what_it_does": "Target-versus-distractor MUA enhancement in V1 with the stimulus in view, related by the authors to Roelfsema, Lamme and Spekreijse (1998).", "page": 4},
+    {"name": "feedforward input to layer 4C from the LGN", "what_it_does": "Initial MUA onset starts in layers 4C and 6 and spreads to superficial and deep layers, with an early current sink in 4C.", "page": 3},
+    {"name": "feedback input to superficial layers and layer 5 as a canonical feedback signature", "what_it_does": "Sinks in superficial layers and layer 5 during attention, and in layers 1 to 3 and 5 during the memory condition, read as feedback. The authors say causal experiments would be needed.", "page": 6},
+    {"name": "sensory recruitment of early visual cortex by working memory", "what_it_does": "A persistent delay-period MUA enhancement of the target during the 600 ms memory delay, absent when the curve is next to the RF.", "page": 4},
+    {"name": "iconic versus working memory distinguished by masking", "what_it_does": "A full-contrast checkerboard mask over the RF abolishes the 450 to 550 ms modulation, which returns about 200 ms after mask offset.", "page": 6},
+    {"name": "capacity limit of working memory", "what_it_does": "Two masked configurations must be held; accuracy near 75% is read as holding one configuration on average, with a late target enhancement after a cue.", "page": 6},
+    {"name": "link between delay activity and task error", "what_it_does": "Delay activity on the future-target side is stronger on correct than on erroneous trials.", "page": 6},
+    {"name": "eye-movement dissociation", "what_it_does": "Target memory response exceeds responses to a near distractor sharing the saccade target and to a far distractor.", "page": 7}
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": ["CSD(x)", "phi(x)"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": [
+      "CSD conductivity other than sigma = 0.4 S/m",
+      "LFP amplitude correction value",
+      "numerical values of the cluster statistic",
+      "Supplementary Information contents"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [],
+  "data_explained": [
+    {"finding": "Target curves enhance V1 MUA relative to distractors in both attention and memory tasks (the paper's own recordings)", "source_cited": null},
+    {"finding": "Object-based attention spreading along the target contour in V1", "source_cited": "Roelfsema, Lamme and Spekreijse (1998)"},
+    {"finding": "Target curves raise firing above distractors in human visual cortex", "source_cited": "Self et al. (2016)"},
+    {"finding": "V1 modulation can be dissociated from the saccade plan", "source_cited": "Roelfsema et al. (1998); Moro et al. (2010)"}
+  ],
+  "port": {
+    "verdict": "not-a-model",
+    "blockers": [
+      "no model architecture, state equations or simulation; the paper is a recording and analysis study",
+      "the only displayed equation is the CSD formula; all other values are proportions, prose times or approximate figure readings"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a circuit model that reproduces the laminar profile of the modulation and the 450 to 550 ms mask abolition",
+      "a feedback source model for superficial and layer 5 input, since the paper says its causal link is untested",
+      "the Supplementary Information for the cluster statistics and stimulus set"
+    ]
+  },
+  "builds_on": [
+    {"work": "Roelfsema, Lamme and Spekreijse (1998)", "relation": "uses"},
+    {"work": "Mitzdorf (1985)", "relation": "uses"},
+    {"work": "Logothetis, Kayser and Oeltermann (2007)", "relation": "cites-for-parameters"},
+    {"work": "van Kerkoerle et al. (2014)", "relation": "uses"},
+    {"work": "Self et al. (2013)", "relation": "uses"},
+    {"work": "Pedregosa et al. (2011)", "relation": "uses"},
+    {"work": "Self et al. (2016)", "relation": "compares"},
+    {"work": "Mendoza-Halliday, Torres and Martinez-Trujillo (2014)", "relation": "compares"},
+    {"work": "Super, Spekreijse and Lamme (2001)", "relation": "compares"},
+    {"work": "Luck et al. (1997)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": ["Mitzdorf (1985)", "Logothetis, Kayser and Oeltermann (2007)"],
+  "key_claims": [
+    {"claim": "V1 spiking carries a target-curve trace that persists through a 600 ms delay after a 150 ms presentation, and is present in all penetrations of both monkeys", "page": 4},
+    {"claim": "The memory enhancement is abolished by a mask over the receptive field and returns about 200 ms after mask offset, matching the unmasked size at 650 to 750 ms", "page": 6},
+    {"claim": "Superficial and layer 5 CSD sinks in the attention task, and layers 1 to 3 and 5 in the memory task, form a feedback signature", "page": 6},
+    {"claim": "The memory enhancement is not explained by eye-movement preparation", "page": 7},
+    {"claim": "The V1 trace is more likely stored in higher areas and fed back to V1 than an iconic memory trace", "page": 6}
+  ],
+  "limits_stated": [
+    "The experiments are correlational; causal experiments would be needed for the feedback claim.",
+    "The task does not separate working memory within V1 from a top-down, spatially selective influence from memories held elsewhere.",
+    "It is generally difficult to separate memory of a location from sustained attention to that location.",
+    "The authors do not know why the effect was so robust here, when earlier studies had not found it.",
+    "The orientation of the contour in the receptive field was not varied.",
+    "The delays were slightly shorter than in previous working memory studies."
+  ],
+  "open_points": [
+    "The source of the late modulation after the cue: the authors say it suggests feedback from higher areas (page 6), but the experiments do not test the source.",
+    "The Supplementary Information, which holds the cluster statistics and stimulus set, is not printed on any page, so claims depending on it are not checked.",
+    "Fig. 3d and 3h correlation values (about 0.13, 0.10, 0.46, 0.42, 0.43) are read from bars and are approximate.",
+    "Printed inconsistencies: Fig. 1h gives n = 38 where Figs 2 and 3 give 37; the Fig. 4 axis labels are swapped against its caption; Fig. 7 caption gives 850 to 1,100 ms where the text gives 900 to 1,150 ms; page 6 prints n = 14.9 for the delay comparison.",
+    "Text extraction is duplicated and spliced in places; the page images were used for the equation and parameter values.",
+    "The catalog metadata is wrong (author and year); the record uses the paper's author list and 2017."
+  ],
+  "lamina": [
+    {"area": "layer", "how": "The laminar profile of the MUA modulation (strong in superficial and deep layers, weaker in layer 4) and the CSD sinks in superficial layers and layer 5 bear on layer assignments for layers 2/3, 4 and 6."},
+    {"area": "laminart", "how": "The layer-specific onset (4C and 6 first, then superficial and deep) and the feedback sinks are constraints a LAMINART V1 layer 6, 4 and 2/3 arrangement could be checked against; the paper defines no model."}
+  ],
+  "verdict_note": "The paper is a laminar recording study with no model, and its one displayed equation (the CSD formula, p. 10) is a measurement formula, so as a data paper it prints no model equations and the verdict stays not-a-model.",
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Port assessment"]
+  }
+}

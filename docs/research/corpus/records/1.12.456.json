@@ -1,0 +1,130 @@
+{
+  "tumbler": "1.12.456",
+  "title": "Context-Sensitive Binding by the Laminar Circuits of V1 and V2: A Unified Model of Perceptual Grouping, Attention, and Orientation Contrast",
+  "authors": ["Rajeev D. S. Raizada", "Stephen Grossberg"],
+  "year": 2000,
+  "venue": "Visual Cognition (forthcoming); Boston University Technical Report CAS/CNS TR-2000-008, revised November 3, 2000",
+  "kind": "model",
+  "family": ["laminar-vision", "boundary-surface-vision", "attention-and-search"],
+  "tags": [
+    "folded-feedback",
+    "bipole-grouping",
+    "shunting-on-center-off-surround",
+    "orientation-contrast",
+    "collinear-facilitation",
+    "contrast-crossover",
+    "sigmoid-signal-function",
+    "attention-spread",
+    "illusory-contour",
+    "layer-1-attention",
+    "self-organized-kernels",
+    "doog-simple-cell"
+  ],
+  "summary": "The paper gives a laminar model of macaque V1 and V2 (layers 6, 4 and 2/3) for context-sensitive binding: collinear grouping, top-down attention and orientation contrast on one set of layers. Attention is an unoriented diffuse Gaussian that enters layer 6 and passes back through the 6-to-4 on-center off-surround, so it is subthreshold alone: it can enhance an existing grouping but cannot create above-threshold activity without bottom-up support. Five simulations (Figures 1 to 5) reproduce four kinds of result: contrast-dependent collinear flanker effects, attention helping low-contrast targets more, orientation-contrast pop-out, and attention spreading along a real line and a dotted illusory line. The model simulates only the interblob boundary stream.",
+  "named_models": [],
+  "mechanisms": [
+    {"name": "shunting on-center off-surround (layer 6 to layer 4)", "what_it_does": "The on-center from layer 6 is weak and modulatory; the off-surround through interneurons is stronger and selects.", "page": 27},
+    {"name": "contrast normalization", "what_it_does": "Divisive normalization of layer 4 responses through the 6-to-4 off-surround and the context-dependent inhibitory-to-inhibitory normalization in layer 4.", "page": 16},
+    {"name": "folded feedback", "what_it_does": "Attention and layer 2/3 groupings enter layer 6 and pass back up through the 6-to-4 path to select the final grouping.", "page": 14},
+    {"name": "bipole property", "what_it_does": "Long-range excitation from collinear, coaxial layer 2/3 pyramidals (kernel H), with same-position, same-orientation interneuron inhibition (T+) that keeps outward grouping subthreshold.", "page": 28},
+    {"name": "direct attention to layer 2/3", "what_it_does": "Layer 1 feedback reaches the apical dendrites of layer 2/3 pyramidals and interneurons, balanced to stay subthreshold.", "page": 28},
+    {"name": "sigmoidal signal function on 6-to-4 inhibition", "what_it_does": "f(x) = mu x^n/(nu^n + x^n) gives the population inhibition from layer 6 to layer 4; the steep range produces the contrast crossover.", "page": 26},
+    {"name": "threshold linear signal function", "what_it_does": "F(z, Gamma) = max(z - Gamma, 0) is the output of layer 2/3 used in layer 6 and in bipole excitation.", "page": 25},
+    {"name": "attention as diffuse Gaussian feedback", "what_it_does": "An unoriented Gaussian centred on the target enters the excitatory channel equally for all orientations in V1 and V2; zero in non-attentional simulations.", "page": 26},
+    {"name": "self-organized kernels", "what_it_does": "Layer 4 inhibitory kernels W+ and W-, layer 2/3 short-range kernel T and bipole kernel H, taken from Grossberg and Williamson (2000) and linearly scaled; horizontal W kernels are the vertical ones rotated 90 degrees.", "page": 30},
+    {"name": "polarity pooling", "what_it_does": "Simple-cell ON and OFF outputs are summed over polarity into the LGN input to layers 6 and 4.", "page": 25},
+    {"name": "retina ON and OFF cells", "what_it_does": "Centre-surround ON and OFF cells at equilibrium for constant inputs, feeding LGN ON and OFF channels.", "page": 23}
+  ],
+  "equations": {
+    "numbered_count": 23,
+    "state_variables": ["u+", "u-", "v+", "v-", "x (V1 layer 6)", "y (layer 4 spiny stellate)", "m (layer 4 inhibitory interneuron)", "z (layer 2/3 pyramidal)", "s (layer 2/3 inhibitory interneuron)", "x^V2 (V2 layer 6)", "y^V2 (V2 layer 4)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 26,
+    "not_printed": [
+      "V2 bipole kernel length (stated only as longer than V1)",
+      "numeric values of W+, W- and H kernels (shown only as colour-scale figures)",
+      "layer 4 delta_C (eq. 17 uses delta_C, whose only printed value is the layer 6 value 0.25)",
+      "attention Gaussian spatial form beyond its standard deviation of 1.5"
+    ],
+    "table_page": "24 to 29"
+  },
+  "integration": {
+    "method": "Layers 6 and 4 are solved at equilibrium (eqs. 15 and 18); the other dynamic layers are written as differential equations with no integration method named.",
+    "step": null,
+    "stated_on_page": "23 and 27 (equilibrium forms); integration method not stated"
+  },
+  "simulations": [
+    {"name": "Contrast-dependent collinear flanker effect (Kapadia et al. 1998)", "figure": "Figure 1", "shows": "Net facilitation of a low-contrast target and net suppression of a high-contrast target by collinear flankers, measured as V1 layer 2/3 cross-sections.", "inputs_printed": true},
+    {"name": "Attention and low-contrast targets (De Weerd et al. 1999)", "figure": "Figure 2", "shows": "Attention lowers the threshold more for low-contrast than high-contrast gratings; the lesion data and model are compared across contrasts 2.5 to 87 percent.", "inputs_printed": true},
+    {"name": "Orientation contrast (Knierim and Van Essen 1992)", "figure": "Figure 3", "shows": "V1 response to an isolated bar with iso- and cross-orientation surrounds; both suppress relative to the bar alone, the cross-orientation surround less so.", "inputs_printed": true},
+    {"name": "Attention along a real line (Roelfsema et al. 1998, spatial spread)", "figure": "Figure 4", "shows": "Attention enhances the directed end and the enhancement spreads along the line beyond the attentional Gaussian, decaying with distance.", "inputs_printed": true},
+    {"name": "Attention along a dotted illusory line", "figure": "Figure 5", "shows": "Attention spreads across the physical gap of a dotted line, giving enhancement in the gap.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Contrast-dependent collinear facilitation and crossover in V1", "source_cited": "Polat et al. 1998; Kapadia et al. 1998"},
+    {"finding": "Attention helps low-contrast targets more than high-contrast targets after V4 or TEO lesions", "source_cited": "De Weerd et al. 1999"},
+    {"finding": "Orientation contrast pop-out from iso- and cross-orientation surrounds", "source_cited": "Knierim and Van Essen 1992; Nothdurft 1991; Sillito et al. 1995"},
+    {"finding": "Attention enhancement delayed and spreading along a traced real contour", "source_cited": "Roelfsema et al. 1998"},
+    {"finding": "Attention spreading along an illusory contour in the Kanizsa pacmen experiment", "source_cited": "Moore, Yantis and Vaughan 1998"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "W+, W- and H kernel values appear only as colour-scale figures (Figures 7 and 8)",
+      "V2 bipole kernel length is not printed",
+      "layer 4 delta_C is not printed separately",
+      "integration method and step size for the dynamic layers are not stated"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the self-organized kernels of Grossberg and Williamson (2000), to fix the W+, W- and H amplitudes and spread",
+      "an integration method and time step, which the paper does not give"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg and Raizada (2000)", "relation": "extends"},
+    {"work": "Grossberg, Mingolla and Ross (1997)", "relation": "extends"},
+    {"work": "Grossberg (1999a)", "relation": "uses"},
+    {"work": "Grossberg and Williamson (2000)", "relation": "cites-for-parameters"}
+  ],
+  "predecessor_needed_for_equations": ["Grossberg and Williamson (2000), for the self-organized W+, W-, H and T kernels"],
+  "key_claims": [
+    {"claim": "Attention is subthreshold on its own and enhances existing groupings, so it cannot create above-threshold activity without bottom-up support; this resolves the preattentive/attentive interface problem.", "page": 14},
+    {"claim": "Attention helps low-contrast targets more than high-contrast targets, because high-contrast targets are shunted by their own 6-to-4 off-surround.", "page": 7},
+    {"claim": "Orientation contrast pop-out follows from iso-orientation 6-to-4 inhibition self-organized by visual statistics.", "page": 8},
+    {"claim": "Attention spreads along real and illusory contours beyond the attentional Gaussian.", "page": 11},
+    {"claim": "Contrast-dependent collinear facilitation and crossover emerge from the sigmoid 6-to-4 inhibition entering its steep range.", "page": 5}
+  ],
+  "limits_stated": [
+    "The model simulates only the interblob boundary stream, not surface brightness and colour in the blob stream.",
+    "Glass patterns show that boundary salience and visibility can differ.",
+    "The model does not describe how transient responses to moving or changing stimuli attract attention; the dorsal stream is named as a likely pathway.",
+    "Context-dependent persistence of previous groupings may interfere with synchrony.",
+    "The Ito and Gilbert (1999) result is discussed but not simulated, because the two monkeys gave inconsistent results."
+  ],
+  "open_points": [
+    "W+, W- and H kernel values are not in the text; Figures 7 and 8 give colour-scale ranges only.",
+    "The V2 bipole kernel length is not printed.",
+    "The layer 4 time constant is not printed separately from delta_C.",
+    "The integration method and step size are not stated.",
+    "Eq. (3) second term prints (q - i)^2; the index is probably j. The note flags this and does not repair it.",
+    "Eq. (21) last term has no sum over r, while eq. (20) prints one on its inhibition term.",
+    "Figure 5 gap troughs read about 0.1 to 0.2, against the caption's above-threshold wording at 0.2; read from the figure, approximate.",
+    "Figure values are read from the plots and are approximate; whether the Figure 4 and 5 numbers match the printed parameters cannot be checked from the printed parameters alone.",
+    "The Roelfsema time-course simulation belongs to Grossberg and Raizada (2000) and is not reproduced here."
+  ],
+  "lamina": [
+    "kernel: eq. 13 threshold linear signal F and eq. 16 sigmoid signal f are the signal functions; the shunting form appears in eqs. 14, 17 and 20.",
+    "pathway: terms for the 6-to-4 on-center and off-surround (eqs. 16 to 17), bipole excitation H with interneuron inhibition (eq. 20), and direct layer 1 attention (eqs. 20 to 21).",
+    "layer: layer 6 (eq. 14), layer 4 (eqs. 17 to 19) and layer 2/3 (eqs. 20 to 21) role equations in V1, and V2 layers 6 and 4 (eqs. 22 to 23).",
+    "laminart: V1 and V2 layers 6, 4 and 2/3 with folded feedback and layer 2/3 bipole grouping, the stage structure a LAMINART assembly would use; the paper does not name LAMINART.",
+    "lightness: eqs. 1 and 2 are retina ON and OFF cells, a centre-surround front end; the paper models no surface brightness, so the lightness solver is not borne on.",
+    "none for cartword, listparse, kg14, fillingin, match and learning: the paper has no ART search or reset, no learning law of its own (kernels are fixed from Grossberg and Williamson 2000), and no surface filling-in."
+  ],
+  "note_quality": {
+    "verification_verdict": "minor-fixes (Audit B verdict; the note's integrable line reads partly)",
+    "sections_flagged_uncertain": ["Index quality", "Uncertain", "Port assessment"]
+  },
+  "verdict_note": "The equations for every stage are printed (23 numbered equations, pp. 23 to 29), but the W+, W- and H kernel values appear only as colour-scale figures (pp. 30 to 31) and no integration method or step is stated (pp. 23, 27), so every simulation needs choices from outside the paper: partly."
+}

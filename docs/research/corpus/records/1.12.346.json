@@ -1,0 +1,161 @@
+{
+  "tumbler": "1.12.346",
+  "title": "A neural model of how the brain represents and compares multi-digit numbers: spatial and categorical processes",
+  "authors": ["Grossberg, S.", "Repin, D. V."],
+  "year": 2003,
+  "venue": "Neural Networks 16 (2003) 1107-1140",
+  "kind": "model",
+  "family": ["shunting-network-theory", "other"],
+  "tags": [
+    "spatial-number-network",
+    "espan",
+    "number-size-effect",
+    "numerical-distance-effect",
+    "comparison-wave",
+    "weber-law",
+    "place-value",
+    "reversed-distance-effect",
+    "transient-cell",
+    "habituative-gate",
+    "position-threshold-slope",
+    "units-tens-asynchrony"
+  ],
+  "summary": "The paper proposes the Spatial Number Network (SpaN) for how magnitudes are represented and compared, and its extension (ESpaN) for two-digit place-value numbers. Part I models a transient-cell preprocessor, a one-dimensional shunting map whose thresholds and slopes rise across the map, and a directional comparison wave. The free parameters are fixed across simulations, and the map thresholds and slopes are fitted to the Mechner counting data by least mean square. The model qualitatively reproduces number size, numerical distance, Weber-law response distributions, reading and comparison times, and error rates. Part II adds learned number-word category inputs to a two-dimensional strip map, with place value as an emergent property, and reproduces the reversed distance effect across decades. Priming is reproduced only near the prime.",
+  "named_models": ["Spatial Number Network (SpaN)", "Extended SpaN (ESpaN)"],
+  "mechanisms": [
+    {"name": "transient cell with habituative transmitter gate", "what_it_does": "Preprocessor: transient cell x gated by a habituating transmitter z, integrated over a threshold Y so that output grows with the number of events; no endogenous pacemaker.", "page": 28},
+    {"name": "leaky integrator with threshold (accumulator)", "what_it_does": "Output y is the sum over t of the rectified excess [xz - Y]+.", "page": 28},
+    {"name": "Position-Threshold-Slope covariation", "what_it_does": "Signal-function thresholds Gamma_i rise linearly with i and slope parameters beta_i follow a hyperbolic function of i.", "page": 29},
+    {"name": "shunting on-center off-surround with Weber law", "what_it_does": "Map cells p_i driven by normalized signals S_i through Gaussian excitatory and inhibitory kernels; activity kept within -E to 1.", "page": 28},
+    {"name": "directional transient cells and comparison wave", "what_it_does": "Right and left direction-sensitive cells sum into comparison waves; the larger wave integrated to T_r gives the comparison magnitude G_max.", "page": 29},
+    {"name": "inter-strip competition", "what_it_does": "Second Gaussian kernel K_nj couples the strips of the two-dimensional extended map.", "page": 29},
+    {"name": "spatial gradient strip", "what_it_does": "Gradient L_j = exp(-j^2/zeta) makes strips of the extended map fall off away from the primary number line.", "page": 30},
+    {"name": "What-to-Where associative learning with capped resource", "what_it_does": "Category inputs I_k are learned onto map cells, dw/dt = eta I_k p_ij w_kij (Q - sum_l w_lij), with the sum of weights per cell capped at Q.", "page": 30},
+    {"name": "attentional weighting of strips", "what_it_does": "Comparison waves in units and tens strips are summed with weights R_units and R_tens.", "page": 31},
+    {"name": "habituation of the comparison wave", "what_it_does": "Predicted by the authors, not simulated.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 29,
+    "state_variables": ["x (transient cell activity)", "z (habituative transmitter)", "y (integrator output)", "s_i and S_i (signal and normalized map input)", "p_i and p_ij (map activity)", "q (direction-sensitive cells)", "w_kij (learned category weights)"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 28,
+    "not_printed": ["K (scale of the B2 kernels)", "lambda (exponent width in the B2 kernels)", "R_hundreds", "integration step size"],
+    "table_page": "29 and 32"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Preprocessor integrator output", "figure": "Fig. 5", "shows": "Integrator output over 1000 steps; illustration without a fit", "inputs_printed": false},
+    {"name": "Map activity for moving input", "figure": "Fig. 7", "shows": "Map bump moving from the first input's location to the second's; illustration without a fit", "inputs_printed": null},
+    {"name": "Comparison waves for larger and smaller second input", "figure": "Fig. 8", "shows": "Larger and smaller left waves when the second input is significantly or slightly smaller than the first; illustration without a fit", "inputs_printed": null},
+    {"name": "Mechner lever-press response distribution", "figure": "Fig. 6", "shows": "Weber-law response distribution for counts 4, 8, 12, 16; thresholds and slopes fitted by least mean square", "inputs_printed": true},
+    {"name": "Error rates versus numerical distance", "figure": "Fig. 9A and 9B", "shows": "Chimpanzee and human error rates against model error 1/G^max", "inputs_printed": true},
+    {"name": "Number reading first-gaze durations", "figure": "Fig. 10", "shows": "Approximately linear rise of reaction time with magnitude 1 to 10", "inputs_printed": true},
+    {"name": "Number priming", "figure": "Fig. 11", "shows": "Priming linear near the prime and flat at larger distances, against the data's wider linear trend", "inputs_printed": true},
+    {"name": "Single-digit comparison time", "figure": "Fig. 12", "shows": "Model reaction time rising linearly with magnitude", "inputs_printed": true},
+    {"name": "Two-digit comparison time versus distance", "figure": "Fig. 13", "shows": "Reaction time falling faster near 6 and levelling off, as in the data", "inputs_printed": true},
+    {"name": "Two-digit error rates against 55", "figure": "Fig. 22A and 22B", "shows": "Decrease of error with distance; intra-decade pattern is a model prediction", "inputs_printed": true},
+    {"name": "Two-digit reaction times against 55", "figure": "Fig. 23", "shows": "Extra RT rise toward the decade ends below and above 55 under learning rules B1, B1a and B1b", "inputs_printed": true},
+    {"name": "Asynchronous decade and unit presentation", "figure": "Fig. 24", "shows": "Reaction time for decade leading by 100 or 60 steps, or units leading, compared with Dehaene et al. (1990)", "inputs_printed": true},
+    {"name": "Attention placement", "figure": "Fig. 25", "shows": "Original and recurrent ESpaN with attention before or after the comparison stage; curves nearly coincide", "inputs_printed": false},
+    {"name": "Learned weights and comparison waves", "figure": "Figs. 18, 19, 21", "shows": "Category weight maps after single-digit and two-digit training; cumulative waves for 32 versus 55 and 38 versus 55", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Number size effect in number reading first-gaze durations", "source_cited": "Gielen, Brysbaert and Dhont (1991), Fig. 10"},
+    {"finding": "Number size effect in single-digit comparison times", "source_cited": "Parkman (1971), Fig. 12"},
+    {"finding": "Numerical distance effect in error rates", "source_cited": "Washburn and Rumbaugh (1991); Dehaene et al. (1990), Fig. 9A"},
+    {"finding": "Numerical distance effect in two-digit comparison times", "source_cited": "Link (1990), Fig. 13"},
+    {"finding": "Weber-law response distribution in a lever-press counting task", "source_cited": "Mechner (1958), Fig. 6"},
+    {"finding": "Number priming, reproduced only near the prime", "source_cited": "Brysbaert (1995), Fig. 11"},
+    {"finding": "Reversed numerical distance effect across decade boundaries", "source_cited": "Brysbaert (1995), Fig. 14 (data); model account in Figs. 23 and 25"},
+    {"finding": "Two-digit error rates decreasing with distance from 55", "source_cited": "Hinrichs, Yurko and Hu (1981), Fig. 22A"},
+    {"finding": "Two-digit reaction times against 55", "source_cited": "Hinrichs, Yurko and Hu (1981), Fig. 23C; Dehaene et al. (1990), Fig. 23D"},
+    {"finding": "Order-independent asynchronous decade and unit result", "source_cited": "Dehaene et al. (1990), Fig. 24"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Integration scheme and step size are not printed on any page, so the port must choose both.",
+      "Threshold values conflict between figure captions and Appendix A, and the thresholded quantity for the comparison figures is not settled.",
+      "lambda in the B2 kernel exponents has no printed value.",
+      "The kernel scale K of B2 is not printed.",
+      "U_nj in B7 is used but not defined.",
+      "The printed y(0) expansion drops alpha and disagrees with x(0)z(0)."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "An integration scheme and step size for the difference equations.",
+      "Values for lambda and K, or a rule for choosing them.",
+      "A choice of threshold Th and t_fixed per figure.",
+      "A definition of U_nj.",
+      "A decision on whether P_units and P_tens are fixed inputs or outputs of learning."
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1973, 1980, 1988)", "relation": "uses"},
+    {"work": "Grossberg and Kuperstein (1986/1989)", "relation": "uses"},
+    {"work": "Francis and Grossberg (1996)", "relation": "uses"},
+    {"work": "Baloch and Grossberg (1997)", "relation": "uses"},
+    {"work": "Baloch et al. (1999)", "relation": "uses"},
+    {"work": "Chey et al. (1998)", "relation": "uses"},
+    {"work": "Gancarz and Grossberg (1999)", "relation": "uses"},
+    {"work": "Grossberg (1999a)", "relation": "uses"},
+    {"work": "Grossberg et al. (2001)", "relation": "uses"},
+    {"work": "Grossberg and Rudd (1989, 1992)", "relation": "uses"},
+    {"work": "Repin and Grossberg (1999a,b)", "relation": "extends"},
+    {"work": "Meck and Church (1983)", "relation": "compares"},
+    {"work": "Dehaene and Changeux (1993)", "relation": "compares"},
+    {"work": "Link (1992)", "relation": "compares"},
+    {"work": "Hinrichs et al. (1981)", "relation": "compares"},
+    {"work": "Gallistel and Gelman (1992)", "relation": "compares"},
+    {"work": "Dehaene, Dupoux and Mehler (1990)", "relation": "compares"},
+    {"work": "Poltrock and Schwartz (1984)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "Part I fits error rates and reaction times for number size, numerical distance, number reading, priming and comparison with free parameters fixed across simulations.", "page": 10},
+    {"claim": "No earlier model known to the authors had quantitatively simulated such an extensive data set.", "page": 2},
+    {"claim": "Place value arises from learned What-to-Where associations in the Part II two-dimensional map.", "page": null},
+    {"claim": "The reversed numerical distance effect across decade boundaries is predicted to follow from a decades-units interaction among comparison waves.", "page": 23},
+    {"claim": "The interference hypothesis may remain a plausible account of the two-digit comparison data.", "page": 25}
+  ],
+  "limits_stated": [
+    "No brain imaging or single-cell data test the two-dimensional strip map.",
+    "The priming fit fails for larger prime-target distances, where the data show a linear trend.",
+    "The simulated map has far fewer cells than the brain, so learned patterns are irregular.",
+    "Error-rate fits were found by trial and error, and the comparison-wave fits could not be optimized (p. 29).",
+    "The intra-decade error structure has not yet been reported in the experimental data (p. 23).",
+    "The English learning simulation does not reflect optimal number naming, and teen numbers are treated as separate categories.",
+    "An ISI under 200 ms for single digits is likely to interfere with the distance effect (p. 15).",
+    "A very long ISI lets the first activation decay completely, and a very short or simultaneous ISI may be consistent with serial processing (p. 15).",
+    "The two-digit part of the model is restricted to humans (p. 17)."
+  ],
+  "open_points": [
+    "Integration scheme and step size are not printed on any page.",
+    "lambda (B2 exponents) and K (B2 scale) are not printed.",
+    "U_nj in B7 is not defined in the text.",
+    "R_hundreds is not defined; B10 and B11 end in a printed ellipsis after it.",
+    "Which of the caption or Appendix A threshold and t_fixed sets applies to each figure is not settled.",
+    "The thresholded quantity for the comparison figures is stated differently in the text and captions (max of g versus G_max).",
+    "The human standard in Fig. 9A is 65, while the Section 8 two-digit experiments use 55.",
+    "Text gives L_j = 1 at j = 1, but B4 gives exp(-1/550).",
+    "Initial weights are described as small random values in Parameters and as small positive values on pp. 30 and 32.",
+    "Whether P_units = 5 and P_tens = 14 are fixed inputs or outputs of learning is not settled.",
+    "Fig. 12 labels do not match the pairs given in the text."
+  ],
+  "lamina": [
+    "kernel: the shunting map A6 and the sigmoidal signal function A4 with Gamma_i, beta_i and n = 4 bear on the shunting rate and signal functions.",
+    "pathway: the habituative transmitter gate A2, the Gaussian kernels F, G and K of B2, and the gradient B3 and B4 bear on pathway terms.",
+    "learning: the associative category-to-map law B6, with eta = 0.07 and Q = 15, bears on the learning laws; it is a product-form rule, not the instar or outstar form.",
+    "none for cartword, listparse, kg14, laminart, lightness, fillingin, match and layer: the paper has no laminar layers and no ART search or reset."
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Parameters", "Port assessment", "Index quality"]
+  },
+  "verdict_note": "The equations are printed on pp. 27 to 32, but no page (pp. 1 to 32 were viewed) gives an integration scheme or step size, which every reported simulation needs, so the port must choose one (p. 29 gives only the 1/2 time-unit factor)."
+}

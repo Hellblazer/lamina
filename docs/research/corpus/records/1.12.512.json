@@ -1,0 +1,305 @@
+{
+ "tumbler": "1.12.512",
+ "title": "Hierarchical Bayesian inference in the visual cortex",
+ "authors": [
+  "Tai Sing Lee",
+  "David Mumford"
+ ],
+ "year": 2003,
+ "venue": "Journal of the Optical Society of America A, Vol. 20, No. 7, July 2003, body pages 1434 to 1446",
+ "kind": "model",
+ "family": [
+  "boundary-surface-vision",
+  "laminar-vision",
+  "neuroscience-data",
+  "other"
+ ],
+ "tags": [
+  "hierarchical-bayes",
+  "particle-filtering",
+  "belief-propagation",
+  "feedback-prior",
+  "explaining-away",
+  "v1-buffer",
+  "illusory-contours",
+  "shape-from-shading-pop-out",
+  "binocular-rivalry",
+  "predictive-coding",
+  "resonance",
+  "biased-competition"
+ ],
+ "summary": "The paper proposes that early visual cortex, mainly V1 and V2, runs hierarchical Bayesian inference. It treats LGN output, V1, V2, V4 and IT as a Markov chain in which each area's posterior combines a bottom-up likelihood with a top-down prior. To avoid greedy settling in wrong local maxima, it proposes particle filtering with forward and backward belief propagation, and it hypothesizes that bottom-up beliefs sit in superficial pyramidal cells and top-down beliefs in deep layer 5 cells. The paper gives no simulation and no fitted model. The data it reviews come largely from the authors' own recordings of illusory contours and shape-from-shading pop-out, and it reinterprets fMRI and binocular rivalry results, arguing that resonance and predictive coding can both be kept.",
+ "named_models": [],
+ "mechanisms": [
+  {
+   "name": "Markov-chain factorization of visual areas",
+   "what_it_does": "Factorizes the joint of evidence and areas LGN output, V1, V2, V4, IT into pairwise potentials so each area's posterior depends on its neighbours.",
+   "page": 3
+  },
+  {
+   "name": "Feedback as top-down prior",
+   "what_it_does": "Top-down messages from the next area act as a prior that reshapes the posterior in early areas.",
+   "page": 3
+  },
+  {
+   "name": "Belief propagation (max form)",
+   "what_it_does": "Bottom-up belief of a particle is the max over particles in the area below of its belief times the pairwise potential; top-down is the analogous max over the area above.",
+   "page": 5
+  },
+  {
+   "name": "Particle filtering",
+   "what_it_does": "Each area keeps a weighted set of particles as a discrete approximation to the posterior, then resamples and perturbs them by weight, so several hypotheses stay alive.",
+   "page": 4
+  },
+  {
+   "name": "Particle weight",
+   "what_it_does": "Weight of a particle equals its bottom-up belief times its top-down belief, divided by a normalizer per area.",
+   "page": 5
+  },
+  {
+   "name": "Laminar mapping of messages (hypothesis)",
+   "what_it_does": "Bottom-up beliefs are hypothesized to be carried by superficial (layers 2 and 3) pyramidal cells and top-down beliefs by deep layer 5 cells.",
+   "page": null
+  },
+  {
+   "name": "Particle as synchronous or facilitated ensemble",
+   "what_it_does": "A particle may be an ensemble of neurons bound by synchrony or by synaptic weights after short-term facilitation.",
+   "page": null
+  },
+  {
+   "name": "V1 as high-resolution geometric buffer",
+   "what_it_does": "V1 is proposed as the high-resolution buffer for geometric calculation, so feedback to V1 changes its posterior and firing.",
+   "page": null
+  },
+  {
+   "name": "Lateral inhibition for parallel pop-out",
+   "what_it_does": "V2 could compute parallel pop-out through lateral inhibition; no circuit is drawn.",
+   "page": null
+  },
+  {
+   "name": "Explaining away",
+   "what_it_does": "Inconsistent evidence is suppressed more than consistent evidence, offered as a way to keep resonance and predictive coding together and as a reading of reduced V1 fMRI activity for 3D percepts.",
+   "page": 12
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x0 observation",
+   "x1 hidden variables",
+   "xh context",
+   "xv1, xv2, xv4, xIT area states",
+   "B1 bottom-up belief",
+   "B2 top-down belief",
+   "phi pairwise potential",
+   "w particle weight",
+   "Z normalizers"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "number of particles n",
+   "form and values of the potentials phi",
+   "normalizer values Z",
+   "resampling and perturbation rule",
+   "weights of the weighted-average variant of max",
+   "time scale or iteration count",
+   "convergence rule"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "EEG decision signals from about 150 ms and TMS scotomas over V1 up to 170 ms",
+   "source_cited": "Thorpe lab; Kamitani and Shimojo 1999"
+  },
+  {
+   "finding": "Conjunctive visual search signal separating at about 120 to 150 ms, and at 100 to 120 ms in V1 and V2",
+   "source_cited": "Schall and colleagues; authors' own recordings"
+  },
+  {
+   "finding": "Local-to-global timing in V1, coarse-to-fine timing in IT, and attention effects in V1 for fine-detail tasks",
+   "source_cited": "Lamme 1995; Sugase et al. 1999; Roelfsema et al. 1998; Motter 1993; Ito and Gilbert 1999; Kosslyn et al. 1995"
+  },
+  {
+   "finding": "V1 and V2 responses to illusory (Kanizsa) contours",
+   "source_cited": "authors' own recordings"
+  },
+  {
+   "finding": "V2 shape-from-shading pop-out from the start, and V1 pop-out acquired later with training",
+   "source_cited": "authors' own recordings"
+  },
+  {
+   "finding": "Figure-ground texture enhancement in V1",
+   "source_cited": "authors' own recordings; compared with Lamme 1995"
+  },
+  {
+   "finding": "Binocular rivalry: fraction of V1, V2 and IT neurons whose responses match the percept",
+   "source_cited": "Logothetis 1998"
+  },
+  {
+   "finding": "Reduction of V1 fMRI activity for 3D interpretations, reinterpreted as explaining away",
+   "source_cited": "Murray et al. 2002"
+  },
+  {
+   "finding": "V1 and V2 responses to illusory contours from sine-wave gratings",
+   "source_cited": "Ramsden, Hung and Roe 2001"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "The potentials phi are said to be learned, and no form or values are given.",
+   "The particle count, resampling and perturbation rule are not given.",
+   "The normalizer values are not given.",
+   "The time scale is not given beyond a conceivable 60 to 80 ms of interaction.",
+   "The synaptic implementation of messages and particles is not settled.",
+   "The paper offers no simulation."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "A form and parameter values for the potentials phi, from learning or a predecessor.",
+   "A particle number and a resampling rule.",
+   "A mapping of messages to cell populations, which the paper gives only as a hypothesis.",
+   "Physiological data showing particle filtering in cortex, which the paper says are not yet available."
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Mumford 1992",
+   "relation": "extends"
+  },
+  {
+   "work": "Mumford 1996",
+   "relation": "extends"
+  },
+  {
+   "work": "Grenander 1993",
+   "relation": "uses"
+  },
+  {
+   "work": "Pearl 1988",
+   "relation": "uses"
+  },
+  {
+   "work": "Yedidia et al. 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Sudderth et al. 2002",
+   "relation": "uses"
+  },
+  {
+   "work": "Doucet et al. 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Isard and Blake 1998",
+   "relation": "uses"
+  },
+  {
+   "work": "Isard 2003",
+   "relation": "uses"
+  },
+  {
+   "work": "Thrun et al. 2001",
+   "relation": "uses"
+  },
+  {
+   "work": "Rao and Ballard 1997",
+   "relation": "compares"
+  },
+  {
+   "work": "Dayan et al. 1995",
+   "relation": "compares"
+  },
+  {
+   "work": "Desimone and Duncan 1995",
+   "relation": "compares"
+  },
+  {
+   "work": "Murray et al. 2002",
+   "relation": "compares"
+  },
+  {
+   "work": "Lamme 1995",
+   "relation": "compares"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Feedback from higher areas acts as a prior that reshapes the posterior in early areas.",
+   "page": null
+  },
+  {
+   "claim": "V1 gives precise spatial localization of higher-order signals, and V1 activity is essential for conscious visual perception.",
+   "page": null
+  },
+  {
+   "claim": "V2 may carry 3D shape primitives, which would support parallel pop-out.",
+   "page": null
+  },
+  {
+   "claim": "Particle collapse under a higher interpretation might account for both the enhancement of consistent evidence and the suppression of noise.",
+   "page": null
+  },
+  {
+   "claim": "Attention may be more appropriately viewed as biased inference than as biased competition.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "Many details remain to be worked out.",
+  "The choice of model is still quite unconstrained.",
+  "The paper offers no simulation.",
+  "The neural implementation of particles is not settled.",
+  "The precise computational and neural implementation of belief propagation and particle filtering is not entirely clear.",
+  "The illusory-contour result could be mediated by horizontal connections rather than feedback.",
+  "The data needed to show particle filtering in cortex are not available at present."
+ ],
+ "open_points": [
+  "Figure readings (Figs. 4 and 7) are approximate, read from the page image; the figures are image-only in the text layer.",
+  "Whether layer assignment of messages (superficial for bottom-up, deep for top-down) is established or only hypothesized; the text says it hypothesizes this.",
+  "Whether the printed max form is the intended update, since the text allows a weighted average.",
+  "The subscript in the second pairwise-potential normalizer, printed Z(v_{v1}, x_{v4}), is not settled by the extraction.",
+  "The year of Zemel's cited paper, which is given as to be published.",
+  "The match of 'Roe and her colleagues' to Ramsden, Hung and Roe 2001 is an inference from the author list.",
+  "The particle number and the potential forms are not given anywhere."
+ ],
+ "lamina": [
+  {
+   "area": "layer",
+   "how": "Hypothesizes bottom-up beliefs in superficial (2/3) pyramidal cells and top-down beliefs in deep layer 5 cells; a hypothesis, with no circuit given."
+  },
+  {
+   "area": "pathway",
+   "how": "Top-down prior and max-form belief update are printed as equations, but the potentials are learned with no form given, so no pathway term can be built from it."
+  },
+  {
+   "area": "match",
+   "how": "Adaptive resonance (Carpenter and Grossberg 1987) is cited and reconciled with predictive coding; the paper gives no ART search or reset rule."
+  }
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality",
+   "Equation reconciliation (xv2 normalizer glyph)",
+   "Simulations (figure readings)"
+  ]
+ },
+ "verdict_note": "Kind changed to model because the paper prints its own model's displayed equations (Bayes posterior, Markov-chain posteriors, max belief updates and weight formula, pages 2 to 5); the verdict stays partly because it reports no simulation and the potential form, particle count and resampling rule that a run needs are not printed (pages 5 and 2)."
+}

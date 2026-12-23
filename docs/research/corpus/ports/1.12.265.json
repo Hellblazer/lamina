@@ -1,0 +1,108 @@
+{
+ "tumbler": "1.12.265",
+ "headline": "The headline simulation (Figure 5, PDF p. 9) times CPU and CUDA classification of VisTex textures (16, 64 and 167 classes, RHO = 0) for Fuzzy ARTMAP and SOON, reporting speed-ups of about 100 times and 70 times.",
+ "headline_page": "9",
+ "one_line": "Fuzzy ARTMAP and SOON, discrete ART classifiers ported to CUDA, classify VisTex textures; the headline shows GPU classification speed-ups near 100x and 70x.",
+ "equations_complete": false,
+ "missing_constants": 4,
+ "missing_functions_or_kernels": 2,
+ "missing_initial_conditions": 1,
+ "missing_inputs": 3,
+ "missing_numerical_procedure": 1,
+ "missing_total": 11,
+ "resolved_by_held": 0,
+ "named_source_not_held": 8,
+ "no_source": 3,
+ "state_variables": 5,
+ "quantitative_target": true,
+ "items": [
+  {
+   "item": "Choice constant alpha (value for the GPU runs)",
+   "class": "constant",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "Fuzzy ART, Carpenter, Grossberg & Rosen 1991, 1.12.275 (cited for ART theory)",
+   "where": "1.12.275 p. 6 gives alpha > 0 only; alpha approximately 0 appears only in its own 2D demos (pp. 9, 11). No value for the GPU runs."
+  },
+  {
+   "item": "Vigilance increment epsilon after a class mismatch",
+   "class": "constant",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "Fuzzy ARTMAP, Carpenter et al. 1992, 1.12.254 (cited for ARTMAP match-reset)",
+   "where": "1.12.254 p. 4 caption gives the rule as 'just above' the match ratio; no numerical epsilon on any page."
+  },
+  {
+   "item": "Learning rate beta of the SOON LTM update",
+   "class": "constant",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "SOON, Anton-Rodriguez et al. 2009 (not in collection)",
+   "where": "The update form matches Fuzzy ART eq 8 (1.12.275 p. 6), but its only beta values are 1 in its 2D demos. No value for SOON."
+  },
+  {
+   "item": "Number of orientations O of the SOON rotation",
+   "class": "constant",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "SOON, Anton-Rodriguez et al. 2009 (not in collection)",
+   "where": "Not printed as a number in this paper; the text says only that the inputs encode O orientations."
+  },
+  {
+   "item": "SOON rotation operator (form of I_r from I)",
+   "class": "function-or-kernel",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "SOON, Anton-Rodriguez et al. 2009 (not in collection)",
+   "where": "Described in words only in this paper."
+  },
+  {
+   "item": "MapField law linking committed categories to classes",
+   "class": "function-or-kernel",
+   "page": 4,
+   "status": "named_source_not_held",
+   "source": "Fuzzy ARTMAP, Carpenter et al. 1992, 1.12.254 (cited for ARTMAP)",
+   "where": "1.12.254 states its map field learning law is not printed on any page; this paper gives the mapping in words only."
+  },
+  {
+   "item": "Feature extraction giving the 26-component texture vectors",
+   "class": "input",
+   "page": 8,
+   "status": "named_source_not_held",
+   "source": "SOON, Anton-Rodriguez et al. 2009 (not in collection)",
+   "where": "The paper says the extraction follows its SOON paper; the extraction is not described here."
+  },
+  {
+   "item": "VisTex texture image data (167 classes, 128x128 px)",
+   "class": "input",
+   "page": 8,
+   "status": "named_source_not_held",
+   "source": "VisTex, MIT (reference 16 of this paper; not in collection)",
+   "where": "Class counts and image size are printed; the image data itself is not in the collection."
+  },
+  {
+   "item": "Random draw of 30 training patterns per class and the seed",
+   "class": "input",
+   "page": 8,
+   "status": "no_source",
+   "source": null,
+   "where": "The paper says the set is drawn at random and trained once; no seed or sampling procedure is printed."
+  },
+  {
+   "item": "Initial state: no committed categories, initial LTM traces",
+   "class": "initial-condition",
+   "page": 6,
+   "status": "no_source",
+   "source": null,
+   "where": "The paper gives the commitment rule (new neuron when activity is zero) but no initial state."
+  },
+  {
+   "item": "Training epoch count and stopping rule",
+   "class": "numerical-procedure",
+   "page": 8,
+   "status": "no_source",
+   "source": null,
+   "where": "Page 8 says trained once; page 9 says Fuzzy ARTMAP needs more than one epoch. No stopping rule is printed."
+  }
+ ]
+}

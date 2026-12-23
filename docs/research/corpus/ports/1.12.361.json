@@ -1,0 +1,68 @@
+{
+  "tumbler": "1.12.361",
+  "headline": "The headline result is the triangular scale-to-depth case of LIGHTSHAFT run on the 25 Todd and Akerstrom (1987) prolate-ellipsoid images (five conditions, depths 1 to 5), compared with judged depth.",
+  "headline_page": "PDF p. 4 (Fig. 2a judged depth against model SD in Figs. 2b to 2d); depth maps in Fig. 1, PDF p. 3",
+  "one_line": "LIGHTSHAFT, a multiple-scale V1 to V4 texture model, reproduces the depth ordering across 25 Todd and Akerstrom ellipsoid images, with flat CCS and RO percepts.",
+  "equations_complete": false,
+  "state_variables": 8,
+  "quantitative_target": true,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 4,
+  "missing_total": 6,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 3,
+  "items": [
+    {
+      "item": "FIDO diffusion time step and integration scheme for the ON and OFF filling-in ODE (A.59)",
+      "class": "numerical-procedure",
+      "page": "33 (A.59, A.60); cost at p. 25",
+      "status": "named_source_not_held",
+      "source": "Grossberg and Todorovic 1988, 1.12.469 (paper says filling-in diffusion is based on it)",
+      "where": "1.12.469 pp. 34 to 35: no time step stated; A22 to A25 printed only as equilibrium simultaneous equations, no solver named"
+    },
+    {
+      "item": "Relaxation tolerance and numeric convergence test for the feedback loop (stopping rule is words only: repeated until equilibrium is reached)",
+      "class": "numerical-procedure",
+      "page": "9 (printed 642); 25",
+      "status": "named_source_not_held",
+      "source": "Gove, Grossberg and Mingolla 1995, 1.12.472 (paper names it for the bipole and orientation formulations, and as Grossberg et al. 1995 for LGN and spatial competition)",
+      "where": "1.12.472 p. 26: no time step or convergence tolerance printed"
+    },
+    {
+      "item": "Sub-sampling and nearest-neighbour resizing index mapping between the 481 by 481 grid and the 41 by 41 grid, beyond the stated every-12th-pixel and nearest-neighbour rule",
+      "class": "numerical-procedure",
+      "page": "10 (Sec. 3.4); 25 (Sec. 5.2.3)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Boundary treatment at the image edge for the 41 by 41 and 481 by 481 grids",
+      "class": "numerical-procedure",
+      "page": "1 to 35 (not printed)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Initial conditions for the feedback-loop states and the FIDO filling-in fields",
+      "class": "initial-condition",
+      "page": "9 (Sec. 3.4); 33 (A.59)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Rotation of the bipole kernel to the 15 orientations other than the reference vertical k = 1 (A.45 to A.47 printed for k = 1 only)",
+      "class": "function-or-kernel",
+      "page": "31 (A.45 to A.47)",
+      "status": "named_source_not_held",
+      "source": "Raizada and Grossberg 2001, 1.12.354 (paper names it for the bipole formulation)",
+      "where": "1.12.354: long-range bipole kernels H shown only as figures (Figs. 7 and 8); kernel values and frame convention not printed"
+    }
+  ]
+}

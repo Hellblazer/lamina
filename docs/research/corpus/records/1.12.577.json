@@ -1,0 +1,301 @@
+{
+  "tumbler": "1.12.577",
+  "title": "Neural dynamics of binocular brightness perception",
+  "authors": [
+    "Stephen Grossberg",
+    "Frank Kelly"
+  ],
+  "year": 1999,
+  "venue": "Technical Report CAS/CNS TR-98-019, Boston University, Center for Adaptive Systems (no journal given)",
+  "kind": "model",
+  "family": [
+    "boundary-surface-vision",
+    "shunting-network-theory"
+  ],
+  "tags": [
+    "fechner-paradox",
+    "binocular-brightness",
+    "facade",
+    "binocular-shunting-network",
+    "ganzfeld-summation",
+    "cogan-flash-sensitivity",
+    "habituative-transmitter-gate",
+    "filling-in",
+    "isobrightness",
+    "luxotonic-on-center",
+    "signal-functions",
+    "contrast-normalization"
+  ],
+  "summary": "Grossberg and Kelly extend the FACADE vision model with a binocular stage. Each eye's illuminant-discounted input passes through sigmoid signal functions, and the two eyes' outputs drive a contrast-normalising shunting equation. The output fills in a boundary-gated surface, and a habituative gate handles flash sensitivity. The authors report that one parameter set reproduces the Anstis and Ho isobrightness shifts, the U-shaped Fechner data, ganzfeld summation and Cogan's flash pattern. Of thirteen models compared, only this one fits all four data sets. Several constants, including alpha1, alpha2 and Gamma, are not printed, so the one-parameter claim cannot be checked.",
+  "named_models": [
+    "FACADE",
+    "binocular shunting network",
+    "Levelt weighted sum",
+    "Engel autocorrelation model",
+    "de Weert and Levelt centroid model",
+    "Irtel weighted-eye model",
+    "Schroedinger form",
+    "MacLeod preprocessing",
+    "Curtis and Rule vector sum",
+    "Legge quadratic summation",
+    "Sugie neural network",
+    "Lehky neural network",
+    "Cogan (1987) two-channel model",
+    "Gregson recursive model",
+    "Anderson and Movshon channel model"
+  ],
+  "mechanisms": [
+    {
+      "name": "binocular shunting network",
+      "what_it_does": "Eq 1 is a shunting on-center off-surround equation for binocular cell y_i. Its excitatory and inhibitory inputs are sums over both eyes, and the equilibrium ratio form (eq 7) contrast-normalises the summed input.",
+      "page": 12
+    },
+    {
+      "name": "asymmetric signal functions f and g",
+      "what_it_does": "Excitatory sigmoid f (eq 5) and inhibitory g (eq 6) act on each eye's signal before the eyes are summed. Because B is larger than D, the weighted forms Bf and Dg saturate at different levels.",
+      "page": 12
+    },
+    {
+      "name": "monocular illuminant discounting",
+      "what_it_does": "Shunting on-center off-surround networks in each eye discount the illuminant and leave feature contour signals at edges. The equations are described in words only.",
+      "page": 7
+    },
+    {
+      "name": "boundary-gated filling-in",
+      "what_it_does": "The binocular activity drives a diffusion in the binocular filling-in domain, bounded by the boundary contour signal from the BCS.",
+      "page": 9
+    },
+    {
+      "name": "luxotonic on-center advantage",
+      "what_it_does": "The asymmetric Gaussian kernels let the on-center carry luminance-driven responses through all stages, so ganzfeld summation survives at high luminance.",
+      "page": 14
+    },
+    {
+      "name": "magnitude scaling",
+      "what_it_does": "Linear map Magnitude = 241 x (B - 0.094) scales the filled-in output to the Bourassa and Rule (1994) magnitude estimates for the ganzfeld simulation.",
+      "page": 14
+    },
+    {
+      "name": "habituative transmitter gate",
+      "what_it_does": "S = After / (alpha + Before) - Gamma multiplies binocular outputs before later stages. It is used only for the Cogan (1982) flash simulation, with alpha = 0.001 and Gamma = 0.5.",
+      "page": 15
+    }
+  ],
+  "equations": {
+    "numbered_count": 29,
+    "state_variables": [
+      "y_i (binocular cell activity)",
+      "x_k (summed excitatory and inhibitory inputs over both eyes)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": [
+      "alpha1 (decay rate, eq 1)",
+      "alpha2 (eqs 5 to 7)",
+      "Gamma in eqs 5 and 6",
+      "kernel C and E widths, amplitudes and spacing"
+    ],
+    "table_page": 13
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "isobrightness curves",
+      "figure": "Figure 1c (against Figures 1a, 1b, 1d)",
+      "shows": "FACADE isobrightness curves change shape with luminance without parameter change, set against Levelt (1965a), Anstis and Ho (1998) and Curtis and Rule.",
+      "inputs_printed": true
+    },
+    {
+      "name": "U-shaped magnitude curve",
+      "figure": "Figure 2b (against Curtis and Rule 1980 data, Figure 2a)",
+      "shows": "FACADE binocular output against right-eye luminance falls to a minimum near 8 and then rises.",
+      "inputs_printed": false
+    },
+    {
+      "name": "dichoptic ganzfeld summation",
+      "figure": "Figure 3",
+      "shows": "Scaled model magnitude estimates against Bourassa and Rule (1994) data over a log luminance range; both are flat at low luminance and rise near 10^3.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Cogan (1982) flash sensitivity",
+      "figure": "Figure 6b (against subject data, Figure 6a; stimuli in Figure 5)",
+      "shows": "Model S values from eq 9 for five conditions (a) to (e). The model agrees for (a) to (c), is within error bars for (d) and exceeds subjects for (e); the order of c, d and e differs.",
+      "inputs_printed": true
+    },
+    {
+      "name": "signal function shapes",
+      "figure": "Figure 8a and 8b",
+      "shows": "Plots of f, g, Bf and Dg. The plotted f near 0.5 at x = 0.1 does not follow eqs 5 and 6 as printed.",
+      "inputs_printed": false
+    },
+    {
+      "name": "comparison models",
+      "figure": "Figures 9 and 10 (Figure 11 is reprinted from Gregson 1989 and Anderson and Movshon 1989)",
+      "shows": "Isobrightness shapes of the earlier models compared with the data. FACADE is not plotted there.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Fechner's Paradox isobrightness curves, with fold-back at high left-eye luminance",
+      "source_cited": "Levelt (1965a)"
+    },
+    {
+      "finding": "Changing shape of isobrightness curves across luminance, convex then linear then concave",
+      "source_cited": "Anstis and Ho (1998)"
+    },
+    {
+      "finding": "U-shaped magnitude estimate curve for a fixed luminance in one eye",
+      "source_cited": "Curtis and Rule (1980)"
+    },
+    {
+      "finding": "Binocular summation for dichoptic ganzfelds, with no Fechner's Paradox",
+      "source_cited": "Bourassa and Rule (1994)"
+    },
+    {
+      "finding": "Contour and flash-sensitivity effects under five background conditions (a) to (e)",
+      "source_cited": "Cogan (1982)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "alpha1 (decay in eq 1) is not printed on any page",
+      "alpha2 and the signal-function Gamma (eqs 5 to 7) are not printed; Gamma shares its symbol with the eq 9 threshold 0.5",
+      "kernel C and E widths, amplitudes and spacing are not printed",
+      "eq 4 and eq 7 disagree on the sign of the P term; a port must choose a reading, and the paper does not settle it",
+      "monocular illuminant-discounting equations are described in words only",
+      "binocular fusion stage of the BCS is described in words only",
+      "the Appendix that the paper says holds the full FACADE equations and parameters is absent from this copy",
+      "integration method and step size are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the missing FACADE Appendix or another FACADE source giving alpha1, alpha2, Gamma and the kernel parameters",
+      "a numerical integration scheme for eq 1 (the equilibrium form eq 7 needs none)",
+      "the shunting discounting equations that the paper cites to Grossberg (1973, 1983)"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg 1987, 1994, 1997",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg 1973, 1983",
+      "relation": "uses"
+    },
+    {
+      "work": "Cohen and Grossberg 1983, 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Todorovic 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Arrington 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1980; Francis and Grossberg 1996a,b",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and McLoughlin 1997; McLoughlin and Grossberg 1998",
+      "relation": "uses"
+    },
+    {
+      "work": "Lehky 1983",
+      "relation": "compares"
+    },
+    {
+      "work": "Cogan 1987",
+      "relation": "compares"
+    },
+    {
+      "work": "Curtis and Rule 1978",
+      "relation": "compares"
+    },
+    {
+      "work": "Levelt 1965a",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1973, 1983 (shunting on-center off-surround discounting; the paper does not print those equations)",
+    "Cohen and Grossberg 1983 (sigmoid signal functions)",
+    "Grossberg 1980 and Francis and Grossberg 1996a,b (habituative transmitter gate)"
+  ],
+  "key_claims": [
+    {
+      "claim": "A single parameter set reproduces the isobrightness shape change, the Fechner U-shaped data, ganzfeld summation and the Cogan pattern",
+      "page": 4
+    },
+    {
+      "claim": "Fechner's Paradox follows from unequal growth of excitatory and inhibitory signals at low versus high inputs",
+      "page": 11
+    },
+    {
+      "claim": "Ganzfeld summation is explained by the on-center advantage, which carries luminance responses at high luminance",
+      "page": 14
+    },
+    {
+      "claim": "Contour effects on flash detection are explained by a Weber-like habituative gate",
+      "page": 15
+    },
+    {
+      "claim": "Of the thirteen models compared, FACADE is the only one that fits all four data sets",
+      "page": 43
+    }
+  ],
+  "limits_stated": [
+    "Binocular rivalry is not modelled, although FACADE models it elsewhere",
+    "The Binocular Boundaries stage is omitted, and the Monocular FIDOs are not used",
+    "Multi-depth and figure-ground percepts are not simulated",
+    "Only surface brightness is studied, not lightness",
+    "Cogan condition (e) lies above the data",
+    "Anstis and Ho dark-on-light isobrightness data are not fitted, and no fold-back is modelled for that case"
+  ],
+  "open_points": [
+    "alpha1, alpha2, Gamma in eqs 5 and 6, and the kernel widths and amplitudes are not printed on any page",
+    "Gamma in eqs 5 and 6 and the eq 9 threshold share a symbol; the paper does not say whether they are one quantity",
+    "The printed eq 4 gives a denominator of alpha1 - P + Q; eq 7 has alpha2 + P + Q; the two agree only under a reading of (B + y_i) as (B - y_i) with alpha1 = alpha2, which the paper does not state",
+    "The Appendix with the full FACADE equations is cited on pages 5, 8 and 11 but absent from this copy, so has_appendix_of_equations is left null",
+    "The plotted f in Figure 8 is near 0.5 at x = 0.1 where g is near 0.96, which does not follow eqs 5 and 6 as printed",
+    "Figure 6 and Figure 2 values are read from the figures and are approximate",
+    "Some cross-references are wrong: eq (3) is cited for the excitatory input, eq (9) for f and g, and Figure 10e for MacLeod; Table 1 cites Grossberg and Kelly (1998), which the bibliography does not list",
+    "The citation Barlow and Levick (1969) for luxotonic cells is doubtful, since the bibliography title places that study in the cat retina",
+    "Integration method and step size are not stated; the paper's central one-parameter-set claim cannot be checked from the pages"
+  ],
+  "lamina": [
+    "kernel: eqs 1, 4 and 7 are shunting on-center off-surround terms with ratio normalisation; f and g are the signal functions (eqs 5, 6)",
+    "pathway: eqs 2 and 3 sum the two eyes' signals inside each term; eq 9 is a habituative transmitter gate used for the Cogan simulation",
+    "layer: none; the paper names the FACADE stages but gives no layer 6, 4 or 2/3 equations",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: the BCS boundary signal gates the filling-in; the paper does not model LAMINART layers and omits the Binocular Boundaries stage",
+    "lightness: the paper treats surface brightness only and leaves lightness, including the Anstis and Ho dark-on-light case, to later work",
+    "fillingin: the binocular FIDO is a boundary-gated diffusion domain (Section 3.2, Figure 7)",
+    "match: none",
+    "learning: none"
+  ],
+  "note_quality": {
+    "verification_verdict": "The note has no single verdict line. It records Audit A, Audit B, two Codex reconciliation passes, merge repairs and a merge repair check (63 of 64 statements correct, one page citation corrected).",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Equation or value doubt (eq 7 sign against eq 4)",
+      "Citation doubt (Barlow and Levick 1969)",
+      "Index quality",
+      "Figure 6 bar readings (approximate)"
+    ]
+  },
+  "verdict_note": "The binocular stage is printed as eqs 1 to 9 (PDF pp. 12 to 15), but alpha1, alpha2, Gamma and the kernel C and E widths appear on no page, and every FACADE simulation (Figures 1 to 3, 6 and 8) needs them, so no reported simulation has all its constants printed; the Appendix that holds them is absent from this copy."
+}

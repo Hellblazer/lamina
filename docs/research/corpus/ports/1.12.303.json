@@ -1,0 +1,29 @@
+{
+  "tumbler": "1.12.303",
+  "headline": "Figs. 9 and 10 (PDF pp. 13 and 14): under total-choice parameters, the primacy and recency orderings of items 0 and 1 each select a different {0,1} node in STM.",
+  "headline_page": "13-14",
+  "equations_complete": false,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 7,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 5,
+  "state_variables": 1,
+  "quantitative_target": true,
+  "one_line": "A shunting masking field that chunks item lists by letting longer sublists mask shorter ones; total-choice runs select one list node per ordered list.",
+  "items": [
+    {"item": "F2 complete population allocation per set J (only counts of 44 and 82 F2 nodes are printed)", "class": "input", "page": "10, 11, 13", "status": "named_source_not_held", "source": "Grossberg 1985 = held as 1.12.399; its note gives only the Poisson pathway rule (p. 86) and no allocation", "where": null},
+    {"item": "Developmental contact probability p of a pathway (described only as small)", "class": "constant", "page": "7-8", "status": "no_source", "source": null, "where": null},
+    {"item": "Number of random connection realizations", "class": "numerical-procedure", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null},
+    {"item": "Random seed", "class": "numerical-procedure", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null},
+    {"item": "Simplex sampling sort step and marginal density of connection strengths r (Appendix, Eq. A1 context)", "class": "equation", "page": "21", "status": "named_source_not_held", "source": "Knuth 1981 (Seminumerical Algorithms); not in the collection", "where": null},
+    {"item": "Initial activities of F2 nodes", "class": "initial-condition", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null},
+    {"item": "Integration method", "class": "numerical-procedure", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null},
+    {"item": "Integration step size", "class": "numerical-procedure", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null},
+    {"item": "Convergence test (stopping rule for the run to equilibrium)", "class": "numerical-procedure", "page": "none stated (pp. 1-21)", "status": "no_source", "source": null, "where": null}
+  ]
+}

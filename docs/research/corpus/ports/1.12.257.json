@@ -1,0 +1,140 @@
+{
+  "tumbler": "1.12.257",
+  "headline": "Fused Boston hierarchy (Figure 7, PDF p. 6): a default ARTMAP network trained on two Boston labellings at once gives one rule graph with cross-domain rules and equivalences.",
+  "headline_page": "6",
+  "one_line": "A default ARTMAP network's one-to-many predictions become confidence-weighted rules and class hierarchies. The fused Boston run shows cross-domain rules and equivalences.",
+  "equations_complete": false,
+  "missing_constants": 5,
+  "missing_functions_or_kernels": 6,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 0,
+  "missing_numerical_procedure": 4,
+  "missing_total": 15,
+  "resolved_by_held": 9,
+  "named_source_not_held": 1,
+  "no_source": 5,
+  "state_variables": 5,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "Feature dimension M of the default ARTMAP input (complement-coded length 2M)",
+      "class": "constant",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Input signal T_j from the input field to coding node j (form and its use in the search)",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 5, steps B.7 and C.4: T_j = |A ^ w_j| + (1 - alpha)(M - |w_j|)"
+    },
+    {
+      "item": "Search order and match-tracking search over nodes (MT- search)",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 5, steps B.8 and B.9.d: nodes with T_j > alpha M sorted max to min; rho raised on a failed prediction"
+    },
+    {
+      "item": "Fast-learning weight update law for the committed node",
+      "class": "function-or-kernel",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 5, step B.11: w_J new = beta (A ^ w_J old) + (1 - beta) w_J old"
+    },
+    {
+      "item": "Net class signal sigma_k (formula from the coding code y to each output class)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 5, steps B.9.b and C.7: sigma_k = sum_j W_jk y_j"
+    },
+    {
+      "item": "Distributed code y at test time (increased-gradient CAM rule)",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 5, step C.6.b: y_j = [1/(M - T_j)]^p / sum over lambda of [1/(M - T_lambda)]^p"
+    },
+    {
+      "item": "Signal-rule parameter alpha (value)",
+      "class": "constant",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 3, Table II: default 0.01, limit alpha to 0+"
+    },
+    {
+      "item": "Fast-learning parameter beta (value)",
+      "class": "constant",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 3, Table II: default 1.0"
+    },
+    {
+      "item": "Match-tracking increment epsilon (value)",
+      "class": "constant",
+      "page": 4,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 3, Table II: default -0.001"
+    },
+    {
+      "item": "CAM rule power p (value)",
+      "class": "constant",
+      "page": 3,
+      "status": "resolved_by_held",
+      "source": "1.89.24 (Carpenter 2003, Default ARTMAP)",
+      "where": "PDF p. 3, Table II: default 1.0"
+    },
+    {
+      "item": "Distributed code y used in the post-processing pass and the design matrix for the least-squares retraining of W_jk",
+      "class": "function-or-kernel",
+      "page": 3,
+      "status": "named_source_not_held",
+      "source": "Carpenter, Milenova and Noeske (1998), Distributed ARTMAP [17]; no titles.tsv or aliases.tsv entry in the collection",
+      "where": null
+    },
+    {
+      "item": "Rule for combining the votes of the five voting networks",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Rule for combining the four cross-validation runs into one reported result (Boston)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Cross-validation partition for the Monterey simulations",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Order of training inputs (training procedure is not stated for the order of presentation)",
+      "class": "numerical-procedure",
+      "page": 3,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

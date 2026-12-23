@@ -1,0 +1,211 @@
+{
+  "tumbler": "1.12.510",
+  "title": "A Normalization Model of Attentional Modulation of Single Unit Responses",
+  "authors": ["Joonyeol Lee", "John H. R. Maunsell"],
+  "year": 2009,
+  "venue": "PLoS ONE 4(2): e4651",
+  "kind": "model",
+  "family": ["attention-and-search", "shunting-network-theory", "neuroscience-data"],
+  "tags": [
+    "attentional-normalization",
+    "divisive-normalization",
+    "gain-modulation",
+    "mt-contrast-summation",
+    "attention-modulation-index",
+    "power-law-summation",
+    "exponential-normalization",
+    "biased-competition",
+    "feature-similarity",
+    "direction-tuning"
+  ],
+  "summary": "Lee and Maunsell model attention as a change to the divisive normalization that already handles multiple stimuli in one receptive field. Attention multiplies the slope of the exponential normalization for the attended stimulus (Eq 5). The model is a single neuron with two stimuli and no attention effect on the direct inputs. Simulations reproduce contrast-dependent response summation in MT against Heuer and Britten's population data, multiplicative scaling of direction tuning under attention, and a much larger attention effect when attention moves between a preferred and a null stimulus inside one receptive field. Fits to recorded data from 25 MT neurons show that the attention modulation index correlates with the stimulus-interaction index (rho = 0.76). The authors say biased competition cannot explain that correlation.",
+  "named_models": [
+    "attentional normalization model",
+    "Carandini et al. (1997) normalization form",
+    "Britten and Heuer (1999) power-law summation",
+    "Heuer and Britten (2002) normalization model",
+    "Albrecht and Hamilton (1982) hyperbolic-ratio CRF"
+  ],
+  "mechanisms": [
+    {
+      "name": "divisive normalization with weighted average",
+      "what_it_does": "Response to two stimuli is a power of a normalized weighted average of the direct inputs, with the normalization signals N_1 and N_2 as weights.",
+      "page": 3
+    },
+    {
+      "name": "normalization signal",
+      "what_it_does": "Each stimulus drives its own pool through an exponential of its contrast with baseline s and slope alpha.",
+      "page": 3
+    },
+    {
+      "name": "attentional normalization",
+      "what_it_does": "Attention multiplies the slope alpha by beta inside the exponential normalization of the attended stimulus only. Attention does not change the direct inputs. Beta is 1 for unattended stimuli.",
+      "page": 3
+    },
+    {
+      "name": "power-law summation",
+      "what_it_does": "Response exponent u applied to the weighted average, following Britten and Heuer (1999).",
+      "page": 2
+    },
+    {
+      "name": "pooled inhibition and shunting",
+      "what_it_does": "The Discussion takes normalization to be mediated by a pooled inhibitory mechanism, and cites shunting inhibition as a candidate biophysical basis. The model itself makes no claim about the biophysical mechanism.",
+      "page": null
+    }
+  ],
+  "equations": {
+    "numbered_count": 14,
+    "state_variables": ["R_1,2 (response)", "N_1", "N_2 (normalization signals)", "I_1", "I_2 (direct inputs)", "N_attended"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 10,
+    "not_printed": [
+      "per-cell values of u, s, alpha, beta, R_max, n, c50 and m (fitted, not tabulated)",
+      "k of the von Mises tuning (Eqs 6, 7)",
+      "A, B of the measured tuning fits",
+      "C and sigma as numbers in the Gaussian simulation (sigma implied by Eq 14 from the 60 degree half-width)",
+      "m (spontaneous activity) in the simulations",
+      "fitting optimizer",
+      "Gamma shape and scale (only the second order and the means are stated)"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": "none (algebraic model, no integration over time)",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "contrast-dependent response summation in MT",
+      "figure": "Figure 2 (p. 3)",
+      "shows": "Concave isoresponse contours at high contrast and convex ones at low contrast, as in Heuer and Britten (2002) Figure 9 data (39 MT neurons). Averaged over 100 model neurons.",
+      "inputs_printed": true
+    },
+    {
+      "name": "attention on a single stimulus",
+      "figure": "Figure 3A (p. 4)",
+      "shows": "Multiplicative scaling of Gaussian direction tuning under attention, with no change in preferred direction or breadth. Simulated, not recorded.",
+      "inputs_printed": true
+    },
+    {
+      "name": "attention between preferred and null inside the receptive field",
+      "figure": "Figure 3B (p. 4)",
+      "shows": "Attention to the preferred increases the response and attention to the null decreases it. The modulation is about six times larger than attention moving between a stimulus inside and one outside the receptive field.",
+      "inputs_printed": true
+    },
+    {
+      "name": "fits to recorded MT attention and stimulus-interaction data",
+      "figure": "Figures 5A and 5B (p. 7)",
+      "shows": "Per-cell fits of the four-parameter model to two example neurons, with 97% and 96% of variance explained. The text does not assign these values to the cells in the figure. Median variance explained across 25 cells is 95%.",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Concave and convex isoresponse contours for contrast-dependent summation in MT at high and low contrast",
+      "source_cited": "Heuer and Britten (2002), Figure 9"
+    },
+    {
+      "finding": "Attention shifted between a preferred and a null stimulus inside one receptive field produces a much larger response change than attention to a stimulus inside versus outside it",
+      "source_cited": null
+    },
+    {
+      "finding": "Across 25 MT neurons, the attention modulation index correlates with the stimulus-interaction modulation index (rho = 0.76, p < 0.0001; partial rho = 0.69)",
+      "source_cited": "recorded data of the authors; recording method Williford and Maunsell (2006); Lee and Maunsell (submitted) cited for the data"
+    },
+    {
+      "finding": "Multiplicative scaling of direction tuning under attention with a single stimulus",
+      "source_cited": null
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "per-cell fitted parameter values are not tabulated, so the fit to Figures 5 and 6 cannot be checked",
+      "constants of the von Mises and Gaussian tuning fits (A, B, C, k) are not given",
+      "fitting optimizer is not named",
+      "the scheme for placing more than two stimuli is not given (the text says the model extends without a form)"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "per-cell parameter values from the authors or the Lee and Maunsell (submitted) data",
+      "Heuer and Britten (2002) population data for the Figure 2 comparison",
+      "recorded MT responses for the Figure 5 and 6 fits"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carandini et al. (1997)", "relation": "cites-for-equations"},
+    {"work": "Britten and Heuer (1999)", "relation": "cites-for-equations"},
+    {"work": "Heuer and Britten (2002)", "relation": "compares"},
+    {"work": "Albrecht and Hamilton (1982)", "relation": "cites-for-equations"},
+    {"work": "Williford and Maunsell (2006)", "relation": "uses"},
+    {"work": "Ghose and Maunsell (2008)", "relation": "uses"},
+    {"work": "Reynolds and Chelazzi (2004)", "relation": "compares"},
+    {"work": "Desimone and Duncan (1995)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Carandini et al. (1997) for Eq 1",
+    "Britten and Heuer (1999) for Eq 2",
+    "Albrecht and Hamilton (1982) for Eq 8",
+    "Swindale (1998) and Raffi et al. (2007) for the von Mises form of Eq 6"
+  ],
+  "key_claims": [
+    {
+      "claim": "Attention changes neuron responses only through the divisive normalization mechanism, so attentional modulation can exist only where normalization varies",
+      "page": 3
+    },
+    {
+      "claim": "The model reproduces contrast-dependent response summation in MT",
+      "page": 3
+    },
+    {
+      "claim": "Attention gives multiplicative scaling of direction tuning with a single stimulus",
+      "page": 4
+    },
+    {
+      "claim": "Attention moving between a preferred and a null stimulus inside one receptive field modulates the response about six times more than attention moving between inside and outside stimuli",
+      "page": 4
+    },
+    {
+      "claim": "The attention modulation index and the stimulus-interaction index correlate across MT neurons (rho = 0.76, p < 0.0001), a result the authors say biased competition cannot explain",
+      "page": 8
+    }
+  ],
+  "limits_stated": [
+    "Attention acts on the slope of the exponential normalization rather than as a multiplicative scaling of the whole normalization function; the data cannot tell these apart",
+    "The model does not let attention change spontaneous activity, which the authors call a known deficiency",
+    "The model considers two stimuli only, though it is said to extend to any number",
+    "Whether the correlation holds within individual neurons across stimulus conditions is an open test",
+    "Tests in V4, in other sensory modalities and in higher cortical areas are named as open",
+    "The test with a non-spatial feature is an empirical question"
+  ],
+  "open_points": [
+    "Gamma shape and scale parameters are not stated",
+    "Optimizer is not named; bootstrap details are given in one sentence",
+    "Per-cell values of all fitted parameters and the constants k, A, B, C are not printed",
+    "Figure 3A line style: the caption says dotted for attention toward and the body says dashed; the figure matches the body",
+    "Eq 13 amplitude convention is not fixed, so C = 90 does not by itself give a peak of 90 spikes/s",
+    "Number of recorded neurons in the stimulus-interaction data and its overlap with the attention data is not stated separately",
+    "Lee and Maunsell (submitted), cited for the recording data, is not in the reference list",
+    "The Figure 1 schematic is described only in its caption and text"
+  ],
+  "lamina": [
+    "kernel: the paper's normalization is an exponential of contrast (Eq 4), not the shunting rate form; bears on the signal-function choice",
+    "pathway: Eq 3 is a normalized weighted average of direct inputs, and Eq 5 is a gate on the normalization slope for the attended stimulus; bears on term design",
+    "layer: none (single-neuron model with no laminar structure)",
+    "cartword: none",
+    "listparse: none",
+    "kg14: none",
+    "laminart: none",
+    "lightness: none",
+    "fillingin: none",
+    "match: none (the attention term is not an ART search or reset)",
+    "learning: none (no instar or outstar law; the paper is not a learning model)"
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "The equations for the model (Eqs 3 to 5) are printed, but every reported simulation needs a constant the paper does not print: the Gamma distributions for u, s, alpha, n and c50 are given by mean only, with shape and scale not printed (p. 12), and the spontaneous activity m that Eqs 10 to 12 need is not printed in any simulation (pp. 11 to 12), so the verdict is partly."
+}

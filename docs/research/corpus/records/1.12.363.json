@@ -1,0 +1,284 @@
+{
+  "tumbler": "1.12.363",
+  "verdict_note": "The VITE core equations (Eqs 2 to 6, 7 to 9, Appendix A) are printed, but no integrator or step is printed for any simulation (Figs 18 to 25, Tables 1 and 2), and Fig 20's G0 values are not printed on p. 26, so the port must choose those; verdict stays partly.",
+  "title": "Neural dynamics of planned arm movements: Emergent invariants and speed-accuracy properties during trajectory formation",
+  "authors": ["Daniel Bullock", "Stephen Grossberg"],
+  "year": 1988,
+  "venue": "Psychological Review, vol. 95, no. 1, pp. 49-90",
+  "kind": "model",
+  "family": ["motor-control", "learning-laws"],
+  "tags": [
+    "vite",
+    "pup",
+    "difference-vector",
+    "go-signal",
+    "ppc-integration",
+    "opponent-channels",
+    "duration-invariance",
+    "velocity-asymmetry",
+    "synchronous-termination",
+    "fitts-law",
+    "woodworth-law",
+    "target-switching"
+  ],
+  "summary": "Bullock and Grossberg present VITE, a circuit that turns a target-position command and an independent GO command into a complete arm trajectory without precomputing one. A difference vector between the target command and the present-position command is gated by the GO signal and integrated into the present-position command, which drives the muscles. The circuit is solved in closed form for a step GO signal (Appendix A) and simulated for growing GO signals. The paper claims it reproduces duration invariance, velocity asymmetry, synchronous termination, Woodworth's and Fitts's laws and peak acceleration. A companion PUP circuit updates present position from inflow during passive movement. The VITE core can be rebuilt from the printed equations; PUP cannot be integrated because its constants are not printed.",
+  "named_models": ["VITE", "VITE+", "PUP"],
+  "mechanisms": [
+    {
+      "name": "Difference vector at the match interface",
+      "what_it_does": "V integrates its input from the target command T and inhibition from the present-position command P, dV/dt = alpha(-V + T - P).",
+      "page": 22
+    },
+    {
+      "name": "Threshold output [V]+",
+      "what_it_does": "Passes V only when V is above the output threshold, which is 0.",
+      "page": 22
+    },
+    {
+      "name": "Multiplicative GO gate",
+      "what_it_does": "The GO signal G(t) multiplies the thresholded DV output before it enters the PPC stage, so no output passes when G is zero. The GO signal is nonspecific to direction.",
+      "page": 22
+    },
+    {
+      "name": "Present-position integration",
+      "what_it_does": "The PPC P integrates the gated DV output through time, dP/dt = G[V]+, drives the outflow to the muscles, and sends an efference copy back to the match interface.",
+      "page": 22
+    },
+    {
+      "name": "GO onset function",
+      "what_it_does": "G(t) = G0 g(t) with g(t) = t^n / (beta^n + gamma t^n) for t >= 0. The paper also gives a sigmoid onset from a cascade of two shunting stages G1 and G2 driven by a step input.",
+      "page": 23
+    },
+    {
+      "name": "Shunting GO cascade",
+      "what_it_does": "dG1/dt = -A G1 + (B - G1) G0 and dG2/dt = -A G2 + (B - G2) G1, producing a sigmoid GO onset.",
+      "page": 26
+    },
+    {
+      "name": "Opponent organization",
+      "what_it_does": "Each agonist channel is paired with an antagonist channel. A positive DV component drives the agonist PPC and inhibits the opponent PPC, so the antagonist relaxes until its PPC equals its TPC.",
+      "page": 21
+    },
+    {
+      "name": "Passive difference vector and adaptive error encoder (PUP)",
+      "what_it_does": "An outflow-inflow match stage with a passive DV_p. An LTM trace z recalibrates outflow to the inflow scale, dz/dt = delta G_p(-eps z + [M]+). The paper calls this the adaptive error encoder.",
+      "page": 42
+    },
+    {
+      "name": "Passive gating of learning (pauser cell)",
+      "what_it_does": "A tonically active gating cell G_p is attenuated by the GO signal, so learning and passive updating run only when G is zero.",
+      "page": 42
+    }
+  ],
+  "equations": {
+    "numbered_count": 62,
+    "state_variables": ["V", "P", "T", "G", "G1", "G2", "M", "z", "I", "G_p"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 7,
+    "not_printed": [
+      "Fitts's law constant a",
+      "Fitts's law constant b",
+      "PUP constant beta",
+      "PUP constant gamma",
+      "PUP constant delta",
+      "PUP constant epsilon",
+      "VITE+ readout latency in Table 3"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": false
+  },
+  "simulations": [
+    {
+      "name": "Duration invariance and synchrony",
+      "figure": "Figure 18 (p. 24)",
+      "shows": "1100-ms movement; V peaks near 19, G rises to about 17, P approaches its target of 20, dP/dt peaks near 38.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Invariance under scaling",
+      "figure": "Figure 19 (p. 25)",
+      "shows": "20- and 60-unit movements lasting 560 ms with the same G(t); dP/dt peaks near 69 and 208; curves superimpose after velocity rescaling.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Velocity asymmetry and its speed dependence",
+      "figure": "Figure 20 (p. 26)",
+      "shows": "dP/dt for a 20-unit movement at symmetry ratios .40, .45 and .49 as G0 increases; direction of asymmetry reverses at large G0.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Slower-than-linear and linear GO onsets",
+      "figure": "Figure 21 (p. 27)",
+      "shows": "Symmetry ratios .41 and .26 for the slower-than-linear onset (gamma = 1); .43 and .33 for the linear onset (gamma = 0).",
+      "inputs_printed": true
+    },
+    {
+      "name": "Sigmoid GO from the shunting cascade",
+      "figure": "Figure 22 (p. 28)",
+      "shows": "350-ms movement with a sigmoid G grown by Equations 7 to 9; G reaches about 20 and dP/dt peaks near 128. No symmetry ratio is printed on the figure.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Target switching",
+      "figure": "Figure 23 (p. 29)",
+      "shows": "Control (A) with G and T activated together, dP/dt peak 102; T activated 300 ms after G onset (B), dP/dt peak 235.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Staggered onset with synchronous termination",
+      "figure": "Figure 24 (p. 30)",
+      "shows": "Four blocks at G0 = 10, 20, 40 and 80; termination times 1120 to 1140 ms, 770 to 780, 530 to 570 and 380 to 480. Synchrony breaks down at the largest G0.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Duration against peak velocity",
+      "figure": "Figure 25a (p. 32; caption p. 33)",
+      "shows": "Simulated movement duration against peak velocity for 30- and 60-degree movements. Shape is similar to Lestienne (1979) data in Figure 25b, which is experimental, not model output.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Woodworth's and Fitts's laws",
+      "figure": "Table 1 (p. 33) and Table 2 (p. 33)",
+      "shows": "Table 1: overshoot error .084, .170, .349 and .700 at distances 10, 20, 40 and 80 at movement time .56. Table 2: movement times .39 to .91 as distance doubles from 2 to 64 at error near .058.",
+      "inputs_printed": true
+    },
+    {
+      "name": "Peak acceleration",
+      "figure": "Table 3 (p. 34)",
+      "shows": "Peak acceleration for 20- and 60-degree elbow movements: VITE 394 and 854; minimum-jerk 376 and 722; VITE+ 396 and 1127. The experimental row is blank on the page.",
+      "inputs_printed": null
+    },
+    {
+      "name": "PUP schematic",
+      "figure": "Figure 26 (p. 35)",
+      "shows": "Schematic of the PUP circuit with no curves; Section 29 has no simulation output.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Velocity profile invariance and asymmetry, with the shift to symmetry at higher speed",
+      "source_cited": "Atkeson and Hollerbach (1985); Beggs and Howarth (1972); Zelaznik et al. (1986)"
+    },
+    {
+      "finding": "Synchronous contraction and duration invariance in isotonic movements and isometric contractions",
+      "source_cited": "Freund and Buedingen (1978); Gordon and Ghez (1987a, 1987b)"
+    },
+    {
+      "finding": "Gradual updating of the commanded position after deafferentation (explained in words, no model output figure)",
+      "source_cited": "Polit and Bizzi (1978); Bizzi et al. (1982, 1984)"
+    },
+    {
+      "finding": "Velocity amplification during target switching, with peak velocity on the switched component up to threefold the control",
+      "source_cited": "Georgopoulos, Kalaska and Massey (1981)"
+    },
+    {
+      "finding": "Staggered onset with synchronous termination",
+      "source_cited": "Hollerbach et al. (1986)"
+    },
+    {
+      "finding": "Inverse relation between movement duration and peak velocity",
+      "source_cited": "Lestienne (1979)"
+    },
+    {
+      "finding": "Woodworth's law and Fitts's law",
+      "source_cited": "Fitts (1954); Keele (1981)"
+    },
+    {
+      "finding": "Peak acceleration as a function of amplitude and duration",
+      "source_cited": "Bizzi et al. (1984)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The numerical method and step size are not printed; the paper has no integrator, step or tolerance",
+      "The PUP constants beta, gamma, delta and epsilon are not valued, so PUP cannot be integrated from the printed values",
+      "The Fitts's law constants a and b are not printed",
+      "The VITE+ readout latency in Table 3 is not given, so its meaning is not settled",
+      "The Figure 22 symmetry ratio is not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "A numerical integrator and step size chosen by the port",
+      "Values for the PUP constants from a source outside this paper, since none are printed here",
+      "Grossberg and Kuperstein (1986) for the head-to-muscle mechanisms that Appendix C reuses, and for the sequential readout and muscle linearization that the paper leaves unbuilt"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg (1978)", "relation": "uses"},
+    {"work": "Grossberg and Kuperstein (1986)", "relation": "cites-for-equations"},
+    {"work": "Grossberg (1970, 1973, 1982)", "relation": "cites-for-equations"},
+    {"work": "Bullock and Grossberg (1987)", "relation": "cites-for-equations"},
+    {"work": "Hogan (1984)", "relation": "compares"},
+    {"work": "Adams (1971, 1977)", "relation": "compares"},
+    {"work": "Saltzman and Kelso (1987)", "relation": "compares"},
+    {"work": "Bizzi (1980), Cooke (1980), Feldman (1974, 1986), Humphrey and Reed (1983), Kelso and Holt (1980), Sakitt (1980)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1970, 1973, 1982), for the shunting equations behind the sigmoid GO cascade (Equations 7 to 9)",
+    "Grossberg and Kuperstein (1986), whose mechanisms Appendix C says Equations C3 and C4 reuse"
+  ],
+  "key_claims": [
+    {
+      "claim": "The circuit explains the movement invariants (velocity profile, duration invariance, synchronous termination) without computing an explicit trajectory or a kinematic invariant, and without optimization",
+      "page": 1
+    },
+    {
+      "claim": "Woodworth's and Fitts's laws are emergent properties of PPC updating, with the overshoot error proportional to distance",
+      "page": 33
+    },
+    {
+      "claim": "PPC updating is driven by efferent (outflow) feedback, not afferent feedback",
+      "page": 19
+    },
+    {
+      "claim": "The spring-to-endpoint model and the minimum-jerk model are inadequate",
+      "page": 6
+    },
+    {
+      "claim": "Trajectories are not preformed, and accuracy is largely insulated from random variation in GO size or onset, TPC onset, and internal noise or inflow perturbation",
+      "page": 21
+    }
+  ],
+  "limits_stated": [
+    "The VITE and PUP circuits do not cover sequential readout of TPCs, adaptive linearization of the muscle plant, or compensation for load and inertia; these are left to Grossberg and Kuperstein (1986) and Bullock and Grossberg (1987)",
+    "The best onset function G(t) is not settled",
+    "Whether a second GO signal is switched on in the Abend et al. paradigm is an open question",
+    "The Fitts's law result is proved in one case only; the simulations show it more generally",
+    "Undershoot and overshoot depend on the GO signal and on noise; a range effect in the empirical data is noted but not explained in full",
+    "The initial agonist burst may last only one fourth of the movement at medium and high speed; the paper takes the short bursts as evidence that the PPC stage lies above the spinal motoneurons"
+  ],
+  "open_points": [
+    "The numerical method and step size are not found anywhere in the paper",
+    "The PUP constants beta, gamma, delta and epsilon are not valued",
+    "The Table 3 model label is read as VITE+ from the printed table; the OCR reading was VITE* and was not checked against the image",
+    "The meaning of the Table 3 readout latency is not settled, since no value is given",
+    "The operator in the B4, B8 and A5 printed forms is read as V-prime with its prime omitted; this is an inference from A2",
+    "The Table 3 peak-acceleration unit is read as deg/s^2 from the degree mark, since the header prints only per s^2",
+    "The onset delays of 0, 150 and 300 ms for the Figure 24 simulations are not in the extracted text",
+    "The Fitts's law constants a and b are not valued"
+  ],
+  "lamina": {
+    "kernel": "Equation 3's gated shunting form G[V]+ and the threshold output of Equation 4 use the signal function; Equations 7 to 9 are shunting stages, which the paper attributes to Grossberg (1970, 1973, 1982).",
+    "pathway": "The GO gate multiplies the thresholded DV output before PPC integration (Section 17); opponent agonist and antagonist channels (Section 19); the PPC is an integrator of gated DV.",
+    "layer": "none; the paper names no laminar layer, and its DV and PPC are cell populations described without layer assignment.",
+    "match": "The DV is a difference at a match interface, TPC minus PPC (Equation 2, Section 12); the paper names no ART search or reset rule.",
+    "learning": "The PUP LTM trace z follows dz/dt = delta G_p(-eps z + [M]+) (Equation C4); the paper describes these as associative weights and does not name instar or outstar learning.",
+    "cartword": "none",
+    "listparse": "none",
+    "kg14": "none",
+    "laminart": "none",
+    "lightness": "none",
+    "fillingin": "none"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Port assessment"]
+  }
+}

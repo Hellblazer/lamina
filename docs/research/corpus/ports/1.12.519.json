@@ -1,0 +1,124 @@
+{
+  "tumbler": "1.12.519",
+  "headline": "Single-digit classification under digit debris at light, moderate and heavy levels, where recurrent networks (B, BT, BL, BLT) have lower error than the feedforward controls (Table 2, Figure 5).",
+  "headline_page": "8",
+  "equations_complete": true,
+  "state_variables": 4,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 4,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 13,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 9,
+  "quantitative_target": true,
+  "one_line": "Recurrent convolutional networks with lateral and top-down links classify occluded digits with lower error than feedforward controls at three debris levels.",
+  "items": [
+    {
+      "item": "features per hidden layer (Table 1 gives one count per model, not per layer)",
+      "class": "constant",
+      "page": "6, 12",
+      "status": "named_source_not_held",
+      "source": "Liang and Hu (2015), named as similar in architecture to BL (p. 12); not in the collection",
+      "where": ""
+    },
+    {
+      "item": "value of T in the Eq. 11 time sum (text gives four time steps, not T)",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "value of N, the upper limit of the output sum in Eq. 11",
+      "class": "constant",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "weight initialization scheme",
+      "class": "initial-condition",
+      "page": "pp. 3-12 (absent)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "bias initialization",
+      "class": "initial-condition",
+      "page": "pp. 3-12 (absent)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "initial momentum velocity v_0 in Eq. 13",
+      "class": "initial-condition",
+      "page": "7",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "padding for convolutions",
+      "class": "function-or-kernel",
+      "page": "pp. 3-12 (absent)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "upsampling and cropping of the top-down transposed convolution (output stride 2 is printed)",
+      "class": "function-or-kernel",
+      "page": "6",
+      "status": "named_source_not_held",
+      "source": "Zeiler et al. (2010), cited for transposed convolution; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "whether pooling applies to the top-down path",
+      "class": "function-or-kernel",
+      "page": "4",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "neighbour indexing and feature ordering for local response normalization (Eq. 7)",
+      "class": "function-or-kernel",
+      "page": "6",
+      "status": "named_source_not_held",
+      "source": "Krizhevsky, Sutskever and Hinton (2012), cited for the LRN method; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "stimulus generator details: debris crop size and placement, digit font and colour",
+      "class": "input",
+      "page": "2",
+      "status": "named_source_not_held",
+      "source": "stimulus generator code at the GitHub address printed in the Introduction; not in the collection",
+      "where": ""
+    },
+    {
+      "item": "random seed handling",
+      "class": "numerical-procedure",
+      "page": "pp. 3-12 (absent)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "upper summation bound in Eq. 7 as printed, min(n - 1, k + n/2), flagged in the note as a guess for a feature-count form",
+      "class": "equation",
+      "page": "6",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

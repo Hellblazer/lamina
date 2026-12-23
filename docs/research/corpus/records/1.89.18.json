@@ -1,0 +1,326 @@
+{
+  "tumbler": "1.89.18",
+  "title": "Competitive Learning: From Interactive Activation to Adaptive Resonance",
+  "authors": [
+    "Stephen Grossberg"
+  ],
+  "year": 1987,
+  "venue": "Cognitive Science 11, 23-63",
+  "kind": "model",
+  "family": [
+    "art-unsupervised",
+    "learning-laws",
+    "list-chunking-masking-field"
+  ],
+  "tags": [
+    "competitive-learning",
+    "adaptive-resonance",
+    "item-and-list",
+    "word-superiority",
+    "vigilance",
+    "winner-take-all",
+    "leaky-learning",
+    "top-down-gate",
+    "2/3-rule",
+    "masking-field",
+    "alphabet-learning",
+    "stable-code"
+  ],
+  "summary": "The paper argues that the interactive activation word model needs an item level and a list level to explain word-superiority data, and that competitive learning models are temporally unstable. It prints the competitive learning equations (A1 to A23) for the learning rule, the trace laws, winner-take-all competition and a top-down gate with a decreasing kernel. It does not print the F1 and F2 circuit equations, the vigilance match and reset rule, or the numeric constants. It claims that adaptive resonance with the 2/3 rule self-organizes and self-stabilizes its code, and it predicts a word-length effect for words of length 1 to 4. Its one simulation is an alphabet learning grid (Figure 6), reprinted from Carpenter and Grossberg (1987b).",
+  "named_models": [
+    "ART (adaptive resonance theory)",
+    "item and list model",
+    "masking field",
+    "competitive learning model of Rumelhart and Zipser (1985)",
+    "interactive activation model (McClelland and Rumelhart 1981), analysed",
+    "back propagation (Rumelhart, Hinton and Williams 1986), compared"
+  ],
+  "mechanisms": [
+    {
+      "name": "competitive learning rule (A1)",
+      "what_it_does": "A losing unit keeps its weight. A winning unit gives up a proportion g of its weight, spread equally over the active input lines (C_ik / n_k).",
+      "page": 17
+    },
+    {
+      "name": "input normalisation (A4)",
+      "what_it_does": "theta_i = I_i / sum over m of I_m.",
+      "page": 17
+    },
+    {
+      "name": "LTM trace law (A3, A8)",
+      "what_it_does": "The trace z_ij moves toward theta_i at a rate set by the activity x_ij. A8 gives the decay form with constant A.",
+      "page": 18
+    },
+    {
+      "name": "winner-take-all choice (A9, A12, A15, A16)",
+      "what_it_does": "The F2 node with the largest S_j G_j has activity x_ij = G_j; the others are 0. A12 is the binary case with K = 0.",
+      "page": 18
+    },
+    {
+      "name": "top-down gate with kernel (A10, A11)",
+      "what_it_does": "G_j(t) = g(1 - integral from 0 to t of x_ij(v) K(t - v) dv), with g increasing and K decreasing, K(0) = 1, K(infinity) = 0.",
+      "page": 18
+    },
+    {
+      "name": "leaky learning",
+      "what_it_does": "Losing units learn at a small gain g_1 and winning units at g_omega, with g_1 much smaller than g_omega (A14).",
+      "page": 19
+    },
+    {
+      "name": "normalised activity (A15)",
+      "what_it_does": "x_ij = f(S_j) divided by the sum of f(S_m) over nodes with S_m above epsilon, and 0 below epsilon.",
+      "page": 19
+    },
+    {
+      "name": "choice on T_j (A16, A17)",
+      "what_it_does": "T_j is the inner product of the input with the classifying vector; the winner is the largest T_j above epsilon.",
+      "page": 19
+    },
+    {
+      "name": "attentional and orienting subsystems",
+      "what_it_does": "F1 and F2 short-term memory, LTM traces, gain control, arousal node and the STM reset wave. Shown as a diagram without circuit equations.",
+      "page": 7
+    },
+    {
+      "name": "vigilance and top-down template matching",
+      "what_it_does": "Bottom-up filtering and vigilance modulation; a top-down template is matched against the input. The match and reset equation is not printed.",
+      "page": 9
+    },
+    {
+      "name": "STM reset and search",
+      "what_it_does": "A mismatch resets the active F2 node and the search continues.",
+      "page": 11
+    },
+    {
+      "name": "2/3 rule",
+      "what_it_does": "Matching by the 2/3 rule, which the paper reinstates to make ART self-organize and self-stabilize its code.",
+      "page": 12
+    },
+    {
+      "name": "masking field",
+      "what_it_does": "A multiple-scale coding level that instantiates the list level, built by Cohen and Grossberg (1986, 1987).",
+      "page": 12
+    },
+    {
+      "name": "self-scaling input patterns",
+      "what_it_does": "Input patterns are scaled by the network. Figure 2 shows them; no equations are given.",
+      "page": 8
+    }
+  ],
+  "equations": {
+    "numbered_count": 23,
+    "state_variables": [
+      "z_ij (LTM trace)",
+      "x_ij (activity)",
+      "I_i (input)",
+      "theta_i (normalised input)",
+      "S_j",
+      "G_j (top-down gate)",
+      "omega_ij (input weight)",
+      "T_j (match)"
+    ],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 2,
+    "not_printed": [
+      "g",
+      "g_1",
+      "g_omega",
+      "A",
+      "epsilon",
+      "functional forms of f and g",
+      "vigilance match and reset equation",
+      "F1 and F2 circuit equations",
+      "Figure 6 letter input vectors as numbers",
+      "F2 node count as a number",
+      "integration method, step size and learning rates"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "alphabet learning",
+      "figure": "Figure 6 (PDF p. 13)",
+      "shows": "Code learned at F2 for the first 20 letters, A to T, at vigilance .5 (five template columns) and .8 (ten). RES marks the node that resonates for each letter. Reprinted from Carpenter and Grossberg (1987b). The text says code learning completes for 26 letters after 3 trials (p. 12).",
+      "inputs_printed": false
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "word superiority in brief exposure: letters recognized better in words than alone",
+      "source_cited": "Wheeler (1970)"
+    },
+    {
+      "finding": "rich-get-richer and gang effects reported by McClelland and Rumelhart (1981)",
+      "source_cited": "McClelland and Rumelhart (1981); predicted by ART in Grossberg (1978)"
+    }
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "F1 and F2 circuit equations are not printed; the circuit appears only in Figures 1, 3, 4 and 5 and the prose",
+      "vigilance match and reset rule is not printed",
+      "numeric values of g, g_1, g_omega, A and epsilon are not printed, and f and g have no printed functional form",
+      "Figure 6 letter input vectors and F2 node count are not printed as numbers, so the alphabet simulation cannot be reproduced exactly",
+      "integration method, step size and learning rates are not printed"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "the wiring of the F1 and F2 circuit",
+      "the vigilance match and reset rule",
+      "the numeric constants and learning rates",
+      "the letter input vectors for the alphabet simulation"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "McClelland and Rumelhart (1981)",
+      "relation": "compares"
+    },
+    {
+      "work": "Rumelhart and Zipser (1985)",
+      "relation": "compares"
+    },
+    {
+      "work": "Grossberg (1976a, 1976b)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1976c)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1978)",
+      "relation": "extends"
+    },
+    {
+      "work": "Grossberg (1984)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg (1987a, 1987b)",
+      "relation": "extends"
+    },
+    {
+      "work": "Cohen and Grossberg (1986)",
+      "relation": "uses"
+    },
+    {
+      "work": "Malsburg (1973)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kohonen (1984)",
+      "relation": "compares"
+    },
+    {
+      "work": "Rumelhart, Hinton and Williams (1986)",
+      "relation": "compares"
+    },
+    {
+      "work": "Bienenstock, Cooper and Munro (1982)",
+      "relation": "compares"
+    },
+    {
+      "work": "Wheeler (1970)",
+      "relation": "uses"
+    },
+    {
+      "work": "Samuel, van Santen and Johnston (1982, 1983)",
+      "relation": "uses"
+    },
+    {
+      "work": "Salasso, Shiffrin and Feustel (1984)",
+      "relation": "uses"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg (1976b), eq. (6), for the unlabelled learning equation dz_ij/dt = (-z_ij + theta_i) x_ij",
+    "Malsburg (1973), for the law (A5) and the constraint (A6), as the text cites them",
+    "Grossberg (1976b), for the stable code learning theorem in Appendix 2"
+  ],
+  "key_claims": [
+    {
+      "claim": "Item and list levels explain the word-superiority data of Wheeler (1970), which separate letter and word levels handle only with special assumptions.",
+      "page": 6
+    },
+    {
+      "claim": "The item and list model predicts a word-length effect for words of length 1 to 4, and separate-level assumptions seem incompatible with the word-length data of Samuel, van Santen and Johnston.",
+      "page": 6
+    },
+    {
+      "claim": "ART grew from the instability analysis of competitive learning, and it predicts the rich-get-richer and gang effects.",
+      "page": 6
+    },
+    {
+      "claim": "Competitive learning models cannot learn a temporally stable code in response to arbitrary input environments.",
+      "page": 4
+    },
+    {
+      "claim": "With the 2/3 rule reinstated, ART self-organizes, self-stabilizes and self-scales its recognition code for an arbitrary ordering of arbitrarily many binary patterns, and each LTM trace oscillates at most once.",
+      "page": 12
+    }
+  ],
+  "limits_stated": [
+    "No limits section is printed.",
+    "The paper says that the question of how a model learns the distinction between letters that are also words and letters that are not remains unclear (p. 6)."
+  ],
+  "open_points": [
+    "Numeric values of g, g_1, g_omega, A and epsilon are not printed; no learning rates are given.",
+    "F2 node count and the Figure 6 letter input vectors are not printed as numbers.",
+    "A21 is labelled, but its formula is clipped at the page foot (p. 20) and is not transcribed.",
+    "A13 is not printed; the leaky display on p. 19 is unlabelled.",
+    "The summed index of A7 is not legible at 300 dpi; the note keeps it as printed in its audit.",
+    "The summed index of A17 is read as k on the 300 dpi crop, with one earlier doubt about i (Equation or value doubts).",
+    "The Parameters line gives maximum 1 and minimum 0 as printed values, but Appendix 1 item 1 says they were arbitrarily set (p. 17).",
+    "Appendix 1 summarises Rumelhart and Zipser (1985) and is not a derivation of the full model.",
+    "Page cites for Kohonen (1984), Rumelhart, Hinton and Williams (1986) and Bienenstock, Cooper and Munro (1982) are not confirmed on a page image.",
+    "The catalog author and year are wrong; page 1 gives Stephen Grossberg and 1987."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "The top-down gate G_j = g(1 - integral of x_ij K) uses a decreasing kernel with K(0) = 1 and K(infinity) = 0; e^-w is an example (p. 18). No shunting rate form is printed."
+    },
+    {
+      "area": "pathway",
+      "how": "Trace laws A3 and A8 and the normalised input A4 are printed terms that can be read from the page (pp. 17-18)."
+    },
+    {
+      "area": "layer",
+      "how": "F1 and F2 layers and the 2/3 matching rule (pp. 11-12) are named; no layer equations are printed, so the layer 6, 4 and 2/3 roles cannot be taken from this paper."
+    },
+    {
+      "area": "cartword",
+      "how": "The alphabet learning grid (Figure 6) is letter-level ART code learning, reprinted from Carpenter and Grossberg (1987b); no word-level simulation is given."
+    },
+    {
+      "area": "listparse",
+      "how": "The item and list levels, and the masking field as a multiple-scale list-level code (p. 12), are argued for; no list equations are printed."
+    },
+    {
+      "area": "match",
+      "how": "The ART search and reset are described (pp. 10-11) and the choice rule is printed (A16, A17); the vigilance match and reset equation is not printed."
+    },
+    {
+      "area": "learning",
+      "how": "The competitive learning rule A1, the leaky variant A14, the trace law A18 and the stable code theorem in Appendix 2 are printed (pp. 17-20)."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Equations: A17 summed index (i or k) and A7 summed index not legible at 300 dpi; A21 formula clipped",
+      "Parameters: maximum 1 and minimum 0 described as printed, but Appendix 1 says arbitrarily set",
+      "Relations: page cites for Kohonen (1984), Rumelhart, Hinton and Williams (1986) and Bienenstock et al. (1982) not confirmed on a page image",
+      "Port assessment: Figure 6 letter inputs and node count not printed as numbers",
+      "Index quality: catalog author and year wrong; title and venue confirmed on page 1"
+    ]
+  },
+  "verdict_note": "The learning, trace, competition and gate equations (A1 to A23, pp. 17-20) are printed, but the one simulation (Figure 6, p. 13) needs the letter input vectors, the F2 node count and the constants g, A and epsilon, none of which are printed, and the F1/F2 circuit and match-reset equations are absent."
+}

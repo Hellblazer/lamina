@@ -1,0 +1,92 @@
+{
+  "tumbler": "1.12.504",
+  "headline": "No simulation is reported; the main claim, that the canonical microcircuit corresponds to generalised predictive coding, rests on the Figure 5 laminar mapping onto the Haeusler and Maass (2007) circuit.",
+  "headline_page": "Figure 5, PDF pp. 27-28",
+  "one_line": "A review mapping generalised predictive coding onto the canonical cortical microcircuit; it reports no simulation, only a derived laminar correspondence and a gamma-beta prediction.",
+  "equations_complete": false,
+  "state_variables": 2,
+  "quantitative_target": false,
+  "missing_total": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 4,
+  "no_source": 5,
+  "missing_constants": 3,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 1,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "items": [
+    {
+      "item": "Form of the nonlinear top-down prediction function g",
+      "class": "function-or-kernel",
+      "page": "23-24",
+      "status": "named_source_not_held",
+      "source": "Friston (2008, 2010)",
+      "where": "Not in the collection (no match in titles.tsv or aliases.tsv); the paper names g only as a nonlinear prediction function, form not printed."
+    },
+    {
+      "item": "Form of the nonlinear prediction function f (Equation 1, line 4)",
+      "class": "function-or-kernel",
+      "page": "23",
+      "status": "named_source_not_held",
+      "source": "Friston (2008, 2010)",
+      "where": "Not in the collection; form not printed on any page."
+    },
+    {
+      "item": "Construction of the derivative operator D and the number of generalised-coordinate orders",
+      "class": "function-or-kernel",
+      "page": "21, 23-24",
+      "status": "named_source_not_held",
+      "source": "Friston (2008, 2010)",
+      "where": "Not in the collection; D appears only symbolically in Equations 1 and 2."
+    },
+    {
+      "item": "Precision Pi: value, form, and whether learned or fixed",
+      "class": "constant",
+      "page": "23, 28",
+      "status": "named_source_not_held",
+      "source": "Friston (2008, 2010)",
+      "where": "Not in the collection; no value or form printed on any page."
+    },
+    {
+      "item": "Weights of the two connections onto granular inhibitory cells that the scheme requires and Haeusler and Maass (2007) lacks",
+      "class": "constant",
+      "page": "28",
+      "status": "no_source",
+      "source": null,
+      "where": "Drawn dotted in Figure 5 with no value; the paper names no source for a weight."
+    },
+    {
+      "item": "Time constants of the populations",
+      "class": "constant",
+      "page": "23-31",
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed on any page; no source named."
+    },
+    {
+      "item": "Input or stimulus protocol",
+      "class": "input",
+      "page": "27-31",
+      "status": "no_source",
+      "source": null,
+      "where": "No simulation is reported, so no input is specified; no source named."
+    },
+    {
+      "item": "Initial conditions of the expectations on causes (mu_v) and states (mu_x)",
+      "class": "initial-condition",
+      "page": "23",
+      "status": "no_source",
+      "source": null,
+      "where": "Not stated in the note; no simulation is reported, so none is printed; no source named."
+    },
+    {
+      "item": "Numerical procedure: integration method, time step, run length and stopping rule",
+      "class": "numerical-procedure",
+      "page": "23-31",
+      "status": "no_source",
+      "source": null,
+      "where": "Integration method and time step not found in the extracted text; no run length or stopping rule printed; no source named."
+    }
+  ]
+}

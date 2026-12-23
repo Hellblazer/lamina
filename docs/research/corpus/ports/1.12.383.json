@@ -1,0 +1,124 @@
+{
+  "tumbler": "1.12.383",
+  "headline": "Articulation effect: BHCAW anchored lightness of a target against the Gilchrist et al. (1999) data, Figure 4G compared with the data in Figure 4F, with the full aFILM circuit (retina, multiscale contrast, boundaries, gated filling-in, anchoring).",
+  "headline_page": "PDF p. 8 (Figure 4G; the anchoring effects are discussed in Section 3.7, pp. 25 to 26)",
+  "equations_complete": true,
+  "missing_total": 13,
+  "resolved_by_held": 0,
+  "named_source_not_held": 2,
+  "no_source": 11,
+  "quantitative_target": true,
+  "state_variables": 9,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 3,
+  "missing_inputs": 3,
+  "missing_numerical_procedure": 4,
+  "one_line": "Anchored filling-in lightness model with retinal gain control, boundary-gated filling-in and BHCAW anchoring; its simulations are claimed to match Gilchrist et al. (1999) anchoring data.",
+  "items": [
+    {
+      "item": "B_s, the saturation constant in the inner-segment rescaling A4; the note records only the symbol B_z/C_I, with no number",
+      "class": "constant",
+      "page": "31, 33",
+      "status": "no_source",
+      "source": "",
+      "where": "Table 2 (p. 31) prints the symbol only; p. 33 calls it a constant close to B_z/C_I and says it must be at least B_z/C_I"
+    },
+    {
+      "item": "Spatial average of inputs Ibar in the gain-control dynamics A2 and A3: its neighbourhood and weights",
+      "class": "function-or-kernel",
+      "page": "33",
+      "status": "named_source_not_held",
+      "source": "Carpenter and Grossberg 1981, cited for photoreceptor gain control; not in the collection (no 1981 entry in titles.tsv)",
+      "where": "The note records Ibar only as the spatial average of inputs; no neighbourhood or weights are printed"
+    },
+    {
+      "item": "Masks m+ and m- in the simple-cell sub-field sums A27 to A30",
+      "class": "function-or-kernel",
+      "page": "38",
+      "status": "named_source_not_held",
+      "source": "Mingolla, Ross and Grossberg 1999 (tumbler 1.12.484, held), cited for simple-cell sub-field kernels; its note shows no m+ or m- definition",
+      "where": "The note's rows for A27 to A30 list X, G and k but no definition of m+ or m-"
+    },
+    {
+      "item": "Input scale: model input I for the luminances in ftL (1.4 ftL black patch, 160 ftL white chip) and the illumination E in model units",
+      "class": "input",
+      "page": "8, 9, 43",
+      "status": "no_source",
+      "source": "",
+      "where": "B1 (p. 43) gives I = rho E with no units; the Figure 4 runs state ftL values and a 30:1 illumination ratio but no conversion to model units"
+    },
+    {
+      "item": "Stimulus geometry for Figure 4A to E: patch sizes and positions on the 200 by 200 grid",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 4A to E is an image; the note records no patch dimensions or positions in the text"
+    },
+    {
+      "item": "Reflectances of the gray target surfaces (one to ten surfaces across Figures 4B to 4E)",
+      "class": "input",
+      "page": "8",
+      "status": "no_source",
+      "source": "",
+      "where": "The note records the count of gray surfaces (one to ten) and the 3 percent and 90 percent patches, but no gray reflectance values"
+    },
+    {
+      "item": "Read-out rule: which grid location or profile gives the anchored lightness plotted in Figure 4G",
+      "class": "numerical-procedure",
+      "page": "8, 9",
+      "status": "no_source",
+      "source": "",
+      "where": "Figure 4G is plotted against log target luminance (p. 9); the note gives no pixel or profile rule"
+    },
+    {
+      "item": "Initial value of the horizontal-cell potential h in A6",
+      "class": "initial-condition",
+      "page": "35",
+      "status": "no_source",
+      "source": "",
+      "where": "A6 is a differential equation (dh/dt); no initial value is printed on any page"
+    },
+    {
+      "item": "Initial value of the anchoring activity A in A45",
+      "class": "initial-condition",
+      "page": "41",
+      "status": "no_source",
+      "source": "",
+      "where": "A45 is a differential equation; no initial value is printed"
+    },
+    {
+      "item": "Initial value of the tonic gain Psi in A46",
+      "class": "initial-condition",
+      "page": "41",
+      "status": "no_source",
+      "source": "",
+      "where": "A46 is a differential equation; no initial value is printed"
+    },
+    {
+      "item": "Integrator, time step and equilibrium rule for the coupled horizontal-cell system (A6 with gap-junction permeability A7) and for the anchoring ODEs A45 and A46",
+      "class": "numerical-procedure",
+      "page": "30, 33, 41",
+      "status": "no_source",
+      "source": "",
+      "where": "No solver and no time step are named on any page; the note says only that the retinal and centre-surround stages are evaluated at equilibrium (A3, A18, A19)"
+    },
+    {
+      "item": "Run length or stopping rule for the anchoring dynamics (A45, A46) before the step in A53 is applied",
+      "class": "numerical-procedure",
+      "page": "41, 42",
+      "status": "no_source",
+      "source": "",
+      "where": "The note records the A53 step (p. 42) but no run length or convergence test for A45 and A46"
+    },
+    {
+      "item": "Boundary handling for neighbourhood kernels other than the centre kernel of A16 (the simple-cell, gating, blurring and filling-in kernels)",
+      "class": "numerical-procedure",
+      "page": "36, 41",
+      "status": "no_source",
+      "source": "",
+      "where": "The note records border normalising factors for the centre kernel (p. 36) and says a port would extend the same convention to the other kernels, which the paper does not print"
+    }
+  ]
+}

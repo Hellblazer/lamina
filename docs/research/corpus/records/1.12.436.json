@@ -1,0 +1,171 @@
+{
+  "tumbler": "1.12.436",
+  "verdict_note": "The equations are printed (A1 to A23, B1 to B63, pages 37 to 48), but initial conditions, the A15 Euler step size and the A18 stopping rule are printed on no page (pages 37 and 41), so every simulation, Figure 19 included (page 39), needs values chosen from outside, and the V4 gating uses the undefined Y^H and Y^V (pages 41 to 42).",
+  "title": "A laminar cortical model of stereopsis and three-dimensional surface perception",
+  "authors": ["Stephen Grossberg", "Piers D. L. Howe"],
+  "year": 2002,
+  "venue": "Technical Report CAS/CNS-2002-002, Boston University",
+  "kind": "model",
+  "family": ["boundary-surface-vision", "laminar-vision"],
+  "tags": [
+    "3d-laminart",
+    "disparity-filter",
+    "obligate-cells",
+    "line-of-sight-inhibition",
+    "depth-inhibition",
+    "dichoptic-masking",
+    "ratio-rule",
+    "venetian-blind",
+    "da-vinci-stereopsis",
+    "boundary-gated-filling-in",
+    "coce-lightness",
+    "polarity-reversed-stereopsis"
+  ],
+  "summary": "Grossberg and Howe model stereopsis and 3D surface perception as a laminar circuit spanning the LGN and V1, V2 and V4. A V1 binocular stage with obligate cells in layers 3B and 2/3A, a V1 monocular stage, a V2 disparity filter in the pale stripes with line-of-sight and depth inhibition, and V4 boundary-gated filling-in together address the correspondence problem and assign edges to depth. The paper reports qualitative simulation outcomes for dichoptic masking and its release, the ratio constraint on fusion, the Venetian blind effect, polarity-reversed stereograms, da Vinci stereopsis and the Craik-O'Brien-Cornsweet lightness effect. The outcomes are read from the authors' prose. The V4 gating equations use two symbols that the paper never defines.",
+  "named_models": ["3D LAMINART", "LAMINART", "FACADE", "McLoughlin and Grossberg stereo model", "Ohzawa-DeAngelis-Freeman disparity energy model"],
+  "mechanisms": [
+    {"name": "LGN shunting on-centre off-surround", "what_it_does": "Discounts the illuminant with a Gaussian off-surround kernel (sigma = 1.5); steady state A3, membrane equation A1.", "page": 37},
+    {"name": "V1 layer 4 Gabor simple cells", "what_it_does": "Monocular simple cells for each eye, with dark-light and light-dark polarities; light-dark is the negative of dark-light.", "page": 38},
+    {"name": "V1 layer 3B obligate binocular cells with interneurons", "what_it_does": "Binocular cells respond only when the two monocular inputs are of similar size; vertical interneurons, one per eye and polarity, inhibit each other and the binocular cells.", "page": 38},
+    {"name": "V1 layer 2/3A complex cells", "what_it_does": "Pool layer 3B simple cells of both polarities (A11). No separate obligate dynamics are given for this layer.", "page": 39},
+    {"name": "V2 layer 4 monocular and binocular sums", "what_it_does": "Horizontal and vertical cells sum displaced monocular and binocular inputs above a threshold theta, using the allelotropic shift s.", "page": 39},
+    {"name": "V2 disparity filter, line-of-sight and depth inhibition", "what_it_does": "Vertical layer 3B cells are inhibited by cells sharing a line of sight and by the same 2D position in other depth planes; coefficients in Table 2. Horizontal boundaries are not filtered.", "page": 40},
+    {"name": "Monocular-binocular interface", "what_it_does": "Monocular V1 boundaries are added to all depth planes along their lines of sight, and the V2 filter removes those at the wrong depths.", "page": 8},
+    {"name": "V4 boundary-gated diffusion filling-in", "what_it_does": "Lightness input from LGN through V1 blobs and V2 thin stripes diffuses to equilibrium on a lattice gated by boundary signals offset by half a unit.", "page": 41},
+    {"name": "Allelotropic shift", "what_it_does": "Displaces monocular inputs by s = -8, -4, 0, +4, +8 for very near to very far depth planes.", "page": 40}
+  ],
+  "equations": {
+    "numbered_count": 86,
+    "state_variables": ["X", "S", "Q", "B", "C", "J", "N", "T", "Z", "W", "P"],
+    "has_appendix_of_equations": true
+  },
+  "parameters": {
+    "printed_count": 21,
+    "not_printed": ["Euler step size for A15", "A18 iteration stopping rule", "initial conditions", "iteration counts and integration durations", "stimulus placement within each grid"],
+    "table_page": 40
+  },
+  "integration": {
+    "method": "Analytic equilibria for most equations. A15 and A18 solved by Euler's method and re-solved with a different step size; A18 iterated to equilibrium. A10 solved at equilibrium using the Appendix B result. Simulations run in MATLAB.",
+    "step": null,
+    "stated_on_page": "37, 41"
+  },
+  "simulations": [
+    {"name": "Dichoptic masking, basic paradigm", "figure": "5", "shows": "High-contrast bar in one eye masks a low-contrast bar in the other; no binocular match; V4 bar at the near plane.", "inputs_printed": false},
+    {"name": "Release from dichoptic masking", "figure": "6a", "shows": "Added high-contrast bar in the other eye fuses in V1 at a far plane; both surviving surfaces lie in the far plot.", "inputs_printed": false},
+    {"name": "Release with a low-contrast added bar (new prediction)", "figure": "6b", "shows": "Low-contrast bar added to the left input fuses and releases masking as in 6a.", "inputs_printed": false},
+    {"name": "Return to masking", "figure": "7a", "shows": "Low-contrast added right bar does not fuse with the high-contrast left bar; both bars seen in the fixation plane.", "inputs_printed": false},
+    {"name": "Panum's limiting case masking", "figure": "7b", "shows": "One left bar and two right bars; fusion with both right bars at near and far planes; V2 keeps both matches.", "inputs_printed": false},
+    {"name": "Control experiment for the correspondence problem", "figure": "8a", "shows": "Two identical high-contrast bars per eye; the V1 false near match is removed by V2 line-of-sight inhibition.", "inputs_printed": false},
+    {"name": "Three bars per eye", "figure": "8b", "shows": "Correct matches outnumber false ones; false matches suppressed; V4 surfaces at three far positions.", "inputs_printed": false},
+    {"name": "Contrast variant, low-contrast left bar", "figure": "9a", "shows": "Model gives three surfaces at zero, near and far disparity planes.", "inputs_printed": false},
+    {"name": "Contrast variant, high-contrast left bar", "figure": "9b", "shows": "No fusion for the high-contrast bar; same two percepts as 9a.", "inputs_printed": false},
+    {"name": "Ratio constraint on fusion", "figure": "10", "shows": "Log-log plot of the higher bar's contrast against the minimum fusible contrast of the lower bar; slope 1 line of best fit; model-plotted data points.", "inputs_printed": false},
+    {"name": "Venetian blind stereogram", "figure": "11", "shows": "Four left and six right bars on a low- and high-frequency grating; bar 1 at zero plane, bar 2 near, bar 3 far, then repeats.", "inputs_printed": true},
+    {"name": "Venetian blind components", "figure": "12a, 12b", "shows": "12a gives the zero-disparity percept; 12b is the Panum's limiting case component; the percept is the sum of the top rows.", "inputs_printed": false},
+    {"name": "Polarity-reversed stereogram, one vergence", "figure": "13a", "shows": "Black left bar and white right bar; one same-polarity pair fuses and the surface lies in a far plane.", "inputs_printed": false},
+    {"name": "Polarity-reversed stereogram, changed vergence", "figure": "13b", "shows": "Two equal binocular boundaries do not suppress each other; no enclosed region; no stable depth predicted.", "inputs_printed": false},
+    {"name": "Da Vinci stereopsis (Nakayama and Shimojo)", "figure": "14a, 14b", "shows": "Thin monocular bar appears behind thick binocular bar; 14b is the polarity-reversed version with the same percept.", "inputs_printed": false},
+    {"name": "Da Vinci stereopsis from monocular gaps (Gillam et al.)", "figure": "15a, 15b", "shows": "Thin near bar and thin far bar, as subjects report; 15b variant predicts three surfaces at three depths.", "inputs_printed": false},
+    {"name": "Craik-O'Brien-Cornsweet lightness effect, binocular input", "figure": "16", "shows": "Three vertical binocular boundaries in the nearest plane confine V4 diffusion; the left region looks darker.", "inputs_printed": false},
+    {"name": "Binocular cell output, simulated against calculated", "figure": "19", "shows": "One layer 3B binocular simple cell under A10; the two surfaces have the same shape; the only appendix simulation check.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Contrast threshold rises when a high-contrast bar is shown to the other eye (dichoptic masking)", "source_cited": "McKee et al. (1994)"},
+    {"finding": "Release from dichoptic masking by adding a bar to the other eye", "source_cited": "McKee et al. (1994) in Section 3.1.2 prose; McKee et al. (1995) in the Figure 6 and 7 captions"},
+    {"finding": "Return to masking when the added bar has low contrast", "source_cited": "McKee et al. (1995)"},
+    {"finding": "Dichoptic masking in Panum's limiting case", "source_cited": "McKee et al. (1995); Frisby (2001) and Wang et al. (2001) for variants"},
+    {"finding": "Lower stereoacuity when interocular contrast rises in one eye only", "source_cited": "Schor and Heckmann (1989)"},
+    {"finding": "Control experiment on the correspondence problem and the ratio rule", "source_cited": "Smallman and McKee (1995)"},
+    {"finding": "Contrast variants of the correspondence problem, with three percepts at three depths", "source_cited": "Smallman and McKee (1995)"},
+    {"finding": "Venetian blind effect, with three-bar ramps and steep returns", "source_cited": "Howard and Rogers (1995)"},
+    {"finding": "Stereopsis with polarity-reversed stereograms and a far-plane surface", "source_cited": "Howe and Watanabe (2002)"},
+    {"finding": "Da Vinci stereopsis with a thin monocular bar behind a thick binocular bar", "source_cited": "Nakayama and Shimojo (1990)"},
+    {"finding": "Da Vinci stereopsis from monocular gaps", "source_cited": "Gillam, Blackburn and Nakayama (1999)"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The V4 gating (A20 to A23) uses Y^H and Y^V, which the paper never defines",
+      "The Euler step size for A15 is not printed",
+      "The A18 iteration stopping rule is not printed",
+      "The symbol beta denotes 4 in A8 and A9 and 0.21 in A13",
+      "A1 sums g_pqij I_pq and A3 sums g_pqij I_ij, so a port must choose one LGN form"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Definitions of Y^H and Y^V for the V4 gating",
+      "A choice of Euler step size for A15 and a stopping rule for A18",
+      "Stimulus positions within each grid, for the simulations",
+      "Dynamics for layer 2/3A obligate cells, which the paper does not give separately from A11",
+      "Initial conditions and iteration counts"
+    ]
+  },
+  "builds_on": [
+    {"work": "Grossberg 1999; Grossberg, Mingolla and Ross 1997; Grossberg and Raizada 2000; Raizada and Grossberg 2001; Grossberg and Williamson 2001 (LAMINART)", "relation": "extends"},
+    {"work": "Grossberg 1994, 1997 (FACADE)", "relation": "extends"},
+    {"work": "Grossberg and McLoughlin 1997; McLoughlin and Grossberg 1998", "relation": "corrects"},
+    {"work": "McLoughlin and Grossberg 1998 (data resimulated)", "relation": "compares"},
+    {"work": "Ohzawa, DeAngelis and Freeman 1990 (disparity energy model)", "relation": "extends"},
+    {"work": "Poggio 1991 (obligate cells)", "relation": "uses"},
+    {"work": "Grossberg and Todorovic 1988 (lightness and filling-in)", "relation": "uses"},
+    {"work": "Smallman and McKee 1995 (ratio rule)", "relation": "compares"},
+    {"work": "Grossberg, Hwang and Mingolla 2002 (McCollough effect model)", "relation": "compares"},
+    {"work": "Nakayama and Shimojo 1990 (ecological optics account)", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "The disparity filter's line-of-sight and depth inhibition together solve the correspondence problem and remove monocular edges at the wrong depths.", "page": 8},
+    {"claim": "The model explains a wider data set than the FACADE stereo model, and its single-bar exception to the ratio constraint is the addition over that earlier model.", "page": 32},
+    {"claim": "The ratio constraint on fusion holds for V1 binocular cells, with the single-bar case exempt.", "page": 20},
+    {"claim": "The model explains the Venetian blind effect, the four da Vinci examples, opposite-contrast stereopsis and the Craik-O'Brien-Cornsweet lightness effect.", "page": 21},
+    {"claim": "The depth of polarity-reversed stereograms is set by the disparity of the fused edges alone.", "page": 23},
+    {"claim": "Each of the four networks is needed: V1 binocular, V1 monocular, V2 filter and V4 surfaces.", "page": 33}
+  ],
+  "limits_stated": [
+    "The model represents only flat planes perpendicular to the observer.",
+    "It does not complete boundaries across missing pixels, the blind spot or occlusion.",
+    "It does not model learning or top-down attention.",
+    "It does not model V3, V3A or MT.",
+    "Binocular rivalry is not simulated.",
+    "Only achromatic lightness is filled in.",
+    "Simulation grids are small and the diffusion shows pixel-scale artefacts.",
+    "The model is too simple to explain all data about depth perception; the authors say so in Section 4.3.",
+    "The Section 4.4 extension to slanted surfaces, 3D boundary completion and 3D attention is described in words and not simulated."
+  ],
+  "open_points": [
+    "Y^H and Y^V in A20 to A23 are defined nowhere in the paper, so the V4 gating cannot be built as printed.",
+    "The Euler step size for A15 and the A18 stopping rule are not printed on any page, so the simulations cannot be reproduced exactly.",
+    "Figure 10 symbols: the caption and the text assign crosses and circles in opposite ways for the Figure 9a case.",
+    "Figure 10 quantity: the text gives the maximum contrast difference that still fuses; the caption gives the minimum contrast of the lower bar.",
+    "The catalog gives 2003; the text gives submitted March 2002 and revised August 2002. The year here is 2002. A later published version is not ruled out.",
+    "Section 4.3 cites Smallman and McKee (1994); the reference list has only the 1995 paper.",
+    "The Figure 6 and 7 captions attribute the release and return results to McKee et al. (1995); the prose cites 1994 in places.",
+    "The text cites Grossberg (1999) without a letter; the reference list has 1999a and 1999b.",
+    "Figure 18 (3D circuit) has no equations and no simulation; the Appendix B cross-reference to Figures 18a and 18b is left as printed and refers to Figure 19.",
+    "The symbol beta is used for two constants (4 and 0.21).",
+    "Table 2 row and column convention is not printed; read as rows inhibited, columns inhibiting.",
+    "The B57 bracket was checked against the page image and matches the row as written."
+  ],
+  "lamina": [
+    "kernel: LGN shunting on-centre off-surround and the V1 and V2 shunting rates (A1 to A3, A10, A15, A18), with an unresolved choice between A1 and A3 sums.",
+    "pathway: Gabor kernels (A5), layer 3B interneuron and binocular terms (A8 to A10), the V2 disparity filter inhibition (A15), and the gated V4 diffusion terms (A20 to A23).",
+    "layer: V1 layers 4, 3B and 2/3A (A4 to A11) and V2 layers 4, 3B and 2/3A (A12 to A16), with obligate cells in layers 3B and 2/3A.",
+    "lightness: the LGN-to-V4 lightness input (A17) and the Craik-O'Brien-Cornsweet simulation (Section 3.6, Figure 16).",
+    "fillingin: boundary-gated diffusion in V4 (A18 to A23), with the same boundary-gating idea as fillingin.",
+    "laminart: the paper is a 3D extension of the LAMINART model (Grossberg and Raizada 2000) with its layer 4, 3B and 2/3A circuitry.",
+    "learning: none. The paper does not model learning (Section 4.4).",
+    "cartword, listparse, kg14, match: none. The paper does not bear on these."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict recorded. The second Codex reconciliation pass records 3 disagreeing rows: 2 note-wrong and corrected, 1 codex-wrong, 0 cannot-tell.",
+    "sections_flagged_uncertain": [
+      "Uncertain: catalog year 2003 against the text's 2002",
+      "Uncertain: Figure 10 symbol assignment",
+      "Uncertain: Figure 10 quantity (maximum difference against minimum contrast)",
+      "Uncertain: citation inconsistencies (Smallman and McKee 1994, Figures 6 and 7 attribution, Grossberg 1999 letter)",
+      "Uncertain: whether Figure 18 was simulated",
+      "Uncertain: Euler step size for A15, A18 stopping rule, per-figure grids",
+      "Uncertain: beta used for two constants",
+      "Port assessment: V4 gating completeness"
+    ]
+  }
+}

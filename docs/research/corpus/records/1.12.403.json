@@ -1,0 +1,449 @@
+{
+ "tumbler": "1.12.403",
+ "title": "Toward Understanding the Brain Dynamics of Music: Learning and Conscious Performance of Lyrics and Melodies With Variable Rhythms and Beats",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2022,
+ "venue": "Front. Syst. Neurosci. 16:766239",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "list-chunking-masking-field",
+  "motor-control",
+  "sequence-working-memory",
+  "shunting-network-theory",
+  "speech-and-language",
+  "timing"
+ ],
+ "tags": [
+  "item-order-rank",
+  "list-parse",
+  "cartword",
+  "spectral-timing",
+  "vite",
+  "rehearsal-gate",
+  "beat-oscillator",
+  "spatial-number-network",
+  "normnet",
+  "artstream",
+  "ltm-invariance",
+  "primacy-gradient"
+ ],
+ "summary": "A theory article on how people learn and consciously perform sung lyrics and melodies with variable rhythms and beats. It proposes that lyrics, melodies, rhythms and beats are specializations of one shared recurrent shunting on-center off-surround design. An Item-Order-Rank working memory stores rate-invariant and speaker-invariant sequences, which volitional rehearsal waves from the basal ganglia read out. Adaptive pathways learn list chunks for words and pitches. Cerebellar spectral timing and a VITE trajectory generator handle durations and movement between sounds, and beats come from an oscillator family shared with gait circuits. The paper prints no equations or parameter table and runs no new simulations. Its figures reprint earlier models, and its claims are qualitative mappings onto those models.",
+ "named_models": [
+  "Item-and-Order working memory",
+  "Item-Order-Rank working memory",
+  "LIST PARSE",
+  "cARTWORD",
+  "ARTSPEECH",
+  "NormNet",
+  "ARTSTREAM",
+  "SPINET",
+  "SpaN",
+  "ESpaN",
+  "lisTELOS",
+  "VITE",
+  "Masking Field",
+  "spectral timing model"
+ ],
+ "mechanisms": [
+  {
+   "name": "shunting on-center off-surround network",
+   "what_it_does": "Recurrent network with excitatory on-center feedback and inhibitory off-surround. The paper says all its circuits specialize this design. The membrane equations are cited to Hodgkin and Huxley (1952) and Grossberg (1973, 1980a) and not printed.",
+   "page": 25
+  },
+  {
+   "name": "primacy gradient",
+   "what_it_does": "Stored order of items as a decreasing activity gradient, read out in sequence (Section 3.2).",
+   "page": null
+  },
+  {
+   "name": "self-inhibition on read-out (inhibition of return)",
+   "what_it_does": "Each item cell self-inhibits when it is read out.",
+   "page": 9
+  },
+  {
+   "name": "polyvalent competitive selection cell",
+   "what_it_does": "Fires only when it gets a specific input from its working-memory cell and the nonspecific rehearsal wave.",
+   "page": 9
+  },
+  {
+   "name": "rehearsal wave",
+   "what_it_does": "Nonspecific input R, delivered equally to polyvalent cells in each level. Read-out runs recursively from phrase to word to item chunk.",
+   "page": 18
+  },
+  {
+   "name": "basal ganglia gating of rehearsal",
+   "what_it_does": "The direct pathway activates R and the indirect pathway inhibits it (Section 4.3). The text cites Hikosaka and Wurtz and Brown et al. for the circuitry.",
+   "page": 18
+  },
+  {
+   "name": "Item-Order-Rank coding with numerical hypercolumns",
+   "what_it_does": "Repeated items occupy numbered positions in a numerical hypercolumn. Rank comes from a parietal-to-prefrontal projection from SpaN (Section 3.14).",
+   "page": 16
+  },
+  {
+   "name": "Spatial Number Network (SpaN) and ESpaN",
+   "what_it_does": "SpaN models the parietal analog number map that supplies rank. ESpaN learns place-value numbers through strip maps.",
+   "page": 15
+  },
+  {
+   "name": "LTM Invariance Principle",
+   "what_it_does": "Storing a longer list does not erase the learned weights of a familiar shorter list chunk, because the network processes ratios of inputs (Sections 3.8, 3.9).",
+   "page": null
+  },
+  {
+   "name": "Normalization Rule",
+   "what_it_does": "Total activity is approximately independent of the number of stored items. Storing more items gives each less activity and turns a primacy gradient into a bowed one.",
+   "page": null
+  },
+  {
+   "name": "Masking Field growth",
+   "what_it_does": "Cells grow in several scales during a critical period. Bottom-up connections to list chunks grow by a probabilistic law, so a list chunk with more input connections codes a longer list.",
+   "page": 11
+  },
+  {
+   "name": "three-level lyrics hierarchy",
+   "what_it_does": "Item chunk sequences, word list chunks and phrase list chunks, linked by ART bottom-up adaptive filters and top-down learned expectations.",
+   "page": 8
+  },
+  {
+   "name": "spectral-pitch resonance",
+   "what_it_does": "Links a pitch category to its harmonic spectrum. Supports conscious recognition of a pitch but not conscious hearing of it (Section 1.3, 1.4).",
+   "page": 4
+  },
+  {
+   "name": "spectral timing with long-term depression",
+   "what_it_does": "Parallel fibres to Purkinje cells learn by long-term depression on a spectrum of cells whose peaks are spread through time, giving adaptively timed durations (Section 4.7).",
+   "page": 21
+  },
+  {
+   "name": "polyvalent timing gate",
+   "what_it_does": "Combines a phrase chunk input and a word chunk input, so each occurrence of a repeated word gets its own duration.",
+   "page": 23
+  },
+  {
+   "name": "VITE trajectory generator",
+   "what_it_does": "The difference vector D = T minus P, multiplied by the GO signal G, gives an outflow that P integrates until it equals T. Moves between sounds within a word (Section 4.8).",
+   "page": 23
+  },
+  {
+   "name": "rehearsal gate",
+   "what_it_does": "The rehearsal signal R is regulated by B minus A, the slow and fast time-averages of outflow velocity. The gate opens when the difference turns positive (Section 4.8).",
+   "page": 23
+  },
+  {
+   "name": "beat oscillator",
+   "what_it_does": "Recurrent shunting on-center off-surround network with slow off-surround inhibition. It oscillates in response to volitional inputs I1 and I2, and a sufficiently large GO signal drives it (Section 3.13).",
+   "page": 24
+  },
+  {
+   "name": "gait central pattern generator",
+   "what_it_does": "A pair of oscillator networks. Inhibition coefficients D0 to D3 are modulated by the GO signal to produce the ordered gait series.",
+   "page": 25
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "P_i present position vector",
+   "T_i target position vector",
+   "D_i difference vector",
+   "G volitional GO signal",
+   "B slow time-average of outflow velocity",
+   "A fast time-average of outflow velocity",
+   "R rehearsal signal",
+   "I1 and I2 volitional inputs to the beat oscillator"
+  ],
+  "has_appendix_of_equations": false
+ },
+ "parameters": {
+  "printed_count": 9,
+  "not_printed": [
+   "cell-level constants of the shunting equations",
+   "values of G, B, A, I1, I2, R and V",
+   "SpaN transient detector xz, accumulator y and signal functions",
+   "gait inhibition coefficients D0 to D3",
+   "step size and numerical method"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "LIST PARSE read-out of primacy gradient",
+   "figure": "7Ab",
+   "shows": "LIST PARSE simulating the Averbeck et al. (2002) monkey primacy-gradient read-out data. The monkey data (Figure 7Aa) are reprinted.",
+   "inputs_printed": null
+  },
+  {
+   "name": "numerosity fit with SpaN",
+   "figure": "8B",
+   "shows": "Numerosity data points plotted against SpaN model curves. The text describes a close fit of response profiles and gives no numerical fit value.",
+   "inputs_printed": null
+  },
+  {
+   "name": "spectral timing conditioning",
+   "figure": "12B",
+   "shows": "Learned signal is largest at the 400 ms ISI. Learned curves broaden as the ISI increases, with Weber law and an inverted-U envelope.",
+   "inputs_printed": true
+  },
+  {
+   "name": "bimanual finger tapping",
+   "figure": "14B to D",
+   "shows": "Traces of an anti-phase to in-phase bifurcation. The model keeps oscillating when one periodic input is missing.",
+   "inputs_printed": null
+  },
+  {
+   "name": "quadruped gait sequences",
+   "figure": "15B",
+   "shows": "Walk, trot, pace and gallop in an ordered series driven by an increasing GO signal with GO modulation of inhibition. Panels carry I values 0.150, 0.250, 0.300 and 0.360.",
+   "inputs_printed": true
+  },
+  {
+   "name": "NormNet vowel speaker normalization",
+   "figure": null,
+   "shows": "Described in the text only. Accuracy is said to be similar to human listeners on the Peterson and Barney (1952) vowel database. No accuracy figure is given. Figure 11 is a schematic.",
+   "inputs_printed": null
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Primacy gradient in serial recall and copying by monkeys",
+   "source_cited": "Averbeck et al. (2002)"
+  },
+  {
+   "finding": "Response latencies after serial errors",
+   "source_cited": "Farrell and Lewandowsky (2004)"
+  },
+  {
+   "finding": "Bowed serial position curves in free recall",
+   "source_cited": null
+  },
+  {
+   "finding": "Memory span limits of about 4 and 7 items",
+   "source_cited": "Cowan (2001); Miller (1956)"
+  },
+  {
+   "finding": "Numerosity and Weber law in parietal number maps",
+   "source_cited": null
+  },
+  {
+   "finding": "Rank sensitivity of prefrontal cells and spoonerisms",
+   "source_cited": null
+  },
+  {
+   "finding": "Speaker-normalized vowel recognition, accuracy similar to human listeners",
+   "source_cited": "Peterson and Barney (1952)"
+  },
+  {
+   "finding": "Classical conditioning timing and Weber law in cerebellar spectral timing",
+   "source_cited": null
+  },
+  {
+   "finding": "Human pitch perception",
+   "source_cited": null
+  },
+  {
+   "finding": "Auditory continuity illusion",
+   "source_cited": null
+  },
+  {
+   "finding": "Apparent motion and arpeggio playing (G-wave)",
+   "source_cited": "Gjerdingen (1994)"
+  },
+  {
+   "finding": "Bimanual finger tapping with missing beats",
+   "source_cited": "Yamanishi et al. (1980)"
+  },
+  {
+   "finding": "Quadruped gait patterns: walk, trot, pace, gallop",
+   "source_cited": "Pribe et al. (1997)"
+  },
+  {
+   "finding": "Walking synchronization most optimal in a narrow range around 120 BPM",
+   "source_cited": "Styns et al. (2007)"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "verdict_note": "The paper prints no numbered or displayed model equations (Equations section; page views of PDF pages 1 to 26 per Audit A), and its three prose relations on PDF page 23 (VITE difference, outflow, rehearsal gate) are not enough to build a model, so by the rubric's if-and-only-if rule the verdict is not-a-model.",
+  "blockers": [
+   "No rate equation, learning law or parameter value is printed. The shunting membrane equations are cited, not written.",
+   "The VITE relations and the rehearsal gate appear only in prose (Section 4.8).",
+   "The Masking Field growth rule, strip-map kernels, SpaN signal function and polyvalent gating rule have no printed form.",
+   "The step size, numerical method and model constants are not stated."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Grossberg (1973) or Grossberg (1978a) for working memory and the LTM invariance principle",
+   "Cohen and Grossberg (1986, 1987) for Masking Fields",
+   "Grossberg and Pearson (2008) for LIST PARSE",
+   "Ames and Grossberg (2008) for NormNet",
+   "Grossberg and Repin (2003) for SpaN and ESpaN",
+   "Fiala et al. (1996) and Grossberg and Merrill (1996) for spectral timing",
+   "Bullock and Grossberg (1988) for VITE"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg (1973, 1978a,b, 1980a,b)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Pearson (2008)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Kazerounian (2011, 2016)",
+   "relation": "uses"
+  },
+  {
+   "work": "Ames and Grossberg (2008)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg et al. (2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Cohen et al. (1995)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Repin (2003)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Silver et al. (2011)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill (1996)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Fiala et al. (1996)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg and Schmajuk (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bullock and Grossberg (1988, 1991)",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Bullock et al. (1993)",
+   "relation": "uses"
+  },
+  {
+   "work": "Brown et al. (1999, 2004)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. (1997b)",
+   "relation": "uses"
+  },
+  {
+   "work": "Pribe et al. (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Boardman et al. (1999)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg et al. (1997a)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Rudd (1989, 1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Bradski et al. (1992, 1994)",
+   "relation": "extends"
+  },
+  {
+   "work": "Cohen and Grossberg (1986, 1987)",
+   "relation": "cites-for-equations"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg (1973)",
+  "Grossberg (1978a)",
+  "Cohen and Grossberg (1986)",
+  "Cohen and Grossberg (1987)",
+  "Grossberg and Pearson (2008)",
+  "Ames and Grossberg (2008)",
+  "Grossberg and Repin (2003)",
+  "Fiala et al. (1996)",
+  "Grossberg and Merrill (1996)",
+  "Bullock and Grossberg (1988)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Circuits for lyrics, melodies, rhythms and beats are specializations of one shared recurrent shunting on-center off-surround design.",
+   "page": 25
+  },
+  {
+   "claim": "Working memory span limits (about 4 transient items, about 7 immediate items) set how long a grouping can be stored in order, which explains why musical groupings are short.",
+   "page": 12
+  },
+  {
+   "claim": "Repeated items are handled by Item-Order-Rank coding in numerical hypercolumns, with rank supplied by a parietal-to-prefrontal projection.",
+   "page": 16
+  },
+  {
+   "claim": "Learning of list chunks is stable because of the LTM Invariance Principle and the Normalization Rule.",
+   "page": null
+  },
+  {
+   "claim": "Cerebellar spectral timing lets the same word be performed with two durations.",
+   "page": 23
+  },
+  {
+   "claim": "Beat and movement circuits share one recurrent shunting design, which clarifies how beat circuits synchronize with motor circuits.",
+   "page": null
+  }
+ ],
+ "limits_stated": [
+  "The article is nontechnical (Section 1.1).",
+  "Emotional, cognitive-emotional and expectation-violation processes in music are not analyzed here and are left to the Supplementary Information (Section 6)."
+ ],
+ "open_points": [
+  "The beat and rhythm claims rest on qualitative mapping to earlier models, not on equations printed here. The paper gives no numerical method or step size.",
+  "The learned-duration claims are not tested here against music-performance data.",
+  "The rehearsal gate (B minus A) depends on the bell shape of the outflow velocity, and the text gives no equation for B or A.",
+  "The paper does not say whether the spectral timing parameters used for Figure 12B match those of the cited works.",
+  "The NormNet vowel accuracy is not given, so the claim of similarity to human listeners cannot be checked from the text.",
+  "The Supplementary Information, which the text points to for emotion and expectation models, is not in the extracted text.",
+  "The paper does not separate which claims are new here and which restate Grossberg (2021).",
+  "It is not established from the text whether the three-level lyrics hierarchy (Figure 4A) is the same as the cARTWORD hierarchy (Figure 4B).",
+  "The Figure 2 caption says ARTSTREAM explains and simulates the continuity illusion, while Figure 2 right prints no simulation output. The schematic reading rests on the page view."
+ ],
+ "lamina": [
+  "kernel: the shared shunting on-center off-surround design is named (Section 6), but its membrane equation is cited and not printed.",
+  "pathway: adaptive filters, list-chunk learning, the LTM invariance principle and the rehearsal gate are described in words only.",
+  "layer: Figure 4B reprints the cARTWORD macrocircuit with laminar layers 6, 4 and 2/3.",
+  "cartword: the lyrics hierarchy is cited to Grossberg and Kazerounian (2011, 2016) and reprinted as Figure 4B.",
+  "listparse: LIST PARSE (Figure 6) is the cited laminar model of item-order storage and list chunking.",
+  "match: ART bottom-up filters and top-down learned expectations connect the lyric levels (Figure 4A). No search or reset law is printed.",
+  "learning: list-chunk learning by LTM invariance, the Normalization Rule and probabilistic growth of bottom-up connections (Sections 3.8 to 3.10). No learning law is printed.",
+  "none: kg14, laminart, lightness and fillingin are not addressed."
+ ],
+ "note_quality": {
+  "verification_verdict": "verify2 reported one unsupported claim (page coverage) and one wrong claim (E5), both corrected before Audit B. Audit A viewed pages 1 to 26 as images. Audit B corrected 12 sentences, and the Codex reconciliation corrected 4 rows. Every page view is recorded.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality (extraction duplication and spliced references)",
+   "Audit B open doubt on the Figure 2 caption"
+  ]
+ }
+}

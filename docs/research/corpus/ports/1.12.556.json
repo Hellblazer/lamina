@@ -1,0 +1,60 @@
+{
+  "tumbler": "1.12.556",
+  "headline": "Normalized complex-cell contrast-response curves (eqs. 5 to 7, n = 2) shift laterally as the gain parameter sigma is varied, qualitatively matching cat adaptation data (Ohzawa et al. 1985), Fig. 2A and 2B, PDF p. 5.",
+  "headline_page": "PDF p. 5 (Fig. 2)",
+  "one_line": "Heeger's energy model of cat complex cells with divisive normalization; varying the gain sigma shifts simulated contrast-response curves laterally, qualitatively matching cat adaptation data.",
+  "equations_complete": true,
+  "missing_total": 5,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 2,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "resolved_by_held": 0,
+  "named_source_not_held": 1,
+  "no_source": 4,
+  "state_variables": 4,
+  "quantitative_target": true,
+  "items": [
+    {
+      "item": "R_max, the maximum attainable response in the hyperbolic-ratio form of eq. (7) and the complex-cell form of eq. (6)",
+      "class": "constant",
+      "page": "PDF p. 4",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Stimulus for the headline run: contrast values swept, and the spatial and temporal frequency of the optimal sine grating (not given as values)",
+      "class": "input",
+      "page": "PDF p. 3 (spatially extended gratings); PDF p. 5 (Fig. 2)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Weighting function f(x, y, t) of the spatiotemporal linear operators in eq. (1), including the orientation and spatial-frequency tuning of each operator (described only in words: one octave, 60 degrees, four phases); the paper defers its derivation to a third paper said to be in preparation",
+      "class": "function-or-kernel",
+      "page": "PDF p. 2 (eq. 1); PDF p. 4 (filter tuning)",
+      "status": "named_source_not_held",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Composition of the normalization pool in eq. (5): the set of mechanisms summed over (orientations 60 degrees apart, a three-octave spatial-frequency annulus, and the tiling filters that sum to unity, none given as functions)",
+      "class": "function-or-kernel",
+      "page": "PDF p. 3 (eq. 5, tiling); PDF p. 4 (three-band annulus)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    },
+    {
+      "item": "Numerical procedure for the headline curves: integration method and step, or equilibrium rule, run length and stopping rule (none printed; the paper does not describe these runs as steady-state calculations)",
+      "class": "numerical-procedure",
+      "page": "none (all non-bibliography pages checked)",
+      "status": "no_source",
+      "source": "",
+      "where": ""
+    }
+  ]
+}

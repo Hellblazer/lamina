@@ -1,0 +1,340 @@
+{
+  "tumbler": "1.12.293",
+  "title": "Message Passing Adaptive Resonance Theory for Online Active Semi-supervised Learning",
+  "authors": [
+    "Taehyeong Kim",
+    "Injune Hwang",
+    "Hyundo Lee",
+    "Hyunseo Kim",
+    "Won-Seok Choi",
+    "Joseph J. Lim",
+    "Byoung-Tak Zhang"
+  ],
+  "year": 2021,
+  "venue": "Proceedings of the 38th International Conference on Machine Learning (ICML 2021), PMLR 139; arXiv:2012.01227v3",
+  "kind": "model",
+  "family": [
+    "art-unsupervised",
+    "machine-learning-application"
+  ],
+  "tags": [
+    "mpart",
+    "fuzzy-art",
+    "lpart",
+    "message-passing",
+    "topological-graph",
+    "co-activation-edges",
+    "active-learning",
+    "explorer-query",
+    "memory-query",
+    "density-weighting",
+    "epistemic-aleatoric-uncertainty",
+    "a-soinn"
+  ],
+  "summary": "The paper proposes Message Passing Adaptive Resonance Theory (MPART) for online active semi-supervised classification of a data stream, where each sample is seen once and only a small label budget can be spent. MPART keeps the Fuzzy ART category layer of LPART, links each winner to every co-activated node with normalized co-activation edges, and passes label densities and winning counts over three graph layers. Uncertainty combines an epistemic and an aleatoric term, and three query rules (Random, Memory, Explorer) use it. On four datasets with 10,000-sample streams, the paper reports higher hold-out accuracy than LPART and A-SOINN in most of its settings, and a drop in accuracy when message passing is removed.",
+  "named_models": [
+    "MPART",
+    "LPART",
+    "A-SOINN",
+    "Fuzzy ART",
+    "Parametric UMAP",
+    "BYOL",
+    "MLP"
+  ],
+  "mechanisms": [
+    {
+      "name": "Fuzzy ART category layer",
+      "what_it_does": "Complement-coded embedding; a node is activated when its match is at least vigilance rho; the winner has the largest choice value and is updated with learning rate beta; a new node is created when none is activated; the winning count d_J increases by 1.",
+      "page": 4
+    },
+    {
+      "name": "Co-activation edges",
+      "what_it_does": "The winner is linked to every other co-activated node, unlike SOINN or TopoART which link it only to its runner-up. Edge weight e_ij = c_ij / (d_i + d_j), in [0, 1].",
+      "page": 4
+    },
+    {
+      "name": "L-layer message passing of label density",
+      "what_it_does": "Label density and winning counts of the winner's (L - l)-hop neighbourhood are updated with propagation rate delta over edge weights, for L = 3 layers. All terms are nonnegative; no inhibitory or off-surround term is printed.",
+      "page": 5
+    },
+    {
+      "name": "Class classifier",
+      "what_it_does": "The aggregated label density is normalized to a class distribution p_t; the class of an input is its argmax. Uniform when the aggregate is zero. A new label adds a zero column.",
+      "page": 5
+    },
+    {
+      "name": "Epistemic uncertainty",
+      "what_it_does": "u_e = 1 - tanh(k_e times the sum of the aggregated density); low label mass gives high uncertainty.",
+      "page": 5
+    },
+    {
+      "name": "Aleatoric uncertainty",
+      "what_it_does": "Normalized entropy of p_t, taken from LPART; set to 0 when no more than one label has been observed.",
+      "page": 5
+    },
+    {
+      "name": "Combined uncertainty",
+      "what_it_does": "u_t = tau u_e + (1 - tau) u_a.",
+      "page": 6
+    },
+    {
+      "name": "Density weighting",
+      "what_it_does": "Aggregated winning counts are propagated over the graph; the score s_t = tanh(k_d times d_J(L)) times u_t replaces u_t as the query score.",
+      "page": 6
+    },
+    {
+      "name": "Explorer query rule",
+      "what_it_does": "Keeps a running mean and variance of s_t since the last query and queries when a binomial condition over the remaining budget exceeds 0.5. Budget b falls by 1 after a query; at budget 0 no query is made until the period ends.",
+      "page": 7
+    },
+    {
+      "name": "Memory query rule",
+      "what_it_does": "Stores one sample per window and queries it at the end of each period (frequency 1/W).",
+      "page": 7
+    },
+    {
+      "name": "Random query rule",
+      "what_it_does": "Queries inputs at random; described in words only.",
+      "page": 6
+    }
+  ],
+  "equations": {
+    "numbered_count": 11,
+    "state_variables": [
+      "I_t (complement-coded input)",
+      "w_j (node weight)",
+      "d_j (winning count)",
+      "c_ij (co-activation count)",
+      "e_ij (edge weight)",
+      "q_i (label density)",
+      "p_t (class distribution)",
+      "u_e, u_a, u_t (uncertainties)",
+      "s_t (density-weighted score)",
+      "mu_n, sigma_n^2 (running statistics)",
+      "b (remaining budget)"
+    ],
+    "has_appendix_of_equations": false
+  },
+  "parameters": {
+    "printed_count": 8,
+    "not_printed": [
+      "random seed",
+      "integration step size",
+      "CNN architecture for Fashion MNIST and EMNIST Letters",
+      "fitted values (none reported; constants chosen empirically)"
+    ],
+    "table_page": 14
+  },
+  "integration": {
+    "method": "Discrete per-sample updates with a finite L-step recursion; no integrator is named",
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Stream classification with Random, Memory and Explorer on four datasets",
+      "figure": "Figure 4 (p. 7)",
+      "shows": "Hold-out accuracy against training samples at query frequency 1/500 with L = 3",
+      "inputs_printed": true
+    },
+    {
+      "name": "Comparison with LPART, A-SOINN and a supervised MLP",
+      "figure": "Table 1 (p. 8)",
+      "shows": "Mean and standard deviation of accuracy at frequencies 1/1000, 1/500 and 1/100, including the density-weighting ablation rows (w/o DS, Memory and Explorer only)",
+      "inputs_printed": true
+    },
+    {
+      "name": "Ablation over message-passing layers and query frequency",
+      "figure": "Table 2 (p. 9)",
+      "shows": "Explorer accuracy for L = 1, 3, 5 and without message passing at 2/2000, 4/2000 and 20/2000",
+      "inputs_printed": true
+    },
+    {
+      "name": "Parameter sensitivity on CIFAR-10",
+      "figure": "Table 8 (p. 15)",
+      "shows": "Accuracy over delta and tau for L = 0, 1, 3, 5 under Explorer at 1/500",
+      "inputs_printed": true
+    },
+    {
+      "name": "Fixed total query budget",
+      "figure": "Table 12 (p. 18)",
+      "shows": "Accuracy of LPART, A-SOINN and MPART at total budgets 10, 20 and 100 with their frequency schedules",
+      "inputs_printed": true
+    },
+    {
+      "name": "Graph size and run time",
+      "figure": "Tables 9 to 11 (p. 17)",
+      "shows": "Graph statistics, node counts and run time against training samples; CIFAR-10 nodes at 15k, 30k and 45k samples are 1260, 1922 and 2442",
+      "inputs_printed": true
+    },
+    {
+      "name": "Qualitative query and topology runs",
+      "figure": "Figures 2, 3, 6, 7 and 8 (pp. 5, 6, 16, 19)",
+      "shows": "Where queries fall on a binary toy problem, CIFAR-10 topology, topology learning on 2-D point sets, and query spread for Random, Memory and Explorer on Mouse and EMNIST",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Eqs. 4 and 9 print layer l-1 values on the right-hand side; the in-place update order is not printed",
+      "Tie-breaking in the argmax for J_t is not printed",
+      "Explorer period-boundary reading of W - t_p and the zero-or-one position convention are not settled by the text",
+      "Random and Memory query rules are described in words only",
+      "Weights of the pretrained BYOL and Parametric UMAP networks and the CNN architecture are not in the text, so the accuracy cannot be reproduced from the printed model alone",
+      "LPART and A-SOINN are described in prose and by constants (Table 7), not by equations"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Pretrained BYOL (Grill et al. 2020) and Parametric UMAP (Sainburg et al. 2020) networks",
+      "Update rules of LPART (Kim et al. 2020) and A-SOINN (Shen et al. 2011) for the comparison"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg (1987)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter, Grossberg and Rosen (1991)",
+      "relation": "uses"
+    },
+    {
+      "work": "Kim et al. (2020)",
+      "relation": "uses"
+    },
+    {
+      "work": "Kim et al. (2020)",
+      "relation": "compares"
+    },
+    {
+      "work": "Grill et al. (2020)",
+      "relation": "uses"
+    },
+    {
+      "work": "Sainburg et al. (2020)",
+      "relation": "uses"
+    },
+    {
+      "work": "Attenberg and Provost (2011)",
+      "relation": "uses"
+    },
+    {
+      "work": "Huang et al. (2014)",
+      "relation": "uses"
+    },
+    {
+      "work": "Settles (2009)",
+      "relation": "uses"
+    },
+    {
+      "work": "Berger-Tal et al. (2014)",
+      "relation": "uses"
+    },
+    {
+      "work": "Shen et al. (2011)",
+      "relation": "compares"
+    },
+    {
+      "work": "Shen and Hasegawa (2006)",
+      "relation": "compares"
+    },
+    {
+      "work": "Tscherepanow (2010)",
+      "relation": "compares"
+    },
+    {
+      "work": "Loy et al. (2012)",
+      "relation": "compares"
+    },
+    {
+      "work": "Weigl et al. (2016)",
+      "relation": "compares"
+    },
+    {
+      "work": "Hao et al. (2017)",
+      "relation": "compares"
+    },
+    {
+      "work": "Zhang et al. (2018)",
+      "relation": "compares"
+    },
+    {
+      "work": "Iscen et al. (2019)",
+      "relation": "compares"
+    },
+    {
+      "work": "Douze et al. (2018)",
+      "relation": "compares"
+    },
+    {
+      "work": "Stretcu et al. (2019)",
+      "relation": "compares"
+    },
+    {
+      "work": "Kim et al. (2019)",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [
+    "Kim et al. (2020), LPART, for the two uncertainty measures (Section 4.3, p. 5); its constants are in Table 7"
+  ],
+  "key_claims": [
+    {
+      "claim": "MPART beats LPART and A-SOINN in the stated online settings",
+      "page": 8
+    },
+    {
+      "claim": "Density weighting, message passing, and the Memory and Explorer query rules each help",
+      "page": 9
+    },
+    {
+      "claim": "The online topology keeps learning without forgetting",
+      "page": 16
+    },
+    {
+      "claim": "At a fixed total budget, query frequency changes accuracy little",
+      "page": 18
+    }
+  ],
+  "limits_stated": [
+    "Computation is higher than LPART or A-SOINN, although the update cost is low (p. 9)",
+    "The vigilance rho should be set from the input dimension and the compute available (p. 14)",
+    "k_e should be small when many queries are possible; k_d should be small for the total amount of training data, including unlabeled data (p. 14)",
+    "The constants were chosen empirically (p. 14)",
+    "At query frequency 1/500 the EMNIST Letters models collect at most 20 of 26 labels (Figure 4 caption, p. 7)",
+    "At 1/500 or less the model cannot receive labels for some classes unless it selects a sample from each class (p. 6)"
+  ],
+  "open_points": [
+    "The aleatoric case condition in Eq. 7 reads |C| > 1 in the note's table, while the text on p. 5 sets u_a to 0 when no more than one label is observed; the printed case condition is not legible in the extraction and should be checked on p. 5",
+    "Update order for Eqs. 4 and 9 (in-place or from layer l-1) is not printed",
+    "Argmax tie-breaking for J_t is not printed on any page",
+    "Explorer: the period-boundary reading of W - t_p and whether the first position in a period counts as zero or one are not settled",
+    "Budget: Section 5.1 gives B = 1 or 2 per window, Table 2 uses 2, 4 and 20 per 2000 with no totals printed, and Table 12 uses totals of 10, 20 and 100 with schedules containing B = 4, 5, 10, 20 and 50",
+    "Section 6.1 says MPART is highest in every setting except MLP; Table 12 on p. 18 shows A-SOINN higher on Mouse at total 10 (5/5000: 93.6 vs 92.2; 10/10000: 94.4 vs 91.8) and total 20 (10/5000: 94.2 vs 93.9; 20/10000: 94.6 vs 93.4)",
+    "Section 6.1 says MPART with Random beats LPART; Table 1 has LPART higher on Mouse at 1/1000 (82.5 vs 81.0) and 1/500 (89.0 vs 88.3), and on Fashion MNIST at 1/500 (54.6 vs 54.3)",
+    "Trial count: Section 5 says 30 repetitions, Tables 8 to 11 use 10, Table 12 uses 30; Table 1 gives no trial count",
+    "Table 2 prints query frequencies with no total column; implied totals of 10, 20 and 100 come from the 10,000-sample trials",
+    "CNN architecture for Fashion MNIST and EMNIST Letters, the BYOL training source beyond ImageNet pretraining, and the random seed are not printed on any page",
+    "Figure 6 caption names no data source, so the note does not say whether its 2-D point sets are synthetic"
+  ],
+  "lamina": {
+    "kernel": "Bears on the signal function only weakly: no shunting term is printed; the message-passing kernel is the nonnegative edge weight e_ij over graph hops (Eq. 4)",
+    "pathway": "Eq. 4 is a linear weighted sum over neighbours with rate delta, and Eqs. 6 to 9 are tanh transforms; no habituative gates or rate gates appear",
+    "match": "Eq. 1 is the Fuzzy ART match against vigilance rho with choice T_j and a new node on no match, the ART search and reset of the match layer",
+    "learning": "Eq. 2 is the Fuzzy ART winner update with learning rate beta and winning-count increment; Eq. 3 is a co-activation count law for edges",
+    "none_for": "layer, cartword, listparse, kg14, laminart, lightness, fillingin"
+  },
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Claims, predictions, limits (three statements do not match the tables)",
+      "Port assessment (five items missing or to be guessed)",
+      "Index quality (catalog author and year metadata wrong)",
+      "Audit B, equation or value doubts (Eq. 7 case condition)",
+      "Page views (Figure 6 and Explorer period boundary)"
+    ]
+  },
+  "verdict_note": "The equations of MPART are printed (Eqs. 1 to 11, pp. 4 to 7, and Table 6 constants), but every reported simulation needs pretrained BYOL or Parametric UMAP features whose weights are not in the text (p. 14), and the Explorer period-boundary convention in Eq. 11 is not settled by the page (p. 7)."
+}

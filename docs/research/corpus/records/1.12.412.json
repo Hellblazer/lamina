@@ -1,0 +1,344 @@
+{
+ "tumbler": "1.12.412",
+ "title": "How the Basal Ganglia Use Parallel Excitatory and Inhibitory Learning Pathways to Selectively Respond to Unexpected Rewarding Cues",
+ "authors": [
+  "Joshua W. Brown",
+  "Daniel Bullock",
+  "Stephen Grossberg"
+ ],
+ "year": 1999,
+ "venue": "Accepted for publication by the Journal of Neuroscience, MS #1628-99 (no volume or pages printed); also Technical Report CAS/CNS-TR-99-011",
+ "kind": "model",
+ "family": [
+  "learning-laws",
+  "reinforcement-cogem"
+ ],
+ "tags": [
+  "basal-ganglia",
+  "dopamine-burst",
+  "striosome",
+  "pptn",
+  "ventral-striatum",
+  "spectral-timing",
+  "temporal-difference",
+  "reward-prediction",
+  "higher-order-conditioning",
+  "mglur1-calcium-spike",
+  "pallidal-double-inhibition",
+  "integrate-and-fire"
+ ],
+ "summary": "The paper models the responses of substantia nigra pars compacta dopamine cells in classical conditioning: a burst to an unexpected reward or a reward-predicting cue, transfer of the burst to the cue after learning, and a dip when an expected reward is omitted. The circuit has a fast excitatory pathway through the ventral striatum, ventral pallidum and PPTN, and a learned, timed inhibitory pathway through striosomal cells with mGluR1-driven calcium spikes that cancels the burst at the reward time. It simulates eight dopamine task conditions and firing patterns of four cell types. The authors claim it reproduces the listed data and explains more of them than temporal-difference models and the Houk et al. (1995) model.",
+ "named_models": [
+  "spectral timing mechanism (Fiala et al., 1996; simplified in the paper)",
+  "temporal-difference models (Montague et al., 1996; Schultz et al., 1997; Suri and Schultz, 1998), contrasted",
+  "Houk et al. (1995) direct-indirect pathway model, contrasted"
+ ],
+ "mechanisms": [
+  {
+   "name": "Ventral striatal cell S with plastic CS weights",
+   "what_it_does": "CS inputs excite S through adaptive weights W_iS; primary reward enters through W_RS. The weights are trained by the positive and negative reinforcement signals N+ and N- (eqs 1, 2).",
+   "page": 13
+  },
+  {
+   "name": "PPTN cell P with activity-dependent afterhyperpolarization",
+   "what_it_does": "S excites P through a double inhibition via the ventral pallidum; lateral hypothalamic reward excites P. U_P gives habituation or accommodation (eqs 3, 4).",
+   "page": 14
+  },
+  {
+   "name": "Dopamine cell D with tonic average Dbar",
+   "what_it_does": "D receives excitation from P above threshold and tonic input, and is inhibited by the striosomal sum. Departures of D above and below its time average give N+ and N- (eqs 5 to 8).",
+   "page": 14
+  },
+  {
+   "name": "Striosomal spectral timing with calcium spikes",
+   "what_it_does": "Buildup variables x_ij at rates r_j set the time of a calcium spike G_ij Y_ij. A dopamine burst during the spike potentiates the CS-to-striosome weight Z_ij, so the inhibition of D is delayed and tracks the learned spectrum (eqs 9 to 13).",
+   "page": 15
+  },
+  {
+   "name": "Lateral hypothalamic primary-reward input",
+   "what_it_does": "Excites the PPTN and trains the ventral striatum (architecture of Fig 4).",
+   "page": 6
+  },
+  {
+   "name": "Integrate-and-fire spike generation",
+   "what_it_does": "Converts the membrane-potential variables into spike trains for comparison with recorded firing. It is not part of the rate dynamics (eq 14).",
+   "page": 16
+  }
+ ],
+ "equations": {
+  "numbered_count": 14,
+  "state_variables": [
+   "S",
+   "W_iS",
+   "P",
+   "U_P",
+   "D",
+   "Dbar",
+   "N+",
+   "N-",
+   "x_ij",
+   "G_ij",
+   "Y_ij",
+   "Z_ij",
+   "V"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 38,
+  "not_printed": [
+   "initial conditions",
+   "number of training trials in each simulated condition",
+   "random seed and noise sample for the spike trains",
+   "adaptive integration tolerance",
+   "full trial schedules for the Fig 1 and Fig 2 variants",
+   "delay amounts for Fig 2C and Fig 2D",
+   "whether the printed values were fitted, chosen or taken from data"
+  ],
+  "table_page": "17-18"
+ },
+ "integration": {
+  "method": "adaptive-step fourth-order Runge-Kutta for the ODEs; the IAF spike model is first order with a discrete step, and the adaptive output is linearly interpolated to a fixed step before the IAF model is driven",
+  "step": "0.001 s for the IAF model; the adaptive step for the ODEs is not given",
+  "stated_on_page": 16
+ },
+ "simulations": [
+  {
+   "name": "Primary reward alone",
+   "figure": "Fig 1A",
+   "shows": "Dopamine burst at an unexpected reward",
+   "inputs_printed": true
+  },
+  {
+   "name": "Training with CS followed by reward",
+   "figure": "Fig 2B",
+   "shows": "Weak responses to CS and reward during training",
+   "inputs_printed": null
+  },
+  {
+   "name": "Trained, CS and reward",
+   "figure": "Fig 1B",
+   "shows": "Strong burst to CS only, none to reward",
+   "inputs_printed": true
+  },
+  {
+   "name": "Trained, reward omitted",
+   "figure": "Fig 1C",
+   "shows": "Transient depression at the predicted reward time",
+   "inputs_printed": true
+  },
+  {
+   "name": "Higher-order conditioning with CS2 one second before CS",
+   "figure": "Fig 2A",
+   "shows": "Burst only to CS2 after training",
+   "inputs_printed": true
+  },
+  {
+   "name": "Delayed and early reward",
+   "figure": "Fig 2C and 2D",
+   "shows": "Depression at predicted reward then burst at late reward; burst at early reward with no dip",
+   "inputs_printed": false
+  },
+  {
+   "name": "Reward timing varied randomly over plus or minus 200 msec",
+   "figure": "Fig 2E",
+   "shows": "Temporal Mexican-hat pattern of depression around the burst",
+   "inputs_printed": null
+  },
+  {
+   "name": "PPTN response to CS and reward",
+   "figure": "Fig 3A",
+   "shows": "Transient bursts to CS and reward; no response to a later CS when CS2 precedes it",
+   "inputs_printed": true
+  },
+  {
+   "name": "Ventral striatal response and lateral hypothalamic input",
+   "figure": "Fig 3B and 3D",
+   "shows": "Sustained CS-driven activity, then a phasic reward burst; input is a rectangular pulse",
+   "inputs_printed": true
+  },
+  {
+   "name": "Striosomal buildup cell",
+   "figure": "Fig 3C",
+   "shows": "Buildup to a phasic reward response (model cell j = 39)",
+   "inputs_printed": null
+  },
+  {
+   "name": "Striosomal spectral timing",
+   "figure": "Fig 5",
+   "shows": "Suprathreshold calcium of each striosomal cell, giving delayed pulses over about 2 s",
+   "inputs_printed": true
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "SNc burst to an unexpected reward and transfer of the burst to the reward-predicting CS",
+   "source_cited": "Schultz et al., 1997"
+  },
+  {
+   "finding": "Dopamine dip at the expected time of an omitted reward",
+   "source_cited": "Schultz et al., 1997"
+  },
+  {
+   "finding": "Higher-order conditioning: a second CS one second before the CS takes over the burst",
+   "source_cited": "Schultz et al., 1993"
+  },
+  {
+   "finding": "Weak burst to CS and reward during training",
+   "source_cited": "Ljungberg et al., 1992"
+  },
+  {
+   "finding": "Depression at expected reward time with variable reward timing, then burst when reward is late, and burst without dip when reward is early",
+   "source_cited": "Hollerman and Schultz, 1998"
+  },
+  {
+   "finding": "Mexican-hat pattern of depression on either side of the burst under random reward timing",
+   "source_cited": "Schultz et al., 1993 (Fig 2E)"
+  },
+  {
+   "finding": "PPTN phasic responses to CS and reward, and their loss to later CSs in a delay task",
+   "source_cited": "Dormont et al., 1998"
+  },
+  {
+   "finding": "Ventral striatal sustained response from CS to reward, then a phasic reward response",
+   "source_cited": "Schultz et al., 1992"
+  },
+  {
+   "finding": "Striosomal-type buildup to a phasic reward response",
+   "source_cited": "Schultz et al., 1992"
+  },
+  {
+   "finding": "Lateral hypothalamic neuron with a phasic response to glucose reward",
+   "source_cited": "Nakamura and Ono, 1986"
+  }
+ ],
+ "port": {
+  "verdict": "partly",
+  "blockers": [
+   "initial conditions are not printed",
+   "number of training trials per simulated condition is not printed, so reproducing the figures needs guessed values",
+   "full trial schedules for the Fig 1 and Fig 2 variants are not printed, and Figs 2C and 2D give no delay amounts",
+   "random seed and noise sample for the spike trains are not printed",
+   "adaptive integration tolerance is not given",
+   "the working memory input is printed only as a two-state on/off signal; the rising input the authors mention is not printed"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "initial conditions chosen by the porter",
+   "training-trial counts chosen by the porter",
+   "delay amounts for Fig 2C and Fig 2D",
+   "a random seed and noise sampling method",
+   "an integration tolerance for the adaptive solver"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Fiala et al. (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Schmajuk (1989)",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Merrill (1992, 1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Wickens et al. (1996)",
+   "relation": "uses"
+  },
+  {
+   "work": "Gerfen (1992)",
+   "relation": "uses"
+  },
+  {
+   "work": "Takakusaki et al. (1997)",
+   "relation": "uses"
+  },
+  {
+   "work": "Schultz et al. (1992)",
+   "relation": "compares"
+  },
+  {
+   "work": "Dormont et al. (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Montague, Dayan and Sejnowski (1996)",
+   "relation": "compares"
+  },
+  {
+   "work": "Schultz, Dayan and Montague (1997)",
+   "relation": "compares"
+  },
+  {
+   "work": "Suri and Schultz (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Houk, Adams and Barto (1995)",
+   "relation": "compares"
+  },
+  {
+   "work": "Berns and Sejnowski (1998)",
+   "relation": "compares"
+  },
+  {
+   "work": "Contreras-Vidal and Schultz (1997)",
+   "relation": "compares"
+  }
+ ],
+ "verdict_note": "Partly: the Fig 1A simulation (primary reward alone, no CS) is fully specified by the equations, Table 2 and the protocol on p. 16 except the initial values of the state variables, which are not printed anywhere on pp. 13-18, and the adaptive solver tolerance and IAF noise seed are also missing.",
+ "predecessor_needed_for_equations": [],
+ "key_claims": [
+  {
+   "claim": "Two parallel pathways, one fast excitatory and one learned, timed inhibitory through striosomal cells, reproduce the SNc data of Figs 1 and 2 and the PPTN and ventral striatal patterns of Fig 3",
+   "page": 2
+  },
+  {
+   "claim": "The timed inhibition is learned by a spectrum of striosomal buildup rates and calcium spikes, so it tracks the reward time",
+   "page": 9
+  },
+  {
+   "claim": "The model reproduces the higher-order and variable-timing results (Figs 2A to 2E)",
+   "page": 10
+  },
+  {
+   "claim": "The model avoids the problem that a shorter ISI would strengthen all active reward predictions, which the data do not show",
+   "page": 11
+  }
+ ],
+ "limits_stated": [
+  "the maximum delay one spectrum can time is unknown",
+  "spectral timing of one event must be combined with network-level timing",
+  "the model lumps the ventral and dorsal SNc tiers",
+  "the model is phenomenological about intracellular chemistry",
+  "other afferents (SNr-SNc, STN-PPTN, STN-SNc) may also evoke phasic responses",
+  "the predictions (multiple CS convergence on one dopamine cell; CS convergence on one striosomal cell) are stated as untested"
+ ],
+ "open_points": [
+  "final journal citation (volume and pages) is not in the text",
+  "spectrum size n in eq (10) is not set in Table 2 or the text; the Fig 5 caption gives 40 peaks",
+  "the procedure used to tune the simulated dips is not described",
+  "the ISI and reward timings of the Fig 2 variants are not given individually, apart from the one-second CS2 interval of Fig 2A",
+  "the authors report robustness to other peak counts without giving counts or results (p. 9)",
+  "the text cites Hollerman and Schultz as 1995 on p. 10; the Fig 2 captions and reference list give 1998",
+  "the Fig 2E caption citation appears as Schultz et al. 1998 in the indexed text; p. 4 prints Schultz et al. 1993",
+  "axis tick labels on the model panels of Figs 1 and 2 are not legible at the page-view resolution",
+  "Table 1 gives no units or ranges",
+  "catalog author is Joshua W. Brown; the page prints Joshua Brown"
+ ],
+ "lamina": [
+  "kernel: eqs (1), (3), (5) and (9) gate the input by (1 - x), a shunting-type form; the paper does not call it shunting",
+  "pathway: U_P (eq 4) is a habituative gate on the PPTN cell; the rectified [.]^+ terms in eqs (5), (7), (8) and (11) to (13) are rate gates",
+  "learning: eqs (2) and (13) are dopamine-gated learning laws trained by the N+ and N- reinforcement signals (eqs 7, 8)",
+  "none for layer, cartword, listparse, kg14, laminart, lightness, fillingin and match"
+ ],
+ "note_quality": {
+  "verification_verdict": "The note records no single verdict. Equation reconciliation: 14 of 14 rows matched their pages, with no differences. Values: 38 of 38 matched. Two Codex reconciliation passes led to corrections, including the TD characterization on p. 2 and the Fig 2 reward-offset rule.",
+  "sections_flagged_uncertain": [
+   "Uncertain",
+   "Index quality"
+  ]
+ }
+}

@@ -1,0 +1,305 @@
+{
+  "tumbler": "1.12.447",
+  "title": "Visual brain and visual perception: how does the cortex do perceptual grouping?",
+  "authors": [
+    "Stephen Grossberg",
+    "Ennio Mingolla",
+    "William D. Ross"
+  ],
+  "year": 1997,
+  "venue": "Trends in Neurosciences, 20, 106-111",
+  "kind": "review",
+  "family": [
+    "laminar-vision",
+    "boundary-surface-vision"
+  ],
+  "tags": [
+    "boundary-contour-system",
+    "bipole",
+    "illusory-contours",
+    "endstopping",
+    "corticogeniculate-feedback",
+    "layer-6-feedback",
+    "interlaminar-loop",
+    "v1-v2-grouping",
+    "kanizsa",
+    "line-end-grouping"
+  ],
+  "summary": "Grossberg, Mingolla and Ross present a qualitative laminar model of perceptual grouping: a Boundary Contour System circuit spanning LGN, V1 and V2. The model combines layer 3 bipole cooperation with disynaptic inhibition, layer 6 feedback to layer 4 and the LGN, and an interlaminar loop, and treats V2 as a larger-scale copy of V1. Qualitative simulations reproduce data on illusory-contour strength against support ratio and line-end density, V1 and V2 responses to offset gratings, line ends and perpendicular inducers, and a Gestalt ambiguity. The paper prints one membrane equation and no layer equations, constants or integration method.",
+  "named_models": [
+    "Boundary Contour System"
+  ],
+  "mechanisms": [
+    {
+      "name": "bipole cooperation with disynaptic inhibition",
+      "what_it_does": "Layer 3 pyramidal cells excite each other through long-range horizontal connections and inhibit each other through disynaptic inhibition by smooth stellate cells; several horizontal connections share a stellate pool near each target cell.",
+      "page": 3
+    },
+    {
+      "name": "feedforward on-center off-surround from layer 6 to layer 4",
+      "what_it_does": "A narrow excitatory and a broader inhibitory input from layer 6 reach layer 4 through layer 4 inhibitory interneurons, spread over a hypercolumn map of position and orientation.",
+      "page": 3
+    },
+    {
+      "name": "interlaminar loop 4-3-5-6-4",
+      "what_it_does": "Layer 3 feeds layer 6 through layer 5, closing a loop back to layer 4; the text says the loop lets cells across a column act as a unit with shared orientational preference.",
+      "page": 3
+    },
+    {
+      "name": "cooperative-competitive feedback",
+      "what_it_does": "Long-range cooperation and short-range competition act on the column-shared orientational preference; the text says feedback models can inhibit signals weak relative to context and amplify signals strong relative to it.",
+      "page": 5
+    },
+    {
+      "name": "hypercolumn map",
+      "what_it_does": "Layer 6 to layer 4 inhibition is spread across a hypercolumn map of position and orientation.",
+      "page": 3
+    },
+    {
+      "name": "endstopping",
+      "what_it_does": "Layer 6 to layer 4 and layer 6 to LGN inhibition are said to contribute to endstopped responses; no endstopping simulation is shown. The paper cites a 2.8 degree mean inhibitory interaction length in cat area 17 as a data value matching the predicted field.",
+      "page": 4
+    },
+    {
+      "name": "corticogeniculate feedback",
+      "what_it_does": "Layer 6 projects to the LGN with topographic excitation and broader inhibition through LGN interneurons; the Figure 3 caption says this selects, gain-controls and synchronizes LGN cells consistent with the cortical activation they cause.",
+      "page": 3
+    },
+    {
+      "name": "homologous V1 and V2 circuits",
+      "what_it_does": "V1 layer 3 drives V2 layers 4 and 6; the V2 circuit replicates the V1 circuit at a larger spatial scale.",
+      "page": 4
+    },
+    {
+      "name": "half-wave and full-wave rectification",
+      "what_it_does": "Opposite-polarity layer 4 simple-cell outputs are half-wave rectified and converge on layer 3 complex cells; layer 3 complex cells full-wave rectify the image. Both are stated verbally.",
+      "page": 3
+    }
+  ],
+  "equations": {
+    "numbered_count": 0,
+    "state_variables": [
+      "V(t)",
+      "γ_excit(t)",
+      "γ_inhib(t)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 0,
+    "not_printed": [
+      "C_m",
+      "E_excit",
+      "E_inhib",
+      "E_leak",
+      "γ_leak",
+      "kernel widths",
+      "numerical transfer functions",
+      "layer weights"
+    ],
+    "table_page": null
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Figure 1C",
+      "figure": "Figure 1C (p. 2)",
+      "shows": "Perpendicular line-end grouping in a Kanizsa square.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Figure 2A",
+      "figure": "Figure 2A (p. 2)",
+      "shows": "Contour strength against support ratio, rising across three displays; the y-axis has no tick values.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Figure 2B",
+      "figure": "Figure 2B (p. 2)",
+      "shows": "Inverted-U contour strength against line-end number and density, peaking at the middle display; no tick values.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Figures 4A-4C",
+      "figure": "Figure 4A to 4C (p. 4)",
+      "shows": "V1 and V2 responses to the Grosof (offset gratings), von der Heydt (line ends) and Kapadia (perpendicular competition) displays. The text says the comparisons are not quantitative.",
+      "inputs_printed": null
+    },
+    {
+      "name": "Figure 6",
+      "figure": "Figure 6 (p. 5)",
+      "shows": "An ambiguous grouping and its change when horizontal lines are added; no numeric axes.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [
+    {
+      "finding": "Illusory-contour strength rises with support ratio",
+      "source_cited": "Shipley and Kellman 1992"
+    },
+    {
+      "finding": "Inverted-U contour strength with line-end density",
+      "source_cited": "Lesher and Mingolla 1993; Sobiano, Spillman and Bach 1996"
+    },
+    {
+      "finding": "V1 and V2 responses to illusory contours between offset gratings",
+      "source_cited": "Grosof, Shapley and Hawken 1993"
+    },
+    {
+      "finding": "V2 responds to line ends grouped over distance; V1 does not",
+      "source_cited": "von der Heydt et al. 1984"
+    },
+    {
+      "finding": "Mutually perpendicular inducers can prevent groupings in monkey V1; horizontal orientations compete with vertical grouping",
+      "source_cited": "Kapadia et al. 1995"
+    },
+    {
+      "finding": "Gestalt ambiguity changes when horizontal lines are added (the text says the model reproduces the perceptual change)",
+      "source_cited": null
+    },
+    {
+      "finding": "Patch-suppressed responses (discussed, not simulated)",
+      "source_cited": "Born and Tootell 1991; Sillito et al. 1995"
+    }
+  ],
+  "port": {
+    "verdict": "no",
+    "blockers": [
+      "No layer equations, weights, kernel widths or numerical transfer functions are printed.",
+      "Signal functions are verbal only (rectification).",
+      "No model constant is printed; the membrane constants have no values.",
+      "No integration method, step size, initial conditions, duration or convergence criterion is stated."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Transfer-function magnitudes",
+      "Constant values for the membrane terms and kernel widths",
+      "Integration settings"
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Grossberg and Mingolla 1985",
+      "relation": "uses"
+    },
+    {
+      "work": "Cohen and Grossberg 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1984",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Todorovic 1988",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Rudd 1992",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Mingolla 1993",
+      "relation": "uses"
+    },
+    {
+      "work": "Francis, Grossberg and Mingolla 1994",
+      "relation": "uses"
+    },
+    {
+      "work": "Francis and Grossberg 1996",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Somers 1991",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg and Grunewald (in press)",
+      "relation": "uses"
+    },
+    {
+      "work": "Grossberg, Mingolla and Williamson 1995",
+      "relation": "uses"
+    },
+    {
+      "work": "Waxman et al. 1995",
+      "relation": "uses"
+    },
+    {
+      "work": "Heitger et al. 1992",
+      "relation": "compares"
+    },
+    {
+      "work": "Heitger and von der Heydt 1993",
+      "relation": "compares"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "The BCS circuit explains context-sensitive boundary grouping through long-range cooperation, short-range competition, layers, hypercolumn maps, interlaminar feedback and replicated modules at two spatial scales.",
+      "page": null
+    },
+    {
+      "claim": "Feedback models can inhibit strong signals that are weak relative to the image context, and amplify weak signals that are strong relative to it.",
+      "page": 5
+    },
+    {
+      "claim": "Visual persistence and bistable-percept data, with reset times in the hundreds of milliseconds, seem to require feedback and have been explained using it (refs 3, 63, 64).",
+      "page": null
+    },
+    {
+      "claim": "Feedback grouping models can create coherent representations, including fast synchronous binding, that feedforward models cannot (refs 67 to 70).",
+      "page": null
+    },
+    {
+      "claim": "Feedback models give appropriate boundary groupings for synthetic aperture, laser and infrared radar imagery (refs 71, 72). The text also says the refined mechanisms beat earlier versions on radar images; that comparison has no citation.",
+      "page": null
+    }
+  ],
+  "limits_stated": [
+    "The text states no limits of the model.",
+    "Its only scope statement is that cat and monkey data are discussed where they are consistent."
+  ],
+  "open_points": [
+    "Whether this article is the journal version of technical report 1.12.442 is not stated in the text; the 1.12.442 file was not read.",
+    "The Figure 4 and Figure 6 traces have no numeric axes, so the match to the published figures cannot be checked from the page; the figure images are not indexed.",
+    "The radar comparison (refined mechanisms against earlier versions) has no citation.",
+    "The 1.12.442 copy of the membrane equation was not checked against its page.",
+    "The file also holds the concluding portion of a Wilson and Tonegawa piece on CA1 NMDA receptor knockouts; its title and byline are not in the extracted text, and this record does not cover it."
+  ],
+  "lamina": [
+    {
+      "area": "kernel",
+      "how": "The one printed equation is a conductance membrane equation with reversal potentials; the paper gives no shunting-rate form, signal functions with numbers, or constants."
+    },
+    {
+      "area": "pathway",
+      "how": "Bipole cooperation with disynaptic inhibition, the layer 6 to layer 4 feedforward on-center off-surround, and corticogeniculate feedback are wiring terms with signs and spatial ranges given in words only."
+    },
+    {
+      "area": "layer",
+      "how": "Gives the layer-role wiring for layers 3, 4, 5 and 6 (the 4-3-5-6-4 loop) and V1 layer 3 driving V2 layers 4 and 6; no per-layer equations."
+    },
+    {
+      "area": "none",
+      "how": "cartword, listparse, kg14, laminart, lightness, fillingin, match and learning: the paper does not bear on them as stated in the note."
+    }
+  ],
+  "note_quality": {
+    "verification_verdict": null,
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "The paper prints one membrane equation (p. 3, Figure 3 caption) and no layer equations, kernel forms, constants or numerical method, so the equations needed to build the Boundary Contour System circuit are not in this paper; kind stays review because it is a Trends review with qualitative simulations."
+}

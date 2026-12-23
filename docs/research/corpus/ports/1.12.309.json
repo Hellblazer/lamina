@@ -1,0 +1,76 @@
+{
+  "tumbler": "1.12.309",
+  "headline": "No simulation is reported; the nearest computed result is the fuzzy ART and ARTMAP search and match-tracking cycle of Figures 5 and 6, printed as algorithm steps.",
+  "headline_page": "16-18",
+  "one_line": "Encyclopedia review of Adaptive Resonance Theory: its fuzzy ART search cycle is printed as algorithm steps, but no simulation or result is reported.",
+  "equations_complete": false,
+  "state_variables": 4,
+  "missing_total": 7,
+  "missing_constants": 2,
+  "missing_functions_or_kernels": 1,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 2,
+  "missing_numerical_procedure": 2,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 4,
+  "quantitative_target": false,
+  "items": [
+    {
+      "item": "Category choice function T_J (the closest box under the L1 metric, as the paper describes it in words)",
+      "class": "function-or-kernel",
+      "page": 19,
+      "status": "named_source_not_held",
+      "source": "Carpenter and Gjaja (1994), ref 38; not in the collection",
+      "where": "Prose only on p. 19; no formula is printed in this paper"
+    },
+    {
+      "item": "Choice parameter alpha in the fuzzy ART choice function",
+      "class": "constant",
+      "page": 19,
+      "status": "named_source_not_held",
+      "source": "Carpenter and Gjaja (1994), ref 38; not in the collection",
+      "where": "Choice-function parameters are not printed on any of pp. 1-23"
+    },
+    {
+      "item": "Match-tracking gain Gamma in d rho/dt = -(rho - rhobar) + Gamma R r^c",
+      "class": "constant",
+      "page": 18,
+      "status": "named_source_not_held",
+      "source": "1.12.315, Carpenter, Grossberg and Reynolds (1991), ref 37; held, but its note shows only gamma >> 1 (eq 40, p. 20) with no value on any page",
+      "where": "1.12.309 p. 18 prints the symbol with no value"
+    },
+    {
+      "item": "Input patterns A and the order in which they are presented",
+      "class": "input",
+      "page": 16,
+      "status": "no_source",
+      "source": null,
+      "where": "No data set, input sequence or simulation is given; the paper points to no source"
+    },
+    {
+      "item": "Predictive-error signal R: the events that set R = 1 during learning",
+      "class": "input",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": "R is a symbol in the Figure 6 box with no schedule or value"
+    },
+    {
+      "item": "Integration method and step size for the match-tracking ODE",
+      "class": "numerical-procedure",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed on pp. 1-23; no source named"
+    },
+    {
+      "item": "Training run length (number of presentations or epochs) and the stopping rule for a simulation run",
+      "class": "numerical-procedure",
+      "page": null,
+      "status": "no_source",
+      "source": null,
+      "where": "Not printed; the search stopping rule itself is printed (p. 17), but no run length is given"
+    }
+  ]
+}

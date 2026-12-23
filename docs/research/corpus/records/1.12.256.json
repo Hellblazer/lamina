@@ -1,0 +1,102 @@
+{
+  "tumbler": "1.12.256",
+  "title": "Working memories for storage and recall of arbitrary temporal sequences",
+  "authors": ["Gary Bradski", "Gail A. Carpenter", "Stephen Grossberg"],
+  "year": 1992,
+  "venue": null,
+  "kind": "model",
+  "family": ["sequence-working-memory"],
+  "tags": ["store", "repeated-items", "decay-term", "primacy-gradient", "winner-take-all", "preprocessor", "temporal-order-code", "invariant-activity-ratios", "site-recruitment", "top-layer-inhibition"],
+  "summary": "A technical report extending the STORE working-memory model (Sustained Temporal Order REcurrent) to sequences with repeated items. A preprocessor splits each repeat into its own spatial channel, so each repetition enters STORE at a new site, and a winner-take-all repeat field selects the site. A decay term -B x_i added to the STORE activities controls the shape of the primacy gradient. The paper gives closed forms for the first and later activities and the entry activities, simulates gradient shapes for several decay values, and simulates sequences with repeats. It claims that the ratios between stored items stay invariant as new inputs arrive, so chunks can be learned in LTM. Only the core equations (1 and 2) are used in the sequence simulations.",
+  "named_models": ["STORE"],
+  "mechanisms": [
+    {"name": "STORE bottom layer", "what_it_does": "Competitive field of nodes x_i driven by input I_i, top-layer term y_i and decay term -B x_i, with competitive term -x_i x (eq 1).", "page": "p. 4"},
+    {"name": "Top-layer tracking", "what_it_does": "Variables y_i track x_i while the input is off, dy_i/dt = [x_i - y_i] I^c (eq 2).", "page": "p. 4"},
+    {"name": "Decay term", "what_it_does": "The -B x_i term shapes the primacy gradient; larger B gives a more gradual gradient (text states this without proof).", "page": "p. 4-5"},
+    {"name": "Closed-form activities", "what_it_does": "First activity S_1 and later activities S_i in closed form, and node activities at entry, under the condition 1 - B > A (eqs 3 to 5).", "page": "p. 5"},
+    {"name": "Preprocessor for repeats", "what_it_does": "Splits each repeated item into its own channel so each repetition enters STORE at a new site.", "page": "p. 6"},
+    {"name": "Winner-take-all repeat field", "what_it_does": "Random feedforward weights into a field whose activity is governed by eq 6, with feedback inhibition from the STORE top layer.", "page": "p. 8"},
+    {"name": "Site recruitment and blocking", "what_it_does": "A winning field activity above a threshold excites a new STORE site; top-layer inhibition blocks that site until STORE is reset. The threshold and the reset rule are described in words only.", "page": "p. 6"},
+    {"name": "Invariant activity ratios", "what_it_does": "The ratio between previously stored items stays invariant as new inputs arrive, so chunks of variable size can be learned in LTM without destabilizing them.", "page": null}
+  ],
+  "equations": {
+    "numbered_count": 6,
+    "state_variables": ["x_i", "y_i", "r_j"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 6,
+    "not_printed": [
+      "delta_j, the random input strengths of eq 6 (no distribution given; text writes delta_i where eq 6 prints delta_j)",
+      "initial condition of r_j",
+      "threshold T in the feedforward term A[r_ij - T]^+ of Figure 4",
+      "values of the feedback selector in Figure 4",
+      "random weights of the preprocessor",
+      "input durations alpha_i and beta_i used in the simulations"
+    ],
+    "table_page": "p. 5 (Figure 2 grid); p. 7 (Figure 5 caption); p. 8 (eq 6 settings and simulation text)"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "STM gradient shape sweep", "figure": "Figure 2 (p. 5)", "shows": "Stored STM patterns for A = 1.1, 0.3, 0.09, 0.01 and B = 0, 0.35, 0.7, bars normalized to x(t_7); the text says the gradient smooths as B rises for A = 0.09 and 0.01.", "inputs_printed": true},
+    {"name": "Entry of BABBCA", "figure": "Figure 5a (p. 7)", "shows": "Step-by-step entry of the sequence BABBCA in two panels, with four items and seven nodes per item; run with equations (1) and (2) only, A = 0.01, B = 0.7.", "inputs_printed": true},
+    {"name": "Final patterns for four sequences", "figure": "Figure 5b (p. 7)", "shows": "Equilibrated X-node activations for ABACADA, CCCCCCC, AABBCCD and ABCDABC, A = 0.01, B = 0.7, bars grouped by node type. No numeric values printed.", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "Stored primacy, recency and bowed activity patterns in short-term memory", "source_cited": "[3] Bradski, Carpenter and Grossberg (in press), which summarizes the cognitive data; [1] Baddeley 1976 for the experimental literature"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "Repeat extension (eq 6) cannot be integrated: delta_j distribution, initial condition of r_j, threshold T, feedback selector values and preprocessor weights are not printed",
+      "Index mismatch: the text writes delta_i where eq 6 prints delta_j",
+      "Reset of a blocked site is described in words only, with no procedure"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "Numerical method, step size and equilibration criterion (not printed)",
+      "Input timing used in the Figure 5 simulations (not printed)"
+    ]
+  },
+  "builds_on": [
+    {"work": "Bradski, Carpenter and Grossberg 1991", "relation": "extends"},
+    {"work": "Bradski, Carpenter and Grossberg (in press), Neural Computation", "relation": "extends"},
+    {"work": "Grossberg 1973", "relation": "cites-for-equations"}
+  ],
+  "predecessor_needed_for_equations": [
+    "Grossberg 1973, Studies in Applied Math 52, 217-257 (winner-take-all equation 6, taken as in [4])"
+  ],
+  "key_claims": [
+    {"claim": "STORE can now encode arbitrary temporal sequences with repeated items.", "page": "p. 6"},
+    {"claim": "The ratios between previously stored items stay invariant as new inputs arrive, so chunks of variable size can be learned in LTM without destabilizing them.", "page": null},
+    {"claim": "The decay term B gives control over how gradual the primacy gradient is.", "page": "p. 5"},
+    {"claim": "The preprocessor lets a repeated item enter the network as a new site each time.", "page": "p. 6"}
+  ],
+  "limits_stated": [
+    "The repeat field has a finite number of sites; repeated inputs take new sites only until all are used (p. 6).",
+    "Equations 3 to 5 hold under the condition 1 - B > A (p. 5).",
+    "The base STORE model takes inputs without repeats (p. 4)."
+  ],
+  "open_points": [
+    "Venue: the technical report cover (CAS/CNS-92-003, Boston University, February 1992) and the ResearchGate cover (IJCNN, July 1992) disagree; the body gives no venue.",
+    "Proof that larger B gives more gradual gradients: the text says it can be proved, cites nothing for it, and no proof is on the pages.",
+    "Figure 5 simulation sign of B: the printed sign on p. 8 is an equality, and the caption gives B = 0.7.",
+    "Catalog author list gives Gary R. Bradski; the pages print no middle initial."
+  ],
+  "lamina": [
+    "kernel: eq 1 has the competitive term -x_i x (node times the sum of nodes) and the decay term -B x_i; the note does not link these to the shunting rate.",
+    "pathway: the top-layer tracking term in eqs 1 and 2, the decay term -B x_i, and the winner-take-all repeat field of eq 6 gated by I_i.",
+    "match: top-layer inhibition blocks a repeat site until STORE is reset, and the repeat field selects the site; the reset procedure is not given.",
+    "learning: the paper claims invariant activity ratios that let chunks be learned in LTM; no learning law is printed.",
+    "listparse: the preprocessor and STORE architecture is for arbitrary lists (Figure 4, p. 7); the paper does not link it to the listparse circuit.",
+    "cartword, kg14, layer, laminart, lightness, fillingin: none."
+  ],
+  "note_quality": {
+    "verification_verdict": "no verdict line in the note; Audit A changed nothing, and the Audit B and Codex reconciliation corrections are applied in the note",
+    "sections_flagged_uncertain": ["Uncertain", "Index quality", "Equation or value doubts"]
+  },
+  "verdict_note": "The STORE equations (1 to 5, with eq 6 for repeats) are printed, but every reported simulation needs input durations alpha_i and beta_i that the paper gives no numbers for (Figure 1b, p. 4), and the Figure 5 run also needs a numerical method and step size the pages do not state (p. 8), so no simulation is fully printed."
+}

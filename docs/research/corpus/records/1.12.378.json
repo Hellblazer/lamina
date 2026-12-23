@@ -1,0 +1,327 @@
+{
+ "tumbler": "1.12.378",
+ "verdict_note": "The chapter prints no numbered or displayed model equations on any of its 49 pages (p. 11 has only the two unnumbered normalisation formulas inside Figure 1.7, which the note records as not model equations), so it is a theory overview that prints nothing to build, and the STM, MTM and LTM and CogEM equations it names are in other chapters.",
+ "title": "Overview: From Complementary Computing and Adaptive Resonance to conscious awareness",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 2021,
+ "venue": "Conscious MIND Resonant BRAIN, Oxford University Press, Chapter 1 (DOI 10.1093/oso/9780190070557.003.0001)",
+ "kind": "theory-no-equations",
+ "family": [
+  "art-unsupervised",
+  "boundary-surface-vision",
+  "laminar-vision",
+  "list-chunking-masking-field",
+  "reinforcement-cogem",
+  "sequence-working-memory",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "art",
+  "resonance",
+  "cogem",
+  "gated-dipole",
+  "read-circuit",
+  "shunting-on-center-off-surround",
+  "art-matching-rule",
+  "laminar-circuitry",
+  "item-order-rank",
+  "masking-field",
+  "what-where-streams",
+  "conscious-resonance"
+ ],
+ "summary": "A book chapter giving an overview of Grossberg's theory of how the brain learns about a changing world without catastrophic forgetting, and how that learning relates to conscious experience. It surveys illusions, conditioning, working memory and cortical organization, and argues that each is explained by a few mechanisms: shunting on-center off-surround networks, gated dipoles, the ART matching rule and resonance. It prints no equations, no parameter values and no new simulations. It claims that all conscious states are resonant states, and that a linking hypothesis between resonance and qualia must be demonstrated before a theory of consciousness is claimed. It cites earlier models for the equations and the results.",
+ "named_models": [
+  "ART",
+  "CogEM",
+  "LAMINART",
+  "3D LAMINART",
+  "cARTWORD",
+  "LIST PARSE",
+  "READ circuit",
+  "Masking Field"
+ ],
+ "mechanisms": [
+  {
+   "name": "Shunting on-center off-surround network",
+   "what_it_does": "Excitatory self-feedback and inhibitory feedback to other cells; normalizes total activity, suppresses noise and stores activity in short-term memory.",
+   "page": "7 to 9, 12 to 13"
+  },
+  {
+   "name": "Sigmoid signal function",
+   "what_it_does": "Faster than linear at small activity, approximately linear at middle, slower than linear at large; sets whether a network amplifies noise, saturates or chooses a maximum.",
+   "page": "11 to 13"
+  },
+  {
+   "name": "Primacy-gradient working memory",
+   "what_it_does": "Recurrent on-center off-surround networks holding an order pattern, a non-specific gated rehearsal wave, and inhibition of return on each rehearsed item.",
+   "page": "9"
+  },
+  {
+   "name": "ABC theorem and Adaptation Level System",
+   "what_it_does": "A shared adaptation level, the broad off-surround in a brain and the market price in an economy.",
+   "page": "9 to 10"
+  },
+  {
+   "name": "Gated dipole",
+   "what_it_does": "ON (fear) and OFF (relief) channels compete; phasic input habituates the ON transmitter more, so the OFF channel rebounds when the phasic input shuts off.",
+   "page": "22 to 23"
+  },
+  {
+   "name": "READ circuit",
+   "what_it_does": "A recurrent gated dipole whose long-term memory traces sample conditioned cues, so that cues become conditioned reinforcers and an STM baseline holds motivation.",
+   "page": "24"
+  },
+  {
+   "name": "CogEM",
+   "what_it_does": "Sensory cortex, amygdala and prefrontal cortex; drive inputs such as hunger and satiety modulate the amygdala.",
+   "page": "14 to 15, 24 to 25"
+  },
+  {
+   "name": "Sensory-drive heterarchy",
+   "what_it_does": "Drive and sensory cue inputs combine before the competition stage, rather than drives competing first as in a drive hierarchy.",
+   "page": "25"
+  },
+  {
+   "name": "Golden Mean and Inverted U of arousal",
+   "what_it_does": "Arousal on an inverted U; under-arousal raises the threshold and over-arousal lowers it; homeostatic plasticity keeps arousal near the Golden Mean.",
+   "page": "26"
+  },
+  {
+   "name": "Orienting system and nonspecific arousal",
+   "what_it_does": "A bottom-up and top-down mismatch triggers non-specific arousal and a memory search that resets the category.",
+   "page": "16 to 17"
+  },
+  {
+   "name": "Item-Order-Rank working memory with list chunks",
+   "what_it_does": "Three stacked levels; the upper two are Masking Fields; bottom-up adaptive filters and top-down expectations between levels.",
+   "page": "36 to 37"
+  },
+  {
+   "name": "ART matching rule",
+   "what_it_does": "A top-down modulatory on-center off-surround network reads out learned expectations and matches them to bottom-up input; a cell fires with both inputs (two-against-one) and is inhibited with one (one-against-one).",
+   "page": "38"
+  },
+  {
+   "name": "Resonance",
+   "what_it_does": "Reciprocal excitatory feedback between bottom-up and top-down pathways giving synchronized, amplified firing and attentional focus; said to be the substrate of conscious states.",
+   "page": "38"
+  },
+  {
+   "name": "What and Where streams",
+   "what_it_does": "Excitatory matching with match learning in the What stream; inhibitory matching with mismatch learning in the Where stream.",
+   "page": "28 to 30"
+  },
+  {
+   "name": "Laminar cortical circuitry",
+   "what_it_does": "One canonical six-layer circuit said to underlie LAMINART, cARTWORD and LIST PARSE; schematic only.",
+   "page": "31"
+  }
+ ],
+ "equations": {
+  "numbered_count": 0,
+  "state_variables": [
+   "x1 to x6, y1, J, I (gated dipole labels, Figure 1.14)",
+   "x1 to x8, y1, y2, zk7, zk8, Sk (READ circuit labels, Figure 1.15)",
+   "x_i and X_i (normalised pattern, Figure 1.7 column headers)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "Figure 1.5 maximum, equilibrium and minimum activity levels",
+   "Figure 1.9 quenching threshold",
+   "Gated dipole inputs J and I, and transmitter y1",
+   "READ traces zk7 and zk8, and cue input Sk",
+   "ABC terms A, B and C",
+   "Transmitter, gating, learning-rate and vigilance values"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [
+  {
+   "name": "Line neutralisation and tilt aftereffect (Grossberg and Levine 1976)",
+   "figure": null,
+   "shows": "Sustained viewing of near-vertical or near-horizontal lines shifts perceived orientation toward that norm; described as explained and simulated in the cited paper, with no protocol in this chapter.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Gated dipole ON and OFF responses",
+   "figure": "Figure 1.14",
+   "shows": "Schematic traces of the STM variables; the page does not say whether the traces are simulated.",
+   "inputs_printed": false
+  },
+  {
+   "name": "Later ART, LAMINART, cARTWORD, LIST PARSE, READ and Masking Field simulations",
+   "figure": null,
+   "shows": "Named in Chapters 5, 6, 10, 11, 12 and 14; not described in this chapter.",
+   "inputs_printed": false
+  }
+ ],
+ "data_explained": [
+  {
+   "finding": "Peak shift and behavioral contrast in pigeons, argued as a net gradient renormalized by total-activity normalization (schematic only)",
+   "source_cited": "Terrace 1963"
+  },
+  {
+   "finding": "Phonemic restoration: a missing phoneme is heard only when noise, not silence, fills its slot, and a later word can change the percept",
+   "source_cited": "Warren and Warren 1970; Warren and Sherman 1974; Samuel 1981a, 1981b"
+  },
+  {
+   "finding": "Learned helplessness in the two-way shuttlebox and in people",
+   "source_cited": "Seligman and Maier 1967; Maier and Seligman 1976"
+  },
+  {
+   "finding": "Blocking and unblocking in Pavlovian conditioning",
+   "source_cited": "Kamin (no year given)"
+  },
+  {
+   "finding": "Partial reinforcement acquisition effect, attributed to rebounds from disconfirmed expectation; described in prose without values",
+   "source_cited": "none cited for the partial-reward result itself"
+  },
+  {
+   "finding": "Attention before visual, auditory and somatosensory learning, and learning without attention; attention and synchronous oscillation; synchrony and consciousness. Reported as support for CLEARS predictions, with no data shown",
+   "source_cited": "Ahissar and Hochstein 1998; Ito, Westheimer and Gilbert 1998; Lu and Dosher 2004; Gao and Suga 1998; Krupa, Ghazanfar and Nicolelis 1999; Parker and Dostrovsky 1999; Watanabe, Nanez and Sasaki 2001; Buschman and Miller 2007; Engel, Fries and Singer 2001; Gregoriou et al. 2009, 2014; Pollen 1999; Lamme 2006; Llinas et al. 1998; Singer 1998"
+  },
+  {
+   "finding": "Split-brain and cerebral dominance results used to motivate complementary computing",
+   "source_cited": "Sperry 1964; Gazzaniga 1967; Jackson 1874"
+  }
+ ],
+ "port": {
+  "verdict": "not-a-model",
+  "blockers": [
+   "The chapter describes building blocks in words and schematic figures; it does not specify a circuit that could be rebuilt",
+   "No equations printed for the STM, MTM and LTM laws, CogEM, ART or the gated dipole algebra",
+   "No parameter value given for any named symbol (J, I, y1, x1 to x8, zk7, zk8, Sk, ABC terms)",
+   "No numerical method, step size or simulation protocol",
+   "Wiring is given only as the signs of connections the text names, with no wiring specification beyond the descriptions"
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "Equations for the STM, MTM and LTM laws (Chapter 2)",
+   "Gated dipole algebra and CogEM model (Chapter 13)",
+   "ART search and matching-rule equations and results (Carpenter and Grossberg 1987a; Chapters 5 and 6)",
+   "Transmitter rates, gating thresholds, signal-function constants, learning rates, vigilance parameter and step size, from the source articles",
+   "Equations for LIST PARSE and cARTWORD (Chapters 12 and 13)"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1971a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1972a, 1972b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Schmajuk 1987",
+   "relation": "uses"
+  },
+  {
+   "work": "Carpenter and Grossberg 1987a",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1973, 1978d, 1978e",
+   "relation": "uses"
+  },
+  {
+   "work": "Tononi 2004, 2012, 2015",
+   "relation": "compares"
+  },
+  {
+   "work": "Dehaene 2014",
+   "relation": "compares"
+  },
+  {
+   "work": "Damasio 1999",
+   "relation": "compares"
+  },
+  {
+   "work": "Koch and Tsuchiya 2007",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Chapter 2 of the book (STM, MTM and LTM laws)",
+  "Chapter 13 of the book (CogEM model and gated dipole algebra)",
+  "Chapters 5, 6, 12 and 13 of the book (ART results and matching rule)",
+  "Carpenter and Grossberg 1987a (ART matching rule)"
+ ],
+ "key_claims": [
+  {
+   "claim": "All conscious states are resonant states, but not all resonant states are conscious",
+   "page": "38, 42 to 43"
+  },
+  {
+   "claim": "Complementary processing streams are the functional units of the brain, with laminar cortical circuitry as the second computational paradigm",
+   "page": "32"
+  },
+  {
+   "claim": "The ART matching rule solves the stability-plasticity dilemma",
+   "page": "38"
+  },
+  {
+   "claim": "A small set of neural mechanisms (shunting networks, gated dipoles, the matching rule and resonance) explains perception, conditioning, working memory and action",
+   "page": "1"
+  },
+  {
+   "claim": "A linking hypothesis between resonant brain dynamics and qualia must be demonstrated before a theory of consciousness is claimed",
+   "page": "44"
+  }
+ ],
+ "limits_stated": [
+  "ART is not a theory of everything",
+  "Some brain dynamics, notably spatial and motor ones, admit no resonance",
+  "A link between resonance and conscious qualia has to be demonstrated before the claim to a theory of consciousness is made",
+  "Mental-disorder explanations (ADHD, schizophrenia, autism) are offered as proposals, not tests",
+  "The chapter gives no wiring specification beyond the descriptions it gives"
+ ],
+ "open_points": [
+  "The text does not settle whether the signal functions in Figures 1.7 to 1.9 match the published forms",
+  "Model equations for CogEM, ART and the STM, MTM and LTM laws are in other chapters and are not in this one",
+  "The statement that all main predictions of ART have been supported is not checked; the chapter names experimental support only for specific CLEARS predictions",
+  "Labels in Figures 1.12, 1.13, 1.16, 1.17, 1.18 and 1.21 were not checked against the image in the segment 2 pass, except Figure 1.12",
+  "Dates and author-year citations in the Relations section were not checked against the reference list",
+  "Figure 0.1, cited on pp. 32 and 33, has no caption on any page",
+  "Edelman and Tononi are cited as 2008 and 2000 in one sentence on p. 48, as printed"
+ ],
+ "lamina": {
+  "kernel": "Shunting on-center off-surround network with sigmoid signal function and total-activity normalization (pp. 7 to 9, 12 to 13); Figure 1.7 gives the normalised-pattern formulas, the only printed formulas.",
+  "pathway": "Gated dipole with habituating transmitters (pp. 22 to 23) and the READ circuit (p. 24), described in words; learning laws are named but not printed.",
+  "layer": "Six-layer laminar schematic (Figure 1.20, p. 31); no layer-level equations are given.",
+  "cartword": "Named as the Chapter 12 speech model, in one sentence (p. 31); phonemic restoration (Figure 1.22, p. 35) is the only recorded-speech data.",
+  "listparse": "Item-Order-Rank working memory with list chunks and Masking Fields, pp. 36 to 37, Figures 1.23 and 1.24 (schematics).",
+  "laminart": "Named as the laminar model for 3D vision and figure-ground separation (Chapter 11) and for learning without attention (Chapter 10, pp. 45 to 46).",
+  "match": "ART matching rule as a top-down on-center off-surround match with two-against-one and one-against-one firing (p. 38, Figure 1.25); mismatch triggers non-specific arousal and memory search (pp. 16 to 17).",
+  "learning": "What and Where match and mismatch learning rules (Table 1.2, p. 30), stated in words only; no learning-law equations are printed.",
+  "lightness": "Cross-reference only: total-activity normalization is said to give brightness constancy and contrast in Chapter 4 (p. 19).",
+  "fillingin": "Cross-reference only: Chapter 4 is said to address neon colour spreading and filling-in (p. 48); no equations here."
+ },
+ "note_quality": {
+  "verification_verdict": "pass (gate run after the segment 3 edits, 0 failures; merge repair check corrected 2 page citations)",
+  "sections_flagged_uncertain": [
+   "Uncertain: signal-function forms in Figures 1.7 to 1.9",
+   "Uncertain: breadth of ART prediction support",
+   "Uncertain: model equations for CogEM, ART and the STM, MTM and LTM laws are in other chapters",
+   "Uncertain: figure labels not checked in the segment 2 pass (Figures 1.13, 1.16, 1.17, 1.18, 1.21); Relations dates not checked against the reference list",
+   "Pages to view: p. 32 (Figure 1.21) not verified against the image in the segment 2 pass"
+  ]
+ }
+}

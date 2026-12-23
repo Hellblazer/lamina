@@ -1,0 +1,39 @@
+{
+  "tumbler": "1.12.271",
+  "headline": "The headline simulation is the STORE 2 run of Fig. 4 (PDF p. 6): seven inputs in sequence, with steady-state activities normalized by total activity at t_7, across input strength A and decay B.",
+  "headline_page": "6",
+  "page_checked": true,
+  "has_simulation": true,
+  "equations_complete": true,
+  "state_variables": 14,
+  "missing_constants": 0,
+  "missing_functions_or_kernels": 0,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 1,
+  "missing_total": 2,
+  "printed_items": 9,
+  "resolved_by_held": 0,
+  "named_source_not_held": 0,
+  "no_source": 2,
+  "quantitative_target": true,
+  "one_line": "Sustained-order working-memory model (STORE 2) whose Fig. 4 simulation shows activity gradients across input strength A and decay B; the equations, A and B values, and initial conditions are printed, but the input durations and integration procedure are not.",
+  "items": [
+    {
+      "item": "Integration method, step size, tolerance, run length and stopping rule (or equilibrium rule) for the seven-input steady-state run",
+      "class": "numerical-procedure",
+      "page": 6,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Input durations alpha_i and inter-input intervals beta_i for the seven-input Fig. 4 run (the Section 4 values, 10 to 40 and 50, belong to a separate STORE 1 run and the paper does not name them as the Fig. 4 source)",
+      "class": "input",
+      "page": 6,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "tumbler": "1.89.30",
+  "title": "Integrating Temporal Difference Methods and Self-Organizing Neural Networks for Reinforcement Learning With Delayed Evaluative Feedback",
+  "authors": ["Ah-Hwee Tan", "Ning Lu", "Dan Xiao"],
+  "year": 2008,
+  "venue": "IEEE Transactions on Neural Networks, vol. 19, no. 2, pp. 230-244",
+  "kind": "model",
+  "family": ["reinforcement-cogem", "art-unsupervised"],
+  "tags": ["td-falcon", "falcon", "fuzzy-art", "q-learning", "sarsa", "minefield", "delayed-reward", "bounded-q-learning", "epsilon-greedy", "softmax", "bp-q", "direct-ndp"],
+  "summary": "TD-FALCON extends the FALCON fuzzy ART network so that Q-values sit in its reward field, letting one network learn state-action values and select actions without a separate Q-table. The authors give bounded Q-learning and SARSA rules that keep Q in [0,1] and test them on a 16 by 16 minefield with ten mines. TD-FALCON reaches 90 percent success in about 1000 trials under immediate and delayed reward, against about 40 000 trials for a backpropagation Q-learner. The reactive R-FALCON stays near zero under delayed reward. Most of the method is printed as equations and Table II values; the softmax temperature and several policy and encoding details are not given.",
+  "named_models": ["TD-FALCON", "FALCON", "R-FALCON", "Q-FALCON", "BQ-FALCON", "S-FALCON", "BS-FALCON", "BP-Q", "direct NDP", "fuzzy ART"],
+  "mechanisms": [
+    {"name": "FALCON category choice", "what_it_does": "Winner-take-all choice over F2 nodes by a sum over three channels of fuzzy AND activity divided by choice parameter plus weight norm (Eq. 1).", "page": 4},
+    {"name": "Activity readout and match test", "what_it_does": "Readout x^ck AND w_J^ck (Eq. 2) and per-channel match against vigilance rho^ck (Eq. 3); mismatch resets the choice for the current input.", "page": 5},
+    {"name": "Match tracking", "what_it_does": "A motor or reward mismatch raises sensory vigilance until a node resonates or the uncommitted node is taken; no numerical increment is given.", "page": 5},
+    {"name": "Template learning", "what_it_does": "Weights move toward the fuzzy AND of input and old weight at rate beta^ck (Eq. 4).", "page": 5},
+    {"name": "Complement coding", "what_it_does": "Reward is coded (r, 1-r) and action nodes as (a_i, 1-a_i).", "page": 4},
+    {"name": "Reward-field Q readout", "what_it_does": "Q(s,a) is read as x_1 over the sum of x_1 and x_2 in the reward field (Eqs. 6, 7).", "page": 6},
+    {"name": "Epsilon-greedy and softmax action selection", "what_it_does": "Epsilon-greedy with decaying epsilon (probabilities given in a display) and softmax over Q with temperature tau (Eq. 8).", "page": 6},
+    {"name": "Q-learning TD error", "what_it_does": "TD error r + gamma max Q(s',a') - Q(s,a) (Eq. 10), applied as an additive update (Eq. 9).", "page": 7},
+    {"name": "Threshold and bounded Q-learning", "what_it_does": "Threshold clipping of Q to [0,1] (Eq. 11) and the bounded update DeltaQ = alpha TD_err (1 - Q) (Eqs. 12, 13), with a lemma that keeps Q in [0,1] under stated conditions.", "page": 7},
+    {"name": "Bounded SARSA", "what_it_does": "Bounded update using the next Q from the behaviour policy, DeltaQ = alpha (r + gamma Q(s',a') - Q(s,a)) (1 - Q) (Eqs. 17, 18).", "page": 8},
+    {"name": "Immediate utility reward", "what_it_does": "Reward utility 1/(1 + rd) for each immediate step, rd the remaining distance to the target (Eq. 19).", "page": 8}
+  ],
+  "equations": {
+    "numbered_count": 19,
+    "state_variables": ["Q(s,a)", "TD_err", "T_j", "x^c1", "x^c2", "x^c3", "w_j^ck"],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 17,
+    "not_printed": ["softmax temperature tau", "epsilon floor 0.005 (text only, not in Table II)", "hybrid policy rule and parameter", "direct NDP learning rates, decay schedules and network sizes", "BP-Q settings beyond the best-performing values in the text"],
+    "table_page": 8
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {"name": "Immediate-reward minefield", "figure": "Figs. 2 to 4", "shows": "Success rate, normalized steps and category node count for R-FALCON, Q-, BQ-, S- and BS-FALCON over 3000 trials in ten experiments", "inputs_printed": true},
+    {"name": "Delayed-reward minefield", "figure": "Figs. 5 to 7", "shows": "Success rate, normalized steps and node count; reward only at target or mine; R-FALCON near zero success", "inputs_printed": true},
+    {"name": "BP-Q comparison", "figure": "Fig. 8", "shows": "Success rate over 100 000 trials across ten experiments, immediate and delayed reward; BP-Q crosses 90 percent near 40 000 trials (immediate) and about 32 000 (delayed), read from figure", "inputs_printed": true},
+    {"name": "Direct NDP comparison", "figure": null, "shows": "Success levels in text: about 90 percent after 30 000 trials and about 95 percent after 50 000 in successful runs; some runs do not converge", "inputs_printed": false},
+    {"name": "Computing time and complexity", "figure": "Tables III to VI", "shows": "Per-cycle time orders, per-step and total run times on a 1.6 GHz notebook with 512 MB", "inputs_printed": true}
+  ],
+  "data_explained": [
+    {"finding": "R-FALCON success stays near zero under delayed reward", "source_cited": "the paper's own simulation (Section VI.C, p. 10); the paper explains it by R-FALCON learning only when it reaches the target or a mine"}
+  ],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "softmax temperature tau has no value on any page",
+      "the hybrid policy is described in one sentence on p. 3 with no rule or parameter",
+      "the target-bearing encoding scheme (eight values) is not given",
+      "tie-breaking when two F2 choice values are equal is not given",
+      "the mine placement rule is not given (configuration is random per trial)",
+      "the units or scale of rd in Eq. 19 are not stated",
+      "direct NDP is described in prose with no equations or update rules"
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "a value for the softmax temperature tau",
+      "the rule for the hybrid policy, or a decision to omit it",
+      "the bearing quantization and tie rule, which a port would have to guess",
+      "direct NDP update rules, which this paper does not give"
+    ]
+  },
+  "builds_on": [
+    {"work": "Carpenter and Grossberg 1987", "relation": "extends"},
+    {"work": "Carpenter, Grossberg and Rosen 1991", "relation": "uses"},
+    {"work": "Tan 2004", "relation": "extends"},
+    {"work": "Watkins 1989; Watkins and Dayan 1992", "relation": "uses"},
+    {"work": "Rummery and Niranjan 1994", "relation": "uses"},
+    {"work": "Sun, Merrill and Peterson 2001", "relation": "uses"},
+    {"work": "Sun, Merrill and Peterson 2001", "relation": "compares"},
+    {"work": "Ueda et al. 2005", "relation": "compares"},
+    {"work": "Ninomiya 2002", "relation": "compares"},
+    {"work": "Si, Yang and Liu 2004", "relation": "compares"},
+    {"work": "Gordan and Subramanian 1997", "relation": "compares"}
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {"claim": "TD-FALCON reaches 90 percent success within about 1000 trials under both immediate and delayed reward", "page": 2},
+    {"claim": "The bounded rule keeps Q-values within 0 to 1 under the lemma's conditions", "page": 7},
+    {"claim": "BQ-FALCON and BS-FALCON produce a more compact set of category nodes than Q-FALCON and S-FALCON", "page": 10},
+    {"claim": "TD-FALCON learns the minefield task faster than gradient-descent Q-learning and direct NDP, in both immediate and delayed reward", "page": 14},
+    {"claim": "ART-based systems appear to give better incremental learning and convergence than gradient-descent methods, stated as an observation", "page": 14}
+  ],
+  "limits_stated": [
+    "Convergence of TD learning with a function approximator is an open problem",
+    "Q-values must lie in [0,1], which restricts the reward function and TD parameters usable directly",
+    "When discounted sums of future rewards fall far outside [0,1], TD-FALCON may lack sensitivity to learn Q accurately",
+    "The lemma requires rewards in [0,1], alpha at most 1/2, gamma at most 1, and initial Q in [0,1]",
+    "The delayed-reward scheme uses no negative values",
+    "The action set is discrete and the task is small",
+    "TD-FALCON may create too many category nodes, which lowers efficiency",
+    "Direct NDP does not always converge; its action-network outputs may saturate at plus or minus 1"
+  ],
+  "open_points": [
+    "Which policy produced each reported FALCON figure: the text gives decaying epsilon-greedy (p. 9) and no figure is said to use softmax",
+    "The hybrid policy has no rule or parameter",
+    "Softmax temperature tau has no value on any page",
+    "Simulation step size and numerical method are not printed; the model is discrete",
+    "Exact curve values in Figs. 2 to 8 are not in the text; readings from the figures are approximate",
+    "Mine placement rule, target-bearing encoding, tie-breaking rule and the units of rd in Eq. 19 are not settled by the page"
+  ],
+  "lamina": [
+    "match: FALCON choice, per-channel match test and match tracking with vigilance reset (Eqs. 1 to 3, pp. 4 to 5) are a fuzzy ART search and reset",
+    "learning: fuzzy ART template update (Eq. 4) and the TD Q-value learning rules (Eqs. 9 to 18) are learning laws of the same family",
+    "pathway: the bounded Q-learning and SARSA updates (Eqs. 12, 18) and the reward-field readout (Eq. 6) are a gated readout and a learning law in the terms sense"
+  ],
+  "note_quality": {
+    "verification_verdict": "no single verdict recorded; Audit A, Audit B and two Codex reconciliation passes are recorded, with corrections applied in the note",
+    "sections_flagged_uncertain": ["Uncertain"]
+  },
+  "verdict_note": "TD-FALCON's equations are printed (Eqs. 1 to 19, pp. 4 to 8), but the eight-value target-bearing input encoding that every minefield simulation uses is not given on p. 8 or anywhere else, so a port must choose it from outside the paper."
+}

@@ -1,0 +1,343 @@
+{
+ "tumbler": "1.12.366",
+ "title": "Processing of Expected and Unexpected Events During Conditioning and Attention: A Psychophysiological Theory",
+ "authors": [
+  "Stephen Grossberg"
+ ],
+ "year": 1982,
+ "venue": "Psychological Review, 89(5), 529-572",
+ "kind": "model",
+ "family": [
+  "attention-and-search",
+  "learning-laws",
+  "reinforcement-cogem",
+  "shunting-network-theory"
+ ],
+ "tags": [
+  "gated-dipole",
+  "antagonistic-rebound",
+  "attentional-orienting-subsystems",
+  "sigmoid-signal",
+  "noise-saturation",
+  "overshadowing",
+  "blocking-unblocking",
+  "latent-inhibition",
+  "overexpectation",
+  "expectancy-feedback",
+  "arousal-burst",
+  "p300-prediction"
+ ],
+ "summary": "The paper proposes a psychophysiological theory of classical conditioning and attention that splits short-term memory from long-term memory. It builds an attentional subsystem that resonates to expected events and an orienting subsystem that is disinhibited by mismatches and resets short-term memory, using gated dipoles, shunting networks with sigmoid signals, and LTM-gated expectancies. It argues that formal models of Pearce and Hall (1980), Mackintosh (1975) and Rescorla-Wagner contain internal paradoxes or explain less. It gives qualitative accounts of overshadowing, blocking and unblocking, latent inhibition, overexpectation, extinction, and secondary conditioning, and predicts P300, N200 and CNV evoked potentials. It reports no new experiment and no simulation.",
+ "named_models": [
+  "gated dipole",
+  "attentional and orienting subsystems",
+  "Rescorla-Wagner model",
+  "Wagner and Rescorla extension",
+  "Pearce and Hall model",
+  "Mackintosh (1975) model",
+  "Wagner (1976, 1978) model",
+  "Frey and Sears (1978) cusp model",
+  "Sutton and Barto (1981) model"
+ ],
+ "mechanisms": [
+  {
+   "name": "Gated dipole",
+   "what_it_does": "On and off channels each carry a signal of an STM trace, multiplied by a slowly accumulating transmitter Z (T = S Z); sudden offset of input leaves the on-channel depleted so the off-channel wins briefly, giving antagonistic rebound.",
+   "page": "10-11"
+  },
+  {
+   "name": "Off-rebound size and threshold",
+   "what_it_does": "Off-rebound after a sustained input J and arousal increment is ABJ(dI - A) / ((A + I + J)(A + I)) (Eq 9, derived under a linear signal). Rebound threshold g(I, J) under the sigmoid approximated by w^2 (Eqs 12, 13).",
+   "page": "11, 19"
+  },
+  {
+   "name": "Feedback expectancy",
+   "what_it_does": "Level F2 feeds back to F1 through LTM traces: E_i = sum_j S_j Z_ji (Eqs 10, 11).",
+   "page": "12"
+  },
+  {
+   "name": "Mismatch-gated arousal burst",
+   "what_it_does": "A mismatch of feedforward input U and expectancy E attenuates STM across F1, releasing the arousal source alpha, which excites a nonspecific burst to F2.",
+   "page": "13"
+  },
+  {
+   "name": "STM reset and resonance",
+   "what_it_does": "Mismatch resets F2 by antagonistic rebound of gated dipoles; a match amplifies STM across F1 and F2 (resonance), which drives LTM learning.",
+   "page": "13-14"
+  },
+  {
+   "name": "Shunting competitive network with sigmoid signal",
+   "what_it_does": "On-center off-surround shunting networks with feedback give contrast enhancement, normalization and noise suppression; the signal is f(w) = w^2/(1 + w^2), resolving the noise-saturation dilemma.",
+   "page": "15-20"
+  },
+  {
+   "name": "Adaptive filter and LTM gating",
+   "what_it_does": "Filter output T_j = sum_i S_i Z_ij.",
+   "page": "15"
+  },
+  {
+   "name": "Conditionable cue pathway with gated feedback",
+   "what_it_does": "Cholinergic LTM pathway feeding a gated feedback dipole (chemical identities assumed).",
+   "page": "21"
+  },
+  {
+   "name": "Drive representation dipole",
+   "what_it_does": "Complementary positive and negative drive inputs compete in a dipole field.",
+   "page": "23"
+  },
+  {
+   "name": "Polyvalent cell firing",
+   "what_it_does": "In the sensory field, a polyvalent cell fires only when a cue input and an incentive-motivation input arrive together; motivational cells fire when cue-plus-drive-plus-arousal input exceeds threshold.",
+   "page": "28-29"
+  },
+  {
+   "name": "Shock-onset expressions",
+   "what_it_does": "Gradual shock of intensity J acts as f(J + I) Z; sudden shock as f(J + I) B with B > Z, since transmitter is fully accumulated.",
+   "page": "35"
+  }
+ ],
+ "equations": {
+  "numbered_count": 14,
+  "state_variables": [
+   "S (STM signal)",
+   "Z (transmitter or LTM trace)",
+   "T (transmitter release)",
+   "E (expectancy)",
+   "V_A, V_B (associative strengths)",
+   "alpha (associability)",
+   "lambda (US intensity)",
+   "I (arousal)",
+   "J (input)"
+  ],
+  "has_appendix_of_equations": null
+ },
+ "parameters": {
+  "printed_count": 0,
+  "not_printed": [
+   "A",
+   "B",
+   "alpha",
+   "c",
+   "QT (quenching threshold)",
+   "lambda",
+   "I",
+   "delta I",
+   "J",
+   "transmitter production rate",
+   "feedback-inhibition coefficient",
+   "release coefficient"
+  ],
+  "table_page": null
+ },
+ "integration": {
+  "method": null,
+  "step": null,
+  "stated_on_page": null
+ },
+ "simulations": [],
+ "data_explained": [
+  {
+   "finding": "Overshadowing by a salient cue, including single-trial and salience-dependent overshadowing",
+   "source_cited": "Kamin 1968, 1969; Mackintosh 1971, 1976; Mackintosh and Reese 1979"
+  },
+  {
+   "finding": "Blocking and unblocking by a surprising omission of a second shock",
+   "source_cited": "Dickinson, Hall and Mackintosh 1976"
+  },
+  {
+   "finding": "Double-shock experiment, Groups 1 to 4 and Part 3 test",
+   "source_cited": "Mackintosh, Bygrave and Picton 1977"
+  },
+  {
+   "finding": "Selective effects of food versus shock on associability",
+   "source_cited": "Dickinson and Mackintosh 1979"
+  },
+  {
+   "finding": "Latent inhibition in a stage design",
+   "source_cited": "Hall and Pearce 1979"
+  },
+  {
+   "finding": "Overexpectation with four CER groups",
+   "source_cited": "Experiment not cited in the paper; analysed by Wagner and Rescorla 1972"
+  },
+  {
+   "finding": "Kamin CER data with noise and light-noise compounds, Groups Y and Z",
+   "source_cited": "Kamin 1969"
+  },
+  {
+   "finding": "Key-pecking generalization on green versus black backgrounds",
+   "source_cited": "Newman and Baron 1965; Newman and Benefeld (cited in Honig 1970)"
+  },
+  {
+   "finding": "Extinction, conditioned emotional and avoidance responses, conditioned relief, and secondary conditioning",
+   "source_cited": null
+  },
+  {
+   "finding": "Inverted U effects and analgesic effect of shock reduction",
+   "source_cited": "Berlyne 1969; Campbell and Kraeling 1953"
+  },
+  {
+   "finding": "Shock onset rate and reinforcement",
+   "source_cited": "Church 1969; Miller 1960"
+  },
+  {
+   "finding": "Latent inhibition, overexpectation and single-trial overshadowing as stated in the paper's list of five phenomena that Pearce and Hall (1980) cannot explain (including low associability restored in a novel context and a surprising event soon after a trial affecting that trial)",
+   "source_cited": "Dexter and Merrill 1969; Lantz 1973; Lubow, Rifkin and Alek 1976; Kremer 1979; Wagner, Rudy and Whitlow 1973"
+  }
+ ],
+ "port": {
+  "verdict": "no",
+  "blockers": [
+   "No differential equations for STM activity, transmitter Z, or the LTM laws are printed; they are stated in words or referred to Grossberg 1980, 1981b, 1982a.",
+   "Transmitter production and depletion rate laws are given in words only (Section 13, p. 9; Section 43, p. 35).",
+   "Shunting membrane equations of the competitive field are referred to Grossberg 1980 (Appendices C, D) and 1981a.",
+   "Arousal burst amplitude and time course are not given.",
+   "Values of A, B, alpha, c and the quenching threshold QT are not printed on any page.",
+   "No numerical method or step size is stated.",
+   "The quantitative LTM trace growth rule is absent; only the qualitative simultaneous-activity condition (p. 23) is given.",
+   "Chemical identities (cholinergic LTM, catecholaminergic gates) are assumptions and the paper says they may have to change; their rate laws are not given."
+  ],
+  "what_a_port_needs_from_elsewhere": [
+   "ODE forms of the STM, transmitter and LTM laws from Grossberg 1980, 1981b, 1982a",
+   "Shunting membrane equations from Grossberg 1980 (Appendices C and D) and 1981a",
+   "Derivation of the sigmoid case of the gated dipole rebound from Grossberg 1980 (Appendix E) and 1982a"
+  ]
+ },
+ "builds_on": [
+  {
+   "work": "Grossberg 1971, 1972a, 1975",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1972b",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg 1980",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1981a",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1981b",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1982a",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1973",
+   "relation": "cites-for-equations"
+  },
+  {
+   "work": "Grossberg 1972c",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Pepe 1971",
+   "relation": "uses"
+  },
+  {
+   "work": "Grossberg and Levine 1975; Levine and Grossberg 1976",
+   "relation": "uses"
+  },
+  {
+   "work": "Pearce and Hall 1980",
+   "relation": "compares"
+  },
+  {
+   "work": "Mackintosh 1975",
+   "relation": "compares"
+  },
+  {
+   "work": "Rescorla and Wagner 1972",
+   "relation": "compares"
+  },
+  {
+   "work": "Wagner and Rescorla 1972",
+   "relation": "compares"
+  },
+  {
+   "work": "Wagner 1976, 1978",
+   "relation": "compares"
+  },
+  {
+   "work": "Frey and Sears 1978",
+   "relation": "compares"
+  },
+  {
+   "work": "Sutton and Barto 1981",
+   "relation": "compares"
+  },
+  {
+   "work": "Routtenberg 1968",
+   "relation": "compares"
+  }
+ ],
+ "predecessor_needed_for_equations": [
+  "Grossberg 1980 (Appendices C, D, E)",
+  "Grossberg 1981a",
+  "Grossberg 1981b",
+  "Grossberg 1982a",
+  "Grossberg 1973 (noise-saturation proof)"
+ ],
+ "key_claims": [
+  {
+   "claim": "Splitting STM from LTM into an attentional subsystem that resonates to expected events and an orienting subsystem disinhibited by mismatch resolves internal paradoxes in the Pearce and Hall and Mackintosh models.",
+   "page": "2-3"
+  },
+  {
+   "claim": "The proposed mechanisms explain all five phenomena that Pearce and Hall (1980) say their model cannot explain.",
+   "page": "4, 31-36"
+  },
+  {
+   "claim": "A gated dipole with a slow transmitter gate yields an on-response to cue onset and antagonistic rebound at offset or at an arousal burst.",
+   "page": "10-11"
+  },
+  {
+   "claim": "Sudden shock can be more negatively reinforcing than gradual shock, because it meets fully accumulated transmitter (B > Z).",
+   "page": "35"
+  },
+  {
+   "claim": "The formal models (Pearce and Hall, Rescorla-Wagner, Mackintosh) either contradict themselves or explain less.",
+   "page": "2-4"
+  }
+ ],
+ "limits_stated": [
+  "The theory cannot be derived from first principles in this article (Section 8, pp. 6-7).",
+  "Eq 8 cannot be strictly correct, according to the paper (p. 7).",
+  "Eq 9 was derived under a linear signal function (Section 22, p. 18).",
+  "The STM transformations cannot be understood without a mathematical tool, referred to Grossberg 1980, 1981a, 1981b, 1982a (Section 22, p. 18).",
+  "The chemical identifications (dopamine or noradrenaline, acetylcholine) may eventually have to be changed (Section 27, p. 22).",
+  "The quenching threshold varies across species and individuals (Section 31, p. 28).",
+  "The perseveration problem and heterarchical masking are proposed without equations (Section 47, p. 38).",
+  "The paper gives no inverted U or analgesic effect in Pearce and Hall (1980) as a criticism of that model; its own treatment of those effects is qualitative (Section 50, p. 40)."
+ ],
+ "open_points": [
+  "ODE forms for STM activity, transmitter Z and LTM laws are not printed on any page viewed.",
+  "Values of A, B, alpha, c, QT and lambda are not printed; how any constant was set is not stated.",
+  "No numerical method or step size is stated.",
+  "Quantitative LTM trace growth rule is not given; only qualitative conditions (p. 23).",
+  "Figures 1 to 14 are schematic and carry no axis values or numbers.",
+  "The Mackintosh, Bygrave and Picton Group 3 and Group 4 P300 prediction is stated but not tested by any figure.",
+  "The Eq 9 linear-signal derivation and the sigmoid case (Eq 13) differ in threshold form; the sigmoid case is not derived in full on the page.",
+  "Perseveration and heterarchical masking (Section 47) has no equations."
+ ],
+ "lamina": [
+  "kernel: shunting rate and signal function; f(w) = w^2/(1 + w^2) with noise-saturation and contrast enhancement (Sections 20 to 23, pp. 16-19).",
+  "pathway: gating law T = S Z (Section 13, p. 10), adaptive filter T_j = sum_i S_i Z_ij (Section 18, p. 15), LTM-gated feedback expectancy E_i = sum_j S_j Z_ji (Eqs 10, 11, p. 12).",
+  "match: ART-like match and reset between feedforward input and expectancy; mismatch attenuates STM and releases the arousal burst, and STM reset by rebound of F2 (Sections 10 to 17, pp. 12-14).",
+  "learning: LTM gating and expectancy learning are described qualitatively (Sections 15, 28, pp. 23-25); no learning-law equations are printed.",
+  "none: layer, cartword, listparse, kg14, laminart, lightness, fillingin (no layer assignment or circuit of those kinds in the note)."
+ ],
+ "note_quality": {
+  "verification_verdict": null,
+  "sections_flagged_uncertain": [
+   "Uncertain"
+  ]
+ },
+ "verdict_note": "The paper prints no differential equations for the STM, transmitter, LTM or shunting-field dynamics (p. 9 and Section 13 give transmitter production and release in words, p. 35 gives depletion in words, and the dynamics are referred to Grossberg 1980, 1981b and 1982a), so the equations needed to build the model are not in this paper."
+}

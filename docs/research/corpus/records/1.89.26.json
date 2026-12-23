@@ -1,0 +1,223 @@
+{
+  "tumbler": "1.89.26",
+  "title": "Direct Code Access in Self-Organizing Neural Networks for Reinforcement Learning",
+  "authors": [
+    "Ah-Hwee Tan"
+  ],
+  "year": 2007,
+  "venue": "IJCAI-07 (pp. 1 to 6; venue printed in every page footer)",
+  "kind": "model",
+  "family": [
+    "reinforcement-cogem",
+    "art-unsupervised"
+  ],
+  "tags": [
+    "td-falcon",
+    "falcon",
+    "direct-code-access",
+    "direct-access-principle",
+    "action-enumeration",
+    "bounded-q-learning",
+    "fuzzy-art",
+    "match-tracking",
+    "complement-coding",
+    "minefield-navigation",
+    "backprop-comparator",
+    "epsilon-greedy"
+  ],
+  "summary": "Tan replaces the action-enumeration step of TD-FALCON, a three-channel fuzzy ART network that learns Q-values by temporal difference, with a direct code access procedure. In exploitation mode one choice-and-competition pass, with the action channel set to all ones and the reward channel to (1, 0), selects the winning cognitive node, which supplies the action through a readout. A Direct Access Principle states that this winner has the weights closest to the state and the maximal reward, if one exists. On a 16 by 16 minefield task with 10 mines, the paper reports success rates comparable to enumeration, near-optimal paths, about 38 cognitive nodes, and a sense-act-learn cycle of 0.12 ms against 4 to 5 ms. A backpropagation Q-learner reaches about 90 percent only after 50,000 trials.",
+  "named_models": [
+    "TD-FALCON",
+    "FALCON",
+    "FALCON-DA",
+    "FALCON-AE",
+    "fuzzy ART",
+    "ART",
+    "backpropagation Q-learner"
+  ],
+  "mechanisms": [
+    {
+      "name": "Direct code access",
+      "what_it_does": "In exploitation, one choice-and-competition pass with the state channel set to S, the action channel to all ones and the reward channel to (1, 0); the winning node's action weights are read out as the action.",
+      "page": "3-4"
+    },
+    {
+      "name": "Direct Access Principle",
+      "what_it_does": "States, and proves by contradiction, that the winning node has weights closest to S and the maximal reward value, if one exists. The channel-2 term of eq. 1 is not compared in the proof.",
+      "page": "3"
+    },
+    {
+      "name": "Channel-weighted choice function",
+      "what_it_does": "Scores each cognitive node as a sum over three channels of gamma times the fuzzy AND overlap over (alpha plus the weight norm) (eq. 1); the winner is the node with the maximal choice value (eq. 2).",
+      "page": "2"
+    },
+    {
+      "name": "Vigilance test and match tracking",
+      "what_it_does": "Accepts the winner only if its match on each channel meets rho (eq. 3). On a mismatch the failed node's choice value is set to 0 for that presentation and the state vigilance is raised to slightly above the match function, so another node is searched. Baseline vigilance is restored at each presentation.",
+      "page": "2-3"
+    },
+    {
+      "name": "Template learning",
+      "what_it_does": "Moves the winner's weights toward the fuzzy AND of input and weight by rate beta (eq. 4); uncommitted nodes typically use beta = 1, committed nodes may keep 1 or set it below 1.",
+      "page": "3"
+    },
+    {
+      "name": "Action readout",
+      "what_it_does": "Fuzzy AND of the action activity with the winner's action weights (eq. 7); the most active action is chosen (eq. 8).",
+      "page": "4"
+    },
+    {
+      "name": "Bounded Q-learning",
+      "what_it_does": "Updates Q(s,a) by alpha times the TD error times (1 minus Q(s,a)) (eq. 10), with TD error r plus gamma times the maximum next-state Q minus Q(s,a); the claim that Q stays in [0, 1] is argued in one sentence and not tested.",
+      "page": "4"
+    },
+    {
+      "name": "Complement coding",
+      "what_it_does": "Reward is carried with its complement, 1 minus r, on the reward field.",
+      "page": "2"
+    }
+  ],
+  "equations": {
+    "numbered_count": 10,
+    "state_variables": [
+      "x^ck (channel activity vectors, k = 1 to 3)",
+      "w_j^ck (node j weights per channel)",
+      "T_j^c (choice value)",
+      "Q(s,a)"
+    ],
+    "has_appendix_of_equations": null
+  },
+  "parameters": {
+    "printed_count": 15,
+    "not_printed": [
+      "encoding of the eight target-bearing values (bins, one-hot or graded)",
+      "sonar reading at zero distance",
+      "distance measure for the boundary treated as a sonar obstacle",
+      "initial activation of an uncommitted node",
+      "amount by which match tracking raises vigilance ('slightly larger')",
+      "eq. 10 maximum over next-state Q under direct access",
+      "BP comparator output nonlinearity, bias and initialization",
+      "integration method and step size (none printed on any page)",
+      "hardware behind the timing figures"
+    ],
+    "table_page": "5 (prose on p. 5; sensor and reward set-up on p. 4; no parameter table on any page)"
+  },
+  "integration": {
+    "method": null,
+    "step": null,
+    "stated_on_page": null
+  },
+  "simulations": [
+    {
+      "name": "Minefield navigation (16 by 16 field, 10 mines, 5 discrete actions, delayed reward)",
+      "figure": "Figures 3, 4 and 5 (Figure 2 is the simulator)",
+      "shows": "Success rate per 200 trials over 3000 trials, averaged over 10 experiment sets, for FALCON-DA, FALCON-AE and a BP learner (Fig. 3); normalized step step/sd (Fig. 4); cognitive node counts (Fig. 5). Per-cycle timing 0.12 ms against 4 to 5 ms is in the text on p. 6. Figure values are approximate reads from the page images.",
+      "inputs_printed": null
+    }
+  ],
+  "data_explained": [],
+  "port": {
+    "verdict": "partly",
+    "blockers": [
+      "The encoding of the eight target-bearing inputs is not stated.",
+      "Zero-distance handling of s_i = 1/d_i is not stated.",
+      "Distance measure for the boundary counted as a sonar obstacle is not given.",
+      "The initial activation of an uncommitted node is not stated, and the uncommitted-winner case gives equal action activations under eqs. 7 and 8.",
+      "No tie rule for equal maxima in cognitive-node or action selection (pp. 3 to 4).",
+      "The maximum next-state Q in eq. 10 under direct access is not spelled out.",
+      "The Section 3.2 proof compares channels 1 and 3 only; the channel-2 term is not compared.",
+      "The BP comparator has no equations; its activation, nonlinearity, bias and initialization must be guessed.",
+      "The paper does not say the learning sequence after the action is otherwise the same as TD-FALCON's."
+    ],
+    "what_a_port_needs_from_elsewhere": [
+      "The TD-FALCON description (Tan and Xiao 2005) for the learning sequence after the action, if it is to be taken from the predecessor; the paper does not say it is unchanged (p. 3)."
+    ]
+  },
+  "builds_on": [
+    {
+      "work": "Tan 2004 (FALCON)",
+      "relation": "extends"
+    },
+    {
+      "work": "Tan and Xiao 2005 (TD-FALCON)",
+      "relation": "extends"
+    },
+    {
+      "work": "Carpenter et al. 1991 (fuzzy ART)",
+      "relation": "uses"
+    },
+    {
+      "work": "Carpenter and Grossberg 1987 (ART)",
+      "relation": "uses"
+    },
+    {
+      "work": "Ueda et al. 2005",
+      "relation": "compares"
+    },
+    {
+      "work": "Ninomiya 2002",
+      "relation": "compares"
+    },
+    {
+      "work": "Smith 2002",
+      "relation": "compares"
+    },
+    {
+      "work": "Sun et al. 2001 (gradient-descent Q-learning, for the BP comparator)",
+      "relation": "cites-for-equations"
+    },
+    {
+      "work": "Pérez-Uribe 2002 (epsilon-greedy policy as described)",
+      "relation": "cites-for-equations"
+    }
+  ],
+  "predecessor_needed_for_equations": [],
+  "key_claims": [
+    {
+      "claim": "Direct code access selects the best action with performance comparable to action enumeration, at much lower computation time and network size.",
+      "page": "1, 6"
+    },
+    {
+      "claim": "The Direct Access Principle: the winning node has weights closest to the state and the maximal reward value, if one exists.",
+      "page": "3"
+    },
+    {
+      "claim": "The bounded Q-learning rule keeps Q values in [0, 1] when rewards lie in [0, 1].",
+      "page": "4"
+    },
+    {
+      "claim": "A sense-act-learn cycle takes 0.12 ms with direct access against 4 to 5 ms with action enumeration.",
+      "page": "6"
+    },
+    {
+      "claim": "The BP Q-learner reaches about 90 percent success only after 50,000 trials.",
+      "page": "5"
+    }
+  ],
+  "limits_stated": [
+    "The limitations the paper names are those of action enumeration: slow with many actions, and it assumes a finite action set (p. 2).",
+    "The paper states no further limitation of the direct access procedure.",
+    "The introduction says the procedure lets TD-FALCON work with continuous state and action spaces (p. 2); the experiments use five discrete actions and report no continuous-action result."
+  ],
+  "open_points": [
+    "Catalog year 2006 is unconfirmed: the venue is IJCAI-07 and no page prints a year as a number.",
+    "Whether the Direct Access Principle holds when the channel-2 term differs between nodes, and what happens when no node is better on both state and reward.",
+    "How the maximum next-state Q-value in eq. 10 is computed under direct access.",
+    "Whether the continuous-space claim holds beyond the five-action experiment.",
+    "Figure values are approximate reads from the page images, not printed values."
+  ],
+  "lamina": [
+    "match: eqs. 1 to 3 (choice function, winner, vigilance test) and match tracking with its reset and raised vigilance are the ART search and reset the match layer models.",
+    "pathway: eq. 4 template learning (fuzzy AND, beta 1 for uncommitted nodes) and the bounded Q update of eq. 10 are learning laws of the kind pathway holds.",
+    "none for kernel, layer, cartword, listparse, kg14, laminart, lightness, fillingin and learning."
+  ],
+  "note_quality": {
+    "verification_verdict": "No single verdict is recorded. The note records Audit A, Audit B, an equation reconciliation, and two Codex reconciliation passes, with corrections applied to the note.",
+    "sections_flagged_uncertain": [
+      "Uncertain",
+      "Port assessment",
+      "Index quality"
+    ]
+  },
+  "verdict_note": "Eqs. 1 to 10 are printed (pp. 2 to 4), but the encoding of the eight target-bearing inputs, which every minefield run uses, is not stated on pp. 4 to 5, so a constant or input must be chosen from outside the paper."
+}

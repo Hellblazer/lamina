@@ -1,0 +1,84 @@
+{
+  "tumbler": "1.89.11",
+  "headline": "Noisy circle-in-square (Figures 7 to 10): GA with gamma 0.5 reaches low error with far fewer categories than fuzzy ARTMAP with fast learning, slow learning, or a 500-category cap, on 10^2 to 10^5 noisy training samples.",
+  "headline_page": "PDF pp. 18-21 (Figures 7 to 10)",
+  "one_line": "Gaussian ARTMAP: a supervised ART classifier with separable Gaussian categories; its noisy circle-in-square run reaches low error with far fewer categories than fuzzy ARTMAP.",
+  "equations_complete": false,
+  "state_variables": 6,
+  "quantitative_target": true,
+  "missing_constants": 1,
+  "missing_functions_or_kernels": 3,
+  "missing_initial_conditions": 0,
+  "missing_inputs": 1,
+  "missing_numerical_procedure": 3,
+  "missing_total": 8,
+  "resolved_by_held": 0,
+  "named_source_not_held": 3,
+  "no_source": 5,
+  "items": [
+    {
+      "item": "Slow-learning parameter value for the fuzzy ARTMAP noise variant (not in the extracted text; the paper says it is the same as in Carpenter et al. 1993)",
+      "class": "constant",
+      "page": 18,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Slow-learning update rule for the fuzzy ARTMAP noise variant (no form printed in this paper; referred to Carpenter et al. 1993)",
+      "class": "function-or-kernel",
+      "page": 18,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Behaviour of the fuzzy ARTMAP system once the 500-category cap is reached (the paper gives the cap as 500 and cites a limit of 75 from Carpenter et al. 1993)",
+      "class": "function-or-kernel",
+      "page": 18,
+      "status": "named_source_not_held",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Choice tie rule when two non-reset categories have equal g_j(I) (eq. 8 states none)",
+      "class": "function-or-kernel",
+      "page": 10,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Distribution of the base points before jitter (the circle-in-square sampling scheme; the paper gives only the sample counts and the noise added)",
+      "class": "input",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Presentation order of the training samples (not stated for the noisy task)",
+      "class": "numerical-procedure",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Run length and stopping rule for the noisy task (only the sample counts 10^2 to 10^5 are given; no epoch count or stopping rule is stated)",
+      "class": "numerical-procedure",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    },
+    {
+      "item": "Number of independent runs and random seeds for the noisy task (five runs are stated only for the letter task)",
+      "class": "numerical-procedure",
+      "page": 18,
+      "status": "no_source",
+      "source": null,
+      "where": null
+    }
+  ]
+}
