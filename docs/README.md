@@ -15,7 +15,7 @@ Where each circuit stands. Every circuit is built from the paper's printed equat
 
 ## Directories
 
-- [`rdr/`](rdr/): [RDR-093](rdr/RDR-093-laminar-cortical-module.md) to [RDR-103](rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md) ([RDR-102](rdr/RDR-102-list-store-and-recall.md) accepted, [RDR-103](rdr/RDR-103-laminar-resonance-between-list-chunks-and-working-memory.md) a draft) with [`REGISTER.md`](rdr/REGISTER.md) (how to write one), [`TEMPLATE.md`](rdr/TEMPLATE.md), post-mortems and figures. Index in [`rdr/README.md`](rdr/README.md).
+- [`rdr/`](rdr/): [RDR-093](rdr/RDR-093-laminar-cortical-module.md) to [RDR-108](rdr/RDR-108-artphone-on-the-kit.md), each with its status in the index, with [`REGISTER.md`](rdr/REGISTER.md) (how to write one), [`TEMPLATE.md`](rdr/TEMPLATE.md), post-mortems and figures. Index in [`rdr/README.md`](rdr/README.md).
 - [`cartword/`](cartword/): cARTWORD reference artifacts (probe, digitized figures, transcription) and the capability record.
 - [`masking-field/`](masking-field/): KG14 and CG87 probes, the scale studies, the learned arm at scale, the [RDR-099](rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md) records. Index in [`masking-field/README.md`](masking-field/README.md).
 - [`store/`](store/): STORE 1 and STORE 2 working memory and its fidelity results, in [`store/README.md`](store/README.md).
