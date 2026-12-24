@@ -70,6 +70,7 @@ form.
 | `com.hellblazer.lamina.cortical.cartword` | The cARTWORD assembly, its published parameters and the stimulus protocols of Figs 3-7. |
 | `com.hellblazer.lamina.cortical.kg14` | The Kazerounian and Grossberg (2014) item working memory and masking field assembled from the kit, with its parameters, protocols and the masking pools. |
 | `com.hellblazer.lamina.cortical.store` | The Bradski, Carpenter and Grossberg (1994) STORE 1 and STORE 2 working memory assembled from the kit ([record](docs/store/README.md)). |
+| `com.hellblazer.lamina.cortical.artphone` | The Grossberg, Boardman and Cohen (1997) ARTPHONE resonance of an item, a chunk and two transmitter gates, with its rate-dependent gain, assembled from the kit ([record](docs/artphone/README.md)). |
 | `com.hellblazer.lamina.cortical.listparse` | The LIST PARSE circuit of Grossberg and Pearson (2008): the masking field and working memory, the performance circuit and the item-order-rank front end. |
 | `com.hellblazer.lamina.cortical.laminart` | LAMINART (Raizada and Grossberg 2001): the front end and V1 and V2 layers 6, 4 and 2/3 on a lattice of positions and orientations. |
 | `com.hellblazer.lamina.cortical.lightness` | The retina-to-lightness front end of Hong and Grossberg (2004). |

@@ -97,6 +97,7 @@ nav:
       - LIST PARSE: list-parse/README.md
       - KG14 masking field: masking-field/README.md
       - STORE working memory: store/README.md
+      - ARTPHONE: artphone/README.md
       - List store and recall: list-store-recall/README.md
       - List resonance: list-resonance/README.md
       - cARTWORD: cartword/README.md

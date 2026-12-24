@@ -19,6 +19,7 @@ Where each circuit stands. Every circuit is built from the paper's printed equat
 - [`cartword/`](cartword/): cARTWORD reference artifacts (probe, digitized figures, transcription) and the capability record.
 - [`masking-field/`](masking-field/): KG14 and CG87 probes, the scale studies, the learned arm at scale, the [RDR-099](rdr/RDR-099-list-chunk-learning-from-naive-weights-on-the-kit.md) records. Index in [`masking-field/README.md`](masking-field/README.md).
 - [`store/`](store/): STORE 1 and STORE 2 working memory and its fidelity results, in [`store/README.md`](store/README.md).
+- [`artphone/`](artphone/): ARTPHONE, the speech-categorization resonance, and its figure and Repp-series results, in [`artphone/README.md`](artphone/README.md).
 - [`list-parse/`](list-parse/): the LIST PARSE performance study. Index in [`list-parse/README.md`](list-parse/README.md).
 - [`laminart/`](laminart/): LAMINART audit, the [RDR-096](rdr/RDR-096-laminart-v2-bifurcation-and-the-unprinted-difference.md) to [RDR-098](rdr/RDR-098-laminart-combined-levers-w-minus-and-stable-states.md) records, the capability record, benchmarks. Index in [`laminart/README.md`](laminart/README.md).
 - [`list-store-recall/`](list-store-recall/): the [RDR-102](rdr/RDR-102-list-store-and-recall.md) study: KG14 chunks, an outstar into LIST PARSE layer 6 and replay of each list from its chunk, with the top-down check, the three runs and [`run.sh`](list-store-recall/run.sh). Index in [`list-store-recall/README.md`](list-store-recall/README.md).
