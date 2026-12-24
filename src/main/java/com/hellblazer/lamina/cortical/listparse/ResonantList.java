@@ -296,6 +296,13 @@ public final class ResonantList {
     /**
      * One Euler step of Z^X ({@code [item][batch]}, in place) from layer 4 {@code x}: {@code dZ/dt = eps (1 - Z) - Z (lambda s + mu s^2)}
      * with {@code s = g_X [X]+}.
+     *
+     * <p>A known limit in single precision (lamina-tj7.16). The increment is added to {@code zx} without compensation. At 20,000 steps
+     * per unit it is below half a float ulp at the item activities a run reaches (X at most .2121 on the measured draw), and Z^X stays
+     * exactly 1; in double, and in float at 500 steps per unit, its minimum is .992021 (.992089 in float at 2,000 steps). The gate
+     * therefore differs from the equation's by at most .8 percent ({@code ResonantListGatePrecisionTest}, slow, one draw: seed 100,
+     * n = 5). Not measured: the effect on a scored outcome, because Z feeds back into X and the double comparison ran open-loop.
+     * The update is left as it is so that earlier runs stay bit-identical; the outstar increments are compensated.
      */
     static void splitGate(float gX, float[] x, float[] zx, int batch, float dt) {
         for (int q = 0; q < zx.length; q++) {
