@@ -79,8 +79,14 @@ public final class IdentityTags {
         Arrays.fill(tag, NONE);
     }
 
-    /** The teacher names the list now presented: every chunk's mismatch input is set for the trial. */
+    /** True when an eligibility key is set. */
+    boolean keyed() { return key != null; }
+
+    /** The teacher names the list now presented: every chunk's mismatch input is set for the trial. With a key, identity is below the chunk count. */
     public void present(int identity) {
+        if (key != null && identity >= key.length) {
+            throw new IllegalArgumentException("identity " + identity + " with a key of " + key.length + " chunks");
+        }
         presented = identity;
         for (int j = 0; j < tag.length; j++) {
             mu[j] = identity >= 0 && tag[j] >= 0 && tag[j] != identity ? 1f : 0f;

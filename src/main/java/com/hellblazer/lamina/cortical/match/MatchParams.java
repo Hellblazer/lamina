@@ -7,7 +7,8 @@ package com.hellblazer.lamina.cortical.match;
  * eq 13, p. 497). Its Fig. 18 uses {@code psi = 20} (p. 498). The continuous rule in RDR-100 uses engineered
  * defaults, including {@code psi = 1} in {@link #kg14(float)}.
  *
- * @param vigilance  rho in [0, 1]: a match below it excites the orienting node
+ * @param vigilance  rho in [0, 1]: a match below it excites the orienting node; {@link MatchKind#IDENTITY} takes 1 only (its gates do not
+ *                   read it)
  * @param psi        gain of the orienting drive (ARTPHONE eq 13's psi)
  * @param tauA       time constant of the orienting node, time units
  * @param kappa      charging rate of a chunk's reset gate per unit of orienting activity and chunk signal
@@ -32,6 +33,9 @@ public record MatchParams(float vigilance, float psi, float tauA, float kappa, f
         java.util.Objects.requireNonNull(kind, "kind");
         if (!(vigilance >= 0f && vigilance <= 1f)) {
             throw new IllegalArgumentException("vigilance " + vigilance);
+        }
+        if (kind == MatchKind.IDENTITY && vigilance != 1f) {
+            throw new IllegalArgumentException("vigilance " + vigilance + " with the " + kind + " match, which takes 1");
         }
         if (!(psi >= 0f) || !(tauA > 0f) || !(kappa >= 0f) || !(lambda >= 0f) || !(iota >= 0f) || !(readout > 0f) || !(inputHalf > 0f)
             || !Float.isFinite(psi + tauA + kappa + lambda + iota + readout + inputHalf)) {

@@ -127,6 +127,12 @@ public final class SearchLearner {
         this.description = d;
         this.dt = dt;
         Kg14Protocol.steps(dt); // refuses a non-dyadic dt
+        if (!(dt * params.iota() < 1)) { // past 1 a shut gate's explicit Euler step turns the chunk's activity negative
+            throw new IllegalArgumentException("dt " + dt + " times iota " + params.iota() + " must be below 1");
+        }
+        if (wm != null && params.lambda() != 0f) {
+            throw new IllegalArgumentException("lambda " + params.lambda() + " with a WM eligibility rule: a start-shut gate needs lambda 0");
+        }
         this.horizon = Math.toIntExact(Math.round(maxTime / dt));
         this.post = Math.toIntExact(Math.round(Kg14LearningProtocol.POST_CROSSING / dt));
         this.circuit = new Kg14Circuit(d, 1, precision, selection, alpha);

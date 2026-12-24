@@ -150,6 +150,9 @@ public final class MatchReset {
         if ((params.kind() == MatchKind.IDENTITY) != (tags != null)) {
             throw new IllegalArgumentException("identity tags go with the identity match: " + params.kind() + ", tags " + (tags != null));
         }
+        if (tags != null && tags.keyed() && params.lambda() != 0f) {
+            throw new IllegalArgumentException("lambda " + params.lambda() + " with an eligibility key: a start-shut gate needs lambda 0");
+        }
         this.commit = commit;
         this.tags = tags;
         this.p = params;
