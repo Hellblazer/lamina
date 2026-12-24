@@ -567,6 +567,10 @@ scoring (V2 T+ 1.0, ψ = 1, Γ = 0.3 and others) stop the runaway but reproduce 
 are about 0.13 high. They are post hoc and are not results. The readout-time check was run on Fig 1 low only. The
 search for the difference, printed or unprinted, is RDR-096.
 
+Correction note, 2026-12-24 (lamina-tj7.7): the statement above that the converged state changes kind between V2 T+ 0.7 and 0.8, with the printed 0.625 on the
+runaway side, is retracted. The ledger grades it E (row lam-08), and RDR-096's erratum withdraws the mechanism statements drawn
+from single from-rest runs. No original text changed.
+
 ### Phase 4: Report
 
 Record every miss as a finding, with the readings in force. Report the layer 6 to 4 question (Gap 5) as open, with what

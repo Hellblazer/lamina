@@ -432,6 +432,8 @@ critic's figures. Power was simulated on normal paired differences at the R1 SDs
   (R1, recomputed), though from a saturated circuit — **Method**: Measured in Phase 3. Nothing decides on this assumption: the
   go/no-go and the failure readings use the spread observed at look 1 and at the stopping look (Phase 3); the K = 2 numbers
   are used only for the sizing tables, which say what the design could resolve if A9 holds
+  Correction note, 2026-12-24 (lamina-tj7.7): the K = 6 record cited in A9 is withdrawn (ledger row lam-26). That build had three code defects
+  (the 2026-12-12 revision in Revision History lists them), so its spreads are no evidence for or against A9. No original text changed.
 
 ## Proposed Solution
 
@@ -1560,3 +1562,6 @@ edge of detectability, so the C2b result can be read either way.
 - 2026-12-12: Result (Step 4, lamina-88e): c2b4 at K = 2, `core5-cg4`, seed 2001, sequential rule with r = 1: all three C2b contrasts met by look 3 (n = 24): gain(0) 0.0152, gain(0) - gain(30) 0.0144, gain(30) - gain(60) 0.0016 [0.0005, 0.0027] (c2b3 gave a reversed 30-60 at -0.0127). Measured cost 30.7 s per settle at 36 x 88 (3.7 times c2b3's). K = 12 on c2b4 not run. No declared K = 12 bar, rule or setting changed.
 - 2026-12-12: Deferred. At K = 2, the orientation count of Raizada & Grossberg 2001 and the other Grossberg-school laminar papers, `core5-cg4` meets C1 to C4 with C2b on `c2b4`, so twelve orientations is an extension no capability depends on. Phase 1 stands as built and reviewed: the front end integrates its lobes against the lattice (7f8dc31), H is area-sampled at the printed mass, the eigenvalue and settle harness is corrected (796b97c), contour readouts read element footprints (b613446), and the warm-up is removed (629048a). Not done: the support ratio r recomputed on `c2b4` elements, which is the go/no-go for a K = 12 run, and Phase 2 calibration. A K = 12 run of `c2b4` costs about 190 core-hours.
 - 2026-12-18: Correction note (lamina-dm9): the 2026-12-12 revision above says the LIST PARSE layers do not call `RateCheck`. Since kit record K63 (RDR-099) they do, as do `GateSet` and the learning laws. No original text changed.
+- 2026-12-24: Correction note, 2026-12-24 (lamina-tj7.7): the 2026-12-12 deferral above says `core5-cg4` meets C1 to C4 at K = 2. Rescored under the later rules,
+  C1 and C2a are undecided at n = 12 (`docs/laminart/capability/out/rescored-older-rules.tsv`), and the ledger grades C3 E (row lam-22).
+  The deferral stands; its stated reason is weaker than written. No original text changed.

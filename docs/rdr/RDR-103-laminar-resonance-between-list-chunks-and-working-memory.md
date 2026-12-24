@@ -396,7 +396,7 @@ LIST PARSE's layer 4 onto the range in which KG14's gains were calibrated (Criti
 rule (mean `Σ_i x_i` over mean `Σ_i X_i`, .0845) recognizes 5 of 80 lists, and the usable gains sit at 1/8 to 1/4 of it (Key Discovery 23). It is set once,
 before any scored run, by a recognition sweep declared here: on seeds 11 to 18, over g = .0845 × {1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4, 8}, with the
 loop feed above (bottom-up sum and feedforward off-surround), the field's recognition is scored at the settled chunk (the largest chunk above .2, 10 time units after the presentation ends,
-as RDR-102's recognition measure on the same draws) and g_X is the gain with the most lists recognized; ties go to the smaller gain. The chosen gain is
+as RDR-102's recognition measure on the same draws; correction note, 2026-12-24 (lamina-tj7.7): the attribution to RDR-102 is not supported, the ledger's second reading grades it E (`docs/ledger/README.md`), and the measure is the one defined in this sentence) and g_X is the gain with the most lists recognized; ties go to the smaller gain. The chosen gain is
 then checked on held-out seeds (the bar seeds 100 and on, 3 draws, recognition only, no replay scored, so no outcome of (a) or (c) is seen) and must
 recognize at least half of the lists that STORE 2's x recognizes on the same draws, read the same way (61 of 80 on seeds 11 to 18); the half is a declared
 choice, not a derived threshold. If it does not, Phase 3

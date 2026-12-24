@@ -23,6 +23,8 @@ By gap:
 - Gap 1 (spread): closed from rest for W- x0.2 under RDR-098's below-threshold bar (largest z at cells 47-51 at or below 0.2). Under RDR-097's mean bar no setting meets S2 at rest, and the outcome would have been Q5. From the probe starts every setting holds a stable spread state (V1 peak 0.35 to 0.39), so the circuit is multistable and the closure holds only in the rest basin.
 - Gap 2 (attention): not closed. No setting meets G4(a), G5(a) or G5(b).
 - Gap 3 (row split): closed from rest for W- x0.2 only; open from the probe starts.
+
+Correction note, 2026-12-24 (lamina-tj7.7): two statements above are too broad. Gap 1 says every setting holds a stable spread state from the probe starts; RDR-097's five V2 settings had only their rest states rechecked and have no stability verdict from the probe starts, as this document says under what was not done. Gap 2 says no setting meets G5(a); `docs/laminart/rdr-098/outcome.txt` records G5(a) as met at rest for four of RDR-097's settings (lines 184, 210, 236, 262), on RDR-097's records and before a modulation check that was not run. Gap 2 remains not closed. No original text changed.
 - The shape misses that RDR-096 opened with remain. W- x0.2 flattens the Fig 4 line to about 0.18 against the paper's 0.27 falling to 0.07; its mean deviation from Fig 4c over cells 6-43 is 0.074, no better than RDR-097's V21 = 0 run.
 
 ---
