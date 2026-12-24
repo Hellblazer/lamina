@@ -144,6 +144,13 @@ class ArtphoneCircuitBuildTest {
             one.read(0, want);
             three.read(b, got);
             assertArrayEquals(want, got, 0f, "member " + b + " matches the run made singly, exactly");
+            for (int i = 0; i < N; i++) {
+                assertEquals(got[i], three.w(i, b), 0f, "w" + i + " of member " + b);
+                assertEquals(got[N + i], three.u(i, b), 0f, "u" + i + " of member " + b);
+                assertEquals(got[2 * N + i], three.zjw(i, b), 0f, "z_jw" + i + " of member " + b);
+                assertEquals(got[3 * N + i], three.zju(i, b), 0f, "z_ju" + i + " of member " + b);
+            }
+            assertEquals(got[4 * N], three.r(b), 0f, "r of member " + b);
         }
     }
 
@@ -200,6 +207,7 @@ class ArtphoneCircuitBuildTest {
                           new float[] {f7.alpha(), f7.beta(), f7.gamma(), f7.delta(), f7.zeta(), f7.lambda(), f7.mu(),
                                        f7.kappa(), f7.chi(), f7.phi(), f7.nu(), f7.sigma(), f7.theta(), f7.tauMs()},
                           0f, "Fig. 7");
+        assertEquals(0.1f, f7.amplitude(), 0f, "OR-3: the input amplitude of the Fig. 7 set");
         assertEquals(6, f7.eta());
         assertEquals(0.0025f, f7.withDt(0.0025f).dt(), 0f);
     }
