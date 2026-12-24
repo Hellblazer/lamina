@@ -19,16 +19,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Tag("slow")
 class LaminartAttentionEffectTest {
 
-    static double[] converged(LaminartStimuli st, double attPeak) {
+    static double[] converged(LaminartStimuli st, double attPeak) { return converged(st, attPeak, true); }
+
+    /** @param withV2 false for V1 alone: eq 14's V21 term is absent */
+    static double[] converged(LaminartStimuli st, double attPeak, boolean withV2) {
         var in = st.input();
         var eq = new LaminartEquations(in.rows(), in.cols(), in.image(), attPeak, LaminartStimuli.ATT_ROW,
-                LaminartStimuli.ATT_COL, Bin.CENTRE, false);
+                LaminartStimuli.ATT_COL, Bin.CENTRE, false, withV2);
         int steps = 0;
         do {
             eq.step(LaminartGateRuns.DT);
             steps++;
         } while (eq.maxDxDt > LaminartGateRuns.CONVERGED && steps < LaminartGateRuns.CAP_STEPS);
-        assertTrue(eq.maxDxDt <= LaminartGateRuns.CONVERGED, st + " attention " + attPeak + " converged");
+        assertTrue(eq.maxDxDt <= LaminartGateRuns.CONVERGED, st + " attention " + attPeak + " V2 " + withV2 + " converged");
         int n = in.rows() * in.cols();
         return LaminartReadout.read(st, in.rows(), in.cols(), (r, c, k) -> eq.v1.z[k * n + r * in.cols() + c]);
     }
@@ -40,6 +43,20 @@ class LaminartAttentionEffectTest {
         double[] d = new double[on.length];
         for (int i = 0; i < d.length; i++) d[i] = on[i] - off[i];
         LaminartGateRuns.write(Path.of("docs/laminart/gates-results/attention/" + st + ".txt"),
+                LaminartGateRuns.line("on", on) + LaminartGateRuns.line("off", off) + LaminartGateRuns.line("on-off", d));
+    }
+
+    /**
+     * Build order item 8 (lamina-dcm): the same comparison with V1 alone. Whether the Fig 4 and Fig 5 runs included V2
+     * is not printed. Not a gate: nothing here is compared with the paper.
+     */
+    @ParameterizedTest
+    @EnumSource(value = LaminartStimuli.class, names = {"FIG4", "FIG5"})
+    void attentionOnAgainstOffV1Alone(LaminartStimuli st) {
+        double[] on = converged(st, st.attPeak, false), off = converged(st, 0, false);
+        double[] d = new double[on.length];
+        for (int i = 0; i < d.length; i++) d[i] = on[i] - off[i];
+        LaminartGateRuns.write(Path.of("docs/laminart/gates-results/attention/" + st + "-v1-alone.txt"),
                 LaminartGateRuns.line("on", on) + LaminartGateRuns.line("off", off) + LaminartGateRuns.line("on-off", d));
     }
 }

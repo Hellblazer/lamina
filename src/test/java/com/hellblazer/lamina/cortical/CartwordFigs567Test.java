@@ -330,8 +330,11 @@ class CartwordFigs567Test {
      * (OR-19), which is one step at OR-4's dt, so the intensity does not depend on the step. Seeded per run.
      */
     static double[][] recordRandomNoise(CartwordProtocol p, long seed) {
+        return recordRandomNoise(p, seed, CartwordRuns.readingA(1));
+    }
+
+    static double[][] recordRandomNoise(CartwordProtocol p, long seed, CartwordCircuit c) {
         SplittableRandom rng = new SplittableRandom(seed);
-        CartwordCircuit c = CartwordRuns.readingA(1);
         int per = p.stepsPerMs();
         double[][] out = new double[601][COLS];
         float[] s = new float[CartwordCircuit.MEMBER_STATE];
@@ -423,4 +426,29 @@ class CartwordFigs567Test {
     }
 
     static final int RESTORED_6 = 11, RESTORED_7 = 8;
+
+    /**
+     * Build order item 9: the same 20 seeds on the printed readings (OR-8, OR-18) at the printed amplitude (OR-2),
+     * on the exact Fig 6 and Fig 7 timing. Writes each seed's outcome and the counts; nothing is pinned or compared
+     * with the paper. Not a gate.
+     */
+    @Test
+    void randomNoiseAtThePrintedReadings() throws IOException {
+        int ok6 = 0, ok7 = 0;
+        StringBuilder detail = new StringBuilder();
+        for (long seed = 1; seed <= SEEDS; seed++) {
+            double[][] t6 = recordRandomNoise(CartwordProbeTest.printedProtocol("6"), seed, CartwordProbeTest.printedCircuit());
+            double[][] t7 = recordRandomNoise(CartwordProbeTest.printedProtocol("7"), seed, CartwordProbeTest.printedCircuit());
+            boolean r6 = restored(t6, "6"), r7 = restored(t7, "7");
+            if (r6) ok6++;
+            if (r7) ok7++;
+            detail.append(String.format("seed %d: Fig 6 %s c%d %s, Fig 7 %s c%d %s%n", seed, perceived(t6),
+                                        argmax(t6[600]) + 1, r6 ? "restored" : "not", perceived(t7),
+                                        argmax(t7[600]) + 1, r7 ? "restored" : "not"));
+        }
+        detail.append(String.format("restored: Fig 6 %d of %d, Fig 7 %d of %d%n", ok6, SEEDS, ok7, SEEDS));
+        java.nio.file.Path out = java.nio.file.Path.of("target/cartword-random-noise-printed.txt");
+        java.nio.file.Files.createDirectories(out.getParent());
+        java.nio.file.Files.writeString(out, detail.toString());
+    }
 }

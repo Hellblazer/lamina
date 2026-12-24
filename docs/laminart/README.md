@@ -16,3 +16,39 @@ path-among-distractors test C2b on the redesigned stimulus c2b4 (n = 24, all thr
 - `readout-rescore/`: re-scores saved Fig 4 and Fig 5 end states under 13 readouts. No readout of layer 2/3 activity brings the printed model's deviation down by about 0.05 or reproduces the paper's negative values (`README.md`, `table.txt`).
 - `gates-results/`: RDR-095's figure gate outputs for the FP64 copy and the kit, one directory per kernel reading (`CENTRE`, `CEILING`, `FLOOR`, `ZERO_AT_HALF`), the attention runs, and the FP32 readout error.
 - `bench/`: JMH and step-cost records for the RDR-095 kit changes (`kit-costs/`, `kit-pairs/`, `laminart-step/`) with the scripts that made them.
+
+## 2026-12-24: attention with V2 and with V1 alone (build order item 8)
+
+The ground-truth pass on Raizada and Grossberg 2001 found no constant or equation of the port that disagrees with
+the page (59 rows: 51 agree, 7 undecided, none wrong in the repository). Two choices that bear on the attention
+result are not printed: the grid the attention Gaussian is measured on, and whether the Fig 4 and Fig 5 runs
+included V2.
+
+The first has nothing to vary. The model lattice has one cell per raster pixel, so the printed standard deviation
+of 1.5 is the same in cells and in pixels. The size of the grid itself is unprinted and was not varied.
+
+The second was run. `LaminartAttentionEffectTest` converges Figs 4 and 5 on the FP64 copy at the printed parameters
+with CENTRE kernels, with the attention peak at 0.02 and at 0, once with V2 and once with V1 alone (no V21 term in
+eq 14). The table gives the difference, attention on minus off, in the readout of layer 2/3 over the 51 cells.
+Attention is centred at column 5.5.
+
+| Run | Largest rise | Largest fall | Sum over cells |
+| --- | --- | --- | --- |
+| Fig 4, with V2 | +0.096 at cell 45 | -0.133 at cell 11 | -0.206 |
+| Fig 4, V1 alone | +0.026 at cell 5 | -0.028 at cell 11 | +0.048 |
+| Fig 5, with V2 | +0.002 at cell 17 | -0.047 at cell 3 | -0.136 |
+| Fig 5, V1 alone | +0.017 at cell 5 | -0.010 at cell 9 | +0.038 |
+
+With V2 the result of RDR-095 is reproduced: on Fig 5 attention only suppresses. With V1 alone the sign changes.
+Cells 1 to 7 rise, most at the attended position, on both figures, and the sum over cells is positive. The rise is
+local: on Fig 5 nothing beyond cell 9 moves by more than 0.001, so it does not travel along the contour.
+
+The expectation written down before the runs was that neither choice would turn the suppression into an
+enhancement. The V1-alone runs show it wrong at the attended position. What this does and does not say: the
+suppression under attention comes through the V2 loop, not from the attention term in V1; and V1 alone gives a
+small local enhancement, not the enhancement that flows along the attended line in the paper's Fig 4. The curves
+were not compared with the paper's figures, the default still includes V2, and no parameter was changed. The
+curves are in `gates-results/attention/`, with `-v1-alone` in the name for the second pair.
+
+The printed layer 6 time constant, delta_C = 0.25 (p. 24), is not in the package: layer 6 is solved at equilibrium,
+where it does not enter.

@@ -46,7 +46,7 @@ package com.hellblazer.lamina.cortical.listparse;
  */
 public record MotorParams(float rateDecay, int gateExponent, float iorGain, float iorTraceGain, float competitionFloor) {
 
-    public static final float PRINTED_RATE_DECAY = 0.1f; // engineering: the print is reported to give this value, eqs 19, 20 (A.9); the page was not checked
+    public static final float PRINTED_RATE_DECAY = 0.1f; // eq 19 p. 101: printed decay of A and B, eqs 19, 20 (A.9)
     public static final float ENGINEERED_RATE_DECAY = 1f; // engineering: pace knob fitted to Figure 15 jointly with the competition floor (floor .4 with lambda 1: intervals within .42 of the figure's)
     public static final int PRINTED_GATE_EXPONENT = 2; // eq 11 p. 98: printed Hill exponent of f4 (A.6)
     public static final float PRINTED_IOR_GAIN = 100f; // eq 9 p. 98: printed inhibition-of-return gain (A.6)
@@ -84,15 +84,15 @@ public record MotorParams(float rateDecay, int gateExponent, float iorGain, floa
     public static final float PERFORMANCE_LEVEL = 0.45f; // engineering: half the uncontested item's T peak (.90); not in the print
     public static final float S_INHIBITION = 20f; // eq 14 p. 99: printed lateral inhibition gain of eq 14 (A.6)
     // eq 15: dT/dt = -.5T + (1-T) 100 [S-.5]+
-    public static final float T_DECAY = 0.5f; // engineering: the print is reported to give this value, eq 15 (A.6); the page was not checked
-    public static final float T_DRIVE = 100f; // engineering: the print is reported to give this value, eq 15 (A.6); the page was not checked
+    public static final float T_DECAY = 0.5f; // eq 15 p. 100: printed decay of T (A.6)
+    public static final float T_DRIVE = 100f; // eq 15 p. 100: printed drive of T (A.6)
     // eqs 16, 17: dD/dt = -D + [T]+ - P ; dP/dt = [D]+ G
     // eq 18: dG/dt = -G + V_m
     // eqs 19, 20: dA/dt = phi[-lambda A + G sum[D]+], dB/dt = theta[-lambda B + G sum[D]+]; phi = 3, theta = 1
-    public static final float PHI = 3f; // engineering: the print is reported to give this value, eq 19 (A.9); the page was not checked
-    public static final float THETA = 1f; // engineering: the print is reported to give this value, theta = 1 of eq 20 (A.9); the page was not checked
+    public static final float PHI = 3f; // eq 19 p. 101: printed rate phi of A (A.9)
+    public static final float THETA = 1f; // eq 20 p. 101: printed rate theta of B (A.9)
     // eq 21: dR/dt = -R + V_m + 10 (B - A)
-    public static final float REHEARSAL_GAIN = 10f; // engineering: the print is reported to give this value, eq 21 (A.9); the page was not checked
+    public static final float REHEARSAL_GAIN = 10f; // eq 21 p. 101: printed gain of B - A in R (A.9)
 
     public MotorParams {
         if (rateDecay <= 0f || gateExponent < 1 || gateExponent > MAX_GATE_EXPONENT || iorGain < 0f || iorTraceGain < 0f || competitionFloor < 0f

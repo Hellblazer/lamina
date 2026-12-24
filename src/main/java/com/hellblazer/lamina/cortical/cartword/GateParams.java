@@ -6,8 +6,8 @@ public record GateParams(float eps, float lambda, float mu) {
 
     public static GateParams published() {
         return new GateParams(
-        0.01f, // eq 7 p. 453: epsilon (value in text), recovery rate
-        0.1f, // eq 7 p. 453: lambda (value in text), linear depletion
-        3f); // eq 7 p. 453: mu (value in text), quadratic depletion
+        0.01f, // eq 7 p. 452: epsilon (value in text), recovery rate
+        0.1f, // eq 7 p. 452: lambda (value in text), linear depletion
+        3f); // eq 7 p. 452: mu (value in text), quadratic depletion
     }
 }

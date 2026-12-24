@@ -138,6 +138,8 @@ No candidate assessment. Check the attention Gaussian grid spacing and the V2 sc
 
 No candidate assessment. The Fig 6 run uses deterministic noise, so the paper's random-noise restoration is untested. A recheck would confirm that open miss and record the run length and stopping rule, which are unrecorded.
 
+Correction, 2026-12-24: the gate run uses deterministic noise, and random noise was already tested apart from it. See the recheck results below.
+
 ### 10. ART 1 match (1.89.21)
 
 No candidate assessment. The Fig 6 constants (rho, M, N and gain) are unprinted, and the port's choices are design readings, so a recheck is unlikely to find a fit.
@@ -149,3 +151,27 @@ No code was run and no test was written. The effort words and costs are the asse
 Filling-in, LAMINART, cARTWORD and the ART 1 match have no effort or target assessment, so their places rest on direction and recheck value alone. The duplicate status of 1.12.455 is taken from the crosswalk as the assessment quotes it; the crosswalk was not reopened.
 
 Hirsch and Sherrick (1961), the Iris data, Lacquaniti et al. (1983) and the masking source 1.12.322 are not held. ART 2 (1.89.25) was not assessed. Two project decisions stand outside the order: whether classifiers belong in lamina, and how the ODE fidelity rule applies to algebraic models.
+
+## Recheck results, 2026-12-24 (items 8 to 10)
+
+None of the three was graded or registered in the ledger, and no constant or default was changed.
+
+Item 8, LAMINART. The attention Gaussian has no second spacing to try: the lattice has one cell per raster pixel.
+With V2, attention on Fig 5 only suppresses, as RDR-095 recorded. With V1 alone the attended position rises on Figs 4
+and 5 (+0.026 and +0.017 at cell 5) and the sum over cells is positive; the rise is local and does not travel along
+the contour. The table and the reading are in `docs/laminart/README.md`.
+
+Item 9, cARTWORD. Random per-step noise was already tested at reading A (`CartwordFigs567Test.randomNoiseRobustness`,
+20 seeds: 11 restored on Fig 6, 8 on Fig 7), and the capability record scores the default with jittered timing. The
+run not yet made was the printed readings (OR-8, OR-18) at the printed amplitude on the exact figure timing:
+`randomNoiseAtThePrintedReadings` gives 13 of 20 restored on Fig 6 and 7 of 20 on Fig 7. Every seed perceives one
+whole word, and the noise draw decides which. The miss stands at both readings. The run length is a fixed 600 ms
+with no stopping rule.
+
+Item 10, ART 1 match. `Art1MatchRecheckTest` drives the production `MatchReset` with the overlap match, binary
+patterns and full winner activity. Two printed properties hold: at vigilance 0.8 an overlap of 8 of 11 resets and
+14 of 17 does not, and a subset template scores its share of the input. One does not: a template that contains the
+whole input scores 1 in the paper, so it never resets; the port scores 0.535 for an input of 4 items in a template
+of 8, and resets at vigilance 0.9. The cause is that the port normalizes both patterns to sum 1 before the match.
+The test asserts the port's value as a recorded departure. The KG14 teacher, recall and scale harnesses use the
+identity match and do not read a template; `Kg14CapabilitySearch` uses the overlap match.
