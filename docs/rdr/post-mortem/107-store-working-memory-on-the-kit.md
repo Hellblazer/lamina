@@ -16,6 +16,20 @@ Implemented in three phases, with no kernel, term or layer changed.
   grid: 11 panels scored and one tested as a tie.
 - `docs/store/README.md` has the equations, the kit mapping, the open readings and the measured values.
 
+## Outcomes
+
+No row is registered in the ledger; the tests are port fidelity and ungraded.
+
+| claim | outcome | ledger row id | bead |
+| --- | --- | --- | --- |
+| STORE 1 is built from kit parts with no kit change | met | none | lamina-3mq.1 |
+| The total activity reaches the eq 6 asymptote and earlier ratios are preserved (eq 11) within the declared tolerances | met | none | lamina-3mq.2 |
+| The bow sits at the Fig. 4 position on the 11 scored panels, and the A = 0.3, B = 0.7 panel is a tie | met | none | lamina-3mq.2 |
+
+## Criteria changed after acceptance
+
+None.
+
 ## What Diverged from the Plan
 
 - The panel at A = 0.3, B = 0.7 was first a scored panel. Gate round 1 found that S_1 equals 1 - B exactly there, so

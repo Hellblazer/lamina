@@ -20,6 +20,21 @@ Implemented in four phases, with no kernel, term or layer changed.
   curve rises from its shortest to its longest silence.
 - `docs/artphone/README.md` has the equations, the kit mapping, the open readings, the results and the six curves.
 
+## Outcomes
+
+No row is registered in the ledger; the tests are port fidelity and ungraded.
+
+| claim | outcome | ledger row id | bead |
+| --- | --- | --- | --- |
+| The item and chunk loop on the kit reproduces Figs. 10, 12 and 13 and the gain sweep | met | none | lamina-e84.2 |
+| The rate estimate is within 15 percent of eq 11 on all six distributions | met | none | lamina-e84.3 |
+| The no-anchor cluster boundary is between 30 and 80 ms, and every curve rises with silence | met | none | lamina-e84.3 |
+| The cluster boundaries are ordered low, no, high anchor: a tie at 65 ms on the scored seeds, ordered in three further seed and trial conditions | partly met | none | lamina-k52 |
+
+## Criteria changed after acceptance
+
+None.
+
 ## What Diverged from the Plan
 
 - One scored row missed. The cluster boundaries were to be ordered low, no, high anchor; they are 50.5, 65.0 and
