@@ -689,3 +689,28 @@ found the same qualitative result as the held-out run: P1 and P3 hold at lambda 
 without rank cells. Its P2(b) bow at lambda 1 (bowed at L = 5, 6, 7) was not reproduced at 300 lists (not bowed at L = 5), the
 reason it was not trusted. Those records are in `records/first-study-seed-20261209/`; the lambda .1 omission of the seventh item
 and its Figure 15 intervals match the held-out lambda .1 sweep.
+
+## 2026-12-24: the trajectory area against VITE (build order item 7)
+
+The trajectory area of `ListParseMotorCircuit` was checked against the VITE model of Bullock and Grossberg (1988),
+from which Grossberg and Pearson take it. The production equations are dD/dt = -D + [T]+ - P and dP/dt = [D]+ G,
+which are VITE's pair with alpha fixed at 1. The paper's alpha = 30 is reached exactly by rescaling: circuit time is
+30 t and the circuit's G is the paper's G divided by 30. `ViteClosedFormTest` drives the production area with the GO
+value and the target written by the test, and no production code changed.
+
+| Target | Paper | Production area | Bound |
+| --- | --- | --- | --- |
+| Movement time, eq A15 (p. 39), G/alpha = 1 and 4 | 3.628, 1.622 | 3.619, 1.620 | 1 percent |
+| Overshoot, eq A17 (p. 40), distance 20 | 3.261, 8.887 | 3.290, 8.959 | 2 percent |
+| Overshoot, eq A18 (p. 40) | 3.275, 8.896 | 3.290, 8.959 | 2 percent |
+| Table 1 error (p. 33), distances 10, 20, 40, 80 | .084, .170, .349, .700 | .0848, .1696, .3392, .6785 | 5 percent |
+| Fig. 19 (p. 25), the 60 unit profile is 3 times the 20 unit profile | equal | to 3.4e-5 in position | 6e-3 |
+
+The closed forms hold for a constant GO signal. Table 1 holds G0 fixed with G = G0 t^1.4, the growing signal of
+Fig. 18; a constant G would give an error near 2e-4 of the distance, not the table's .0084. G0 is not printed. It
+is derived as 35.52 by requiring the table's movement time of .56, so that row's movement time holds by
+construction and the errors are the test. The same G0 gives velocity peaks of 68.8 and 206.4 for the 20 and 60 unit
+movements, against about 69 and 208 read from Fig. 19; the peaks are not asserted. The bounds were set before the
+run, and the 5 percent on Table 1 reflects the table's own 4 percent departure from proportionality. The Fitts and
+PUP constants and the Table 3 latencies are outside this check.
+page_view: Bullock and Grossberg 1988 p. 25, p. 33, p. 39 and p. 40, as recorded in the corpus note 1.12.363
