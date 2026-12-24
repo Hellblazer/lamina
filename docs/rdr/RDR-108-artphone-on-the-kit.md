@@ -2,7 +2,8 @@
 title: "ARTPHONE on the kit"
 id: RDR-108
 type: Feature
-status: accepted
+status: closed
+closed_date: 2026-12-24
 accepted_date: 2026-12-24
 priority: high
 author: Constantine
@@ -178,11 +179,11 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
 
 ### Critical Assumptions
 
-- [ ] The Fig. 12 and Fig. 13 runs used the Fig. 10 parameters and kappa = 100. The captions do not say. Finding 5
+- [waived: an open reading (OR-4); `ArtphoneFigureTest` reproduces the direction of both figures under it] The Fig. 12 and Fig. 13 runs used the Fig. 10 parameters and kappa = 100. The captions do not say. Finding 5
   supports it; it stays an open reading (OR-4).
-- [ ] The explicit Euler step at dt = 0.005 units reproduces the Runge-Kutta reference. Checked in Phase 2 by a
+- [x] The explicit Euler step at dt = 0.005 units reproduces the Runge-Kutta reference. Checked in Phase 2 by a
   reference integrator in the test and by halving the step.
-- [ ] The detection rule as read in OR-8 is one the paper's prose allows. It follows p. 494: noise is
+- [waived: an open reading (OR-8); the levels and the missed cluster-order row are on `docs/artphone/README.md` and bead lamina-k52] The detection rule as read in OR-8 is one the paper's prose allows. It follows p. 494: noise is
   added to the peak, and to the trough, and the sum is compared with theta. Finding 8 shows that with amplitude 0.1 it
   does not reach the levels of Fig. 7, and the cause is not identified. Phase 3 scores the rate estimate and the
   cluster boundaries and reports the levels and the geminate boundaries; a miss is reported, not tuned away.
@@ -253,9 +254,9 @@ printed value 6 only; another value is refused.
 ### Existing Infrastructure Audit
 
 `cortical.store.StoreCircuit` is the model for the assembly and its stepping. `cortical.kg14` shows habituative gates
-and gated terms in use. `CorticalStructureTest` will scan the new package. `JunctionStructureTest.CIRCUITS` lists
-neither `store` nor `artphone`; this RDR leaves that list as it is, since extending it is a change to a shared test
-that no step here needs.
+and gated terms in use. `CorticalStructureTest` will scan the new package. `JunctionStructureTest.CIRCUITS` listed
+neither `store` nor `artphone` when this was written; this RDR left that list as it was, and a later commit (0d6e928)
+added both.
 
 ### Decision Rationale
 
@@ -491,3 +492,4 @@ largest part and is the paper's main result.
 - 2026-12-23: Gate round 1 — BLOCKED (3 Critical, 2 Significant, 3 ship-blocker(s)); blob `ea8a2b8c7d65`; critique `dyad_rdr/108-gate-critique-2026-12-23-r1`.
 - 2026-12-23: After the first fix check (`dyad_rdr/108-fix-check-40024f9b16a7`, passed): geminate boundaries, their order and the gap moved from scored to reported, with outside-kit estimates of them in hand; Step 2's step set to 0.04.
 - 2026-12-24: Gate round 2 — PASSED (0 Critical, 1 Significant, 0 ship-blocker(s)); blob `11d4aeaede34`; critique `dyad_rdr/108-gate-critique-2026-12-24-r2`.
+- 2026-12-24: Implemented in four phases (`cortical.artphone`, its figure and Repp-series tests, `docs/artphone/README.md`). Scored rows: rate estimate, no-anchor cluster boundary and curve direction met; the cluster-order row missed by a tie at 65 ms and is carried as lamina-k52. The docs page gained the printed equations and the per-silence curves after the close critique.

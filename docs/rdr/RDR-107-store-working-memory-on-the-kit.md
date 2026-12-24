@@ -2,7 +2,8 @@
 title: "STORE working memory on the kit"
 id: RDR-107
 type: Feature
-status: accepted
+status: closed
+closed_date: 2026-12-24
 priority: high
 author: Constantine
 reviewed-by: self
@@ -126,10 +127,10 @@ Each finding carries its evidence basis: Verified (source read in this draft, or
 ### Critical Assumptions
 
 - [x] The paper's STORE 1 and STORE 2 equations (2, 3, 7) are as printed on pages 472 and 473, with the eq (1) bound resolved as in OR-1; **Status**: Verified (page view 2026-12-23); **Method**: page view; page_view: Bradski, Carpenter and Grossberg 1994 p. 472
-- [ ] `Kernels.shuntRate` with e = 0 and an empty-list `OffSurround` gives `P - x_i * (full total)` in the reals and in float32; **Status**: Verified; **Method**: Source Search (read `Kernels.java`, `Surround.java`); the float check is Step 2 of the plan
-- [ ] `RateGate` on `Layer4` and `Layer6` gates the whole rate, so `I` and `1 - I` give the paper's input gates; **Status**: Verified; **Method**: Source Search (`RateGate.java`, `Layer4.java`, `Layer6.java`; KG14 call site)
-- [ ] A fidelity test can assert the eq 6, eq 11 and eq 23 targets with the tolerances stated in Validation within a run of practical length; **Status**: Unverified; **Method**: Spike (Steps 4 to 6 run it)
-- [ ] The Fig. 4 input durations (OR-3) let F1 and F2 relax within each input and interval, which the paper requires for its analysis; **Status**: Unverified; **Method**: Spike (the relaxation check in Step 3, at every grid point)
+- [x] `Kernels.shuntRate` with e = 0 and an empty-list `OffSurround` gives `P - x_i * (full total)` in the reals and in float32; **Status**: Verified; **Method**: Source Search (read `Kernels.java`, `Surround.java`); the float check is Step 2 of the plan
+- [x] `RateGate` on `Layer4` and `Layer6` gates the whole rate, so `I` and `1 - I` give the paper's input gates; **Status**: Verified; **Method**: Source Search (`RateGate.java`, `Layer4.java`, `Layer6.java`; KG14 call site)
+- [x] A fidelity test can assert the eq 6, eq 11 and eq 23 targets with the tolerances stated in Validation within a run of practical length; **Status**: Verified; **Method**: Spike (`StoreFidelityTest` asserts eq 6 and eq 11 and scores the Fig. 4 bow positions, 11 panels and one tie; the eq 23 prediction is printed beside them, as Step 6 declared)
+- [x] The Fig. 4 input durations (OR-3) let F1 and F2 relax within each input and interval, which the paper requires for its analysis; **Status**: Verified; **Method**: Spike (the relaxation check in Step 3 passes at every grid point; results in `docs/store/README.md`)
 
 **Method definitions**:
 
@@ -294,9 +295,9 @@ This is the approach in Proposed Solution. It was listed in the brief for this d
 
 ### Prerequisites
 
-- [ ] The Critical Assumptions marked Unverified are checked in Phase 2 (the relaxation spike in Step 3, the oracles in Steps 4 to 6)
-- [ ] The Phase 1 compile confirms the `CorticalModule` constructor order
-- [ ] Each test class runs alone with `./mvnw test -Dtest=<Class>` on the laptop; the full build goes through `lab-remote`
+- [x] The Critical Assumptions marked Unverified are checked in Phase 2 (the relaxation spike in Step 3, the oracles in Steps 4 to 6)
+- [x] The Phase 1 compile confirms the `CorticalModule` constructor order
+- [x] Each test class runs alone with `./mvnw test -Dtest=<Class>` on the laptop; the full build goes through `lab-remote`
 
 ### Minimum Viable Validation
 
@@ -408,7 +409,7 @@ The assessment given to this draft says Layer4, Layer6 and Layer23 have fixed ga
 
 ### Assumption Verification
 
-Three Critical Assumptions are Verified: the kit forms, the gates, and the paper's equations (page view of pages 472 to 474). Two are Unverified: the analytic oracles within the chosen run lengths (Spike, Steps 4 to 6) and the Fig. 4 durations (Spike, Step 3). Both are checked in Phase 2.
+Three Critical Assumptions are Verified: the kit forms, the gates, and the paper's equations (page view of pages 472 to 474). Two are Unverified: the analytic oracles within the chosen run lengths (Spike, Steps 4 to 6) and the Fig. 4 durations (Spike, Step 3). Both were checked in Phase 2 and are now Verified.
 
 #### API Verification
 
@@ -457,3 +458,4 @@ The RDR covers one assembly, three fidelity targets and one optional check. Two 
 - 2026-12-23: Gate round 2 — PASSED (0 Critical, 0 Significant, 0 ship-blocker(s)); blob `b61e5c1d7d3a`; critique `dyad_rdr/107-gate-critique-2026-12-23-r2`.
 - 2026-12-23: Accuracy corrections after the gate: Fig. 3b positions, the paper's 50 as t_i - t_(i-1), the tie panel in the risk lines, the bow panel added to the minimum validation, smaller wording.
 - 2026-12-23: Failure Modes corrected after code review: the dt halving check does not detect a step that is too large.
+- 2026-12-24: Implemented in three phases (`cortical.store`, `StoreFidelityTest`, `docs/store/README.md`). The two spike assumptions passed in Phase 2 and are marked Verified; prerequisites ticked.

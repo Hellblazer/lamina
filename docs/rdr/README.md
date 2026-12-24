@@ -23,5 +23,5 @@ Status and close date are the frontmatter's. For a closed RDR the outcome is the
 | [RDR-104](RDR-104-linear-learning-gate-for-the-instar-and-outstar-laws.md) | Linear learning gate for the instar and outstar laws | Closed | | Draft; no decision yet. | none yet |
 | [RDR-105](RDR-105-additive-inhibition-on-a-shunted-cell.md) | Additive inhibition on a shunted cell | Closed | | Draft; no decision yet. | none yet |
 | [RDR-106](RDR-106-audited-results-for-the-ledger.md) | Audited results for the ledger | Accepted | | Draft; no decision yet. | none yet |
-| [RDR-107](RDR-107-store-working-memory-on-the-kit.md) | STORE working memory on the kit | Accepted | | Draft; no decision yet. | none yet |
-| [RDR-108](RDR-108-artphone-on-the-kit.md) | ARTPHONE on the kit | Accepted | | Draft; no decision yet. | none yet |
+| [RDR-107](RDR-107-store-working-memory-on-the-kit.md) | STORE working memory on the kit | Closed | | STORE 1 and 2 built from `Layer4` and `Layer6` with no kit change; eq 6, eq 11 and the Fig. 4 bow grid met. | [post-mortem](post-mortem/107-store-working-memory-on-the-kit.md) |
+| [RDR-108](RDR-108-artphone-on-the-kit.md) | ARTPHONE on the kit | Closed | | ARTPHONE built with no kit change; Figs. 10, 12, 13 and the rate estimate met, the cluster-order row missed by a tie at 65 ms. | [post-mortem](post-mortem/108-artphone-on-the-kit.md) |

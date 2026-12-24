@@ -22,6 +22,19 @@ lists longer than one item.
 
 The equations are eqs 1 to 6, 9 and 10 (pp. 490-491). No kernel, term or layer of the kit changed.
 
+| Eq | Printed form |
+| --- | --- |
+| 1 | `dw_j/dt = g(r)[(beta - w_j)(I_j + u_j z_ju) - w_j (alpha + kappa sum_{k != j} I_k)]` |
+| 2 | `g(r) = chi + phi r^eta` |
+| 3 | `du_j/dt = g(r)[(beta - u_j) w_j^+ z_jw - delta u_j]`, with `w_j^+ = max(w_j - gamma, 0)` |
+| 4 | `dz_jw/dt = zeta (1 - z_jw) - h(w_j^+) z_jw` |
+| 5 | `dz_ju/dt = zeta (1 - z_ju) - h(u_j) z_ju` |
+| 6 | `h(x) = lambda x + mu x^2` |
+| 9 | `dr/dt = w(t)(-nu r + I)`, with I the total input |
+| 10 | `w(t) = 1` while `I >= epsilon` or within tau of the last such time, else 0 |
+
+Here w_j is item j, u_j its chunk, z_jw and z_ju the two transmitter gates, r the rate estimate and g the gain.
+
 | Printed term | Kit part |
 | --- | --- |
 | eq 1, item w | `Layer4` with a shunt of decay alpha and ceiling beta; drives `Linear` (the input) and `Gated` (the chunk through z_ju); an `OffSurround` of the other inputs with weight kappa |
@@ -140,6 +153,36 @@ is not yet understood (bead lamina-k52). No constant, seed or tolerance was chan
 Reported and not scored: the geminate boundaries (230.2, 228.7 and 281.3 ms for low, no and high anchor, so low and
 no anchor are out of order by 1.4 ms), the no-anchor geminate boundary minus the cluster boundary (163.7 ms), and
 the levels of the curves.
+
+The six measured curves, as two-stop responses over trials at each silence:
+
+| Cluster silence | Low anchor | No anchor | High anchor |
+| --- | --- | --- | --- |
+| 15 ms | 10 of 246 (0.04) | 2 of 77 (0.03) | not tested |
+| 25 ms | 7 of 75 (0.09) | 3 of 64 (0.05) | not tested |
+| 35 ms | 19 of 77 (0.25) | 11 of 90 (0.12) | not tested |
+| 45 ms | 38 of 91 (0.42) | 9 of 61 (0.15) | 14 of 81 (0.17) |
+| 55 ms | 42 of 74 (0.57) | 29 of 72 (0.40) | 17 of 73 (0.23) |
+| 65 ms | 67 of 95 (0.71) | 30 of 60 (0.50) | 34 of 68 (0.50) |
+| 75 ms | 58 of 74 (0.78) | 43 of 83 (0.52) | 45 of 78 (0.58) |
+| 85 ms | 55 of 68 (0.81) | 54 of 72 (0.75) | 67 of 93 (0.72) |
+| 95 ms | not tested | 56 of 73 (0.77) | 59 of 91 (0.65) |
+| 105 ms | not tested | 58 of 75 (0.77) | 53 of 78 (0.68) |
+| 115 ms | not tested | 53 of 73 (0.73) | 167 of 238 (0.70) |
+
+| Geminate silence | Low anchor | No anchor | High anchor |
+| --- | --- | --- | --- |
+| 115 ms | 0 of 232 (0.00) | 0 of 66 (0.00) | not tested |
+| 135 ms | 6 of 68 (0.09) | 0 of 81 (0.00) | not tested |
+| 155 ms | 24 of 95 (0.25) | 10 of 73 (0.14) | not tested |
+| 175 ms | 21 of 78 (0.27) | 11 of 72 (0.15) | 9 of 57 (0.16) |
+| 195 ms | 28 of 77 (0.36) | 21 of 71 (0.30) | 28 of 93 (0.30) |
+| 215 ms | 39 of 88 (0.44) | 30 of 64 (0.47) | 32 of 78 (0.41) |
+| 235 ms | 43 of 83 (0.52) | 36 of 70 (0.51) | 30 of 74 (0.41) |
+| 255 ms | 50 of 79 (0.63) | 44 of 81 (0.54) | 43 of 93 (0.46) |
+| 275 ms | not tested | 40 of 71 (0.56) | 33 of 67 (0.49) |
+| 295 ms | not tested | 45 of 81 (0.56) | 48 of 93 (0.52) |
+| 315 ms | not tested | 43 of 70 (0.61) | 129 of 245 (0.53) |
 
 What the numbers do and do not show:
 
