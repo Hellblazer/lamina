@@ -58,6 +58,8 @@ results; none has been graded for the results ledger.
 | Stored profile when dt halves to 0.005 | moves less than 1e-3 | worst 5.0e-6 |
 | STORE 0 at A = 0.3 with inputs of 0.75 (Fig. 3a) | J = 4 | J = 4 |
 
+The paper's bow rule (eq 23, p. 474) puts the bow at the first position j with S_j >= 1 - B, for 0 <= B < 1, where S_j is the total activity at position j; with B >= 1 the pattern is recency. The simulated bow (OR-5) is compared with the position Fig. 4 marks.
+
 Bow positions, simulated and as Fig. 4 marks them (p. 474):
 
 | A | B = 0 | B = 0.35 | B = 0.7 |
@@ -89,4 +91,4 @@ What the numbers do and do not show:
 
 `StoreCircuitBuildTest` checks one Euler step of the production circuit against the printed right-hand side, and
 that `present` and `interval` are the hand-stepped run. `StoreFormTest` checks that the kit's folded form of eq 2
-is the printed bracket in float32. None of the three is tagged slow; the fidelity class takes about a second.
+is the printed bracket in float32. None of the three is tagged slow; the fidelity class takes about three seconds (3.06 s for 43 tests in the surefire report, `target/surefire-reports/TEST-com.hellblazer.lamina.cortical.store.StoreFidelityTest.xml`).

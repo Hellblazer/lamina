@@ -93,7 +93,7 @@ matches three single runs exactly.
 
 The general kernels are slower than hand-written code. Against a hand-fused scalar step of the same circuit
 on the same layout, the role-kernel step takes about 4.0x as long at batch 1 and 3.8x at batch 3 (JMH, logs in
-`docs/cartword/bench`). At cARTWORD's size that is about 20 ms for a 600 ms simulation. The hand-fused step
+`docs/cartword/bench`). At cARTWORD's size that is about 41 ms for a 600 ms simulation: 24,000 steps (40 per ms, from `DT` and `MS_PER_UNIT` in `CartwordProtocol`), at 1,703 ns per role-kernel step against 418 ns for the hand-fused step (batch 1, `docs/cartword/bench/readingA-step.txt`), so about 10 ms for the hand-fused run. The hand-fused step
 stays in the test suite, and every faster path is checked against it.
 
 Speeding it up is planned in three steps, each with a measured target in RDR-093:

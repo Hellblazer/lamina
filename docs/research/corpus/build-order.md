@@ -25,7 +25,7 @@ A recheck of an existing port ranks beside the new builds, because an unrecorded
 | 1 | KG14 recheck and fidelity test, Kazerounian and Grossberg 2014 (1.12.330) | medium | 4 moderate, 7 cheap, none blocking | none for printed equations; new test class | counts 64 to 3609 (p. 8); winners (pp. 13 to 15) | Exact printed counts on the list-chunk direction, in a port already shipped |
 | 2 | LIST PARSE recheck, Grossberg and Pearson 2006 (1.12.455), a second record of 1.12.454 | small | 2 moderate, 4 cheap for Figure 6 | none on this path | read-offs 92, 85, 85, 78, 72, 79 (p. 22, fitted); unfitted Figs 8a and 8c | Small, no kit change; settles unrecorded read-out and start-state choices |
 | 3 | Lightness recheck, Hong and Grossberg 2004 (1.12.306) | small | 2 moderate, 6 cheap | none | anchored ratio 0.94 against 0.67 (p. 7); Fig A1A (p. 16) | Small and quantitative, in the absolute-lightness layer that filling-in needs |
-| 4 | STORE, Bradski, Carpenter and Grossberg 1994 (1.12.271), new build | medium | 1 moderate, 1 cheap | one role kernel on existing Shunt (e = 0), Total and RateGate | S = 1.662 and 1.242 at B = 0 (p. 5); invariance (eq 11); bow rule (eq 23) | Sequence storage with analytic targets |
+| 4 | STORE, Bradski, Carpenter and Grossberg 1994 (1.12.271), new build | medium | 1 moderate, 1 cheap | one role kernel on existing Shunt (e = 0), Total and RateGate | S = 1.662 and 1.242 at B = 0 (p. 5); invariance (eq 11); bow rule (eq 23) | Sequence storage with analytic targets. Correction, 2026-12-24: built with no kit change, from Layer4 and Layer6 (see the section below) |
 | 5 | Filling-in recheck, Fang and Grossberg 2009 (1.12.437) | not assessed | 12 missing items, no costs | not assessed | not assessed | The seeing step of the direction; survey rates the recheck high impact; first step is a page check of eq 8 |
 | 6 | ARTPHONE, Grossberg, Boardman and Cohen 1997 (1.12.311), new build | medium | 1 moderate, 6 cheap | two kit changes (gain term, gated rate estimator), each with a K record | 150 ms geminate-cluster gap (p. 15); boundaries near 70 and 200 ms (p. 5) | Resonance at list-chunk level; two kit changes put it after STORE |
 | 7 | VITE recheck, Bullock and Grossberg 1988 (1.12.363), trajectory area of ListParseMotorCircuit | small | 1 moderate, 2 cheap in the headline | none for the core; GO onset needs a test write or a small GO layer | closed forms A15, A17, A18 (pp. 39 to 40); overshoot errors (p. 33) | Small and closed-form, but it is the execution end of the list path, not its storage core |
@@ -102,7 +102,7 @@ Targets: eq (6) at B = 0 gives S = 1.662 for A = 1.1 and 1.242 for A = 0.3 (p. 5
 
 Gaps: integrator, dt and run length are cheap; use `CorticalModule`'s Euler, halve dt and double the run. The input durations alpha_i and beta_i are moderate; choose durations that let F1 and F2 relax, with 0.75 and 25 printed elsewhere as candidates.
 
-Kit: one new role kernel for F1 (e = 0, eq 2 or 7) and F2 (eq 3), on Shunt, Total and RateGate. Layer4, Layer6 and Layer23 are not reused, and e = 1 gives a different model.
+Kit: one new role kernel for F1 (e = 0, eq 2 or 7) and F2 (eq 3), on Shunt, Total and RateGate. Layer4, Layer6 and Layer23 are not reused, and e = 1 gives a different model. Correction, 2026-12-24: STORE 1 and 2 were built with no kit change and no new role kernel. F1 is a Layer4 and F2 a Layer6, each with the e = 0 shunt, RateGate and Total as they stand (docs/store/README.md; RDR-107).
 
 Dependency: the kit stepper. The link to 1.12.330 eqs 2 and 3 was read from a citation and not checked on that page. Risk: Fig 4 is an image with no numbers, so the match is visual unless the durations are fixed.
 
@@ -116,7 +116,7 @@ Targets: a 150 ms gap between geminate and cluster curves (p. 15); mean RMS erro
 
 Gaps: the pulse amplitude is moderate, about 0.1 a.u. from the plots; calibrate it to the printed boundaries and record it as calibrated. Cheap: epsilon (confirm across a decade), the RNG seed (average several), the time unit (ms), and the parameter sets (Fig 7 set, with Fig 10 as a check). The orienting subsystem (eqs 12 to 14) is left out.
 
-Kit: the gain term g = chi + phi r^eta (eq 2) and a gated rate estimator (eqs 9 and 10), each a kit change with a K record and bit-identity check; plus an event-scheduler protocol and an RK4 path or a documented Euler substitution.
+Kit: the gain term g = chi + phi r^eta (eq 2) and a gated rate estimator (eqs 9 and 10), each a kit change with a K record and bit-identity check; plus an event-scheduler protocol and an RK4 path or a documented Euler substitution. Correction, 2026-12-24: ARTPHONE was built with no kernel, term or layer of the kit changed (docs/artphone/README.md, lines 21 to 23), at the kit's Euler step of dt = 0.005 units (OR-2). One model time unit is 10 ms, not 1 ms (OR-1), and that is the time unit the record uses (RDR-108).
 
 Dependency: correct the port JSON, which omits epsilon, the step unit and the parameter-set conflict. Risk: the paper says it fits no free parameters but also that the curves are "fit to the data", so the port must state what it chose.
 
