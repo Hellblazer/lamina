@@ -39,7 +39,7 @@ No kit circuit multiplies the rate of a population by a function of a running es
 #### Gap 3: No figure targets for a resonance time course
 
 The repository has no test that checks a resonance against a printed time course. The paper's Figs. 10, 12 and 13
-print one, with their parameters, and Fig. 7 prints the psychometric functions the full model produces.
+print one (Fig. 10 with its parameters), and Fig. 7 prints the psychometric functions the full model produces.
 
 ## Relationship to Prior RDRs
 
@@ -73,8 +73,8 @@ the kit's explicit Euler step. Source rules are enforced by `CorticalStructureTe
 ### Investigation
 
 Journal pages 485, 488 to 497 of the paper were viewed on 2026-12-23 (the PDF's pages 5, 8 to 17). The kit classes
-named in finding 3 were read at commit 7e64aa3. Two numerical spikes were run in float64 with a fourth-order
-Runge-Kutta step of 0.01 time units; the scripts are session scratch and the numbers are in findings 4 and 5.
+named in finding 3 were read at commit 7e64aa3. Three numerical spikes were run in float64 with a fourth-order
+Runge-Kutta step of 0.01 time units; the scripts are session scratch and the numbers are in findings 4, 5, 7 and 8.
 
 #### Dependency Source Verification
 
@@ -113,11 +113,11 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
 4. Verified (spike). One model time unit is 10 ms. The paper says only that the Runge-Kutta step was 0.1, with no
    unit, while its figures and tau are in milliseconds. With the Fig. 10 parameters, a 30 ms pulse of 0.1 and one unit
    taken as 10 ms, the integration gives the figure. The table has the integration beside the figure as measured from
-   a 220 dpi render of the page. With one unit taken as 1 ms nothing matches: w reaches 0.286, u peaks at 0.367 after
-   9 ms and there is no dip. The step of 0.1 is then 1 ms, and nu = 0.005 is a time constant of 2 s, which agrees
+   a 220 dpi render of the page. With one unit taken as 1 ms nothing matches: w is 0.286 when the input ends and u peaks at 0.367 after
+   9 ms, inside the pulse. At 10 ms per unit the paper's step of 0.1 is 1 ms, and nu = 0.005 is a time constant of 2 s, which agrees
    with the estimate's rise over the first seconds of Fig. 16A. The response is sensitive to the pulse's length (one
    extra step of 0.1 ms moves the times by about 2 ms), so pulse edges are whole step counts. An earlier
-   reproduction (T2 `dyad/resonance-inv2-artphone-repro-1`, 2026-12-21) also found no match at the millisecond
+   reproduction (T2 `dyad/resonance-inv2-artphone-repro-2`, 2026-12-21) also found no match at the millisecond
    reading and had 10 ms with amplitude 0.1 among its reproducing readings.
    page_view: Grossberg, Boardman and Cohen 1997 p. 492 and p. 497
 
@@ -140,7 +140,9 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
    set the response exists only above a gain between 1.055 and 1.06: u peaks at 0.070 at g 1.05 and at 0.255 at g
    1.06. With the set of Fig. 15 (gamma 0.097, theta 0.22, the rest as Fig. 10) u crosses 0.22 at 142 and 232 ms at
    g 1.02, 113 and 203 ms at 1.05, 90 and 180 ms at 1.1, 77 and 166 ms at 1.15, 68 and 155 ms at 1.2, and peaks at
-   0.071 at g 1.0. page_view: Grossberg, Boardman and Cohen 1997 p. 494, p. 495 and p. 496
+   0.071 at g 1.0. The printed curves of Fig. 15 for mu = 2 read about 20 to 30 ms earlier than these crossings at
+   the same gains (the fix-check critics' reads of the page, record `dyad_rdr/108-research-5`). The difference is
+   close to the pulse length and is not explained. page_view: Grossberg, Boardman and Cohen 1997 p. 494, p. 495 and p. 496
 6. Verified (page view). The Repp simulations run eight series of 100 trials for each of six distributions, after 10
    warm-up trials that alternate the shortest and longest silence. A cluster is a pulse to item 1 and then to item 2;
    a geminate is two pulses to item 1. Cluster silences are 15 to 115 ms in steps of 10 and geminate silences 115 to
@@ -150,18 +152,27 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
    a gap of about 150 ms between the no-anchor cluster and geminate boundaries and a root mean square error of 14
    percent against Repp's averages, which are printed only as curves (Figs. 7 and 8).
    page_view: Grossberg, Boardman and Cohen 1997 p. 485, p. 488, p. 493, p. 494 and p. 495
-7. Documented (arithmetic, not a run). The amplitude 0.1 agrees with the paper's own fit of the rate estimate,
+7. Documented (arithmetic and one spike run). The amplitude 0.1 agrees with the paper's own fit of the rate estimate,
    `r(s) = 1.9 exp(-s / 256) + 1.25` (eq 11, p. 491). The mean input over an open window divided by nu is
    0.1 x 60 / (60 + s + 350) / 0.005, which is 2.53 at s = 65 ms and 1.92 at s = 215 ms; the fit gives 2.72 and 2.07.
    Through eq 2 the mean-input values are gains of about 1.13 and 1.03, and the fit's values about 1.20 and 1.04. The
-   geminate series therefore run close to the gain below which there is no response, so the amplitude of OR-3 can
-   change their results.
-8. Verified (spike). The detection rule as read in OR-8 cannot reach the levels of the paper's simulated curves. With
+   Fig. 7 set responds to a single pulse at gain 1.005 and not at 1.0 (u peaks at 0.253 and 0.071), so the geminate
+   series run 0.03 to 0.04 above the gain below which there is no response, and the amplitude of OR-3 can change
+   their results.
+8. Verified (spike). The detection rule as read in OR-8, with the amplitude 0.1 of OR-3, does not reach the levels of the paper's
+   simulated curves. With
    the Fig. 7 parameters and no noise, a geminate at the longest silence (315 ms) has peaks of 0.266 and 0.264 and a
    trough of 0.081 at g 1.03; the product of the three normal probabilities at sigma 0.06 and theta 0.22 is 0.59, and
    0.62 at g 1.1. A cluster at its longest silence (115 ms) has two peaks of 0.281 at g 1.1 and 0.296 at g 1.2, which
-   give 0.72 and 0.81. Those products are upper bounds on the two-stop proportion under OR-8. The gate critique reads
+   give 0.72 and 0.81. Those products bound the two-stop proportion under OR-8 at those gains and that amplitude. The gate critique reads
    the simulated curves of Fig. 8 as ending near 73 to 78 percent for geminates and 88 to 95 percent for clusters.
+   The cause of the shortfall is not identified: it may be the amplitude, sigma or another constant, or a run that
+   differed from the prose. One consequence follows. The geminate curves are nearly flat where they cross 50 percent,
+   so the geminate boundary is late and moves with the noise draw. Simulations outside the kit by the three
+   fix-check critics (record `dyad_rdr/108-research-5`) put the expected no-anchor geminate boundary near 242 ms and
+   its distance from the cluster boundary near 181 ms; over redraws of the noise each falls inside the band first
+   declared for it (190 to 240 ms, 120 to 180 ms) a little over half the time. The same simulations put the cluster
+   boundaries near 51, 62 and 70 ms.
    page_view: Grossberg, Boardman and Cohen 1997 p. 488 and p. 489
 
 ### Critical Assumptions
@@ -170,9 +181,10 @@ Runge-Kutta step of 0.01 time units; the scripts are session scratch and the num
   supports it; it stays an open reading (OR-4).
 - [ ] The explicit Euler step at dt = 0.005 units reproduces the Runge-Kutta reference. Checked in Phase 2 by a
   reference integrator in the test and by halving the step.
-- [ ] The detection rule as read in OR-8 is one the paper's prose allows. Finding 8 shows it cannot reach the levels
-  of Fig. 7, so the paper's noise entered differently in some way its prose does not give. Phase 3 scores order and
-  position and reports levels; a miss there is reported, not tuned away.
+- [ ] The detection rule as read in OR-8 is one the paper's prose allows. It follows p. 494: noise is
+  added to the peak, and to the trough, and the sum is compared with theta. Finding 8 shows that with amplitude 0.1 it
+  does not reach the levels of Fig. 7, and the cause is not identified. Phase 3 scores the rate estimate and the
+  cluster boundaries and reports the levels and the geminate boundaries; a miss is reported, not tuned away.
 
 ## Proposed Solution
 
@@ -197,9 +209,9 @@ inputs and one window channel that carries w(t) of eq 10.
 | eqs 5 and 6 | `Habituated(zeta, lambda, mu, z_ju, u, identity)` |
 | eq 9 | one-cell `Layer6`, `Shunt(nu, 1, 0, 1, e = 0)`, drive `Linear(1, total input)`, `RateGate(window, 0, 1)` |
 | eq 2 | `RateGate(r^6, chi, phi)` on the item and chunk layers; r^6 from three `Total`s of `Product` terms |
-| fixed gain (Figs. 10 to 13) | the same `RateGate` with bias g and slope 0 |
+| fixed gain (Figs. 10 to 13 and Step 6) | the same `RateGate` with bias g and slope 0 |
 
-`ArtphoneParams` is a record of the printed constants with factories for the Fig. 10 and Fig. 7 sets. `ArtphoneCircuit`
+`ArtphoneParams` is a record of the printed constants with factories for the Fig. 10, Fig. 15 and Fig. 7 sets. `ArtphoneCircuit`
 builds the module and exposes the state. The item layer lists the z_jw gate and the chunk layer the z_ju gate. The
 three totals for r^2, r^4 and r^6 are declared in that order, after the input total. A trial reset sets w and u to 0
 and both gates to 1 and leaves r as it is; a series reset also sets r to 0. `ArtphoneProtocol` holds what is not an equation of the network: the pulse
@@ -232,8 +244,8 @@ printed value 6 only; another value is refused.
   decision too, and a later maximum of that chunk can be detected only if the minimum plus its draw was below theta.
   A trial is a two-stop trial when two responses are detected. Noise comes from `java.util.Random` with fixed seeds.
   Under this reading the two-stop proportion is bounded as finding 8 gives (about 0.6 for a geminate and 0.7 to 0.8
-  for a cluster at the longest silences), below the paper's curves. How the paper's noise entered is not on the page,
-  and no other reading is tried here.
+  for a cluster at the longest silences), below the paper's curves. That holds at amplitude 0.1. Why the paper's levels are
+  higher is not identified, and no other reading is tried here.
 - OR-9. Boundary. The boundary of a curve is the silence at which the two-stop proportion, linearly interpolated
   between tested silences, first reaches 50 percent. A curve that never reaches 50 percent has no boundary.
 
@@ -288,8 +300,8 @@ depends on its input history. The time unit becomes a recorded reading that the 
 
 The psychometric functions depend on a detection rule the paper gives in prose. A miss in Phase 3 is possible and
 would be reported with the measured curves; Phases 1 and 2 stand without it. The largest rate is about
-g (alpha + kappa x 0.1), near 16 per unit, so dt = 0.005 keeps rate times dt under 0.1. `RateCheck` is off unless
-`-Dlamina.cortical.rateCheck=true`; the Step 3 run is made once with it on and the result recorded on the bead.
+g (alpha + kappa x 0.1), near 16 per unit, so dt = 0.005 keeps rate times dt under 0.1. The build's test runs
+have `RateCheck` on (`pom.xml` sets `lamina.cortical.rateCheck`), so each test below runs under that guard.
 
 ### Failure Modes
 
@@ -319,7 +331,8 @@ equation, figure or open reading.
 `ArtphoneCircuitBuildTest`: one Euler step of the production circuit equals the printed right-hand sides of eqs 1, 3,
 4, 5 and 9, computed in the test in float, from 200 random states with two items, at the Fig. 7 parameters, with
 inputs on, off and mixed and the window open and closed. Activities and gates are drawn in [0, 1] and r in
-[1.5, 3.5], so the gain runs from about 1.01 to 1.9. The step is dt = 0.05, and the new state x' is compared with
+[1.5, 3.5], so the gain runs from about 1.01 to 1.9. An input that is on is 0.1. The step is dt = 0.04: at 0.05 the largest of these states would pass the limit of
+`RateCheck` (dt times the item layer's rate bound reaches 2.07 against a limit of 2; at 0.04 it is 1.66). The new state x' is compared with
 x + dt f: the difference is at most 1e-6 of |x| + dt times the sum of the absolute terms of f. Batch members with
 different inputs equal single runs exactly. The test must fail when the two gates are swapped, when the surround
 includes the cell's own input, when the gain is left out of either layer, and when r^4 or r^2 stands in for r^6;
@@ -329,7 +342,7 @@ each is checked once by hand and recorded on the bead.
 
 `ArtphoneProtocolTest`: for a schedule of two pulses 500 ms apart with tau = 350 ms, the window channel is 1 while a
 pulse is on and for 350 ms after it ends, 0 from then until the next pulse starts, and 1 again from there. No Repp
-trial closes the window (the longest silence is 315 ms), so this is the only test of eq 10 in the protocol.
+trial closes the window between its two pulses (the longest silence is 315 ms), so this is the only test of eq 10 in the protocol.
 
 ### Phase 2: Deterministic figures at fixed gain
 
@@ -362,7 +375,10 @@ and 1.2, the time u first exceeds 0.22 and the time it falls back both decrease 
 ### Phase 3: Rate estimator and psychometric functions
 
 `ArtphoneReppTest`, Fig. 7 parameters, six distributions, eight series of 100 scored trials each after 10 warm-up
-trials, fixed seeds. The targets are declared here before any such run exists.
+trials, fixed seeds. The targets were declared before any such run existed. Simulations outside the kit now exist
+(finding 8): they meet Step 7 and the cluster targets of Step 8, so those rows are confirmations of the production
+circuit and not blind tests. The geminate boundaries and the gap were moved from scored to reported on 2026-12-23
+with those simulations in hand, so that change is not blind either.
 
 #### Step 7: Rate estimate against eq 11
 
@@ -371,13 +387,17 @@ percent of `1.9 exp(-s / 256) + 1.25`, with s the mean silence of the trials run
 
 #### Step 8: Boundaries
 
-With the boundary of OR-9 on the proportions pooled over the eight series: within the cluster curves and within the
-geminate curves the boundaries are ordered low anchor, no anchor, high anchor; the no-anchor geminate boundary minus
-the no-anchor cluster boundary is between 120 and 180 ms; the no-anchor cluster boundary is between 30 and 80 ms and
-the no-anchor geminate boundary between 190 and 240 ms. Every curve's proportion at its longest silence is above its
-proportion at its shortest. The levels of the curves are reported and not scored: finding 8 bounds them below the
-paper's. A curve with no boundary (OR-9) makes each target that needs its boundary a recorded miss. The error against
-Repp's data is not scored.
+The boundary is that of OR-9 on the proportions pooled over the eight series.
+
+Scored: the cluster boundaries are ordered low anchor, no anchor, high anchor; the no-anchor cluster boundary is
+between 30 and 80 ms (the paper's is about 70 ms); each of the six curves has a proportion at its longest silence
+above its proportion at its shortest. A cluster curve with no boundary (OR-9) makes each target that needs it a
+recorded miss.
+
+Reported and not scored: the three geminate boundaries and their order, the no-anchor geminate boundary minus the
+no-anchor cluster boundary, and the levels of the six curves. Finding 8 gives the reason and the values expected:
+a no-anchor geminate boundary near 242 ms and a difference near 181 ms, against about 200 ms and about 150 ms in the
+paper. A geminate curve with no boundary is reported as such. The error against Repp's data is not scored.
 
 A miss in Step 7 or 8 is recorded on the docs page with the measured values. No constant is changed to remove it.
 
@@ -406,7 +426,7 @@ None.
 - Scenario: pulses to two items. Verify: first chunk never reaches threshold, second does (Step 5).
 - Scenario: gain sweep at the Fig. 15 set. Verify: onset and offset fall as gain rises; no response at gain 1 (Step 6).
 - Scenario: two pulses 500 ms apart. Verify: the window closes 350 ms after the first and reopens (Step 2b).
-- Scenario: six Repp series. Verify: rate estimate against eq 11; boundary order, gap and position (Steps 7, 8).
+- Scenario: six Repp series. Verify: rate estimate against eq 11; cluster boundary order and position; geminate boundaries, gap and levels reported (Steps 7, 8).
 
 ## Validation
 
@@ -430,7 +450,7 @@ every place it appears.
 
 ### Assumption Verification
 
-The first two critical assumptions are each tied to a step that tests them (Steps 5 and 3). The third is answered by finding 8: the levels are not a target.
+The first two critical assumptions are each tied to a step that tests them (Steps 5 and 3). The third rests on p. 494 as finding 6 reads it. No step tests it, and finding 8 records where it falls short.
 
 #### API Verification
 
@@ -445,7 +465,7 @@ The first two critical assumptions are each tied to a step that tests them (Step
 ### Scope Verification
 
 In scope: eqs 1 to 6, 9 and 10, Figs. 10, 12, 13 and 7, and the parameter set of Fig. 15. Out of scope: the orienting
-subsystem, Figs. 11, 14 and 18 and the curves of Fig. 15 as targets, the levels of the Fig. 7 curves, the error against Repp's data, list chunks longer than one item.
+subsystem, Figs. 11, 14 and 18 and the curves of Fig. 15 as targets, the levels of the Fig. 7 curves, the geminate boundaries and the gap as targets, the error against Repp's data, list chunks longer than one item.
 
 ### Cross-Cutting Concerns
 
@@ -454,7 +474,7 @@ separate networks. No allocation in the step. Documentation is Step 9.
 
 ### Proportionality
 
-Three small classes and three test classes for one published circuit, with no kit change. The stochastic phase is the
+Three small classes and four test classes for one published circuit, with no kit change. The stochastic phase is the
 largest part and is the paper's main result.
 
 ## References
@@ -468,3 +488,4 @@ largest part and is the paper's main result.
 
 - 2026-12-23: Draft.
 - 2026-12-23: Gate round 1 — BLOCKED (3 Critical, 2 Significant, 3 ship-blocker(s)); blob `ea8a2b8c7d65`; critique `dyad_rdr/108-gate-critique-2026-12-23-r1`.
+- 2026-12-23: After the first fix check (`dyad_rdr/108-fix-check-40024f9b16a7`, passed): geminate boundaries, their order and the gap moved from scored to reported, with outside-kit estimates of them in hand; Step 2's step set to 0.04.
