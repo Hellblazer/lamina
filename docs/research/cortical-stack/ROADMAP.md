@@ -72,7 +72,7 @@ Bead: lamina-uii (P1).
 
 Status: closed, partly delivered; the transfer was not found at the calibrated gain on 17 pairs with prefixes of 2 and 3 items, with no positive control, so this item's falsifier fired and the laminar resonance it names is not delivered. RDR-103 built the per-chunk gates and the closed loop. The closed loop makes the cued chunk depend on what working memory holds, slightly without the gates and strongly with them, but the loop gives the cued chunk's own list no lift: under the gates the chunk holds it near .23, the equilibrium of the gate on its self-excitation. Replay stays exact with the loop closed, with the default rows and with rows learned in the loop (300 of 300 lists in each arm), and learning-time top-down in the modulatory form keeps replay at 80 of 80 where eq 3's term lost all 80. No delay on the grid hands a prefix's chunk over to its extension's (outcome T4). Results: [the study README](../../list-resonance/README.md#results), commits ec7853e and 74aa785.
 
-![Laminar resonance with per-chunk habituative gates, planned, beside the cARTWORD print as built](figures/resonance-transfer.svg)
+![Laminar resonance with the gates built in RDR-103, per item bottom-up and per chunk top-down, beside the cARTWORD print](figures/resonance-transfer.svg)
 
 ### Item 4
 

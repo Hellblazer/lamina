@@ -103,7 +103,7 @@ Records in [`docs/cartword`](../../../cartword/README.md): [`README.md`](../../.
 
 ## Open questions
 
-1. Whether any printed lever (the eq 19 gate, a higher output threshold for chunks, an orienting reset) or a departure removes the flip. The theory's own answer is resonant transfer through per-chunk habituation in each chunk's own bottom-up and top-down pathways (ARTWORD; [theory section](../resonance.md#what-holds-list-chunk-competition-open) and the [transfer probe](../../../cartword/capability/README.md#transfer-probe-no-resonant-transfer-in-36-conditions)), which cARTWORD does not have. Bead lamina-uii holds that design.
+1. Whether any printed lever (the eq 19 gate, a higher output threshold for chunks, an orienting reset) or a departure removes the flip. The theory's own answer is resonant transfer through habituation in the pathways to and from each chunk (ARTWORD; RDR-103 built it per chunk on the top-down output and the self-excitation and per item on the bottom-up path; [theory section](../resonance.md#what-holds-list-chunk-competition-open) and the [transfer probe](../../../cartword/capability/README.md#transfer-probe-no-resonant-transfer-in-36-conditions)), which cARTWORD does not have. Bead lamina-uii holds that design.
 2. The figures look like symmetric-noise runs (the second audit and the independent second pass, [capability record](../../../cartword/capability/README.md)), while the text says per-step random noise. T3 does not resolve the conflict.
 3. Eq 17's self term: the print and the prose differ. The default uses the prose.
 4. The paper prints no time unit and no input amplitude in text. lamina's 10 ms and its 0.05 at A are lamina's fits.

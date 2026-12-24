@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680" role="img" aria-labelledby="title desc">
-  <title id="title">Resonance and transfer: cARTWORD's print and the planned per-chunk gates</title>
-  <desc id="desc">Two panels. The top panel shows cARTWORD as printed and measured: one shared item gate feeds two list chunks, each with a self gate, and their top-down paths to working memory Y carry no gate per chunk, so the probe found no transfer. The bottom panel shows the planned design, not built: working memory X in layer 4 feeds two list chunks in layer 2/3 through a gate on each bottom-up path, and each chunk feeds Y through a gate on each top-down path. A recall read-back loop returns from the committed chunk to Y. Two phases are shown: hold while the input fits, and transfer to the longer chunk when a later item favours it. A falsifier line closes the figure.</desc>
+  <title id="title">Resonance and transfer: cARTWORD's print and the gates built in RDR-103</title>
+  <desc id="desc">Two panels. The top panel shows cARTWORD as printed and measured: one shared item gate feeds two list chunks, each with a self gate, and their top-down paths to working memory Y carry no gate per chunk, so the probe found no transfer. The bottom panel shows the placement built in RDR-103: working memory X in layer 4 feeds two list chunks in layer 2/3 through one gate per item on the bottom-up path, before it fans out to the chunks, and each chunk feeds Y through its own gate on the top-down path; each chunk's self-excitation is gated per chunk and is not drawn. A recall read-back loop returns from the committed chunk to Y. Two phases are shown: hold while the input fits, and transfer to the longer chunk when a later item favours it. A falsifier line closes the figure.</desc>
   <style>
     text { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1f2933; }
     .t { font-size: 20px; font-weight: 600; }
@@ -23,8 +23,8 @@
   </defs>
   <rect width="920" height="680" fill="#ffffff"/>
 
-  <text x="40" y="34" class="t">Resonance and transfer: cARTWORD's print and the planned per-chunk gates</text>
-  <text x="40" y="56" class="s">Top: built and measured. Bottom: planned (roadmap item 3, lamina-uii), drawn dashed because nothing is built.</text>
+  <text x="40" y="34" class="t">Resonance and transfer: cARTWORD's print and the gates built in RDR-103</text>
+  <text x="40" y="56" class="s">Top: cARTWORD's print, measured. Bottom: the placement built in RDR-103 (roadmap item 3); its probe showed no handover.</text>
 
   <!-- ===== panel 1: cARTWORD as printed ===== -->
   <rect class="panel" x="40" y="72" width="840" height="248" rx="8"/>
@@ -61,9 +61,9 @@
   <text x="60" y="300" class="small">The top-down paths carry no gate per chunk.</text>
   <text x="60" y="316" class="small">Probe (84cef179): no transfer route in 36 conditions.</text>
 
-  <!-- ===== panel 2: planned per-chunk gates ===== -->
+  <!-- ===== panel 2: the gates built in RDR-103 ===== -->
   <rect class="plan" x="40" y="324" width="840" height="326" rx="8"/>
-  <text x="60" y="348" class="lab">Planned: per-chunk habituative gates (roadmap item 3, not built)</text>
+  <text x="60" y="348" class="lab">Built in RDR-103: per-item gate bottom-up, per-chunk gates top-down and on self-excitation</text>
 
   <rect x="80" y="392" width="120" height="44" rx="6" fill="#edf6ee" stroke="#b9d3bc"/>
   <text x="140" y="418" text-anchor="middle" class="lab">X, layer 4</text>
@@ -75,13 +75,13 @@
   <rect x="380" y="452" width="160" height="36" rx="18" fill="#eaf1fb" stroke="#b6c6dc"/>
   <text x="460" y="475" text-anchor="middle" class="small">longer chunk</text>
 
-  <!-- bottom-up, each chunk gated (planned) -->
+  <!-- bottom-up, one gate per item before the fan-out to the chunks -->
   <path class="excd" d="M200 414 H290 V398 H380" marker-end="url(#ae)"/>
   <path class="excd" d="M290 414 V470 H380" marker-end="url(#ae)"/>
-  <rect class="gated" x="320" y="392" width="12" height="12"/>
-  <rect class="gated" x="320" y="464" width="12" height="12"/>
+  <rect class="gated" x="238" y="408" width="12" height="12"/>
+  <text x="212" y="446" class="small">per item</text>
 
-  <!-- top-down, each chunk gated (planned) -->
+  <!-- top-down, each chunk gated -->
   <path class="mod" d="M540 398 H620 V412 H720" marker-end="url(#am)"/>
   <path class="mod" d="M540 470 H640 V430 H720" marker-end="url(#am)"/>
   <rect class="gated" x="566" y="392" width="12" height="12"/>
