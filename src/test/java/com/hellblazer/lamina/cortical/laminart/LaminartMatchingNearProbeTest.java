@@ -38,11 +38,21 @@ class LaminartMatchingNearProbeTest {
 
     @Test
     void nearNonmatchProbe() throws IOException {
-        var st = LaminartCapability.parse(LaminartKitSetting.CORE5_CG4);
+        near(LaminartCapability.parse(LaminartKitSetting.CORE5_CG4), "core5-cg4", "probe-near-core5-cg4-k2.txt", null);
+    }
+
+    /** {@link #nearNonmatchProbe} at the print setting (bead lamina-xf8). A measurement, not a gate. */
+    @Test
+    void nearNonmatchProbePrint() throws IOException {
+        near(LaminartCapability.Setting.PRINT, "print", "probe-near-print-k2.txt", new LaminartMatchingProbeTest.Runs());
+    }
+
+    private static void near(LaminartCapability.Setting st, String setting, String file,
+                             LaminartMatchingProbeTest.Runs runs) throws IOException {
         Random rng = new Random(20261212L);
         int rows = LaminartCapability.ATT_ROWS, cols = LaminartCapability.ATT_COLS;
         StringBuilder out = new StringBuilder();
-        out.append("# LAMINART near-nonmatch probe (lamina-5ji, lamina-0v8), core5-cg4 K=2, seeds=").append(SEEDS).append('\n');
+        out.append("# LAMINART near-nonmatch probe (lamina-5ji, lamina-0v8), ").append(setting).append(" K=2, seeds=").append(SEEDS).append('\n');
         out.append("# two bars in one row: A (primed at its centre column) and B, a gap of g pixels to A's right.\n");
         out.append("# per bar: y z x1 x2 offMaxZ (the bar's own pixels; offMaxZ the largest z off both bars).\n");
         out.append("# centre-to-B distance is the prime centre to B's nearest pixel column, in pixels.\n");
@@ -61,8 +71,8 @@ class LaminartMatchingNearProbeTest {
                 }
                 var sc = new LaminartCapability.Scene.Raster(rows, cols, im);
                 int[] pa = pixels(ra, ca), pb = pixels(ra, cb);
-                var bu = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, 0, 0, 0));
-                var att = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, LaminartCapability.ATT_PEAK,
+                var bu = LaminartMatchingProbeTest.drive(runs, new LaminartCapabilityKit.Kit(st, sc, 0, 0, 0));
+                var att = LaminartMatchingProbeTest.drive(runs, new LaminartCapabilityKit.Kit(st, sc, LaminartCapability.ATT_PEAK,
                                                                                         ra + .5, ca + (BAR - 1) / 2.));
                 aBu[i] = LaminartMatchingProbeTest.measureBar(bu, pa, pb);
                 bBu[i] = LaminartMatchingProbeTest.measureBar(bu, pb, pa);
@@ -82,7 +92,8 @@ class LaminartMatchingNearProbeTest {
         }
         Path dir = Path.of("docs/laminart/matching");
         Files.createDirectories(dir);
-        Files.writeString(dir.resolve("probe-near-core5-cg4-k2.txt"), out.toString());
+        if (runs != null) out.append(runs.summary());
+        Files.writeString(dir.resolve(file), out.toString());
     }
 
     /**
@@ -92,11 +103,21 @@ class LaminartMatchingNearProbeTest {
      */
     @Test
     void belowNonmatchProbe() throws IOException {
-        var st = LaminartCapability.parse(LaminartKitSetting.CORE5_CG4);
+        below(LaminartCapability.parse(LaminartKitSetting.CORE5_CG4), "core5-cg4", "probe-below-core5-cg4-k2.txt", null);
+    }
+
+    /** {@link #belowNonmatchProbe} at the print setting (bead lamina-xf8). A measurement, not a gate. */
+    @Test
+    void belowNonmatchProbePrint() throws IOException {
+        below(LaminartCapability.Setting.PRINT, "print", "probe-below-print-k2.txt", new LaminartMatchingProbeTest.Runs());
+    }
+
+    private static void below(LaminartCapability.Setting st, String setting, String file,
+                              LaminartMatchingProbeTest.Runs runs) throws IOException {
         Random rng = new Random(20261213L);
         int rows = LaminartCapability.ATT_ROWS, cols = LaminartCapability.ATT_COLS;
         StringBuilder out = new StringBuilder();
-        out.append("# LAMINART below-bar nonmatch probe (lamina-5ji, lamina-0v8), core5-cg4 K=2, seeds=").append(SEEDS).append('\n');
+        out.append("# LAMINART below-bar nonmatch probe (lamina-5ji, lamina-0v8), ").append(setting).append(" K=2, seeds=").append(SEEDS).append('\n');
         out.append("# bar A primed at its centre column; bar B directly below A with one empty row between, so B's nearest\n");
         out.append("# pixel row is 2.5 px from the prime centre.\n");
         out.append("# per bar: y z x1 x2 offMaxZ (the bar's own pixels; offMaxZ the largest z off both bars).\n");
@@ -113,8 +134,8 @@ class LaminartMatchingNearProbeTest {
             }
             var sc = new LaminartCapability.Scene.Raster(rows, cols, im);
             int[] pa = pixels(ra, ca), pb = pixels(rb, ca);
-            var bu = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, 0, 0, 0));
-            var att = LaminartMatchingProbeTest.drive(new LaminartCapabilityKit.Kit(st, sc, LaminartCapability.ATT_PEAK,
+            var bu = LaminartMatchingProbeTest.drive(runs, new LaminartCapabilityKit.Kit(st, sc, 0, 0, 0));
+            var att = LaminartMatchingProbeTest.drive(runs, new LaminartCapabilityKit.Kit(st, sc, LaminartCapability.ATT_PEAK,
                                                                                     ra + .5, ca + (BAR - 1) / 2.));
             aBu[i] = LaminartMatchingProbeTest.measureBar(bu, pa, pb);
             bBu[i] = LaminartMatchingProbeTest.measureBar(bu, pb, pa);
@@ -133,6 +154,7 @@ class LaminartMatchingNearProbeTest {
         LaminartMatchingProbeTest.line(out, "  B PRIME-A ", LaminartMatchingProbeTest.col(bAtt));
         Path dir = Path.of("docs/laminart/matching");
         Files.createDirectories(dir);
-        Files.writeString(dir.resolve("probe-below-core5-cg4-k2.txt"), out.toString());
+        if (runs != null) out.append(runs.summary());
+        Files.writeString(dir.resolve(file), out.toString());
     }
 }

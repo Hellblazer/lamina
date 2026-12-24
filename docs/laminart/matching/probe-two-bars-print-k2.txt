@@ -1,0 +1,94 @@
+# LAMINART two-bar matching probe (lamina-5ji), print K=2, seeds=12
+# per bar: y z x1 x2 offMaxZ (the bar's own pixels; offMaxZ the largest z off both bars)
+SEED 0 strength=0.2157 rowA=7 colA=3 rowB=6 colB=35
+  A bottom-up only   y=0.154511 z=0.168147 x1=0.276833 x2=0.227183 offMaxZ=0.369730
+  A with prime on A  y=0.148228 z=0.163673 x1=0.275972 x2=0.221978 offMaxZ=0.372024
+  A with prime on B  y=0.153580 z=0.165270 x1=0.276494 x2=0.226978 offMaxZ=0.369494
+  B bottom-up only   y=0.144246 z=0.154333 x1=0.282441 x2=0.235235 offMaxZ=0.369730
+  B with prime on A  y=0.142894 z=0.155249 x1=0.282952 x2=0.235876 offMaxZ=0.372024
+  B with prime on B  y=0.146067 z=0.160540 x1=0.279560 x2=0.228054 offMaxZ=0.369494
+SEED 1 strength=0.1099 rowA=8 colA=3 rowB=4 colB=35
+  A bottom-up only   y=0.084624 z=0.144609 x1=0.181923 x2=0.163893 offMaxZ=0.387057
+  A with prime on A  y=0.077478 z=0.130536 x1=0.175508 x2=0.156387 offMaxZ=0.388067
+  A with prime on B  y=0.083577 z=0.143805 x1=0.180914 x2=0.162886 offMaxZ=0.387775
+  B bottom-up only   y=0.093555 z=0.153209 x1=0.184951 x2=0.165550 offMaxZ=0.387057
+  B with prime on A  y=0.091438 z=0.151604 x1=0.183723 x2=0.164718 offMaxZ=0.388067
+  B with prime on B  y=0.069374 z=0.119858 x1=0.182849 x2=0.162169 offMaxZ=0.387775
+SEED 2 strength=0.1623 rowA=5 colA=3 rowB=9 colB=32
+  A bottom-up only   y=0.146593 z=0.163975 x1=0.254722 x2=0.213787 offMaxZ=0.388154
+  A with prime on A  y=0.138728 z=0.158422 x1=0.259206 x2=0.217199 offMaxZ=0.388690
+  A with prime on B  y=0.146517 z=0.163864 x1=0.254666 x2=0.213706 offMaxZ=0.388427
+  B bottom-up only   y=0.171969 z=0.179757 x1=0.244842 x2=0.208620 offMaxZ=0.388154
+  B with prime on A  y=0.172073 z=0.179392 x1=0.245110 x2=0.208835 offMaxZ=0.388690
+  B with prime on B  y=0.146289 z=0.163902 x1=0.245554 x2=0.206752 offMaxZ=0.388427
+SEED 3 strength=0.2470 rowA=4 colA=4 rowB=3 colB=32
+  A bottom-up only   y=0.146275 z=0.152585 x1=0.291600 x2=0.232772 offMaxZ=0.378448
+  A with prime on A  y=0.144844 z=0.156735 x1=0.297464 x2=0.238451 offMaxZ=0.378448
+  A with prime on B  y=0.145327 z=0.150119 x1=0.299002 x2=0.240868 offMaxZ=0.386621
+  B bottom-up only   y=0.164418 z=0.172187 x1=0.282330 x2=0.224868 offMaxZ=0.378448
+  B with prime on A  y=0.164420 z=0.172190 x1=0.282331 x2=0.224869 offMaxZ=0.378448
+  B with prime on B  y=0.138890 z=0.150884 x1=0.289354 x2=0.230487 offMaxZ=0.386621
+SEED 4 strength=0.2521 rowA=8 colA=7 rowB=6 colB=34
+  A bottom-up only   y=0.115307 z=0.105332 x1=0.274123 x2=0.198067 offMaxZ=0.389886
+  A with prime on A  y=0.130941 z=0.137275 x1=0.279877 x2=0.198491 offMaxZ=0.392614
+  A with prime on B  y=0.117430 z=0.108164 x1=0.274333 x2=0.199685 offMaxZ=0.389839
+  B bottom-up only   y=0.135522 z=0.132752 x1=0.256994 x2=0.177294 offMaxZ=0.389886
+  B with prime on A  y=0.132590 z=0.130178 x1=0.256970 x2=0.177894 offMaxZ=0.392614
+  B with prime on B  y=0.134202 z=0.147862 x1=0.262991 x2=0.181072 offMaxZ=0.389839
+SEED 5 strength=0.1034 rowA=9 colA=6 rowB=4 colB=32
+  A bottom-up only   y=0.107871 z=0.157202 x1=0.183613 x2=0.170540 offMaxZ=0.386746
+  A with prime on A  y=0.080829 z=0.134089 x1=0.186600 x2=0.173518 offMaxZ=0.387298
+  A with prime on B  y=0.109564 z=0.158771 x1=0.184328 x2=0.171993 offMaxZ=0.388503
+  B bottom-up only   y=0.095382 z=0.140412 x1=0.194901 x2=0.183715 offMaxZ=0.386746
+  B with prime on A  y=0.095713 z=0.140479 x1=0.194834 x2=0.183683 offMaxZ=0.387298
+  B with prime on B  y=0.067902 z=0.115811 x1=0.193438 x2=0.178956 offMaxZ=0.388503
+SEED 6 strength=0.1627 rowA=9 colA=5 rowB=9 colB=31
+  A bottom-up only   y=0.177572 z=0.199242 x1=0.261430 x2=0.227377 offMaxZ=0.388576
+  A with prime on A  y=0.144068 z=0.162512 x1=0.269959 x2=0.236721 offMaxZ=0.388575
+  A with prime on B  y=0.160477 z=0.177111 x1=0.267458 x2=0.236354 offMaxZ=0.390354
+  B bottom-up only   y=0.181995 z=0.200123 x1=0.268228 x2=0.237951 offMaxZ=0.388576
+  B with prime on A  y=0.181663 z=0.199924 x1=0.268231 x2=0.237960 offMaxZ=0.388575
+  B with prime on B  y=0.149026 z=0.170034 x1=0.271936 x2=0.238987 offMaxZ=0.390354
+SEED 7 strength=0.2662 rowA=9 colA=3 rowB=5 colB=35
+  A bottom-up only   y=0.132391 z=0.134034 x1=0.272070 x2=0.201085 offMaxZ=0.384266
+  A with prime on A  y=0.135837 z=0.145769 x1=0.279561 x2=0.204429 offMaxZ=0.384265
+  A with prime on B  y=0.132418 z=0.134063 x1=0.272071 x2=0.201089 offMaxZ=0.384857
+  B bottom-up only   y=0.132573 z=0.133642 x1=0.275131 x2=0.201952 offMaxZ=0.384266
+  B with prime on A  y=0.132561 z=0.133624 x1=0.275125 x2=0.201940 offMaxZ=0.384265
+  B with prime on B  y=0.132683 z=0.142920 x1=0.282243 x2=0.205738 offMaxZ=0.384857
+SEED 8 strength=0.2571 rowA=4 colA=3 rowB=10 colB=34
+  A bottom-up only   y=0.138944 z=0.142271 x1=0.285303 x2=0.218870 offMaxZ=0.390175
+  A with prime on A  y=0.141573 z=0.152803 x1=0.282466 x2=0.210691 offMaxZ=0.390327
+  A with prime on B  y=0.138954 z=0.142282 x1=0.285310 x2=0.218876 offMaxZ=0.390175
+  B bottom-up only   y=0.140854 z=0.143993 x1=0.272500 x2=0.205237 offMaxZ=0.390175
+  B with prime on A  y=0.140877 z=0.144021 x1=0.272500 x2=0.205239 offMaxZ=0.390327
+  B with prime on B  y=0.131173 z=0.141658 x1=0.285386 x2=0.216311 offMaxZ=0.390175
+SEED 9 strength=0.2606 rowA=6 colA=6 rowB=10 colB=33
+  A bottom-up only   y=0.154336 z=0.154702 x1=0.273310 x2=0.204707 offMaxZ=0.390522
+  A with prime on A  y=0.129432 z=0.140268 x1=0.286454 x2=0.216434 offMaxZ=0.390381
+  A with prime on B  y=0.154394 z=0.154838 x1=0.273318 x2=0.204735 offMaxZ=0.390507
+  B bottom-up only   y=0.135444 z=0.131942 x1=0.272438 x2=0.204968 offMaxZ=0.390522
+  B with prime on A  y=0.135793 z=0.132424 x1=0.272449 x2=0.205042 offMaxZ=0.390381
+  B with prime on B  y=0.133861 z=0.145056 x1=0.279350 x2=0.207534 offMaxZ=0.390507
+SEED 10 strength=0.1308 rowA=8 colA=4 rowB=9 colB=31
+  A bottom-up only   y=0.080079 z=0.127502 x1=0.208851 x2=0.193967 offMaxZ=0.374284
+  A with prime on A  y=0.066379 z=0.113643 x1=0.211397 x2=0.194693 offMaxZ=0.375485
+  A with prime on B  y=0.080045 z=0.127455 x1=0.208870 x2=0.193994 offMaxZ=0.386492
+  B bottom-up only   y=0.112954 z=0.153194 x1=0.218642 x2=0.206639 offMaxZ=0.374284
+  B with prime on A  y=0.112933 z=0.153157 x1=0.218638 x2=0.206641 offMaxZ=0.375485
+  B with prime on B  y=0.077078 z=0.123135 x1=0.214845 x2=0.201533 offMaxZ=0.386492
+SEED 11 strength=0.2408 rowA=3 colA=3 rowB=7 colB=32
+  A bottom-up only   y=0.134477 z=0.142766 x1=0.271004 x2=0.205470 offMaxZ=0.388866
+  A with prime on A  y=0.135227 z=0.147561 x1=0.274635 x2=0.207233 offMaxZ=0.388702
+  A with prime on B  y=0.134493 z=0.142781 x1=0.271010 x2=0.205475 offMaxZ=0.389308
+  B bottom-up only   y=0.144254 z=0.141379 x1=0.266571 x2=0.206216 offMaxZ=0.388866
+  B with prime on A  y=0.144051 z=0.141114 x1=0.266556 x2=0.206189 offMaxZ=0.388702
+  B with prime on B  y=0.135487 z=0.146799 x1=0.274009 x2=0.209633 offMaxZ=0.389308
+# means over seeds
+  A bottom-up only   y=0.131082 z=0.149364 x1=0.252898 x2=0.204810 offMaxZ=0.384726
+  A with prime on A  y=0.122797 z=0.145274 x1=0.256591 x2=0.206352 offMaxZ=0.385406
+  A with prime on B  y=0.129731 z=0.147377 x1=0.253981 x2=0.206387 offMaxZ=0.386863
+  B bottom-up only   y=0.137764 z=0.153077 x1=0.251664 x2=0.204854 offMaxZ=0.384726
+  B with prime on A  y=0.137251 z=0.152780 x1=0.251618 x2=0.204907 offMaxZ=0.385406
+  B with prime on B  y=0.121836 z=0.144038 x1=0.255126 x2=0.205602 offMaxZ=0.386863
+# convergence: 8 of 36 runs reached the rate tolerance, 0 diverged, latest stop t=2500.0

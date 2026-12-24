@@ -4,6 +4,8 @@
 
 Does the LAMINART circuit on the kit produce the ART matching rule through the folded feedback V2 layer 6 to V1 layer 6 to V1 layer 4, and if the rule works only weakly, which part is missing?
 
+Every measurement and verdict below, apart from the section dated 2026-12-24, was taken on the setting `core5-cg4` at K = 2, which moves five levers off the printed values (W+ 0.5254, cGain 4, lambda 0.9897, V1 T+ 0.7801, Gamma 0.2582), and is scoped to that setting.
+
 ## The three properties
 
 Raizada & Grossberg (2001, technical report on the cerebral cortex, T3 record RaizadaGrossberg-TR-2001-CerCor) state the matching rule as three properties of the top-down feedback. First, top-down feedback should enhance the bottom-up input it matches. Second, nonmatching bottom-up inputs that receive no excitatory top-down feedback should be suppressed. Third, top-down feedback on its own should be only modulatory: it primes the cells but cannot fire them to a supraliminal output. Grossberg's 1999 account of the same circuit (T3, "How does the cerebral cortex work?") states the third property as the top-down prime sensitizing cells without generating supraliminal output signals.
@@ -222,6 +224,53 @@ This bears on whether the prime is modulatory here. For layer 4 it is not facili
 
 With V21 = 0 the matched bar's layer 2/3 z rises 1.5% while its layer 4 y falls 2.4%. Layer 4 drives layer 2/3, so the rise has a source other than the layer 4 input. The logged records do not decompose it: they hold y, z, x1 and offMaxZ, not layer 2/3's inhibitory input or its horizontal input. Two candidates remain, both from the theory seat: less inhibition at layer 2/3, since the prime's off-surround lowers the flanking layer 4 that feeds layer 2/3's inhibition; or bipole and horizontal support within V1. The check is to write those inputs at A's centre, primed and unprimed, with V21 = 0. It is not run here.
 
+## 2026-12-24: the print setting
+
+The single-bar, two-bar, near and below-bar probes were run again at `LaminartCircuit.Options.PRINT`, with the same geometry, seed streams, prime and stop rule (lamina-xf8). The methods are `matchingProbePrint` and `twoBarProbePrint` in `LaminartMatchingProbeTest`, and `nearNonmatchProbePrint` and `belowNonmatchProbePrint` in `LaminartMatchingNearProbeTest`. They write `probe-print-k2.txt`, `probe-two-bars-print-k2.txt`, `probe-near-print-k2.txt` and `probe-below-print-k2.txt`. They assert nothing. The V21 = 0 and attention-mask controls were not run at print.
+
+At print many runs do not reach the rate tolerance of 1e-5 and stop at the cap, t = 2500, so their values are the state at the cap. The runs that reached it were 44 of 48 (single bar), 8 of 36 (two bars), 41 of 48 (near) and 16 of 24 (below bar). None diverged.
+
+Changes are the mean over 12 seeds under the prime divided by the mean bottom-up only, minus 1. Where a row is marked value, it is the mean itself. The core5-cg4 entries come from the values reported above.
+
+| Probe, bar and condition | Setting | y | z | x1 | x2 |
+|---|---|---|---|---|---|
+| Prime alone, blank scene (value) | core5-cg4 | 0.027429 | 0.042743 | 0.013760 | 0.007015 |
+| | print | 0.027425 | 0.053866 | 0.013760 | 0.007015 |
+| Single bar, bottom-up only (value) | core5-cg4 | 0.473675 | 0.366726 | 0.465707 | 0.300444 |
+| | print | 0.143628 | 0.166983 | 0.252246 | 0.216696 |
+| Single bar, prime on the bar | core5-cg4 | -3.4% | +0.3% | +1.2% | +3.7% |
+| | print | -17.3% | -11.8% | +1.0% | +0.3% |
+| Single bar, prime far away | core5-cg4 | 0.0% | 0.0% | 0.0% | 0.0% |
+| | print | 0.0% | 0.0% | 0.0% | 0.0% |
+| Two bars, A, prime on A | core5-cg4 | -3.4% | +0.3% | +1.1% | +3.7% |
+| | print | -6.3% | -2.7% | +1.5% | +0.8% |
+| Two bars, B, prime on A | core5-cg4 | 0.0% | 0.0% | 0.0% | 0.0% |
+| | print | -0.4% | -0.2% | 0.0% | 0.0% |
+| Two bars, B, prime on B | core5-cg4 | -3.4% | +0.3% | +1.1% | +3.7% |
+| | print | -11.6% | -5.9% | +1.4% | +0.4% |
+| Near, gap 1, A (primed) | core5-cg4 | -4.0% | 0.0% | +1.2% | +3.6% |
+| | print | -13.4% | -9.0% | +2.2% | +1.3% |
+| Near, gap 1, B (6.5 px) | core5-cg4 | 0.0% | -0.4% | -0.1% | -0.4% |
+| | print | +0.1% | +0.1% | -0.2% | -0.4% |
+| Near, gap 3, A (primed) | core5-cg4 | -3.7% | +0.2% | +0.9% | +2.7% |
+| | print | -16.0% | -11.6% | +1.4% | +0.4% |
+| Near, gap 3, B (8.5 px) | core5-cg4 | +0.1% | 0.0% | 0.0% | 0.0% |
+| | print | +0.7% | +0.9% | -0.5% | -0.6% |
+| Below bar, A (primed) | core5-cg4 | -4.8% | -0.3% | +2.7% | +24.6% |
+| | print | -8.5% | -7.0% | -3.9% | -8.8% |
+| Below bar, B (2.5 px) | core5-cg4 | -2.1% | -1.3% | -1.1% | -5.3% |
+| | print | -3.4% | +2.7% | -2.7% | -6.1% |
+
+The paired matched-minus-unmatched contrast at 2.5 px (per-seed relative change of A minus that of B, 95% Student interval over 12 seeds) was, at core5-cg4, -2.6% [-3.3, -2.0] in y, +0.9% [+0.4, +1.4] in z and +36.3% [+24.0, +48.5] in V2 x. At print it was -8.1% [-39.5, +23.3] in y, -14.5% [-47.9, +18.8] in z and -2.8% [-11.7, +6.1] in V2 x.
+
+Property 1, top-down alone is only modulatory: holds at print, where the prime alone gives mean z 0.054 and largest off-bar z 0.089, both below Gamma = 0.2, with layer 4 y 0.027 (19% of the bottom-up bar's y, against 6% at core5-cg4).
+
+Property 2, matched bottom-up is enhanced: does not hold at print, where the primed single bar loses 17.3% in layer 4 y and 11.8% in layer 2/3 z (both fall in 12 of 12 seeds) while layer 6 x moves by +1.0% in V1 (6 seeds down, 6 up) and +0.3% in V2 (7 down, 5 up).
+
+Property 3, unmatched bottom-up is suppressed: not established at print, since at 2.5 px B's layer 4 y fell in 10 of 12 seeds (two-sided sign test p about 0.04) but the other two rose enough that the per-seed mean change is +0.3% [-21.9, +22.4], B's z rose 2.7%, no paired contrast excludes zero, and at 6.5 and 8.5 px neither the mean y nor the mean z falls.
+
+Two further numbers bear on the reading of property 1 at print. The bars' own mean layer 2/3 z in the bottom-up runs, averaged over seeds, is 0.13 to 0.20 across the probes, at or below Gamma = 0.2, so a primed blank scene staying under Gamma is a weak contrast there. The largest off-bar z in the bottom-up runs is 0.38 to 0.39, above Gamma. Where that activity sits was not examined.
+
 ## Relation to RDR-101
 
 The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P1 epic) changes the same circuit to K = 12 with cross-orientation controls. A matching-rule verdict here does not carry to K = 12; the RDR-101 runs would have to repeat the probes.
@@ -230,4 +279,4 @@ The probes run on `core5-cg4` at K = 2 only. RDR-101 (bead lamina-82r, an open P
 
 No RDR drafted. The multiplicative-gating check is not run. The kernel-reach check covers the W+ kernel for r = 1 to k = 1 only; the W- and r = 2 kernels are not read. No test asserts these results; the probes write files and make no comparison with a threshold.
 
-Open follow-ups: lamina-0v8 (V21 = 0 and direct-attention controls, per-pixel profile; the near-nonmatch run is done), lamina-xf8 (print setting and engineered levers), lamina-1qb (unused leads from the full-read ledger).
+Open follow-ups: lamina-0v8 (V21 = 0 and direct-attention controls, per-pixel profile; the near-nonmatch run is done), lamina-xf8 (print setting, measured in the section of 2026-12-24), lamina-1qb (unused leads from the full-read ledger).
