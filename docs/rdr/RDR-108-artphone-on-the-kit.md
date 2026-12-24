@@ -489,3 +489,4 @@ largest part and is the paper's main result.
 - 2026-12-23: Draft.
 - 2026-12-23: Gate round 1 — BLOCKED (3 Critical, 2 Significant, 3 ship-blocker(s)); blob `ea8a2b8c7d65`; critique `dyad_rdr/108-gate-critique-2026-12-23-r1`.
 - 2026-12-23: After the first fix check (`dyad_rdr/108-fix-check-40024f9b16a7`, passed): geminate boundaries, their order and the gap moved from scored to reported, with outside-kit estimates of them in hand; Step 2's step set to 0.04.
+- 2026-12-24: Gate round 2 — PASSED (0 Critical, 1 Significant, 0 ship-blocker(s)); blob `11d4aeaede34`; critique `dyad_rdr/108-gate-critique-2026-12-24-r2`.
