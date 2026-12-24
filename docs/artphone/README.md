@@ -184,6 +184,25 @@ The six measured curves, as two-stop responses over trials at each silence:
 | 295 ms | not tested | 45 of 81 (0.56) | 48 of 93 (0.52) |
 | 315 ms | not tested | 43 of 70 (0.61) | 129 of 245 (0.53) |
 
+### The 65 ms tie, checked (lamina-k52)
+
+`ArtphoneTieCheckTest` reruns the three cluster distributions under four conditions. It is a measurement: it asserts
+only that the first condition reproduces the scored run. The second seed set adds 1000 to the seed index and was
+fixed before its first run.
+
+| Condition | Low anchor | No anchor | High anchor |
+| --- | --- | --- | --- |
+| Original seeds, 8 series | 50.5 ms | 65.0 ms | 65.0 ms |
+| Original seeds, 16 series | 53.3 ms | 65.6 ms | 67.3 ms |
+| Second seeds, 8 series | 51.0 ms | 64.0 ms | 70.3 ms |
+| Second seeds, 16 series | 51.1 ms | 60.0 ms | 71.1 ms |
+
+The boundaries come out in the paper's order in the three other conditions, by 1.7 to 11 ms between no anchor and
+high anchor. So the tie in the scored run is the noise draw at 60 to 70 trials per silence. With 16 series the seed
+formula repeats seeds across distributions (series 10 to 15 of one are series 0 to 5 of the next), so those two rows
+are not independent draws; the second-seed row at 8 series has no repeats. The scored row of the Repp series is
+left as declared and still misses on its own seeds.
+
 What the numbers do and do not show:
 
 - The paper's own simulated no-anchor cluster curve crosses 50 percent near 60 ms (Fig. 8); about 70 ms is the
