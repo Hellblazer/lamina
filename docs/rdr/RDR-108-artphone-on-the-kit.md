@@ -2,10 +2,11 @@
 title: "ARTPHONE on the kit"
 id: RDR-108
 type: Feature
-status: draft
+status: accepted
+accepted_date: 2026-12-24
 priority: high
 author: Constantine
-reviewed-by: 
+reviewed-by: self
 created: 2026-12-23
 related_issues: []
 ---
