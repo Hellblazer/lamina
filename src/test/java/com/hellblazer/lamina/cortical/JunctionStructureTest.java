@@ -41,7 +41,7 @@ class JunctionStructureTest {
     static final Path DATA = Path.of("docs/junctions");
 
     /** The circuit packages; kernel, pathway, layer, module and learning are the kit and do not count. */
-    static final Set<String> CIRCUITS = Set.of("cartword", "listparse", "kg14", "laminart", "lightness", "fillingin", "match");
+    static final Set<String> CIRCUITS = Set.of("cartword", "listparse", "kg14", "laminart", "lightness", "fillingin", "match", "store", "artphone");
 
     static final List<String> JUNCTION_COLUMNS = List.of("id", "class", "upstream_state", "upstream_paper", "downstream_term",
                                                          "downstream_paper", "signal_band", "range", "time_base", "status", "bead",
