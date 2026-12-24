@@ -48,6 +48,13 @@ import java.util.Objects;
  *       shut by its own gate. Applied after each Euler step of eq 6 (Lie splitting; both are explicit Euler).</li>
  * </ol>
  *
+ * <p><b>A departure from ART 1 in term 3</b> (lamina-cov). Because the template is normalized to total 1, the match depends on the
+ * template's size. In ART 1 an input that lies wholly inside a larger template has {@code |I ^ V| / |I| = 1} and is never reset (eq
+ * 47). Here an input of 4 equal items inside a template of 8 equal taps has {@code xh_i = 1/4} and {@code V_i = 1/8}, so at full gain
+ * {@code m = 4 * 1/8 = .5} ({@code Art1MatchRecheckTest} measures .535 at the gain it reaches), and the chunk is reset at any vigilance
+ * above that. This is a recorded reading and is kept. It reaches the overlap match and, through the same normalization, the shape
+ * match; the identity match reads no template.
+ *
  * <p><b>The shape match</b> ({@link MatchKind#SHAPE}) replaces term 3's {@code m}; terms 1, 2 and 4 to 6 are unchanged. Engineered, an
  * RDR-100 departure (lamina-63u). The reason: the item working memory is nearly flat, so the overlap of a list's own template with the
  * list and the overlap of another order of the same items with it are both near 1 (.987 against .976 at four items on the structured
