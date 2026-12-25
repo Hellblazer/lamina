@@ -1,6 +1,29 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Run the result-auditor on the supplied brief and evidence, with no file or shell tools."""
+"""Run the result-auditor on the supplied brief and evidence, with no file or shell tools.
+
+Before the grader starts, each evidence file is screened and refused when it carries:
+
+- a ledger.tsv name, or "grad" in a file or directory name, except inside a few whole words such as
+  gradient and upgrade;
+- a grade, grade-2, grade-held, transcript, grader, grading or brief-received field, plain or in Markdown,
+  or a grade or transcript JSON key;
+- "grade:" followed by a letter A to E anywhere in a line, a "Grade" or "Grade held" heading, or
+  "<grader> graded <letter>";
+- a grade column in a tab, pipe, comma, semicolon or HTML table.
+
+Zero-width characters, control codes and compatibility forms such as a full-width colon do not hide these.
+
+The screen does not establish that a packet is blind. The coordinator must read the brief, which is not
+screened at all, and every evidence file for:
+
+- verdicts in free prose ("the auditor gave it a B", "graded at B", "downgraded to partly met");
+- verdicts under other names, such as verdict, score, rating or status, which ordinary results also use;
+- ledger rows without a grade header, and comma headers with spaces outside a .csv file;
+- names that pass as benign words ("upgrades.tsv" can list raised grades);
+- look-alike letters from other scripts, other blank characters, HTML entities, JSON escapes, markup
+  inside a word, encoded or compressed text, and commit hashes or transcript references that lead to a verdict.
+"""
 import argparse
 import json
 import os
@@ -10,23 +33,74 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import uuid
 
 
 # A renamed verdict or ledger export is still prior evidence. Coordinators must also review free prose.
-VERDICT_FIELD = re.compile(r"^\s*(?:grade(?:-2|-held)?|transcript)\s*:", re.IGNORECASE)
-GRADE_COLUMN = re.compile(r"(?:^|\t)\s*grade\s*(?:\t|$)", re.IGNORECASE)
+GRADE_LABEL = r"grade(?:[-_ ]?(?:2|held))?"
+FIELD_LABEL = (rf"(?:{GRADE_LABEL}|transcript|(?:grader|grading[-_ ](?:session|record|finished)|brief[-_ ]received)"
+               r"(?:[-_ ]?2)?)")
+EVIDENCE_PATTERNS = tuple(re.compile(pattern) for pattern in (
+    # A field, after any Markdown list, quote, heading or emphasis marks.
+    # Neighbouring repeats here and in the heading share no character, so a long rule of dashes cannot backtrack.
+    rf"(?i)^[\s>#+*_`~\[-]*(?:\d+[.)][\s*_`~\[]*)?{FIELD_LABEL}[*_`~\]]*\s*:",
+    rf"""(?i)["'](?:{GRADE_LABEL}|transcript)\\*["']\s*:""",
+    # The letter is case-sensitive, so "grade: a claim" in prose does not match.
+    rf"(?<![\w-])(?i:{GRADE_LABEL})[*_`\]]*\s*:\s*[*_`\[]*[A-E](?![\w'-])",
+    r"(?i)^\s*#+[\s*_`]*grade(?:[- ]held)?[\s*_`:]*$",
+    r"\b(?i:result[- ]auditor|codex|grader(?:[- ]2)?)\s+graded\s+[A-E](?![\w'-])",
+    rf"(?i)<t[hd]\b[^<>]*>\s*{GRADE_LABEL}\s*</t[hd]>",
+))
+# Whole words whose "grad" says nothing about grading. "downgrade" and "regrade" are left out on purpose.
+BENIGN_WORDS = frozenset("""gradient gradients upgrade upgrades upgraded upgrading degrade degrades degraded
+    degradation gradual gradually retrograde anterograde""".split())
+
+
+def visible(text):
+    """Fold compatibility forms and drop characters that display as nothing."""
+    return "".join(c for c in unicodedata.normalize("NFKC", text)
+                   if c in "\t\n\r" or not (unicodedata.category(c) in ("Cc", "Cf")
+                                            or c == "\u034f" or "\ufe00" <= c <= "\ufe0f"))
+
+
+def grading_name(part):
+    return any("grad" in word and word not in BENIGN_WORDS
+               for form in (part, visible(part)) for word in re.findall(r"[^\W\d_]+", form.casefold()))
+
+
+def grade_column(line, csv):
+    for delimiter in "\t|,;":
+        cells = line.split(delimiter)
+        if len(cells) < 2:
+            continue
+        # Prose puts a space after a comma. A header row does not, except perhaps in a .csv file.
+        if delimiter in ",;" and (sum(map(bool, cells)) < 2
+                                  or not csv and any(cell[:1].isspace() for cell in cells[1:])):
+            continue
+        if any(re.fullmatch(GRADE_LABEL, cell.strip().strip("*_`~\"' "), re.IGNORECASE) for cell in cells):
+            return True
+    return False
+
+
+def read_text(path, label, parser):
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as error:
+        parser.error(f"not valid UTF-8 at byte {error.start} ({error.reason}), nothing was sent: {label}")
 
 
 def read_evidence(packet, name, parser):
     path = packet / name
     if name.is_absolute() or ".." in name.parts or path.resolve() != path or not path.is_file():
         parser.error(f"expected a regular evidence file inside the packet: {name}")
-    if name.name.casefold() == "ledger.tsv" or any("grad" in part.casefold() for part in name.parts):
+    if visible(name.name).casefold() == "ledger.tsv" or any(map(grading_name, name.parts)):
         parser.error(f"withhold potential grading material: {name}")
-    text = path.read_text(encoding="utf-8")
-    for line in text.lstrip("\ufeff").splitlines():
-        if VERDICT_FIELD.match(line) or ("\t" in line and GRADE_COLUMN.search(line)):
+    text = read_text(path, name, parser)
+    csv = name.suffix.casefold() == ".csv"
+    # Screen the lines both as written and as displayed. The grader receives the text as written.
+    for line in text.lstrip("\ufeff").splitlines() + visible(text).splitlines():
+        if any(pattern.search(line) for pattern in EVIDENCE_PATTERNS) or grade_column(line, csv):
             parser.error(f"withhold grading or transcript fields in evidence: {name}")
     return text
 
@@ -86,7 +160,7 @@ def check_policy(directory):
 
 
 def main(policy_dirs):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("brief", type=Path, help="the same private brief given to both graders")
     parser.add_argument("packet", type=Path, help="directory containing only the named text evidence")
     parser.add_argument("files", nargs="+", type=Path, help="evidence paths relative to the packet")
@@ -102,7 +176,7 @@ def main(policy_dirs):
     if not exe:
         parser.error("Claude CLI unavailable")
     packet = args.packet.resolve(strict=True)
-    brief = args.brief.read_text(encoding="utf-8")
+    brief = read_text(args.brief, "brief", parser)
     if not brief.strip():
         parser.error("empty brief")
     evidence = {str(name): read_evidence(packet, name, parser) for name in args.files}

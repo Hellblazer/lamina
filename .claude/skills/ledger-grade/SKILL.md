@@ -23,9 +23,9 @@ previous verdicts. When available, include only audit-role transcript evidence n
 it for unrelated chat or earlier grades. Keep archived grades, archive references, and the coordinator's notes
 outside the packet. A Git worktree alone still exposes repository history and earlier grades.
 
-Check the brief and every evidence file before either dispatch. The Claude wrapper rejects names containing
-`grad` in an evidence file name or a parent directory within the packet. It also screens for ledger filenames,
-a tab-separated grade column and lines beginning with `grade:`, `grade-2:`, `grade-held:` or `transcript:`.
+Check the brief and every evidence file before either dispatch. The Claude wrapper screens evidence file
+names and contents for grading material; `scripts/claude-result-auditor --help` lists what it refuses and what it
+leaves to you. It does not screen the brief.
 Use a redacted evidence copy for both graders when the source carries such fields. Check prose and embedded
 records yourself, since a pattern check cannot establish blindness.
 

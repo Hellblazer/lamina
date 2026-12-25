@@ -194,6 +194,113 @@ if case == "failed":
                 self.assertIn("withhold", result.stderr)
                 self.assertEqual("", result.stdout)
 
+    def launch_gate(self):
+        """A fake grader that records being started and answers with a clean stream."""
+        fake = self.tmp / "fake-claude"
+        self.env["CLAUDE_BIN"] = str(fake)
+        self.fake(fake, """import json, sys
+from pathlib import Path
+(Path.home() / 'launched').touch()
+session = sys.argv[sys.argv.index("--session-id") + 1]
+data = json.load(sys.stdin)
+print(json.dumps(dict(type="system", subtype="init", session_id=session, tools=[], mcp_servers=[])))
+print(json.dumps(dict(type="result", subtype="success", is_error=False, session_id=session,
+                      result=json.dumps(data))))
+""")
+        brief = self.tmp / "brief"
+        brief.write_text("independent review")
+        return (self.isolated_cli(), "--verified-isolation", brief, self.root)
+
+    def assert_withheld(self, cases):
+        cmd = self.launch_gate()
+        for name, body in cases:
+            with self.subTest(name=name, body=body):
+                path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding="utf-8")
+                (self.tmp / "launched").unlink(missing_ok=True)
+                result = subprocess.run((*cmd, name), cwd=self.root, env=self.env, text=True,
+                                        capture_output=True, timeout=15)
+                path.unlink()
+                self.assertFalse((self.tmp / "launched").exists(), "grader was started")
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("withhold", result.stderr)
+                self.assertEqual("", result.stdout)
+
+    def test_renamed_prose_and_markdown_verdicts_are_refused(self):
+        bodies = (
+            "**grade:** B", "**Grade**: B", "- grade: B", "* Grade-2: C", "> grade held: C", "### grade: B",
+            "1. grade: B", "`grade`: B", "grade_held: C", "grade 2: C", "- Transcript: synthetic",
+            "Final grade: B", "so the **grade**: **A** stands", "## Grade held\n\nReason: synthetic",
+            "## **Grade**\n\nC", "The result-auditor graded B.", "Codex graded A on the same facts.")
+        self.assert_withheld([("notes.md", "facts\n" + body + "\n") for body in bodies])
+
+    def test_structured_grading_fields_are_refused(self):
+        bodies = (
+            "grader: synthetic", "grader-2: synthetic", "grading-session: x", "grading-session-2: x",
+            "grading-record-2: x", "brief-received: x", "grading-finished-2: x", "- **grading_record**: x",
+            '{"grade": "B"}', '{"id": 1, "grade-2":"C"}', "{'grade_held': 'C'}", '{"Transcript": "x"}',
+            '{"text": "{\\"grade\\": \\"B\\"}"}')
+        self.assert_withheld([("record.json", body + "\n") for body in bodies])
+
+    def test_invisible_separators_do_not_hide_grading_material(self):
+        bodies = (
+            "gra\u200bde: B", "\u200egrade: B", "grade\u2060: B", "gra\u00adde: B", "gr\u034fade: B",
+            "grade\ufe0f: B", "grade\uff1a B", "gr\x00ade: B", "gra\x0cde: B", "tran\u200dscript: x",
+            "id\t\u200bgrade\twhy", "| id | gr\u200cade |")
+        self.assert_withheld([("notes.txt", "facts\n" + body + "\n") for body in bodies])
+        self.assert_withheld([(name, "facts\n") for name in (
+            "gr\u200bade.md", "led\u200bger.tsv", "gra\u00adding/a.txt")])
+
+    def test_alternate_table_headers_are_refused(self):
+        bodies = (
+            "| id | grade | why |", "| id | **Grade** |", "|grade|B|", "| Grade held | C |",
+            "id,grade,why", '"id","Grade","why"', "id;grade-2;why", "id\tgrade-2\twhy", 'id\t"grade"\twhy',
+            "id\tGrade held", "<tr><th>Grade</th></tr>")
+        self.assert_withheld([("table.txt", body + "\n") for body in bodies])
+        self.assert_withheld([("table.csv", "id, grade, why\n")])
+
+    def test_grading_names_beside_benign_words_are_still_refused(self):
+        self.assert_withheld([(name, "facts\n") for name in (
+            "gradient-grades.md", "upgrade/regrade.md", "downgrade.md", "up\u200bgrade.md",
+            "upgradeGrading.txt", "gradient.grade", "Gradient_GRADE_2.txt", "gradebook.csv")])
+
+    def test_benign_words_reach_the_grader(self):
+        cmd = self.launch_gate()
+        files = {name: "facts\n" for name in (
+            "gradient.txt", "upgrade-notes.md", "Gradients/run_2.tsv", "anterograde.txt",
+            "degraded_input.csv", "retrograde/gradual.md", "upgrade2.txt")}
+        files["words.md"] = (
+            "upgrade: 2\ngradient: 0.5\n- **upgraded**: yes\n| gradient | upgrade |\nid\tgradient\tupgrade\n"
+            "id,gradient,upgrade\n{\"gradient\": 1, \"upgrade\": 2}\nthe gradient graded away\n"
+            "## Verdict\nverdict: PASS\n| Test | Verdict |\nmay be graded A only with a registration\n"
+            "grade a claim, then record the grade, and stop\n## Grade rule\ncentigrade: 4\nstage: B\n")
+        for name, body in files.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body, encoding="utf-8")
+        result = self.call(*cmd, *files)
+        supplied = json.loads(json.loads(result.stdout.splitlines()[-1])["result"])
+        self.assertEqual(files, supplied["evidence"])
+
+    def test_malformed_utf8_is_named_without_a_traceback(self):
+        cmd = self.launch_gate()
+        (self.root / "good.txt").write_text("facts\n")
+        (self.root / "bad.txt").write_bytes(b"ok\n" * 5000 + b"\xff\n")
+        bad_brief = self.tmp / "bad-brief"
+        bad_brief.write_bytes(b"ask \xc3")
+        for label, args, offset in (
+                ("bad.txt", (*cmd, "good.txt", "bad.txt"), 15000),
+                ("brief", (cmd[0], cmd[1], bad_brief, self.root, "good.txt"), 4)):
+            with self.subTest(label=label):
+                result = self.call(*args, ok=False)
+                self.assertFalse((self.tmp / "launched").exists())
+                self.assertIn("not valid UTF-8", result.stderr)
+                self.assertIn(label, result.stderr)
+                self.assertIn(f"byte {offset}", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual("", result.stdout)
+
     def test_role_specific_hook_context(self):
         for event in ("SessionStart", "SubagentStart"):
             result = self.call(self.tools / "ledger-hook", stdin=json.dumps({"hook_event_name": event}))
