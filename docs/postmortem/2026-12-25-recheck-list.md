@@ -26,7 +26,7 @@ The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of r
 | Order | Result | Check |
 | --- | --- | --- |
 | 1 | KG14 Figs 6 to 8 do not reproduce at any gains; RDR-100's decision rests on it (3) | Early panels done, 2026-12-25: not a matter of units, and there the miss holds at any gains (`docs/masking-field/kg14-units/README.md`). For the later panels and selection the claim is still only "none in the searched grid". |
-| 2 | RDR-102, read-back at full strength destroys replay (8) | Store and replay with the read-back signal near .001, the paper's regime. It was measured only at .999999. |
+| 2 | RDR-102, read-back at full strength destroys replay (8) | Done, 2026-12-25: true at full strength only. At the paper's strength (f1 .0015 to .014) all 80 lists replay; replay breaks between .03 and .3 (`docs/list-store-recall/readback-strength/README.md`). |
 | 3 | cARTWORD, no transfer (2) | Rebuild the 36 conditions with a declared rule and run them beside the existing control. |
 | 4 | RDR-098, "spread closed" (5) | Rescore the saved profiles, requiring activity on the line as well as none beyond it. |
 | 5 | KG14 fails at 2,080 chunks and above (9) | Rerun with balanced weights, which the paper's section 7.2 says its selectivity runs used. The tested fields used random weights. |

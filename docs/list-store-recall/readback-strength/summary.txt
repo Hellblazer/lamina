@@ -1,0 +1,10 @@
+trained 8 draws, 0 unsettled
+f1       exact    held     worst row diff / largest tap (first pass)   worst off-list tap   most passes   unsettled   M=0 performed   unlearned performed
+0.0      80 of 80  80 of 80  0.0000 (0.0000)  0.000e+00  0  0  0  0
+0.0015   80 of 80  80 of 80  0.0080 (0.0001)  3.257e-12  5  0  0  0
+0.0058   80 of 80  80 of 80  0.0241 (0.0002)  6.606e-10  6  0  0  0
+0.014    80 of 80  80 of 80  0.0600 (0.0006)  1.430e-09  8  0  0  0
+0.03     80 of 80  80 of 80  0.1296 (0.0013)  5.485e-09  13  0  0  0
+0.1      64 of 80  62 of 80  0.5771 (0.0042)  1.213e-01  60  37  0  0
+0.3      0 of 80  0 of 80  1.8997 (0.0126)  6.012e-01  60  22  0  0
+1.0      0 of 80  0 of 80  3.5041 (0.0412)  8.653e-01  15  0  0  0
