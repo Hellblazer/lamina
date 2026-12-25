@@ -579,6 +579,8 @@ calibration stream and the signal's shape is the change the diagnosis pointed to
 
 ## Transfer probe: no resonant transfer in 36 conditions
 
+Note, 2026-12-25 (lamina-tj7.13): the code of this probe was not kept. A rebuild with a declared rule and a positive control in every condition finds no transfer in 34 of the 36, one transfer from a near tie (reading P, constants at 0.5, onset 100 ms), and one condition whose control fails ([rebuilt probe](../transfer/README.md)). The text below is the original record.
+
 Question: can the word chunk overtake a rival that leads at the final onset, by habituation in the chunk's own pathways? The published ARTWORD transfer (GM00 Fig 12) is the reference. The probe is in the cARTWORD scratch area of 2026-12-12 and its measurements are as recorded there (measured, not re-run for this page).
 
 Protocol: item 1 at 0 to 50 ms, random noise from 50 to 100 ms, silence, then the final item at onset for 50 ms. 100 trials per condition, words alternating, horizon 600 ms. Conditions are three readings (D, A, P), four scalings of the Z^L constants (eps, lambda, mu at 0.5, 1, 2, 4), and three final-item onsets (100, 130, 160 ms): 36 in all.
