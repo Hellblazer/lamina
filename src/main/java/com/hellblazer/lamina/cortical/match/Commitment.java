@@ -169,6 +169,7 @@ public final class Commitment {
             }
             float room = 1f - k[j];
             if (room > 0f) {
+                // the exponential is in double, a recorded exception to the FP32 rule (lamina-0la F5): Java has no float exp; the state stays float
                 float keep = (float) Math.exp(-(double) fast * room * fj * drive); // the step's relaxation, exact: stable at any A
                 for (int q = start[j]; q < start[j + 1]; q++) {
                     float target = x[xAt + column[q]] / total;

@@ -327,6 +327,9 @@ public final class MatchReset {
     /**
      * Pearson correlation of the normalized item pattern with the winner's normalized template over the items either holds; the
      * degenerate cases are in the class comment. The template is {@code expect / h}, which sums to 1.
+     *
+     * <p>The sums are in double, a recorded exception to the FP32 rule (lamina-0la F5): the item pattern is nearly flat, so the
+     * deviations are small differences of nearly equal numbers. No state is held in double, and only the shape match runs this.
      */
     private float correlation(float[] x, int xAt, float total, float h) {
         int n = 0;
