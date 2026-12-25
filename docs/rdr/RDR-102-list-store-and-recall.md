@@ -199,6 +199,7 @@ record says it. Assumed means no measurement or source settles it yet.
     334-342) did not expect the term's reading "to decide the outcome" there. Those runs are at the print's own gate (peak C under 2.5e-7,
     `docs/masking-field/listparse-selectivity.md`, "Repeated presentation, naive weights"), the case not run here. So the failure measured here is
     a different mechanism from RDR-099's, and RDR-099's reset result bears on the unrun print-gate case, where it found no takeoff.
+    Note, 2026-12-25: the print's gate has since been run, and replay holds there; see "Note, 2026-12-25" below.
 14. Verified (spike, `docs/list-store-recall/spikes/a7-cue-form/`, commit 9765792, seeds 11 to 18, 80 lists). The form of the cue's input does
     not decide the result. Three forms were run: the shunted cue of the design, `4 dc/dt += (1 - c) I`; an additive cue, `4 dc/dt += I`; and the
     shunted cue together with eq 6's off-surround term `E (c_K + F) L I` applied to every other chunk. All three give the same exact count in every
@@ -823,6 +824,21 @@ What the difference is. The rows below are computed from the production Y of `Li
 The order of the items in a row is the same in both, and the gradient is flatter at a2 = 1: the last item of a list of two stands 2.7 times higher, and of a list of five 6.5 times higher. `ListStoreTest.theEndpointTendsToTheMeanAsA2GoesToZero` shows the distance falling with a2.
 
 Consequence. Every result of this RDR and of RDR-103 so far is on mean rows: the cued replay of runs 3 and 4, the recognition and transfer counts, the b1 rows, the scored probe and grid. What rows at the printed a2 = 1 would do to recall and to resonance has not been measured, and is the subject of a later study. The mean row stays the engineered rule of the store, a departure from the print and now named as one: the printed a2 is 1, the print's gate is f2(C_j), and the store replaces the gate with the commitment and the endpoint with the mean. Rows at the endpoint would also need a reading of what a2 f2 is when f2 is not 1, which the commitment gate does not supply. The b1 rows of RDR-103 are an iteration with the earlier rows held fixed, which is neither the endpoint nor a simultaneous solution for the whole matrix; that is a separate distinction from this one.
+
+## Note, 2026-12-25: read-back during the store at the print's gate
+
+This applies wherever the text above says that the print's gate was not run with eq 3's term on during the store: Key Discovery 13, Critical
+Assumption 9, departure 3, and the passages that cite them. Apart from a pointer under Key Discovery 13, no original text changed.
+
+The run repeats Key Discovery 13 on the same 80 lists (seeds 11 to 18), with f1 held constant over the window at lower levels
+(`docs/list-store-recall/readback-strength/`, lamina-tj7.13; exploratory, expectation committed before the run). At f1 of .0015, .0058 and .014, the
+peaks measured in the G08 circuit, and at .03, 80 of 80 lists replay exactly, with and without held noise. At .1 it is 64 of 80, with the rows of 37
+lists still moving after 60 presentations. At .3 and at 1 it is 0 of 80, and the run at 1 repeats the row difference of Key Discovery 13.
+
+So the failure in Key Discovery 13 belongs to strong read-back, and at the print's gate the omission of the term is not needed for replay. The omission
+still matters for a store fed by KG14's chunk cell, whose f1 saturates when it is cued. Critical Assumption 9 stays refuted as written: its tolerance
+of 1e-2 of the largest tap holds at .0015 (.008) and fails at .0058 (.024) and .014 (.060). Its other half, replay unchanged, holds at all three.
+The rows here use this design's gate and start from rest, and recall uses the working motor. The design and the RDR's status do not change.
 
 ## Revision History
 
