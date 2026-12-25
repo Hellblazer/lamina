@@ -1,0 +1,12 @@
+setting	fig4_closed	fig4_strict	fig4_loose	fig4_smallest	fig4_above	fig5_closed	fig5_strict	fig5_loose	fig5_smallest	fig5_above	both_strict	both_loose
+printed	no	no	no	0.1046	1	no	no	no	0.0558	0	no	no
+p1-wminus-0.15	yes	no	no	0.0240	1	yes	no	no	0.0529	0	no	no
+p1-wminus-0.2	yes	no	no	0.1273	1	yes	no	no	0.0976	0	no	no
+p1-a-v1tplus-1.25	yes	no	no	0.0954	18	yes	no	no	0.1084	0	no	no
+p1-b-hv1-0.7	yes	no	no	0.1089	17	yes	no	no	0.1162	0	no	no
+p1-d-hv1-0.7-symw	yes	no	no	0.1044	18	yes	no	no	0.1163	0	no	no
+p2-tplus-0.8	yes	no	no	0.0859	14	yes	no	no	0.1285	0	no	no
+p2-tplus-0.9	yes	no	no	0.1196	18	yes	no	no	0.1442	0	no	no
+p2-tplus-1.0	yes	no	yes	0.1325	20	yes	no	no	0.1462	0	no	no
+p2-hv2-0.7	yes	no	no	0.0993	16	yes	no	no	0.1378	0	no	no
+p2-hv2-0.8	yes	no	no	0.0660	13	yes	no	no	0.0987	0	no	no

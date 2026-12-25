@@ -1,0 +1,22 @@
+control FIG4: paper on the line strict True loose True smallest 0.231 cells above 28; zero state strict False loose False, past the end True
+control FIG5: paper on the line strict True loose True smallest 0.288 cells above 4; zero state strict False loose False, past the end True
+control: 57 recorded S1/S2 pairs reproduced from the state files
+
+from rest: setting | Fig 4 closed strict loose smallest(6-30) line cells above /38 | Fig 5 closed strict loose smallest gap cells above /16 | all strict | all loose
+printed | no | no | no | 0.1046 | 1 | no | no | no | 0.0558 | 0 | no | no
+p1-wminus-0.15 | yes | no | no | 0.0240 | 1 | yes | no | no | 0.0529 | 0 | no | no
+p1-wminus-0.2 | yes | no | no | 0.1273 | 1 | yes | no | no | 0.0976 | 0 | no | no
+p1-a-v1tplus-1.25 | yes | no | no | 0.0954 | 18 | yes | no | no | 0.1084 | 0 | no | no
+p1-b-hv1-0.7 | yes | no | no | 0.1089 | 17 | yes | no | no | 0.1162 | 0 | no | no
+p1-d-hv1-0.7-symw | yes | no | no | 0.1044 | 18 | yes | no | no | 0.1163 | 0 | no | no
+p2-tplus-0.8 | yes | no | no | 0.0859 | 14 | yes | no | no | 0.1285 | 0 | no | no
+p2-tplus-0.9 | yes | no | no | 0.1196 | 18 | yes | no | no | 0.1442 | 0 | no | no
+p2-tplus-1.0 | yes | no | yes | 0.1325 | 20 | yes | no | no | 0.1462 | 0 | no | no
+p2-hv2-0.7 | yes | no | no | 0.0993 | 16 | yes | no | no | 0.1378 | 0 | no | no
+p2-hv2-0.8 | yes | no | no | 0.0660 | 13 | yes | no | no | 0.0987 | 0 | no | no
+
+all saved states: 179, converged with attention on: 174
+FIG4 states 96 closed 13 strict on line 0 loose on line 15 closed and strict 0 closed and loose 2
+    rdr-096/probes/bistability/CENTRE variant 0.02 closed loose smallest 0.132 above 20 S1 0.063 S2 0.095
+    rdr-097/runs/p2-tplus-1.0 rest 0.02 closed loose smallest 0.132 above 20 S1 0.063 S2 0.095
+FIG5 states 78 closed 16 strict on line 0 loose on line 0 closed and strict 0 closed and loose 0
