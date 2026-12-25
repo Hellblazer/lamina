@@ -1,0 +1,30 @@
+value of one pixel (x 1e-4): {'8A': 0.0222, '7A': 0.026, '6A': 0.0329}
+panel  t       1-chunk   2       3       4      (means, x 1e-4)   silent mean
+8A 1.0207    8.940    6.907    4.835    3.767    -0.056   ratios 1.000 0.773 0.541 0.421
+7A 1.1207   10.139    7.833    5.482    4.270    -0.091   ratios 1.000 0.773 0.541 0.421
+6A 1.4859   14.238   11.010    7.688    5.969    -0.195   ratios 1.000 0.773 0.540 0.419
+growth 6A/8A: 1-chunk 1.5925; all 49 item-1 chunks mean 1.5878, sd 0.0062, se 0.0009
+growth 6A/7A: 1-chunk 1.4043; all 49 item-1 chunks mean 1.4006, sd 0.0054, se 0.0008
+growth 7A/8A: 1-chunk 1.1340; all 49 item-1 chunks mean 1.1337, sd 0.0025, se 0.0004
+masking on the 1-chunk relative to a silent chunk: 1.183
+printed tau 4, s 1: model/figure [3.193 3.22  3.336]
+no inhibition; both free: tau 1.525, s 0.1286; decay A/tau 0.328, drive sB/tau 0.253; deviations % (8A 7A 6A) [ 0.03 -0.04  0.01]; held out 7B, 8B error % [4.6 5.6]
+no inhibition; tau 4, drive free: tau 4.000, s 0.3104; decay A/tau 0.125, drive sB/tau 0.233; deviations % (8A 7A 6A) [-1.38 -0.72  2.02]; held out 7B, 8B error % [13.4 15. ]
+no inhibition; printed drive, tau free: tau 13.370, s 1.0000; decay A/tau 0.037, drive sB/tau 0.224; deviations % (8A 7A 6A) [-2.02 -1.03  2.93]; held out 7B, 8B error % [17.6 19.5]
+largest masking; both free: tau 1.840, s 0.1533; decay A/tau 0.272, drive sB/tau 0.250; deviations % (8A 7A 6A) [ 0.01 -0.01  0.  ]; held out 7B, 8B error % [1.3 1.5]
+largest masking; tau 4, drive free: tau 4.000, s 0.3138; decay A/tau 0.125, drive sB/tau 0.235; deviations % (8A 7A 6A) [-1.03 -0.51  1.49]; held out 7B, 8B error % [7.8 8.5]
+largest masking; printed drive, tau free: tau 13.226, s 1.0000; decay A/tau 0.038, drive sB/tau 0.227; deviations % (8A 7A 6A) [-1.68 -0.83  2.41]; held out 7B, 8B error % [12. 13.]
+each chunk size fitted alone, no inhibition, mean weight 1/|J|: s is the multiplier the printed drive would need
+   size 1: tau 1.525, s 0.1286; at tau 1.525, s 0.1286
+   size 2: tau 1.628, s 0.2110; at tau 1.525, s 0.1992
+   size 3: tau 1.627, s 0.2217; at tau 1.525, s 0.2095
+   size 4: tau 1.563, s 0.2223; at tau 1.525, s 0.2177
+model growth 6A/8A by tau, s set to match 6A:
+   tau 1: s 0.092, growth 1.5496
+   tau 1.5: s 0.127, growth 1.5907
+   tau 2: s 0.162, growth 1.6127
+   tau 3: s 0.233, growth 1.6355
+   tau 4: s 0.304, growth 1.6474
+   tau 8: s 0.589, growth 1.6656
+   tau 13: s 0.945, growth 1.6727
+   tau 16: s 1.159, growth 1.6749

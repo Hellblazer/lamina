@@ -11,6 +11,8 @@ field "was tuned". Only E·L, E·H and F are identifiable.
 `data/ref.tsv` (set means, 15 sets × 9 panels) and `data/digitized.json`
 (per chunk), read from the printed Figs 6–8, about ±1 px.
 
+Correction note, 2026-12-25 (lamina-tj7.13): the 1-chunk values of Figs 6A, 7A and 8A in these files are 3 to 4 percent low. Measured again they are 14.24, 10.14 and 8.94 (× 10⁻⁴), so the size ratios below read 1 : 0.77 : 0.54 : 0.42. The growth between panels is unchanged, and so is the exclusion of τ = 4 ([kg14-units](kg14-units/README.md)). The files are left as they were.
+
 In every A panel (Fig 6A t=1.4859, 7A t=1.1207, 8A t=1.0207), chunk activity
 by size relative to the 1-chunk is 1 : 0.797 : 0.557 : 0.435, within-group
 CV 4–5%. Growth between the A panels gives decay k = A/τ ≈ 0.27, so τ ≈ 1.85

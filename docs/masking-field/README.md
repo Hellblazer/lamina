@@ -16,6 +16,7 @@ meets it together with selection under the printed model. The n = 8 and 9 learne
 - `kg14-gain-refit/`: lamina-mh4, the re-fit of the four unprinted gains against Fig 6A and selection; outcome O4a, nothing meets both. Start with `PROTOCOL.md` and `summary.txt`.
 - `kg14-scale-learned/`: lamina-8t0 Phase A, the baseline and RDR-099's learned arm scored on every list at 516 to 3,609 chunks. Start with `README.md`.
 - `rdr-099/`: records for RDR-099, list-chunk learning from naive weights. `README.md` holds the Phase 0 to Step 5 records (G08 gate, eq 12 probe, learning runners, controls); `capability/README.md` is the capability work and its rounds.
+- `kg14-units/`: lamina-tj7.13, whether a change of units explains Figs 6A, 7A and 8A (it does not).
 - `data/`: digitized KG14 Figs 6 to 8 (`ref.tsv`, `digitized.json`).
 
 ## Notes

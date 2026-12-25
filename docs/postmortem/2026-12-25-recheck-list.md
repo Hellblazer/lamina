@@ -1,6 +1,6 @@
 # Results still to be rechecked, 2026-12-25
 
-The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of results not to be relied on until rechecked. This page says which have been settled since, and what check each of the others needs (bead lamina-tj7.13). It was made by reading the records. The only new checks are one page view and one piece of arithmetic, both named below. No circuit was run and no grade is proposed.
+The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of results not to be relied on until rechecked. This page says which have been settled since, and what check each of the others needs (bead lamina-tj7.13). It was made by reading the records. The only new checks are one page view and one piece of arithmetic, both named below. No circuit was run for the list and no grade is proposed.
 
 ## Settled since the postmortem
 
@@ -25,7 +25,7 @@ The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of r
 
 | Order | Result | Check |
 | --- | --- | --- |
-| 1 | KG14 Figs 6 to 8 do not reproduce at any gains; RDR-100's decision rests on it (3) | Fit one time constant and one drive scale to the early one-chunk panels of `docs/masking-field/data/ref.tsv`, where the postmortem's reading is that the unprinted gains do not matter, and read the axis multiplier on the page. If one pair fits every panel, the miss may be one of units. |
+| 1 | KG14 Figs 6 to 8 do not reproduce at any gains; RDR-100's decision rests on it (3) | Early panels done, 2026-12-25: not a matter of units, and there the miss holds at any gains (`docs/masking-field/kg14-units/README.md`). For the later panels and selection the claim is still only "none in the searched grid". |
 | 2 | RDR-102, read-back at full strength destroys replay (8) | Store and replay with the read-back signal near .001, the paper's regime. It was measured only at .999999. |
 | 3 | cARTWORD, no transfer (2) | Rebuild the 36 conditions with a declared rule and run them beside the existing control. |
 | 4 | RDR-098, "spread closed" (5) | Rescore the saved profiles, requiring activity on the line as well as none beyond it. |
