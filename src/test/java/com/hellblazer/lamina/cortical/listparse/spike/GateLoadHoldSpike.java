@@ -71,13 +71,7 @@ public final class GateLoadHoldSpike {
         long end = Math.round((double) total * spu), cueEnd = Math.round((double) r.cueUnits() * spu);
         long von = Math.round((double) r.volitionOn() * spu), noiseOn = von + (long) ListRecall.NOISE_DELAY * spu;
         float noiseSd = r.noiseSd();
-        float[][] noise = new float[batch][n];
-        for (int b = 0; b < batch; b++) {
-            var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
-            for (int i = 0; i < n; i++) {
-                noise[b][i] = noiseSd * (float) gaussian(rng);
-            }
-        }
+        float[][] noise = noise(seed, batch, n, noiseSd);
         float[] z = new float[nc * batch];
         Arrays.fill(z, 1f);
         float[] tz50 = new float[batch], tz01 = new float[batch], tFirst = new float[batch];
@@ -204,6 +198,20 @@ public final class GateLoadHoldSpike {
         return true;
     }
 
+    static long trialSeed(long drawSeed) { return SeedStreams.listRecallTrialSeed(drawSeed); }
+
+    /** The held noise of each member, [member][item]. */
+    static float[][] noise(long seed, int batch, int n, float sd) {
+        float[][] noise = new float[batch][n];
+        for (int b = 0; b < batch; b++) {
+            var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
+            for (int i = 0; i < n; i++) {
+                noise[b][i] = sd * (float) gaussian(rng);
+            }
+        }
+        return noise;
+    }
+
     private static double gaussian(SplittableRandom rng) {
         double u1 = 1 - rng.nextDouble(), u2 = rng.nextDouble();
         return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
@@ -239,7 +247,7 @@ public final class GateLoadHoldSpike {
             }
         }
         float[] m = store.rows(t.chunks(), false);
-        long seed = SeedStreams.listRecallTrialSeed(t.seed());
+        long seed = trialSeed(t.seed());
         var spike = new GateLoadHoldSpike(rec);
         Arm[] arms = Arm.values();
         Out[] outs = new Out[arms.length];

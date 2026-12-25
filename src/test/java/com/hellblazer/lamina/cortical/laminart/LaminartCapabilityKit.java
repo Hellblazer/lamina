@@ -197,7 +197,7 @@ final class LaminartCapabilityKit {
     }
 
     static C1Sample c1Offset(Setting st, long seed, int idx) {
-        var sc = lineScene(SeedStreams.laminartC1OffsetRng(seed, idx), true);
+        var sc = LaminartCapability.c1OffsetScene(seed, idx);
         var on = settle(st, sc.raster(), 0, 0, 0);
         on.kit().load(Scene.Raster.blank(LINE_ROWS, LINE_COLS), 0, 0, 0);
         var off = drive(on.kit(), 1500, 1e-6, (k, rate) -> k.snap().max() <= THRESH && rate <= 1e-4);
@@ -206,10 +206,10 @@ final class LaminartCapabilityKit {
     }
 
     static C1Sample c1Decay(Setting st, long seed, int idx) {
-        var sc = lineScene(SeedStreams.laminartC1DecaySceneRng(seed, idx), false);
+        var sc = LaminartCapability.c1DecayScene(seed, idx);
         var base = settle(st, sc.raster(), 0, 0, 0);
         if (!base.converged()) return new C1Sample("decay", idx, false, Double.NaN, base.t(), false);
-        var rng = SeedStreams.laminartC1DecayPerturbationRng(seed, idx);
+        var rng = LaminartCapability.c1DecayPerturbationRng(seed, idx);
         var pert = new Kit(st, sc.raster(), 0, 0, 0);
         pert.copyState(base.kit());
         for (int area = 0; area < 2; area++) {

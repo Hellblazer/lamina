@@ -165,21 +165,10 @@ public final class Kg14CapabilityStates {
         for (int l = 0; l < noise.length; l++) {
             int correct = 0;
             for (int bt = 0; bt < NOISE_BATCHES; bt++) {
-                SplittableRandom rng = SeedStreams.kg14NoiseRng(seed, l, bt);
-                int[] pick = new int[NOISE_BATCH];
-                int[][] subset = new int[NOISE_BATCH][];
-                float[][] amp = new float[NOISE_BATCH][];
+                NoiseBatch draw = noiseBatch(seed, l, bt, chunks, lists);
+                Kg14Capability.Readout r = Kg14Capability.read(batch, draw.subset(), dt, draw.amp());
                 for (int b = 0; b < NOISE_BATCH; b++) {
-                    pick[b] = rng.nextInt(chunks);
-                    subset[b] = lists[pick[b]];
-                    amp[b] = new float[subset[b].length];
-                    for (int q = 0; q < amp[b].length; q++) {
-                        amp[b][q] = (float) (1 + Kg14Capability.LEVELS[l] * (2 * rng.nextDouble() - 1));
-                    }
-                }
-                Kg14Capability.Readout r = Kg14Capability.read(batch, subset, dt, amp);
-                for (int b = 0; b < NOISE_BATCH; b++) {
-                    if (r.picks()[b].winner() == pick[b]) {
+                    if (r.picks()[b].winner() == draw.pick()[b]) {
                         correct++;
                     }
                 }
@@ -188,6 +177,25 @@ public final class Kg14CapabilityStates {
         }
         return new Sampled(chunks, exact, wilson(wins, ORDER_SAMPLE), allWins, pairs.length, noise, medianCi(endMargin, seed ^ 0x5eed),
                            Kg14Capability.min(endMargin), Kg14Capability.median(crossMargin), Kg14Capability.min(crossMargin));
+    }
+
+    /** The lists of one noise batch: the chunk drawn for each member, its list, and the amplitude of each of its pulses. */
+    record NoiseBatch(int[] pick, int[][] subset, float[][] amp) {}
+
+    static NoiseBatch noiseBatch(long seed, int level, int batch, int chunks, int[][] lists) {
+        SplittableRandom rng = SeedStreams.kg14NoiseRng(seed, level, batch);
+        int[] pick = new int[NOISE_BATCH];
+        int[][] subset = new int[NOISE_BATCH][];
+        float[][] amp = new float[NOISE_BATCH][];
+        for (int b = 0; b < NOISE_BATCH; b++) {
+            pick[b] = rng.nextInt(chunks);
+            subset[b] = lists[pick[b]];
+            amp[b] = new float[subset[b].length];
+            for (int q = 0; q < amp[b].length; q++) {
+                amp[b][q] = (float) (1 + Kg14Capability.LEVELS[level] * (2 * rng.nextDouble() - 1));
+            }
+        }
+        return new NoiseBatch(pick, subset, amp);
     }
 
     // ------------------------------------------------------------------------------------------ states

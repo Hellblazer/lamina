@@ -408,6 +408,8 @@ final class FillingInLaminartCapability {
 
     record Verdict(F12 f12, F3Verdict f3, List<String> report) {}
 
+    static long[] squareSeeds(int squares) { return SeedStreams.consecutive(FIRST_SQUARE_SEED, squares); }
+
     static Verdict run(String mode, float inGain, float outGain, int squares, int articulationSeeds, int threads) {
         var h = new FillingInLaminartCapability(inGain, outGain, threads, Float.parseFloat(System.getProperty("fillingin.cap", String.valueOf(CAP_T))));
         h.line("filling-in with the LAMINART boundary, lamina-y7q: mode " + mode + ", mu " + PRINTED.mu() + " nu " + PRINTED.nu() + ", setting " + SPEC);
@@ -417,7 +419,7 @@ final class FillingInLaminartCapability {
         if (mode.equals("diag")) {
             a = h.f1f2(F1_MISSES, false);
         } else {
-            long[] seeds = SeedStreams.consecutive(FIRST_SQUARE_SEED, squares);
+            long[] seeds = squareSeeds(squares);
             if (!mode.equals("score3") && !mode.equals("score3long")) a = h.f1f2(seeds, true);
             if (mode.equals("score3long")) h.f3Long(articulationSeeds, Float.parseFloat(System.getProperty("fillingin.checkpoint", String.valueOf(LONG_CHECKPOINT))));
             else if (!mode.equals("score12")) b = h.f3(articulationSeeds);

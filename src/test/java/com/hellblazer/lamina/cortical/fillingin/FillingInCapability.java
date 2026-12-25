@@ -206,8 +206,11 @@ final class FillingInCapability {
 
     record F12(boolean f1, boolean f2, int f1Pass, int f2Pass, int n, int ablationPass, int monotone) {}
 
+    static long[] squareSeeds(long seed0, int samples) { return SeedStreams.consecutive(seed0, samples); }
+
     F12 f1f2(int samples, long seed0) {
-        List<SquareResult> rs = parallel(samples, k -> square(SeedStreams.consecutiveSeed(seed0, k)));
+        long[] seeds = squareSeeds(seed0, samples);
+        List<SquareResult> rs = parallel(samples, k -> square(seeds[k]));
         int f1 = 0, f2 = 0, ab = 0, mono = 0, shut = 0;
         double[][] byGap = new double[GAPS.length][rs.size()];
         for (int k = 0; k < rs.size(); k++) {

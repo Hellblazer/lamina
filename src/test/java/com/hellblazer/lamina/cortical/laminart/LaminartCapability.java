@@ -595,11 +595,17 @@ final class LaminartCapability {
 
     record C1Sample(String family, int idx, boolean pass, double endMax, double t, boolean converged) {}
 
-    static C1Sample c1Start(Setting st, int type, long seed, int idx, Cfg cfg) {
+    /** The copy holding the start state of (type, seed, idx) on {@code blank}. */
+    static LaminartEquations c1StartDonor(Setting st, Scene.Raster blank, int type, long seed, int idx) {
         var rng = SeedStreams.laminartC1StartRng(seed, type, idx);
-        var blank = Scene.Raster.blank(C1_ROWS, C1_COLS);
         var donor = st.build(blank, 0, 0, 0);
         perturbStart(donor, type, rng);
+        return donor;
+    }
+
+    static C1Sample c1Start(Setting st, int type, long seed, int idx, Cfg cfg) {
+        var blank = Scene.Raster.blank(C1_ROWS, C1_COLS);
+        var donor = c1StartDonor(st, blank, type, seed, idx);
         Supplier<LaminartEquations> sup = () -> {
             var eq = st.build(blank, 0, 0, 0);
             eq.loadState(donor);
@@ -612,9 +618,15 @@ final class LaminartCapability {
 
     static boolean allBelow(LaminartEquations eq) { return Snap.of(eq).max() <= THRESH; }
 
+    static LineScene c1OffsetScene(long seed, int idx) { return lineScene(SeedStreams.laminartC1OffsetRng(seed, idx), true); }
+
+    static LineScene c1DecayScene(long seed, int idx) { return lineScene(SeedStreams.laminartC1DecaySceneRng(seed, idx), false); }
+
+    static Random c1DecayPerturbationRng(long seed, int idx) { return SeedStreams.laminartC1DecayPerturbationRng(seed, idx); }
+
     /** C1(c): the end state of a line-with-gap run, input removed. */
     static C1Sample c1Offset(Setting st, long seed, int idx, Cfg cfg) {
-        var sc = lineScene(SeedStreams.laminartC1OffsetRng(seed, idx), true);
+        var sc = c1OffsetScene(seed, idx);
         var on = run(() -> st.build(sc.raster(), 0, 0, 0), cfg);
         var blank = Scene.Raster.blank(LINE_ROWS, LINE_COLS);
         var off = run(() -> {
@@ -628,10 +640,10 @@ final class LaminartCapability {
 
     /** C1(d): a single-line end state, perturbed by up to 1e-3; passes when the difference to the unperturbed continuation shrinks to 0.2 of its start in 1000 units. */
     static C1Sample c1Decay(Setting st, long seed, int idx, Cfg cfg) {
-        var sc = lineScene(SeedStreams.laminartC1DecaySceneRng(seed, idx), false);
+        var sc = c1DecayScene(seed, idx);
         var on = run(() -> st.build(sc.raster(), 0, 0, 0), cfg);
         if (!on.converged()) return new C1Sample("decay", idx, false, Double.NaN, on.t(), false);
-        var rng = SeedStreams.laminartC1DecayPerturbationRng(seed, idx);
+        var rng = c1DecayPerturbationRng(seed, idx);
         var donor = st.build(sc.raster(), 0, 0, 0);
         donor.loadState(on.eq());
         for (var a : new LaminartEquations.Area[] {donor.v1, donor.v2}) {

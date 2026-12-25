@@ -205,12 +205,14 @@ public final class RecallSpike {
                                             + "members whose performed sequence changed with the step: %d%n", splitAcross, fusedAcross, mixedAcross, acrossDiffer));
     }
 
+    static long trialSeed(long drawSeed) { return SeedStreams.listRecallTrialSeed(drawSeed); }
+
     private static SplitRow splitDraw(Draw d, int spu) {
         var r = ListRecall.standard(MotorParams.working()).withSteps(spu);
         ListStore s = d.store();
         int[] members = members(d);
         var ro = readouts(d, s);
-        long seed = SeedStreams.listRecallTrialSeed(d.seed());
+        long seed = trialSeed(d.seed());
         int[][][] shipped = r.run(d.frozen(), members, ro, seed);
         var split = SpikeRecall.run(r, d.frozen(), members, ro, seed, SpikeRecall.Drive.SPLIT, SpikeRecall.CueForm.SHUNT, spu / 4);
         var fused = SpikeRecall.run(r, d.frozen(), members, ro, seed, SpikeRecall.Drive.FUSED, SpikeRecall.CueForm.SHUNT, spu / 4);
@@ -274,7 +276,7 @@ public final class RecallSpike {
         List<CueRow> rows = new ArrayList<>();
         for (SpikeRecall.CueForm f : SpikeRecall.CueForm.values()) {
             for (float c : CUES) {
-                var res = SpikeRecall.run(base.withCue(c, 15f), d.frozen(), members, ro, SeedStreams.listRecallTrialSeed(d.seed()), SpikeRecall.Drive.SPLIT, f, base.stepsPerUnit());
+                var res = SpikeRecall.run(base.withCue(c, 15f), d.frozen(), members, ro, trialSeed(d.seed()), SpikeRecall.Drive.SPLIT, f, base.stepsPerUnit());
                 rows.add(new CueRow(f.name(), c, d.seed(), exactLists(d, res.performed()[0]), exactLists(d, res.performed()[2]), performing(res.performed()[1], committed),
                                     res.performed()[0][committed].length > 0 ? 1 : 0));
             }
@@ -300,7 +302,7 @@ public final class RecallSpike {
                 List<String> lines = new ArrayList<>();
                 for (SpikeRecall.CueForm f : SpikeRecall.CueForm.values()) {
                     for (float c : new float[] {1e-6f, 1f}) {
-                        var res = SpikeRecall.run(base.withCue(c, 15f), d.frozen(), members, ro, SeedStreams.listRecallTrialSeed(d.seed()), SpikeRecall.Drive.SPLIT, f, base.stepsPerUnit());
+                        var res = SpikeRecall.run(base.withCue(c, 15f), d.frozen(), members, ro, trialSeed(d.seed()), SpikeRecall.Drive.SPLIT, f, base.stepsPerUnit());
                         double hi = 0, lo = 0;
                         int k = members.length - 1;
                         for (int q = 0; q < k; q++) {
@@ -428,7 +430,7 @@ public final class RecallSpike {
         }
         int[] members = members(d);
         var ro = new ListRecall.Readout[] {new ListRecall.Readout(mRest, false), new ListRecall.Readout(mCarry, false), new ListRecall.Readout(mCarry, true)};
-        var res = SpikeRecall.run(r, d.frozen(), members, ro, SeedStreams.listRecallTrialSeed(d.seed()), SpikeRecall.Drive.SPLIT, SpikeRecall.CueForm.SHUNT, r.stepsPerUnit());
+        var res = SpikeRecall.run(r, d.frozen(), members, ro, trialSeed(d.seed()), SpikeRecall.Drive.SPLIT, SpikeRecall.CueForm.SHUNT, r.stepsPerUnit());
         List<CarryRow> rows = new ArrayList<>();
         int q = 0;
         for (int i = 0; i < d.lists().length; i++) {

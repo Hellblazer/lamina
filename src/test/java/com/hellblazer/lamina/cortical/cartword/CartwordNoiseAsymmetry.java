@@ -109,6 +109,13 @@ public final class CartwordNoiseAsymmetry {
 
     static final String HOLD_HEADER = "setting\thold_units\tdt_units\tn\tword_chunk_wins_at_600\tmiddle_perceived_rival_middle_not\trms_relative_asymmetry_items_2_4\tsqrt_10_over_draws\tabs_C6_minus_C7_at_120ms_median\tabs_C6_minus_C7_at_120ms_p10";
 
+    /** The feature-noise stream of each of the {@code n} hold draws. */
+    static SplittableRandom[] holdNoiseRngs(int n) {
+        SplittableRandom[] rng = new SplittableRandom[n];
+        for (int b = 0; b < n; b++) rng[b] = SeedStreams.cartwordHoldNoiseRng(b);
+        return rng;
+    }
+
     /** Random noise at the figures' timing, word 1-2-3, n seeds, each draw held for {@code hold} units, dt the smaller of {@code dtCap} and the hold. */
     static String holdRow(CartwordCapability.Setting s, float hold, int n, float dtCap) {
         CartwordCircuit c = s.circuit().apply(n);
@@ -116,10 +123,9 @@ public final class CartwordNoiseAsymmetry {
         int spm = Math.round(1f / (dt * CartwordProtocol.MS_PER_UNIT));
         int stepsPerHold = Math.max(1, Math.round(hold / dt));
         float[] in = c.input();
-        SplittableRandom[] rng = new SplittableRandom[n];
+        SplittableRandom[] rng = holdNoiseRngs(n);
         int[] feat = new int[n];
         double[][] integ = new double[n][N];
-        for (int b = 0; b < n; b++) rng[b] = SeedStreams.cartwordHoldNoiseRng(b);
         float[] d120 = new float[n];
         boolean[] mid = new boolean[n], rivalMid = new boolean[n];
         for (long step = 0; step < 600L * spm; step++) {

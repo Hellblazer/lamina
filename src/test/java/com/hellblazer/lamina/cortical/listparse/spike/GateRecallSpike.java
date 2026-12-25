@@ -79,15 +79,7 @@ public final class GateRecallSpike {
         long end = Math.round((double) total * spu), cueEnd = Math.round((double) r.cueUnits() * spu);
         long von = Math.round((double) r.volitionOn() * spu), noiseOn = von + (long) ListRecall.NOISE_DELAY * spu;
         float noiseSd = r.noiseSd();
-        float[][] noise = new float[batch][n];
-        if (noiseSd > 0f) {
-            for (int b = 0; b < batch; b++) {
-                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
-                for (int i = 0; i < n; i++) {
-                    noise[b][i] = noiseSd * (float) gaussian(rng);
-                }
-            }
-        }
+        float[][] noise = noise(seed, batch, n, noiseSd);
         boolean gated = mode != Mode.CONTROL, gateRead = mode == Mode.READBACK || mode == Mode.BOTH, gateSelf = mode == Mode.SELF || mode == Mode.BOTH;
         float[] z = new float[nc * batch]; // [chunk][batch], z_J of member b
         Arrays.fill(z, 1f);
@@ -241,6 +233,22 @@ public final class GateRecallSpike {
         return new Out(out, tz50, tz01, tYFirst, tYAll, zAt, cMax, yAtVm);
     }
 
+    static long trialSeed(long drawSeed) { return SeedStreams.listRecallTrialSeed(drawSeed); }
+
+    /** The held noise of each member, [member][item]; all zero when {@code sd} is not positive. */
+    static float[][] noise(long seed, int batch, int n, float sd) {
+        float[][] noise = new float[batch][n];
+        if (sd > 0f) {
+            for (int b = 0; b < batch; b++) {
+                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
+                for (int i = 0; i < n; i++) {
+                    noise[b][i] = sd * (float) gaussian(rng);
+                }
+            }
+        }
+        return noise;
+    }
+
     private static double gaussian(SplittableRandom rng) {
         double u1 = 1 - rng.nextDouble(), u2 = rng.nextDouble();
         return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); // engineering: Box-Muller, as ListRecall
@@ -272,7 +280,7 @@ public final class GateRecallSpike {
         members[total] = control;
         var readouts = new ListRecall.Readout[] {new ListRecall.Readout(store.rows(t.chunks(), false), false), new ListRecall.Readout(store.rows(t.chunks(), true), false),
                                                  new ListRecall.Readout(store.rows(t.chunks(), false), true)};
-        long seed = SeedStreams.listRecallTrialSeed(t.seed());
+        long seed = trialSeed(t.seed());
         // the unchanged recall, for the control check
         int[][][] reference = rec.run(t.frozen(), members, readouts, seed);
         var spike = new GateRecallSpike(rec);

@@ -64,15 +64,7 @@ final class SpikeRecall {
         float total = r.volitionOn() + (r.runUnits() > 0 ? r.runUnits() : 12f * 5 + 40f); // engineering: as ListRecall
         long end = Math.round((double) total * spu), cueEnd = Math.round((double) r.cueUnits() * spu);
         long von = Math.round((double) r.volitionOn() * spu), noiseOn = von + (long) ListRecall.NOISE_DELAY * spu;
-        float[][] noise = new float[batch][n];
-        if (r.noiseSd() > 0f) {
-            for (int b = 0; b < batch; b++) {
-                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
-                for (int i = 0; i < n; i++) {
-                    noise[b][i] = r.noiseSd() * (float) gaussian(rng);
-                }
-            }
-        }
+        float[][] noise = noise(seed, batch, n, r.noiseSd());
         int samples = (int) ((end + sampleEvery - 1) / sampleEvery);
         float[][][] y = new float[nr][batch][samples * n];
         int[][] act = new int[batch][nc];
@@ -181,6 +173,20 @@ final class SpikeRecall {
             }
         }
         return new Result(out, y, samples, cuedMax, otherMin);
+    }
+
+    /** The held noise of each member, [member][item]; all zero when {@code sd} is not positive. */
+    static float[][] noise(long seed, int batch, int n, float sd) {
+        float[][] noise = new float[batch][n];
+        if (sd > 0f) {
+            for (int b = 0; b < batch; b++) {
+                var rng = new SplittableRandom(SeedStreams.consecutiveSeed(seed, b));
+                for (int i = 0; i < n; i++) {
+                    noise[b][i] = sd * (float) gaussian(rng);
+                }
+            }
+        }
+        return noise;
     }
 
     private static double gaussian(SplittableRandom r) {

@@ -251,21 +251,10 @@ public final class Kg14CapabilityLearned {
         for (int l = 0; l < noise.length; l++) {
             int correct = 0;
             for (int bt = 0; bt < Kg14CapabilityStates.NOISE_BATCHES; bt++) {
-                SplittableRandom rng = SeedStreams.kg14NoiseRng(noiseSeed, l, bt);
-                int[] pick = new int[batch];
-                int[][] subset = new int[batch][];
-                float[][] amp = new float[batch][];
+                Kg14CapabilityStates.NoiseBatch draw = noiseBatch(noiseSeed, l, bt, chunks, lists);
+                Kg14Capability.Readout r = Kg14Capability.read(circuit, draw.subset(), dt, draw.amp());
                 for (int b = 0; b < batch; b++) {
-                    pick[b] = rng.nextInt(chunks);
-                    subset[b] = lists[pick[b]];
-                    amp[b] = new float[subset[b].length];
-                    for (int q = 0; q < amp[b].length; q++) {
-                        amp[b][q] = (float) (1 + Kg14Capability.LEVELS[l] * (2 * rng.nextDouble() - 1));
-                    }
-                }
-                Kg14Capability.Readout r = Kg14Capability.read(circuit, subset, dt, amp);
-                for (int b = 0; b < batch; b++) {
-                    if (assigned[pick[b]] >= 0 && r.picks()[b].winner() == assigned[pick[b]]) {
+                    if (assigned[draw.pick()[b]] >= 0 && r.picks()[b].winner() == assigned[draw.pick()[b]]) {
                         correct++;
                     }
                 }
@@ -274,6 +263,23 @@ public final class Kg14CapabilityLearned {
         }
         return new Score(chunks, assigned, recognized, injective, stable, distinct(assigned), noWinner(assigned),
                          Kg14CapabilityStates.wilson(recognized, chunks), Kg14CapabilityStates.wilson(wins, Kg14CapabilityStates.ORDER_SAMPLE), noise);
+    }
+
+    static Kg14CapabilityStates.NoiseBatch noiseBatch(long noiseSeed, int level, int batch, int chunks, int[][] lists) {
+        SplittableRandom rng = SeedStreams.kg14NoiseRng(noiseSeed, level, batch);
+        int members = Kg14CapabilityStates.NOISE_BATCH;
+        int[] pick = new int[members];
+        int[][] subset = new int[members][];
+        float[][] amp = new float[members][];
+        for (int b = 0; b < members; b++) {
+            pick[b] = rng.nextInt(chunks);
+            subset[b] = lists[pick[b]];
+            amp[b] = new float[subset[b].length];
+            for (int q = 0; q < amp[b].length; q++) {
+                amp[b][q] = (float) (1 + Kg14Capability.LEVELS[level] * (2 * rng.nextDouble() - 1));
+            }
+        }
+        return new Kg14CapabilityStates.NoiseBatch(pick, subset, amp);
     }
 
     /** R0 is informative only if the whole interval of recognized/lists is below the bar's lower bound. */
