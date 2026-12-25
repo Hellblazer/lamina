@@ -107,6 +107,7 @@ nav:
       - Results ledger: ledger/README.md
       - Audit role: ledger/audit-role.md
       - Repository postmortem: postmortem/2026-12-21-repo-postmortem.md
+      - Results still to be rechecked: postmortem/2026-12-25-recheck-list.md
   - Design records:
       - All records: rdr/README.md
       - RDR-093 Laminar cortical module: rdr/RDR-093-laminar-cortical-module.md

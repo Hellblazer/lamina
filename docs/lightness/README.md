@@ -69,6 +69,8 @@ B_s = B_z/C_I = 2.5, a_H 6, b_H 0.1, beta_p 0.08, lambda_p 0.01, eps_H 13, alpha
 B 1, D 1, W_E 0.6, w_s w_m w_l 0.2 0.2 0.6, b_S = b_M 0.001, B_A 1, C_A 10, tau_psi 0.01, B_psi 1.3, phi 8, T_psi 1,
 varpi 0.5, anchoring blur zeta_A = eps_A = 4 (100 for the area rule), W_A 1.
 
+Checked against the page, 2026-12-25 (lamina-tj7.13): every value above agrees with the printed Table 1, so the pairing is no longer only a reading of the garbled text, here and in D5. page_view: Hong and Grossberg 2004 p. 800.
+
 ## Departures from print
 
 D1 (method, E). The photoreceptor gain z is advanced by the exact exponential of its linear-in-z ODE for fixed
