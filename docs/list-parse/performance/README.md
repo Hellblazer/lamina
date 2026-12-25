@@ -328,6 +328,8 @@ a prototype and checked by switching each departure off (records `study-working-
 With inhibition of return off altogether (`no-ior`: gain 100 and trace 0) every cell has exact 0.000, first pass 0.000 and no
 perseveration: only one item is selected and it stays selected, so there is no sequence at all.
 
+Note, 2026-12-25: the printed motor repeats the list in double precision at three step sizes, and by the paper's Runge-Kutta method, too. Setting plan cells below 1e-6 to zero does not stop it. A performed item's plan cell stays above 3e-6, so the 8e-8 level in mechanism 1 plays no part in the print. The leak reloads the later items; the first item comes back without it (`perseveration/README.md`).
+
 ## The performance readout (lamina-0la)
 
 The circuit logs a performance of item i, and the studies score the logged sequence. Until lamina-0la the log counted S_i crossing .5 upward, the selection threshold
