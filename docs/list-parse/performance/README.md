@@ -6,11 +6,13 @@ The printed readings this study uses, b = 0.7 and noise SD .015, are the only pr
 
 The harness cues five units later than the paper. Items onset at 0, 5, ..., so the paper's cue for L items is at L*5 and its noise at L*5+5; the harness cues at L*5+5 and adds the noise at L*5+10. Where this file calls the `aftercue` timing the print's, it is late by five units. Moving the cue to L*5 was tried and reverted: six-item recall stayed exact (2,000 of 2,000), three tests in `ListParsePerformanceCircuitTest` and `ListParsePerformanceInvariantTest` failed, and the Figure 15 intervals no longer fit (last interval 20.89 against 4.13), because the motor floor and lambda were fitted with the cue at 35.
 
+Which motor made the exact recall (2026-12-25, lamina-tj7.15). Every `aftercue` record below was made with `MotorParams.working()`, whose motor departs from the print in four constants. With the printed motor (`MotorParams.printed()`) under the same timing no list is performed exactly: 0 of 300 at every length from 2 to 7, with and without noise .015, and all 300 lists of every cell are performed again and again (`records/aftercue/study-printed-n300.txt`, seed 20261212). The first pass is in order in 300 of 300 at lengths 2 to 6, and in 0 and 2 of 300 at length 7. So the perfect recall belongs to the printed storage with the working motor, and earlier wording here that gave it to the printed model has been corrected.
+
 The exact recall under `aftercue` is structural. The gate from working memory into the plan field closes about .02 units after the cue, and the noise arrives five units after it at either timing, so it never reaches the performance path. The figure's simulation does not go through that path.
 
 Default noise reading (lamina-778, 2026-12-12). The harness's default is now the print's timing: SD .015 Gaussian noise applied once, five time units after the recall cue
-(`aftercue`). Under it the printed model recalls every list of 2 to 7 items in exact order: 2000 lists per length, noise .015, seed 20261212, exact order 1.000 [.998, 1.000]
-at every length, and no perseveration, intrusion, omission or over-length (`records/aftercue/`). It does not reproduce the serial-recall errors of the paper's Figure 15 study. The P2
+(`aftercue`). Under it the printed storage with the working motor recalls every list of 2 to 7 items in exact order: 2000 lists per length, noise .015, seed 20261212, exact order 1.000 [.998, 1.000]
+at every length, and no perseveration, intrusion, omission or over-length (`records/aftercue/`). It does not reproduce the serial-recall errors of the paper's Figure 7 (Henson et al. 1996). The P2
 error profile (the shape of the errors at L = 5 to 7) is therefore empty under the default: there are no errors to shape, and that is a finding about the model, not a failed test.
 Every table and record below this paragraph was made under the `held` reading (one draw per item held as an offset on Y_i from t = 0, the harness's own choice before lamina-778; it
 errs at L = 5 to 7 and is kept as a named option for error studies, `-Deka.noiseReading=held`) unless it says otherwise; they stay labelled as held and were not rerun.
@@ -26,7 +28,7 @@ Re-scored at the default (`run-performance.sh aftercue`, `records/aftercue/`; se
 | P1 to P3 through the learned front end | 1.000 [.998, 1.000] at L = 2 to 7, both noise levels, 0 perseverated, 0 intrusions, 0 over-length |
 | Figure 15 intervals | unchanged: the figure has no noise (all five within .5, below) |
 
-The default makes the printed model recall every list of 2 to 7 items perfectly, with the front end as without it. It does not reproduce the paper's serial-recall errors at those lengths; reproducing them
+The default makes the printed storage with the working motor recall every list of 2 to 7 items perfectly, with the front end as without it. It does not reproduce the paper's serial-recall errors at those lengths; reproducing them
 takes the held reading, which is not the print's. The comparison of the two on the same lists is in "Interface noise: the readings"; the tables under "Results: held-out run", "P4" and "Floor and lambda" were made under `held` and stay as they were.
 Status, from the held-out run under held noise (seed 20261212, `MotorParams.working()`, 2000 lists per cell): P1 (exact order) and P3 (no perseveration) hold. P2(a), that errors
 are near-neighbour displacements (items moved a place or two), holds. P2(b), a bowed serial position curve (accuracy higher at both ends), is met as scored and is not evidence of recency:
@@ -466,7 +468,7 @@ L = 5 to 7 error rate the paper reports is not recoverable from the indexed text
 
 Default: `aftercue`, since lamina-778. Until then the default was `held`, on the argument that a reading should replace the harness's only if it did as well on the paper's claims, and that P2 needs
 errors. The print states its timing, and the circuit under that timing makes no error at lengths 2 to 7. The model
-as printed recalls every list perfectly and does not reproduce the serial-recall errors of Figure 15's study; the P2 error profile is empty under the default and is reported as empty. `held` is the
+as printed recalls every list perfectly and does not reproduce the serial-recall errors of the paper's Figure 7 (Henson et al. 1996); the P2 error profile is empty under the default and is reported as empty. `held` is the
 harsher reading that produces errors at L = 5 to 7 (the results below were made under it) and stays a named option for error studies. Whether the circuit errs at L = 5 to 7 is decided here by how the noise is read and not by its size: under the
 printed protocol and under redrawn noise this circuit makes almost no errors, and the paper's error rates at those lengths are not in the indexed text to say which reading it ran.
 

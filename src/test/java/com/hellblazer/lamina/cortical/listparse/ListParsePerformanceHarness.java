@@ -33,9 +33,10 @@ import java.util.concurrent.Future;
  *
  * <p>Four readings of when the noise acts, selected by the system property {@code eka.noiseReading} (lamina-a5r, lamina-778; the
  * record is docs/list-parse/performance/README.md, "Interface noise: the readings"). The default is {@code aftercue}, the print's own
- * timing: the draw is an offset on each Y_i from five time units after the recall cue ("at five simulation time units after the time of
- * the recall cue", A.2). Under it the printed model recalls every list of 3 to 7 items in exact order (2000 lists per length, noise .015,
- * zero errors), so it does not reproduce the serial-recall errors of Figure 15's study: the P2 error profile is empty, and that is a
+ * timing: the draw is an offset on each Y_i from five time units after the harness's cue, itself five units later than the paper's (README) ("at five simulation time units after the time of
+ * the recall cue", A.2). Under it the printed storage with the working motor ({@code MotorParams.working()}) recalls every list of 3 to 7 items in exact order
+ * (2000 lists per length, noise .015, zero errors); with the printed motor it performs none exactly (0 of 300 at every length,
+ * records/aftercue/study-printed-n300.txt). The working circuit does not reproduce the serial-recall errors of the paper's Figure 7 (Henson et al. 1996): the P2 error profile is empty, and that is a
  * finding about the model and not a fault of the harness. {@code held}, the reading of every record made before lamina-778 (and kept as the
  * option for error studies): the draw is a fixed offset on each Y_i from t = 0 for the whole run, which is harsher than the print and the
  * only reading that gives errors at L = 5 to 7. {@code continuous}: the print's alternative ("similar results would be expected if the
