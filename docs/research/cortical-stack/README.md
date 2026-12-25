@@ -678,7 +678,7 @@ A circuit with many departures is as much a fit to data as it is a model (record
 
 Multistability. LAMINART converges to off-rest states from most random starts ([RDR-096](../../rdr/RDR-096-laminart-v2-bifurcation-and-the-unprinted-difference.md), measured). [RDR-098](../../rdr/RDR-098-laminart-combined-levers-w-minus-and-stable-states.md) found that every setting keeps a spread state from probe starts.
 
-LIST PARSE does not reproduce the serial-recall errors of Figure 15 ([`docs/README`](../../../docs/README.md) scoreboard; P2 error profile empty; measured).
+LIST PARSE does not reproduce the serial-recall errors of Henson et al. (1996), which the paper plots in its Figure 7 ([`docs/README`](../../../docs/README.md) scoreboard; P2 error profile empty; measured).
 
 Lightness and filling-in are outside the kit. The lightness records were invalidated once, by a harness defect and by a solver defect (D2). Earlier results were withdrawn and measured again ([`docs/lightness/README.md`](../../lightness/README.md); measured).
 

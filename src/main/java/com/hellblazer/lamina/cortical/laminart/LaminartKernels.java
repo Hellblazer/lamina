@@ -2,7 +2,7 @@
 package com.hellblazer.lamina.cortical.laminart;
 
 /**
- * One area's digitized kernels as data (Raizada & Grossberg Figs 7 and 8, p. 26; RDR-095 Phase 0): W+ and W- from
+ * One area's digitized kernels as data (Raizada & Grossberg Figs 7 and 8, pp. 27 and 28; RDR-095 Phase 0): W+ and W- from
  * source orientation r to target k (eqs 17-19), and H (eq 20, read only at r = k), each a weight at source minus
  * target offset, nonzero within its radius. The circuit builds its rows from them (K50); no kernel is a formula.
  */

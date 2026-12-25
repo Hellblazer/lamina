@@ -5,8 +5,8 @@ package com.hellblazer.lamina.cortical.cartword;
  * Constants of the upper (item and chunk) area: Y (eq 13), X (eq 15), C^L (eq 17), and the readings that select
  * behaviour there.
  *
- * <p>{@link #published()} is the default: the circuit as printed, with one reading of the text that the printed
- * equation leaves open or contradicts, and the printed input amplitude ({@link CartwordProtocol#AMPLITUDE}, 0.1):
+ * <p>{@link #published()} is the default: the equations as printed (p. 454) except for OR-6, OR-7 and
+ * OR-8 below, where OR-8 takes the prose's form of eq 17's self term over the equation's, and the printed input amplitude ({@link CartwordProtocol#AMPLITUDE}, 0.1):
  * <ul>
  * <li>OR-8, eq 17's self-excitation as the prose (p. 455) writes it, {@code |J| f2([C^L_J]+) Z^L_J}, with the
  *     transmitter outside f2 ({@code chunkSelfGateOutside} true); the printed alternative is

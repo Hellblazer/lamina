@@ -2,7 +2,7 @@
 package com.hellblazer.lamina.cortical.fillingin;
 
 /**
- * The boundary-gated filling-in cells of Fang and Grossberg (2009, eqs 4 and 5, p. 22 of the preprint).
+ * The boundary-gated filling-in cells of Fang and Grossberg (2009, eq 4 on p. 22 and eq 5 on p. 23 of the preprint).
  * Lamina models one channel with nearest-neighbour diffusion on a rectangular lattice.
  *
  * <pre>

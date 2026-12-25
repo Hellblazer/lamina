@@ -106,7 +106,7 @@ public record Kg14Description(int items, int[][] sets, int[][] orders, float[] w
                     if (s == 1) {
                         wj[0] = 1;
                     } else {
-                        double p = Kg14Params.P * Math.sqrt((s + 1.0) / (s - 1.0)); // eq 8 p. 011
+                        double p = Kg14Params.P * Math.sqrt((s + 1.0) / (s - 1.0)); // eq 8 p. 010; value p. 011
                         for (int q = 0; q < s; q++) {
                             wj[q] = (1.0 / s) * (1 - p) + r[s][perm[q]] * p;
                         }

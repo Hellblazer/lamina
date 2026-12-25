@@ -14,7 +14,7 @@ Each value below was checked against the extracted text of both papers unless th
 
 | Quantity | G&R 2000 | R&G 2001 | Status |
 |---|---|---|---|
-| V21, V1 layer 6 feedback (2000 eq 15-16; 2001 eq 14-15) | 1.5 | 1 | Differs. 2000: "δC=0.25, α=0.5, φ=2.0, T=0.2, V21=1.5". 2001: "δC=0.25, α=0.5, φ=2.0, Γ=0.2, V21=1". |
+| V21, V1 layer 6 feedback (2000 eq 15-16; 2001 eq 14-15) | 1.5 | 1 | Differs. 2000: "δC=0.25, α=0.5, φ=2.0, T=0.2, V21=1.5". 2001 (p. 23): "δC=0.25, α=0.5, φ=2.0, Γ=0.2, V21=1". |
 | V12^6, V1 to V2 layer 6 | 1 | 1 | Agrees. |
 | V12^4, V1 to V2 layer 4 (2000 eq 23; 2001 eq 23) | 2 | 5 | Differs. 2000: "V12^6=1, V12^4=2". 2001: "V12^6=1, V12^4=5". |
 | λ, layer 2/3 excitation of z (2000 eq 20; 2001 eq 20) | 2.5 | 1.5 | Differs. 2000: "δz=0.125, δs=2.5, λ=2.5, ψ=0.5". 2001: "δz=0.0125, δs=2.5, λ=1.5, ψ=0.5, a23excit=3, a23inhib=0.5". |
