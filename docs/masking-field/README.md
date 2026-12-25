@@ -6,6 +6,8 @@ length in a draw has the same outcome). A size-normalized masking pool has no mi
 the default. RDR-099's learner meets the capability bar at 205 chunks (seeds 5 to 7, supervised). At 516 and 1,099 chunks it missed the bar until the commitment fix (lamina-nao, f3d3aab): chunks already tagged with a list's order were rewritten in trials of other orders of the same items. After the fix the learned rerun is exact on every scored list, 2,580 of 2,580 at 516 chunks and 3,795 of 3,795 at 1,099, settled in 4 passes (d990be9; `kg14-scale-learned/README.md`, last section). The gains were re-fit against Fig 6A and no gain set
 meets it together with selection under the printed model. The n = 8 and 9 learned runs (2,080 and 3,609 chunks) are under way on the learner before the commitment fix (lamina-8t0), so the learner has no verdict at those sizes. The scoreboard row is in `../README.md`.
 
+Note, 2026-12-25: over 100 new weight draws the unlearned field passes all four list lengths in 95 of 100 at 205 chunks, 58 at 2,080 and 48 at 3,609 (97, 79 and 72 when the vectors are drawn as the paper words it). The counts of 5 draws above are too few to show this (`kg14-draws/README.md`).
+
 ## Subdirectories
 
 - `cg87-probe/`: double-precision probe of the Cohen & Grossberg 1986 and 1987 masking field; the printed sigmoid constants fail the papers' figures, and a 205-chunk spike falsifies selection at that size for the printed field. Start with `README.md`.
@@ -16,6 +18,7 @@ meets it together with selection under the printed model. The n = 8 and 9 learne
 - `kg14-gain-refit/`: lamina-mh4, the re-fit of the four unprinted gains against Fig 6A and selection; outcome O4a, nothing meets both. Start with `PROTOCOL.md` and `summary.txt`.
 - `kg14-scale-learned/`: lamina-8t0 Phase A, the baseline and RDR-099's learned arm scored on every list at 516 to 3,609 chunks. Start with `README.md`.
 - `rdr-099/`: records for RDR-099, list-chunk learning from naive weights. `README.md` holds the Phase 0 to Step 5 records (G08 gate, eq 12 probe, learning runners, controls); `capability/README.md` is the capability work and its rounds.
+- `kg14-draws/`: lamina-tj7.13, how often a weight draw selects exactly at 64 to 3,609 chunks, 100 draws of each of two kinds.
 - `kg14-units/`: lamina-tj7.13, whether a change of units explains Figs 6A, 7A and 8A (it does not).
 - `data/`: digitized KG14 Figs 6 to 8 (`ref.tsv`, `digitized.json`).
 

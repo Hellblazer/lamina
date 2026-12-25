@@ -29,7 +29,7 @@ The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of r
 | 2 | RDR-102, read-back at full strength destroys replay (8) | Done, 2026-12-25: true at full strength only. At the paper's strength (f1 .0015 to .014) all 80 lists replay; replay breaks between .03 and .3 (`docs/list-store-recall/readback-strength/README.md`). |
 | 3 | cARTWORD, no transfer (2) | Done, 2026-12-25: rebuilt with a declared rule and a control in every condition. No transfer in 34 of 36; one transfer from a near tie at 100 ms, and one condition where the control fails (`docs/cartword/transfer/README.md`). |
 | 4 | RDR-098, "spread closed" (5) | Done, 2026-12-25: with activity on the line required too, none of the ten settings passes on either figure, nor does any of the 174 converged saved states (`docs/laminart/rdr-098/on-line/README.md`). |
-| 5 | KG14 fails at 2,080 chunks and above (9) | Rerun with balanced weights, which the paper's section 7.2 says its selectivity runs used. The tested fields used random weights. |
+| 5 | KG14 fails at 2,080 chunks and above (9) | Done, 2026-12-25. The premise was wrong: the tested fields already had the paper's balanced weights. Over 100 new draws the failure stands and starts at 205 chunks; at 3,609 it takes 28 to 52 draws of 100, depending on how the vector is drawn (`docs/masking-field/kg14-draws/README.md`). |
 | 6 | LIST PARSE, why the printed motor perseverates (7) | Run it in double precision and at half the step, with and without a floor of 1e-6 on the plan cells. |
 | 7 | Lightness, black-frame bound .1007 against .1 (10) | Repeat the paired displays at twice the resolution. |
 | 8 | LAMINART C1, C2a and C3 at K = 2, and the attention sweep (6) | As in the table above. |
