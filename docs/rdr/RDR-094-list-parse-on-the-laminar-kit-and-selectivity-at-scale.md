@@ -152,6 +152,8 @@ Sources read:
 - KG11 (cARTWORD) and KG14: Kazerounian & Grossberg 2014, eqs 6-10 and section 7.1, pp. 10-12.
 - GM00, G03, GK07, GK16: descendants; none prints a masking field with constants that differ from the above.
   The Kazerounian 2012 dissertation, which KG14 cites for its unprinted constants, could not be obtained.
+  Correction note, 2026-12-25 (lamina-jy3): KG14 cites only "Kazerounian, 2011" (p. 2), and its reference list has no entry for it. It names no
+  2012 dissertation and no source for the constants. No original text changed.
 
 #### Dependency Source Verification
 
@@ -234,6 +236,7 @@ Sources read:
     selectivity (section 5.2, p. 8) also rests on habituative gates that are inert at the printed scale
     (Z falls only to .993 over ten time units). The printed model is not the simulated one; the dissertation
     behind it (Boston University, 2012) is under indefinite embargo.
+    Correction note, 2026-12-25 (lamina-jy3): KG14 does not name this dissertation; see the note under the KG14 entry in the source list above.
 13. A KG14-shaped field selects the exact list at 205 chunks but not KG14's claimed range (Verified,
     measure 5). The four gains were calibrated on the printed base model against KG14's own criterion (a
     prefix of length n selects a chunk of size n) at 64 and 205 chunks, five weight draws, with 516 to
@@ -841,6 +844,13 @@ The harness default is now the print's timing, and the held reading stays as a n
 in exact order (2000 lists per length, with and without noise .015: 1.000 [.998, 1.000], no perseveration, intrusion or over-length), and so it does not reproduce the serial-recall errors of Figure 15's study. The
 P2 error profile is empty under the default; that is a finding about the model and not a failed test. The study's tables that show errors at L = 5 to 7 (exact order .896, .711, .403 at L = 5, 6, 7) were made under the held reading and stay
 labelled as held. Nothing above in this RDR changes: its gates concern the kit port and the selectivity probes, not this study.
+
+Correction note, 2026-12-25 (lamina-tj7.15, lamina-jy3), no original text changed:
+
+- The exact recall in this amendment was made with `MotorParams.working()`, which departs from the print in four motor constants, and not with the printed model. With the printed motor under the same timing no list is performed exactly: 0 of 300 at every length from 2 to 7, with and without noise, and every list is performed again and again (`docs/list-parse/performance/records/aftercue/study-printed-n300.txt`).
+- The harness cues five units later than the paper, so its noise is five units late as well (`docs/list-parse/performance/README.md`).
+- The serial-recall data are those of Henson et al. (1996) in Figure 7 of Grossberg and Pearson (2008). Figure 15 (page_view: p. 46) is a simulation of the motor working memory for a six-item list.
+- The port integrates with explicit Euler, a choice of this repository. Grossberg and Pearson (2008, page_view: p. 95) integrate with a fourth-order Runge-Kutta method, which this RDR does not mention.
 
 ## Revision History
 

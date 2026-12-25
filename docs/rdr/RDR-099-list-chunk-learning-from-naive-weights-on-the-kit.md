@@ -1089,6 +1089,8 @@ Under the random start no arm met the bar. Plain learning reached 80 of 205 reco
 
 The start was changed to KG14's calibrated initial noise, eq 8 of section 6.2.3 (T3 70196649), drawn per chunk. The supervised paragraph (T3 99df0a53) is the passage that adds this noise to the initial weights; it takes its remaining parameters from unsupervised learning. Which of the print's two noise conditions the supervised run used is not printed, and the per-item, per-chunk draw (the unsupervised weaker condition, T3 80a8f30b) is a reading.
 
+Correction note, 2026-12-25 (lamina-jy3): the draw is printed. KG14 section 6.2.6 (page_view: p. 12) says that with supervised reset a unique random value r_ij is made for each (i, j) pair, in place of a permuted vector for each cell size, with the remaining parameters as in the unsupervised case. No original text changed.
+
 - Old start, outcome: not met. Best 80 of 205 (plain), 10 of 205 (supervised reset).
 - New start, outcome: not met for the arms the print describes without the rule below: plain 48 of 205 (start 39), identity reset 120, reset plus fast commit 114. Met with the item-set rule, on seeds 5, 6 and 7: 205 of 205 recognized, order 1.000, noise within the bar, no chunk holding more than one list.
 
