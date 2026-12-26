@@ -1,7 +1,7 @@
 # Results ledger
 
-Every result the repository claims, from RDR-092 to RDR-103 and the top-level README, graded by the evidence that
-stands behind it on 2026-12-13. The grades come from five read-only passes over the working tree. No test or run
+Every result the repository claims, from RDR-092 to RDR-108 and the top-level README, graded by the evidence that
+stands behind it. The first grades, of 2026-12-13, come from five read-only passes over the working tree; later rows give their own date. No test or run
 was made for this page; counts were recomputed from committed record files where that was possible.
 
 ## Grades
@@ -45,7 +45,7 @@ deterministic; blank for rows graded before RDR-106), `registration`, `run_recor
 
 ## What the grades show
 
-The 176 rows in [the ledger](ledger.tsv) comprise 11 A, 80 B, 29 C, 39 D and 17 E.
+The 192 rows in [the ledger](ledger.tsv) comprise 12 A, 93 B, 29 C, 41 D and 17 E.
 
 Six faults recur across the areas.
 
@@ -59,14 +59,15 @@ Six faults recur across the areas.
 4. A learned result was scored on its training lists with the teacher's tags, and the untrained field already met
    the bar.
 5. A cited probe, grid or timing was never committed.
-6. No figure, capability, attention or learning verdict runs in CI. All are tagged slow and excluded.
+6. No capability, attention or learning verdict runs in CI, and no LAMINART figure comparison does. All are tagged slow and
+   excluded. The figure tests of cARTWORD, ARTPHONE and LIST PARSE do run.
 
 ## Least trusted, in order
 
 | # | result | grade | why | cheapest check |
 | --- | --- | --- | --- | --- |
 | 1 | RDR-092 closure: "the circuit adds nothing beyond its learned grain" | E | One synthetic world, oracle tools, Gaps 1, 2, 4, 5 untested, no learned list-chunk circuit coupled to a tool. Experiment 5 contradicts the premise that nothing in the coupling shrinks category boxes. Experiment 7 fails on the strict every-seed bar while one cell favours the gated teacher by .047 on the mean. | Vigilance sweep of the straddle fraction with the prime fixed. |
-| 2 | RDR-103 grid: no hand-over from prefix chunk to list chunk in 17 pairs | D | No time course was traced. The readout is 10 units after onset and was never checked later. The .2 floor was calibrated with gates off. The screen removed every four-item prefix. Spike C on a 1.5-unit clock with KG14 items driven shows 38 of 40 at delay 0. | Trace chunk, gate, X and Y for six pairs to 30 units. |
+| 2 | RDR-103 grid: no hand-over from prefix chunk to list chunk in 17 pairs | D | At the grading of 2026-12-13 only two pairs had been traced (`usage-log.tsv`). The readout is 10 units after onset; later readings are in `docs/list-resonance/`: all 17 pairs to 50 units at delays 0, 2 and 8 (`latency2`, at most 2 of 17 transfer at any time) and to 60 units at delay 0 (`suppress1`). The .2 floor was calibrated with gates off. The screen removed every four-item prefix. Spike C on a 1.5-unit clock with KG14 items driven shows 38 of 40 at delay 0. | Trace chunk, gate, X and Y for six pairs to 30 units. |
 | 3 | RDR-103 control C0 (loop open) | E | The field receives no input: gain 0, no item drive. Its zeros are structural. | Drive KG14 items in the open arm as spike C does. |
 | 4 | RDR-099: "learns a chunk for each list", 205 of 205 on seeds 5 to 7 | B | Recall of teacher-tagged training lists. The untrained field already scores 205 of 205. The eligibility rule was designed with seed 5 in view. Learning is done by an unprinted fast-commit gain of 1e6. | Held-out lists, or eligibility without the teacher. |
 | 5 | LAMINART C2b pass on stimulus c2b4 (30 against 60 degrees) | B | The same contrast read t = -4.2 on c2b3 and t = +3.8 on c2b4. Stimulus, readout, element length, drive and stop rule changed together. One seed. | Re-read c2b3 with the fixed footprint readout; c2b4 on four more seeds. |
@@ -79,7 +80,7 @@ Six faults recur across the areas.
 | 12 | RDR-100: "no setting of the four gains gives both" | D | A 1,276-point grid, selection tested on 231 points, the continuous stage not run. | Run stages B2 and C. |
 | 13 | cARTWORD reading A: 163 quantities pass | B | Reading A is the one of 72 candidates selected because it passes them. | Fit on Figs 3 and 5, score 6 and 7 blind. |
 | 14 | g_X = .021125 | B | Maximum of ten counts on a non-monotone curve. The measure was switched from first crossing to settled before the sweep, and the RDR misattributes it to RDR-102. | Bootstrap the argmax; report both readings. |
-| 15 | README: "about 20 ms for a 600 ms simulation", "290x", "CI runs the figure tests" | E | The logs imply 41 ms or 10 ms. No committed timing for 290x. The figure tests are excluded from CI. | Time the loop; commit the JMH run; correct the CI sentence. |
+| 15 | README: "about 20 ms for a 600 ms simulation", "290x", "CI runs the figure tests" | E | The logs imply 41 ms or 10 ms. No committed timing for 290x. CI runs some figure tests and not others (row readme-04). | Time the loop; commit the JMH run; name the figure tests CI runs. |
 
 ## RDR-092: circuit and tool (closed as negative)
 
@@ -166,13 +167,13 @@ README wording: "picks the chunk for a list among thousands" is wider than the 1
 | Layer 6 to 4 drive is the Fig 1 floor mechanism | D | Not varied alone | Vary it with V2 off |
 | RDR-096 step 0: null, positive and power controls | B | Power draws dominated by which stable state the start reaches | Recompute from records |
 | Printed model is multistable (36 of 41 probe starts leave the rest state) | B | No assertion | Count all 11 stimuli |
-| V2 runaway transition between T+ .7 and .8 | E | Retracted by the RDR-096 erratum; still stated in RDR-095 and 097 | none |
+| V2 runaway transition between T+ .7 and .8 | E | Retracted by the correction note of 2026-12-24 in RDR-095, where the sentence still stands; RDR-096's erratum withdraws mechanism statements from single from-rest runs in general, and its post-mortem names this one | none |
 | Two levers "still runaway" | D | Not recorded whether each ran alone | Run each alone |
 | W kernels are not mirror-symmetric, by one grey level | A | Digitisation and paper cannot be told apart | none |
 | Fig 4 row split is a property of the printed circuit | C | Rounding-seeded instability; size depends on run length | Perturb at 0, 1e-6, 1e-3 |
 | V2 settings stop the runaway | D | True only from rest | Probe starts for each |
 | Fig 4's V1 spread is V1's own subthreshold tail | C | Static lever estimates were wrong | none |
-| Attention gives no net enhancement | D | Test class has no test methods; no blank run at peak 0 | Blank runs at 0, .02, .05 |
+| On the Fig 4 and Fig 5 lines at the printed parameters with V2, from rest, attention (peak .02 against 0) lowers the mean layer 2/3 readout by .004 and .003; V1 alone gives +.001 on the mean and a local rise of up to .026 near the attended end | D | The model has several end states per stimulus, and their spread is larger than these means, so on against off may be a change of end state; the test asserts convergence only and is tagged slow; blank-field runs exist at .02 and .05, none at peak 0 | Start attention on from the saved attention-off end state, and the reverse, on both figures |
 | RDR-097 outcome: not found | D | See the list above | Stability check |
 | W kernels cause the row asymmetry | E | Retracted | none |
 | W- x0.2 closes the spread | E | Bar changed after data | Line-presence measure |
@@ -231,7 +232,7 @@ miss.
 | G08 gate peaks at 9.6e-7 | B | Analytic | none |
 | G08 learning too slow to show | D | No run | Run the deferred phase |
 | G08 Fig 13 order with frozen weights | B | Not learned | none |
-| Non-winner learning under 7.7e-4 of the winner's | B | Bound set with the value in view | none |
+| A non-winner's gate integral is at most 7.75e-4 of the winner's on seed 5 (90,200 trials at the printed rate), and at most 1.206e-3 on seeds 6 to 9 (one trial per list from the initial weights, learning off, in the Python probe) | B | The 1% bound was set with the value in view and no test holds these maxima; the seed 5 pass files were not kept | Assert the per-trial ratio at or below 1.3e-3 over one full pass on seeds 5 to 9 |
 | Trial-end margin "better": 7.069001 to 7.069806 | D | A fifth-digit change decides a bar line | none |
 | Teacher-forced fixed point separates all 205 orders | B | Adds nothing to a bar the untrained field meets | none |
 | Chosen gains put some chunks 13,600 times deeper than Fig 6A | B | Fig 6A value read by eye | Rings-only re-measure |
@@ -250,7 +251,7 @@ means nothing after learning.
 | FP32 run equals the earlier run in every cell | B | Checks the float move only | none |
 | Runs 1 to 3 hold 76 distinct lists; run 4 holds 221 | B | Counting | none |
 | Zero cue and unlearned chunk perform nothing | B | Cannot fail at this row size | Unlearned row at mean size |
-| The stored row is the time mean of Y, not eq 8's periodic endpoint at the printed a2 = 1: for lists of 2 to 5 items it equals the mean within 1e-6 and lies 0.08 to 0.17 below the endpoint; first-to-last ratio 10.2 against 2.0 at five items | A | The printed a2 = 1 was not re-verified by the reader | Read appendix A.5 |
+| The stored row is the time mean of Y, not eq 8's periodic endpoint at the printed a2 = 1: for lists of 2 to 5 items it equals the mean within 1e-6 and lies 0.083 to 0.183 below the endpoint; first-to-last ratio 10.2 against 2.0 at five items | A | The printed a2 = 1 was not re-verified by the reader | Read appendix A.5 |
 | Row does not depend on a2 | E | Withdrawn by the erratum | none |
 | Read-back at full strength during store destroys replay (0 of 80) | C | Print gate strength not run | Store at f1 near 1e-3 |
 | Cue input form does not change replay | B | Spike script | none |
@@ -273,16 +274,39 @@ means nothing after learning.
 | g_X recognizes 56 of 80, held-out 19 of 30 | B | See the list above | Bootstrap |
 | Settled reading is RDR-102's measure | D | False as written | Correct the RDR |
 | Criterion (b): 80 of 80 replay with the H form | B | Off-list bound structural | none |
-| Grid under gates: no transfer | D | See the list above | Trace |
+| Grid under gates: none of the 17 scored calibration pairs hands over from the prefix's chunk to the longer list's at any of the 8 delays, read 10 units after the final item's onset | D | The readout falls where almost nothing is above threshold: at delay 0, in the 8 pairs where the prefix's chunk led at onset, the longer list's chunk first leads 44 to 48 units after it; no control or trace isolates the cause | Rerun the gated arm at delay 32 on the 17 pairs, read out to 60 units |
 | Gates held at 1: prefix chunk holds at .91 | C | Not a transfer result | none |
 | Self-term gate alone reproduces the collapse | C | none | none |
 | C0 control | E | See the list above | Drive the items |
 | Read-back off: list chunk leads in 35 of 136 rows | D | Unexplained | Trace read-back current |
 | Screen passes 17 of 40; no four-item prefix | B | Four-item prefixes never scored | Lower the screen |
 | Gate step cost 12 to 17% | B | JMH error bars only | none |
+| Criterion (a), arm a1: with the loop closed and the gates on (the read-back ungated during the 15-unit cue) and RDR-102's default rows, 300 of 300 lists (76 distinct) replay exactly on seeds 100 to 129; none of 650 M = 0 cues and none of 30 unlearned-chunk cues performs | B | The bar was already full with the loop open, and every shared column equals that run, so it shows nothing gained from the loop or the gates | A registered run on fresh seeds with held-noise replay declared beside exact replay |
+| Criterion (a), arm a2: as arm a1 with rows learned under b1 (loop closed, modulatory form), 300 of 300 lists (76 distinct) replay exactly; neither control performs; held-noise replay, reported only, is 269 of 300 against a1's 300 | B | Exact replay is at ceiling and the one reading with room to move got worse, unexamined | List the 31 held-noise misses by length and tap size |
+| Criterion (b) on b1: none of 650 rows learned with the loop closed has an off-list tap over 1e-2 of its largest tap, and the on-list taps keep the default row's order in 300 of 300 lists (76 distinct) | B | The off-list half holds by construction of the H form; the order half has no recorded margin | Record the smallest gap between adjacent on-list taps per list |
+| Gap 1 check, calibration seeds 11 and 12: another cued chunk's row in layer 6 changes the cued chunk in 35 of 35 cues with the loop closed (by at most .035 without the gates, 2.40 with them) and 0 of 35 with it open; its own row gives no lift without the gates and .003 with them (seed 11 only) | B | Changed means any bitwise difference, and without the gates some changes are near 0; a diagnostic made after the runs | Print the largest change per cue, and closed minus open for the own row, on both seeds |
 
-One pair's readout winner is a third chunk at .206, above the floor; the grid did not count it. No criterion (a)
-record exists.
+One pair's readout winner is a third chunk at .206, above the floor; the grid did not count it. The four rows for
+criterion (a), criterion (b) on b1 and the Gap 1 check were added on 2026-12-26.
+
+## RDR-104 to RDR-108
+
+Rows added on 2026-12-26.
+
+| claim | grade | weakest point | cheapest check |
+| --- | --- | --- | --- |
+| With Hill exponent n = 0 the instar and outstar laws gate learning by the thresholded activity itself: at gates of .25 and .5 they match their explicit Euler closed forms to n float epsilons, and one step at a gate of 1.5 is exact | B | Gates above 1 are tested at one value for one step; no circuit uses the linear gate; no output is committed | Commit the weights against the closed form, with a run of many steps above 1 |
+| Admitting n = 0 (K61) leaves the pinned cARTWORD, KG14 and LIST PARSE digests unchanged, with and without learning laws; the other circuits have no trajectory digest and construct no learning law | B | Compared with the project's own earlier code; the digest with both laws was added in the same commit | Run ListParseLearningBitIdentityTest on fa78627 and commit the output |
+| The KG14 step with eq 12 attached measured 14,681 ns/op before K61 and 14,731 after (+0.34%, means of two runs a side), within run-to-run variation | D | The arm without a law, which never runs the changed code, moved -0.44% | 20 or more alternating forks a side on one host (lamina-ofy) |
+| With no kit change, additive inhibition that does not read the cell's own value and a second inhibitory floor run in a Layer23 or EquilibriumLayer population with e = 1 and B + C > 0 by rules F1 and F2, and an inhibitory x coefficient above 0 by F3; eqs A16 and A10 and one d = 2 cell match their equilibria | B | Two printed laws and two made-up cells at one parameter set each; no time course, and A17 and A21 are not built | Folded against printed form over time with an input that changes sign |
+| The Minimum Viable Validation ran once: one claim of a registered kind went through registration, test approval, a scorer pin, reserved draws and a confirmation run recorded under the audit role's session | A | Role separation rests on declared session names, and the 400 exploration rows name no session | scripts/audit-archive check on that session |
+| STORE 1 is built from existing kit parts with no kernel, term or layer changed | B | No run output is committed, and that nothing changed rests on the diff | Commit the test summary of the three store classes |
+| At B = 0 STORE's total activity over inputs 20 to 30 is within 2 percent of the eq 6 asymptote at A = 1.1, .3, .09 and .01 (worst miss 8.7e-6), and at A = 1.1 the ratios of earlier items change by less than 1 percent as later items arrive (worst 3.2e-6, eq 11) | B | A circuit whose second layer does nothing also passes, as RDR-107 says | Commit the totals and ratios beside an arm with the second layer off |
+| The bow sits at the position Fig 4 marks on the 11 scored panels; on the twelfth (A = .3, B = .7) Fig 4 marks 2 and the simulation has items 1 and 2 equal to 3.9e-6 with its bow at 1, a panel declared a tie and not scored | B | The input duration of 50 is this project's reading, and six of the eleven panels have no interior bow | Repeat at one other duration that passes the relaxation test |
+| The item and chunk loop matches ARTPHONE's Fig 10 landmarks and Fig 13 peaks within .008 and 5 ms and gives Fig 12's two responses with a gap below threshold; the response comes earlier as the gain rises from 1.05 to 1.2 and is absent at 1.0 | B | The time unit was chosen to match Fig 10, and the printed Fig 15 curves run 20 to 30 ms earlier, unexplained | Commit the traces and score Fig 15's onset and offset |
+| The rate estimate is within 15 percent of eq 11 on all six silence distributions, 7.4 to 7.7 percent under in every one | B | A one-sided offset with no cause found, under a wide bar; the amplitude was read off the figures; the test is tagged slow | Check the estimate against the closed-form mean input |
+| On the scored seeds the no-anchor cluster boundary is 65.0 ms, inside the declared 30 to 80 ms, and each of the six curves is higher at its longest silence than at its shortest | B | One seed set, a wide band and an easy direction test; the curves' levels fall short of the paper's | Commit the output per silence for several disjoint seed sets |
+| The declared order of the cluster boundaries, low, no, high anchor, is missed on the scored seeds: 50.5, 65.0 and 65.0 ms; it holds in three later, overlapping seed and trial conditions | D | The design cannot resolve the expected gap, so neither the tie nor the later order decides; the later curves are not committed | Compute each boundary without sampling, from the peaks, troughs and normal probabilities (lamina-k52) |
 
 ## Lightness and filling-in
 
@@ -295,7 +319,7 @@ record exists.
 | Articulation rise | B | Sign only; holds without anchoring | none |
 | Top patch .781 against .8 | C | Four seeds | Blur sweep on 12 seeds |
 | White frame darkens the black patch | B | Sign only | none |
-| Black frame | D | Undecided at this grid; the scoreboard calls it a miss | Doubled-grid rerun |
+| The declared test, that a black frame changes the black patch by less than 10 percent on the upper bound of a 95% interval over 12 displays, is missed: .0960 [.0912, .1007] | D | The miss is .0007 on a bound the project chose, and the grid's effect is unmeasured (the finer grid was stopped); 48 displays give .0962 [.0936, .0988], post hoc, with 9 at .1 or more | The 12 declared seeds at twice the grid |
 | Configuration effect .003 | D | No committed control | Commit the fixed-width probe |
 | Lower field rises with area | B | Point means, no interval | Add intervals |
 | Lower field .796 at f = .9 against .9 | C | Rests on a reading of a garbled table | Blur above 100 |
@@ -315,7 +339,7 @@ record exists.
 | Role-kernel step 4.0x and 3.8x the fused step | B | One host; no assertion |
 | About 20 ms for a 600 ms simulation | E | Logs imply 41 ms or 10 ms |
 | About 290x faster than the dense sum | E | No committed timing found |
-| CI runs the figure tests | E | They are tagged slow and excluded |
+| CI runs the figure tests | E | The figure tests of cARTWORD, ARTPHONE and LIST PARSE carry no slow tag and are in the CI run; 10 of the 28 Fig 13 tests are disabled, and the LAMINART figure comparisons and lightness Fig 7 are tagged slow and do not run |
 | A batch of three matches three single runs exactly | B | One circuit |
 | Every number in the code cites its source | B | The test checks that a tag is present |
 
@@ -350,7 +374,7 @@ A reading of the measures behind the least-trusted rows. Eleven of the fifteen g
 
 | row | first grade | second reading |
 | --- | --- | --- |
-| RDR-103 grid | D | E until the grid record is committed: the 17-pair counts are in no committed file. Two snapshots cannot tell a late hand-over from none; a choice in ART is a resonance that persists, so the readout needs the time course. |
+| RDR-103 grid | D | E until the grid record is committed: the 17-pair counts are in no committed file (they were committed on 2026-12-19, c0ca8b7). Two snapshots cannot tell a late hand-over from none; a choice in ART is a resonance that persists, so the readout needs the time course. |
 | RDR-099 "learns a chunk for each list" | B | E for "learns": the measure cannot detect learning when the untrained field scores 205 of 205. The measures of record are accuracy on held-out lists with the teacher absent, and the number of categories committed. "205 of 205 recall on training lists" is B. Fast commit is published ART practice and is not a fault. |
 | LAMINART C2b on c2b4 | B | E as a criterion result, B as "c2b4 gives 60 above 30 on one seed". |
 | Filling-in 121 of 138 | B | The declared-cap number, 105 of 138, is the result; 121 is a reading made after the miss. |
