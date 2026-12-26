@@ -45,7 +45,7 @@ deterministic; blank for rows graded before RDR-106), `registration`, `run_recor
 
 ## What the grades show
 
-The 192 rows in [the ledger](ledger.tsv) comprise 12 A, 93 B, 29 C, 41 D and 17 E.
+The 192 rows in [the ledger](ledger.tsv) comprise 12 A, 94 B, 29 C, 41 D and 16 E.
 
 Six faults recur across the areas.
 
@@ -80,7 +80,7 @@ Six faults recur across the areas.
 | 12 | RDR-100: "no setting of the four gains gives both" | D | A 1,276-point grid, selection tested on 231 points, the continuous stage not run. | Run stages B2 and C. |
 | 13 | cARTWORD reading A: 163 quantities pass | B | Reading A is the one of 72 candidates selected because it passes them. | Fit on Figs 3 and 5, score 6 and 7 blind. |
 | 14 | g_X = .021125 | B | Maximum of ten counts on a non-monotone curve. The measure was switched from first crossing to settled before the sweep, and the RDR misattributes it to RDR-102. | Bootstrap the argmax; report both readings. |
-| 15 | README: "about 20 ms for a 600 ms simulation", "290x", "CI runs the figure tests" | E | The logs imply 41 ms or 10 ms. No committed timing for 290x. CI runs some figure tests and not others (row readme-04). | Time the loop; commit the JMH run; name the figure tests CI runs. |
+| 15 | README: "about 20 ms for a 600 ms simulation", "290x", "CI runs the figure tests" | E; the CI sentence B since 2026-12-26 | The logs imply 41 ms or 10 ms. No committed timing for 290x. CI runs some figure tests and not others (row readme-04). | Time the loop; commit the JMH run; name the figure tests CI runs. |
 
 ## RDR-092: circuit and tool (closed as negative)
 
@@ -339,7 +339,7 @@ Rows added on 2026-12-26.
 | Role-kernel step 4.0x and 3.8x the fused step | B | One host; no assertion |
 | About 20 ms for a 600 ms simulation | E | Logs imply 41 ms or 10 ms |
 | About 290x faster than the dense sum | E | No committed timing found |
-| CI runs the figure tests | E | The figure tests of cARTWORD, ARTPHONE and LIST PARSE carry no slow tag and are in the CI run; 10 of the 28 Fig 13 tests are disabled, and the LAMINART figure comparisons and lightness Fig 7 are tagged slow and do not run |
+| CI runs the figure tests | B | The figure tests of cARTWORD, ARTPHONE and LIST PARSE carry no slow tag and are in the CI run; 10 of the 28 Fig 13 tests are disabled, and the LAMINART figure comparisons and lightness Fig 7 are tagged slow and do not run |
 | A batch of three matches three single runs exactly | B | One circuit |
 | Every number in the code cites its source | B | The test checks that a tag is present |
 
@@ -374,7 +374,7 @@ A reading of the measures behind the least-trusted rows. Eleven of the fifteen g
 
 | row | first grade | second reading |
 | --- | --- | --- |
-| RDR-103 grid | D | E until the grid record is committed: the 17-pair counts are in no committed file (they were committed on 2026-12-19, c0ca8b7). Two snapshots cannot tell a late hand-over from none; a choice in ART is a resonance that persists, so the readout needs the time course. |
+| RDR-103 grid | D | E until the grid record is committed: the 17-pair counts are in no committed file (they were committed on 2026-12-19, c0ca8b7, and the row was regraded D on 2026-12-26). Two snapshots cannot tell a late hand-over from none; a choice in ART is a resonance that persists, so the readout needs the time course. |
 | RDR-099 "learns a chunk for each list" | B | E for "learns": the measure cannot detect learning when the untrained field scores 205 of 205. The measures of record are accuracy on held-out lists with the teacher absent, and the number of categories committed. "205 of 205 recall on training lists" is B. Fast commit is published ART practice and is not a fault. |
 | LAMINART C2b on c2b4 | B | E as a criterion result, B as "c2b4 gives 60 above 30 on one seed". |
 | Filling-in 121 of 138 | B | The declared-cap number, 105 of 138, is the result; 121 is a reading made after the miss. |

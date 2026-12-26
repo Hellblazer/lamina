@@ -188,6 +188,6 @@ vis-19	A	With the lightness-contrast boundary, removing the gate (nu = 0) drops 
 readme-01	B	Role-kernel step 4.0x and 3.8x the fused step	One host; no assertion									
 readme-02	E	About 20 ms for a 600 ms simulation	Logs imply 41 ms or 10 ms									
 readme-03	B	About 240x to 290x faster than the dense sum (268x for the Hill term; 14x to 16x at 205 chunks); about 38,000 operations per step at 3,609 chunks	One fork, one shared host, no speed assertion. The 38,000 is an operation count (2 x 13,761 memberships + 3 x 3,609 chunks = 38,349, FactoredMaskPass.run), not a timing. Regraded 2026-12-16 by result-auditor (was E: the committed log came with the sentence in 2bfc8e1); README reworded from 'about 290x' (the best of four configurations) the same day.		docs/cartword/bench/p1-factored-masking.txt							
-readme-04	E	CI runs the figure tests	The figure tests of cARTWORD, ARTPHONE and LIST PARSE carry no slow tag and are in the CI run; 10 of the 28 Fig 13 tests are disabled, and the LAMINART figure comparisons and lightness Fig 7 are tagged slow and do not run									
+readme-04	B	CI runs the figure tests	The figure tests of cARTWORD, ARTPHONE and LIST PARSE carry no slow tag and are in the CI run; 10 of the 28 Fig 13 tests are disabled, and the LAMINART figure comparisons and lightness Fig 7 are tagged slow and do not run									
 readme-05	B	A batch of three matches three single runs exactly	One circuit									
 readme-06	B	Every number in the code cites its source	The test checks that a tag is present									
