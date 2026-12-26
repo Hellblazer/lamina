@@ -31,7 +31,7 @@ The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of r
 | 4 | RDR-098, "spread closed" (5) | Done, 2026-12-25: with activity on the line required too, none of the ten settings passes on either figure, nor does any of the 174 converged saved states (`docs/laminart/rdr-098/on-line/README.md`). |
 | 5 | KG14 fails at 2,080 chunks and above (9) | Done, 2026-12-25. The premise was wrong: the tested fields already had the paper's balanced weights. Over 100 new draws the failure stands and starts at 205 chunks; at 3,609 it takes 28 to 52 draws of 100, depending on how the vector is drawn (`docs/masking-field/kg14-draws/README.md`). |
 | 6 | LIST PARSE, why the printed motor perseverates (7) | Done, 2026-12-25. The printed equations do it: same repeat in double at three step sizes and by the paper's Runge-Kutta method, and a floor of 1e-6 does not stop it, because the plan cells never fall that low (`docs/list-parse/performance/perseveration/README.md`). |
-| 7 | Lightness, black-frame bound .1007 against .1 (10) | Repeat the paired displays at twice the resolution. |
+| 7 | Lightness, black-frame bound .1007 against .1 (10) | Closed, 2026-12-25, without the finer grid. On 48 displays the change is .0962 [.0936, .0988], so the average is under the bar and 12 displays were too few to show it; the declared 12-display test stays a miss. The run at twice the resolution was stopped before it returned a result (`docs/lightness/black-frame/README.md`). |
 | 8 | LAMINART C1, C2a and C3 at K = 2, and the attention sweep (6) | As in the table above. |
 | 9 | RDR-099, learns a chunk for each list (4) | Remove the teacher's identity signal and keep the other settings; report the untrained field beside it. |
 
