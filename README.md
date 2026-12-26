@@ -20,7 +20,7 @@ The API is not yet stable.
 | Discounts the illuminant, anchors white, shows simultaneous contrast | Lightness front end (Hong and Grossberg 2004) | Partly met | [`docs/lightness`](docs/lightness) |
 | Holds a list in working memory and recalls it in order | LIST PARSE (Grossberg and Pearson 2008) | Partly met | [`docs/list-parse`](docs/list-parse) |
 | Picks the chunk for a list among thousands | KG14 masking field (Kazerounian and Grossberg 2014) | Partly met | [`docs/masking-field`](docs/masking-field) |
-| Learns a chunk for each list from untrained weights | KG14 with ART search | In sample (205 lists) | [`docs/masking-field`](docs/masking-field) |
+| Learns a chunk for each list from untrained weights, with a teacher naming each list | KG14 with ART search | In sample (205 lists) | [`docs/masking-field`](docs/masking-field) |
 | Stores a list under its chunk and replays it from the chunk alone | KG14 into LIST PARSE layer 6, motor replay | In sample (300 of 300 lists) | [`docs/list-store-recall`](docs/list-store-recall) |
 | Recognizes words and restores a phoneme masked by noise | cARTWORD (Grossberg and Kazerounian 2011) | Partly met | [`docs/cartword`](docs/cartword) |
 

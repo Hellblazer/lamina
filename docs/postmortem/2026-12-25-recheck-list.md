@@ -33,7 +33,7 @@ The [repository postmortem](2026-12-21-repo-postmortem.md) lists ten groups of r
 | 6 | LIST PARSE, why the printed motor perseverates (7) | Done, 2026-12-25. The printed equations do it: same repeat in double at three step sizes and by the paper's Runge-Kutta method, and a floor of 1e-6 does not stop it, because the plan cells never fall that low (`docs/list-parse/performance/perseveration/README.md`). |
 | 7 | Lightness, black-frame bound .1007 against .1 (10) | Closed, 2026-12-25, without the finer grid. On 48 displays the change is .0962 [.0936, .0988], so the average is under the bar and 12 displays were too few to show it; the declared 12-display test stays a miss. The run at twice the resolution was stopped before it returned a result (`docs/lightness/black-frame/README.md`). |
 | 8 | LAMINART C1, C2a and C3 at K = 2, and the attention sweep (6) | As in the table above. |
-| 9 | RDR-099, learns a chunk for each list (4) | Remove the teacher's identity signal and keep the other settings; report the untrained field beside it. |
+| 9 | RDR-099, learns a chunk for each list (4) | Done, 2026-12-26: it needs the teacher. Without the name of the list 44 to 51 of 205 are recognized, against 37 to 42 before learning and 205 with the name, on three seeds (`docs/masking-field/rdr-099/capability/calibrated-start/no-identity/README.md`). |
 
 Three need reading before any run: LIST PARSE's rate constant, fitted at ten times the print (compare the time unit in Bullock and Grossberg 1988); the claim that KG14 and LIST PARSE learn too slowly (LIST PARSE's learning case was never run); and the filling-in boundary scale, which the paper does not print and which may have to stay an engineered choice.
 
