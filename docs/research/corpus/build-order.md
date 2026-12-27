@@ -175,3 +175,24 @@ whole input scores 1 in the paper, so it never resets; the port scores 0.535 for
 of 8, and resets at vigilance 0.9. The cause is that the port normalizes both patterns to sum 1 before the match.
 The test asserts the port's value as a recorded departure. The KG14 teacher, recall and scale harnesses use the
 identity match and do not read a template; `Kg14CapabilitySearch` uses the overlap match.
+
+## Candidate after the order: ARTWORD, Figures 10 to 14 (1.12.460 and 1.12.389)
+
+The ten items above are done. ARTWORD (Grossberg and Myers) was ranked by its Section 7 fit, which needs eight unprinted
+values, and was not assessed for this order. This section assesses a smaller target: the resonance and hand-over figures,
+10 to 14. The Section 7 fit, any link to KG14's chunk field, and any code are outside it.
+
+### The rule, written before the pages were read for this assessment
+
+What was known at this point came from the paper's notes and `docs/research/laminar/resonance-donors.md`: the figures show
+curves without printed numbers, the input amplitude is not printed and reads about 0.05 off a plot, and no start state is
+printed.
+
+Build only if all four hold. If any fails, the candidate is dropped and nothing is built.
+
+1. Every equation, constant, weight and input time behind Figures 10 to 14 is printed, except the input amplitude, the start
+   state and the integration step. Each of those three can be fixed by a stated rule that does not look at the result.
+2. The figures support a test, stated before any run, that a wrong circuit could fail: which chunk is active and when, read
+   off the plot with a stated reading error, and a condition in the paper where the effect is absent.
+3. One circuit with one set of constants covers all five figures, apart from the changes the paper itself states.
+4. The equations map to existing kit parts, with at most one new term.
