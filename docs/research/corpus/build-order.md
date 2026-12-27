@@ -225,3 +225,30 @@ Both of the first two gaps are found from Figure 9, which is not one of the targ
 A narrower port, Figures 10 to 13 with these two readings recorded as open readings, would therefore still have Figure 12
 as an untouched test. That is a change to the rule after the pages were read, so it is a separate decision and is not made
 here.
+
+### Check on Figure 9, 2026-12-27: the narrower port has no basis either
+
+The hand checks above covered the item curve only. Before an RDR was drafted for the narrower port, the whole of Figure 9
+was simulated: two chunks, one item, no top-down signal, one unit as 10 ms. The expectation written before the run was
+chunk peaks near 0.084 and 0.072 and a crossing near 260 ms. Figures 10 to 13 were not run.
+
+| Figure 9 | Plotted (p. 34) | Printed equations, thresholded inhibition | Printed equations as printed |
+| --- | --- | --- | --- |
+| /g/ item, peak | 0.18 | 0.183 | 0.167 |
+| GRAY chunk, peak | 0.084 | 0.750 | 0.743 |
+| GREAT chunk, peak | 0.072 | 0.030 | 0.029 |
+| GRAY at 500 ms | 0.018 | 0.554 | 0.553 |
+| GRAY falls below GREAT | about 260 ms | never | never |
+
+In the simulation GRAY suppresses GREAT and then holds itself up by its own feedback. In the plot both chunks stay small
+and decay together. Input amplitudes of 0.04 and 0.06 give the same outcome. Two separately written integrations agree
+(Runge-Kutta of order 4 and of order 2); the second is `method/artword-figure9.py`.
+
+A check without integration agrees. Put into eq A2, the values plotted at 100 ms (0.077 and 0.067) make GREAT fall by
+about 0.04 per 10 ms; the plot falls by about 0.003. Eq A2 linearized at the plotted values has a growing direction at 70,
+100, 200, 400 and 500 ms, so the two chunks would separate there, whatever the time unit.
+
+So the printed equations and constants of the chunk field do not give Figure 9. The cause is not known: it may be a
+misprinted constant, a term that differs in the authors' code, or an error in this reading of the pages. This corrects two
+statements above. Thresholded inhibition fits the item in Figure 9 but not the figure, and Figure 9 cannot fix the open
+readings for a port. No RDR was written. Trying constants until Figure 9 appears would be fitting, and was not done.
