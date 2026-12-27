@@ -282,3 +282,34 @@ The parts are checked in this order. The paper is dropped at the first that fail
 4. The equations map to existing kit parts with at most one new term.
 5. The printed equations, in a small script, give one figure that is not the test figure, within the reading error of the
    plot. The expected values are written before the run. No constant is adjusted to reach them.
+
+### Result, 2026-12-27: part 5 fails, so the paper is dropped as printed in the report
+
+PDF pages 10 to 17 of the technical report were viewed as images.
+
+| Part | Holds | Why |
+| --- | --- | --- |
+| 1. Bears on the gap | yes | Figure 6 (p. 13): with bipole cells, cells 18 to 23 stay active without input (b); without bipole cells they fall silent (c) |
+| 2. Printed | yes, with one conflict | The sum in eq 5 is printed as running to B, which is 1; the text on p. 17 gives 9 cells a side |
+| 3. A test that can fail | yes | Figure 6b against 6c |
+| 4. Kit parts | not settled | Every signal is delayed, by 1 ms and by 2 ms per cell of distance. Whether the kit needs more than one new term for that was not checked |
+| 5. A figure that is not the test | no | Figure 3 does not follow from eqs 1 to 4 (below) |
+
+Part 5 was taken before part 4 was settled because it needed no simulation to decide. In eq 2 an interneuron decays at
+rate 1, its input is at most 0.6 and its only other term is inhibition, so from a start of at most 0.8 it cannot pass 0.8.
+Figure 3 plots it between 3 and 9. In eq 1 layer 6 has input 5 and no inhibition, so it settles at 0.83 or above. Figure 3
+plots it between 0.07 and 0.21. Neither limit depends on the time unit.
+
+| Figure 3, late cycles | Plotted (p. 10) | Printed equations |
+| --- | --- | --- |
+| Layer 4 | 0.01 to 0.42 | 0.83, flat |
+| Layer 6 | 0.07 to 0.21 | 0.85, flat |
+| Layer 4 interneurons | 3 to 9 | 0.49, flat |
+| Oscillation | period about 130 ms | none |
+
+The run is `method/yazdanbakhsh-figure3.py`, with the unit as 1 ms or 10 ms and M as 9 or, at 10 ms, 19. With the unit as
+1 s the cells have not settled by 1,200 ms, but there is no oscillation then either and layer 6 is at 0.84 or above. The
+cause is not known. Figures 5 to 7 were not run and no constant was changed.
+
+The paper was also published in Neural Networks 17 (2004), 707-718 (doi 10.1016/j.neunet.2004.06.005). That version is not
+held and was not read. If its eqs 1 to 6 or constants differ from the report's, part 5 should be run once more on them.
