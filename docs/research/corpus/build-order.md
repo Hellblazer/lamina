@@ -257,3 +257,28 @@ The published version was checked the same day: Psychological Review 107 (2000),
 as images. Its eqs A1 to A5, its Section 6 constants and its Figure 9 are the same as the report's, so the simulation above
 stands for it too. A search of GitHub, ModelDB and the web found no ARTWORD code and no published correction. ARTWORD is
 dropped; the authors' own code would be a reason to reopen it.
+
+## Candidate: Yazdanbakhsh and Grossberg 2004 (1.12.298), contour grouping
+
+Screened because LAMINART's shape figures are still missed and this paper has few unprinted items and is a laminar vision
+model.
+
+### The rule, written before the pages were read for this screen
+
+What was known at this point is the paper's row in `port-ranking.md`: the headline, Figure 3, is a ring of 40 cells of
+layers 6 and 4 with delays, without bipole cells (the long-range layer 2/3 cells that group contours in LAMINART); four
+items are not printed (the half-width M of the inhibitory sums, the history of the delayed terms before the start, the
+random initial activity, and the run length).
+
+The parts are checked in this order. The paper is dropped at the first that fails, and the later parts are not checked.
+
+1. It bears on the gap. At least one simulated figure has layer 2/3 bipole grouping across a gap or between separate
+   inducers, and shows a result about which cells group or how strongly. A result about the timing of already active cells
+   alone does not count.
+2. Every equation, constant, kernel and input behind that figure is printed, except the four items above and the step. Each
+   of those can be fixed by a stated rule that does not look at the result.
+3. The figure supports a test, stated before any run, that a wrong circuit could fail, with a condition where the effect is
+   absent.
+4. The equations map to existing kit parts with at most one new term.
+5. The printed equations, in a small script, give one figure that is not the test figure, within the reading error of the
+   plot. The expected values are written before the run. No constant is adjusted to reach them.
