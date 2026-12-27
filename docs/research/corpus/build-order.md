@@ -252,3 +252,8 @@ So the printed equations and constants of the chunk field do not give Figure 9. 
 misprinted constant, a term that differs in the authors' code, or an error in this reading of the pages. This corrects two
 statements above. Thresholded inhibition fits the item in Figure 9 but not the figure, and Figure 9 cannot fix the open
 readings for a port. No RDR was written. Trying constants until Figure 9 appears would be fitting, and was not done.
+
+The published version was checked the same day: Psychological Review 107 (2000), 735-767, pages 750 and 765 to 767 viewed
+as images. Its eqs A1 to A5, its Section 6 constants and its Figure 9 are the same as the report's, so the simulation above
+stands for it too. A search of GitHub, ModelDB and the web found no ARTWORD code and no published correction. ARTWORD is
+dropped; the authors' own code would be a reason to reopen it.
