@@ -196,3 +196,32 @@ Build only if all four hold. If any fails, the candidate is dropped and nothing 
    off the plot with a stated reading error, and a condition in the paper where the effect is absent.
 3. One circuit with one set of constants covers all five figures, apart from the changes the paper itself states.
 4. The equations map to existing kit parts, with at most one new term.
+
+### Result, 2026-12-27: part 1 fails, so by the rule the candidate is dropped
+
+Pages are PDF pages of 1.12.460, viewed as images: 34, 36, 37, 40 to 43, 46, 53, 54 to 57. Page 58 was read as text. The
+second copy, 1.12.389, prints eq A1 in the same form (its note, PDF p. 60). No simulation was run; the numbers below are
+closed-form hand checks against values read off the plots.
+
+| Part | Holds | Why |
+| --- | --- | --- |
+| 1. Inputs printed | no | Two gaps outside the three allowed, and Figure 14's input times are incomplete (below) |
+| 2. A test that can fail | yes | Figure 12 (p. 40): GREAT resonates at silences of 65 and 70 ms and not at 60 or 75 ms, with a 34 ms /t/. Figure 10 against 11A is the control: no top-down signal, no resonance |
+| 3. One circuit | yes | One set of constants (p. 57). The stated changes are the top-down gain, 0 then 3, and for Figure 14 a third chunk and one weight |
+| 4. Kit parts | yes, on reading | `Layer6` has the Heaviside on its own activity that eq A1 needs (`Modulatory`); the chunk's gated self-excitation is `HillTimesGate`, its inhibition `DenseMasking`. No new term was found to be needed; nothing was assembled |
+
+What part 1 lacks:
+
+- The time unit. The constants have none. With an input of 0.05, as drawn in Figure 9, the first item reaches 0.18 at 62 ms
+  as plotted only if one unit is 10 ms (0.183; at 1 ms it is 0.61). The gate's recovery in Figure 11B gives the same unit:
+  0.00096 per ms, against 0.001. ARTPHONE needed 10 ms too (RDR-108, OR-1).
+- The nonspecific inhibition in eq A1. As printed, it sums raw chunk activity with weight 1. The item in Figure 9 decays at
+  0.0021 per ms, which is the passive decay alone; the printed sum would add at least 0.0035. So the printed equation does
+  not give Figure 9 or 10. Summing only activity above each chunk's output threshold would agree with both, and with the
+  statement on p. 35 that Figure 11A starts the same as Figure 10. That reading is inferred, not printed.
+- Figure 14. The parameter list gives no silence, no /t/ duration, and no onsets for the last two items.
+
+Both of the first two gaps are found from Figure 9, which is not one of the target figures, and neither uses Figure 12 or 13.
+A narrower port, Figures 10 to 13 with these two readings recorded as open readings, would therefore still have Figure 12
+as an untouched test. That is a change to the rule after the pages were read, so it is a separate decision and is not made
+here.
