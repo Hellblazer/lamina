@@ -343,3 +343,28 @@ The parts are checked in this order. The paper is dropped at the first that fail
 4. The equations map to existing kit parts with at most one new term.
 
 If this paper is dropped, no further contour paper is screened under this rule.
+
+### Expected values for part 1, written before the first run
+
+Pages 4 to 21 were viewed as images. The figure is Figure 16, left (p. 15): orientation significance (eq 20) of a square of
+contrast 0.1, averaged over 100 noise draws. Contrast and noise are printed and the average removes the dependence on the
+draw. Figure 6, a bar with and without colinear flankers, is the one a port would be tested on.
+
+Read at 300 dpi against the axis ticks, to about 0.005:
+
+| Noise | Contour, cycle 0 | 1 | 2 | 12 | Background, cycle 0 | 12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10% | 0.555 | 0.724 | 0.788 | 0.832 | 0.335 | 0.34 to 0.35 |
+| 20% | 0.537 | 0.700 | 0.768 | 0.820 | 0.335 | 0.34 to 0.35 |
+| 50% | 0.495 | 0.648 | 0.725 | 0.791 | 0.335 | 0.34 to 0.35 |
+| 100% | 0.427 | 0.547 | 0.625 | 0.691 | 0.335 | 0.34 to 0.35 |
+
+Part 1 holds if every value is within 0.02. That is wider than the reading error because the place of the patches is not
+printed. Cycle 0 is the complex cells alone, so it checks eqs 1 to 4 without the loop.
+
+Fixed for the run: the square is 64 pixels, centred, as measured on Figure 4. The contour patch is 2 by 40 pixels across the
+middle of the top edge and the background patch is 2 by 40 pixels, 64 rows above it, the size Figure 14 gives. The mean over
+the two-pixel stripes on all four sides, Figure 12's definition, is reported beside it. The page contradicts itself on eq 11:
+as printed the filter ends at once at 25 pixels, while the text and Figure 2 show a smooth decay. Both readings are run, with
+the printed one first; the other is a Gaussian of the printed width that starts at 25. The script is
+`method/hansen-figure16.py`.
