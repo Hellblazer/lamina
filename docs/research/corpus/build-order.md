@@ -368,3 +368,46 @@ the two-pixel stripes on all four sides, Figure 12's definition, is reported bes
 as printed the filter ends at once at 25 pixels, while the text and Figure 2 show a smooth decay. Both readings are run, with
 the printed one first; the other is a Gaussian of the printed width that starts at 25. The script is
 `method/hansen-figure16.py`.
+
+### Result, 2026-12-27: the four parts hold
+
+| Part | Holds | Why |
+| --- | --- | --- |
+| 1. A figure from the printed equations | yes, for one combination of the unprinted choices | Figure 16, left: every value within 0.02 (below) |
+| 2. Bears on the gap | yes, for strengthening only | Figure 6 (p. 9): two colinear flankers raise the response to a separate central bar by about 7% |
+| 3. A test that can fail | yes | Figure 6: flankers raise the response, a random texture lowers it by about 6%, both together give a rise smaller than flankers alone; the bar alone is the condition without the effect |
+| 4. Kit parts | yes for the terms, by reading the kit and not by building it | Eqs 7 and 14 are `EquilibriumLayer` with ceiling 10 and e = 1, and with ceiling 0.001 and e = 0; `Linear`, `Product` and `WeightedSum` cover their inputs |
+
+Part 1 with 100 draws, the average the paper uses. Simulated values, with the plotted ones in brackets:
+
+| Noise | Contour, cycle 0 | 1 | 2 | 12 | Background, cycle 0 | 12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10% | 0.554 (0.555) | 0.718 (0.724) | 0.782 (0.788) | 0.826 (0.832) | 0.332 | 0.334 |
+| 20% | 0.535 (0.537) | 0.695 (0.700) | 0.764 (0.768) | 0.815 (0.820) | 0.332 | 0.337 |
+| 50% | 0.490 (0.495) | 0.641 (0.648) | 0.717 (0.725) | 0.783 (0.791) | 0.332 | 0.344 |
+| 100% | 0.418 (0.427) | 0.530 (0.547) | 0.607 (0.625) | 0.672 (0.691) | 0.332 | 0.348 |
+
+These are for kernels that sum to 1, a cut at 4 standard deviations, updates in place, and eq 11 as printed. Of the 16
+combinations it is the only one that passes. The rule's first choice, updates from the previous cycle with a cut at 3, fails:
+it reaches the plotted cycle 2 about one cycle late. A cut at 3 with updates in place misses only at 100% noise, by up to
+0.030. Kernels with peak 1 fail everywhere, with contour significance below 0.1 after the first cycle. The smooth reading of
+eq 11 also fails, although it is the one that matches the text and Figure 2.
+
+The values at 100% noise are all low, by 0.009 to 0.019, against a standard error of about 0.005 over 100 draws. The cause is
+not known. A first run with 10 draws missed there by up to 0.031, and it was repeated with the paper's 100 draws. The mean
+over all four sides of the square is about 0.05 lower than the plot in most cells, so the pass also depends on the patch.
+
+The right panel, contrast 0.2, was not part of the rule and was read after its run. The same combination gives 0.565, 0.554,
+0.535 and 0.503 at cycle 0 against about 0.56, 0.55, 0.54 and 0.51 plotted, and 0.803, 0.791, 0.772 and 0.743 at cycle 12
+against 0.81, 0.80, 0.78 and 0.75.
+
+Limits for a port:
+
+- The model strengthens activity that is already there and cannot fill a gap that has no input. The paper says so (pp. 6, 18).
+  It can therefore not stand in for LAMINART's completion across a gap, and it is not known to help with the missed shape
+  figures.
+- Figure 6's stimuli are only drawn. The sizes, spacing, contrast and texture are not printed, so a test can use the signs and
+  the order of the responses, and not the percentages. Figure 6 was not run.
+- The kit refuses a loop between equilibrium layers and a sum over another sum's output within its equilibrium stage, and the
+  paper's 12-cycle loop has both. A port would integrate eqs 5 and 13 instead, which have the same resting state, or would
+  need a change to the step. Neither was tried.
