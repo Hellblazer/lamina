@@ -419,3 +419,34 @@ already does. LAMINART at the `core5-cg4` setting, five settings off print, alre
 it among bars of the same direction, fills gaps of 3 to 5 cells and finds a path among distractors
 (`docs/laminart/capability/README.md`). A port would overlap it, would not fill gaps, and has no reader in the project. It is
 worth another look if contours in heavy noise or LAMINART's run time become an obstacle; neither was measured here.
+
+## Candidate: Bradski, Carpenter and Grossberg 1992 (1.12.256), lists with repeated items
+
+### What lamina already has, checked first
+
+- `StoreCircuit` (RDR-107) is the 1994 STORE model of the same authors. It has one cell per item, so a repeated item is not
+  covered.
+- LIST PARSE as printed merges a repeated item: 0.000 exact order at 4 and 5 items (P4, `docs/list-parse/performance/README.md`).
+- `ListParseRankCircuit` gives each occurrence a cell of its own, by counting onsets, and P4 is then met. Its equation forms
+  are from Grossberg and Repin 2003 and Silver et al. 2011. Those papers print no values for it, so its constants are
+  engineered, and three parts of the printed form are changed.
+
+What is missing is therefore a published rule, with printed constants, that decides which cell a repeated item goes to. The
+storing itself is not missing.
+
+### The rule, written before the pages were opened for this screen
+
+What was known at this point is the paper's row in `port-ranking.md`: the headline is Figure 5 (p. 7), the entry of BABBCA
+and the final patterns of four sequences with repeats, from eqs 1 and 2 at A = 0.01 and B = 0.7. Input durations, intervals,
+the method, the step and the stopping rule are not printed.
+
+The parts are checked in this order. The paper is dropped at the first that fails, and the later parts are not checked.
+
+1. It supplies what is missing. The paper prints equations or a wired circuit that assign each occurrence of an item to a cell
+   from the input alone, with its constants. If the cell is given from outside the equations, the figure is STORE with more
+   cells and the paper adds nothing.
+2. A figure from the printed equations. Figure 5, with values read from the page before the run, within the reading error.
+   Unprinted times are set so that every activity settles in each interval; the step is halved once to check it. No printed
+   constant is changed.
+3. The figure supports a test that a wrong circuit could fail, with a condition where the effect is absent.
+4. The equations map to existing kit parts with at most one new term.
