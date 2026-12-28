@@ -283,7 +283,7 @@ The parts are checked in this order. The paper is dropped at the first that fail
 5. The printed equations, in a small script, give one figure that is not the test figure, within the reading error of the
    plot. The expected values are written before the run. No constant is adjusted to reach them.
 
-### Result, 2026-12-27: part 5 fails, so the paper is dropped as printed in the report
+### Result, 2026-12-27: part 5 fails, so the paper is dropped
 
 PDF pages 10 to 17 of the technical report were viewed as images.
 
@@ -311,5 +311,7 @@ The run is `method/yazdanbakhsh-figure3.py`, with the unit as 1 ms or 10 ms and 
 1 s the cells have not settled by 1,200 ms, but there is no oscillation then either and layer 6 is at 0.84 or above. The
 cause is not known. Figures 5 to 7 were not run and no constant was changed.
 
-The paper was also published in Neural Networks 17 (2004), 707-718 (doi 10.1016/j.neunet.2004.06.005). That version is not
-held and was not read. If its eqs 1 to 6 or constants differ from the report's, part 5 should be run once more on them.
+The journal version, Neural Networks 17 (2004), 707-718 (doi 10.1016/j.neunet.2004.06.005), was read later the same day
+(pp. 712 to 717 viewed as images). It prints the same eqs 1 to 4 (there A1 to A4), constants, delays, step and Figure 3, so
+part 5 fails on it too. Its eq A5 also runs the sum to B. The one difference found in the equations is that eq A5 leaves out
+the rectification brackets of the report's eq 5, which Figure 3 does not use. The paper is dropped in both versions.
