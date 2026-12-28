@@ -485,3 +485,24 @@ A sharper check on the heights is Fig. 5b of the 1992 report. With T = 0.5 and a
 A failure is thought possible at the first item. The counter takes 0.1 to finish its step (eqs 28 and 29), and the choice
 between cells may be over sooner than that, which would let the previous cell win again. If the printed form fails, one run
 with the counter ahead of the input is made to find the cause. It cannot turn the failure into a pass.
+
+### Result, 2026-12-27: part 2 fails as printed, on one timing detail; not ported
+
+As printed, the winners for seven repeats are cells 1, 1, 2, 3, 4, 5, 6, where Fig. 11b shows 1 to 7. The first repeat goes to
+the cell already in use, so AABBCCD keeps one A, one B and one C. Halving the step from 0.001 to 0.0005 changes no printed
+digit. The cause is the one named before the run. The previous cell is clearly ahead by 0.05 after onset, when the counter is
+half way through its step, and it holds its lead once the count is complete. Starting that run with no activity left over
+from the last input gives the same winner.
+
+With the counter ahead of the input, which is off print, the winners are 1 to 7 and all four sequences with mixed items go
+to the right cells. The seven stored heights are 1, 0.714, 0.523, 0.396, 0.310, 0.253, 0.215, within 0.006 of the 1992 figure. The
+constants of Table 2 are therefore sound, and the order of count and choice is what the print leaves wrong. By the rule this
+does not turn the failure into a pass.
+
+Part 3 was not judged. On part 4, RDR-107 already notes that the kit has no signal of the form F w^2; the ceiling of eq 32 is
+the input itself, which is a second departure from the kit's shunt. Neither was tried.
+
+Use: `ListParseRankCircuit` already stores and performs lists with one repeat, 1.000 without noise at 4 and 5 items, on
+engineered constants. PGS has printed constants and needs one change of timing. It would be the better-sourced front end, for
+STORE or for LIST PARSE, but no open work stores lists with repeats, and the list store of RDR-102 was tested without them.
+It is worth building when that becomes a goal.
