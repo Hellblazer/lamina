@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package com.hellblazer.lamina.cortical.kg14;
+
+import com.hellblazer.lamina.cortical.listparse.ListParseDescription;
+import com.hellblazer.lamina.cortical.listparse.ListParseKitCircuit;
+import com.hellblazer.lamina.cortical.listparse.ListParseParams;
+import com.hellblazer.lamina.cortical.listparse.ListParseProtocol;
+import com.hellblazer.lamina.cortical.listparse.ListParseRankCircuit;
+import com.hellblazer.lamina.cortical.listparse.ListRecall;
+import com.hellblazer.lamina.cortical.listparse.ListStore;
+import com.hellblazer.lamina.cortical.listparse.MotorParams;
+import com.hellblazer.lamina.cortical.listparse.RankParams;
+import com.hellblazer.lamina.stats.SeedStreams;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.SplittableRandom;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+
+/**
+ * First check of lists with repeated items, end to end (docs/list-store-recall/repeats.md, the rule is there). Working memory has one cell per
+ * item and occurrence, cell {@code letter + LETTERS * occurrence}, so A B A C is stored in the cells A1 B1 A2 C1. Learning, store, cue and motor
+ * side are {@link ListRecallStudy}'s, unchanged. The rows of M are learned twice: from the plain pulses sent to the right cells by hand, and
+ * from the letters alone, through one {@link ListParseRankCircuit} per letter that counts that letter's own onsets.
+ */
+public final class RepeatRecallStudy {
+
+    static final int LETTERS = 3, OCCURRENCES = 2, CELLS = LETTERS * OCCURRENCES, LISTS = 10; // the field of 6 cells of the RDR-102 bar
+
+    /** The cells of a list of letters: the k-th occurrence of a letter goes to its k-th cell. */
+    static int[] cells(int[] letters) {
+        int[] seen = new int[LETTERS], out = new int[letters.length];
+        for (int k = 0; k < letters.length; k++) {
+            out[k] = letters[k] + LETTERS * seen[letters[k]]++;
+        }
+        return out;
+    }
+
+    static int[] letters(int[] cells) {
+        return Arrays.stream(cells).map(c -> c % LETTERS).toArray();
+    }
+
+    private static int mask(int[] cells) {
+        int m = 0;
+        for (int c : cells) {
+            m |= 1 << c;
+        }
+        return m;
+    }
+
+    /** A random list of 2 to 5 letters, each at most twice and at least one twice. */
+    private static int[] repeatList(SplittableRandom rng) {
+        while (true) {
+            int[] l = new int[2 + rng.nextInt(4)], n = new int[LETTERS];
+            boolean ok = true, twice = false;
+            for (int k = 0; k < l.length; k++) {
+                l[k] = rng.nextInt(LETTERS);
+                n[l[k]]++;
+                ok &= n[l[k]] <= OCCURRENCES;
+                twice |= n[l[k]] == OCCURRENCES;
+            }
+            if (ok && twice) {
+                return l;
+            }
+        }
+    }
+
+    /** Ten lists of cells: no two over one cell set, or (twins) five cell sets with two orders each. */
+    static int[][] lists(int seed, boolean twins) {
+        SplittableRandom rng = SeedStreams.rngFromFirstDraw(seed);
+        List<int[]> out = new ArrayList<>();
+        while (out.size() < LISTS) {
+            int[] a = cells(repeatList(rng));
+            if (out.stream().anyMatch(o -> mask(o) == mask(a))) {
+                continue;
+            }
+            if (!twins) {
+                out.add(a);
+                continue;
+            }
+            for (int tries = 0; tries < 1000; tries++) {
+                int[] b = cells(repeatList(rng));
+                if (mask(b) == mask(a) && !Arrays.equals(a, b)) {
+                    out.add(a);
+                    out.add(b);
+                    break;
+                }
+            }
+        }
+        return out.toArray(int[][]::new);
+    }
+
+    /** The row {@link ListStore} learns for {@code cells}, with the store driven by the letter counters; also the cells in the order their Y ends up. */
+    static float[] rowFromLetters(int[] cells) {
+        int[] letters = letters(cells);
+        int spu = ListRecallStudy.STORE_STEPS, n = letters.length;
+        int[] sorted = cells.clone();
+        Arrays.sort(sorted);
+        var store = new ListParseKitCircuit(ListParseDescription.of(CELLS, new int[][] {sorted}, ListParseParams.published().withTopDown(false)), 1);
+        store.reset();
+        var protocol = new ListParseProtocol(letters, ListParseProtocol.AMPLITUDE, ListParseProtocol.DURATION, ListParseProtocol.IOI, spu);
+        var counters = new ListParseRankCircuit[LETTERS];
+        Arrays.setAll(counters, q -> new ListParseRankCircuit(1, OCCURRENCES, 1, RankParams.engineered()));
+        float dt = protocol.dt();
+        float[] in = new float[LETTERS], drive = new float[OCCURRENCES];
+        double[] sum = new double[CELLS];
+        long steps = protocol.steps();
+        for (long s = 0; s < steps; s++) {
+            protocol.write(s, in, LETTERS, 0, 1);
+            for (int q = 0; q < LETTERS; q++) {
+                counters[q].input()[0] = in[q];
+                counters[q].drive(drive);
+                for (int r = 0; r < OCCURRENCES; r++) {
+                    store.input()[q + LETTERS * r] = drive[r];
+                }
+            }
+            float[] y = store.lower().state();
+            for (int i = 0; i < CELLS; i++) {
+                sum[i] += y[CELLS + i];
+            }
+            for (var c : counters) {
+                c.step(dt);
+            }
+            store.step(dt);
+        }
+        float[] m = new float[CELLS];
+        for (int i = 0; i < CELLS; i++) {
+            m[i] = (float) Math.max(sum[i] / steps, 1e-12); // the tap floor of ListStore; n lists the presentation length
+        }
+        return m;
+    }
+
+    /** One draw's counts: lists, exact by hand code, exact by counters, held noise by counters, recognized, chunks, silent controls broken. */
+    record Draw(int seed, boolean twins, int[] n, String detail) {}
+
+    static Draw draw(int seed, boolean twins) {
+        int[][] ls = lists(seed, twins);
+        var t = ListRecallStudy.train(CELLS, seed, ls);
+        var s = ListRecallStudy.learnStore(t, ListRecallStudy::window, ListParseParams.published(), null, null);
+        float[] hand = s.rows(t.chunks(), false), zero = s.rows(t.chunks(), true), counted = hand.clone();
+        List<Integer> chunks = new ArrayList<>(), of = new ArrayList<>();
+        double rowGap = 0;
+        for (int i = 0; i < ls.length; i++) {
+            float[] row = rowFromLetters(ls[i]);
+            for (int j : t.committed()[i]) {
+                for (int c = 0; c < CELLS; c++) {
+                    rowGap = Math.max(rowGap, Math.abs(row[c] - hand[j * CELLS + c]));
+                }
+                System.arraycopy(row, 0, counted, j * CELLS, CELLS);
+                chunks.add(j);
+                of.add(i);
+            }
+        }
+        chunks.add(ListRecallStudy.controlChunk(t));
+        int[] cue = chunks.stream().mapToInt(Integer::intValue).toArray();
+        int[][][] out = ListRecall.standard(MotorParams.working()).run(t.frozen(), cue, new ListRecall.Readout[] {
+            new ListRecall.Readout(hand, false), new ListRecall.Readout(counted, false), new ListRecall.Readout(counted, true),
+            new ListRecall.Readout(zero, false)}, SeedStreams.listRecallTrialSeed(seed));
+        int[] n = new int[7];
+        var detail = new StringBuilder();
+        n[0] = ls.length;
+        for (int i = 0; i < ls.length; i++) {
+            boolean[] ok = new boolean[3];
+            Arrays.fill(ok, t.committed()[i].length > 0);
+            for (int q = 0; q < of.size(); q++) {
+                if (of.get(q) == i) {
+                    for (int r = 0; r < 3; r++) {
+                        boolean hit = Arrays.equals(out[r][q], ls[i]); // cells, so the letters too
+                        ok[r] &= hit;
+                        if (!hit) {
+                            detail.append(String.format(" [arm %d %s -> %s]", r, name(ls[i]), name(out[r][q])));
+                        }
+                    }
+                }
+            }
+            if (t.committed()[i].length == 0) {
+                detail.append(" [no chunk ").append(name(ls[i])).append(']');
+            }
+            for (int r = 0; r < 3; r++) {
+                n[1 + r] += ok[r] ? 1 : 0;
+            }
+            n[4] += t.recognized()[i] ? 1 : 0;
+        }
+        n[5] = of.size();
+        for (int[] z : out[3]) {
+            n[6] += z.length > 0 ? 1 : 0;
+        }
+        n[6] += out[0][of.size()].length > 0 ? 1 : 0;
+        return new Draw(seed, twins, n, String.format(Locale.ROOT, "settled %b in %d passes, largest row gap %.4f, lists %s%s", t.settled(), t.passes(),
+                                                      rowGap, String.join(" ", Arrays.stream(ls).map(RepeatRecallStudy::name).toList()), detail));
+    }
+
+    static String name(int[] cells) {
+        var b = new StringBuilder();
+        for (int c : cells) {
+            b.append((char) ('A' + c % LETTERS)).append(1 + c / LETTERS);
+        }
+        return b.toString();
+    }
+
+    /** {@code <draws> <twin draws> <first seed> <threads>} */
+    public static void main(String[] a) throws Exception {
+        int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
+        var pool = Executors.newFixedThreadPool(Integer.parseInt(a[3]));
+        List<Callable<Draw>> jobs = new ArrayList<>();
+        for (int d = 0; d < draws + twin; d++) {
+            int seed = seed0 + d;
+            boolean tw = d >= draws;
+            jobs.add(() -> draw(seed, tw));
+        }
+        int[][] total = new int[2][7];
+        try {
+            for (var f : pool.invokeAll(jobs)) {
+                Draw d = f.get();
+                int[] sum = total[d.twins() ? 1 : 0];
+                for (int i = 0; i < sum.length; i++) {
+                    sum[i] += d.n()[i];
+                }
+                System.out.println((d.twins() ? "twins " : "lists ") + d.seed() + " " + Arrays.toString(d.n()) + " " + d.detail());
+            }
+        } finally {
+            pool.shutdown();
+        }
+        System.out.println("columns: lists, exact (cells by hand), exact (letter counters), exact (counters, held noise), recognized without the teacher, chunks, controls that performed");
+        System.out.println("lists total " + Arrays.toString(total[0]));
+        System.out.println("twins total " + Arrays.toString(total[1]));
+    }
+}
