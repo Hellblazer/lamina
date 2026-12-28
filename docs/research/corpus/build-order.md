@@ -450,3 +450,38 @@ The parts are checked in this order. The paper is dropped at the first that fail
    constant is changed.
 3. The figure supports a test that a wrong circuit could fail, with a condition where the effect is absent.
 4. The equations map to existing kit parts with at most one new term.
+
+### Result, 2026-12-27: part 1 fails, so the 1992 report is dropped
+
+Pages 3 to 8 were viewed. The report does print a mechanism: a winner-take-all field for each item, whose winner feeds a new
+STORE cell and is then held off by feedback (Fig. 4 p. 7, eq 6 p. 8). It does not print the threshold T or the range of the
+random input strengths, and eq 6 prints the feedback as y_i inside a sum over k not equal to j, which is not the cell-by-cell
+feedback of Fig. 4. Its simulations are said to use eqs 1 and 2 (p. 8).
+
+The 1994 paper that lamina's STORE comes from prints the same mechanism as STORE 3 WTA (eqs 24 to 26, p. 475), with the
+feedback term set right and with no numbers in its parameter table (p. 476). So the 1992 report adds nothing to a paper
+already in use.
+
+## Candidate: STORE 3 PGS, in the 1994 paper (1.12.271, pp. 476 to 478)
+
+The 1994 paper has a second mechanism, the position gradient shift. It counts onsets of an item and moves the winning cell
+along by one for each repeat. RDR-107 left all of STORE 3 out. Its reasons for this half were the unprinted reset of the
+counter and the sign of I^c in eq 26. Table 2 (p. 477) prints every constant. A run that starts from zero needs no reset.
+Eq 26 has lost a character, and eq 3 of the same paper prints 1 - I. Fig. 11a draws the two gradients as [I - eta+ j]+ and
+[Lambda - eta- j]+, which settles eqs 30 and 31.
+
+### The rule and the expected values, written before the first run
+
+The pages had been viewed. The four parts are those of the 1992 screen. Part 1 is met by Table 2. For part 2, the equations
+as printed, in `method/store3-pgs-figure11.py`, must give both of these:
+
+- Fig. 11b (p. 478): one item given seven times makes cells 1, 2, 3, 4, 5, 6, 7 win in turn.
+- Fig. 11b, last panel, stored heights relative to the first, read as 1, 0.74, 0.50, 0.42, 0.36, 0.26, 0.22, within 0.06.
+
+A sharper check on the heights is Fig. 5b of the 1992 report. With T = 0.5 and a winner near 1, A = 0.02 gives a drive of
+0.01, the A of that figure, and B is the same. Measured from a 400 dpi image, the heights in order of entry are 1, 0.714, 0.529,
+0.400, 0.314, 0.257, 0.214, within 0.02. The other sequences there give the same values by position.
+
+A failure is thought possible at the first item. The counter takes 0.1 to finish its step (eqs 28 and 29), and the choice
+between cells may be over sooner than that, which would let the previous cell win again. If the printed form fails, one run
+with the counter ahead of the input is made to find the cause. It cannot turn the failure into a pass.
