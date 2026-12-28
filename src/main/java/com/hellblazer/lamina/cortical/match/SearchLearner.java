@@ -172,23 +172,32 @@ public final class SearchLearner {
             throw new IllegalArgumentException("trial " + number);
         }
         int chunk = (number - 1) % chunks;
-        return run(number, chunk, orders[chunk]);
+        return run(number, chunk, orders[chunk], null);
     }
 
     /** A trial on a list the caller gives (chunk -1); with a teacher its identity is {@link IdentityTags#NONE}, so no chunk is mismatched. */
     public Trial presentList(int number, int[] list) {
-        return run(number, -1, list.clone());
+        return run(number, -1, list.clone(), null);
     }
 
     /** A trial on a list the caller gives, with the teacher naming it {@code identity}. */
     public Trial presentList(int number, int[] list, int identity) {
+        return presentList(number, list, identity, null);
+    }
+
+    /**
+     * A trial on a list the caller gives, with the teacher naming it {@code identity}, whose input cells {@code source} drives.
+     *
+     * @param source the input, one item per {@link Kg14Protocol} pulse; null for the paper's pulses, and then the trial is the one without a source, bit for bit
+     */
+    public Trial presentList(int number, int[] list, int identity, ListInput source) {
         if (tags == null) {
             throw new IllegalStateException("no teacher");
         }
-        return run(number, identity, list.clone());
+        return run(number, identity, list.clone(), source);
     }
 
-    private Trial run(int number, int chunk, int[] list) {
+    private Trial run(int number, int chunk, int[] list, ListInput source) {
         for (int item : list) {
             if (item < 0 || item >= items) {
                 throw new IllegalArgumentException("item " + item + " outside [0, " + items + ")");
@@ -200,13 +209,20 @@ public final class SearchLearner {
             tags.present(chunk); // before the reset: it starts the chunks outside the list's family shut
         }
         match.reset();
+        if (source != null) {
+            source.reset();
+        }
         float dtf = (float) dt;
         int stop = horizon, step = 0, winner = -1, cross = -1;
         int lastItem = list.length - 1;
         int readAt = wm == null ? -1 : Math.toIntExact(Math.round((lastItem * ((double) Kg14Params.ALPHA + Kg14Params.BETA) + Kg14Params.ALPHA) / dt)); // the last pulse ends
         boolean over = false;
         while (step < stop) {
-            Kg14Protocol.write(list, step, dt, circuit.input(), items, 0, 1);
+            if (source == null) {
+                Kg14Protocol.write(list, step, dt, circuit.input(), items, 0, 1);
+            } else {
+                source.write(list, step, dt, circuit.input());
+            }
             circuit.step(dtf);
             step++;
             if (step == readAt) {

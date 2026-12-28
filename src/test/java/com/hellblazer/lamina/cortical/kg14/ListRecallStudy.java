@@ -7,6 +7,7 @@ import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
 import com.hellblazer.lamina.cortical.match.CommitParams;
+import com.hellblazer.lamina.cortical.match.ListInput;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
 import com.hellblazer.lamina.cortical.match.SearchLearner;
@@ -136,6 +137,15 @@ public final class ListRecallStudy {
      * and no search ({@link Kg14Readout}) as a diagnostic of recognition.
      */
     public static Trained train(int n, int seed, int[][] lists) {
+        return train(n, seed, lists, lists, null);
+    }
+
+    /**
+     * {@link #train(int, int, int[][])} with the field shown {@code shown[i]} for list i through an input source, one source per network, in the
+     * trials and in the frozen readout. {@code lists} (cells) then only label the draw: the learner never reads them. Null for the paper's pulses.
+     */
+    static Trained train(int n, int seed, int[][] lists, int[][] shown, java.util.function.Supplier<ListInput> source) {
+        ListInput drive = source == null ? null : source.get();
         Kg14Description start = field(n, seed);
         SearchLearner l = learner(start);
         int k = lists.length;
@@ -146,7 +156,7 @@ public final class ListRecallStudy {
             int before = l.tags().committed();
             boolean ok = true;
             for (int i = 0; i < k; i++) {
-                var t = l.presentList(++trial, lists[i], i);
+                var t = l.presentList(++trial, shown[i], i, drive);
                 ok &= t.winner() >= 0 && l.tags().tag(t.winner()) == i;
             }
             still = ok && l.tags().committed() == before ? still + 1 : 0;
@@ -168,12 +178,30 @@ public final class ListRecallStudy {
             tagOf[j] = l.tags().tag(j);
         }
         Kg14Circuit read = new Kg14Circuit(l.frozenDescription(), k, Kg14Selection.PRINTED);
-        Kg14Readout.Pick[] picks = Kg14Readout.select(read, lists, DT);
+        Kg14Readout.Pick[] picks = Kg14Readout.select(read, shown, DT, source == null ? Kg14Readout.StepObserver.NONE : driven(read, shown, source));
         boolean[] rec = new boolean[k];
         for (int i = 0; i < k; i++) {
             rec[i] = picks[i].winner() >= 0 && tagOf[picks[i].winner()] == i;
         }
         return new Trained(n, seed, lists, pass, settled, committed, rec, tagOf, nc, start.sets(), l.frozenDescription());
+    }
+
+    /** Replaces each member's pulses by its own source's, before every step. */
+    private static Kg14Readout.StepObserver driven(Kg14Circuit read, int[][] shown, java.util.function.Supplier<ListInput> source) {
+        ListInput[] in = new ListInput[shown.length];
+        Arrays.setAll(in, b -> source.get());
+        float[] one = new float[read.items()];
+        return new Kg14Readout.StepObserver() {
+            @Override
+            public void before(int step) {
+                for (int b = 0; b < in.length; b++) {
+                    in[b].write(shown[b], step, DT, one);
+                    for (int i = 0; i < one.length; i++) {
+                        read.input()[i * read.batch() + b] = one[i];
+                    }
+                }
+            }
+        };
     }
 
     /** What recall scored on one draw: per list, what each of its committed chunks performed (and under the held-noise reading), and the controls. */

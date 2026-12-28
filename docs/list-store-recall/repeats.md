@@ -67,3 +67,25 @@ Two of the eight draws without twins had not settled at the 40-pass cap; no draw
 
 Open: the learner is handed its working-memory pattern and does not read the counters' output; recognition without the teacher; the counters run on engineered
 constants, at one tempo and one input amplitude; only three letters, each at most twice.
+
+## Second check: the learner shown letters
+
+Written before the run. In the first check KG14's learner was handed the cells of each list. Here it is shown only letters, in training and when it is
+read without the teacher, and the rows of M are made from letters as before. What still comes from outside is the teacher's name for each list
+and the cue to the chunk.
+
+The counters' own output does not fit KG14: it is a short transient of mass .1, and KG14's eqs 2 and 3 need an input total of 1 during an item and 0 between
+items. `LetterInput` therefore multiplies the letter's pulse by a Hill signal of the rank cell. The form is the item times rank product already used in
+`ListParseRankCircuit`; the half level (.1) and the counters' clock (a KG14 pulse of .75 lasts the counters' one unit) are engineered. They were set
+on the input alone, before any list was learned. On all 180 lists of 1 to 5 letters with each letter at most twice, the gated activity of each cell at the end of the list is
+within .06 percent of the hand-coded one and the other cells stay at 0 (`LetterInputTest`).
+
+Run: `RepeatRecallStudy 8 4 3101 8 letters`, the same 12 draws as the first check, so the two can be compared draw by draw.
+
+Pass, on the 80 lists without twins: at least 76 exact with the learner and the rows both made from letters, and no control performs.
+
+Expected: 80 of 80 exact, and 40 of 40 twins, because the input is nearly the same. Recognition should stay near 67 of 80 and 30 of 40; it has no
+pass mark. A clear drop would mean that recognition depends on differences in the input of less than a tenth of a percent.
+
+Not covered: the store and the learner each see the list at their own tempo, in two presentations, because LIST PARSE and KG14 each keep a working memory of
+their own. Other tempos and amplitudes are not tested.

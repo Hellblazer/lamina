@@ -24,7 +24,8 @@ import java.util.concurrent.Executors;
  * First check of lists with repeated items, end to end (docs/list-store-recall/repeats.md, the rule is there). Working memory has one cell per
  * item and occurrence, cell {@code letter + LETTERS * occurrence}, so A B A C is stored in the cells A1 B1 A2 C1. Learning, store, cue and motor
  * side are {@link ListRecallStudy}'s, unchanged. The rows of M are learned twice: from the plain pulses sent to the right cells by hand, and
- * from the letters alone, through one {@link ListParseRankCircuit} per letter that counts that letter's own onsets.
+ * from the letters alone, through one {@link ListParseRankCircuit} per letter that counts that letter's own onsets. In the {@code letters} mode
+ * KG14's learner and its frozen readout are also shown only letters, through {@link LetterInput}.
  */
 public final class RepeatRecallStudy {
 
@@ -136,9 +137,11 @@ public final class RepeatRecallStudy {
     /** One draw's counts: lists, exact by hand code, exact by counters, held noise by counters, recognized, chunks, silent controls broken. */
     record Draw(int seed, boolean twins, int[] n, String detail) {}
 
-    static Draw draw(int seed, boolean twins) {
+    static Draw draw(int seed, boolean twins, boolean fromLetters) {
         int[][] ls = lists(seed, twins);
-        var t = ListRecallStudy.train(CELLS, seed, ls);
+        var t = fromLetters ? ListRecallStudy.train(CELLS, seed, ls, Arrays.stream(ls).map(RepeatRecallStudy::letters).toArray(int[][]::new),
+                                                    () -> new LetterInput(LETTERS, OCCURRENCES))
+                            : ListRecallStudy.train(CELLS, seed, ls);
         var s = ListRecallStudy.learnStore(t, ListRecallStudy::window, ListParseParams.published(), null, null);
         float[] hand = s.rows(t.chunks(), false), zero = s.rows(t.chunks(), true), counted = hand.clone();
         List<Integer> chunks = new ArrayList<>(), of = new ArrayList<>();
@@ -201,15 +204,17 @@ public final class RepeatRecallStudy {
         return b.toString();
     }
 
-    /** {@code <draws> <twin draws> <first seed> <threads>} */
+    /** {@code <draws> <twin draws> <first seed> <threads> [letters]} */
     public static void main(String[] a) throws Exception {
         int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
+        boolean fromLetters = a.length > 4 && a[4].equals("letters");
+        System.out.println("learner shown " + (fromLetters ? "letters" : "cells"));
         var pool = Executors.newFixedThreadPool(Integer.parseInt(a[3]));
         List<Callable<Draw>> jobs = new ArrayList<>();
         for (int d = 0; d < draws + twin; d++) {
             int seed = seed0 + d;
             boolean tw = d >= draws;
-            jobs.add(() -> draw(seed, tw));
+            jobs.add(() -> draw(seed, tw, fromLetters));
         }
         int[][] total = new int[2][7];
         try {
