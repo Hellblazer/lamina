@@ -411,3 +411,11 @@ Limits for a port:
 - The kit refuses a loop between equilibrium layers and a sum over another sum's output within its equilibrium stage, and the
   paper's 12-cycle loop has both. A port would integrate eqs 5 and 13 instead, which have the same resting state, or would
   need a change to the step. Neither was tried.
+
+### Decision, 2026-12-27: shelved
+
+The paper passes the screen and is not ported now. The rule asked whether it bears on the gap and did not ask what lamina
+already does. LAMINART at the `core5-cg4` setting, five settings off print, already raises a target between flankers, lowers
+it among bars of the same direction, fills gaps of 3 to 5 cells and finds a path among distractors
+(`docs/laminart/capability/README.md`). A port would overlap it, would not fill gaps, and has no reader in the project. It is
+worth another look if contours in heavy noise or LAMINART's run time become an obstacle; neither was measured here.
