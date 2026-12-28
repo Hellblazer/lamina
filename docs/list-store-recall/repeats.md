@@ -43,3 +43,27 @@ and row, and to be confused more often than other lists when shown without the t
 
 Not covered: the learner is given its working-memory pattern and does not read the counters' output, so one continuous run from letters to
 performance is a later step.
+
+## Result of the first check, 2026-12-28
+
+Passed. The run was made at f6318ee; every draw is in `repeats/first.txt`.
+
+| | Lists, no twins | Twins |
+| --- | --- | --- |
+| Lists | 80 | 40 |
+| Exact, cells chosen by hand | 80 | 40 |
+| Exact, cells chosen by the letter counters | 80 | 40 |
+| Exact, counters and noise held from the start | 80 | 40 |
+| Recognised by the frozen field without the teacher | 67 | 30 |
+| Controls that performed | 0 | 0 |
+
+The rows made through the counters differ from the rows made by hand by at most .006. Immediate repeats (A A) gave no trouble.
+
+Recall of twins is as expected. Recognition is the weak step: 84 percent, against 83 percent (250 of 300) in RDR-102's run 4 on lists without repeats,
+and 75 percent for twins. One twin draw (4 of 10) accounts for most of that gap, so 40 lists do not show that twins are harder. The run does
+not record which chunk won a miss, so whether a twin was taken for its partner is not known.
+
+Two of the eight draws without twins had not settled at the 40-pass cap; no draw of RDR-102 runs 1 to 3 reached it. Their lists were still recalled.
+
+Open: the learner is handed its working-memory pattern and does not read the counters' output; recognition without the teacher; the counters run on engineered
+constants, at one tempo and one input amplitude; only three letters, each at most twice.
