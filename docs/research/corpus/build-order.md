@@ -315,3 +315,31 @@ The journal version, Neural Networks 17 (2004), 707-718 (doi 10.1016/j.neunet.20
 (pp. 712 to 717 viewed as images). It prints the same eqs 1 to 4 (there A1 to A4), constants, delays, step and Figure 3, so
 part 5 fails on it too. Its eq A5 also runs the sum to B. The one difference found in the equations is that eq A5 leaves out
 the rectification brackets of the report's eq 5, which Figure 3 does not use. The paper is dropped in both versions.
+
+## Candidate: Hansen and Neumann 2008 (1.12.490), contour integration
+
+Screened for the same gap, LAMINART's missed shape figures. The two candidates before it failed because their printed
+equations do not give their own figures, so that check now comes first.
+
+### The rule, written before the pages were opened for this screen
+
+What was known at this point is the paper's rows in `port-ranking.md` and `port-state.md`: equations on pp. 4 to 7, 16, 20
+and 21, solved at equilibrium over 12 cycles. Six items are not printed: luminance, side and position of the headline
+square, the noise draw, the order of updates in a cycle, and the truncation and the normalization of the kernels. X_theta
+in eqs 15 and 18 is undefined, and eq 11 read literally is a step.
+
+The parts are checked in this order. The paper is dropped at the first that fails, and the later parts are not checked.
+
+1. A figure from the printed equations. The figure is the one with the fewest unprinted inputs that shows a model response
+   and is not the figure proposed for the test in part 3. The figure, the values read from it and the reading error are
+   written down before the run. Unprinted items are fixed by stated rules before the run: kernels are normalized to sum 1
+   and cut at 3 standard deviations, and updates use the previous cycle's values. If the figure is missed, each of these
+   rules may be replaced once by its plain alternative (peak 1, 4 standard deviations, updates in place), all outcomes are
+   reported, and the part holds only if one combination gives the figure. No printed constant is changed.
+2. It bears on the gap. At least one simulated figure shows contour elements grouped, or strengthened, by long-range
+   interaction across separate elements.
+3. That figure supports a test, stated before any run, that a wrong circuit could fail, with a condition where the effect is
+   absent.
+4. The equations map to existing kit parts with at most one new term.
+
+If this paper is dropped, no further contour paper is screened under this rule.
