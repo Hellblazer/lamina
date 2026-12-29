@@ -323,3 +323,26 @@ KG14's working memory holds the right items in the right order at every speed wh
 sound counters is not tested. At 1.25 the counters mostly deliver the right pattern and still no chunk wins for 92 of 120 lists; why is not established.
 
 Recall from a cue was not part of this run.
+
+## Is there a published letter counter that works at other speeds
+
+A search of the indexed papers, 2026-12-29. Nothing in the circuit was changed. Pages viewed: Grossberg and Repin 2003 p. 1114 (Fig. 5) and Bradski, Carpenter and Grossberg 1994 p. 477; the rest was read as text.
+
+| Source | How it counts | Speed |
+| --- | --- | --- |
+| Grossberg and Repin 2003 (SpaN), eqs A1 to A3; ours comes from it | a transient at each onset, summed | said to be independent of the input's duration (p. 1112); no constants printed |
+| Silver et al. 2011 (lisTELOS), section 4.5 | binary counting cells set by the program, no equation | no circuit; refers to SpaN |
+| Bradski, Carpenter and Grossberg 1994 (STORE 3 PGS), eqs 27 to 32 | each onset gives a pulse of fixed length, and a winner-take-all field moves to the next cell | constants printed (Table 2) |
+
+Why ours depends on speed. We left out SpaN's tonic input and passed the transient through a saturating signal, so the count goes on rising for as long as the letter is on: a pulse half as long counts .60, one
+1.5 times as long 1.40 (a double-precision copy of the onset equations). With the tonic input, the printed linear sum and a transmitter that recovers slowly, the count stays within 3 percent over the same range. That alone
+would not mend `LetterInput`. The count would then be complete just after the onset, and the rank cell would change in the middle of the letter, while KG14 needs its input held for the whole letter.
+
+STORE 3 PGS does hold it: the winning cell stays on until the letter ends. It was screened on 2026-12-27 (`docs/research/corpus/build-order.md`) and not ported, because as printed the choice of cell outruns the count. With the
+count made to lead the input, which is off print, it gives the paper's cells. `method/store3-pgs-speed.py` in that folder runs the counter and its field that way, one letter given seven times:
+
+- At .5, 1 and 1.5 times the printed durations all seven repeats go to the right cell.
+- The same with pulse heights from .7 to 1.3, steady or drawn anew for each pulse (1,000 random sequences at each of 10, 20 and 30 percent).
+- The pulse may be as short as .5 unit, against 25 printed. The gap is what limits it: 7.5 units are enough and 5 are not, because the last winner has to die away first.
+
+This is the counter alone. It is not joined to KG14, and it does not touch the noise failure of the match check or the unexplained misses at 1.25 times the length.
