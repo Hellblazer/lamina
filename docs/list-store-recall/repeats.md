@@ -126,3 +126,24 @@ each other. This is a diagnosis with no pass mark, and nothing is changed by it.
 
 The log was tried on one spare twin draw first (3199, not one of the 12): 5 of 10 recognised, and all five misses were `unused-same-cells`, behind by .004 or less at
 a selection level of .2. The expectation above was written before that trial.
+
+### Result, 2026-12-28
+
+The run was made at 96e1dd6; every list is in `repeats/winners.txt`. The counts of the second check came out the same.
+
+| Winner of the miss | Lists, no twins | Twins | All |
+| --- | --- | --- | --- |
+| `unused-same-cells` | 7 | 6 | 13 |
+| `unused-other-cells` | 6 | 3 | 9 |
+| `learned-same-cells`, `learned-other-cells`, `none` | 0 | 0 | 0 |
+| Misses | 13 | 9 | 22 |
+
+The expectation was wrong in part: 13 of 22 are same-cell chunks, not nearly all. No list was taken for another learned list, so twins are not confused with each other.
+
+The two kinds look different. In the 13, the winner and the right chunk are close to a tie: their bottom-up inputs differ by at most .014 percent, and the right chunk is behind by .015 or
+less at the crossing (selection level .2). In the 9, every winner is a chunk one cell longer that contains all the list's cells. It wins on 13 to 24 percent less
+bottom-up input than the right chunk gets, and the right chunk stands at .03 to .11 when it crosses.
+
+During training the longer chunks cannot win, because eligibility read from working memory (`WmEligibility`) shuts every chunk whose cells are not the active ones. The frozen
+readout does not apply that rule. The rule needs no teacher, so it could be kept on when a list is recognised; whether the right chunk then wins those 9 is not tested, since a same-cell
+chunk could win in its place. It cannot help the other 13. Why learning leaves those chunks tied is not established here.
