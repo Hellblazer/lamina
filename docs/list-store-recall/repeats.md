@@ -225,3 +225,19 @@ taken at one pair, 9 of 30 at two, 0 of 28 at three or more. The spare draws sho
 to be hard cases, so 38 percent is not a rate for lists in general.
 
 So the 105 of 120 says which learned list was shown, given that one was. It does not say that the list is one the circuit knows. Recall from a cue is not touched by this. How a trained chunk comes to win for a neighbouring order is not established here.
+
+## Does the match score tell a learned list from a near miss
+
+Written before any run. ART checks a winner by comparing its template with working memory and rejects a poor fit. `MatchReset` has such a score that is sensitive to order, the shape match: the correlation of
+the item activities with the winner's normalized weights, engineered (RDR-100). It did badly as the signal that drives learning (RDR-099); here it is only read, once, at the end of a trial, on a copy of the
+state. Nothing is reset and the circuit is unchanged. The overlap match is logged beside it and decides nothing.
+
+A list counts as recognised when a learned chunk wins and its shape match is at or above a level, the vigilance. Beta is .0003, the eligibility rule is on, and the lists are those of the section above.
+
+Choosing the vigilance, on the eight spare draws: of the levels halfway between neighbouring scores, the one with the most learned lists recognised minus never-learned lists falsely recognised; on a tie, the one
+in the widest gap. Then the 12 draws are scored once at that level. The winners must be the ones already recorded, or the run is void.
+
+Pass, the same bar as above, both needed: at least 113 of 120 learned lists recognised, and at most 5 of the 100 never-learned lists falsely recognised.
+
+Expected: pass. A trained template is near the item pattern of its own list, so the right winners should score near 1, while one swapped pair should cost a list of three cells about half. The risk is the
+longest lists, where one swapped pair costs least, about .1 of five cells.

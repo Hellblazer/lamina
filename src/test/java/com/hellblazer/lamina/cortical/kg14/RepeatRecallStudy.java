@@ -14,6 +14,7 @@ import com.hellblazer.lamina.cortical.match.CommitParams;
 import com.hellblazer.lamina.cortical.match.IdentityTags;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
+import com.hellblazer.lamina.cortical.match.MatchReset;
 import com.hellblazer.lamina.cortical.match.SearchLearner;
 import com.hellblazer.lamina.cortical.match.WmEligibility;
 import com.hellblazer.lamina.cortical.pathway.Precision;
@@ -287,7 +288,7 @@ public final class RepeatRecallStudy {
 
     /**
      * Learned and never-learned lists shown to the frozen field with no teacher and the eligibility rule on, at each advantage beta: the bottom-up input of a chunk that
-     * holds a list is scaled by {@code 1 + beta} ({@link CommitParams}). One line per list: beta, seed, learned or new, the list, what won.
+     * holds a list is scaled by {@code 1 + beta} ({@link CommitParams}). One line per list: beta, seed, learned or new, the list, what won, and the winner's shape and overlap match.
      */
     static String advantage(ListRecallStudy.Trained t, float[] betas) {
         var d = t.frozen();
@@ -306,14 +307,22 @@ public final class RepeatRecallStudy {
                     }
                 }
                 int w = l.presentList(i + 1, letters(list), IdentityTags.NONE, in).winner();
+                float shape = score(l, MatchKind.SHAPE), overlap = score(l, MatchKind.OVERLAP);
                 String kind = learned ? kind(t, i, w) : w < 0 ? "none" : t.tagOf()[w] < 0 ? "unused" : "taken-for-" + name(t.lists()[t.tagOf()[w]]);
-                out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s%n", beta, t.seed(), learned ? "learned" : "new", name(list), kind));
+                out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s\t%.6f\t%.6f%n", beta, t.seed(), learned ? "learned" : "new", name(list), kind, shape, overlap));
             }
             if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
                 throw new IllegalStateException("the weights changed");
             }
         }
         return out.toString();
+    }
+
+    /** The match ({@link MatchReset}) of the winner's template with working memory at the trial's end, read on copies: the circuit is not changed. */
+    private static float score(SearchLearner l, MatchKind kind) {
+        var m = new MatchReset(l.circuit().law().weights(), MatchParams.kg14(0f, kind));
+        m.step(l.circuit().lower().state().clone(), 0, l.circuit().upper().state().clone(), 0, (float) ListRecallStudy.DT);
+        return m.match();
     }
 
     /** What chunk w is to list i (the kinds of repeats.md). */
