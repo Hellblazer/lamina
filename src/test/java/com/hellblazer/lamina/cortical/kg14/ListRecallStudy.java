@@ -187,7 +187,7 @@ public final class ListRecallStudy {
     }
 
     /** Replaces each member's pulses by its own source's, before every step. */
-    private static Kg14Readout.StepObserver driven(Kg14Circuit read, int[][] shown, java.util.function.Supplier<ListInput> source) {
+    static Kg14Readout.StepObserver driven(Kg14Circuit read, int[][] shown, java.util.function.Supplier<ListInput> source) {
         ListInput[] in = new ListInput[shown.length];
         Arrays.setAll(in, b -> source.get());
         float[] one = new float[read.items()];

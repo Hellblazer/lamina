@@ -135,7 +135,7 @@ public final class RepeatRecallStudy {
     }
 
     /** One draw's counts: lists, exact by hand code, exact by counters, held noise by counters, recognized, chunks, silent controls broken. */
-    record Draw(int seed, boolean twins, int[] n, String detail) {}
+    record Draw(int seed, boolean twins, int[] n, String detail, String winners) {}
 
     static Draw draw(int seed, boolean twins, boolean fromLetters) {
         int[][] ls = lists(seed, twins);
@@ -193,7 +193,38 @@ public final class RepeatRecallStudy {
         }
         n[6] += out[0][of.size()].length > 0 ? 1 : 0;
         return new Draw(seed, twins, n, String.format(Locale.ROOT, "settled %b in %d passes, largest row gap %.4f, lists %s%s", t.settled(), t.passes(),
-                                                      rowGap, String.join(" ", Arrays.stream(ls).map(RepeatRecallStudy::name).toList()), detail));
+                                                      rowGap, String.join(" ", Arrays.stream(ls).map(RepeatRecallStudy::name).toList()), detail), fromLetters ? winners(t) : "");
+    }
+
+    /**
+     * One line per list on the frozen field with no teacher: the chunk that crossed first and what it is, and at that step its activity and bottom-up
+     * input beside those of the best chunk committed to the list. The kinds are defined in repeats.md.
+     */
+    static String winners(ListRecallStudy.Trained t) {
+        var out = new StringBuilder();
+        var d = t.frozen();
+        for (int i = 0; i < t.lists().length; i++) {
+            int[][] shown = {letters(t.lists()[i])};
+            var c = new Kg14Circuit(d, 1, Kg14Selection.PRINTED);
+            var pick = Kg14Readout.select(c, shown, ListRecallStudy.DT, ListRecallStudy.driven(c, shown, () -> new LetterInput(LETTERS, OCCURRENCES)));
+            int w = pick[0].winner(), tag = w < 0 ? -1 : t.tagOf()[w];
+            if ((w >= 0 && tag == i) != t.recognized()[i]) {
+                throw new IllegalStateException("list " + i + " read alone differs from the batch");
+            }
+            boolean same = w >= 0 && mask(d.sets()[w]) == mask(t.lists()[i]);
+            String kind = w < 0 ? "none" : tag == i ? "right" : (tag >= 0 ? "learned" : "unused") + (same ? "-same-cells" : "-other-cells");
+            int best = -1;
+            for (int j : t.committed()[i]) {
+                best = best < 0 || c.c(j, 0) > c.c(best, 0) ? j : best;
+            }
+            out.append(String.format(Locale.ROOT, "winner\t%d\t%s\t%s\t%s\t%s", t.seed(), name(t.lists()[i]), kind, w < 0 ? "-" : name(d.orders()[w]), tag < 0 ? "-" : name(t.lists()[tag])));
+            out.append(String.format(Locale.ROOT, "\t%.3f\t%.2f", pick[0].step() * ListRecallStudy.DT, 1.5 * t.lists()[i].length)); // crossing time, end of the list
+            for (int j : new int[] {w, best}) {
+                out.append(j < 0 ? "\t-\t-" : String.format(Locale.ROOT, "\t%.6f\t%.8f", c.c(j, 0), c.bottomUp(j, 0)));
+            }
+            out.append('\n');
+        }
+        return out.toString();
     }
 
     static String name(int[] cells) {
@@ -225,6 +256,7 @@ public final class RepeatRecallStudy {
                     sum[i] += d.n()[i];
                 }
                 System.out.println((d.twins() ? "twins " : "lists ") + d.seed() + " " + Arrays.toString(d.n()) + " " + d.detail());
+                System.out.print(d.winners());
             }
         } finally {
             pool.shutdown();

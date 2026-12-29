@@ -107,3 +107,22 @@ one difference in the counts is a twin recognised in draw 3111 (5 of 10, before 
 
 Learning and recall of lists with repeated items now need no hand-chosen cells. Recognition without the teacher is unchanged and is what is left of the goal
 (`lamina-kz3`). The run does not record which chunk won a miss.
+
+## Which chunk wins a miss
+
+Written before the run. The same 12 draws again, with one line per list: the chunk that crossed first in the frozen field, and at that step its activity and
+bottom-up input beside those of the best chunk committed to the list. The kinds of miss:
+
+| Kind | The winner |
+| --- | --- |
+| `unused-same-cells` | no list was committed to it; its cells are the list's |
+| `learned-same-cells` | committed to the other list of the twin pair |
+| `unused-other-cells` | no list was committed to it; its cells differ |
+| `learned-other-cells` | committed to another list with other cells |
+| `none` | no chunk crossed |
+
+Expected: nearly all misses are `unused-same-cells`, as in RDR-102, for twins too. If a third or more of the twins' misses are `learned-same-cells`, twins do confuse
+each other. This is a diagnosis with no pass mark, and nothing is changed by it.
+
+The log was tried on one spare twin draw first (3199, not one of the 12): 5 of 10 recognised, and all five misses were `unused-same-cells`, behind by .004 or less at
+a selection level of .2. The expectation above was written before that trial.
