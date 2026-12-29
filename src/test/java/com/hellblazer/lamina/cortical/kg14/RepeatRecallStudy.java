@@ -291,31 +291,55 @@ public final class RepeatRecallStudy {
      * holds a list is scaled by {@code 1 + beta} ({@link CommitParams}). One line per list: beta, seed, learned or new, the list, what won, and the winner's shape and overlap match.
      */
     static String advantage(ListRecallStudy.Trained t, float[] betas) {
-        var d = t.frozen();
         var out = new StringBuilder();
         int[][] fresh = unlearned(t.lists(), t.seed());
         for (float beta : betas) {
-            var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
-                                      new CommitParams(NO_LEARNING, beta), true, null, new WmEligibility(d));
-            var in = new LetterInput(LETTERS, OCCURRENCES);
-            for (int i = 0; i < t.lists().length + fresh.length; i++) {
-                boolean learned = i < t.lists().length;
-                int[] list = learned ? t.lists()[i] : fresh[i - t.lists().length];
-                for (int j = 0; j < t.chunks(); j++) {
-                    if (t.tagOf()[j] >= 0) {
-                        l.commitment().complete(j); // before every list: this learner holds no tags of its own, so a trial's end withdraws them
-                    }
-                }
-                int w = l.presentList(i + 1, letters(list), IdentityTags.NONE, in).winner();
-                float shape = score(l, MatchKind.SHAPE), overlap = score(l, MatchKind.OVERLAP);
-                String kind = learned ? kind(t, i, w) : w < 0 ? "none" : t.tagOf()[w] < 0 ? "unused" : "taken-for-" + name(t.lists()[t.tagOf()[w]]);
-                out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s\t%.6f\t%.6f%n", beta, t.seed(), learned ? "learned" : "new", name(list), kind, shape, overlap));
-            }
-            if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
-                throw new IllegalStateException("the weights changed");
+            show(out, t, fresh, beta, String.valueOf(beta), 1f, null);
+        }
+        return out.toString();
+    }
+
+    static final float BETA = .0003f; // chosen on the spare draws, repeats.md
+    static final float[] STRETCH = {1f, .5f, .75f, 1.25f, 1.5f};
+    static final int NOISE_DRAWS = 5;
+
+    /** The lists of {@link #advantage} at {@link #BETA}, shown at other speeds, then with uneven pulse heights ({@link Kg14Capability#amplitudes}). The first condition is the clean one. */
+    static String robust(ListRecallStudy.Trained t) {
+        var out = new StringBuilder();
+        int[][] fresh = unlearned(t.lists(), t.seed()), all = Arrays.copyOf(t.lists(), t.lists().length + fresh.length);
+        System.arraycopy(fresh, 0, all, t.lists().length, fresh.length);
+        for (float stretch : STRETCH) {
+            show(out, t, fresh, BETA, "stretch " + stretch, stretch, null);
+        }
+        for (int v = 0; v < Kg14Capability.LEVELS.length; v++) {
+            for (int k = 0; k < NOISE_DRAWS; k++) {
+                show(out, t, fresh, BETA, "noise " + Kg14Capability.LEVELS[v], 1f, Kg14Capability.amplitudes(all, Kg14Capability.LEVELS[v], SeedStreams.kg14NoiseSeed(t.seed()), v, k));
             }
         }
         return out.toString();
+    }
+
+    private static void show(StringBuilder out, ListRecallStudy.Trained t, int[][] fresh, float beta, String label, float stretch, float[][] amplitude) {
+        var d = t.frozen();
+        var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
+                                  new CommitParams(NO_LEARNING, beta), true, null, new WmEligibility(d));
+        var in = new LetterInput(LETTERS, OCCURRENCES);
+        for (int i = 0; i < t.lists().length + fresh.length; i++) {
+            boolean learned = i < t.lists().length;
+            int[] list = learned ? t.lists()[i] : fresh[i - t.lists().length];
+            for (int j = 0; j < t.chunks(); j++) {
+                if (t.tagOf()[j] >= 0) {
+                    l.commitment().complete(j); // before every list: this learner holds no tags of its own, so a trial's end withdraws them
+                }
+            }
+            int w = l.presentList(i + 1, letters(list), IdentityTags.NONE, in.shown(stretch, amplitude == null ? null : amplitude[i])).winner();
+            float shape = score(l, MatchKind.SHAPE), overlap = score(l, MatchKind.OVERLAP);
+            String kind = learned ? kind(t, i, w) : w < 0 ? "none" : t.tagOf()[w] < 0 ? "unused" : "taken-for-" + name(t.lists()[t.tagOf()[w]]);
+            out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s\t%.6f\t%.6f%n", label, t.seed(), learned ? "learned" : "new", name(list), kind, shape, overlap));
+        }
+        if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
+            throw new IllegalStateException("the weights changed");
+        }
     }
 
     /** The match ({@link MatchReset}) of the winner's template with working memory at the trial's end, read on copies: the circuit is not changed. */
@@ -342,11 +366,12 @@ public final class RepeatRecallStudy {
         return b.toString();
     }
 
-    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>...]} */
+    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>... | robust]} */
     public static void main(String[] a) throws Exception {
         int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
         boolean fromLetters = a.length > 4 && a[4].equals("letters");
-        if (a.length > 5 && a[4].equals("advantage")) {
+        boolean robust = a.length > 4 && a[4].equals("robust");
+        if (robust || a.length > 5 && a[4].equals("advantage")) {
             float[] betas = new float[a.length - 5];
             for (int i = 0; i < betas.length; i++) {
                 betas[i] = Float.parseFloat(a[5 + i]);
@@ -356,7 +381,10 @@ public final class RepeatRecallStudy {
                 for (int d = 0; d < draws + twin; d++) {
                     int seed = seed0 + d;
                     boolean tw = d >= draws;
-                    jobs.add(() -> advantage(trainFromLetters(seed, lists(seed, tw)), betas));
+                    jobs.add(() -> {
+                        var t = trainFromLetters(seed, lists(seed, tw));
+                        return robust ? robust(t) : advantage(t, betas);
+                    });
                 }
                 for (var f : pool.invokeAll(jobs)) {
                     System.out.print(f.get());

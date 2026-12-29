@@ -29,6 +29,8 @@ final class LetterInput implements ListInput {
     private final int letters, occurrences;
     private final ListParseRankCircuit[] counters;
     private final float[] pulse;
+    private float stretch = 1f;
+    private float[] amplitude;
 
     LetterInput(int letters, int occurrences) {
         this.letters = letters;
@@ -36,6 +38,25 @@ final class LetterInput implements ListInput {
         this.pulse = new float[letters];
         this.counters = new ListParseRankCircuit[letters];
         Arrays.setAll(counters, q -> new ListParseRankCircuit(1, occurrences, 1, RankParams.engineered()));
+    }
+
+    /**
+     * How the next lists are shown: every pulse and gap lasts {@code stretch} times its training length, and the k-th pulse has height {@code amplitude[k]} (null: all 1).
+     * The counters' clock does not change with it.
+     */
+    LetterInput shown(float stretch, float[] amplitude) {
+        this.stretch = stretch;
+        this.amplitude = amplitude;
+        return this;
+    }
+
+    private long steps(double units, double dt) {
+        return Math.round(units * stretch / dt);
+    }
+
+    @Override
+    public int lastPulseEnd(int[] list, double dt) {
+        return Math.toIntExact((list.length - 1) * steps((double) Kg14Params.ALPHA + Kg14Params.BETA, dt) + steps(Kg14Params.ALPHA, dt));
     }
 
     @Override
@@ -47,7 +68,12 @@ final class LetterInput implements ListInput {
 
     @Override
     public void write(int[] list, long step, double dt, float[] input) {
-        Kg14Protocol.write(list, step, dt, pulse, letters, 0, 1);
+        long period = steps((double) Kg14Params.ALPHA + Kg14Params.BETA, dt);
+        int k = Math.toIntExact(step / period);
+        Arrays.fill(pulse, 0f);
+        if (k < list.length && step % period < steps(Kg14Params.ALPHA, dt)) { // Kg14Protocol's pulses when stretch is 1
+            pulse[list[k]] = amplitude == null ? 1f : amplitude[k];
+        }
         float h = (float) (dt * ListParseProtocol.DURATION / Kg14Params.ALPHA / SUBSTEPS);
         for (int q = 0; q < letters; q++) {
             for (int r = 0; r < occurrences; r++) {

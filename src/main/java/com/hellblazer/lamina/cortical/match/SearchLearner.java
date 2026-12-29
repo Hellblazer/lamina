@@ -217,8 +217,7 @@ public final class SearchLearner {
         }
         float dtf = (float) dt;
         int stop = horizon, step = 0, winner = -1, cross = -1;
-        int lastItem = list.length - 1;
-        int readAt = wm == null ? -1 : Math.toIntExact(Math.round((lastItem * ((double) Kg14Params.ALPHA + Kg14Params.BETA) + Kg14Params.ALPHA) / dt)); // the last pulse ends
+        int readAt = wm == null ? -1 : source == null ? Kg14Protocol.lastPulseEnd(list, dt) : source.lastPulseEnd(list, dt);
         boolean over = false;
         while (step < stop) {
             if (source == null) {

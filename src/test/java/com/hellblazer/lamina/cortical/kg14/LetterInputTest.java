@@ -29,6 +29,30 @@ class LetterInputTest {
         assertTrue(stray < WmEligibility.ACTIVE / 100, "a cell that is not the list's holds " + stray);
     }
 
+    @Test
+    void aStretchedListKeepsItsShapeInTime() {
+        int[] list = {0, 1, 0, 2, 1};
+        for (float stretch : RepeatRecallStudy.STRETCH) {
+            var in = new LetterInput(RepeatRecallStudy.LETTERS, RepeatRecallStudy.OCCURRENCES).shown(stretch, null);
+            float[] cells = new float[RepeatRecallStudy.CELLS];
+            int on = 0, last = 0;
+            for (int s = 0; s < 20 / DT; s++) {
+                in.write(list, s, DT, cells);
+                float sum = 0;
+                for (float c : cells) {
+                    sum += c;
+                }
+                if (sum > 0) {
+                    on++;
+                    last = s + 1;
+                }
+            }
+            assertEquals(Math.round(list.length * Kg14Params.ALPHA * stretch / DT), on);
+            assertEquals(in.lastPulseEnd(list, DT), last);
+        }
+        assertEquals(Kg14Protocol.lastPulseEnd(list, DT), new LetterInput(RepeatRecallStudy.LETTERS, RepeatRecallStudy.OCCURRENCES).lastPulseEnd(list, DT));
+    }
+
     /** The largest relative gap over the list's cells, and the largest activity of any other cell, at the end of the presentation. */
     private static double[] gaps(Kg14Description d, int[] letters) {
         Kg14Circuit hand = new Kg14Circuit(d, 1), fed = new Kg14Circuit(d, 1);

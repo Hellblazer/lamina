@@ -258,3 +258,30 @@ The lowest right score is .999996 and the highest false one .920, on a list of f
 What this does not show. The input was noiseless and had the timing used in training, which is why the right scores are so close to 1; the margin that matters under noise or at another tempo is not
 measured. The check is a reading at the end of the trial, made by the study: no circuit resets the chunk or goes on searching. Beta, the vigilance and the shape match are engineered.
 `Kg14Readout` is unchanged.
+
+## Recognition with uneven pulses and at other speeds
+
+Written before any run. The field, the lists, beta (.0003), the eligibility rule and the vigilance (.9425825) are those of the section above, and none is chosen again. Training is as before, on clean pulses at one
+speed. Only what is shown to the trained field changes:
+
+- Noise: the height of each pulse is multiplied by 1 + level u, u uniform between -1 and 1, a new u for every pulse. The levels, 10, 20 and 30 percent, are the ones of `Kg14Capability`. Each list is shown
+  five times at each level, so 600 showings of learned lists and 500 of never-learned ones.
+- Speed: every pulse and gap lasts .5, .75, 1.25 or 1.5 times its training length. The clocks of the circuit and of the letter counters do not change.
+
+One thing is still supplied from outside: the eligibility rule reads working memory when the last pulse ends, and the study says when that is. `ListInput` now carries that step, since the learner assumed the
+training speed.
+
+Run: `RepeatRecallStudy 8 4 3101 8 robust`, the 12 draws. The clean condition is in the same run and must give the winners and scores already recorded, or the run is void.
+
+The bar is the one used so far: at least 94 percent of the learned lists recognised and at most 5 percent of the never-learned ones taken for a learned one, with the check. Two separate verdicts:
+
+- Noise passes if the bar is met at 10 and at 20 percent.
+- Speed passes if the bar is met at .75 and at 1.25.
+
+30 percent noise and the speeds .5 and 1.5 are reported and decide nothing.
+
+Expected: false recognition stays low everywhere, because a disturbed pattern seldom matches a wrong order better. The risk is right lists falling below the vigilance, which was set from clean scores near 1. I expect
+10 percent noise to pass and am unsure of 20. For speed I expect slower showings to be worse than faster ones: at training speed a chunk crosses about 8 time units after the start, and at 1.5 times the
+length a list of five letters lasts longer than that, so a chunk may cross before the list is over.
+
+Tried first on the spare draw 3191, after the rule above was written: the clean condition gave its recorded lines.

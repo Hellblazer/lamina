@@ -33,6 +33,12 @@ public final class Kg14Protocol {
         return t < q * period + Kg14Params.ALPHA ? list[q] : -1;
     }
 
+    /** The step at which the list's last pulse ends. */
+    public static int lastPulseEnd(int[] list, double dt) {
+        int lastItem = list.length - 1;
+        return Math.toIntExact(Math.round((lastItem * ((double) Kg14Params.ALPHA + Kg14Params.BETA) + Kg14Params.ALPHA) / dt));
+    }
+
     /** Write member b's column of the input buffer {@code [item][batch]} for step n. */
     public static void write(int[] list, long n, double dt, float[] input, int items, int b, int batch) {
         int on = itemAt(list, n, dt);
