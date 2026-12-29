@@ -195,3 +195,33 @@ more than half of the 15 recovered net of losses; and at most 5 percent of the n
 
 Expected: .001 or .003 is enough to win the ties, since the inputs differ by .014 percent or less. False recognition is the open question. If it is already above 5 percent at beta 0, the advantage
 cannot pass and the finding is about the learned weights, not about beta.
+
+### Result, 2026-12-29
+
+Failed on false recognition. Both runs were made at 1a29a37; every list is in `repeats/advantage-spare.txt` and `repeats/advantage.txt`.
+
+Spare draws, 80 learned and 63 never-learned lists:
+
+| beta | Learned lists recognised | Never-learned lists taken for a learned one | Difference |
+| --- | --- | --- | --- |
+| 0 | 71 | 28 | 43 |
+| .0003 | 80 | 35 | 45 |
+| .001 | 80 | 35 | 45 |
+| .003 | 80 | 36 | 44 |
+| .01 | 80 | 41 | 39 |
+| .03 | 80 | 46 | 34 |
+
+By the rule, beta .0003. The 12 draws, 120 learned and 100 never-learned lists:
+
+| | beta 0 | beta .0003 | Needed |
+| --- | --- | --- | --- |
+| Learned lists recognised | 105 | 119 | 113 |
+| Never-learned lists taken for a learned one | 38 | 45 | at most 5 |
+
+At beta 0 the learned lists give the winners already recorded. The advantage settles the ties as expected. It is not adopted: false recognition is far above the limit with no advantage, and the advantage adds to it.
+
+At beta 0 a never-learned list is taken only for a learned list with the same cells, and only for a close one. Counting the pairs of cells that stand in the other order in the nearest learned list with those cells: 29 of 42 are
+taken at one pair, 9 of 30 at two, 0 of 28 at three or more. The spare draws show the same fall (25 of 34, 2 of 12, 1 of 17). This count was made after the run. The never-learned lists were all chosen
+to be hard cases, so 38 percent is not a rate for lists in general.
+
+So the 105 of 120 says which learned list was shown, given that one was. It does not say that the list is one the circuit knows. Recall from a cue is not touched by this. How a trained chunk comes to win for a neighbouring order is not established here.
