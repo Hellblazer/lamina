@@ -89,3 +89,21 @@ pass mark. A clear drop would mean that recognition depends on differences in th
 
 Not covered: the store and the learner each see the list at their own tempo, in two presentations, because LIST PARSE and KG14 each keep a working memory of
 their own. Other tempos and amplitudes are not tested.
+
+## Result of the second check, 2026-12-28
+
+Passed. The run was made at 0d2a104; every draw is in `repeats/second.txt`.
+
+| | Lists, no twins | Twins |
+| --- | --- | --- |
+| Lists | 80 | 40 |
+| Exact, learner and rows made from letters | 80 | 40 |
+| Exact, the same with noise held from the start | 80 | 40 |
+| Recognised by the frozen field without the teacher | 67 (first check 67) | 31 (first check 30) |
+| Controls that performed | 0 | 0 |
+
+Every draw took the same number of passes and committed the same number of chunks as in the first check, and draws 3105 and 3108 again had not settled at the cap. The
+one difference in the counts is a twin recognised in draw 3111 (5 of 10, before 4).
+
+Learning and recall of lists with repeated items now need no hand-chosen cells. Recognition without the teacher is unchanged and is what is left of the goal
+(`lamina-kz3`). The run does not record which chunk won a miss.

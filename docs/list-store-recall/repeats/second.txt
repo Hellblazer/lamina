@@ -1,0 +1,17 @@
+rev 0d2a104, chas, lab-m; RepeatRecallStudy 8 4 3101 8 letters
+learner shown letters
+lists 3101 [10, 10, 10, 10, 9, 21, 0] settled true in 7 passes, largest row gap 0.0060, lists C1B1B2 B1A1B2 B1B2A1A2 B1B2 A1C1C2 B1C1C2 B1A1A2 C1C2 C1A1A2C2B1 B1C1B2A1
+lists 3102 [10, 10, 10, 10, 8, 18, 0] settled true in 6 passes, largest row gap 0.0060, lists C1A1B1B2 C1A1B1C2 B1B2 B1A1A2 B1A1A2C1B2 C1C2B1A1A2 C1C2 B1C1C2 C1B1A1C2B2 C1B1B2
+lists 3103 [10, 10, 10, 10, 9, 23, 0] settled true in 13 passes, largest row gap 0.0060, lists C1B1B2A1A2 B1B2 A1B1A2C1C2 B1C1B2A1 A1A2B1 B1B2C1 B1B2C1A1C2 B1B2A1 C1A1A2 A1C1B1C2
+lists 3104 [10, 10, 10, 10, 10, 37, 0] settled true in 26 passes, largest row gap 0.0060, lists C1A1A2B1 A1A2 B1B2A1 B1B2C1 B1A1B2A2 B1C1A1C2 C1C2A1 B1A1B2C1 A1A2C1B1B2 C1B1C2B2
+lists 3105 [10, 10, 10, 10, 8, 50, 0] settled false in 40 passes, largest row gap 0.0060, lists C1C2B1 B1A1C1B2A2 C1A1A2B1 A1A2 C1B1C2A1 C1A1A2C2 C1C2A1 A1C1A2 C1C2B1B2A1 C1C2
+lists 3106 [10, 10, 10, 10, 8, 44, 0] settled true in 28 passes, largest row gap 0.0060, lists A1B1B2 A1A2B1 B1C1A1C2 A1C1A2B1 A1B1A2B2C1 C1A1B1B2 C1C2A1 B1C1B2 C1C2 A1A2C1B1C2
+lists 3107 [10, 10, 10, 10, 9, 18, 0] settled true in 7 passes, largest row gap 0.0060, lists A1A2C1 C1A1B1B2A2 A1A2 C1B1A1B2C2 A1A2B1C1 C1C2 A1C1C2 B1A1C1C2A2 A1B1B2C1 B1B2A1
+lists 3108 [10, 10, 10, 10, 6, 43, 0] settled false in 40 passes, largest row gap 0.0060, lists A1A2 C1C2B1A1 A1A2B1 C1A1B1A2 B1C1B2 B1C1B2C2 A1A2B1B2 A1C1C2B1B2 C1A1A2 C1C2
+twins 3109 [10, 10, 10, 10, 9, 10, 0] settled true in 4 passes, largest row gap 0.0050, lists A1B1A2C1C2 C1A1C2A2B1 C1A1C2B1 C1B1C2A1 B1C1B2 C1B1B2 B1A1C1B2 A1B1B2C1 A1B1C1B2A2 B1A1C1B2A2
+twins 3110 [10, 10, 10, 10, 8, 10, 0] settled true in 4 passes, largest row gap 0.0052, lists B1A1A2B2 A1B1A2B2 C1C2A1A2B1 A1A2B1C1C2 C1A1C2 C1C2A1 B1A1B2C1 A1B1B2C1 C1B1B2C2A1 B1A1C1C2B2
+twins 3111 [10, 10, 10, 10, 5, 10, 0] settled true in 4 passes, largest row gap 0.0052, lists B1B2C1 C1B1B2 B1A1C1A2 A1B1A2C1 A1A2B1 A1B1A2 A1C1C2 C1A1C2 B1A1B2A2 A1B1A2B2
+twins 3112 [10, 10, 10, 10, 9, 11, 0] settled true in 5 passes, largest row gap 0.0052, lists A1C1B1B2C2 C1B1A1B2C2 A1C1C2B1 C1A1B1C2 A1B1B2 B1B2A1 C1B1C2A1A2 A1C1A2C2B1 C1B1C2 C1C2B1
+columns: lists, exact (cells by hand), exact (letter counters), exact (counters, held noise), recognized without the teacher, chunks, controls that performed
+lists total [80, 80, 80, 80, 67, 254, 0]
+twins total [40, 40, 40, 40, 31, 41, 0]
