@@ -241,3 +241,20 @@ Pass, the same bar as above, both needed: at least 113 of 120 learned lists reco
 
 Expected: pass. A trained template is near the item pattern of its own list, so the right winners should score near 1, while one swapped pair should cost a list of three cells about half. The risk is the
 longest lists, where one swapped pair costs least, about .1 of five cells.
+
+### Result, 2026-12-29
+
+Passed. Both runs were made at 129a514; every score is in `repeats/match-spare.txt` and `repeats/match.txt`. The winners are the ones already recorded.
+
+On the spare draws the 80 right winners score .999997 or more and the 35 false ones at most .885, so the rule puts the vigilance in the gap, at .943. On the 12 draws at that level:
+
+| | Without the check | With the check | Needed |
+| --- | --- | --- | --- |
+| Learned lists recognised | 119 of 120 | 119 of 120 | at least 113 |
+| Never-learned lists taken for a learned one | 45 of 100 | 0 of 100 | at most 5 |
+
+The lowest right score is .999996 and the highest false one .920, on a list of five cells with one swapped pair, as expected. The overlap match separates them too, in a much narrower gap (.985 to 1).
+
+What this does not show. The input was noiseless and had the timing used in training, which is why the right scores are so close to 1; the margin that matters under noise or at another tempo is not
+measured. The check is a reading at the end of the trial, made by the study: no circuit resets the chunk or goes on searching. Beta, the vigilance and the shape match are engineered.
+`Kg14Readout` is unchanged.
