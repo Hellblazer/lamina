@@ -10,6 +10,12 @@ import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
 import com.hellblazer.lamina.cortical.listparse.RankParams;
+import com.hellblazer.lamina.cortical.match.IdentityTags;
+import com.hellblazer.lamina.cortical.match.MatchKind;
+import com.hellblazer.lamina.cortical.match.MatchParams;
+import com.hellblazer.lamina.cortical.match.SearchLearner;
+import com.hellblazer.lamina.cortical.match.WmEligibility;
+import com.hellblazer.lamina.cortical.pathway.Precision;
 import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.ArrayList;
@@ -193,7 +199,7 @@ public final class RepeatRecallStudy {
         }
         n[6] += out[0][of.size()].length > 0 ? 1 : 0;
         return new Draw(seed, twins, n, String.format(Locale.ROOT, "settled %b in %d passes, largest row gap %.4f, lists %s%s", t.settled(), t.passes(),
-                                                      rowGap, String.join(" ", Arrays.stream(ls).map(RepeatRecallStudy::name).toList()), detail), fromLetters ? winners(t) : "");
+                                                      rowGap, String.join(" ", Arrays.stream(ls).map(RepeatRecallStudy::name).toList()), detail), fromLetters ? winners(t) + recognition(t) : "");
     }
 
     /**
@@ -211,8 +217,7 @@ public final class RepeatRecallStudy {
             if ((w >= 0 && tag == i) != t.recognized()[i]) {
                 throw new IllegalStateException("list " + i + " read alone differs from the batch");
             }
-            boolean same = w >= 0 && mask(d.sets()[w]) == mask(t.lists()[i]);
-            String kind = w < 0 ? "none" : tag == i ? "right" : (tag >= 0 ? "learned" : "unused") + (same ? "-same-cells" : "-other-cells");
+            String kind = kind(t, i, w);
             int best = -1;
             for (int j : t.committed()[i]) {
                 best = best < 0 || c.c(j, 0) > c.c(best, 0) ? j : best;
@@ -225,6 +230,43 @@ public final class RepeatRecallStudy {
             out.append('\n');
         }
         return out.toString();
+    }
+
+    static final float NO_LEARNING = 1e-30f; // engineering: the instar rate must be positive; at this one no weight changes, and recognition() checks it
+
+    /**
+     * Two lines per list on the frozen field with no teacher, both through {@link SearchLearner} with no list named: the eligibility rule off
+     * (which must give {@link ListRecallStudy.Trained#recognized}) and on. With no list named nothing is mismatched, so the rule is all that can shut a chunk.
+     */
+    static String recognition(ListRecallStudy.Trained t) {
+        var d = t.frozen();
+        var out = new StringBuilder();
+        for (boolean rule : new boolean[] {false, true}) {
+            var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
+                                      null, true, null, rule ? new WmEligibility(d) : null);
+            var in = new LetterInput(LETTERS, OCCURRENCES);
+            for (int i = 0; i < t.lists().length; i++) {
+                int w = l.presentList(i + 1, letters(t.lists()[i]), IdentityTags.NONE, in).winner();
+                String kind = kind(t, i, w);
+                if (!rule && kind.equals("right") != t.recognized()[i]) {
+                    throw new IllegalStateException("list " + i + " with the rule off differs from the readout");
+                }
+                out.append(String.format(Locale.ROOT, "rule-%s\t%d\t%s\t%s\t%s%n", rule ? "on" : "off", t.seed(), name(t.lists()[i]), kind, w < 0 ? "-" : name(d.orders()[w])));
+            }
+            if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
+                throw new IllegalStateException("the weights changed");
+            }
+        }
+        return out.toString();
+    }
+
+    /** What chunk w is to list i (the kinds of repeats.md). */
+    private static String kind(ListRecallStudy.Trained t, int i, int w) {
+        if (w < 0) {
+            return "none";
+        }
+        int tag = t.tagOf()[w];
+        return tag == i ? "right" : (tag >= 0 ? "learned" : "unused") + (mask(t.frozen().sets()[w]) == mask(t.lists()[i]) ? "-same-cells" : "-other-cells");
     }
 
     static String name(int[] cells) {

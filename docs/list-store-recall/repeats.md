@@ -147,3 +147,16 @@ bottom-up input than the right chunk gets, and the right chunk stands at .03 to 
 During training the longer chunks cannot win, because eligibility read from working memory (`WmEligibility`) shuts every chunk whose cells are not the active ones. The frozen
 readout does not apply that rule. The rule needs no teacher, so it could be kept on when a list is recognised; whether the right chunk then wins those 9 is not tested, since a same-cell
 chunk could win in its place. It cannot help the other 13. Why learning leaves those chunks tied is not established here.
+
+## Recognition with the eligibility rule kept on
+
+Written before the run. The same 12 draws. After training, each list is shown as letters to the frozen field with no teacher, twice: with `WmEligibility` off and on. On, the
+chunks whose cells are not the cells active in working memory are shut when the last letter ends, as in training. No list is named, no weight changes, and nothing else can
+shut a chunk. Off must give the 98 of 120 already recorded, or the comparison is void.
+
+Pass: at least 104 of 120 recognised with the rule on, that is, at least two thirds of the 9 misses to a longer chunk recovered net of anything lost.
+
+Expected: no winner with other cells, and 104 to 107 recognised. The 13 near ties can fall either way, since shutting chunks changes the masking on all the others; the same goes for
+lists recognised now by a thin margin. A same-cell chunk may win some of the 9.
+
+Tried first on the spare draw 3199: off gives the winners already logged, and on gives the same ones, its five misses all being near ties with same-cell chunks. The pass mark was written before that trial.
