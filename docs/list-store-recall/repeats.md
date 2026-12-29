@@ -176,3 +176,22 @@ Of the 9 misses to a longer chunk, 7 are recovered and 2 go to a same-cell chunk
 an unused chunk with the list's own cells.
 
 The rule is on only in this study's readout. `Kg14Readout`, and the recognition counts of RDR-102, are as they were.
+
+## A small advantage for learned chunks
+
+Written before any run. The 15 misses left are near ties between the right chunk and an unused one with the same cells. `Commitment` already has a term for this, off until now
+(`bias` 0): the bottom-up input of a chunk that holds a list is scaled by 1 + beta, engineered after Fuzzy ART's preference for committed nodes. The danger is a list nobody
+taught: after A A B is learned, A B A could be taken for it. So each draw is also shown never-learned lists, one for each learned list: the same cells in another order. Where the cells
+allow no further order (A A) there is none. Never-learned lists with other cells are left out, because the eligibility rule shuts every learned chunk for them.
+
+A never-learned list is falsely recognised when a chunk that holds a learned list wins. The right answer is an unused chunk or none. The eligibility rule is on throughout, nothing is learned, and
+no list is named. False recognition has not been measured in this study before, so beta 0 is run too.
+
+Choosing beta, on eight spare draws (3191 to 3194 without twins, 3195 to 3198 twins): beta 0, .0003, .001, .003, .01, .03. Take the beta with the most lists recognised minus never-learned
+lists falsely recognised; on a tie, the smallest.
+
+Then one run on the 12 draws, at beta 0 and the chosen beta. At beta 0 it must give the 105 already recorded, or the run is void. Pass, both needed: at least 113 of 120 recognised, that is,
+more than half of the 15 recovered net of losses; and at most 5 percent of the never-learned lists falsely recognised.
+
+Expected: .001 or .003 is enough to win the ties, since the inputs differ by .014 percent or less. False recognition is the open question. If it is already above 5 percent at beta 0, the advantage
+cannot pass and the finding is about the learned weights, not about beta.

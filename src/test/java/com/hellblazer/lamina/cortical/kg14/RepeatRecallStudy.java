@@ -10,6 +10,7 @@ import com.hellblazer.lamina.cortical.listparse.ListRecall;
 import com.hellblazer.lamina.cortical.listparse.ListStore;
 import com.hellblazer.lamina.cortical.listparse.MotorParams;
 import com.hellblazer.lamina.cortical.listparse.RankParams;
+import com.hellblazer.lamina.cortical.match.CommitParams;
 import com.hellblazer.lamina.cortical.match.IdentityTags;
 import com.hellblazer.lamina.cortical.match.MatchKind;
 import com.hellblazer.lamina.cortical.match.MatchParams;
@@ -143,11 +144,13 @@ public final class RepeatRecallStudy {
     /** One draw's counts: lists, exact by hand code, exact by counters, held noise by counters, recognized, chunks, silent controls broken. */
     record Draw(int seed, boolean twins, int[] n, String detail, String winners) {}
 
+    private static ListRecallStudy.Trained trainFromLetters(int seed, int[][] ls) {
+        return ListRecallStudy.train(CELLS, seed, ls, Arrays.stream(ls).map(RepeatRecallStudy::letters).toArray(int[][]::new), () -> new LetterInput(LETTERS, OCCURRENCES));
+    }
+
     static Draw draw(int seed, boolean twins, boolean fromLetters) {
         int[][] ls = lists(seed, twins);
-        var t = fromLetters ? ListRecallStudy.train(CELLS, seed, ls, Arrays.stream(ls).map(RepeatRecallStudy::letters).toArray(int[][]::new),
-                                                    () -> new LetterInput(LETTERS, OCCURRENCES))
-                            : ListRecallStudy.train(CELLS, seed, ls);
+        var t = fromLetters ? trainFromLetters(seed, ls) : ListRecallStudy.train(CELLS, seed, ls);
         var s = ListRecallStudy.learnStore(t, ListRecallStudy::window, ListParseParams.published(), null, null);
         float[] hand = s.rows(t.chunks(), false), zero = s.rows(t.chunks(), true), counted = hand.clone();
         List<Integer> chunks = new ArrayList<>(), of = new ArrayList<>();
@@ -260,6 +263,59 @@ public final class RepeatRecallStudy {
         return out.toString();
     }
 
+    /** For each learned list a list nobody taught: the same cells in another order the letters allow, all distinct; a learned list whose cells allow no further order gives none. */
+    static int[][] unlearned(int[][] learned, int seed) {
+        var rng = SeedStreams.rngFromFirstDraw(seed);
+        List<int[]> out = new ArrayList<>();
+        for (int[] l : learned) {
+            for (int tries = 0; tries < 1000; tries++) {
+                int[] order = letters(l);
+                for (int i = order.length - 1; i > 0; i--) {
+                    int j = rng.nextInt(i + 1), v = order[i];
+                    order[i] = order[j];
+                    order[j] = v;
+                }
+                int[] a = cells(order);
+                if (Arrays.stream(learned).noneMatch(o -> Arrays.equals(o, a)) && out.stream().noneMatch(o -> Arrays.equals(o, a))) {
+                    out.add(a);
+                    break;
+                }
+            }
+        }
+        return out.toArray(int[][]::new);
+    }
+
+    /**
+     * Learned and never-learned lists shown to the frozen field with no teacher and the eligibility rule on, at each advantage beta: the bottom-up input of a chunk that
+     * holds a list is scaled by {@code 1 + beta} ({@link CommitParams}). One line per list: beta, seed, learned or new, the list, what won.
+     */
+    static String advantage(ListRecallStudy.Trained t, float[] betas) {
+        var d = t.frozen();
+        var out = new StringBuilder();
+        int[][] fresh = unlearned(t.lists(), t.seed());
+        for (float beta : betas) {
+            var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
+                                      new CommitParams(NO_LEARNING, beta), true, null, new WmEligibility(d));
+            var in = new LetterInput(LETTERS, OCCURRENCES);
+            for (int i = 0; i < t.lists().length + fresh.length; i++) {
+                boolean learned = i < t.lists().length;
+                int[] list = learned ? t.lists()[i] : fresh[i - t.lists().length];
+                for (int j = 0; j < t.chunks(); j++) {
+                    if (t.tagOf()[j] >= 0) {
+                        l.commitment().complete(j); // before every list: this learner holds no tags of its own, so a trial's end withdraws them
+                    }
+                }
+                int w = l.presentList(i + 1, letters(list), IdentityTags.NONE, in).winner();
+                String kind = learned ? kind(t, i, w) : w < 0 ? "none" : t.tagOf()[w] < 0 ? "unused" : "taken-for-" + name(t.lists()[t.tagOf()[w]]);
+                out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s%n", beta, t.seed(), learned ? "learned" : "new", name(list), kind));
+            }
+            if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
+                throw new IllegalStateException("the weights changed");
+            }
+        }
+        return out.toString();
+    }
+
     /** What chunk w is to list i (the kinds of repeats.md). */
     private static String kind(ListRecallStudy.Trained t, int i, int w) {
         if (w < 0) {
@@ -277,10 +333,28 @@ public final class RepeatRecallStudy {
         return b.toString();
     }
 
-    /** {@code <draws> <twin draws> <first seed> <threads> [letters]} */
+    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>...]} */
     public static void main(String[] a) throws Exception {
         int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
         boolean fromLetters = a.length > 4 && a[4].equals("letters");
+        if (a.length > 5 && a[4].equals("advantage")) {
+            float[] betas = new float[a.length - 5];
+            for (int i = 0; i < betas.length; i++) {
+                betas[i] = Float.parseFloat(a[5 + i]);
+            }
+            try (var pool = Executors.newFixedThreadPool(Integer.parseInt(a[3]))) {
+                List<Callable<String>> jobs = new ArrayList<>();
+                for (int d = 0; d < draws + twin; d++) {
+                    int seed = seed0 + d;
+                    boolean tw = d >= draws;
+                    jobs.add(() -> advantage(trainFromLetters(seed, lists(seed, tw)), betas));
+                }
+                for (var f : pool.invokeAll(jobs)) {
+                    System.out.print(f.get());
+                }
+            }
+            return;
+        }
         System.out.println("learner shown " + (fromLetters ? "letters" : "cells"));
         var pool = Executors.newFixedThreadPool(Integer.parseInt(a[3]));
         List<Callable<Draw>> jobs = new ArrayList<>();

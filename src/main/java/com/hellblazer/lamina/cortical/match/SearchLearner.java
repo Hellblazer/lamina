@@ -156,6 +156,9 @@ public final class SearchLearner {
     /** The committed identities, or null with no teacher. */
     public IdentityTags tags() { return tags; }
 
+    /** The chunks' commitment, or null for none. */
+    public Commitment commitment() { return commit; }
+
     public Kg14Description description() { return description; }
 
     /** The WM eligibility rule, or null. */
