@@ -160,3 +160,19 @@ Expected: no winner with other cells, and 104 to 107 recognised. The 13 near tie
 lists recognised now by a thin margin. A same-cell chunk may win some of the 9.
 
 Tried first on the spare draw 3199: off gives the winners already logged, and on gives the same ones, its five misses all being near ties with same-cell chunks. The pass mark was written before that trial.
+
+### Result, 2026-12-28
+
+Passed: 105 of 120 with the rule on. The run was made at fb2e6d1; every list is in `repeats/rule.txt`. With the rule off the winners are the ones already logged.
+
+| | Rule off | Rule on |
+| --- | --- | --- |
+| Lists without twins recognised | 67 of 80 | 71 of 80 |
+| Twins recognised | 31 of 40 | 34 of 40 |
+| Misses to a chunk with other cells | 9 | 0 |
+| Misses to an unused chunk with the same cells | 13 | 15 |
+
+Of the 9 misses to a longer chunk, 7 are recovered and 2 go to a same-cell chunk instead. No list recognised before is lost, and the 13 near ties are unchanged. All 15 remaining misses are to
+an unused chunk with the list's own cells.
+
+The rule is on only in this study's readout. `Kg14Readout`, and the recognition counts of RDR-102, are as they were.
