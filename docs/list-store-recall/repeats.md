@@ -285,3 +285,41 @@ Expected: false recognition stays low everywhere, because a disturbed pattern se
 length a list of five letters lasts longer than that, so a chunk may cross before the list is over.
 
 Tried first on the spare draw 3191, after the rule above was written: the clean condition gave its recorded lines.
+
+### Result, 2026-12-29
+
+Failed on both. The run was made at 730c116; every showing is in `repeats/robust.txt`. The clean condition gives the recorded winners and scores, so the run counts. The bar is 94 percent recognised and at most 5
+percent falsely recognised.
+
+| Shown | Right chunk wins | Recognised, with the check | Never-learned lists taken for a learned one, with the check | Decides |
+| --- | --- | --- | --- | --- |
+| Clean, training speed | 119 of 120 | 119 (99 percent) | 0 of 100 | |
+| Noise 10 percent | 595 of 600 | 433 (72 percent) | 12 of 500 (2 percent) | yes |
+| Noise 20 percent | 595 of 600 | 213 (36 percent) | 34 of 500 (7 percent) | yes |
+| Noise 30 percent | 584 of 600 | 148 (25 percent) | 42 of 500 (8 percent) | |
+| .5 times the length | 0 of 120 | 0 | 0 of 100 | |
+| .75 times | 115 of 120 | 38 (32 percent) | 6 of 100 | yes |
+| 1.25 times | 27 of 120 | 25 (21 percent) | 1 of 100 | yes |
+| 1.5 times | 23 of 120 | 0 | 0 of 100 | |
+
+At .75 times the length three learned lists are also accepted as another learned list. My expectation was wrong for 10 percent noise, and for speed the faster showings fail as well as the slower ones.
+
+Noise. The field picks the right chunk almost as often as without noise; it is the check that rejects it. Neighbouring items in working memory differ by only about 15 percent (.0078, .0067, .0058 for a list
+of three), so uneven pulses of this size can level or reverse them, and the shape match then scores a poor fit. This is a reading of the sizes, not a separate measurement. Another vigilance does not rescue it: scored
+after the run, no level meets both halves of the bar at 10 percent noise or above, for the shape match or the overlap match (the most at 10 percent
+noise is 516 of 600 with the shape match). The pass on clean input was therefore a pass for undisturbed input only.
+
+Speed. The letter counters are the first thing to break. This was checked after the run on all 177 lists of 2 to 5 letters with an untrained field, reading working memory when the last pulse ends (a throwaway probe, not committed):
+
+| Length of a pulse | Right cells active, letters through the counters | Items in the right order, through the counters | Both, with each pulse sent to its cell by hand |
+| --- | --- | --- | --- |
+| .5 | 12 | 39 | 177 |
+| .75 | 177 | 51 | 177 |
+| 1 | 177 | 177 | 177 |
+| 1.25 | 177 | 165 | 177 |
+| 1.5 | 81 | 12 | 177 |
+
+KG14's working memory holds the right items in the right order at every speed when the counters are bypassed. The counters run on constants set for one pulse length. Whether recognition would hold at other speeds with
+sound counters is not tested. At 1.25 the counters mostly deliver the right pattern and still no chunk wins for 92 of 120 lists; why is not established.
+
+Recall from a cue was not part of this run.
