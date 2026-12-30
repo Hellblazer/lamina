@@ -434,3 +434,25 @@ The noise levels are ours, from `Kg14Capability`. KG14 gives every item a pulse 
 Recognition needs pulses of even height. With 10 percent noise in the heights it accepts 72 percent of learned showings, against the bar of 94 percent, and the declared test stays a miss. Nothing is tuned to pass it: forcing every pulse
 to one height before it reaches working memory would remove the noise, and would not show that the circuit copes with it. The limit covers the study's readout on lists of up to five letters, at noise of 10 percent and more; smaller
 noise was not run.
+
+## Replay from the chunk that recognition picks
+
+Written before any run. So far recall was cued at the chunks the teacher had committed to a list, and recognition was scored without recall. Here one showing runs through: letters are shown to the trained field with no teacher, the
+first chunk to cross is checked against working memory (shape match, vigilance .9425825), and if it is accepted that same chunk, whatever it is, gets the cue of RDR-102 with working memory empty. What the motor side performs
+is compared with the letters shown. If no chunk wins or the check rejects the winner, nothing is cued and nothing is performed. A showing is exact when every item is performed, in order and nothing else.
+
+Training, lists, beta and the eligibility rule are those of the speed test above, and the rows are made from letters (`rowFromLetters`), at the training speed. Each accepted showing is cued as its own member, with its own motor
+noise (.015, five units after the go signal). Uneven pulses are left out; they are a recorded limit.
+
+Run: `RepeatRecallStudy 8 4 3101 8 replay`, the same 12 draws at the five speeds. The recognition lines must equal those of `repeats/robust-pgs.txt`, or the run is void. Pass, at the training speed, .75 and 1.25 each:
+
+- at least 94 percent of the learned lists are performed exactly as shown;
+- at most 5 percent of the never-learned lists lead to any performance.
+
+.5 and 1.5 are reported and decide nothing.
+
+Expected: exactly the recognised lists are replayed, 119, 120, 119, 119 and 96 of 120 at 1, .5, .75, 1.25 and 1.5, and no never-learned list leads to a performance. The parts already imply most of this: every committed chunk
+replayed its list in the second check, and the cue does not depend on how the list was shown. What is new is that the trained field is the one behind the STORE 3 PGS counter, the chunk comes from recognition and not from the
+teacher's record, and the motor noise is drawn anew for each showing. A list recognised and then replayed wrong would point to one of those three.
+
+Still supplied from outside: the end of the list, the check's arithmetic, emptying working memory, the cue and the go signal, and the teacher during training.

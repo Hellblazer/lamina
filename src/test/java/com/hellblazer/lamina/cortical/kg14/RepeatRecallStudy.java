@@ -360,11 +360,49 @@ public final class RepeatRecallStudy {
                         .mapToInt(Integer::intValue).toArray();
     }
 
-    private static void show(StringBuilder out, ListRecallStudy.Trained t, int[][] fresh, float beta, String label, float stretch, float[][] amplitude) {
+    static final float VIGILANCE = .9425825f; // chosen on the spare draws, repeats.md
+
+    /** One showing: the list's cells, whether it was learned, the chunk that won (-1 for none) and its shape match with working memory. */
+    private record Showing(int[] list, boolean learned, int winner, float shape) {}
+
+    /**
+     * Letters in, letters out: the lists of {@link #robust} at each speed, and the winner that passes the check, whatever it is, cued with working memory empty. After
+     * the recognition lines of {@link #show}, one line per showing: what the motor side performed, "-" where nothing was cued.
+     */
+    static String replay(ListRecallStudy.Trained t) {
+        var out = new StringBuilder();
+        int[][] fresh = unlearned(t.lists(), t.seed());
+        List<Showing> shown = new ArrayList<>();
+        for (float stretch : STRETCH) {
+            shown.addAll(show(out, t, fresh, BETA, "stretch " + stretch, stretch, null));
+        }
+        float[] rows = new ListStore(CELLS).rows(t.chunks(), false); // no row learned: every chunk at the initial weight
+        for (int i = 0; i < t.lists().length; i++) {
+            float[] row = rowFromLetters(t.lists()[i]);
+            for (int j : t.committed()[i]) {
+                System.arraycopy(row, 0, rows, j * CELLS, CELLS);
+            }
+        }
+        int[] cued = shown.stream().filter(s -> s.winner() >= 0 && s.shape() >= VIGILANCE).mapToInt(Showing::winner).toArray();
+        int[][] performed = cued.length == 0 ? new int[0][] : ListRecall.standard(MotorParams.working())
+            .run(t.frozen(), cued, new ListRecall.Readout[] {new ListRecall.Readout(rows, false)}, SeedStreams.listRecallTrialSeed(t.seed()))[0];
+        int per = shown.size() / STRETCH.length, q = 0;
+        for (int i = 0; i < shown.size(); i++) {
+            var s = shown.get(i);
+            boolean cue = s.winner() >= 0 && s.shape() >= VIGILANCE;
+            int[] did = cue ? performed[q++] : new int[0];
+            out.append(String.format(Locale.ROOT, "replay %s\t%d\t%s\t%s\t%s\t%s\t%s%n", STRETCH[i / per], t.seed(), s.learned() ? "learned" : "new", name(s.list()), cue ? "cued" : "not-cued",
+                                     cue ? name(did) : "-", Arrays.equals(did, s.list()) ? "exact" : did.length == 0 ? "silent" : "wrong"));
+        }
+        return out.toString();
+    }
+
+    private static List<Showing> show(StringBuilder out, ListRecallStudy.Trained t, int[][] fresh, float beta, String label, float stretch, float[][] amplitude) {
         var d = t.frozen();
         var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
                                   new CommitParams(NO_LEARNING, beta), true, null, new WmEligibility(d));
         var in = new LetterInput(LETTERS, OCCURRENCES);
+        List<Showing> shown = new ArrayList<>();
         for (int i = 0; i < t.lists().length + fresh.length; i++) {
             boolean learned = i < t.lists().length;
             int[] list = learned ? t.lists()[i] : fresh[i - t.lists().length];
@@ -377,10 +415,12 @@ public final class RepeatRecallStudy {
             float shape = score(l, MatchKind.SHAPE), overlap = score(l, MatchKind.OVERLAP);
             String kind = learned ? kind(t, i, w) : w < 0 ? "none" : t.tagOf()[w] < 0 ? "unused" : "taken-for-" + name(t.lists()[t.tagOf()[w]]);
             out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s\t%.6f\t%.6f%n", label, t.seed(), learned ? "learned" : "new", name(list), kind, shape, overlap));
+            shown.add(new Showing(list, learned, w, shape));
         }
         if (!Arrays.equals(l.frozenDescription().w(), d.w())) {
             throw new IllegalStateException("the weights changed");
         }
+        return shown;
     }
 
     /** The match ({@link MatchReset}) of the winner's template with working memory at the trial's end, read on copies: the circuit is not changed. */
@@ -407,13 +447,14 @@ public final class RepeatRecallStudy {
         return b.toString();
     }
 
-    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>... | robust | order]} */
+    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>... | robust | order | replay]} */
     public static void main(String[] a) throws Exception {
         int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
         boolean fromLetters = a.length > 4 && a[4].equals("letters");
         boolean robust = a.length > 4 && a[4].equals("robust");
         boolean order = a.length > 4 && a[4].equals("order");
-        if (robust || order || a.length > 5 && a[4].equals("advantage")) {
+        boolean replay = a.length > 4 && a[4].equals("replay");
+        if (robust || order || replay || a.length > 5 && a[4].equals("advantage")) {
             float[] betas = new float[a.length - 5];
             for (int i = 0; i < betas.length; i++) {
                 betas[i] = Float.parseFloat(a[5 + i]);
@@ -428,7 +469,7 @@ public final class RepeatRecallStudy {
                             return order(seed, tw);
                         }
                         var t = trainFromLetters(seed, lists(seed, tw));
-                        return robust ? robust(t) : advantage(t, betas);
+                        return replay ? replay(t) : robust ? robust(t) : advantage(t, betas);
                     });
                 }
                 for (var f : pool.invokeAll(jobs)) {
