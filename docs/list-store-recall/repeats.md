@@ -367,3 +367,27 @@ the learned lists recognised and at most 5 percent of the never-learned ones tak
 
 Expected: clean as before, about 119 of 120. Noise fails about as before, since the counter does not alter the heights that reach working memory. For speed I expect the right chunk to win far more often at .5 and .75 than it did. I am unsure of
 the check there, because the vigilance was set from patterns stored at the training speed, and unsure of 1.25, where most lists had no winner although their pattern was mostly right.
+
+### Result, 2026-12-29
+
+Speed passes and noise fails. The run was made at ea7fde7; every showing is in `repeats/robust-pgs.txt`. `LetterInputTest` held before the run: at all five speeds, with even and uneven pulses, working memory matches
+hand-placed pulses. The clean condition has the same winners as before and meets the bar.
+
+| Shown | Right chunk wins | Recognised, with the check | Recognised with the old counters | Never-learned lists taken for a learned one, with the check | Decides |
+| --- | --- | --- | --- | --- | --- |
+| Clean, training speed | 119 of 120 | 119 (99 percent) | 119 | 0 of 100 | |
+| .5 times the length | 120 of 120 | 120 (100 percent) | 0 | 0 of 100 | |
+| .75 times | 119 of 120 | 119 (99 percent) | 38 | 0 of 100 | yes |
+| 1.25 times | 119 of 120 | 119 (99 percent) | 25 | 0 of 100 | yes |
+| 1.5 times | 96 of 120 | 96 (80 percent) | 0 | 0 of 100 | |
+| Noise 10 percent | 595 of 600 | 433 (72 percent) | 433 | 12 of 500 (2 percent) | yes |
+| Noise 20 percent | 595 of 600 | 213 (36 percent) | 213 | 34 of 500 (7 percent) | yes |
+| Noise 30 percent | 584 of 600 | 148 (25 percent) | 148 | 42 of 500 (8 percent) | |
+
+Speed. The counters were the cause of the speed failure, and of the lists without a winner at 1.25 times the length. The right winners score .993 or more on the shape match at every speed, so the vigilance set at the training
+speed holds at the others. At 1.5 the misses are almost all lists of five letters: 23 of 28 miss, 22 of the 24 misses with no winner at all. The trial is long enough (the last pulse ends at 10.1 of 30 time units); the cause is not
+established.
+
+Noise. As expected, the counts are those of the old counters: the check still rejects right winners when pulses are uneven.
+
+What this rests on: a count that leads the input, which is off print, and a winner that gates the pulse, which is engineered. The end of the list is still supplied by the study. Recall was not part of the run.
