@@ -22,9 +22,17 @@ class LetterInputTest {
         extend(new int[0], all);
         assertEquals(3 + 9 + 24 + 54 + 90, all.size());
         var d = Kg14Description.seeded(RepeatRecallStudy.CELLS, 1, Kg14Params.CHOSEN, Kg14Params.LIST_CAP);
-        double[][] gaps = all.parallelStream().map(letters -> gaps(d, letters)).toArray(double[][]::new);
+        for (float stretch : RepeatRecallStudy.STRETCH) {
+            for (float level : new float[] {0f, .3f}) {
+                check(d, all, stretch, level);
+            }
+        }
+    }
+
+    private static void check(Kg14Description d, List<int[]> all, float stretch, float level) {
+        double[][] gaps = all.parallelStream().map(letters -> gaps(d, letters, stretch, level)).toArray(double[][]::new);
         double worst = Arrays.stream(gaps).mapToDouble(g -> g[0]).max().orElseThrow(), stray = Arrays.stream(gaps).mapToDouble(g -> g[1]).max().orElseThrow();
-        System.err.printf("largest relative gap %.5f, largest stray cell %.7f%n", worst, stray);
+        System.err.printf("stretch %.2f, uneven by %.1f: largest relative gap %.5f, largest stray cell %.7f%n", stretch, level, worst, stray);
         assertTrue(worst < 0.01, "a cell differs by " + worst);
         assertTrue(stray < WmEligibility.ACTIVE / 100, "a cell that is not the list's holds " + stray);
     }
@@ -54,13 +62,20 @@ class LetterInputTest {
     }
 
     /** The largest relative gap over the list's cells, and the largest activity of any other cell, at the end of the presentation. */
-    private static double[] gaps(Kg14Description d, int[] letters) {
+    private static double[] gaps(Kg14Description d, int[] letters, float stretch, float level) {
         Kg14Circuit hand = new Kg14Circuit(d, 1), fed = new Kg14Circuit(d, 1);
-        var in = new LetterInput(RepeatRecallStudy.LETTERS, RepeatRecallStudy.OCCURRENCES);
+        float[] amplitude = new float[letters.length];
+        for (int k = 0; k < amplitude.length; k++) {
+            amplitude[k] = 1 + (k % 2 == 0 ? -level : level);
+        }
+        var in = new LetterInput(RepeatRecallStudy.LETTERS, RepeatRecallStudy.OCCURRENCES).shown(stretch, amplitude);
         int[] cells = RepeatRecallStudy.cells(letters);
-        long steps = Math.round(letters.length * ((double) Kg14Params.ALPHA + Kg14Params.BETA) / DT);
+        long period = Math.round(((double) Kg14Params.ALPHA + Kg14Params.BETA) * stretch / DT), steps = letters.length * period;
         for (long s = 0; s < steps; s++) {
-            Kg14Protocol.write(cells, s, DT, hand.input(), hand.items(), 0, 1);
+            Arrays.fill(hand.input(), 0f);
+            if (s % period < Math.round(Kg14Params.ALPHA * stretch / DT)) {
+                hand.input()[cells[(int) (s / period)]] = amplitude[(int) (s / period)];
+            }
             in.write(letters, s, DT, fed.input());
             hand.step((float) DT);
             fed.step((float) DT);

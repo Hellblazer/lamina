@@ -1,33 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package com.hellblazer.lamina.cortical.kg14;
 
-import com.hellblazer.lamina.cortical.kernel.Kernels;
-import com.hellblazer.lamina.cortical.listparse.ListParseProtocol;
-import com.hellblazer.lamina.cortical.listparse.ListParseRankCircuit;
-import com.hellblazer.lamina.cortical.listparse.RankParams;
 import com.hellblazer.lamina.cortical.match.ListInput;
 
 import java.util.Arrays;
 
 /**
- * KG14's input cells driven by letters. One {@link ListParseRankCircuit} per letter counts that letter's onsets, and cell
- * {@code letter + letters * r} gets the letter's eq 1 pulse times {@code f([p_r]+)}, the item times rank product of lisTELOS eq 12 with the
- * rank cell passed through the Hill signal of SpaN eq A4.
+ * KG14's input cells driven by letters. One counter and winner-take-all field per letter, the position gradient shift of STORE 3 (Bradski, Carpenter
+ * and Grossberg 1994, eqs 27 to 32, Table 2 p. 477), picks the cell of that letter's occurrence, and cell {@code letter + letters * r} gets the
+ * letter's eq 1 pulse while the field's cell r is above the paper's output threshold T.
  *
- * <p>The circuit's own {@link ListParseRankCircuit#drive} is not used: it is a short transient of mass .1 for LIST PARSE's store, and KG14's
- * eqs 2 and 3 need an input total of 1 during an item and 0 between items. Engineered, and set on the input alone before any list was
- * learned: the signal's half level, and the counters' clock, which runs so that a KG14 pulse (.75) lasts the one unit the counters were set
- * for. The gap is then one unit where LIST PARSE has four.
+ * <p>Off print: the count makes its whole step when the letter starts, where eqs 27 to 29 ramp it over the first .1 of the letter and the first repeat
+ * then goes to the old cell (docs/research/corpus/build-order.md). Engineered: the field gates the pulse, where eq 25 passes on
+ * [w - T]+, because KG14's eqs 2 and 3 need an input total of 1 during an item; and the clock, set so that a KG14 pulse (.75) lasts the printed 25 units.
  */
 final class LetterInput implements ListInput {
 
-    static final float HALF = 0.1f; // engineering: a rank cell is above .6 at its item's onset and at or below 0 when it is not its turn
-    static final int SUBSTEPS = 4; // engineering: the counters step at 1/768 of their unit at the study's dt of 1/256
-
-    private static final float HALF_N = HALF * HALF * HALF * HALF;
+    static final double C = 10, D = .01, E = 8, F = 40, T = .5; // Table 2 p. 477
+    static final double COUNT = .1, ETA_PLUS = .05, ETA_MINUS = .1; // Table 2 p. 477: one letter's count, and the slopes of the two gradients
+    static final double UNITS = 25 / (double) Kg14Params.ALPHA; // Table 2 p. 477: a letter lasts 25; engineering: the clock
+    static final double MAX_STEP = .0005; // engineering: at .002 a two-cell field sends a high pulse after a lower one at half length to the old cell; at .0005 it does not
 
     private final int letters, occurrences;
-    private final ListParseRankCircuit[] counters;
+    private final double[][] w;
+    private final double[] count;
+    private final boolean[] on;
     private final float[] pulse;
     private float stretch = 1f;
     private float[] amplitude;
@@ -36,13 +33,14 @@ final class LetterInput implements ListInput {
         this.letters = letters;
         this.occurrences = occurrences;
         this.pulse = new float[letters];
-        this.counters = new ListParseRankCircuit[letters];
-        Arrays.setAll(counters, q -> new ListParseRankCircuit(1, occurrences, 1, RankParams.engineered()));
+        this.w = new double[letters][occurrences];
+        this.count = new double[letters];
+        this.on = new boolean[letters];
     }
 
     /**
      * How the next lists are shown: every pulse and gap lasts {@code stretch} times its training length, and the k-th pulse has height {@code amplitude[k]} (null: all 1).
-     * The counters' clock does not change with it.
+     * The counter's clock does not change with it.
      */
     LetterInput shown(float stretch, float[] amplitude) {
         this.stretch = stretch;
@@ -61,9 +59,11 @@ final class LetterInput implements ListInput {
 
     @Override
     public void reset() {
-        for (var c : counters) {
-            c.reset();
+        for (double[] cell : w) {
+            Arrays.fill(cell, 0);
         }
+        Arrays.fill(count, 0);
+        Arrays.fill(on, false);
     }
 
     @Override
@@ -74,20 +74,32 @@ final class LetterInput implements ListInput {
         if (k < list.length && step % period < steps(Kg14Params.ALPHA, dt)) { // Kg14Protocol's pulses when stretch is 1
             pulse[list[k]] = amplitude == null ? 1f : amplitude[k];
         }
-        float h = (float) (dt * ListParseProtocol.DURATION / Kg14Params.ALPHA / SUBSTEPS);
+        int substeps = (int) Math.ceil(dt * UNITS / MAX_STEP);
+        double h = dt * UNITS / substeps;
         for (int q = 0; q < letters; q++) {
-            for (int r = 0; r < occurrences; r++) {
-                input[q + letters * r] = pulse[q] * signal(Kernels.rectified(counters[q].p(r, 0), 0f, 0f));
+            boolean now = pulse[q] > 0;
+            if (now && !on[q]) {
+                count[q] += COUNT;
             }
-            counters[q].input()[0] = ListParseProtocol.AMPLITUDE * pulse[q];
-            for (int s = 0; s < SUBSTEPS; s++) {
-                counters[q].step(h);
+            on[q] = now;
+            for (int s = 0; s < substeps; s++) {
+                step(w[q], pulse[q], count[q], h);
+            }
+            for (int r = 0; r < occurrences; r++) {
+                input[q + letters * r] = w[q][r] > T ? pulse[q] : 0f;
             }
         }
     }
 
-    private static float signal(float p) {
-        float a = p * p * p * p;
-        return a / (HALF_N + a);
+    /** One Euler step of eq 32, with the gradients of eqs 30 and 31. */
+    private static void step(double[] w, double input, double count, double h) {
+        double total = 0;
+        for (double v : w) {
+            total += F * v * v;
+        }
+        for (int r = 0; r < w.length; r++) {
+            double f = F * w[r] * w[r], up = Math.max(input - ETA_PLUS * (r + 1), 0), down = E * Math.max(count - ETA_MINUS * (r + 1), 0);
+            w[r] += h * C * (-D * w[r] + (input - w[r]) * (f + up) - w[r] * (total - f + down));
+        }
     }
 }

@@ -346,3 +346,24 @@ count made to lead the input, which is off print, it gives the paper's cells. `m
 - The pulse may be as short as .5 unit, against 25 printed. The gap is what limits it: 7.5 units are enough and 5 are not, because the last winner has to die away first.
 
 This is the counter alone. It is not joined to KG14, and it does not touch the noise failure of the match check or the unexplained misses at 1.25 times the length.
+
+## The STORE 3 PGS counter in front of KG14
+
+Written before any run on a trained field. `LetterInput` now counts with STORE 3 PGS in place of the rank circuit of LIST PARSE. The constants are those of Table 2 and the count leads the input, as above. Two things are
+engineered: the field's winner gates the letter's pulse, so that the input total stays 1, and the clock makes a KG14 pulse of .75 last the printed 25 units. The clock does not change with the speed shown. The production circuits
+and the store's row learning (`rowFromLetters`) are untouched.
+
+Before the run, `LetterInputTest` must hold: at each of the five speeds, with even pulses and with pulses alternately 30 percent low and high, all 180 lists of up to five letters fill working memory within 1 percent
+of pulses sent to the right cells by hand. The first try failed at half length on the counter's integration step: with two cells and a step of .002, a strong pulse soon after a weaker one of the same letter went
+to the old cell. At .0005 it does not, with two cells or seven, and that step is used.
+
+Run: `RepeatRecallStudy 8 4 3101 8 robust`, the same 12 draws, lists, noise, beta, eligibility rule and vigilance (.9425825). The field is trained through the new counter. The bar is unchanged: at least 94 percent of
+the learned lists recognised and at most 5 percent of the never-learned ones taken for a learned one, with the check. The clean condition must meet it, or the counter is not usable here. Then, as before:
+
+- Speed passes if the bar is met at .75 and at 1.25.
+- Noise passes if the bar is met at 10 and at 20 percent.
+
+30 percent noise and the speeds .5 and 1.5 decide nothing.
+
+Expected: clean as before, about 119 of 120. Noise fails about as before, since the counter does not alter the heights that reach working memory. For speed I expect the right chunk to win far more often at .5 and .75 than it did. I am unsure of
+the check there, because the vigilance was set from patterns stored at the training speed, and unsure of 1.25, where most lists had no winner although their pattern was mostly right.
