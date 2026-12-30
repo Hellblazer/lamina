@@ -391,3 +391,40 @@ established.
 Noise. As expected, the counts are those of the old counters: the check still rejects right winners when pulses are uneven.
 
 What this rests on: a count that leads the input, which is off print, and a winner that gates the pulse, which is engineered. The end of the list is still supplied by the study. Recall was not part of the run.
+
+## How often do uneven pulses reverse the stored order
+
+Written before the measurement. It asks whether the noise failure belongs to the check or to what working memory holds. Working memory codes order by height, the first item highest. If two heights change places, it holds
+another list, and no check that reads only working memory can put that right.
+
+Every noisy showing of the run above is repeated with the same pulse heights, on the field's working memory alone (the chunks do not feed back to it, and it stops changing when the last pulse ends). The items active then are
+sorted by x, which the check reads, and separately by x Z, which the chunks read. `RepeatRecallStudy 8 4 3101 8 order` writes, for each showing, the two orders and the smallest ratio of neighbouring heights in list order.
+Joined to `repeats/robust-pgs.txt`, two numbers are reported for each level:
+
+- Kept: the share of learned showings whose order is the list's own. This is the ceiling of any check that accepts a winner only when the stored order is the winner's.
+- What such an order check would give: right winners accepted, and never-learned lists whose disturbed order is that of the learned list that won.
+
+Reading: if the kept share is at least 94 percent at 10 percent noise, the check is at fault and can be changed. If it is lower, the bar cannot be met by reading the stored order, and either the store or the
+kind of noise asked of it has to be reconsidered.
+
+Expected: below 94 percent even at 10 percent noise, about 60 to 70 percent there and about 30 at 20. A pulse's height sets both the drive of eq 2 and its rate gate, so for a short pulse an item's height should go roughly with the square of its
+pulse's, and neighbours differ by only 15 percent.
+
+### Result, 2026-12-30
+
+Mostly the memory, not the check. The records are `repeats/order.txt` and `repeats/robust-pgs.txt`, joined by `repeats/order-join.py`. Clean, all 120 learned lists keep their order.
+
+| Noise | Learned showings that keep their order | Accepted by the shape check now | Accepted by an order check | Never-learned lists falsely accepted, shape check | Same, order check |
+| --- | --- | --- | --- | --- | --- |
+| 10 percent | 456 of 600 (76 percent) | 433 (72 percent) | 452 (75 percent) | 12 of 500 | 11 of 500 |
+| 20 percent | 253 (42 percent) | 213 (36 percent) | 250 (42 percent) | 34 (7 percent) | 42 (8 percent) |
+| 30 percent | 171 (28 percent) | 148 (25 percent) | 170 (28 percent) | 42 (8 percent) | 42 (8 percent) |
+
+The bar of 94 percent cannot be met at 10 percent noise by a check that asks for the stored order: in one showing in four the memory holds the items in another order. Such a check would gain 3 points there. Longer lists suffer
+more: 60 of 65 lists of two letters keep their order at 10 percent, 89 of 140 lists of five. I expected 60 to 70 percent kept at 10 percent and about 30 at 20; both are higher, and the conclusion is the same.
+Sorting by x Z instead of x changes at most 3 showings at a level.
+
+The field still picks the right chunk in nearly all the reversed showings (595 of 600 winners are right at 10 percent). It settles on the learned list nearest to what the memory holds, and it does the same with never-learned
+lists, which is why the check was added. So the check cannot simply be dropped.
+
+The noise levels are ours, from `Kg14Capability`. KG14 gives every item a pulse of height 1.

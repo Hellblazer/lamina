@@ -22,11 +22,14 @@ import com.hellblazer.lamina.stats.SeedStreams;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.SplittableRandom;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
+import java.util.function.IntToDoubleFunction;
+import java.util.stream.IntStream;
 
 /**
  * First check of lists with repeated items, end to end (docs/list-store-recall/repeats.md, the rule is there). Working memory has one cell per
@@ -319,6 +322,44 @@ public final class RepeatRecallStudy {
         return out.toString();
     }
 
+    /** The showings of {@link #robust} with uneven pulses on working memory alone: the active cells sorted by x and by x Z when the last pulse ends, and the smallest ratio of neighbouring x in list order. */
+    static String order(int seed, boolean twins) {
+        var out = new StringBuilder();
+        int[][] learned = lists(seed, twins), fresh = unlearned(learned, seed), all = Arrays.copyOf(learned, learned.length + fresh.length);
+        System.arraycopy(fresh, 0, all, learned.length, fresh.length);
+        var c = new Kg14Circuit(Kg14Description.seeded(CELLS, 1, Kg14Params.CHOSEN, Kg14Params.LIST_CAP), 1);
+        var in = new LetterInput(LETTERS, OCCURRENCES);
+        for (int v = -1; v < Kg14Capability.LEVELS.length; v++) {
+            for (int k = 0; k < (v < 0 ? 1 : NOISE_DRAWS); k++) {
+                float[][] amplitude = v < 0 ? null : Kg14Capability.amplitudes(all, Kg14Capability.LEVELS[v], SeedStreams.kg14NoiseSeed(seed), v, k);
+                for (int i = 0; i < all.length; i++) {
+                    c.reset();
+                    in.reset();
+                    in.shown(1f, amplitude == null ? null : amplitude[i]);
+                    int[] list = letters(all[i]);
+                    int end = in.lastPulseEnd(list, ListRecallStudy.DT);
+                    for (int s = 0; s < end; s++) {
+                        in.write(list, s, ListRecallStudy.DT, c.input());
+                        c.step((float) ListRecallStudy.DT);
+                    }
+                    float ratio = Float.MAX_VALUE;
+                    for (int q = 1; q < all[i].length; q++) {
+                        ratio = Math.min(ratio, c.x(all[i][q - 1], 0) / c.x(all[i][q], 0));
+                    }
+                    out.append(String.format(Locale.ROOT, "%s\t%d\t%s\t%s\t%s\t%s\t%.4f%n", v < 0 ? "clean" : "noise " + Kg14Capability.LEVELS[v], seed, i < learned.length ? "learned" : "new", name(all[i]),
+                                             name(descending(j -> c.x(j, 0))), name(descending(j -> c.x(j, 0) * c.z(j, 0))), ratio));
+                }
+            }
+        }
+        return out.toString();
+    }
+
+    /** The active cells, highest first. */
+    private static int[] descending(IntToDoubleFunction height) {
+        return IntStream.range(0, CELLS).filter(j -> height.applyAsDouble(j) > WmEligibility.ACTIVE).boxed().sorted(Comparator.comparingDouble(j -> -height.applyAsDouble(j)))
+                        .mapToInt(Integer::intValue).toArray();
+    }
+
     private static void show(StringBuilder out, ListRecallStudy.Trained t, int[][] fresh, float beta, String label, float stretch, float[][] amplitude) {
         var d = t.frozen();
         var l = new SearchLearner(d, Precision.COMPENSATED, ListRecallStudy.DT, NO_LEARNING, Kg14Selection.PRINTED, MatchParams.kg14(1f, MatchKind.IDENTITY), Kg14Params.T_END,
@@ -366,12 +407,13 @@ public final class RepeatRecallStudy {
         return b.toString();
     }
 
-    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>... | robust]} */
+    /** {@code <draws> <twin draws> <first seed> <threads> [letters | advantage <beta>... | robust | order]} */
     public static void main(String[] a) throws Exception {
         int draws = Integer.parseInt(a[0]), twin = Integer.parseInt(a[1]), seed0 = Integer.parseInt(a[2]);
         boolean fromLetters = a.length > 4 && a[4].equals("letters");
         boolean robust = a.length > 4 && a[4].equals("robust");
-        if (robust || a.length > 5 && a[4].equals("advantage")) {
+        boolean order = a.length > 4 && a[4].equals("order");
+        if (robust || order || a.length > 5 && a[4].equals("advantage")) {
             float[] betas = new float[a.length - 5];
             for (int i = 0; i < betas.length; i++) {
                 betas[i] = Float.parseFloat(a[5 + i]);
@@ -382,6 +424,9 @@ public final class RepeatRecallStudy {
                     int seed = seed0 + d;
                     boolean tw = d >= draws;
                     jobs.add(() -> {
+                        if (order) {
+                            return order(seed, tw);
+                        }
                         var t = trainFromLetters(seed, lists(seed, tw));
                         return robust ? robust(t) : advantage(t, betas);
                     });
