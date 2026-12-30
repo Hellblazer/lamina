@@ -428,3 +428,9 @@ The field still picks the right chunk in nearly all the reversed showings (595 o
 lists, which is why the check was added. So the check cannot simply be dropped.
 
 The noise levels are ours, from `Kg14Capability`. KG14 gives every item a pulse of height 1.
+
+### Known limit, recorded 2026-12-30
+
+Recognition needs pulses of even height. With 10 percent noise in the heights it accepts 72 percent of learned showings, against the bar of 94 percent, and the declared test stays a miss. Nothing is tuned to pass it: forcing every pulse
+to one height before it reaches working memory would remove the noise, and would not show that the circuit copes with it. The limit covers the study's readout on lists of up to five letters, at noise of 10 percent and more; smaller
+noise was not run.
