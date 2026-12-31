@@ -456,3 +456,23 @@ replayed its list in the second check, and the cue does not depend on how the li
 teacher's record, and the motor noise is drawn anew for each showing. A list recognised and then replayed wrong would point to one of those three.
 
 Still supplied from outside: the end of the list, the check's arithmetic, emptying working memory, the cue and the go signal, and the teacher during training.
+
+### Result, run 2026-12-31
+
+The rule passes at the three speeds it names. The recognition lines are the same, line for line, as those of `repeats/robust-pgs.txt` at all five speeds, so the run counts. The record is `repeats/replay.txt`.
+
+| Letter length, times training | Learned lists replayed exactly | Never-learned lists that led to a performance |
+| --- | --- | --- |
+| 1 | 119 of 120 | 0 of 100 |
+| .75 | 119 of 120 | 0 of 100 |
+| 1.25 | 119 of 120 | 0 of 100 |
+| .5 (reported only) | 120 of 120 | 0 of 100 |
+| 1.5 (reported only) | 96 of 120 | 0 of 100 |
+
+These are the expected counts: every list that recognition got right was replayed exactly, and nothing was ever replayed wrong. The one learned list missed at 1, .75 and 1.25 is the same list, A1B1A2B2 of draw 3110,
+where an unused chunk wins. At 1.5, 22 of the 24 misses have no winning chunk and two have an unused one.
+
+The check does not ask whether the winning chunk was ever trained. Between 13 and 18 of the 100 never-learned lists at each speed are won by an unused chunk whose starting weights fit the list well enough to pass the
+check, so that chunk is cued. It has no stored list, and the motor side stays silent. In these runs the silence, and not the check, is what keeps those showings from producing a performance.
+
+The run covers clean input only. Uneven pulses remain the known limit recorded above, and the parts supplied from outside are still supplied from outside.
