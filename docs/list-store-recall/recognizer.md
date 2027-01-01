@@ -37,3 +37,17 @@ The bug itself is gone on these draws: no unused chunk beats the one that learne
 are at most .950845, above the level of .9425825; the learned lists match at .999999 or more. So the level, chosen on lists of at most five cells with repeated letters, is too low for these lists, and a level anywhere in
 that gap would separate all 600. That was seen after the run, so it is not a pass. A higher level would need its own choice on spare draws and its own run on draws not used here. It would also make recognition stricter
 under uneven pulses, where repeats.md already records a limit.
+
+## A stricter level
+
+Written before any run. Only the vigilance changes; the advantage stays at .0003.
+
+Choosing it, on eight spare draws (seeds 201 to 208), scored as above with the level off: of the levels halfway between neighbouring matches of winners that hold a list, the one with the most learned lists recognised
+minus never-learned lists taken; on a tie, the one in the widest gap. This is the rule of repeats.md.
+
+Then one run at that level on 30 draws not used in this page, seeds 300 to 329, with the same bar: at least 283 of 300 learned lists recognised, and at most 5 percent of the never-learned lists taken. The plain readout is
+reported beside it; these draws have no recorded count to check it against.
+
+The level is also applied to the matches already recorded for lists with repeated letters, clean (`repeats/match.txt`) and at other speeds and uneven pulses (`repeats/robust-pgs.txt`), to show what it costs there. That is a report, not part of the bar.
+
+Expected: a level near .975 and a pass, since the gap on the first 30 draws was .951 to .999999. Under uneven pulses recognition should fall further below the limit repeats.md records.

@@ -32,8 +32,8 @@ public final class RecognizerStudy {
     /** What one draw scored: learned lists the plain readout and the recognizer get right, never-learned lists shown, and those taken for a learned one. */
     record Counts(int lists, int plain, int right, int wrong, int fresh, int taken) {}
 
-    static Counts score(ListRecallStudy.Trained t, StringBuilder out) {
-        var r = new Recognizer(t.frozen(), t.tagOf(), ListRecallStudy.DT, Recognizer.Params.CHOSEN);
+    static Counts score(ListRecallStudy.Trained t, Recognizer.Params params, StringBuilder out) {
+        var r = new Recognizer(t.frozen(), t.tagOf(), ListRecallStudy.DT, params);
         int plain = 0, right = 0, wrong = 0, fresh = 0, taken = 0;
         for (int i = 0; i < t.lists().length; i++) {
             var a = r.recognize(t.lists()[i]);
@@ -59,14 +59,15 @@ public final class RecognizerStudy {
         out.append(String.format(Locale.ROOT, "%d\t%s\t%s\t%s\t%d\t%d\t%.6f%n", t.seed(), kind, Arrays.toString(list).replace(" ", ""), plain, r.winner(), r.identity(), r.match()));
     }
 
-    /** {@code <first seed> <draws> <threads>} */
+    /** {@code <first seed> <draws> <threads> [<vigilance>]}; a vigilance of -1 turns the check off, so the identity is the winner's own */
     public static void main(String[] a) throws Exception {
         int seed0 = Integer.parseInt(a[0]), draws = Integer.parseInt(a[1]);
         List<ListRecallStudy.Trained> ts = ListRecallStudy.trainAll(6, 10, IntStream.range(seed0, seed0 + draws).toArray(), Integer.parseInt(a[2]));
+        var params = a.length > 3 ? new Recognizer.Params(Recognizer.Params.CHOSEN.bias(), Float.parseFloat(a[3])) : Recognizer.Params.CHOSEN;
         var out = new StringBuilder("seed\tkind\tlist\tplain\twinner\tidentity\tmatch\n");
         int[] sum = new int[6];
         for (var t : ts) {
-            var c = score(t, out);
+            var c = score(t, params, out);
             out.append(String.format("# draw %d: plain %d, recognizer %d of %d, wrong list %d, never-learned taken %d of %d%n", t.seed(), c.plain(), c.right(), c.lists(), c.wrong(), c.taken(), c.fresh()));
             int[] v = {c.lists(), c.plain(), c.right(), c.wrong(), c.fresh(), c.taken()};
             for (int i = 0; i < v.length; i++) {
