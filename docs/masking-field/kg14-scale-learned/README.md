@@ -485,3 +485,21 @@ Correction (2026-12-12, after f3d3aab): the paragraph above describes the arousa
 Normaliser growth. The sum in KG14 eq 6 runs over every chunk, so the normaliser D_J grows with the chunk count. Between n = 5 and n = 9 it grows 14.1 times for a 3-item J (2,232 to 31,500 over all chunks; 13.3 times over chunks that share an item). Only the chunks that contain J, the race's candidates, grow 2.8 times (840 to 2,376). The circuit's masking numerator and denominator match a dense double oracle of eq 6 to 5e-7 at n 5 and 9, and the rows of W sum to 1. Doubling the H gain cures seeds 5 to 9 at n = 8 and 9: the numerator grows with the denominator, so a 14-fold normaliser needs only about 2 times in H. With the chosen E, F and L no single H spans n = 4 to n = 9 on seeds 5 to 9: at n = 4 the field picks only for H up to about 1.19 times the setting, and at n = 9 it needs at least about 1.9 times. That is a property of the calibrated gains, not of the code. A horizon probe run to t = 200 refutes T_END = 30 as the bound on these cases (`HorizonProbe`, the audit's scratch output horizon200.out).
 
 Evaluation. Per draw the field is symmetric under item relabelling, so every list of one length has the same outcome in a draw. The per-list counts of the scale study therefore carry five independent draws, not one count per list. The Wilson intervals above over lists are wider than their draws support; the draw-level intervals are the ones to read.
+
+## 2027-01-01: the lists with no winner at n = 4 run out of time
+
+Lists that get no winner at n = 4 (seeds 1, 2, 5, 6 and 7, "Not run" above; lamina-e73) are cut off by the trial's horizon of 300 time units, which is an engineering constant and not a number of the paper. `Kg14NoWinnerTrace` ran pass 1 on the five draws at a horizon of 300 and at 600. At 300 it gives the recorded misses, one per draw and two at seed 6. At 600 every trial has a winner.
+
+| Seed | Lists with no winner at 300 | When they cross at 600 | Lists the frozen field reads exact, at 300 and at 600 |
+| --- | --- | --- | --- |
+| 5 | 1 | 312.5 | 63 and 64 of 64 |
+| 1 | 1 | 312.6 | 63 and 64 of 64 |
+| 2 | 1 | 339.6 | 63 and 64 of 64 |
+| 6 | 2 | 370.3 and 508.3 | 62 and 64 of 64 |
+| 7 | 1 | 315.8 | 63 and 64 of 64 |
+
+The time goes into the search. The four items have 24 orders and the field has 24 chunks for them, so the last lists to be presented find most of those chunks tagged to other orders. Each tagged chunk that leads has to climb before the teacher's mismatch resets it, and the next one starts climbing only then. In the seed 5 trial, 11 tagged chunks are reset one after another, the first at t = 14.8 and the rest 23 to 35 units apart, each at an activity near .081; the first untagged chunk then crosses at 312.5. It was eligible throughout and its gate was never charged.
+
+The prediction written before the run was different: that tagged chunks which never get reset hold the untagged one down for good. The trace refutes it. Nothing in the equations, the start weights or the selection level is at fault in these trials.
+
+What the run does not show: a horizon that is always long enough. 600 covers these five draws after one pass, with the latest crossing at 508. A list that had to pass over all 23 other chunks would need more at the spacing seen here. The record is `results/no-winner-n4.txt`.
