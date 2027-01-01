@@ -503,3 +503,6 @@ The time goes into the search. The four items have 24 orders and the field has 2
 The prediction written before the run was different: that tagged chunks which never get reset hold the untagged one down for good. The trace refutes it. Nothing in the equations, the start weights or the selection level is at fault in these trials.
 
 What the run does not show: a horizon that is always long enough. 600 covers these five draws after one pass, with the latest crossing at 508. A list that had to pass over all 23 other chunks would need more at the spacing seen here. The record is `results/no-winner-n4.txt`.
+
+The horizon of this harness (`Kg14ScaleLearned.HORIZON`) is now 900, which leaves about 35 units, the longest spacing seen in the traced trial, for each of 23 tagged chunks. All five draws settle with 64 of 64 chunks committed and 64 of 64 lists read exact, and `Kg14ScaleLearnedTest` pins that. A trial that finds a winner ends five units after the crossing whatever the horizon is, so the runs recorded above at 300 change only in trials that had no winner.
+The other studies keep their own horizon of 300.

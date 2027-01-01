@@ -6,6 +6,8 @@ import com.hellblazer.lamina.cortical.kg14.Kg14ScaleLearned.Miss;
 import com.hellblazer.lamina.cortical.kg14.Kg14ScaleLearned.Trial;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -114,18 +116,19 @@ class Kg14ScaleLearnedTest {
 
     /**
      * A trained 4-item field (64 chunks, the printed rule): training reaches the plateau and the scorer reads the lists by committed identity.
-     * At this size one list stays without a chunk (the learner's trial ends with no winner), so the count is a floor and not 64: 63 of 64 chunks
-     * commit and 63 lists read exact on seed 5; the test pins the harness, not the learner's coverage.
+     * Every chunk commits and every list reads exact on the five draws that left one or two lists without a chunk at a trial horizon of 300 (lamina-e73).
      */
-    @Test
-    void smallFieldTrainsAndScoresExactByTag() {
-        int n = 4, seed = 5;
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 5, 6, 7})
+    void smallFieldTrainsAndScoresExactByTag(int seed) {
+        int n = 4;
         Kg14Description st = Kg14Fixture.field(seed, n);
         var t = Kg14ScaleLearned.train(st, seed, Kg14ScaleLearned.PRINTED, Kg14ScaleLearned.MAX_PASSES, p -> {});
         assertTrue(t.settled(), "plateau reached in " + t.passes() + " passes");
         List<Member> ms = Kg14ScaleLearned.members(st, n, seed, false);
         List<Trial> tr = Kg14ScaleLearned.score("learn", t.frozen(), Kg14ScaleLearned.PRINTED, t.tag(), st, n, seed, ms);
-        assertTrue(tr.stream().filter(Trial::exact).count() >= 60, "exact by tag " + tr.stream().filter(Trial::exact).count());
+        assertEquals(64, Arrays.stream(t.tag()).filter(x -> x >= 0).count(), "chunks committed");
+        assertEquals(64, tr.stream().filter(Trial::exact).count(), "exact by tag");
         for (Trial x : tr) {
             assertEquals(x.exact(), x.winner() >= 0 && t.tag()[x.winner()] == x.chunk(), "exact means the winner carries this list's identity");
             if (!x.exact() && x.winner() >= 0 && t.tag()[x.winner()] >= 0) {

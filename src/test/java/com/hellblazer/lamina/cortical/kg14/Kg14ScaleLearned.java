@@ -63,7 +63,7 @@ public final class Kg14ScaleLearned {
     static final int BATCH = 512; // engineering: members per batched readout, bounds memory at 3,609 chunks
     static final float ALPHA = Kg14Params.LEARNING_RATE; // eq 12 p. 12 (alpha in section 7.2, p. 15), the printed rate (lamina-j3c; RDR-099 had held 1.0 on a confounded ablation)
     static final float FAST = Kg14CapabilityCalibrated.fastGain(ALPHA); // engineering: fast-commit rate alpha A = 1000 (Kg14CapabilityCalibrated.FAST_RATE), so A = 1e6 at the printed alpha
-    static final double HORIZON = 300; // engineering: RDR-099 trial horizon
+    static final double HORIZON = 900; // engineering: RDR-099 had 300, which cut off the search at n = 4 (lamina-e73); time to pass over 23 tagged chunks
     static final int QUIET = 3, MAX_PASSES = 100; // RDR-099 plateau rule
     static final double BAR_LOWER = 0.95;
     static final int[][] PREFIXES = {{0}, {0, 1}, {0, 1, 2}, {0, 1, 2, 3}};

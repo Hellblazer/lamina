@@ -16,13 +16,13 @@ import java.util.stream.IntStream;
 
 /**
  * Trace of the training trial that ends with no winner at n = 4 (lamina-e73). Pass 1 of {@link Kg14ScaleLearned}'s learner runs at
- * its horizon of 300 and at 600, and a {@link ListInput} that writes the paper's pulses records the field at
+ * the horizon of 300 it had then and at 600, and a {@link ListInput} that writes the paper's pulses records the field at
  * every step. The run is made at both horizons; 300 is the control, since the recorded runs used it. Arguments: the seeds.
  */
 final class Kg14NoWinnerTrace {
 
     private static final int N = 4;
-    private static final double HORIZON = 600;
+    private static final double RECORDED = 300, HORIZON = 600;
     private static final double[] AT = {6, 10, 20, 50, 100, 200, 300, 450, 599};
 
     private Kg14NoWinnerTrace() {}
@@ -131,7 +131,7 @@ final class Kg14NoWinnerTrace {
 
     public static void main(String[] args) {
         int[] seeds = Arrays.stream(args).mapToInt(Integer::parseInt).toArray();
-        double[] horizons = {Kg14ScaleLearned.HORIZON, HORIZON};
+        double[] horizons = {RECORDED, HORIZON};
         String[] r = IntStream.range(0, seeds.length * 2).parallel().mapToObj(q -> run(seeds[q / 2], horizons[q % 2])).toArray(String[]::new);
         for (String s : r) {
             System.out.print(s);
