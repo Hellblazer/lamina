@@ -23,8 +23,11 @@ public final class Recognizer {
      */
     public record Params(float bias, float vigilance) {
 
-        /** Chosen on the spare draws of docs/list-store-recall/repeats.md. The vigilance is too low for lists of five items (recognizer.md). */
-        public static final Params CHOSEN = new Params(.0003f, .9425825f); // engineering: repeats.md, spare draws 3191 to 3198
+        /**
+         * The bias was chosen on the spare draws of docs/list-store-recall/repeats.md, the vigilance on those of recognizer.md beside it. It is for
+         * pulses of even height: at 10 percent uneven it accepts 275 of 600 learned showings (recognizer.md).
+         */
+        public static final Params CHOSEN = new Params(.0003f, .9753985f); // engineering: repeats.md, recognizer.md, spare draws 201 to 208
 
         public Params {
             if (!(bias >= 0f) || !Float.isFinite(bias) || !(vigilance <= 1f)) {

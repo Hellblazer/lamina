@@ -74,4 +74,7 @@ On the recorded matches for lists with repeated letters, counts at the two level
 | 30% | 148 of 600 | 103 of 600 | 42 of 500 | 31 of 500 |
 
 So on even pulses the stricter level is better at no cost, and under uneven pulses it loses about a third of the lists still recognised at 10 percent. A swapped pair in a list of five costs the shape match .049, and uneven
-pulses cost a learned list as much, so no single level does both. `Recognizer.Params.CHOSEN` is still the old level.
+pulses cost a learned list as much, so no single level does both.
+
+`Recognizer.Params.CHOSEN` is now .9753985. Recognition at 10 percent uneven pulses is then 46 percent, a known limit, where repeats.md records 72 percent at the
+old level. `RepeatRecallStudy` keeps the old level, so its recorded results stand.

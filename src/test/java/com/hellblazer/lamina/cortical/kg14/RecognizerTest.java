@@ -14,7 +14,7 @@ class RecognizerTest {
 
     @Test
     void learnedListsAreNamedAndAnExchangedPairIsNot() {
-        int[][] lists = {{0, 1, 2}, {3, 1}, {2, 3, 0}, {1, 2, 3, 0}};
+        int[][] lists = {{0, 1, 2}, {3, 1}, {2, 3, 0}, {1, 2, 3, 0}, {4, 1, 3, 0, 2}}; // five items: the exchanged pair that the first level took
         var t = ListRecallStudy.train(5, 1, lists);
         var r = new Recognizer(t.frozen(), t.tagOf(), ListRecallStudy.DT, Recognizer.Params.CHOSEN);
         for (int i = 0; i < lists.length; i++) {
