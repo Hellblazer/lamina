@@ -51,3 +51,27 @@ reported beside it; these draws have no recorded count to check it against.
 The level is also applied to the matches already recorded for lists with repeated letters, clean (`repeats/match.txt`) and at other speeds and uneven pulses (`repeats/robust-pgs.txt`), to show what it costs there. That is a report, not part of the bar.
 
 Expected: a level near .975 and a pass, since the gap on the first 30 draws was .951 to .999999. Under uneven pulses recognition should fall further below the limit repeats.md records.
+
+### Result, 2027-01-01
+
+Passed. The rule put the level at .9753985: on the spare draws all 80 learned lists matched at 1.000000 and the highest never-learned one at .950797. Every list of both runs is in `recognizer-level.txt`.
+
+| Draws 300 to 329 | Plain readout | `Recognizer` at .9753985 | Needed |
+| --- | --- | --- | --- |
+| Learned lists recognised | 265 of 300 | 299 of 300 | at least 283 |
+| Never-learned lists taken for a learned one | not read | 0 of 300 | at most 15 |
+
+The one miss (draw 303) is not the level's doing: a chunk that holds no list won, with a match of .999992, so the advantage of .0003 was not enough there.
+
+On the recorded matches for lists with repeated letters, counts at the two levels:
+
+| | Learned, .9425825 | Learned, .9753985 | Never-learned taken, .9425825 | Never-learned taken, .9753985 |
+| --- | --- | --- | --- | --- |
+| Clean | 119 of 120 | 119 of 120 | 0 of 100 | 0 of 100 |
+| Half to 1.5 times the length | the same at both levels | | 0 | 0 |
+| Pulse heights uneven by 10% | 433 of 600 | 275 of 600 | 12 of 500 | 4 of 500 |
+| 20% | 213 of 600 | 128 of 600 | 34 of 500 | 22 of 500 |
+| 30% | 148 of 600 | 103 of 600 | 42 of 500 | 31 of 500 |
+
+So on even pulses the stricter level is better at no cost, and under uneven pulses it loses about a third of the lists still recognised at 10 percent. A swapped pair in a list of five costs the shape match .049, and uneven
+pulses cost a learned list as much, so no single level does both. `Recognizer.Params.CHOSEN` is still the old level.
